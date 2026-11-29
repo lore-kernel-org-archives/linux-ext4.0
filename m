@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911864;
-	b=OOyl1J2iE/4jhY/bTviZrqPZoqaHx71NwnzKvMLXEKuv6q47ywXSlInr+nupR1iYWFPI
-	 pRxZr8DfxS4Akk/Vd7lTQwubA+y+/mEyhrYFXxp9t6x1k1tcDNFDBPLSE8AZfZY/OHOYR
-	 JcwqS3gVhyCWioJb6sHTEP+xhnMppGMj//R0lmn9rzohIyAphBvYdSUuY7YhKFoQfP95k
-	 yuvmiLJroDLJNJv5ua/KGLJwlwRAKZk9O/xZ6L1PhCWrZWMLmcS6teDKqFFkPIJ5uywJi
-	 plKmPEZiWdhiixiNh0TdwYT24X/gdYUD9CzvLnOKJfDrsDR1jmdet116joQ7sRCmA+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911864;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=1bk7x3a3seKCIB2CFqf1Nt/DQj5jrewLdDauL0m2YWU=;
-	b=M7BzjqoJPj80ku8/dDVw59eXM+8lNHbQ+frSnjo2Jo86ARZBLeCy5yC8otATuDICu73T
-	 VLNCdL2NwIWSWNGncXlgwoa5NGM/Sw4xhRHUz1oO4Vr1rS6XdtsygExDeAn9ijOPnRnaz
-	 5oZXDq2fkcJBGjXxuHfxdFEAMm2+VyF6aBmFiZB7zKOzfhsFo9eWITKzVn5GonvL2bacg
-	 ufJIPFwwFhuHRmK+DAnPfRCdbiu0kKnu79V5TWI7khf1Zod2YMk9LfWAjlE+Byj2s8NFz
-	 nLiYTs4au853HQg0/GLFYC4qijqRCM7aEAQcCNU4rUKbftdWlzR/luwAUn+EMwnFa9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mit.edu;
-	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=IJLJVFDZ;
-	arc=none smtp.remote-ip=18.9.28.11
-Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795927058;
+	b=sUFSEja86jXzFpRV1ve5TpSnrUaPRytWaBSLV02qA96ugLjP4HeQwmzN0NQSYXv3FTOm
+	 RBU0xG2RwQ9GSAji3ubrWrIVCNCqCYn5hxpUKHSZGuC7nUY4/XlK8KqVkn6ZoUupe9Z6b
+	 q9pPCDHOA7/JtFHeOpRV1d4Wu9Le0+lZpimXSAKnfZCyKy9gOMHQxgY62GKejLWgW6CfT
+	 DDVwISnuGh6GF9lX7LQGrAscLzpe4FoJycxSovgdFjaSNZPyacIc5E9+MURbCik8Uexmy
+	 nxPsAYWe3hl04oSIlVafegf8li60d/lz+0iiB80fwQZqq12s4mT+wxnuX67ROT2u/bQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795927058;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6LTbqj1eKkBItfk8IYrDYB/niYNr9rtwpW3L8fkEzgI=;
+	b=V38e4osuogD6IC4BIlSn+cc5NwNczl+UJCyUNWzBI2KjHicOwiwI/HhlekXvg/d6av/y
+	 jMTq6S/ecxocJHg6oZiVVab486qGQ7+tfkNV5Px3Si0hiYfKmFC4OFQKbWnqTclrqRyvV
+	 xb6cOlPnX9f8bbDnSZZ7nRH252XxV7zTYeO8zBhc35K+/muUVGS/025FziBSzWGT1uLlo
+	 IPq82h87VeKlxaoVDQlTvxz/GI7UGDB/uXa8HxCVd2vMM0/PY5+rDDUmxVEsPZM79JE/0
+	 WFWE9yfxNXULdCHKHeo9qE+WSOETxq3tDxA/mnOYxWoUBai5owQEGZ+AZp/6iCi4VRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWSeeh5A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2094D606A31C
-	for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 00:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2094D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E9F606A31C
+	for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 04:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=IJLJVFDZ
-Received: from trampoline.thunk.org (pool-173-48-111-191.bstnma.fios.verizon.net [173.48.111.191])
-	(authenticated bits=0)
-        (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6AT0O6gP014771
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 28 Nov 2026 19:24:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1795911850; bh=1bk7x3a3seKCIB2CFqf1Nt/DQj5jrewLdDauL0m2YWU=;
-	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
-	b=IJLJVFDZsBShq+DWlQqPUUKLAdXn7E+ndpMV7n+xSowlgqT3lYC9MxqjSMzibuvsR
-	 2j0uFTxePuGXio5V9nBYnPY3Bp98PuEpkzHjIKw6LWIWpJcOK1i92jKguj9daoRf0q
-	 mv00vuXfKfxd8pkF08q9n5mkl2tQEJJpw25KouNOoEtDYcw0uqKnbUvRqzdPo9MkxA
-	 GjgNQZrFyErub7g16POUNjP69W0ISCbjPJmsyU6rPTkULeNmNTaXU3fYqqAmju7tw/
-	 m6w1oJNM53T4bZHC1ZUaoXFUMAqFfNYyC1yWbCxQndfu0iGJ9b4a7ypugEKaEgyxrn
-	 Oa8y9ZVBmg4VQ==
-Received: by trampoline.thunk.org (Postfix, from userid 15806)
-	id 76D692E011A; Sat, 28 Nov 2026 19:24:06 -0500 (EST)
-Date: Sat, 28 Nov 2026 19:24:06 -0500
-From: "Theodore Ts'o" <tytso@mit.edu>
-To: Ext4 Developers List <linux-ext4@vger.kernel.org>, linux-mm@kvack.org,
-        Matthew Wilcox <willy@infradead.org>
-Subject: generic/255: read(2) returning ENOMEM on 64k file systems
-Message-ID: <awsvBJeU3SGSdklm@mit.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWSeeh5A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795927057;
+	b=HW5kkhy4dATc7xJlVTGBpgafwWIIJwpL2f7oahIkgYXlzWMXaAmHVHqsgicbIlE9OQvr
+	 N1bPhZnaJztCt832QeqnLJZLUe86oD7Iho2C6FcAbgC1K867+S9mIRuwLhc5sy8XiDYXA
+	 OG0vf2Q45hGd9RaEfFipqq5qoZpvvr4+4pdQihQ66VYPQ3KMxIdLaJkt8o6X8081lOJmM
+	 a82pVmjI3g4k3sQc8w/eUISxF5E7t3vMyv3SONYxeNJUDswMi4EPLoMIIrdPe0InEs/pp
+	 tneJz5SVYZVAE3GCmMYTLNxIrcFsicD6X/eoAQ2hDmGeE/p0x4BNgegfv9lVRMbn0Fw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795927057;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6LTbqj1eKkBItfk8IYrDYB/niYNr9rtwpW3L8fkEzgI=;
+	b=3tki4B0hllJpKMds33Gx6yBGHOaRLoloW38RVb4DEQA1xUAXUyVA8e+aOed9rx3M0LQv
+	 6v7UBBJ2ZUlZxr1++cWpuuCSwma4lTDblpr9VmUlUfdBjNRY6qN/h+dj0xIHpguVF1aMr
+	 hi+IngvzxVVHvokrMLUvi3x7Vtu2fJ1pfGJn7rQXp4vkZX/fpQATsUo5hiWPVRX5Onpcc
+	 40k1+viyAnXJrPw+diS39kW8eIQ96z9PNoApLROEL+GAnzfm8PFgnwmbxm877RzE83PY2
+	 UlMzHI1ACwgce1H1kTx/0FUXIHMu4N3hSDYWPfkpPMkO6kV+UUr06ZLMYzpgF7rqtQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 620A71F000C1;
+	Sun, 29 Nov 2026 04:37:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795927057;
+	bh=6LTbqj1eKkBItfk8IYrDYB/niYNr9rtwpW3L8fkEzgI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nWSeeh5AhysS+10YVOWnCy98Y7PH4UsuJtqKLvf5nLn8xsrqqQRuQjxwwV6KihM7r
+	 roYGgG588zyzF6w5FVjOW1374hj9CCiwPGUr786GKpyCkPRTV5uzpKEsONXfLRpRBg
+	 cqfPdRAbCetTBP+OSfgJu8EOsftj+/NH8ANu0dh6UF+54+5r0C+a2qvAotT63WNgUQ
+	 NBYCut8U0mCvChBdL7W0PQaynrBF1vPX093WbNf6XEKgYmU+7dLCs+yR9mcDdvSNfN
+	 9lB8HRIu3YVd1seC+SnLL8PHcoeWEsdBs7zmlZ/A6au8VetNIsqgnoxA+Zt8JaDO2h
+	 gAZlgbGZjsG7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D51E84E32B;
+	Sun, 29 Nov 2026 04:37:36 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Sat, 28 Nov 2026 23:37:35 -0500
+Subject: [PATCH] ext4: do not report interrupted truncate as filesystem
+ error
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,140 +83,88 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="pkqpdjaqk3uzcnwz"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-b4-ext4-eintr-v1-1-dc38ab39d1e7@northecho.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MwQmEMBAF0FaGf3bAhGw2phXxoGZc5xIlkUUQe
+ xd8BbwLVYpKRaQLRf5adcuIZBrCvI75J6wJkWBb642xgSfHch6ORfNROIWvT93igv14NIS9yKL
+ n+/XDfT+qtTbPXwAAAA==
+X-Change-ID: 20261128-b4-ext4-eintr-d876d9f48256
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795927056; l=1984;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=cgWFKxM42IhWnHwwXuHwp7OymtM3VGB9erlqWixPDmw=;
+ b=QlWjpWzLxivcmoNlrWRzqbQQwC26F5UV288BJdgIrdmDcV2jvR1o6bNeHES5rYuci6kmXIKW5
+ /m+MDvU6cSjDC35PQS1iTjUxCa0Gv3hKfM35NZCHWlNFT5+ddS4+Olp
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
+From: Christopher Lusk <clusk@northecho.dev>
 
---pkqpdjaqk3uzcnwz
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+A fatal signal can interrupt the buffered iomap truncate-up path with
+-EINTR. ext4_setattr() then routes that transient error through
+ext4_std_error(), which sets the filesystem error flag and can remount
+a healthy filesystem read-only with errors=remount-ro.
 
-On systems with a 4k page size, when reading from a file system that
-has a 64k block size, every page cache folio has an order of at least
-4, which is above PAGE_ALLOC_COSTLY_ORDER (== 3).  As a result, any
-memory allocation without __GFP_RETRY_MAYFAIL or __GFP_NOFAIL can be
-very prone to failure, even when there is gigabytes of memory
-available.
+Ignore the interrupted error only while a fatal signal is pending, so
+real -EINTR errors are still reported.
 
-This is causing the xfstests test generic/251 to fail 50-60% of the
-time on my test appliance when running the ext4/64k configuration.
-It's not clear what the best solution might be.  Please note that this
-is not ext4 specific.  Any file system attempting to use a 64k block
-size on a system with 4k blocks could run into this issue.
+Found by LLM-driven ext4 concurrency testing.
 
-The simplest fix which the LLM came up with is the first attached
-patch; it causes mm/filemap.c to use __GFP_RETRY_MAYFAIL when needed.
-This is not a complete fix, however.  The LLM came up with a more
-reliable reproducer which fails nearly 100% of the time (25/26 runs),
-using __GFP_RETRY_MAYFAIL beings it down to 4% of the time (1/23
-runs)[1].
+Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+Tested in a 2-CPU network-less KVM lab on v7.4-rc4, both KASAN and
+non-KASAN. The stock kernel reproduced ext4_setattr:7161 with error 4
+and an emergency read-only remount in 3/3 runs; the patched kernel was
+clean in 3/3 runs. e2fsck was not rerun after the fixed validation, and
+no other buffered_iomap configurations were tested.
 
-[1] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/evidence/mm251/findings.md#42-test-results
+Drafted with LLM assistance; I reviewed, tested and edited it.
+---
+ fs/ext4/super.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Using __GFP_NOFAIL makes it completely reliable (of course), as does
-an additional patch which changes direct relcaim to be more aggressive
-if __GFP_RETRY_MAYFAIL is passed (the second attached patch,
-direct-reclaim.patch).
-
-I believe the first patch shouldn't be _too_ controversial; but it's
-not a complete solution.  Is the second patch is the right way to go,
-or would some other approach would be better?
-
-Thanks in advance for suggestions and comments!
-
-						- Ted
-
-P.S.  For more details, you can read (in very exhausting detail) the
-report from the LLM[2].  Other xfstests failures that I'm working
-through can be found here[3].
-
-[2] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/evidence/mm251/findings.md
-[3] https://github.com/tytso/ext4-artifacts/blob/main/2026-11-xfstests-test-fixes/xfstests-fixes.md
-
-
---pkqpdjaqk3uzcnwz
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="fix.patch"
-
-diff --git a/mm/filemap.c b/mm/filemap.c
-index a1b2ca5b933c..053aa6a5e580 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1956,6 +1956,21 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	return folio;
- }
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04..112dfae7a738 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -43,6 +43,7 @@
+ #include <linux/iversion.h>
+ #include <linux/unicode.h>
+ #include <linux/part_stat.h>
++#include <linux/sched/signal.h>
+ #include <linux/kthread.h>
+ #include <linux/freezer.h>
+ #include <linux/fsnotify.h>
+@@ -1022,6 +1023,9 @@ void __ext4_std_error(struct super_block *sb, const char *function,
+ 	if (errno == -EROFS && journal_current_handle() == NULL && sb_rdonly(sb))
+ 		return;
  
-+/*
-+ * A folio of the mapping's minimum order is the smallest unit the page cache
-+ * can use for this mapping, so there is no smaller order to fall back to and
-+ * a failed allocation is reported to userspace as -ENOMEM.  The page allocator
-+ * gives up on orders above PAGE_ALLOC_COSTLY_ORDER after a single round of
-+ * reclaim and compaction, which happens easily on a fragmented system that
-+ * has plenty of reclaimable memory.  Ask it to try harder in that case.
-+ */
-+static gfp_t filemap_min_order_gfp(gfp_t gfp, unsigned int min_order)
-+{
-+	if (min_order > PAGE_ALLOC_COSTLY_ORDER && !(gfp & __GFP_NORETRY))
-+		gfp |= __GFP_RETRY_MAYFAIL;
-+	return gfp;
-+}
++	if (errno == -EINTR && fatal_signal_pending(current))
++		return;
 +
- /**
-  * __filemap_get_folio_mpol - Find and get a reference to a folio.
-  * @mapping: The address_space to search.
-@@ -2044,6 +2059,9 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
- 			err = -ENOMEM;
- 			if (order > min_order)
- 				alloc_gfp |= __GFP_NORETRY | __GFP_NOWARN;
-+			else
-+				alloc_gfp = filemap_min_order_gfp(alloc_gfp,
-+								  min_order);
- 			folio = filemap_alloc_folio(alloc_gfp, order, policy);
- 			if (!folio)
- 				continue;
-@@ -2652,11 +2670,13 @@ static int filemap_create_folio(struct kiocb *iocb, struct folio_batch *fbatch)
- 	int error;
- 	unsigned int min_order = mapping_min_folio_order(mapping);
- 	pgoff_t index;
-+	gfp_t gfp;
- 
- 	if (iocb->ki_flags & (IOCB_NOWAIT | IOCB_WAITQ))
- 		return -EAGAIN;
- 
--	folio = filemap_alloc_folio(mapping_gfp_mask(mapping), min_order, NULL);
-+	gfp = filemap_min_order_gfp(mapping_gfp_mask(mapping), min_order);
-+	folio = filemap_alloc_folio(gfp, min_order, NULL);
- 	if (!folio)
- 		return -ENOMEM;
- 	if (iocb->ki_flags & IOCB_DONTCACHE)
-@@ -4149,7 +4169,10 @@ static struct folio *do_read_cache_folio(struct address_space *mapping,
- repeat:
- 	folio = filemap_get_folio(mapping, index);
- 	if (IS_ERR(folio)) {
--		folio = filemap_alloc_folio(gfp, mapping_min_folio_order(mapping), NULL);
-+		unsigned int min_order = mapping_min_folio_order(mapping);
-+
-+		folio = filemap_alloc_folio(filemap_min_order_gfp(gfp, min_order),
-+					    min_order, NULL);
- 		if (!folio)
- 			return ERR_PTR(-ENOMEM);
- 		index = mapping_align_index(mapping, index);
+ 	if (ext4_error_ratelimit(sb)) {
+ 		errstr = ext4_decode_error(sb, errno, nbuf);
+ 		printk(KERN_CRIT "EXT4-fs error (device %s) in %s:%d: %s\n",
 
---pkqpdjaqk3uzcnwz
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="direct-reclaim.patch"
+---
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+change-id: 20261128-b4-ext4-eintr-d876d9f48256
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6a1af9b92349..66b8d1bcc0fd 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -6680,6 +6680,7 @@ static void shrink_zones(struct zonelist *zonelist, struct scan_control *sc)
- 			 */
- 			if (IS_ENABLED(CONFIG_COMPACTION) &&
- 			    sc->order > PAGE_ALLOC_COSTLY_ORDER &&
-+			    !(sc->gfp_mask & __GFP_RETRY_MAYFAIL) &&
- 			    compaction_ready(zone, sc)) {
- 				sc->compaction_ready = true;
- 				continue;
+Best regards,
+-- 
+Christopher Lusk <clusk@northecho.dev>
 
---pkqpdjaqk3uzcnwz--
+
