@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023923;
-	b=u02RmY2bmn5lt3uHpX8HB7k/C96OdNniKO99vlCZmR+xj6nEG6WQeKmVqmZI2xYY6WgW
-	 7ARa9EJRPHYy7SeiwqwAjZia6h1sYMG6GWvd+51OKmv8DP9OkkGO9zSdjd0as5tJtdmel
-	 iryZslgrcWydS/3UToKGWsJLUR6+SA0V5T3nlFEaiyeQVBWhQ+L0XD4bxcgQJ+l0klYQH
-	 DCH+UyIb81+YLT7BfNMcr0UKErVbvzcnElRB86Nxx8VTSednPZ7NKRr3hTAi3Hi4Hb6qi
-	 ArTDrhWSL5yHV0dchzWw8C+rZgsC8F1DASHc1pd4/FyOlQEPggltN13JytkrLU1jDEQ==
+	t=1796023930;
+	b=2p8a0u8xury0eKLF3AFHIReAIrvf0+g2wd+C9foCXH6ByMesR/O2dgTmS6ss6mgSWq1K
+	 DS+Gphwzz2V9rvci1hZh7tigSgwNpaxhPegNLlUG+kcSJuwFKhrbRsoP2/NCNmRBcZk0j
+	 F8mK0kYHT2LZbR9LqZQvGKXS4mNgfKBhQcWuApWxrGzts3hCOamHqvj6XoSSmGlQiiSS7
+	 T6h8/vs5Y7BGbYYF/vP09gbLoav7Cv/lL3rdVVugsL4FfNCTmTVIsVDjqppiiKJ2jD2OV
+	 OD5EwNoIIM1bhsfHtBJWXFFu/WjFx3ZwjIM7gdDlYeisTMuPy+79ivQoiKki/bDt6vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
-	b=E3D4GByvQ4g6uidJXiQsRloJtbxzwuqaeRHk1P3IZTWEPRnB90N6WlYW/kUpfXMWzn5N
-	 lLuDNW/YviBmCZimIzqCni6W+Fx5Wvy/vDLoPNI/1myJKvHTUo76ib6tHGDurBLW5XaNF
-	 QabQEQf1osYr1nt5bFKXib2O4DZ1nFXVal5TYGjKTBo6wKUeX7HQw+hO3Uv0Pw1+rZNuy
-	 UoBtIytPifiGa3I4FZ5JvckX8LYEmYe74lW0k/924/4dGPL9BGAyk5qyvDsm3+16qT7Ft
-	 r8Vi7WIk6hDu60GHrMMMqZ4EC7Hqv9p9DQAWKiSvjfuDJu79IRPML+tQk0vM0WCv+aA==
+	bh=eVhP3LRqJHhYEsx9ZbvkWC6JNUlGUl5WelJoGcAFuTs=;
+	b=3TItbLBt4gVSwPIGet38SX5Db1hgh9hq8vtI1O0mfiX8YuasDYREMkzw5u5bfkwfEv7B
+	 kAupJMkDUdepyoONfQ2ZM68UVuqj3MTmbQ4fHVb6NZ5MYokETrr7LEwt0eaZYRdB/oPSO
+	 20P1+OxEoz2PnmisqFKzivJrtuLaY3MmXMZAUzDKve204yXgOdQj6nwxLLdWAF53/Cfpj
+	 xWFWjonfBMIYqV3iYEsqKNqoOcmMdrqRHfUatinhqebsd1Zp1O6pLYyDy04TbgV15grMP
+	 v63A97So0i0KtfQLTDT9vhu5ALU8qifzGuHCNmAz904B5p3Y2Bbs2A+X6OcdNyPt5AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="R/odL21R";
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=AP59GxSO;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D35606A31C
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 07:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D35606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A48606A31C
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 07:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A48606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=R/odL21R
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so2125013a91.1
-        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 23:32:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=AP59GxSO
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b6b22be970so3733548b3a.1
+        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 23:32:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796023922; x=1796628722; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796023929; x=1796628729; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
-        b=R/odL21R/JZ/11jdxiitPpoKat1sK0eFWJ5B4eC+c1zNKOEIo9oov4mfpQk/uKR9KE
-         gX46TZAK1hmynsVrKSBpyTDZiIO60DkPLc1bhOfLKqPvw4GgpE2SyXphwDP26+0v2E4u
-         +ehzknNCzilgRHwP9LQBRMIoMVKDZp/xB5Se9DQMKZJVd84HWKVuACTnAetTv/Q+YN7t
-         9L5Fcg0oe5ZrxCZDYgv/L9vZpLePUXYpFDKALUNBfzQDbs8FToebjYdjpg0LbHieRVLQ
-         0KJEUdmNH729YrYpx+jWWxN+7VJqUmdvqEGVvRbHhMVY22Q029Q4EPu4TBYHtSuSwn03
-         RlTQ==
+        bh=eVhP3LRqJHhYEsx9ZbvkWC6JNUlGUl5WelJoGcAFuTs=;
+        b=AP59GxSO3Ce6hcUjxhURSbQdu5hv4dD/LhwUhC2nOuG47e9BoMKZlH234JVxwcYZC2
+         qd9KcXp6MyFj81Z3BNcUPKobKBMuX/yAbHLCj/TqMGsfMxMO9EMwQCwDd8dwSW/D7TPi
+         SmsFPhXwld2v+CPnjAHIdmSrJDlACZeFfMSlQlM88Hyw7ixqYr/FIthKmMauqmexI02l
+         /5jQKjoa/+VRQh12KBoGR5KCh/KW6iE/iaea9brWwMuDLHD68jLO0S+qTGgzMqrzNAI1
+         Y26sS225WY4OT15GLHCNqdS6oe/nemNqoipQgrv4EZLeH6TzK3bOSfsYzvyN9IlFVaxk
+         Edsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796023922; x=1796628722;
+        d=1e100.net; s=20260707; t=1796023929; x=1796628729;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
-        b=h2zmISlkFxxdIAWhprbmmo/B9IWFU8JywRMWRQg699Sv6JWCsnFq4dRwbtJxAqObf8
-         qOBL32nDcO9F8NVD3Ct2VcQmZ+vJ0IoxXf5q0Bn3UDedbqxZpFWMI/ZhSCDW3sAM1y6q
-         THtTZ0HlkSqfKLy3s5tEkoUGX+MVipoCEAGxXHla8T1DD1FuToYGiCF3TUs8c00Wtiih
-         ecjFzsEmU1WX4gVT4OFBRXuLzT7UIeDQA6884ULveuPs1JfFnMy08WpF4VC/GJ/maG64
-         lXzhmUJIVKwg/GofBrWGFn81m90WP/F1cK/ZclNCHsRIwbw/w15Q7GXMpdZxpBvetdcx
-         frUA==
-X-Gm-Message-State: APuU4Z9GZLB2ZjyzVDLdPFR137sIIt0gSUYFArW6wbg3tLzBx0Y5T1uH
-	rodh+wSj/6czjsZez2XIg6TemRBBW07aC7fMeL7dn7VvLiBqt70pu8SunPOvjNPGRx1Ea43z0dV
-	YeH/F2xY=
-X-Gm-Gg: AZFdTZeJdqCcSNX3wDMcvW9UUEOEfRMliJJ7+/sG1w9yfJNyE304ozTYKW70tDBXZQ9
-	wtctFxLHaan92pSJ5Dhc8NuGcvF8XnhpssWoals4Lk6GLrEvEJUzl+WqYIsiDfEfCEAF/OiQc/I
-	Vcs34TndQMdC0MM8D4Z01SQeBwUHE2/Yz5VgBTeWqd14vl4dCLwHtyfjyLw4RZeJAk4yOLul2f9
-	HFuwUshWEX0EsdSDN4LBlkKpRsgEfo+jC6E1Axfxqz3aUjyzWqY1BUkFOocPt2dP7m9hSzkiwEA
-	PbHl5vhLKM01TclzJHVAgG3DATZlaHYfZksugXatQerQ7YJ9YrXnovRdyBESbtUqsXi5QTQ+O+y
-	6XTb/okPyq4Qh41vgYBg6J466oMfoehHEhyVLA8cIWVp7hiQf2kR90WPZqkqFyOxsOppVdPdkw8
-	h0DRBF7zIiRfs+jun4AYdeoAectJoIdZuvNGCrNXtSMgjL+lMcYV9l5l7Pj8KQrqyo63WGYFDP6
-	dtIP4/shga16O5sk8ox440sADUch9VpuhlB5iRqriGo32a47CxMmnyGVd/h9kFVfxBr1IKz6n8s
-	i8Iax0a8kIFRFzPlK5Nd1F7mHa1l1SYewX0=
-X-Received: by 2002:a17:90b:2cce:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b41cb45900mr28938347a91.61.1796023922361;
-        Sun, 29 Nov 2026 23:32:02 -0800 (PST)
-Received: from localhost ([116.132.239.202])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7627591a91.14.2026.11.29.23.32.00
+        bh=eVhP3LRqJHhYEsx9ZbvkWC6JNUlGUl5WelJoGcAFuTs=;
+        b=Lx6PtQXGrVeT9kDpFGt8iJOyNMhjlCWwiquLZY1+fAQ7XX+Z5h+aR9meunhJC3PGwr
+         uqAaYQY4gM3RUF13NqtmZ4bnyTPiyw+8MJlY35XNz+K74MPIWJf9P1f8YbCd0yGAc2pd
+         eNfZ0gNAAGGd8YElPYrrnXKBM5kSrhMbR+HMVn+etEIbTowLoHxsbLH8qp16mzRQtG2D
+         1Te8C6N3MgVb4o1YblFkNV6rer7Mk57eT4t6TJ2eeGEKSDuB1odlX+MC+qe1cncfH3LT
+         BtHG1B+aAsa7WKefvhoAHxfgs4MPUhF+qcsVObLtl7RLE9oJTphCaq79mkSC1MtU2Wp0
+         wmoQ==
+X-Gm-Message-State: APuU4Z8fPnVUZmDFGkoznNiKCdIIHI8miV25HvVecHR55tw5cgmgCovX
+	6EjSpNw5Ro0OOhax0n9Jh6hdQ/X0O6gvQIewxXlrSeLhzxd85/S6+TH+rTQg1Yfz2ouEm2HG5+p
+	PI4dcwf8=
+X-Gm-Gg: AZFdTZcTO1eDw8kxt3tP5baKUOKCW+H5FqP8JtMF1cy6DRN8X1EAgN8iflfk57X6DMs
+	lTeD7s/LiP7Cw/qPc5QG1SGuBasQffCP9SQ/y8WEFF9ryvRr5IWAoCPYQkIgtHSvp/F+EM63GOd
+	yRPGnYkxwIsHxWQSrnQaa2JLmHv4DHfrHGqtZeQTEScCw65gU156FZLrOd+OolpLnV186CHIVrI
+	TAmCWj5qkU7xsZv6QVqLi0EyxSHZmkuFCYVYaU/26nJVidsNQqBGlCOCzU5jFebBgRJssUs3FjG
+	vg8IhqYJKPt/+7v1L00eJLZCDTR90hAeqJaLaIZw2+shK7eNHtIfc3MOI1pSUTr0DQbOG9Dvx1t
+	rXHdmQHCB2dSlUFqrPJwNrkpPhXPNqU3h4Hjp8Y7+cTFNdPlUhLoIITVsG+NHEIXHsJ3zcWab+j
+	VXGuAze52SBS+A7Ag6UBDjcKepSlN6LtIQFLnhL5QtBHOOFNneJ2iWopzZ7lvkHnINQz5KeR8J7
+	MFcvNuzsCOFfAWviBWOkn46vYPED9ZWZ2xuXG1vcjwRBg+gLKnKVDBwpJZ3ZhEXTOVUoGENVvvj
+	+6ejHKV8aDSWAGK/phdhKR8LzYaNfMKRTew=
+X-Received: by 2002:a05:6a00:c08a:10b0:886:3a6c:a9da with SMTP id d2e1a72fcca58-8c91eaeb4b8mr23744596b3a.26.1796023929100;
+        Sun, 29 Nov 2026 23:32:09 -0800 (PST)
+Received: from localhost ([116.132.239.95])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm17594032b3a.7.2026.11.29.23.32.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:32:01 -0800 (PST)
+        Sun, 29 Nov 2026 23:32:08 -0800 (PST)
 From: Julian Sun <sunjunchao@bytedance.com>
 To: linux-ext4@vger.kernel.org
 Cc: yi.zhang@huawei.com,
@@ -87,9 +87,9 @@ Cc: yi.zhang@huawei.com,
 	libaokun@linux.alibaba.com,
 	ojaswin@linux.ibm.com,
 	riteshh@linux.ibm.com
-Subject: [PATCH v4 2/3] ext4: submit mapped buffers after fatal mapping errors
-Date: Mon, 30 Nov 2026 15:31:38 +0800
-Message-Id: <20261130073139.4183184-3-sunjunchao@bytedance.com>
+Subject: [PATCH v4 3/3] ext4: use atomic bitops for io_end flags
+Date: Mon, 30 Nov 2026 15:31:39 +0800
+Message-Id: <20261130073139.4183184-4-sunjunchao@bytedance.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261130073139.4183184-1-sunjunchao@bytedance.com>
 References: <20261130073139.4183184-1-sunjunchao@bytedance.com>
@@ -104,121 +104,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the block size is smaller than the folio size, mapping an earlier
-extent in a folio can succeed before mapping a later extent fails.
-mpage_map_and_submit_extent() submits the mapped buffers after retryable
-mapping errors, but discards them along with the rest of the folio after
-fatal errors. Mapped buffers are also left unsubmitted if allocating an
-io_end_vec for a later extent fails.
+Before EXT4_IO_END_FAILED was added, the writeback thread set
+EXT4_IO_END_UNWRITTEN and final completion cleared it after the last
+io_end reference was dropped. Adding EXT4_IO_END_FAILED introduced a
+concurrent writer in failed-bio completion. Successful bio completions
+do not update the flags.
 
-Besides losing dirty data that could still be submitted, this can expose
-stale data with dioread_nolock: the mapped ranges remain in io_end's
-unwritten conversion list and can be converted without their data having
-been submitted.
+An io_end can cover already-mapped folios submitted before a later
+unwritten extent is mapped. An earlier bio can fail while writeback
+first sets UNWRITTEN. The non-atomic updates can then lose a bit:
 
-A failure to map a later extent does not invalidate the mappings already
-established for earlier buffers. Submit those buffers after a fatal
-mapping error when the filesystem is not in an emergency state. Also
-submit them if allocating an io_end_vec for a later extent fails.
+  Bio completion                  Writeback thread
+  --------------                  ----------------
+  read flag = 0
+                                  attach reserved handle to io_end
+                                  flag |= UNWRITTEN
+  write flag = 0 | FAILED
+  /* UNWRITTEN is lost */
 
-Buffers still needing mapping remain dirty for a later writeback attempt.
-Preserve their extent status entries and delayed allocation reservations,
-and invalidate only the unused folios after the partially submitted folio
-on fatal errors. If a later attempt encounters a fatal mapping error
-before making progress, the existing invalidation path can discard the
-folio.
+With data_err=ignore, losing UNWRITTEN makes
+ext4_io_end_defer_completion() return false. When the io_end reference
+count reaches zero, ext4_end_io_end() and its reserved-handle cleanup
+are therefore skipped.
+ext4_release_io_end() only warns about the remaining handle before
+freeing io_end. The leaked reservation keeps j_reserved_credits nonzero,
+so jbd2_journal_lock_updates() can wait indefinitely.
 
-Suggested-by: Zhang Yi <yi.zhang@huaweicloud.com>
-Fixes: c8cc88163f40 ("ext4: Add support for blocksize < pagesize in dioread_nolock")
+The reverse interleaving can lose FAILED and skip a requested journal
+abort.
+
+Use atomic bit operations to fix the race.
+
+Fixes: e856f93e0fb2 ("ext4: do not convert the unwritten extents if data writeback fails")
 Cc: stable@vger.kernel.org
+Reviewed-by: Zhang Yi <yi.zhang@huaweicloud.com>
 Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 ---
- fs/ext4/inode.c |   43 ++++++++++++++++++++++++-------------------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+ fs/ext4/ext4.h    | 16 ++++++----------
+ fs/ext4/page-io.c | 20 +++++++++++---------
+ 2 files changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 407a60ac6b85..ee51b12e31af 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -2607,6 +2607,7 @@
- 	int progress = 0;
- 	ext4_io_end_t *io_end = mpd->io_submit.io_end;
- 	struct ext4_io_end_vec *io_end_vec;
-+	bool fatal = false;
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index bf0325ecbec7..8469c4b11648 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -272,12 +272,10 @@ struct ext4_system_blocks {
+ };
  
- 	io_end_vec = ext4_alloc_io_end_vec(io_end);
- 	if (IS_ERR(io_end_vec))
-@@ -2617,8 +2618,10 @@
- 		if (err < 0) {
- 			struct super_block *sb = inode->i_sb;
+ /*
+- * Flags for ext4_io_end->flags
++ * Bit numbers for ext4_io_end->flag
+  */
+-#define EXT4_IO_END_UNWRITTEN	0x0001
+-#define EXT4_IO_END_FAILED	0x0002
+-
+-#define EXT4_IO_END_DEFER_COMPLETION (EXT4_IO_END_UNWRITTEN | EXT4_IO_END_FAILED)
++#define EXT4_IO_END_UNWRITTEN	0
++#define EXT4_IO_END_FAILED	1
  
--			if (ext4_emergency_state(sb))
--				goto invalidate_dirty_pages;
-+			if (ext4_emergency_state(sb)) {
-+				*give_up_on_write = true;
-+				return err;
-+			}
- 			/*
- 			 * Let the uper layers retry transient errors.
- 			 * In the case of ENOSPC, if ext4_count_free_blocks()
-@@ -2626,18 +2629,7 @@
- 			 */
- 			if ((err == -ENOMEM) || (err == -EAGAIN) ||
- 			    (err == -ENOSPC && ext4_count_free_clusters(sb))) {
--				/*
--				 * We may have already allocated extents for
--				 * some bhs inside the folio, issue the
--				 * corresponding data to prevent stale data.
--				 */
--				if (progress) {
--					if (mpage_submit_partial_folio(mpd,
--								       partial_folio_end))
--						goto invalidate_dirty_pages;
--					goto update_disksize;
--				}
--				return err;
-+				break;
- 			}
- 			ext4_msg(sb, KERN_CRIT,
- 				 "Delayed block allocation failed for "
-@@ -2651,9 +2643,8 @@
- 				 "be lost\n");
- 			if (err == -ENOSPC)
- 				ext4_print_free_blocks(inode);
--		invalidate_dirty_pages:
--			*give_up_on_write = true;
--			return err;
-+			fatal = true;
-+			break;
- 		}
- 		progress = 1;
- 		/*
-@@ -2662,10 +2653,24 @@
- 		 */
- 		err = mpage_map_and_submit_buffers(mpd);
- 		if (err < 0)
--			goto update_disksize;
-+			break;
- 	} while (map->m_len);
+ struct ext4_io_end_vec {
+ 	struct list_head list;		/* list of io_end_vec */
+@@ -296,7 +294,7 @@ typedef struct ext4_io_end {
+ 	struct inode		*inode;		/* file being written to */
+ 	struct bio		*bio;		/* Linked list of completed
+ 						 * bios covering the extent */
+-	unsigned int		flag;		/* unwritten or not */
++	unsigned long		flag;		/* EXT4_IO_END_* bits */
+ 	refcount_t		count;		/* reference counter */
+ 	struct list_head	list_vec;	/* list of ext4_io_end_vec */
+ } ext4_io_end_t;
+@@ -4096,14 +4094,12 @@ extern int ext4_resize_end(struct super_block *sb, bool update_backups);
  
--update_disksize:
-+	if (err < 0) {
-+		/*
-+		 * We may have already allocated extents for some bhs inside
-+		 * the folio, issue the corresponding data to prevent stale
-+		 * data.
-+		 */
-+		if (progress && mpage_submit_partial_folio(mpd, partial_folio_end))
-+			fatal = true;
-+
-+		if (fatal)
-+			*give_up_on_write = true;
-+		if (!progress)
-+			return err;
-+	}
-+
- 	/*
- 	 * Update on-disk size after IO is submitted.  Races with
- 	 * truncate are avoided by checking i_size under i_data_sem.
+ static inline void ext4_set_io_unwritten_flag(struct ext4_io_end *io_end)
+ {
+-	if (!(io_end->flag & EXT4_IO_END_UNWRITTEN))
+-		io_end->flag |= EXT4_IO_END_UNWRITTEN;
++	set_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag);
+ }
+ 
+ static inline void ext4_clear_io_unwritten_flag(ext4_io_end_t *io_end)
+ {
+-	if (io_end->flag & EXT4_IO_END_UNWRITTEN)
+-		io_end->flag &= ~EXT4_IO_END_UNWRITTEN;
++	clear_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag);
+ }
+ 
+ DECLARE_IOMAP_ITER_NEXT(ext4_iomap_next);
+diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+index 734d856a6d47..437f28c56b72 100644
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -146,7 +146,7 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
+ 	struct bio *bio, *next_bio;
+ 
+ 	BUG_ON(!list_empty(&io_end->list));
+-	BUG_ON(io_end->flag & EXT4_IO_END_UNWRITTEN);
++	BUG_ON(test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag));
+ 	WARN_ON(io_end->handle);
+ 
+ 	for (bio = io_end->bio; bio; bio = next_bio) {
+@@ -183,7 +183,7 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
+ 	 * or stale data may be exposed.
+ 	 */
+ 	io_end->handle = NULL;  /* Following call will use up the handle */
+-	if (unlikely(io_end->flag & EXT4_IO_END_FAILED)) {
++	if (unlikely(test_bit(EXT4_IO_END_FAILED, &io_end->flag))) {
+ 		ret = -EIO;
+ 		if (handle)
+ 			jbd2_journal_free_reserved(handle);
+@@ -194,7 +194,7 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
+ 		ret = ext4_convert_unwritten_io_end_vec(handle, io_end);
+ 	}
+ 	if (ret < 0 && !ext4_emergency_state(sb) &&
+-	    io_end->flag & EXT4_IO_END_UNWRITTEN) {
++	    test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag)) {
+ 		ext4_msg(sb, KERN_EMERG,
+ 			 "failed to convert unwritten extents to written "
+ 			 "extents -- potential data loss!  "
+@@ -231,11 +231,11 @@ static void dump_completed_IO(struct inode *inode, struct list_head *head)
+ 
+ static bool ext4_io_end_defer_completion(ext4_io_end_t *io_end)
+ {
+-	if (io_end->flag & EXT4_IO_END_UNWRITTEN &&
++	if (test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag) &&
+ 	    !list_empty(&io_end->list_vec))
+ 		return true;
+ 	if (test_opt(io_end->inode->i_sb, DATA_ERR_ABORT) &&
+-	    io_end->flag & EXT4_IO_END_FAILED &&
++	    test_bit(EXT4_IO_END_FAILED, &io_end->flag) &&
+ 	    !ext4_emergency_state(io_end->inode->i_sb))
+ 		return true;
+ 	return false;
+@@ -250,8 +250,9 @@ static void ext4_add_complete_io(ext4_io_end_t *io_end)
+ 	unsigned long flags;
+ 
+ 	/* Only reserved conversions or pending IO errors will enter here. */
+-	WARN_ON(!(io_end->flag & EXT4_IO_END_DEFER_COMPLETION));
+-	WARN_ON(io_end->flag & EXT4_IO_END_UNWRITTEN &&
++	WARN_ON(!test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag) &&
++		!test_bit(EXT4_IO_END_FAILED, &io_end->flag));
++	WARN_ON(test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag) &&
+ 		!io_end->handle && sbi->s_journal);
+ 	WARN_ON(!io_end->bio);
+ 
+@@ -279,7 +280,8 @@ static int ext4_do_flush_completed_IO(struct inode *inode,
+ 
+ 	while (!list_empty(&unwritten)) {
+ 		io_end = list_entry(unwritten.next, ext4_io_end_t, list);
+-		BUG_ON(!(io_end->flag & EXT4_IO_END_DEFER_COMPLETION));
++		BUG_ON(!test_bit(EXT4_IO_END_UNWRITTEN, &io_end->flag) &&
++		       !test_bit(EXT4_IO_END_FAILED, &io_end->flag));
+ 		list_del_init(&io_end->list);
+ 
+ 		err = ext4_end_io_end(io_end);
+@@ -365,7 +367,7 @@ static void ext4_end_bio(struct bio *bio)
+ 			     bio->bi_status, inode->i_ino,
+ 			     (unsigned long long)
+ 			     bi_sector >> (inode->i_blkbits - 9));
+-		io_end->flag |= EXT4_IO_END_FAILED;
++		set_bit(EXT4_IO_END_FAILED, &io_end->flag);
+ 		mapping_set_error(inode->i_mapping,
+ 				blk_status_to_errno(bio->bi_status));
+ 	}
 -- 
 2.39.5
