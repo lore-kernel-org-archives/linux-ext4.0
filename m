@@ -1,48 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060315;
-	b=qdKyohVouMSidGff790K6nznrP5fFygI66dGHLI+KwNnl/52X0bkUHnjmK5zmJ5Lplln
-	 SQJ+nv17C3CCq/PWKN+0im6LDR5bcmlLdpyToAct5mfAFaiICKQUbcV3hsVl9If+cWaaW
-	 SjNhmqrFUDNQO15HFsD7FslpGIv0Nfeq6W6bHV/TrpBUtDuXiCmz6QRlS3Xh1hLfBQ/WN
-	 P6vtvc8T+J0Qg+DVrEV3doOnBciflEYSQeSyWxtl5KeTLagHS33cU2iymG8XHJ7afl137
-	 kk0sGjqOUmAX9MB9ud21JzPJITd6Vz6aKZKdW5rV5glmKriu8iNLGTKIJHmSk58b4Sg==
+	t=1796060327;
+	b=DOF1UPZw1REGZfY73YqqylPFScLxQ07PXBG7rLnMY64C5uPbtef5HA5piGOyETh0OUjF
+	 As88O4vnkycAGtjNWxq1tkERcq9ENNq6cVHEk5zKzQmYnFlAAHcCJiJQw9TXkv7/+Hkoc
+	 NnUANAUZXyRq4rNxBgApy7EcVl8GM+VsVd0/S8sizFA0t/VlOh8i3MD7NBFjOOXmxiSca
+	 kUrJKPlfIERNDhI2zmP2KSvZwBhfHFCXkJU1KWTZOEXjliaA4X2ZjRhLXwXPxo2XbGDqZ
+	 wZQuvrIQ4PqEf11/R0Wa8tz7S5wMW4ke/UWlYT4cKWJVEFi4Sbz3GWtugahGIia2yeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060315;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:In-Reply-To:
-	 X-Lms-Return-Path:Content-Type:X-Original-From:To:Cc:Date:From:
-	 References:Subject:Message-Id:Content-Transfer-Encoding;
-	bh=xDwrhlxRQDI6SgBjsb1XorLVUE2M7O7QxJD/C4bNjuA=;
-	b=ZZjesAxjv3jDfeZfEwD6Ogun/Px4LxaRHCG3y/5vSnURRZz5ftPXOHPxLZ0wbTNQDtkU
-	 GwaOIOTkd5xxtt4Eoq1Xwt15NdlmkL6dS69bH+SBxKXgyVpkWpz6A/6PAqhLliqWiODp1
-	 q9ijti2zDNWnqplD1K/0Bf4PPM3mEumCK+YhRQMMcleVadTX3sPDgDeM4l2Mp4GXiZ1nD
-	 Cn570rjQKEr6lOypTKXvWleuJAbpQuj0Y8+8a3JBeAKwea3zC8nVvKxgw7gS161qZ3s45
-	 dWwyNwwE7zmbwu+MojhHc5T+O2SJDjGwbNnLNH4nLCmlzxGtD24CrCpnfOno6ld17LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060327;
+	h=DMARC-Filter:DKIM-Signature:To:Mime-Version:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:X-Original-From:Message-Id:In-Reply-To:Cc:
+	 From:References:Content-Type:Subject:Date;
+	bh=ti9WJ84QEhviB9Y6jVUc1q4t+dj5HiAtqHDlHhe6opk=;
+	b=3gpPcIxBbYMker9FxLtACGHLm5tyELlXCULPSWnfRn1vxPKMSTJEIvIFMd43MGvzTcWO
+	 y9SVRhxrcJspuqF7qt3N8/djufwGVTvgAWH4fGU2HbQIcZSkZcdyuCAKbGi05N9rI9J72
+	 ETouNEdLtHHftuDBEVh9P9n7pKH/M/9xL30LV1BmZNLWs0cJXVAlKp5FEy0IWMRKGF2id
+	 OhaDSWqijugrE9NCvvHKLBcPWQDUPqGL1aIZCOgasVoYdMNhMuwb+jeNWqVFt5VxxUm89
+	 HbhwcnsWEEN58IfF5F4lT8XzrYda3RMRHTxKot3fRdvqJbYdo7mHWojEXEKEcIIrMJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NWgtK1yF;
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="C/A3aY3C";
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59698606A6B1
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 17:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59698606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A7F606A325
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 17:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A7F606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NWgtK1yF
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=C/A3aY3C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796060309; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796060322; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=xDwrhlxRQDI6SgBjsb1XorLVUE2M7O7QxJD/C4bNjuA=;
- b=NWgtK1yFs8qCjw1SduswuO2lU+u2A80k3exve/SaI7e/t65BG47S848Vwk0u0Ac6vSAKxG
- G380KNF3XHs6JgoycCrjHhxBzMGcc8Zbp0K4Yr3CBzz5JnM/qYZ4Lvzg5hpcqHl+oz5CaT
- 72xeeoGtGiVD3hCl+jI8A+oAFhxjNQ5e930k1n8ZRFOpFFVYlzkpXFJa3GEuogVASdeWYK
- BQUsXI924I5k5wl+CjG4nSH/cpgETfjOJKju51NOJZhDdMblgtbFK0KgsEhPuDp3h9XPzZ
- jJWhnXDNMcyDkYYrpCpwiQg6tGaRm522mJMYo3Q3cdJjvuYWneaw+cnD/7JcsA==
+ bh=ti9WJ84QEhviB9Y6jVUc1q4t+dj5HiAtqHDlHhe6opk=;
+ b=C/A3aY3CuLyL4ystfd9H/5gmQPMvZLAQP/EuV5CUMsxe8qR4gZe+FpekYpQRc0Urq24m0D
+ W814KfKtfEUSCPV3uZS20lAvuy19VnkuDMH1F4XXQPAiIA4VlBejiTqgeVkRMaT2uj1tDQ
+ iICA2pKiXOstDteDCGqh4x7txfKOEcyaYDnRdVp8ANTVVFCKtzte7ZhFnzLPYaWa/OWz+J
+ BGeyEXF8i3UfmtkpnLcyRl0uI/cWA+XeLvoO2tpB+pZvzkp+snLwI42oN6cN14q1ChcuWu
+ fuzmSL7RD7xqwlkXVjLe6RxkseQQ5ffLY0R8gMej9OhqNU/gxGSadVOgG3As4w==
+To: <linux-ext4@vger.kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -52,11 +53,11 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261201013742.1562967-1-maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b0db493+dcd253+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b0db4a0+8e170a+vger.kernel.org+maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
 X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-To: <linux-ext4@vger.kernel.org>
+Message-Id: <20261201013742.1562967-3-maxing.lan@bytedance.com>
+In-Reply-To: <20261201013742.1562967-1-maxing.lan@bytedance.com>
 Cc: "Theodore Ts'o" <tytso@mit.edu>, 
 	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
 	"Baokun Li" <libaokun@linux.alibaba.com>, 
@@ -65,204 +66,127 @@ Cc: "Theodore Ts'o" <tytso@mit.edu>,
 	"Zhang Yi" <yi.zhang@huawei.com>, 
 	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
 	"Xin Yin" <yinxin.x@bytedance.com>, <stable@vger.kernel.org>
-Date: Tue, 01 Dec 2026 01:37:43 +0800
 From: "Xing Ma" <maxing.lan@bytedance.com>
 References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
-Subject: [PATCH v2 1/3] jbd2, ext4: clear commit ongoing flags under s_fc_lock in ext4_fc_cleanup()
-Message-Id: <20261201013742.1562967-2-maxing.lan@bytedance.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH v2 2/3] ext4: do not skip fast commit for updates queued during ongoing commit
+Date: Tue, 01 Dec 2026 01:37:44 +0800
 
-In both __jbd2_fc_end_commit() and jbd2_journal_commit_transaction(),
-j_fc_cleanup_callback (ext4_fc_cleanup()) splices FC_Q_STAGING into
-FC_Q_MAIN and releases s_fc_lock BEFORE JBD2_FAST_COMMIT_ONGOING /
-JBD2_FULL_COMMIT_ONGOING is cleared under j_state_lock.
+When ext4_fc_commit() waits on an already-ongoing fast commit (T1) and
+jbd2_fc_begin_commit() returns -EALREADY, it currently skips restarting
+whenever sbi->s_fc_subtid has incremented past the value read at entry.
 
-If a concurrent writer calls ext4_fc_track_template() or
-__track_dentry_update() in that window, it still observes the ONGOING
-flag set and inserts its inode or dentry update onto FC_Q_STAGING after
-ext4_fc_cleanup() has already drained it.  That update then stays
-stranded on FC_Q_STAGING across the next fast commit, silently losing
-fsync()'d changes after a crash.
+However, once T1 sets JBD2_FAST_COMMIT_ONGOING, any concurrent update
+made by another thread (T2) is placed on FC_Q_STAGING or marked
+EXT4_STATE_FC_REQUEUE and will NOT be written by T1.  When T2 then
+calls fsync() while T1 is still running:
 
-Clear JBD2_FULL_COMMIT_ONGOING / JBD2_FAST_COMMIT_ONGOING under
-journal->j_state_lock inside ext4_fc_cleanup() while still holding
-s_fc_lock (the lock order s_fc_lock -> j_state_lock is safe because
-s_fc_lock is a mutex and j_state_lock is an rwlock).  In
-__jbd2_fc_end_commit(), set JBD2_FULL_COMMIT_ONGOING before invoking
-j_fc_cleanup_callback() on fallback so writers keep routing to
-FC_Q_STAGING without a gap.  In jbd2_journal_commit_transaction(),
-finish dropping commit_transaction before calling
-j_fc_cleanup_callback() and leave flag clearing to the callback when
-registered.  Also read j_flags under j_state_lock in
-ext4_fc_track_template() and __track_dentry_update() so queue selection
-synchronizes with the flag update.
+  1. T2 reads s_fc_subtid == N and waits in jbd2_fc_begin_commit().
+  2. T1 finishes committing its own earlier snapshot, increments
+     s_fc_subtid to N + 1, moves T2's updates from FC_Q_STAGING to
+     FC_Q_MAIN in ext4_fc_cleanup(), and wakes T2.
+  3. T2 sees s_fc_subtid (N + 1) > subtid (N), skips committing
+     (EXT4_FC_STATUS_SKIPPED), and returns 0 from fsync().
 
-Fixes: bdc8a53a6f2f ("ext4: fast commit may miss file actions")
+T2's fsync() thus returns success even though its updates are still
+uncommitted in memory, causing silent data loss or stale file size
+after a crash.  This is readily reproduced by concurrent fsx writers
+in xfstests generic/455 with -O fast_commit.
+
+Sample s_fc_subtid and JBD2_FAST_COMMIT_ONGOING under j_state_lock at
+entry to ext4_fc_commit().  If a fast commit is already ongoing,
+require target_subtid = s_fc_subtid + 2 (a subsequent fast commit
+started after the ongoing one finishes) or a full commit of commit_tid
+before skipping.  Increment s_fc_subtid in ext4_fc_cleanup() under the
+same write_lock(&journal->j_state_lock) that clears
+JBD2_FAST_COMMIT_ONGOING so readers never observe the incremented
+subtid while the old ongoing flag is still set.
+
+Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- fs/ext4/fast_commit.c | 34 ++++++++++++++++++++++++++++------
- fs/jbd2/commit.c      | 15 ++++++++++-----
- fs/jbd2/journal.c     | 17 +++++++++++------
- include/linux/jbd2.h  |  5 ++++-
- 4 files changed, 53 insertions(+), 18 deletions(-)
+ fs/ext4/ext4.h        |  1 +
+ fs/ext4/fast_commit.c | 28 +++++++++++++++++++++++-----
+ 2 files changed, 24 insertions(+), 5 deletions(-)
 
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a16..fb595277f2c1c 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -1860,6 +1860,7 @@ struct ext4_sb_info {
+ 
+ 	/* Ext4 fast commit sub transaction ID */
+ 	atomic_t s_fc_subtid;
++	bool s_fc_commit_succeeded;
+ 
+ 	/*
+ 	 * After commit starts, the main queue gets locked, and the further
 diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 9beb423b208f8..ecc5fee9f6b54 100644
+index ecc5fee9f6b54..f02dca2c9a3a1 100644
 --- a/fs/ext4/fast_commit.c
 +++ b/fs/ext4/fast_commit.c
-@@ -388,6 +388,17 @@ void ext4_fc_mark_ineligible(struct super_block *sb, int reason, handle_t *handl
-  *
-  * If enqueue is set, this function enqueues the inode in fast commit list.
-  */
-+static bool ext4_fc_commit_ongoing(journal_t *journal)
-+{
-+	bool ongoing;
-+
-+	read_lock(&journal->j_state_lock);
-+	ongoing = journal->j_flags &
-+		(JBD2_FULL_COMMIT_ONGOING | JBD2_FAST_COMMIT_ONGOING);
-+	read_unlock(&journal->j_state_lock);
-+	return ongoing;
-+}
-+
- static int ext4_fc_track_template(
- 	handle_t *handle, struct inode *inode,
- 	int (*__fc_track_fn)(handle_t *handle, struct inode *, void *, bool),
-@@ -418,10 +429,9 @@ static int ext4_fc_track_template(
- 	alloc_ctx = ext4_fc_lock(inode->i_sb);
- 	if (list_empty(&EXT4_I(inode)->i_fc_list))
- 		list_add_tail(&EXT4_I(inode)->i_fc_list,
--				(sbi->s_journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
--				 sbi->s_journal->j_flags & JBD2_FAST_COMMIT_ONGOING) ?
--				&sbi->s_fc_q[FC_Q_STAGING] :
--				&sbi->s_fc_q[FC_Q_MAIN]);
-+			      ext4_fc_commit_ongoing(sbi->s_journal) ?
-+			      &sbi->s_fc_q[FC_Q_STAGING] :
-+			      &sbi->s_fc_q[FC_Q_MAIN]);
- 	ext4_fc_unlock(inode->i_sb, alloc_ctx);
+@@ -1597,7 +1597,7 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+ 	struct super_block *sb = journal->j_private;
+ 	struct ext4_sb_info *sbi = EXT4_SB(sb);
+ 	int nblks = 0, ret, bsize = journal->j_blocksize;
+-	int subtid = atomic_read(&sbi->s_fc_subtid);
++	int target_subtid;
+ 	int status = EXT4_FC_STATUS_OK, fc_bufs_before = 0;
+ 	ktime_t start_time, commit_time;
+ 	int old_ioprio, journal_ioprio;
+@@ -1610,11 +1610,24 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+ 	start_time = ktime_get();
+ 	old_ioprio = get_current_ioprio();
  
- 	return ret;
-@@ -469,8 +479,7 @@ static int __track_dentry_update(handle_t *handle, struct inode *inode,
- 	INIT_LIST_HEAD(&node->fcd_dilist);
- 	INIT_LIST_HEAD(&node->fcd_list);
- 	alloc_ctx = ext4_fc_lock(sb);
--	if (sbi->s_journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
--		sbi->s_journal->j_flags & JBD2_FAST_COMMIT_ONGOING)
-+	if (ext4_fc_commit_ongoing(sbi->s_journal))
- 		list_add_tail(&node->fcd_list,
- 				&sbi->s_fc_dentry_q[FC_Q_STAGING]);
- 	else
-@@ -1770,6 +1779,19 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
- 
- 	if (full)
- 		sbi->s_fc_bytes = 0;
-+
 +	/*
-+	 * Clear the ongoing commit flag while still holding s_fc_lock so no
-+	 * concurrent tracking call can observe the flag set and land on
-+	 * FC_Q_STAGING after the splice above has already drained it.
++	 * If a fast commit is already ongoing when we enter ext4_fc_commit(),
++	 * updates made by this caller may have been queued on FC_Q_STAGING or
++	 * marked EXT4_STATE_FC_REQUEUE and will not be included in that
++	 * ongoing fast commit. Require a subsequent fast commit (or a full
++	 * commit of commit_tid) before skipping.
 +	 */
-+	write_lock(&journal->j_state_lock);
-+	if (full)
-+		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
-+	else
-+		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-+	write_unlock(&journal->j_state_lock);
++	read_lock(&journal->j_state_lock);
++	target_subtid = atomic_read(&sbi->s_fc_subtid) + 1;
++	if (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)
++		target_subtid++;
++	read_unlock(&journal->j_state_lock);
 +
- 	ext4_fc_unlock(sb, alloc_ctx);
- 	trace_ext4_fc_stats(sb);
- }
-diff --git a/fs/jbd2/commit.c b/fs/jbd2/commit.c
-index 00a5a6b369ed5..e2e67164e52e7 100644
---- a/fs/jbd2/commit.c
-+++ b/fs/jbd2/commit.c
-@@ -398,7 +398,7 @@ void jbd2_journal_commit_transaction(journal_t *journal)
- 	struct blk_plug plug;
- 	/* Tail of the journal */
- 	unsigned long first_block;
--	tid_t first_tid;
-+	tid_t first_tid, commit_tid;
- 	int update_tail;
- 	int csum_size = 0;
- 	LIST_HEAD(io_bufs);
-@@ -1152,16 +1152,17 @@ void jbd2_journal_commit_transaction(journal_t *journal)
- 
- 	if (journal->j_commit_callback)
- 		journal->j_commit_callback(journal, commit_transaction);
--	if (journal->j_fc_cleanup_callback)
--		journal->j_fc_cleanup_callback(journal, 1, commit_transaction->t_tid);
- 
- 	trace_jbd2_end_commit(journal, commit_transaction);
- 	jbd2_debug(1, "JBD2: commit %d complete, head %d\n",
- 		  journal->j_commit_sequence, journal->j_tail_sequence);
- 
-+	commit_tid = commit_transaction->t_tid;
- 	write_lock(&journal->j_state_lock);
--	journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
--	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-+	if (!journal->j_fc_cleanup_callback) {
-+		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
-+		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-+	}
- 	spin_lock(&journal->j_list_lock);
- 	commit_transaction->t_state = T_FINISHED;
- 	/* Check if the transaction can be dropped now that we are finished */
-@@ -1171,6 +1172,10 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ restart_fc:
+ 	ret = jbd2_fc_begin_commit(journal, commit_tid);
+ 	if (ret == -EALREADY) {
+ 		/* There was an ongoing commit, check if we need to restart */
+-		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
++		if ((int)(atomic_read(&sbi->s_fc_subtid) - target_subtid) < 0 &&
+ 		    tid_gt(commit_tid, journal->j_commit_sequence))
+ 			goto restart_fc;
+ 		ext4_fc_update_stats(sb, EXT4_FC_STATUS_SKIPPED, 0, 0,
+@@ -1663,7 +1676,7 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+ 		status = EXT4_FC_STATUS_FAILED;
+ 		goto fallback;
  	}
- 	spin_unlock(&journal->j_list_lock);
- 	write_unlock(&journal->j_state_lock);
-+
-+	if (journal->j_fc_cleanup_callback)
-+		journal->j_fc_cleanup_callback(journal, 1, commit_tid);
-+
- 	wake_up(&journal->j_wait_done_commit);
- 	wake_up(&journal->j_fc_wait);
- 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index eb8e944f1f9e6..c9f99a55839b7 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -754,13 +754,18 @@ EXPORT_SYMBOL(jbd2_fc_begin_commit);
-  */
- static int __jbd2_fc_end_commit(journal_t *journal, tid_t tid, bool fallback)
- {
--	if (journal->j_fc_cleanup_callback)
--		journal->j_fc_cleanup_callback(journal, 0, tid);
--	write_lock(&journal->j_state_lock);
--	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
--	if (fallback)
-+	if (fallback) {
-+		write_lock(&journal->j_state_lock);
- 		journal->j_flags |= JBD2_FULL_COMMIT_ONGOING;
--	write_unlock(&journal->j_state_lock);
-+		write_unlock(&journal->j_state_lock);
-+	}
-+	if (journal->j_fc_cleanup_callback) {
-+		journal->j_fc_cleanup_callback(journal, 0, tid);
-+	} else {
-+		write_lock(&journal->j_state_lock);
-+		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-+		write_unlock(&journal->j_state_lock);
-+	}
- 	wake_up(&journal->j_fc_wait);
- 	if (fallback)
- 		return jbd2_complete_transaction(journal, tid);
-diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
-index 69f12366a09a8..3fe1ade505dad 100644
---- a/include/linux/jbd2.h
-+++ b/include/linux/jbd2.h
-@@ -1287,7 +1287,10 @@ struct journal_s
- 	 * @j_fc_cleanup_callback:
- 	 *
- 	 * Clean-up after fast commit or full commit. JBD2 calls this function
--	 * after every commit operation.
-+	 * after every commit operation. When set, the callback is responsible
-+	 * for clearing JBD2_FULL_COMMIT_ONGOING (if @full is non-zero) or
-+	 * JBD2_FAST_COMMIT_ONGOING (if @full is zero) under @j_state_lock once
-+	 * queue cleanup and staging-queue splicing have completed.
+-	atomic_inc(&sbi->s_fc_subtid);
++	sbi->s_fc_commit_succeeded = true;
+ 	ret = jbd2_fc_end_commit(journal);
+ 	set_task_ioprio(current, old_ioprio);
+ 	/*
+@@ -1786,10 +1799,15 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
+ 	 * FC_Q_STAGING after the splice above has already drained it.
  	 */
- 	void (*j_fc_cleanup_callback)(struct journal_s *journal, int full, tid_t tid);
+ 	write_lock(&journal->j_state_lock);
+-	if (full)
++	if (full) {
+ 		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
+-	else
++	} else {
++		if (sbi->s_fc_commit_succeeded) {
++			sbi->s_fc_commit_succeeded = false;
++			atomic_inc(&sbi->s_fc_subtid);
++		}
+ 		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++	}
+ 	write_unlock(&journal->j_state_lock);
  
+ 	ext4_fc_unlock(sb, alloc_ctx);
 -- 
 2.39.5
