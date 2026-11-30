@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023915;
-	b=3wGYWD7E5MZJ36XaM9//dBxaUGw5Ao90ipskNxurszeVn/MEtXPyvt1UtdD3vXUP8Z3a
-	 /XZkwvMobDBd4H81kZzp67X77Pwd4QFWEsn+1gCSvxt6rwxxFeFH4xVtM9eSdKzMKe4zz
-	 VYPa6rghAyjMdP69S9g5hwA6cKfwrHCzkpOgxik5SX/wT623yQzMm/ye19Td98Zd5fVKf
-	 TLQ52zCTMt3PzRGKZtEJRQ0YXC4D4Nj3+z/mXSKo9ZkwUaJjw+kyq/MPu+u70P1bGOwyu
-	 /7p8t7AxsMi7bKmlyrONIWZgnDfHPMSHSHohSvWm50I+b+UuvnZmMWkOnGcAxoJHytw==
+	t=1796023923;
+	b=u02RmY2bmn5lt3uHpX8HB7k/C96OdNniKO99vlCZmR+xj6nEG6WQeKmVqmZI2xYY6WgW
+	 7ARa9EJRPHYy7SeiwqwAjZia6h1sYMG6GWvd+51OKmv8DP9OkkGO9zSdjd0as5tJtdmel
+	 iryZslgrcWydS/3UToKGWsJLUR6+SA0V5T3nlFEaiyeQVBWhQ+L0XD4bxcgQJ+l0klYQH
+	 DCH+UyIb81+YLT7BfNMcr0UKErVbvzcnElRB86Nxx8VTSednPZ7NKRr3hTAi3Hi4Hb6qi
+	 ArTDrhWSL5yHV0dchzWw8C+rZgsC8F1DASHc1pd4/FyOlQEPggltN13JytkrLU1jDEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023923;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=n1cbDpJjiLWecY/aCtCZx2dVKwVuT5mYck5z3Y50Qz0=;
-	b=dRcSIH/8n5GA2agqxSj5G2m7s0e7S03UXX+7UkKzM9kT5Rr6tnPhmDQ7y6hVXlhqdrPx
-	 OtQQoyXS/B5K6sT5i+Y5xBjaII7tngw0MNb/slNVzNHzgrmK7ii2QyHLpOkgFGzmBsBiY
-	 0HmJxxqdrdU+zMwcvzXacFy3CjmIzeY6E80XWpahOsp7lK2zlA763rVZoQGzAwub0aSVS
-	 T8jsm8iMm7S6zBncpL07hlZQVP9q8Z0UDYM8m46wSSQglNESl7ozL+Bklz64oty2nEDfq
-	 xr/6643O3iiuLcYOUrucPw9KL/Gn07khySzeiwrHO1YZ1zZ/SXlXXD0DcgynuVz/uNA==
+	bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
+	b=E3D4GByvQ4g6uidJXiQsRloJtbxzwuqaeRHk1P3IZTWEPRnB90N6WlYW/kUpfXMWzn5N
+	 lLuDNW/YviBmCZimIzqCni6W+Fx5Wvy/vDLoPNI/1myJKvHTUo76ib6tHGDurBLW5XaNF
+	 QabQEQf1osYr1nt5bFKXib2O4DZ1nFXVal5TYGjKTBo6wKUeX7HQw+hO3Uv0Pw1+rZNuy
+	 UoBtIytPifiGa3I4FZ5JvckX8LYEmYe74lW0k/924/4dGPL9BGAyk5qyvDsm3+16qT7Ft
+	 r8Vi7WIk6hDu60GHrMMMqZ4EC7Hqv9p9DQAWKiSvjfuDJu79IRPML+tQk0vM0WCv+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=hP+aDAm6;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="R/odL21R";
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E10606A31C
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 07:31:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E10606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D35606A31C
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 07:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D35606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=hP+aDAm6
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f01f296937so74605335ad.3
-        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 23:31:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=R/odL21R
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so2125013a91.1
+        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 23:32:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796023914; x=1796628714; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796023922; x=1796628722; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n1cbDpJjiLWecY/aCtCZx2dVKwVuT5mYck5z3Y50Qz0=;
-        b=hP+aDAm6PbnPxlv2+FcMyezNzHIALTFYu5N6OytS+r40ZDm96IK/VhNozscB4reyUE
-         sbxXMgqr/DiGYuj0j7NQL13ap1Iw4lWE6W9xpd7EVThZzJQCMjxn333nahKYwPm6TmMM
-         e1IgHN5e/FyQRJ9lv/7YY8Z6n/jxS2aQ6BLvof79T2jVQGzk/2q7xt23C4jlGN8cMht8
-         2/TpUWgs1p/fZuvEVKEnxGrq0Q70TqfIRp3xoDXnplTC0XfBa7uWbSDDeqtAIq2UIsuC
-         QgrpGOZ9wOdjbVxEczOvI83HFpO1WOCPS1njD1k2PY70p0RaRx22M3nXKpqiTd0ckxAK
-         FfaA==
+        bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
+        b=R/odL21R/JZ/11jdxiitPpoKat1sK0eFWJ5B4eC+c1zNKOEIo9oov4mfpQk/uKR9KE
+         gX46TZAK1hmynsVrKSBpyTDZiIO60DkPLc1bhOfLKqPvw4GgpE2SyXphwDP26+0v2E4u
+         +ehzknNCzilgRHwP9LQBRMIoMVKDZp/xB5Se9DQMKZJVd84HWKVuACTnAetTv/Q+YN7t
+         9L5Fcg0oe5ZrxCZDYgv/L9vZpLePUXYpFDKALUNBfzQDbs8FToebjYdjpg0LbHieRVLQ
+         0KJEUdmNH729YrYpx+jWWxN+7VJqUmdvqEGVvRbHhMVY22Q029Q4EPu4TBYHtSuSwn03
+         RlTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796023914; x=1796628714;
+        d=1e100.net; s=20260707; t=1796023922; x=1796628722;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n1cbDpJjiLWecY/aCtCZx2dVKwVuT5mYck5z3Y50Qz0=;
-        b=Ogq2ZDt4IngAu2BS2qRcpTApqh8XhZcg7Gzo4Z6alcFbuO5NtXqrUUW5hFvctvJFgJ
-         NY5Huxnzm3aL0VmPAHJ9pCA1mBSBDyFhlAKlgepPsRLsPiHP9ry5dmKBba3OmyLg/H9I
-         xJ7nSk4NNHYcP40lGlPC6FCpwTNAc6bYV6Nos7TZvZTq5QpVXxbWJE+UUj7ySi95okR1
-         mAh19C+lXtg24WPWBA5f4vCUPVbP9LuHsGIcNflydvTUZoaIQl1kHqN8sEIiVfEMhYVs
-         UU+FBphJSs7mMSH68cJVYer+3Z1qcO1C4Pqhckxa/MQG1YJR3PE3pwrFZRid1m4QuIth
-         DTlQ==
-X-Gm-Message-State: APuU4Z+hcrP2fdB6N5wxfIsTbeTI8RRLr/BETHAVkaakgxSJGd0opXtb
-	zBuPKejaCkbXE3hU5L1xYeiD5PsrkD1OQm0Cm7RToTaeJ5w4VBetSO0J2EPsou+l52en7Kl8GdP
-	R9knDpRU=
-X-Gm-Gg: AZFdTZdFuvcCv4GKIlNCgwk5JpDPSKzHLqKJLrnQAsakI6lCGREk+zZNNUm93oPeAZX
-	G0Rk82RDza7nscnPTMEDmWiPo+MLPHLHkWyrFu+mm/JJm/VwyQqoyiinrwqWrEWTm8MCdaQtuQ5
-	EQLVOyKKwWCuGX30JqwojtPlalJ57K/B13iJTI7oy/Iy82DfWtPU9T2qRkXLi2IbeTVayp30bQ6
-	EqhaeooSLxPo7F3UtedaloyHwVRys+afgga18o35FwmxjGMOJ5uoaGbr092gV1OJ2CdilTljxsc
-	VFOxWGx1o2Bo9qWLk/5/acnzccpG+tWPdSjCVw6buQolgwZdoL+nGmJpBahGDsRhlzp1yqDrtHJ
-	Qe81zhAG+/3gXsSd4kxz164mbom6+DJ241P8cEhZw+MnNciBrdikJ7jlF6YU56ZCfOMtlMJabCA
-	yP0+MnK74Ox1Jy9hWU1i5JUfUDogcoQdun5BKVK9MHjgIbAJXcLNPefCqmycQt9HmIpVrt48/n9
-	yMKwC//R7u/gQB/NZP+VH63j1nRltcGyuBhCMCmxY4tgZ9uQd0bagQBRJAiw5mtpBOZAjKXhI7n
-	ihl+xAzVRXClv1BuOuMmaHT7lTeTvo4i8Q==
-X-Received: by 2002:a17:902:f684:b0:2f0:56b8:e75f with SMTP id d9443c01a7336-2f056b8ea97mr317880555ad.29.1796023913910;
-        Sun, 29 Nov 2026 23:31:53 -0800 (PST)
-Received: from localhost ([116.132.239.72])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2ad2sm161040545ad.16.2026.11.29.23.31.52
+        bh=BEyUT/qQ84EmpaQCbDl4Z7y4fcYVwhI2eVU4Zwwa7I0=;
+        b=h2zmISlkFxxdIAWhprbmmo/B9IWFU8JywRMWRQg699Sv6JWCsnFq4dRwbtJxAqObf8
+         qOBL32nDcO9F8NVD3Ct2VcQmZ+vJ0IoxXf5q0Bn3UDedbqxZpFWMI/ZhSCDW3sAM1y6q
+         THtTZ0HlkSqfKLy3s5tEkoUGX+MVipoCEAGxXHla8T1DD1FuToYGiCF3TUs8c00Wtiih
+         ecjFzsEmU1WX4gVT4OFBRXuLzT7UIeDQA6884ULveuPs1JfFnMy08WpF4VC/GJ/maG64
+         lXzhmUJIVKwg/GofBrWGFn81m90WP/F1cK/ZclNCHsRIwbw/w15Q7GXMpdZxpBvetdcx
+         frUA==
+X-Gm-Message-State: APuU4Z9GZLB2ZjyzVDLdPFR137sIIt0gSUYFArW6wbg3tLzBx0Y5T1uH
+	rodh+wSj/6czjsZez2XIg6TemRBBW07aC7fMeL7dn7VvLiBqt70pu8SunPOvjNPGRx1Ea43z0dV
+	YeH/F2xY=
+X-Gm-Gg: AZFdTZeJdqCcSNX3wDMcvW9UUEOEfRMliJJ7+/sG1w9yfJNyE304ozTYKW70tDBXZQ9
+	wtctFxLHaan92pSJ5Dhc8NuGcvF8XnhpssWoals4Lk6GLrEvEJUzl+WqYIsiDfEfCEAF/OiQc/I
+	Vcs34TndQMdC0MM8D4Z01SQeBwUHE2/Yz5VgBTeWqd14vl4dCLwHtyfjyLw4RZeJAk4yOLul2f9
+	HFuwUshWEX0EsdSDN4LBlkKpRsgEfo+jC6E1Axfxqz3aUjyzWqY1BUkFOocPt2dP7m9hSzkiwEA
+	PbHl5vhLKM01TclzJHVAgG3DATZlaHYfZksugXatQerQ7YJ9YrXnovRdyBESbtUqsXi5QTQ+O+y
+	6XTb/okPyq4Qh41vgYBg6J466oMfoehHEhyVLA8cIWVp7hiQf2kR90WPZqkqFyOxsOppVdPdkw8
+	h0DRBF7zIiRfs+jun4AYdeoAectJoIdZuvNGCrNXtSMgjL+lMcYV9l5l7Pj8KQrqyo63WGYFDP6
+	dtIP4/shga16O5sk8ox440sADUch9VpuhlB5iRqriGo32a47CxMmnyGVd/h9kFVfxBr1IKz6n8s
+	i8Iax0a8kIFRFzPlK5Nd1F7mHa1l1SYewX0=
+X-Received: by 2002:a17:90b:2cce:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b41cb45900mr28938347a91.61.1796023922361;
+        Sun, 29 Nov 2026 23:32:02 -0800 (PST)
+Received: from localhost ([116.132.239.202])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7627591a91.14.2026.11.29.23.32.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:31:53 -0800 (PST)
+        Sun, 29 Nov 2026 23:32:01 -0800 (PST)
 From: Julian Sun <sunjunchao@bytedance.com>
 To: linux-ext4@vger.kernel.org
 Cc: yi.zhang@huawei.com,
@@ -87,9 +87,9 @@ Cc: yi.zhang@huawei.com,
 	libaokun@linux.alibaba.com,
 	ojaswin@linux.ibm.com,
 	riteshh@linux.ibm.com
-Subject: [PATCH v4 1/3] ext4: fix a race between partial writeback and truncation
-Date: Mon, 30 Nov 2026 15:31:37 +0800
-Message-Id: <20261130073139.4183184-2-sunjunchao@bytedance.com>
+Subject: [PATCH v4 2/3] ext4: submit mapped buffers after fatal mapping errors
+Date: Mon, 30 Nov 2026 15:31:38 +0800
+Message-Id: <20261130073139.4183184-3-sunjunchao@bytedance.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261130073139.4183184-1-sunjunchao@bytedance.com>
 References: <20261130073139.4183184-1-sunjunchao@bytedance.com>
@@ -104,195 +104,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After a retryable mapping error, mpage_submit_partial_folio() submits the
-mapped buffers, advances start_pos into the folio and unlocks it.
-mpage_release_unused_pages() subsequently looks up the remaining range
-and skips the partial folio by comparing its position with start_pos.
+When the block size is smaller than the folio size, mapping an earlier
+extent in a folio can succeed before mapping a later extent fails.
+mpage_map_and_submit_extent() submits the mapped buffers after retryable
+mapping errors, but discards them along with the rest of the folio after
+fatal errors. Mapped buffers are also left unsubmitted if allocating an
+io_end_vec for a later extent fails.
 
-Once unlocked, the folio can be truncated and replaced by smaller folios.
-A replacement at or beyond start_pos passes the position check even
-though writeback does not own its lock. Cleanup can then hit the locked
-folio assertion or unlock a folio held by another task.
+Besides losing dirty data that could still be submitted, this can expose
+stale data with dioread_nolock: the mapped ranges remain in io_end's
+unwritten conversion list and can be converted without their data having
+been submitted.
 
-The race was reproduced reliably using local code instrumentation to
-widen the race window, triggering BUG_ON(!folio_test_locked(folio)) in
-mpage_release_unused_pages().
-The issue could no longer be reproduced after applying this patch.
+A failure to map a later extent does not invalidate the mappings already
+established for earlier buffers. Submit those buffers after a fatal
+mapping error when the filesystem is not in an emergency state. Also
+submit them if allocating an io_end_vec for a later extent fails.
 
-On this retryable error path, cleanup only needs to unlock unused folios.
-The partial folio has already been unlocked. Its buffers still needing
-mapping remain dirty, and ext4_bio_write_folio() redirties the folio for a
-later writeback attempt. The existing code therefore intends to leave
-it alone. Any new folios inserted into the same range were not locked by
-this writeback operation and must also be excluded. The following unused
-folios still need their locks released.
+Buffers still needing mapping remain dirty for a later writeback attempt.
+Preserve their extent status entries and delayed allocation reservations,
+and invalidate only the unused folios after the partially submitted folio
+on fatal errors. If a later attempt encounters a fatal mapping error
+before making progress, the existing invalidation path can discard the
+folio.
 
-Record the end of the partially submitted folio before unlocking it,
-and start cleanup at that offset.
-
-Fixes: ded2d726a304 ("ext4: fix stale data if it bail out of the extents mapping loop")
+Suggested-by: Zhang Yi <yi.zhang@huaweicloud.com>
+Fixes: c8cc88163f40 ("ext4: Add support for blocksize < pagesize in dioread_nolock")
 Cc: stable@vger.kernel.org
 Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 ---
- fs/ext4/inode.c |   50 +++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 37 insertions(+), 13 deletions(-)
+ fs/ext4/inode.c |   43 ++++++++++++++++++++++++-------------------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e3129353d4ed..407a60ac6b85 100644
+index 407a60ac6b85..ee51b12e31af 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -1824,23 +1824,34 @@
- 	unsigned int journalled_more_data:1;
- };
+@@ -2607,6 +2607,7 @@
+ 	int progress = 0;
+ 	ext4_io_end_t *io_end = mpd->io_submit.io_end;
+ 	struct ext4_io_end_vec *io_end_vec;
++	bool fatal = false;
  
- static void mpage_release_unused_pages(struct mpage_da_data *mpd,
--				       bool invalidate)
-+				       bool invalidate,
-+				       loff_t partial_folio_end)
- {
- 	unsigned nr, i;
- 	pgoff_t index, end;
- 	struct folio_batch fbatch;
- 	struct inode *inode = mpd->inode;
- 	struct address_space *mapping = inode->i_mapping;
-+	/*
-+	 * Cleanup can race with truncation after mpage_submit_partial_folio()
-+	 * unlocks the folio. Skip its entire range to avoid touching replacement
-+	 * folios whose locks we do not own.
-+	 */
-+	loff_t release_start = max(mpd->start_pos, partial_folio_end);
+ 	io_end_vec = ext4_alloc_io_end_vec(io_end);
+ 	if (IS_ERR(io_end_vec))
+@@ -2617,8 +2618,10 @@
+ 		if (err < 0) {
+ 			struct super_block *sb = inode->i_sb;
  
- 	/* This is necessary when next_pos == 0. */
- 	if (mpd->start_pos >= mpd->next_pos)
- 		return;
- 
-+	/* A partially submitted folio may need another writeback pass. */
- 	mpd->scanned_until_end = 0;
-+	if (release_start >= mpd->next_pos)
-+		return;
-+
- 	if (invalidate) {
- 		ext4_lblk_t start, last;
--		start = EXT4_B_TO_LBLK(inode, mpd->start_pos);
-+		start = EXT4_B_TO_LBLK(inode, release_start);
- 		last = mpd->next_pos >> inode->i_blkbits;
- 
- 		/*
-@@ -1853,7 +1864,7 @@
- 	}
- 
- 	folio_batch_init(&fbatch);
--	index = mpd->start_pos >> PAGE_SHIFT;
-+	index = release_start >> PAGE_SHIFT;
- 	end = mpd->next_pos >> PAGE_SHIFT;
- 	while (index < end) {
- 		nr = filemap_get_folios(mapping, &index, end - 1, &fbatch);
-@@ -1862,7 +1873,7 @@
- 		for (i = 0; i < nr; i++) {
- 			struct folio *folio = fbatch.folios[i];
- 
--			if (folio_pos(folio) < mpd->start_pos)
-+			if (folio_pos(folio) < release_start)
- 				continue;
- 			if (folio_next_index(folio) > end)
- 				continue;
-@@ -2523,7 +2534,8 @@
-  * This is used to submit mapped buffers in a single folio that is not fully
-  * mapped for various reasons, such as insufficient space or journal credits.
-  */
--static int mpage_submit_partial_folio(struct mpage_da_data *mpd)
-+static int mpage_submit_partial_folio(struct mpage_da_data *mpd,
-+				      loff_t *partial_folio_end)
- {
- 	struct inode *inode = mpd->inode;
- 	struct folio *folio;
-@@ -2544,13 +2556,17 @@
- 
- 	mpage_submit_folio(mpd, folio);
- 	/*
--	 * Update start_pos to prevent this folio from being released in
--	 * mpage_release_unused_pages(), it will be reset to the aligned folio
--	 * pos when this folio is written again in the next round. Additionally,
-+	 * Update start_pos to the mapped boundary. It will be reset to the aligned
-+	 * folio pos when this folio is written again in the next round. Additionally,
- 	 * do not update wbc->nr_to_write here, as it will be updated once the
- 	 * entire folio has finished processing.
-+	 *
-+	 * Once unlocked, the folio can be removed from the page cache and
-+	 * replaced. Record partial_folio_end before unlocking it so that
-+	 * mpage_release_unused_pages() skips its entire range.
- 	 */
- 	mpd->start_pos = pos;
-+	*partial_folio_end = folio_next_pos(folio);
- 	folio_unlock(folio);
- 	folio_put(folio);
- 	return 0;
-@@ -2565,6 +2581,9 @@
-  * @give_up_on_write - we set this to true iff there is a fatal error and there
-  *                     is no hope of writing the data. The caller should discard
-  *                     dirty pages to avoid infinite loops.
-+ * @partial_folio_end - byte offset just past the submitted partial folio.
-+ *                      The caller must initialize it to zero; it remains zero
-+ *                      if no partial folio is submitted.
-  *
-  * The function maps extent starting at mpd->lblk of length mpd->len. If it is
-  * delayed, blocks are allocated, if it is unwritten, we may need to convert
-@@ -2578,7 +2597,8 @@
-  */
- static int mpage_map_and_submit_extent(handle_t *handle,
- 				       struct mpage_da_data *mpd,
--				       bool *give_up_on_write)
-+				       bool *give_up_on_write,
-+				       loff_t *partial_folio_end)
- {
- 	struct inode *inode = mpd->inode;
- 	struct ext4_map_blocks *map = &mpd->map;
-@@ -2612,7 +2632,8 @@
- 				 * corresponding data to prevent stale data.
- 				 */
- 				if (progress) {
--					if (mpage_submit_partial_folio(mpd))
-+					if (mpage_submit_partial_folio(mpd,
-+								       partial_folio_end))
- 						goto invalidate_dirty_pages;
- 					goto update_disksize;
- 				}
-@@ -3017,7 +3038,7 @@
- 	}
- 	ret = mpage_prepare_extent_to_map(mpd);
- 	/* Unlock pages we didn't use */
--	mpage_release_unused_pages(mpd, false);
-+	mpage_release_unused_pages(mpd, false, 0);
- 	/* Submit prepared bio */
- 	ext4_io_submit(&mpd->io_submit);
- 	ext4_put_io_end_defer(mpd->io_submit.io_end);
-@@ -3026,6 +3047,8 @@
- 		goto unplug;
- 
- 	while (!mpd->scanned_until_end && wbc->nr_to_write > 0) {
-+		loff_t partial_folio_end = 0;
-+
- 		/* For each extent of pages we use new io_end */
- 		mpd->io_submit.io_end = ext4_init_io_end(inode, GFP_KERNEL);
- 		if (!mpd->io_submit.io_end) {
-@@ -3070,7 +3093,7 @@
- 		ret = mpage_prepare_extent_to_map(mpd);
- 		if (!ret && mpd->map.m_len)
- 			ret = mpage_map_and_submit_extent(handle, mpd,
--					&give_up_on_write);
-+					&give_up_on_write, &partial_folio_end);
- 		/*
- 		 * Caution: If the handle is synchronous,
- 		 * ext4_journal_stop() can wait for transaction commit
-@@ -3087,7 +3110,8 @@
- 			mpd->do_map = 0;
+-			if (ext4_emergency_state(sb))
+-				goto invalidate_dirty_pages;
++			if (ext4_emergency_state(sb)) {
++				*give_up_on_write = true;
++				return err;
++			}
+ 			/*
+ 			 * Let the uper layers retry transient errors.
+ 			 * In the case of ENOSPC, if ext4_count_free_blocks()
+@@ -2626,18 +2629,7 @@
+ 			 */
+ 			if ((err == -ENOMEM) || (err == -EAGAIN) ||
+ 			    (err == -ENOSPC && ext4_count_free_clusters(sb))) {
+-				/*
+-				 * We may have already allocated extents for
+-				 * some bhs inside the folio, issue the
+-				 * corresponding data to prevent stale data.
+-				 */
+-				if (progress) {
+-					if (mpage_submit_partial_folio(mpd,
+-								       partial_folio_end))
+-						goto invalidate_dirty_pages;
+-					goto update_disksize;
+-				}
+-				return err;
++				break;
+ 			}
+ 			ext4_msg(sb, KERN_CRIT,
+ 				 "Delayed block allocation failed for "
+@@ -2651,9 +2643,8 @@
+ 				 "be lost\n");
+ 			if (err == -ENOSPC)
+ 				ext4_print_free_blocks(inode);
+-		invalidate_dirty_pages:
+-			*give_up_on_write = true;
+-			return err;
++			fatal = true;
++			break;
  		}
- 		/* Unlock pages we didn't use */
--		mpage_release_unused_pages(mpd, give_up_on_write);
-+		mpage_release_unused_pages(mpd, give_up_on_write,
-+					   partial_folio_end);
- 		/* Submit prepared bio */
- 		ext4_io_submit(&mpd->io_submit);
+ 		progress = 1;
+ 		/*
+@@ -2662,10 +2653,24 @@
+ 		 */
+ 		err = mpage_map_and_submit_buffers(mpd);
+ 		if (err < 0)
+-			goto update_disksize;
++			break;
+ 	} while (map->m_len);
  
+-update_disksize:
++	if (err < 0) {
++		/*
++		 * We may have already allocated extents for some bhs inside
++		 * the folio, issue the corresponding data to prevent stale
++		 * data.
++		 */
++		if (progress && mpage_submit_partial_folio(mpd, partial_folio_end))
++			fatal = true;
++
++		if (fatal)
++			*give_up_on_write = true;
++		if (!progress)
++			return err;
++	}
++
+ 	/*
+ 	 * Update on-disk size after IO is submitted.  Races with
+ 	 * truncate are avoided by checking i_size under i_data_sem.
 -- 
 2.39.5
