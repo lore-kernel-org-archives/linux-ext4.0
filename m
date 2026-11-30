@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036667;
-	b=P3czo8QWuu3oxN8C/5AXfML7dEzSMG1+FuOun2IRlLrFy9nkWEL/OBSOab7r2RG5jpBI
-	 e4FhVuqFofaW+7+LmbJlEw1FVszBGjBFZwb6jKNpNZsGuRnQIN+6Ro0zX33jTEEocgAlZ
-	 KLuOdvgSBNXsAcU+khtg8AQQd9znDaKD05ABF+p7TF6dhuubwS70z7Z+vfiPBr5wLQfcy
-	 PK2KyYRPZBANaYO+AS/n/TL2wgzxTsEEOHqCgnugnCJ7wCpAHY/lL6OjCeAFwelXTf34b
-	 HH5A5sDXADADSns89AdF4QRZmLZRw2scfrDKz5Wa8moQIa5KV9LLEFt40JUgi/qteEw==
+	t=1796036743;
+	b=JcsRM71Q6Fv3wJWSbgTZPBnYhZul5++0XdOZgogovfgplvd2dHUoIoNo49uXFmvu8x4k
+	 keIbkUs+pBky+L2JpQ9jaGJleSzPeRo0rD3J7lCnC5kW2N9J37/JLTXtviNqIEjvaqtC2
+	 pELm5abQsHmPCK+ALLPGk+ExPjVd1duTCVaqFv/eAniawC6iZoaYvVvR5cLAXNU6Gsibj
+	 7jphlmVSATE9Bypkc+YHdXpXLoL22de7mmOPkd6t6ARu2p0dyNMcoUY9NR4RO0UNtcbPW
+	 MEQ7XjRulwUE/LbWb9XTtvMYI/shCMygK5EeVPKRuFh9Dt2k1HkADkQrCcBWjB8eFXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036667;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OVI4wo6uiU1e9k7yv854VHmCyLx/fETT6qttJg4Mzf0=;
-	b=MQ5ZoIlrA7IMlyWuOQIl4Up5M3TGOwDPDgBOrjvISF4dx4vLeWsDj1Bw8eF5aqsqPyxE
-	 tvbq5wYqs22VB4ho8bj61UWdEJW3jCUnQ3uYW1mDu13Ji3Q/GUuSWU95YcwfDmOyTwDZ1
-	 +zq6ILIvLseeW/AqpjWpJ85/P+k3p2rYB4ODIPXiQCm0WeP5s344Vmd/nXhB7JQDRPqSx
-	 NMrAsMHWx5fCfo9DrmglnNb1d0fsrEw3xz3IGgUIQBZLD+pVFMohA8dFmNEBoAbvusOAi
-	 7dpWtPnQoyEYGvhbbvRe71DOzfYvcqgWrSasuFWXAHljJjRzXp3qOI5dQdkfKbRTCuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036743;
+	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
+	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xUHE0rzAGG0i3BCLH7uYE/X5xCSKhC3s5LdrQ6+dySc=;
+	b=sInbuzbPgBrs4YW++iyqrvI8wV40qdAHKairZ5DiXjTSmXWs4gFoOXB4qBOpfBar9B7U
+	 CapLFgLa3B5HezfRdNYtdFOFS+ASKlhyK4wcQV1WXe6VVf+pfzN7t1xDJgFKclH8MUigQ
+	 i3AoLPOb0qZqX7vk77IfopVdHp1spAIctAkLuVL1rwNde6ikcwKoR5j0DEvc+D2WK3jiS
+	 nOf3kspExLV3L5/eYJEFXypAeMxDN3WxMVzDoqnctacHK9SwXPRCfXdVCP3oakTnbNYS4
+	 zBK9icIq01fQ+gBZPvLgwGH+UYgYI+7k2+wdMOvAZQ++3FKYeB+jitvlhbsKtIlJEdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvePQSEw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sina.com;
+	spf=pass smtp.mailfrom=sina.com;
+	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=z3rPdU60;
+	arc=none smtp.remote-ip=61.135.153.163
+Received: from smtp153-163.sina.com.cn (smtp153-163.sina.com.cn [61.135.153.163])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67417606A329;
-	Mon, 30 Nov 2026 11:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A855606A325
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 11:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A855606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvePQSEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A3A1F00934;
-	Mon, 30 Nov 2026 11:04:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036667;
-	bh=OVI4wo6uiU1e9k7yv854VHmCyLx/fETT6qttJg4Mzf0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EvePQSEwdEGLSvFK5JFmD9J3us5FJ2nnuPM3DkvsIsylMXBQGPM8NgvdX6QSDq+XP
-	 zTWPpOdsUfVIlEgz0dcz/f5FBIjxlFAEDHSQcPgxvHyFZQ/wR8QiUAN1g6lq7HC/vm
-	 ut2oXuwNADKIXP+Z41pyrswg2V9NLt2fBSNY4CecDpytzZzrS40LDM/k05z8suEmzX
-	 8xle34R8uyOrmODpJZNf+mlCN80cY67OxqTfB8447A1Gcs5HdwFs5OlEsslmi7oJO7
-	 2AoDTrpo/tq40jTkjy2Y0ng3XEXIdFD0pR8X7nCILs6VvmLokexzpyZJXLqoenp+Ov
-	 isp3ftbt7glyg==
-From: Anand Jain <asj@kernel.org>
-To: fstests@vger.kernel.org
-Cc: zlang@kernel.org,
-	linux-btrfs@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=z3rPdU60
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1796036739;
+	bh=xUHE0rzAGG0i3BCLH7uYE/X5xCSKhC3s5LdrQ6+dySc=;
+	h=From:Subject:Date:Message-ID;
+	b=z3rPdU60bBiMM7zR39Tc9U3YHcAJYTEjFFPUF9Yzv74z0xCBSTG1imHwFLqzGWBp9
+	 3f4xlWkMaBY7Bpyn7z7QPPGCZVJzqShaJGb95+WtoW5oIFkMiB5UjYXXNhw07d0Dxy
+	 KwHOIrRY7Jc1uP9PF9L2gJk8l5PZjGOmorxKiiv0=
+X-SMAIL-HELO: lxu-pcd
+Received: from unknown (HELO lxu-pcd)([111.198.225.163])
+	by sina.com (10.54.253.32) with ESMTP
+	id 6B0D587600005E89; Mon, 30 Nov 2026 19:05:29 +0800 (CST)
+X-Sender: eadavis@sina.com
+X-Auth-ID: eadavis@sina.com
+Authentication-Results: sina.com;
+	 spf=none smtp.mailfrom=eadavis@sina.com;
+	 dkim=none header.i=none;
+	 dmarc=none action=none header.from=eadavis@sina.com
+X-SMAIL-MID: 5159164456697
+X-SMAIL-UIID: 15B987859FF24BD8847380E0A377E838-20261130-190529-1
+From: Edward Adam Davis <eadavis@sina.com>
+To: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Cc: djwong@kernel.org,
+	jack@suse.cz,
+	krisman@kernel.org,
 	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net
-Subject: [PATCH v2 20/20] fstests: verify f_fsid for cloned filesystems
-Date: Mon, 30 Nov 2026 19:03:22 +0800
-Message-ID: <20261130-f_fsid-v2-20-c11fd1a5eaeb@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	tytso@mit.edu
+Subject: [PATCH] ext4: Add validity checks for the casefold feature
+Date: Mon, 30 Nov 2026 19:05:26 +0800
+Message-ID: <20261130110526.116017-1-eadavis@sina.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
+References: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -62,120 +75,45 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Verify that the cloned filesystem provides an f_fsid that is persistent
-across mount cycles, yet unique from the original filesystem's f_fsid.
+The EXT4_FEATURE_INCOMPAT_CASEFOLD feature is not enabled during the file
+system mount process; consequently, s_encoding is not loaded into the
+superblock. When the EXT4_FEATURE_INCOMPAT_CASEFOLD feature is enabled via
+EXT4_IOC_SET_TUNE_SB_PARAM, sb->s_encoding is not initialized.
+After the EXT4_CASEFOLD_FL flag is set on a dir via ext4_ioctl_setflags(),
+the lookup operation performed on that directory triggers a call to the
+ext4_fname_setup_ci_filename() function. This function passes the NULL
+value of dir->i_sb->s_encoding to utf8_casefold(), which subsequently leads
+to a null-ptr-deref of um->tables within utf8nlookup().
 
-Signed-off-by: Anand Jain <asj@kernel.org>
+Added validity checks related to casefold feature to prevent referencing
+an uninitialized encoding.
+
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
+Signed-off-by: Edward Adam Davis <eadavis@sina.com>
 ---
- tests/generic/908     | 88 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/908.out |  2 ++
- 2 files changed, 90 insertions(+)
+ fs/ext4/ioctl.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/tests/generic/908 b/tests/generic/908
-new file mode 100644
-index 000000000000..ae30c0c263e4
---- /dev/null
-+++ b/tests/generic/908
-@@ -0,0 +1,88 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
-+#
-+# FS QA Test No. 908
-+# Check that the cloned filesystem provides an f_fsid that is persistent
-+# across mount cycles if the block device maj:min remains unchanged.
-+#
-+# Currently, there are three different approaches for deriving statfs f_fsid:
-+#   - XFS and F2FS: f_fsid is a hash of the uuid and dev_t.
-+#   - Ext4: f_fsid is a hash of the uuid only.
-+#   - Btrfs: f_fsid is a hash of the uuid for the original filesystem,
-+#            and a hash of the uuid and dev_t for cloned filesystems.
-+#            Mount order determines which is identified as the original
-+#            versus the cloned filesystem.
-+#
-+# For Btrfs and Ext4, use external tools to update the uuid
-+# and ensure a unique/consistent f_fsid for cloned filesystems.
-+
-+. ./common/preamble
-+
-+_begin_fstest auto quick mount tempfsid
-+
-+_require_test
-+_require_loop
-+
-+_fixed_by_fs_commit btrfs df84f6c77377 \
-+        "btrfs: use on-disk uuid for s_uuid in temp_fsid mounts"
-+_fixed_by_fs_commit btrfs c2a74ed0494c \
-+        "btrfs: derive f_fsid from on-disk fsuuid and dev_t"
-+_fixed_by_fs_commit btrfs 72de4807ba84 \
-+        "btrfs: derive f_fsid with dev_t only when temp_fsid is active"
-+
-+_cleanup()
-+{
-+	cd /
-+	rm -r -f $tmp.*
-+	umount $mnt1 $mnt2 2>/dev/null
-+	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
-+}
-+
-+rm -rf $TEST_DIR/$seq 2>/dev/null
-+mkdir -p $TEST_DIR/$seq
-+# Setup base loop device and its clone
-+devs=()
-+_create_cloned_loop_devs devs
-+mnt1=$TEST_DIR/$seq/mnt1
-+mnt2=$TEST_DIR/$seq/mnt2
-+mkdir -p $mnt1
-+mkdir -p $mnt2
-+
-+# Mount both filesystems simultaneously using mandatory clone mount options
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+
-+# Capture baseline filesystem IDs for comparison
-+fsid_scratch=$(stat -f -c "%i" $mnt1)
-+fsid_clone=$(stat -f -c "%i" $mnt2)
-+
-+# Verify that the fsids remain stable after a mount cycle, even when the
-+# mount order is reversed.
-+_unmount $mnt1
-+_unmount $mnt2
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
-+						_fail "Failed to mount dev2"
-+_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
-+						_fail "Failed to mount dev1"
-+
-+# Compare post mount-cycle values against the baseline
-+fsid_mnt1=$(stat -f -c "%i" $mnt2)
-+fsid_mnt2=$(stat -f -c "%i" $mnt1)
-+
-+case "$FSTYP" in
-+btrfs)
-+	[[ "$fsid_mnt1" != "$fsid_scratch" ]] && \
-+		_fail "fsid does not match the original filesystem"
-+	;;
-+xfs|f2fs|ext4)
-+	[[ "$fsid_mnt1" != "$fsid_clone" ]] && \
-+		_fail "Cloned filesystem f_fsid is inconsistent"
-+	;;
-+esac
-+
-+echo Silence is golden
-+
-+_exit 0
-diff --git a/tests/generic/908.out b/tests/generic/908.out
-new file mode 100644
-index 000000000000..e07ef7c28d50
---- /dev/null
-+++ b/tests/generic/908.out
-@@ -0,0 +1,2 @@
-+QA output created by 908
-+Silence is golden
-
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712..48d30c529490 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1464,7 +1464,10 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 		    (params->clear_feature_incompat_mask &
+ 		     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
+ 		    (params->clear_feature_ro_compat_mask &
+-		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP))
++		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
++		    (params->set_feature_incompat_mask &
++		     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
++		     !sb->s_encoding))
+ 			return -EOPNOTSUPP;
+ 
+ 		/*
 -- 
 2.43.0
+
