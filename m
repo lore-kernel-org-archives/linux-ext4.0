@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036624;
-	b=v5pptTMbESJwDqQEbz0XrGuC6PVHDZWt0szOBYi7mjq1qdJ5+KBTSpMRcT2KfPTaNKjv
-	 Au02J7TS6z6wMo4aa3lM1Wb4qBDxcjyjPDjmbAlk6mO4EcJLW1Kmvv3KhZ3Smt/0fOV/N
-	 DLrP/TuSjtXs3tmnV6kz3SMG9wtguRX9sq5naYnS5mW3wAL+9cc5kb6eQniKDhgGs/U84
-	 a6tyEVGDAsXBgZ0LZY4OFpmk2yyrgRVxfEOJ7eqamSRT24KQ0PU0pDFuKv32Jwbjqxu/T
-	 1omqpAi690t2YBHYzrZncNzU1ZVDLPsJ26hwfv4P7C4+3A3fgF/puMX3OGvm/pMojZA==
+	t=1796036619;
+	b=nDrou8NaUNXILW6PkcFp0dt5aGZ7W9z7NMUh9vyx/yRM4aPsQBN5h+zLW8snvxbBgNU+
+	 wPgwJMPFo3rFMu8jiiwGSWAzbi/lIymnSWKL4qCPjspy+gMTT8eOUSeTkPZ4VwHzExwbu
+	 cP5rEmlDUTYRv+9+/c/Lk7pl56b7fHNNHX5wpbzKLPyiEhsXXBZz51X5tceVPvbbVGsgi
+	 TPr1CqskouSQlYHiupm4gkGVpzFhcWE7pwzXoYVZxidhBuqWWsRotNSOcDYC2i2+Zztmy
+	 iCIXmbU7DdYWCLOLV1sIwm87KxYd3zUCN2vTelQ/5tQDbdD4FQbl16V7b7fh8C3x4Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5/UIxjK3K2JO0pi2VOa4oYXCNonhm7KQdx/6Uqjj/Q8=;
-	b=wPKlJfIYoJtA9I+Mul9np5eAsXHcjF75mC8CtWyTW0OCYxmeraZV076gvIlHxh+9GGFL
-	 hKxGXPJVjJ9L/ImDakCGnFz1Q8WhdN+DlZHj7rmv9v1hV/Bf6gYobcj9aQFMc6Ynct8CA
-	 1XZLxG80WHZ0VFRGpRyYonU1TxjCOU4IpiCAGV7RP3ZFAuEwN2p47wz0TEoxLlPZVHJyK
-	 o0coUxE6CgFHyb/KMgMpm/9e5zOIHM58LLDKffD9hqPQFRY1gvSgiOsw5PbIXY+Vicz6F
-	 V4r6gk4sBX5TgZr6bi9ApXt4fCg9Z4NLjG2hkC9u/mgYko9leNfU5JNLnr0hlFodJ6w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
+	b=fXchKKPEJodDcwdIxHE7mhmhYBVgtmNx39Skuk2XND3SMCSwtnBEUckgr6ZF+szfrqzm
+	 XnbPjjzVH+0r7OkUQu87eF06AZzIeyNLez+urczoBq6otEHKm2szK4nzkO+fuKhIIlvlA
+	 TDikXihL4WeB6M3p9AEd9HsDdZvMvvEb/PVB3zYNOona9JMUOm4WMeCNPvHp2IKLEnIB1
+	 a6TZA24FhcYYCrSWF/4MXwEpONrKxfVK7ka8yxsv2jpNO/MG/WvQ6TDy69p2dxI/TaGEr
+	 LBlhZZ8MMQ2vHrvocHUwp6VEwXP9Lnam9XMs60hKlGxkTagsyYKJjk6/7nfP+xemDmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFcE6nfG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BA0606A32E;
-	Mon, 30 Nov 2026 11:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A55606A31C;
+	Mon, 30 Nov 2026 11:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFcE6nfG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53001F00896;
-	Mon, 30 Nov 2026 11:03:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYpghWhs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0E2E1F00896;
+	Mon, 30 Nov 2026 11:03:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036623;
-	bh=5/UIxjK3K2JO0pi2VOa4oYXCNonhm7KQdx/6Uqjj/Q8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KFcE6nfGFdWBWIiYMkCHI072DZ0dKmxWV2FzW4jDHZ8/IWeBPL+EkRvxXTfsvW6Ew
-	 cAIFXtLwcLNnczg/+0s9SHew0KcCWjVJp2pEobokpKa+rY4IdHwgRIAJpUeg88Bo7w
-	 OnG5TzCIvMfFmA0ga/DAbQosCyXGZqCttRgWS0P+lG2PyxfEiI9H4JQacMSM3Sdnm9
-	 fxpGG9NSHNC6nEoAwIH7LSDDWPaQKBQNDsGQq5yvK+OivpZUBobjbV1/PuOxcwnEM9
-	 Y6a5xR0rLZdFifsJ8VBp0Yw6G+i4Ij4bDkre7EqxsTLq9kQJEJhq7cTNXmdmpyRrMj
-	 5BLyZt6O3GuwQ==
+	s=k20260515; t=1796036619;
+	bh=OsSPDslWQHNtHcZO1U+vbU5tYftjT+vUHKtvRRxVTQk=;
+	h=From:To:Cc:Subject:Date;
+	b=oYpghWhsLGXYNf3rzULC+/05RgmN9UyBV+6yssY0YVq1MMZFjIDi7bweX/u/KTXQ6
+	 DJJ36bu+291q1k01a/wpSTV9ZDuJBoa6NU/drIp0tg/VfOfO72BCQIr+tHLUdRpTaK
+	 8o+N+6yxnNb0jlGGa2Ku2+jIV0GcZ4/WDYsQK/qmkeWQretck7nzWaH35qLx3jLH/q
+	 gGhNzkR/OTdCcGmtSYmpgj+3R4HJNXYNJGLXJr0S1XnimZzA6p8XzuQgjhpqrG9Tu+
+	 IsA0lk+ZUkaYVc+gFEsuQkcmcRSBfhmt5C2SMj5LO9pyMHVT7FxDR90NJ1coauAanI
+	 zXHYdcUliYlng==
 From: Anand Jain <asj@kernel.org>
 To: fstests@vger.kernel.org
 Cc: zlang@kernel.org,
@@ -47,12 +46,10 @@ Cc: zlang@kernel.org,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: [PATCH v2 02/20] fstests: introduce _create_cloned_loop_devs() helper
-Date: Mon, 30 Nov 2026 19:03:04 +0800
-Message-ID: <20261130-f_fsid-v2-2-c11fd1a5eaeb@kernel.org>
+Subject: [PATCH v2 00/20] fstests: tests for cloned filesystem validation and f_fsid v2
+Date: Mon, 30 Nov 2026 19:03:02 +0800
+Message-ID: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
-References: <20261130-f_fsid-v2-0-c11fd1a5eaeb@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -65,92 +62,68 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Introduce _create_cloned_loop_devs() and _destroy_cloned_loop_devs to mkfs an
-image file and clone it to another image file, and attach a loop device to
-them. And its destroy part.
+This series adds tests validating cloned filesystem behavior and f_fsid
+handling across filesystems and VFS/notification/security interfaces.
+
+Changes since v1:
+- Addressed Zorro's review comments:
+  - Replace umount calls with _unmount.
+  - Fix whitespace/spacing issues.
+  - Drop the IMA patches ("fstests: introduce _require_security_ima()
+    helper" and "fstests: verify IMA isolation on cloned filesystems").
+  - Rename _require_fanotify_function() to _require_fanotify().
+  - Remove the temp_dev=() array in _create_cloned_loop_devs().
+  - Check kernel support via fanotify_init().
+  - Use $SEMANAGE_PROG instead of a hardcoded binary.
+
+v1: https://lore.kernel.org/fstests/awSPgGGZv7u6_SGM@zlang-mailbox/T/#t
 
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+Anand Jain (20):
+      fstests: introduce _require_clone_mount() helper
+      fstests: introduce _create_cloned_loop_devs() helper
+      fstests: add _clone_mount_options() helper
+      fstests: add FSNOTIFYWAIT_PROG
+      fstests: add _require_fanotify
+      fstests: add _require_unique_f_fsid() helper
+      fstests: add SEMANAGE_PROG
+      fstests: verify fanotify isolation on cloned filesystems
+      fstests: introduce helper _scratch_mkfs_uuid()
+      fstests: add helpers to verify the expected f_fsid
+      fstests: verify statfs f_fsid is derived from the filesystem UUID
+      fstests: verify libblkid resolution of duplicate UUIDs
+      fstests: verify exportfs file handles on cloned filesystems
+      fstests: introduce _require_metadata_uuid() helper
+      fstests: add _change_metadata_uuid helper
+      fstests: test UUID consistency for clones with metadata_uuid
+      fstests: generic/744: use new helper _require_clone_mount()
+      fstests: generic/744: migrate to _create_cloned_loop_devs()
+      fstests: _create_loop_device_like_bdev() remove unused variable
+      fstests: verify f_fsid for cloned filesystems
 
-diff --git a/common/rc b/common/rc
-index e6d2acf84dc6..02d9a3562c3d 100644
---- a/common/rc
-+++ b/common/rc
-@@ -1534,6 +1534,72 @@ _scratch_resvblks()
- 	esac
- }
- 
-+# Create a small loop image, run an optional tuning function ($2) on it,
-+# clone it, and attach both to loop devices, returned in ($1).
-+# Args:
-+#   $1: Nameref to return the array of allocated loop devices [base, clone].
-+#   $2: Optional callback function to tune the base filesystem before cloning.
-+_create_cloned_loop_devs()
-+{
-+	local -n _ret=$1
-+	local pre_clone_tune_func="$2"
-+	local img_file="$TEST_DIR/${seq}/orig.img"
-+	local img_file_clone="$TEST_DIR/${seq}/clone.img"
-+	local size=$(_small_fs_size_mb 128) # Smallest possible
-+	local temp_dev
-+	local loop_devs=()
-+
-+	# All current callers mount the original and the clone simultaneously.
-+	_require_clone_mount
-+
-+	# Since we copy the block device image, we keep its size small.
-+	_require_fs_space $TEST_DIR $((size * 1024 * 2))
-+
-+	_create_file_sized $((size * 1024 * 1024)) $img_file ||
-+				_fail "Failed: Create $img_file $size"
-+
-+	temp_dev="$(_create_loop_device_like_bdev $img_file ${TEST_DEV})"
-+	_mkfs_dev "${temp_dev}"
-+
-+	# Only execute if the function argument is not empty
-+	if [ -n "$pre_clone_tune_func" ]; then
-+		$pre_clone_tune_func "${temp_dev}"
-+	fi
-+
-+	# We are about to copy the loop device's backing file
-+	# Flush loop device's buffer cache
-+	blockdev --flushbufs "${temp_dev}"
-+	# Sync system's dirty pages including backing file's
-+	sync
-+	_destroy_loop_device "${temp_dev}"
-+
-+	cp $img_file $img_file_clone || _fail "Failed to copy cloned image"
-+
-+	loop_devs=("$(_create_loop_device_like_bdev $img_file ${TEST_DEV})")
-+	loop_devs+=("$(_create_loop_device_like_bdev $img_file_clone ${TEST_DEV})")
-+
-+	# Help debug
-+	losetup --list "${loop_devs[0]}" >> $seqres.full
-+	losetup --list "${loop_devs[1]}" >> $seqres.full
-+
-+	_ret=("${loop_devs[@]}")
-+}
-+
-+# Teardown loop devices and delete their underlying backing image files.
-+# Accepts a list of loop device paths (e.g., /dev/loop0 /dev/loop1).
-+_destroy_cloned_loop_devs()
-+{
-+	for d in "$@"; do
-+		# Retrieve the path of the backing file
-+		local f=$(losetup --noheadings --output BACK-FILE $d)
-+
-+		# Detach the loop device from the backing file
-+		_destroy_loop_device "$d"
-+
-+		# Clean up the backing disk image file
-+		[ -n "$f" ] && rm -f "$f"
-+	done
-+}
- 
- # Repair scratch filesystem.  Returns 0 if the FS is good to go (either no
- # errors found or errors were fixed) and nonzero otherwise; also spits out
+ common/config         |   2 +
+ common/rc             | 248 +++++++++++++++++++++++++++++++++++++++++++++++---
+ src/Makefile          |   1 +
+ src/feature.c         |  42 ++++++++-
+ tests/generic/744     |  72 ++++++---------
+ tests/generic/901     | 143 +++++++++++++++++++++++++++++
+ tests/generic/901.out |   7 ++
+ tests/generic/902     |  38 ++++++++
+ tests/generic/902.out |   2 +
+ tests/generic/903     |  71 +++++++++++++++
+ tests/generic/903.out |   6 ++
+ tests/generic/905     |  79 ++++++++++++++++
+ tests/generic/905.out |   2 +
+ tests/generic/906     |  74 +++++++++++++++
+ tests/generic/906.out |   6 ++
+ tests/generic/908     |  88 ++++++++++++++++++
+ tests/generic/908.out |   2 +
+ 17 files changed, 821 insertions(+), 62 deletions(-)
+---
+base-commit: 71641219a506ac62bfa231592394265ca812670e
+change-id: 20261130-f_fsid-4b6af701a1f2
 
+Best regards,
 -- 
-2.43.0
+Anand Jain <asj@kernel.org>
