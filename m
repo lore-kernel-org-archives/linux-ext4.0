@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025656;
-	b=owVpDUkaWBPGDK3R4MpbEw1FcLbH4KcEmXjEV0Qkesbn189abEE+1D4xQT/svpC7QJJT
-	 EYkrLVJxSTEoixXorsS4Ytx8fflHl15QghUYycnQ2MJAgO9Nk+XSpsabhsnT6xZwgHvBc
-	 TnhfKBFWmCu5C6gXE8nhm//l+05sfL4XW2UJoFoy+2mWWkLib3F8jw18+zF2ZgKoFYIuE
-	 6rYyoAaOvZP+MGwZ54LfprqaBfb3dfUsMzrAqiBXtj9f1qx0yg2trhFrAFuuzPndHZ5mz
-	 yi3YV6A+c5kyCOIsnBrf/hlm+47brxpzp3PGMYvo0l8smadEYAKrk3476AKYVIB1hjg==
+	t=1796025900;
+	b=Ha1Q1nWuVQuBi6C5NscPSuasbCg94kMVOukjre63hGwJ10pTGMBxgwN5KnHPiGfpM6Nl
+	 Ye1IkFUpdo24qpV7vmK6Ul7FqQS+le5F/mzJeCmqzTWCPaZH7v30ImojgjXRl99TQSZEA
+	 ABRhwzNmSzkNIGsxbJgdCRhPR+OWlffLzpD/EkXBteQwQtRMHDmMXNS0RX+klmS5sqxZo
+	 8a/qwegGdLscMncxU43E3uugnkiSZot32a0/0AtKZ0nqHlPBgRjTDK+j0y0xy1VYMQDdK
+	 yxwNilZvIHM5pOcfObi1Mdf8qP0eGadWc4oNa42Wu88kf2RsgXok+OVM9ySREss5ICA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025656;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4Q7cib0E+FlG+zceBkhXyShA9J5ngazErhUNc7ipXkA=;
-	b=KSPQrC1Sv5MbCwJZ+k4nIRDoH4liWEOVqOYGOQeRSvncHl0/C4jcTfB94AZ+D7pj8vW+
-	 GT/wyipidt6kemQCpbbQ33jnMEnozbw/ptm8Bf6xHtuOAH9iz0vo6ThTH2WL4DkqqQz88
-	 HALr03CzyUSU/yAapLq3TarNLmCz+z15DuIAvrQTVo1Cy1+nH0uJDeIzlMHcT641ggR/l
-	 +p+2tTU4t959X7ZRMjJ5uCPWv4ppPWwxlnogD0Vr61g18V1zCKhQEFygYrqNq3LxCxN7j
-	 J5Eykz7ZA2rkcCQdkVHd8/HROtPS6ZPHKV+YTjN3knIGgeRFjCuiYsum/geSLPq7sNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025900;
+	h=DMARC-Filter:DKIM-Signature:Cc:X-Original-From:Content-Type:From:
+	 Date:Content-Transfer-Encoding:X-Mailer:Mime-Version:To:Subject:
+	 Message-Id:X-Lms-Return-Path;
+	bh=11uk46K7gT6L1qfu9uEFH2Kk8Oy/kAfRNg4CFDr3cIM=;
+	b=V4ViIMWLrSU7oD579ilKCRBdPg2JcAwMt/DNAT3i4xoyMnAV3QBejUf+K+lQCczYFurK
+	 hYG7uNZPClb0VweF+lS6/38kDhdVE1FGFP+q0Qs4cjmaroGOMSFHdyTRbxsKLac+azmdu
+	 mGjMiQAgr0L3fCnydsZ+vvOO5+EcvogpjDseM4/CToqyMmtYmb3BWFkDlJSK2YDXBGThI
+	 j09f6B2YWn/+9OcJyCVqCNKQF7in8ibt+i8VK8fs6g5PQ8HUaUO3K7uRiHfVil4Z5MwXF
+	 WtcBHPP2hqrHetGjWEMLc2e/2otH//1ZdwDDXVHT/tBGii/meEeB2nNwN6fqOxnS0WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fw/dqabC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="izVE/COG";
+	arc=none smtp.remote-ip=209.127.231.115
+Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394E3606A32A
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 08:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2938D606A6BD
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 08:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2938D606A6BD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw/dqabC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA211F00896;
-	Mon, 30 Nov 2026 08:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025655;
-	bh=4Q7cib0E+FlG+zceBkhXyShA9J5ngazErhUNc7ipXkA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fw/dqabCrHZJw78+LRJW/TYtxVNMNlj8GFMTt/NEQ1kcNRRMNkzqVPe4V8jKmEGb/
-	 TwJ+vLr7+wYom/UaGVFrU/uX+5FbpUOmG8koKm/5aaXaUn3Lt/+yMknRWYLg5jnQoH
-	 oaP71Iq/agc4xJSqR1vSBFrSX8Ny4cj5A1BcJMJWA+3Jp97umCxJnUuZ53WxTlUw0N
-	 5+3rFcVTYwT+VtZRqbHDb35zM09jZvtA5JuobW5arZxC0krvDC3TGR/JjRuqsQTpxw
-	 49m0kK4m+jrAdO00mI0EFbf/qbFqA8Pb8/pB45N42stckR1o6NqTXIHfGbJN3+QXA4
-	 lGDK+oydZOKRw==
-Message-ID: <sashiko-outbox-240646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/3] ext4: fix buffered writeback error handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julian Sun" <sunjunchao@bytedance.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261130073139.4183184-1-sunjunchao@bytedance.com>
-References: <20261130073139.4183184-1-sunjunchao@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 08:00:55 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=izVE/COG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796025891; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=11uk46K7gT6L1qfu9uEFH2Kk8Oy/kAfRNg4CFDr3cIM=;
+ b=izVE/COGMjAVUfkn6cWLVaSq+HKT2lIwMhhwUXiK6Du8AfAyGxqQEKTPYr9T+JzwF4xhp2
+ z/qtPRtZ5anITxs99GKFcC9bBhANqBTHldLlkeGm7eTYM0Kx4aurU64LPb6E0/Jvo1wdvD
+ dNOqx4kgZMJrNla2xs75rkzcAhzAs5CKpLU2Q5ozjtc2P8f36OfKWW8Os0zL0cJxry0bz3
+ +T518oaNg/3Yswlv27IMdVOd/7IsYoCQHFoCJum/onKI7/uZPXuGAC/VnDDQ+IqHD269jR
+ g5fE4+P8qvfQzZlzLN+gHtTqpyK0ZIu2qVre8rqOcuDwRS1UyMNsTBOTbAkXlg==
+Cc: <adilger.kernel@dilger.ca>, <libaokun@linux.alibaba.com>, <jack@suse.cz>, 
+	<ojaswin@linux.ibm.com>, <ritesh.list@gmail.com>, <yi.zhang@huawei.com>, 
+	<linux-ext4@vger.kernel.org>, "Xin Yin" <yinxin.x@bytedance.com>
+X-Original-From: Xin Yin <yinxin.x@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+From: "Xin Yin" <yinxin.x@bytedance.com>
+Date: Mon, 30 Nov 2026 16:04:20 +0800
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,15 +60,39 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+To: <tytso@mit.edu>
+Subject: [PATCH] ext4: mark extent tree block reads as metadata I/O
+Message-Id: <20261130080420.797601-1-yinxin.x@bytedance.com>
+X-Lms-Return-Path: <lba+26b0d2e21+5ecaf7+vger.kernel.org+yinxin.x@bytedance.com>
 
-Sashiko has finished reviewing this 3-patch series:
+Extent tree lookups can issue synchronous reads under i_data_sem.
+A writer holding an active journal handle can wait for that lock,
+leaving journal commit waiting on I/O queued by blk-throttle under a
+low read limit.
 
-- Patches 1 and 3: no issues found.
-- Patch 2 ("ext4: submit mapped buffers after fatal mapping errors"): 1
-  potential issue (1 Medium)
+Submit extent tree block reads with REQ_META so blk-throttle can dispatch
+the metadata promptly while still charging it to the issuing cgroup.
 
-A detailed review has been sent as a separate reply to patch 2.
+Signed-off-by: Xin Yin <yinxin.x@bytedance.com>
+---
+ fs/ext4/extents.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130073139.4183=
-184-1-sunjunchao@bytedance.com
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..ec1ca2b90c7c 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -578,7 +578,7 @@ __read_extent_tree_block(const char *function, unsigned int line,
+ 
+ 	if (!bh_uptodate_or_lock(bh)) {
+ 		trace_ext4_ext_load_extent(inode, pblk, _RET_IP_);
+-		err = ext4_read_bh(bh, 0, NULL, false);
++		err = ext4_read_bh(bh, REQ_META, NULL, false);
+ 		if (err < 0)
+ 			goto errout;
+ 	}
+
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+-- 
+2.20.1
