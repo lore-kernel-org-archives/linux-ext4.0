@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006370;
-	b=DefljAlVOBYfQfqHZ21sAt/AwGrmuvu3Qp6YSsv+tQqGgjnp9uVUYXnFZy4gtycwUNoo
-	 039QoZTXjQlmNXi8iHIuSw45zXXYh1RRK3za7gc+RfGmfhgfbuFU+4pDYZ+kOuS1J2zEc
-	 b2NSXVf0TSI8EOHMAhTqxH7FrcWQamf4hRuW1kqz+zQEI9LF+qIIbM+V0C0J+cAVcIZCM
-	 waUHK4dbI0Egvh0Zg4JYMaWel0IFIpAvY1hUi/W86oXrpZRNaQr+uKeCfxQlHT6Cs3WZ3
-	 FR+Fttnd308de2eXn1WA43R8OKfY5YbkAlnaSYhb1GfwbQa+keghOIDLOGNphkzSZAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006370;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=3jVANVF8MBFdJaDE0Z7MB/e6zYyVP+L0RgP31Vjagtc=;
-	b=El5zLUdENtcXLLtNs3CU2RsCvGdUAfgB9f58ibtJJ2eNV8Tlsq0v7CDrRQaAff8axrlu
-	 4L4JMVOYO7E9m/8KsM0WRqaIji2doYMHN4djZtMIEzLuXiXVJUGT1fCNleQeV0Mhbb5XV
-	 sUziPLfYT1N1O9X99vku1+cpZpk5NzX1WZjD+fgpXTkpThfAML1R+4WRvTGIdriVU4+6r
-	 pbX0FeBG+u5L34eSgb/jaDJIczq/WLT5duK8ZsoANNm1jN3LDu71bXjm11MhLPgKoYjF5
-	 o7n5cQfb0EhmUgcuQuuxQXLkFLCaON6hjGYwqw6IsmVV14o/7wlQ8Mrr+WbnmznfT+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796012687;
+	b=ExYL72qi94X/5wBtvD0OfAnWzMa9Gm3lXcf3ptjVAop0O95bgJyUqCR9NfDQCOHeWLez
+	 Q+m6lMpDqSeE0EyaK0LaYegZzOBiDLpvcskmkV+L3THDQwv7q3a/2/Aacv5a/Fqgg88KX
+	 GV/HCrnMTuNPEWSClq5Df+37kRQzIMvF9bR1Cms3DcjdaRBMasb1LDhvfjHUV0xHIwnM2
+	 j/xMbURP2ntADu/f8JrDql8qX3TLX6HDtkVgqvhTOwX0XOk/VNO/I3y4DIIh7awqrZV7f
+	 b7cx6BeuokOycfcdI3Vx4xzkhnBcsisXDec5p2jF2Y1xb8XJ8ZY4KjjwNeOrcMTcCUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012687;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=M7LCYYqTQyXp8dmw5aUlJ1btHtGB3wL0fNbV2Ix6sBU=;
+	b=MHOmh0/BmGPi3jCYsACdMmdtfFU8soScIs3609no5yrWhNb1FWgR2XWPdLqLmZ6Mc3rj
+	 lELvd42g11zXOMFEup7CtuuzEm1q0gQInTiSiugxhyWrBifx74fzjhDKVilniyObSIK/t
+	 uJBWuvjRCGTBMu8PK1yHVsPWW944KEpxa0QlqR+zrvI9schiQ+nDoAETLBpmWJ97SOP3/
+	 OE+OtsCkJJzqAsj3ucq3F9gFvYZ3asLV2UKlgNi8yif2ZQRJXaHy2CR6XsjFUOH3JEa9g
+	 RftSzp3c/dKi4RB2kUPmeStZXj+jkLwWjgLaLNMnso4PmnAnc/j86nXOPlssSfs8q8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tensorlake.ai;
+	spf=pass smtp.mailfrom=tensorlake.ai;
+	dkim=pass header.d=tensorlake.ai header.i=@tensorlake.ai header.a=rsa-sha256 header.s=google header.b=kDSZQRPj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE1B606A325
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 02:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE1B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso2572099fac.3
-        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 18:39:30 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4D6606A325
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 04:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A4D6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tensorlake.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tensorlake.ai
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=tensorlake.ai header.i=@tensorlake.ai header.a=rsa-sha256 header.s=google header.b=kDSZQRPj
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so1859628866b.1
+        for <linux-ext4@vger.kernel.org>; Sun, 29 Nov 2026 20:24:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796012685; cv=none;
+        d=google.com; s=arc-20260327;
+        b=l3IDrMVeXfdVHOcwvqvWa0XDULdUmkKajXzUhP5qnD4aoCqIdr1gooZ0efrw7NE6GA
+         /wKIa30L/RXxy41NHxr8yhHc3LQXdI7ND92BrUjHjy1JxYQ/nRdU6BFrndhk6ox04vYn
+         8gb/Q7YuBfcQMbP43M/pKvoTlcm+UNrkxvqbZTIvQjtpqSZVdAsnHignd14dRDrnIjE8
+         nv9tExCrJRL7AuWJjPrzM72shnqxV51pPvk3uilVWu3mDtX/33HHQ4t1orf19wA7kX41
+         Cgzl1K4UAz8LxEncb+uOSDmYcZuqIW1h2omQ+Dg+VhRWUyKegeXo8oHGBm7DiG+Or/UP
+         7Jaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=M7LCYYqTQyXp8dmw5aUlJ1btHtGB3wL0fNbV2Ix6sBU=;
+        fh=EGerTX3qFWngSkp5P8eG7qK9PouHikDAbbPSNOK4JwQ=;
+        b=ohwj8PlibRsNAvf8Ryaf/AepWQEMDUsFH8HLUAN/bHUst788Ap1nQMvrNJCfEHRcja
+         hCr85T8rlHrBdMvbCOB2ETMPkkH6P07qg6G1NGzL+zD9P2ObM+yYn7tE/WQmUNqxXSGE
+         MgVHHJiv+hD0G9aQ7wfmufs/3vkwV1MfjCEJnjGewTGbsB5+wk+krUiEjnQCQKwIw+qN
+         oKfp2h6eLjNq/rf1qpkSZTlPC61wptZcMZLq8qNjHy/zm6eyYoHStQtZp43eNl71xcoe
+         Sqa85AneS+ZxpGUBbQhwCqclu/5yyGMQJ8pcKU5BGFkuVCYV2Lzf+ZIw+6JPMA8Zy2MS
+         pMEw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tensorlake.ai; s=google; t=1796012685; x=1796617485; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M7LCYYqTQyXp8dmw5aUlJ1btHtGB3wL0fNbV2Ix6sBU=;
+        b=kDSZQRPjCu3VuSDCxCEIJCHwzVQMP4np0HoXMy3Udg+IdNOkaGkw1tnk4vJZnm9DQx
+         LEUNS8RCN/3MTAVfGGysDqq0xAhSj4LsXskFLpjnCTStc6vNNFtdnRpu5pJjbg0MEKZ/
+         s5wfpU8Hfq4h9afmaYB8F4w4sFKe5tXkfVWqI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006369; x=1796611169;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3jVANVF8MBFdJaDE0Z7MB/e6zYyVP+L0RgP31Vjagtc=;
-        b=VlvhybLXWNVvGn3Z+pzstAL4eUG9ZwdQe51InQWmiK9Xuz4acDQAg7c3Oy/lRWZTfG
-         ghmkS7rqf9gLAT8uTN8xX1OzCwXTkMihUomEExKSKAFXZ62B7fK+Q0KxvWOnQyNu6Y2P
-         q7J+tuiYusN3l0lVJ55L0/pipJLAWIUHlOQBooum6Q+1qCTG3l7wyKQZ7QaI98sU7x5n
-         Ok9rU9fbHvHz1E3TPNpVWtJKb+BAaxKR/vcTkUOCQs6hMTB+S/LBLLIcHqMLu6gEpapd
-         b5vmglCR7+JyTKCAU1chMLCFVuRkZt+SABrFXQxaAbPEvpQkFoZgSPOvhbhmJ21MAGlB
-         V4ZA==
-X-Forwarded-Encrypted: i=1; AL+hErEb+9RuLMk3odwAcQN/83XKyptI1ZOMDSCjvCYLc/DIXcvnYzRq04WNwqSuq4E2wscQj0K1UW5+T/8T@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zx0fc6HGnQb6r/a1G6yKmjvy6mIahxxnUPfkvIv113Q9/h33F
-	iNZ6D+ucYQ/vLimpR0buYJp+HLFGl3bUozF1J7jX6llgjpZYnBivs/ldu1mBQHrCDKfkgjO6NMr
-	DFfX5POMpqNwpYVH7BsVv+lZXhN7SlesfBvtAVr0XDdojuT4W2/L7mnRqI6M=
+        d=1e100.net; s=20260707; t=1796012685; x=1796617485;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=M7LCYYqTQyXp8dmw5aUlJ1btHtGB3wL0fNbV2Ix6sBU=;
+        b=mIAxLD8uwpCkIR/9kFIFO/qwvY9ZBszVVsaxQGjn2CBxTw0jXZ7miNmV8tzjG4IPVX
+         c3ytSmcLskuAMEGkp+hawzAWMEhyQ91s4luRW19qNJuIOVghS2D6AAWXhqdg84Uc1BEt
+         ZYPKj4RnlA9Tz/HDXX0/vlatpcPVd8Ux/mwkGW8TozSq5AWyCT9tebnP0V+okgVxwAqC
+         1l9RYkUoizwmwZAFaUQG70qhMlG0Ph8CiGheFZwa4cUPnI9FH3GIQ/sOVivwpwjAl1CI
+         gvRdXdb2VBfbmpz8q9EnFSLswL11+xWlqqtPKibvSrun5nEnke0oJgeLmR7cHjue1VBc
+         7dLA==
+X-Gm-Message-State: APuU4Z92JXJqSs7HCHoOJtsVXt26PRb3ve1Q1GEnGYLvsGJ8bKGyQqpj
+	b5k9vUFHOGg+r707We1O8iSqQDqtRLsT0WYELc7pmTxy+VLZNZD1XTJMhy+VxCDxAzldI/BpKwx
+	TKW+FjFzjTU02bLpn64VgHik4SQmmC0hJiwmkS7wjCeY+lvsnbUBlboIotg==
+X-Gm-Gg: AZFdTZfiSeJ7d463fKfhmsA25QU8RrnSNjuP+0TzdbDyhx5Svo03tM/8m1GUOb9w6Wv
+	i0DKaPbij5HeTMGWe336ORFxhDkL3Uwhfyih9iHeqoh5iAVL9FmxbltZ90YbZoE43B1BvUDLGrt
+	dO6BpPS/x0528L65axkBLqiR5YuWei2kT3pRCvwU7CMH3SnC1+dc6zaQ+QrUIzK2GMjXQ5Gidcl
+	k8xpbUqv6cTMkk2s/8/PLLU0mWB+zg/vxCSzjfd+JeYTfdK054d1gCVzQLRADmysHx5C8hSvD4+
+	DygroQpGFklUQd8mDBeS5jcKyQcipD8PJKaSoi1G9G9gIV7D0wUTe3ghrz2PrQjMgHTXo080EGr
+	VCxfWXyGlq1GXvzYrqTVnCJlvvBe38RR7o04WJw4uWbqYLNZIhQnU7eyLqPbJLIFzvhfkB02Nli
+	/jGrUrS/fiqL1/xGjPenquWggn
+X-Received: by 2002:a17:907:2d23:b0:c40:2439:4d9a with SMTP id
+ a640c23a62f3a-c51319c24fcmr2797062166b.28.1796012685309; Sun, 29 Nov 2026
+ 20:24:45 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,170 +97,463 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3008:b0:567:e971:200c with SMTP id
- 5614622812f47-57a0bb56e1dmr31727929b6e.41.1796006369390; Sun, 29 Nov 2026
- 18:39:29 -0800 (PST)
-Date: Sun, 29 Nov 2026 18:39:29 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
-Subject: [syzbot] [ext4?] general protection fault in utf8nlookup (2)
-From: syzbot <syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com>
-To: djwong@kernel.org, jack@suse.cz, krisman@kernel.org, 
-	linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, tytso@mit.edu
+From: Diptanu Gon Choudhury <diptanu@tensorlake.ai>
+Date: Sun, 29 Nov 2026 20:24:29 -0800
+X-Gm-Features: Aa3M54r5I7vV1rp1VmB8W6VxMGQXzIuUYeWMQcwK8-1B2xtgYA21bcnbY-cnxCg
+Message-ID: <CAFD16OA3c3-xDRQou9Sg-bsi-1mN1-aiLZ-ai0ss3eRdcbVDaA@mail.gmail.com>
+Subject: [PATCH] ext4: protect GDT and meta_bg layout updates with a seqlock
+To: linux-ext4@vger.kernel.org
+Cc: "Theodore Ts'o" <tytso@mit.edu>
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+From: Diptanu Choudhury <diptanu@tensorlake.ai>
 
-syzbot found the following issue on:
+During online resize, add_new_gdb() updates sbi->s_gdb_count and
+es->s_reserved_gdt_blocks non-atomically with an RCU array free and a
+sleeping lock_buffer(s_sbh) in between:
 
-HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
-git tree:       upstream
-console+strace: https://syzkaller.appspot.com/x/log.txt?x=136c28e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
-dashboard link: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1626c3bd580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14ee707e580000
+  rcu_assign_pointer(EXT4_SB(sb)->s_group_desc, n_group_desc);
+  EXT4_SB(sb)->s_gdb_count++;
+  ext4_kvfree_array_rcu(o_group_desc);
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/2f066f5ff899/mount_0.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=163a0611580000)
+  lock_buffer(EXT4_SB(sb)->s_sbh);
+  le16_add_cpu(&es->s_reserved_gdt_blocks, -1);
 
-The issue was bisected by AI to:
+Meanwhile, a concurrent reader initializing an uninitialized block bitmap
+(EXT4_BG_BLOCK_UNINIT) for a sparse_super backup-superblock group calls
+ext4_read_block_bitmap_nowait() -> ext4_init_block_bitmap() ->
+ext4_num_base_meta_blocks() while holding ext4_lock_group().  It reads
+sbi->s_gdb_count and es->s_reserved_gdt_blocks without synchronization.
 
-commit 04a91570ac67760301e5458d65eaf1342ecca314
-Author: Theodore Ts'o <tytso@mit.edu>
-Date:   Wed Sep 17 03:22:49 2025 +0000
+If this lands between s_gdb_count++ and s_reserved_gdt_blocks--, the
+reader observes (s_gdb_count + 1) + s_reserved_gdt_blocks instead of the
+invariant sum s_gdb_count + s_reserved_gdt_blocks, setting one extra bit
+in the synthesized block bitmap.  ext4_mb_generate_buddy() then detects a
+1-cluster mismatch against the group descriptor, aborts the journal, and
+remounts the filesystem read-only (causing EXT4_IOC_RESIZE_FS to fail with
+-EIO):
 
-    ext4: implemet new ioctls to set and get superblock parameters
+  EXT4-fs error (device vda): ext4_mb_generate_buddy:1314: group 9,
+  block bitmap and bg descriptor inconsistent: 31737 vs 31738 free clusters
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=6527b76a-ea78-44f2-b547-71ab4018729e
+A similar race exists in ext4_convert_meta_bg(), which sets
+EXT4_FEATURE_INCOMPAT_META_BG before setting es->s_first_meta_bg.  A
+concurrent caller of ext4_bg_num_gdb() or ext4_num_base_meta_blocks() can
+observe META_BG enabled with s_first_meta_bg == 0, misclassifying existing
+non-meta_bg groups as meta_bg groups.  ext4_getfsmap_find_sb() can also
+observe a torn pair of GDT and reserved GDT block counts across
+ext4_bg_num_gdb() and es->s_reserved_gdt_blocks.
 
-AI-generated root cause summary:
-ext4_ioctl_set_tune_sb() (EXT4_IOC_SET_TUNE_SB_PARAM) permits enabling
-EXT4_FEATURE_INCOMPAT_CASEFOLD on an already-mounted ext4 filesystem via
-ext4_sb_setparams(), setting es->s_feature_incompat, es->s_encoding, and
-es->s_encoding_flags without initializing sb->s_encoding (which is normally only
-loaded at mount time by ext4_encoding_init()). Because
-ext4_has_feature_casefold(sb) then returns true while sb->s_encoding remains
-NULL, EXT4_CASEFOLD_FL (S_CASEFOLD) can be enabled on a directory via
-ext4_ioctl_setflags() (or accepted for an on-disk inode by __ext4_iget()).
-Subsequent lookups on that directory enter ext4_fname_setup_ci_filename(), which
-passes the NULL dir->i_sb->s_encoding to utf8_casefold(), leading to a
-NULL-pointer dereference of um->tables (offset 0x18) in utf8nlookup().
+Add a leaf seqlock s_gdb_lock to struct ext4_sb_info:
+- Update s_group_desc, s_gdb_count, and s_reserved_gdt_blocks together
+  under write_seqlock(&sbi->s_gdb_lock) inside lock_buffer(s_sbh) in
+  add_new_gdb(), deferring ext4_kvfree_array_rcu() until after unlock.
+- Update s_group_desc and s_gdb_count under write_seqlock() in
+  add_new_gdb_meta_bg().
+- Update s_first_meta_bg and EXT4_FEATURE_INCOMPAT_META_BG together under
+  write_seqlock() in ext4_convert_meta_bg(), ensuring
+  ext4_update_dynamic_rev() runs beforehand.
+- Introduce ext4_bg_num_gdb_and_resv() to snapshot the GDT and meta_bg
+  layout consistently under read_seqbegin()/read_seqretry() (safe in
+  atomic context under ext4_lock_group()), and use it from
+  ext4_bg_num_gdb(), ext4_num_base_meta_blocks(), and
+  ext4_getfsmap_find_sb().
+- Initialize s_gdb_lock in ext4_fill_super() and the ext4 KUnit fixtures
+  that construct struct ext4_sb_info directly, and use READ_ONCE() for
+  the unlocked estimate in ext4_meta_trans_blocks().
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=68178aa1e39c8606392e
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-
-EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 r/w without journal. Quota mode: none.
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-CPU: 0 UID: 0 PID: 5619 Comm: syz-executor296 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:utf8nlookup+0x39/0xa60 fs/unicode/utf8-norm.c:306
-Code: 89 44 24 10 49 89 ce 48 89 14 24 89 f5 49 89 fd 49 bf 00 00 00 00 00 fc ff df e8 32 07 c9 fe 49 8d 5d 18 48 89 d8 48 c1 e8 03 <42> 80 3c 38 00 74 08 48 89 df e8 98 07 3d ff 48 8b 1b 48 83 c3 30
-RSP: 0018:ffffc90004cbf568 EFLAGS: 00010206
-RAX: 0000000000000003 RBX: 0000000000000018 RCX: ffff88801cbb8000
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000001 R08: 0000000000000005 R09: 0000000000000000
-R10: ffffc90004cbf6f8 R11: fffff52000997ee2 R12: dffffc0000000000
-R13: 0000000000000000 R14: ffff8880400838d0 R15: dffffc0000000000
-FS:  000055555c16c4c0(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000000000000000 CR3: 00000000387ec000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- utf8byte+0x342/0x13b0 fs/unicode/utf8-norm.c:-1
- utf8_casefold+0x145/0x260 fs/unicode/utf8-core.c:110
- ext4_fname_setup_ci_filename+0x23c/0x460 fs/ext4/namei.c:1226
- ext4_fname_prepare_lookup+0x32e/0x4f0 fs/ext4/crypto.c:54
- ext4_lookup_entry fs/ext4/namei.c:1547 [inline]
- ext4_lookup+0x129/0x710 fs/ext4/namei.c:1619
- __lookup_slow+0x1fb/0x2f0 fs/namei.c:1925
- lookup_slow+0x59/0x80 fs/namei.c:1942
- walk_component fs/namei.c:2288 [inline]
- lookup_last fs/namei.c:2795 [inline]
- path_lookupat+0x3f5/0x8c0 fs/namei.c:2819
- filename_lookup+0x265/0x5d0 fs/namei.c:2848
- user_path_at+0x40/0x160 fs/namei.c:3647
- do_mount fs/namespace.c:4347 [inline]
- __do_sys_mount fs/namespace.c:4563 [inline]
- __se_sys_mount+0x2dc/0x420 fs/namespace.c:4540
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fc021bf6249
-Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fff02f621b8 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
-RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fc021bf6249
-RDX: 0000000000000000 RSI: 0000200000004680 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000001202010 R11: 0000000000000246 R12: 00007fff02f62200
-R13: 0000000000000002 R14: 431bde82d7b634db R15: 00007fc021c5504b
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:utf8nlookup+0x39/0xa60 fs/unicode/utf8-norm.c:306
-Code: 89 44 24 10 49 89 ce 48 89 14 24 89 f5 49 89 fd 49 bf 00 00 00 00 00 fc ff df e8 32 07 c9 fe 49 8d 5d 18 48 89 d8 48 c1 e8 03 <42> 80 3c 38 00 74 08 48 89 df e8 98 07 3d ff 48 8b 1b 48 83 c3 30
-RSP: 0018:ffffc90004cbf568 EFLAGS: 00010206
-RAX: 0000000000000003 RBX: 0000000000000018 RCX: ffff88801cbb8000
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000001 R08: 0000000000000005 R09: 0000000000000000
-R10: ffffc90004cbf6f8 R11: fffff52000997ee2 R12: dffffc0000000000
-R13: 0000000000000000 R14: ffff8880400838d0 R15: dffffc0000000000
-FS:  000055555c16c4c0(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000000000000000 CR3: 00000000387ec000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	89 44 24 10          	mov    %eax,0x10(%rsp)
-   4:	49 89 ce             	mov    %rcx,%r14
-   7:	48 89 14 24          	mov    %rdx,(%rsp)
-   b:	89 f5                	mov    %esi,%ebp
-   d:	49 89 fd             	mov    %rdi,%r13
-  10:	49 bf 00 00 00 00 00 	movabs $0xdffffc0000000000,%r15
-  17:	fc ff df
-  1a:	e8 32 07 c9 fe       	call   0xfec90751
-  1f:	49 8d 5d 18          	lea    0x18(%r13),%rbx
-  23:	48 89 d8             	mov    %rbx,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 38 00       	cmpb   $0x0,(%rax,%r15,1) <-- trapping instruction
-  2f:	74 08                	je     0x39
-  31:	48 89 df             	mov    %rbx,%rdi
-  34:	e8 98 07 3d ff       	call   0xff3d07d1
-  39:	48 8b 1b             	mov    (%rbx),%rbx
-  3c:	48 83 c3 30          	add    $0x30,%rbx
-
-
+Fixes: 717d50e4971b ("Ext4: Uninitialized Block Groups")
+Fixes: 01f795f9e0d6 ("ext4: add online resizing support for meta_bg
+and 64-bit file systems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Diptanu Choudhury <diptanu@tensorlake.ai>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ fs/ext4/balloc-test.c         |  1 +
+ fs/ext4/balloc.c              | 81 +++++++++++++++++++++--------------
+ fs/ext4/block_validity-test.c |  1 +
+ fs/ext4/ext4.h                |  5 +++
+ fs/ext4/fsmap-test.c          |  1 +
+ fs/ext4/fsmap.c               | 26 +++--------
+ fs/ext4/ialloc-test.c         |  1 +
+ fs/ext4/inode.c               |  6 ++-
+ fs/ext4/mballoc-test.c        |  1 +
+ fs/ext4/resize-test.c         |  1 +
+ fs/ext4/resize.c              | 22 +++++++---
+ fs/ext4/super-test.c          |  1 +
+ fs/ext4/super.c               |  1 +
+ 13 files changed, 88 insertions(+), 60 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/fs/ext4/balloc-test.c b/fs/ext4/balloc-test.c
+index ab076c0ed..62637f3a5 100644
+--- a/fs/ext4/balloc-test.c
++++ b/fs/ext4/balloc-test.c
+@@ -637,6 +637,7 @@ static int balloc_test_init(struct kunit *test)
+        set_opt(sb, DELALLOC);
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_md_lock);
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+        ratelimit_state_init(&sbi->s_err_ratelimit_state,
+diff --git a/fs/ext4/balloc.c b/fs/ext4/balloc.c
+index d2f0f27bb..2f2c6c49c 100644
+--- a/fs/ext4/balloc.c
++++ b/fs/ext4/balloc.c
+@@ -896,16 +896,49 @@ static unsigned long ext4_bg_num_gdb_meta(struct
+super_block *sb,
+        return 0;
+ }
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+-static unsigned long ext4_bg_num_gdb_nometa(struct super_block *sb,
+-                                       ext4_group_t group)
++/**
++ * ext4_bg_num_gdb_and_resv - number of GDT and reserved GDT blocks in a group
++ * @sb: superblock for filesystem
++ * @group: group number to check
++ * @gdb_blocks: returned number of group descriptor blocks in @group
++ * @resv_gdb_blocks: returned number of reserved GDT blocks in @group
++ *
++ * Snapshot the GDT and meta_bg layout under s_gdb_lock so concurrent online
++ * resize updates in add_new_gdb() and ext4_convert_meta_bg() cannot expose
++ * inconsistent combinations of s_gdb_count, s_reserved_gdt_blocks,
++ * s_first_meta_bg, and EXT4_FEATURE_INCOMPAT_META_BG.
++ */
++void ext4_bg_num_gdb_and_resv(struct super_block *sb, ext4_group_t group,
++                             unsigned long *gdb_blocks,
++                             unsigned long *resv_gdb_blocks)
+ {
+-       if (!ext4_bg_has_super(sb, group))
+-               return 0;
++       struct ext4_sb_info *sbi = EXT4_SB(sb);
++       unsigned long metagroup = group / EXT4_DESC_PER_BLOCK(sb);
++       unsigned long first_meta_bg, gdb_count;
++       unsigned int resv_gdb, seq;
++       bool meta_bg;
++
++       do {
++               seq = read_seqbegin(&sbi->s_gdb_lock);
++               meta_bg = ext4_has_feature_meta_bg(sb);
++               first_meta_bg =
+le32_to_cpu(READ_ONCE(sbi->s_es->s_first_meta_bg));
++               gdb_count = READ_ONCE(sbi->s_gdb_count);
++               resv_gdb =
+le16_to_cpu(READ_ONCE(sbi->s_es->s_reserved_gdt_blocks));
++       } while (read_seqretry(&sbi->s_gdb_lock, seq));
++
++       if (!meta_bg || metagroup < first_meta_bg) {
++               if (!ext4_bg_has_super(sb, group)) {
++                       *gdb_blocks = 0;
++                       *resv_gdb_blocks = 0;
++                       return;
++               }
++               *gdb_blocks = meta_bg ? first_meta_bg : gdb_count;
++               *resv_gdb_blocks = resv_gdb;
++               return;
++       }
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+-       if (ext4_has_feature_meta_bg(sb))
+-               return le32_to_cpu(EXT4_SB(sb)->s_es->s_first_meta_bg);
+-       else
+-               return EXT4_SB(sb)->s_gdb_count;
++       *gdb_blocks = ext4_bg_num_gdb_meta(sb, group);
++       *resv_gdb_blocks = 0;
+ }
 
-If you want to undo deduplication, reply with:
-#syz undup
+ /**
+@@ -919,15 +952,10 @@ static unsigned long
+ext4_bg_num_gdb_nometa(struct super_block *sb,
+  */
+ unsigned long ext4_bg_num_gdb(struct super_block *sb, ext4_group_t group)
+ {
+-       unsigned long first_meta_bg =
+-                       le32_to_cpu(EXT4_SB(sb)->s_es->s_first_meta_bg);
+-       unsigned long metagroup = group / EXT4_DESC_PER_BLOCK(sb);
+-
+-       if (!ext4_has_feature_meta_bg(sb) || metagroup < first_meta_bg)
+-               return ext4_bg_num_gdb_nometa(sb, group);
+-
+-       return ext4_bg_num_gdb_meta(sb,group);
++       unsigned long gdb_blocks, resv_gdb_blocks;
+
++       ext4_bg_num_gdb_and_resv(sb, group, &gdb_blocks, &resv_gdb_blocks);
++       return gdb_blocks;
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_bg_num_gdb);
+
+@@ -938,23 +966,12 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_bg_num_gdb);
+ unsigned int ext4_num_base_meta_blocks(struct super_block *sb,
+                                       ext4_group_t block_group)
+ {
+-       struct ext4_sb_info *sbi = EXT4_SB(sb);
+-       unsigned num;
+-
+-       /* Check for superblock and gdt backups in this group */
+-       num = ext4_bg_has_super(sb, block_group);
++       unsigned long gdb_blocks, resv_gdb_blocks;
+
+-       if (!ext4_has_feature_meta_bg(sb) ||
+-           block_group < le32_to_cpu(sbi->s_es->s_first_meta_bg) *
+-                         sbi->s_desc_per_block) {
+-               if (num) {
+-                       num += ext4_bg_num_gdb_nometa(sb, block_group);
+-                       num += le16_to_cpu(sbi->s_es->s_reserved_gdt_blocks);
+-               }
+-       } else { /* For META_BG_BLOCK_GROUPS */
+-               num += ext4_bg_num_gdb_meta(sb, block_group);
+-       }
+-       return num;
++       ext4_bg_num_gdb_and_resv(sb, block_group, &gdb_blocks,
++                                &resv_gdb_blocks);
++       return ext4_bg_has_super(sb, block_group) + gdb_blocks +
++              resv_gdb_blocks;
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_num_base_meta_blocks);
+
+diff --git a/fs/ext4/block_validity-test.c b/fs/ext4/block_validity-test.c
+index 97817befd..d7b12ed97 100644
+--- a/fs/ext4/block_validity-test.c
++++ b/fs/ext4/block_validity-test.c
+@@ -584,6 +584,7 @@ static int bv_test_init(struct kunit *test)
+        set_opt(sb, ERRORS_CONT);
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_md_lock);
+        INIT_WORK(&sbi->s_sb_upd_work, bv_test_sb_upd_work);
+        timer_setup(&sbi->s_err_report, bv_test_err_timer, 0);
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c18133..d3e3b5446 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -1623,6 +1623,8 @@ struct ext4_sb_info {
+        struct ext4_super_block *s_es;  /* Pointer to the super block
+in the buffer */
+        /* Array of bh's for the block group descriptors */
+        struct buffer_head * __rcu *s_group_desc;
++       /* Protects GDT and meta_bg layout updates during online resize */
++       seqlock_t s_gdb_lock;
+        unsigned int s_mount_opt;
+        unsigned int s_mount_opt2;
+        unsigned long s_mount_flags;
+@@ -2927,6 +2929,9 @@ extern ext4_group_t ext4_get_group_number(struct
+super_block *sb,
+                                          ext4_fsblk_t block);
+
+ extern int ext4_bg_has_super(struct super_block *sb, ext4_group_t group);
++void ext4_bg_num_gdb_and_resv(struct super_block *sb, ext4_group_t group,
++                             unsigned long *gdb_blocks,
++                             unsigned long *resv_gdb_blocks);
+ extern unsigned long ext4_bg_num_gdb(struct super_block *sb,
+                        ext4_group_t group);
+ extern ext4_fsblk_t ext4_new_meta_blocks(handle_t *handle, struct inode *inode,
+diff --git a/fs/ext4/fsmap-test.c b/fs/ext4/fsmap-test.c
+index 0142dd7d2..e6223b323 100644
+--- a/fs/ext4/fsmap-test.c
++++ b/fs/ext4/fsmap-test.c
+@@ -235,6 +235,7 @@ static struct fsmap_test_ctx
+*fsmap_create_ctx(struct kunit *test,
+        ctx->log_bdev_file.f_mapping = &ctx->log_bdev.vfs_inode.i_data;
+
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        ratelimit_state_init(&sbi->s_err_ratelimit_state,
+                             DEFAULT_RATELIMIT_INTERVAL,
+diff --git a/fs/ext4/fsmap.c b/fs/ext4/fsmap.c
+index f41c2298d..51cf9dc7c 100644
+--- a/fs/ext4/fsmap.c
++++ b/fs/ext4/fsmap.c
+@@ -371,11 +371,8 @@ static unsigned int ext4_getfsmap_find_sb(struct
+super_block *sb,
+                                          ext4_group_t agno,
+                                          struct list_head *meta_list)
+ {
+-       struct ext4_sb_info *sbi = EXT4_SB(sb);
+        ext4_fsblk_t fsb = ext4_group_first_block_no(sb, agno);
+-       ext4_fsblk_t len;
+-       unsigned long first_meta_bg = le32_to_cpu(sbi->s_es->s_first_meta_bg);
+-       unsigned long metagroup = agno / EXT4_DESC_PER_BLOCK(sb);
++       unsigned long gdb_blocks, resv_gdb_blocks;
+        int error;
+
+        /* Record the superblock. */
+@@ -387,27 +384,18 @@ static unsigned int ext4_getfsmap_find_sb(struct
+super_block *sb,
+        }
+
+        /* Record the group descriptors. */
+-       len = ext4_bg_num_gdb(sb, agno);
+-       if (!len)
++       ext4_bg_num_gdb_and_resv(sb, agno, &gdb_blocks, &resv_gdb_blocks);
++       if (!gdb_blocks)
+                return 0;
+-       error = ext4_getfsmap_fill(meta_list, fsb, len,
++       error = ext4_getfsmap_fill(meta_list, fsb, gdb_blocks,
+                                   EXT4_FMR_OWN_GDT);
+        if (error)
+                return error;
+-       fsb += len;
++       fsb += gdb_blocks;
+
+        /* Reserved GDT blocks */
+-       if (!ext4_has_feature_meta_bg(sb) || metagroup < first_meta_bg) {
+-               len = le16_to_cpu(sbi->s_es->s_reserved_gdt_blocks);
+-
+-               /*
+-                * mkfs.ext4 can set s_reserved_gdt_blocks as 0 in some cases,
+-                * check for that.
+-                */
+-               if (!len)
+-                       return 0;
+-
+-               error = ext4_getfsmap_fill(meta_list, fsb, len,
++       if (resv_gdb_blocks) {
++               error = ext4_getfsmap_fill(meta_list, fsb, resv_gdb_blocks,
+                                           EXT4_FMR_OWN_RESV_GDT);
+                if (error)
+                        return error;
+diff --git a/fs/ext4/ialloc-test.c b/fs/ext4/ialloc-test.c
+index c68b60c95..362125e83 100644
+--- a/fs/ext4/ialloc-test.c
++++ b/fs/ext4/ialloc-test.c
+@@ -844,6 +844,7 @@ static int ialloc_test_init(struct kunit *test)
+        set_opt(sb, ORDERED_DATA);
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_md_lock);
+        mutex_init(&sbi->s_fc_lock);
+        INIT_LIST_HEAD(&sbi->s_fc_q[FC_Q_MAIN]);
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d856..7d1dc755a 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7441,6 +7441,7 @@ int ext4_meta_trans_blocks(struct inode *inode,
+int lblocks, int pextents,
+                           int alloc_extents)
+ {
+        ext4_group_t groups, ngroups = ext4_get_groups_count(inode->i_sb);
++       unsigned long gdb_count;
+        int gdpblocks;
+        int idxblocks;
+        int ret;
+@@ -7459,8 +7460,9 @@ int ext4_meta_trans_blocks(struct inode *inode,
+int lblocks, int pextents,
+        gdpblocks = groups;
+        if (groups > ngroups)
+                groups = ngroups;
+-       if (groups > EXT4_SB(inode->i_sb)->s_gdb_count)
+-               gdpblocks = EXT4_SB(inode->i_sb)->s_gdb_count;
++       gdb_count = READ_ONCE(EXT4_SB(inode->i_sb)->s_gdb_count);
++       if (groups > gdb_count)
++               gdpblocks = gdb_count;
+
+        /* bitmaps and block group descriptor blocks */
+        ret = idxblocks + groups + gdpblocks;
+diff --git a/fs/ext4/mballoc-test.c b/fs/ext4/mballoc-test.c
+index bd5dabf74..ac5744391 100644
+--- a/fs/ext4/mballoc-test.c
++++ b/fs/ext4/mballoc-test.c
+@@ -179,6 +179,7 @@ static struct super_block *mbt_ext4_alloc_super_block(void)
+
+        bgl_lock_init(sbi->s_blockgroup_lock);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        ratelimit_state_init(&sbi->s_err_ratelimit_state, 5 * HZ, 10);
+        ratelimit_state_init(&sbi->s_warning_ratelimit_state, 5 * HZ, 10);
+        ratelimit_state_init(&sbi->s_msg_ratelimit_state, 5 * HZ, 10);
+diff --git a/fs/ext4/resize-test.c b/fs/ext4/resize-test.c
+index 81c9fd968..725267aa2 100644
+--- a/fs/ext4/resize-test.c
++++ b/fs/ext4/resize-test.c
+@@ -699,6 +699,7 @@ static int resize_test_init(struct kunit *test)
+        sbi->s_blockgroup_lock = &ctx->bgl;
+        bgl_lock_init(&ctx->bgl);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_md_lock);
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        spin_lock_init(&sbi->s_es_lock);
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 8bc79819e..c643c3de2 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -925,14 +925,17 @@ static int add_new_gdb(handle_t *handle, struct
+inode *inode,
+               EXT4_SB(sb)->s_gdb_count * sizeof(struct buffer_head *));
+        rcu_read_unlock();
+        n_group_desc[gdb_num] = gdb_bh;
+-       rcu_assign_pointer(EXT4_SB(sb)->s_group_desc, n_group_desc);
+-       EXT4_SB(sb)->s_gdb_count++;
+-       ext4_kvfree_array_rcu(o_group_desc);
+
+        lock_buffer(EXT4_SB(sb)->s_sbh);
+-       le16_add_cpu(&es->s_reserved_gdt_blocks, -1);
++       write_seqlock(&EXT4_SB(sb)->s_gdb_lock);
++       rcu_assign_pointer(EXT4_SB(sb)->s_group_desc, n_group_desc);
++       WRITE_ONCE(EXT4_SB(sb)->s_gdb_count, EXT4_SB(sb)->s_gdb_count + 1);
++       WRITE_ONCE(es->s_reserved_gdt_blocks,
++                  cpu_to_le16(le16_to_cpu(es->s_reserved_gdt_blocks) - 1));
++       write_sequnlock(&EXT4_SB(sb)->s_gdb_lock);
+        ext4_superblock_csum_set(sb);
+        unlock_buffer(EXT4_SB(sb)->s_sbh);
++       ext4_kvfree_array_rcu(o_group_desc);
+        err = ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
+        if (err)
+                ext4_std_error(sb, err);
+@@ -994,8 +997,10 @@ static int add_new_gdb_meta_bg(struct super_block *sb,
+                return err;
+        }
+
++       write_seqlock(&EXT4_SB(sb)->s_gdb_lock);
+        rcu_assign_pointer(EXT4_SB(sb)->s_group_desc, n_group_desc);
+-       EXT4_SB(sb)->s_gdb_count++;
++       WRITE_ONCE(EXT4_SB(sb)->s_gdb_count, EXT4_SB(sb)->s_gdb_count + 1);
++       write_sequnlock(&EXT4_SB(sb)->s_gdb_lock);
+        ext4_kvfree_array_rcu(o_group_desc);
+        return err;
+ }
+@@ -1955,10 +1960,13 @@ static int ext4_convert_meta_bg(struct
+super_block *sb, struct inode *inode)
+                goto errout;
+
+        lock_buffer(sbi->s_sbh);
++       ext4_update_dynamic_rev(sb);
++       write_seqlock(&sbi->s_gdb_lock);
+        ext4_clear_feature_resize_inode(sb);
++       WRITE_ONCE(sbi->s_es->s_first_meta_bg,
++                  cpu_to_le32(num_desc_blocks(sb, sbi->s_groups_count)));
+        ext4_set_feature_meta_bg(sb);
+-       sbi->s_es->s_first_meta_bg =
+-               cpu_to_le32(num_desc_blocks(sb, sbi->s_groups_count));
++       write_sequnlock(&sbi->s_gdb_lock);
+        ext4_superblock_csum_set(sb);
+        unlock_buffer(sbi->s_sbh);
+
+diff --git a/fs/ext4/super-test.c b/fs/ext4/super-test.c
+index 606798ef0..aa120ef30 100644
+--- a/fs/ext4/super-test.c
++++ b/fs/ext4/super-test.c
+@@ -405,6 +405,7 @@ static int super_test_init(struct kunit *test)
+
+        spin_lock_init(&sbi->s_bdev_wb_lock);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        spin_lock_init(&sbi->s_md_lock);
+        INIT_WORK(&sbi->s_sb_upd_work, super_test_sb_upd_work);
+        timer_setup(&sbi->s_err_report, super_test_err_timer, 0);
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6..2fec1b17f 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5552,6 +5552,7 @@ static int __ext4_fill_super(struct fs_context
+*fc, struct super_block *sb)
+
+        timer_setup(&sbi->s_err_report, print_daily_error_info, 0);
+        spin_lock_init(&sbi->s_error_lock);
++       seqlock_init(&sbi->s_gdb_lock);
+        mutex_init(&sbi->s_error_notify_mutex);
+        INIT_WORK(&sbi->s_sb_upd_work, update_super_work);
+
+--
+2.50.1 (Apple Git-155)
