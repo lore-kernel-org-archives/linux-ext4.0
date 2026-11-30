@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057914;
-	b=DRH7l4Ho4rD+CfoqoDAxZ4MbtJLwi+6g99nE85Xl3GYxqai21qXPsM5wukNOZwZp3uBu
-	 Q/omh3ykAXOfQifD6IoJBVIwjawEdkNI2wbWFSKpVDhCATZlQbLn8qc+qxsih2rC3qK7S
-	 urjVBVWSu1PB2bWeZOW9JO/Hkep6Qu3br5kg7JqSmQOGsDmn32wgi9FSLWVxI0kEDm9AI
-	 EvjwhXZ9kWCcV2ZFh6ms72WQ6eSNt/tEJFSy49KnI3RE7tdq33UwDR2SiuWyUDJJmUuay
-	 /O7J/A81WOddrX9/1tuV4pJmdQ0RZ+jx1tbCAbYlYYbV2FyFmmQddjNQAOn/CL55YIg==
+	t=1796058595;
+	b=q+YRFYm160ogyZxFpb09FfTu+ShemQZ6yTFHFYSV6CgTNwBKCKZg6DHgG8G8vcV61LcM
+	 /HPiQg+PFpWg3ZF29N1MLB7H1KKzGDj43xIwm1D0sqj71Uu6pPZd6vpgdB8BT97EExMbD
+	 1u2IXK1DLDqDNEvoMxf/E/BTJTTfptend+faxT8G/5w7OhH7TGQO/XeXGDPShNbjP2aqV
+	 ubEZFqBE9qrvFFJljT396IJOSw+w0bZYmDnUL+7fr8b1obX05p5M/yU3lumbwuhONNSw6
+	 HGbjhdNh+3IVCsaJ5MfcMStenA0ubiJMtNE+MYV4UUTn4IhBNxJd1Cn7ZgiUnyEG5kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058595;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fyqCvXpBEf+5MOob+QPCwaOT7bCVv1fqbURswlMItVg=;
-	b=pa2H2zRq++Sff2oiaGUzdgFIsHpp9q6JRlytxLYS85v1e1kUBY0v+9+mhQ9+cx2Wviaw
-	 GCLHY4Fwj2H8aFWvCvpMtfEEoNoXnTUxGKzAFVaVh8WQ7Y387TE1ilxzXVH9zJWguyniF
-	 erYCaI8To/MIOqWEn3fac8J3Yr5ZkW3OieED1k6+oN08DTQHDmzQRVDvdiRF9F4vhMX6y
-	 VQs5Dyi0+/HQWRhgp0qvzKvP1HjjJUCNxsqxD2omi8h2KIRX7sQWEAlZFVgWK4x48uSsN
-	 bIp9kLyUr4EUndXmKvA/DYpfoPiytaXzPNMG2aZYIEIhKGIJe8BVoveQpcV9nrduBcQ==
+	bh=E6ELrhAvMj7YrNoRerksTt5Tbs2Lt8mHPWpjbCHz3Xk=;
+	b=pmLAQoRI3RYO+M8b4ijgxTBlLcrjJoCEVkrWLuNyXy+6Wmt3QoDiOVvV2YhwDuGAcxGS
+	 wXc8CJhgJx5wB2Gaqz3hkLiI5nW92x9LWT81VYKR/as2qWd5M3sZBNLcLQ/9EbCzH9vm2
+	 7vFIVWHQ+zlMbGPZD5cUZPg6PcworCjCfYDi560i7CFAB3S74kie8E9KdF6QKwXjmdTYf
+	 Gna/0p1niY14ff1Yp/kaI4ru2y7uSx/fmZnrmR1bJ2Ihm0RphY0atCT5/mfaBXcCwVm57
+	 UIgYnhEdT28s2Kfuybx6y6u2HgSAf/9GL1zqbpbsq0uBOnVXvtAra9vRdlEWmJ0jI2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkQrlijr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7sEmTj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FA1606A320
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 16:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A58606A331
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 17:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkQrlijr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F891F0089B;
-	Mon, 30 Nov 2026 16:58:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf7sEmTj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84911F0089C;
+	Mon, 30 Nov 2026 17:09:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057914;
-	bh=fyqCvXpBEf+5MOob+QPCwaOT7bCVv1fqbURswlMItVg=;
+	s=k20260515; t=1796058595;
+	bh=E6ELrhAvMj7YrNoRerksTt5Tbs2Lt8mHPWpjbCHz3Xk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IkQrlijrGef9swx5/OtFWnGFfIzJ146Z7qEjvnUOFpLpnvmfqB00xE5ToSi4GQCU8
-	 seo/uEVW6Xlz5CbuI1l194LhhwsWxqeuUyumCtB1lRJo0qhtCS7+owDItk8jGU2iri
-	 Kl1ce9sH2rimjcTLHCT+6zm3nvjVlVXZtYk/nBUnzFHCOsjX1v+JGm/jiEh7HNEPtZ
-	 gD8qnVVKPBZQ7JJykYDXKk1KJQ1uOmY/9WBih7QYmpfIjQXnklXyWVu2fljYpWNqzW
-	 ExstllfY8xJC/lfyn49YI5op9ztaZvOXvaSK+NHysb+9XFqEnvx2qr7UJWJQZNIDAx
-	 5IZX8Et1kIpMw==
-Message-ID: <sashiko-outbox-241648@kernel.org>
+	b=bf7sEmTjmDDz8reLDXEa8x2VO6l6llclJK6lUaZO1FILUd3MDiQ0fKobm24HtPDom
+	 35c3LO/+/X4+1pr0Kkohil8SIxPz/lrNXt9Kem+PLVEJouuyPXrfE2GrLGliA057xQ
+	 1t3yxKYDQCncPISAj9D3q/L6pTMQKbqtOAMggYk1JCM1hxkUxksSWcKXY/81fAG1FF
+	 YmJiHiQNY4tpxP59qvCu+73vd50+mivVf5qStyTusJ1hEjcke4Ng2IWjQCmgb9MMs6
+	 PxFv2dcWTTPAkiE4JTBUuZ3TzkK/oXdr7qFDt1tafjLCSK2TKmwnRUn4jb5OGc4GWL
+	 zv0K01d9xS7rw==
+Message-ID: <sashiko-outbox-241665@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ext4: keep tracking newer transactions while older
- tid is fc-ineligible
+Subject: Re: [PATCH 2/2] ext4: track truncated block range in
+ ext4_truncate() for fast commit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xing Ma" <maxing.lan@bytedance.com>, linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu
-In-Reply-To: <20261130163819.13819-4-maxing.lan@bytedance.com>
-References: <20261130163819.13819-1-maxing.lan@bytedance.com>
- <20261130163819.13819-4-maxing.lan@bytedance.com>
+In-Reply-To: <20261130163929.14058-3-maxing.lan@bytedance.com>
+References: <20261130163929.14058-1-maxing.lan@bytedance.com>
+ <20261130163929.14058-3-maxing.lan@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 16:58:33 +0000
+Date: Mon, 30 Nov 2026 17:09:54 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,153 +61,71 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ext4: ext4_rename() checks EXT4_MF_FC_INELIGIBLE causing torn
-  fc tracking
-- [Medium] ext4: ordering race in ext4_fc_cleanup() passes
-  s_fc_ineligible_tid=3D0 to tid_gt()
-- [Low] ext4: unused static ext4_fc_eligible() when
-  CONFIG_EXT4_KUNIT_TESTS=3Dn
+- [High] ext4: NULL pointer dereference in ext4_truncate() on failed
+  journal restart
+- [Medium] ext4: ext4_truncate() skips ext4_fc_track_range() for
+  indirect inodes
 --
 
-commit ab665c709db8ebc5f4e6685eece8b5ca94164b47
+commit 80834a510a624cb3f489ed5a5d96c25207ac7e1e
 Author: Xing Ma <maxing.lan@bytedance.com>
 
-ext4: keep tracking newer transactions while older tid is fc-ineligible
+ext4: track truncated block range in ext4_truncate() for fast commit
 
-This commit introduces ext4_fc_handle_eligible() so that handles in a
-newer transaction continue tracking fast-commit updates while an older
-ineligible transaction is still committing, and only clears
-EXT4_MF_FC_INELIGIBLE in ext4_fc_cleanup() on a full commit.
+This commit calls ext4_fc_track_range() in ext4_truncate() after
+releasing i_data_sem so fast commit records the truncated logical block
+range when ext4_truncate_down() was bypassed or ran in an earlier
+transaction.
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index e03a829e2a10a..27e54ffa4ae5e 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -235,6 +235,31 @@ static bool ext4_fc_eligible(struct super_block *sb)
->  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->  }
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..9edb29ca2e1b7 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -5605,6 +5605,14 @@ int ext4_truncate(struct inode *inode)
+>  		ext4_ind_truncate(handle, inode);
 > =20
-> +static bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *ha=
-ndle)
-> +{
-> +	struct ext4_sb_info *sbi =3D EXT4_SB(sb);
-> +
-> +	if (ext4_fc_disabled(sb))
-> +		return false;
-> +	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
-> +		return true;
-> +	if (!handle || !handle->h_transaction)
-> +		return false;
-> +	/*
-> +	 * EXT4_MF_FC_INELIGIBLE may still be set for an older committing
-> +	 * transaction while new handles are already modifying the next running
-> +	 * transaction. Continue tracking handles whose TID is newer than
-> +	 * s_fc_ineligible_tid so the next transaction is completely tracked
-> +	 * once the older full commit clears EXT4_MF_FC_INELIGIBLE.
-> +	 *
-> +	 * Pairs with smp_wmb() in ext4_fc_mark_ineligible() and
-> +	 * ext4_fc_cleanup().
-> +	 */
-> +	smp_rmb();
-> +	return tid_gt(handle->h_transaction->t_tid,
-> +		      READ_ONCE(sbi->s_fc_ineligible_tid));
-> +}
-
-[Severity: Low]
-Does leaving ext4_fc_eligible() unconditionally defined trigger a
--Wunused-function warning when CONFIG_EXT4_KUNIT_TESTS is disabled?
-
-All non-test callers of ext4_fc_eligible() are replaced with
-ext4_fc_handle_eligible(), leaving ext4_fc_eligible_test() under
-#if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS) as the only caller.
-
-[ ... ]
-
-> @@ -513,7 +540,7 @@ void ext4_fc_track_unlink(handle_t *handle, struct de=
-ntry *dentry)
->  {
->  	struct inode *inode =3D d_inode(dentry);
-> =20
-> -	if (ext4_fc_eligible(inode->i_sb))
-> +	if (ext4_fc_handle_eligible(inode->i_sb, handle))
->  		__ext4_fc_track_unlink(handle, inode, dentry);
->  }
-
-[Severity: High]
-Can a rename in transaction T + 1 still suffer torn fast-commit tracking
-while transaction T is committing?
-
-ext4_rename() calls ext4_fc_track_unlink(handle, new.dentry), which now
-uses ext4_fc_handle_eligible(), but then checks EXT4_MF_FC_INELIGIBLE
-directly before tracking the link and unlink of the renamed file:
-
-fs/ext4/namei.c:ext4_rename() {
-    ...
-		if (new.inode)
-			ext4_fc_track_unlink(handle, new.dentry);
-		if (test_opt2(sb, JOURNAL_FAST_COMMIT) &&
-		    !(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&
-		    !(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
-			__ext4_fc_track_link(handle, old.inode, new.dentry);
-			__ext4_fc_track_unlink(handle, old.inode, old.dentry);
-			if (whiteout)
-				__ext4_fc_track_create(handle, whiteout,
-						       old.dentry);
-		}
-    ...
-}
-
-For an overwriting rename in T + 1 while T is performing a full commit,
-fast commit tracks EXT4_FC_TAG_UNLINK for new.dentry (and the inode
-updates via ext4_mark_inode_dirty()) without tracking EXT4_FC_TAG_LINK for
-new.dentry or EXT4_FC_TAG_UNLINK for old.dentry.  Once T finishes and a
-subsequent fsync() commits T + 1, crash recovery replays the destination
-unlink without linking the replacement file.
-
-[ ... ]
-
-> @@ -1782,9 +1809,11 @@ static void ext4_fc_cleanup(journal_t *journal, in=
-t full, tid_t tid)
->  	list_splice_init(&sbi->s_fc_q[FC_Q_STAGING],
->  				&sbi->s_fc_q[FC_Q_MAIN]);
-> =20
-> -	if (tid_geq(tid, sbi->s_fc_ineligible_tid)) {
-> -		sbi->s_fc_ineligible_tid =3D 0;
-> +	if (full && tid_geq(tid, sbi->s_fc_ineligible_tid)) {
->  		ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-> +		/* Pairs with smp_rmb() in ext4_fc_handle_eligible(). */
-> +		smp_wmb();
-> +		WRITE_ONCE(sbi->s_fc_ineligible_tid, 0);
->  	}
+>  	up_write(&ei->i_data_sem);
+> +	if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
 
 [Severity: Medium]
-Can ext4_fc_handle_eligible() race with ext4_fc_cleanup() and pass
-s_fc_ineligible_tid =3D=3D 0 to tid_gt()?
+Should ext4_fc_track_range() be called unconditionally here, as in
+ext4_truncate_down()?
 
-Because both functions access EXT4_MF_FC_INELIGIBLE before
-s_fc_ineligible_tid, a reader can see the flag set and then read the
-zeroed TID:
+ext4_fc_track_inode() is called unconditionally earlier in
+ext4_truncate(), which resets ei->i_fc_lblk_len to 0 in a new
+transaction, and ext4_ind_truncate() removes the truncated tail from the
+extent status tree and can also restart the journal handle.  When an
+indirect-mapped inode is truncated without calling ext4_fc_track_range(),
+ei->i_fc_lblk_len stays 0, so ext4_fc_snapshot_inode_data() returns 0
+with no ranges instead of hitting an extent status tree miss (-EAGAIN)
+and falling back to a full commit.  Fast commit then writes an
+EXT4_FC_TAG_INODE record for the indirect-mapped inode, causing
+ext4_fc_replay_inode() -> ext4_ext_clear_bb() to fail journal recovery
+with -EFSCORRUPTED.
 
-CPU0                                    CPU1
-ext4_fc_handle_eligible()               ext4_fc_cleanup()
-  ext4_test_mount_flag(
-    ..., EXT4_MF_FC_INELIGIBLE) =3D=3D 1
-                                          ext4_clear_mount_flag(
-                                            ..., EXT4_MF_FC_INELIGIBLE)
-                                          smp_wmb()
-                                          WRITE_ONCE(
-                                            sbi->s_fc_ineligible_tid, 0)
-  smp_rmb()
-  tid_gt(t_tid, 0)  <-- false when t_tid >=3D 0x80000000
+> +		ext4_lblk_t start_lblk;
+> +
+> +		start_lblk =3D inode->i_size > 0 ?
+> +			(inode->i_size - 1) >> inode->i_blkbits : 0;
+> +		ext4_fc_track_range(handle, inode, start_lblk,
+> +				    EXT_MAX_BLOCKS - 1);
+> +	}
+>  	if (err)
+>  		goto out_stop;
 
-As noted in ebc4b2c1ac92 ("ext4: fix incorrect tid assumption in
-ext4_fc_mark_ineligible()"), tid_gt() uses signed 32-bit subtraction
-((int)(x - y) > 0), so tid_gt(t_tid, 0) returns false whenever t_tid has
-bit 31 set, causing ext4_fc_handle_eligible() to skip tracking for
-transaction T + 1.
+[Severity: High]
+Can calling ext4_fc_track_range() before checking err cause a NULL
+pointer dereference on handle->h_transaction?
+
+If ext4_ext_truncate() -> ext4_ext_remove_space() runs out of handle
+credits and calls jbd2__journal_restart() after the journal has aborted,
+stop_this_handle() sets handle->h_transaction =3D NULL before
+start_this_handle() fails with -EROFS.  Calling ext4_fc_track_range() on
+that error path reaches ext4_fc_track_template(), which dereferences
+handle->h_transaction->t_tid before the if (err) check jumps to out_stop.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130163819.1381=
-9-1-maxing.lan@bytedance.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130163929.1405=
+8-1-maxing.lan@bytedance.com?part=3D2
