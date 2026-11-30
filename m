@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056520;
-	b=SeYdtosIxvWL82SSe/eB77KsaJ8n/uyJ1DPuL/MavbZjCxezClpZZ4MAsPErEop2pf3v
-	 pb2jT0rgEiWILre4iT7aaSAl7375LOjMbibo+B73YfG3IzLekn3Qif7z24HJEqF4pG1Xx
-	 GFcSd5GuiPZCNIsrw3I+jW613xeSP2HrrhC1lK+mdv+KlDXeF+ndb+WmIlQRf08q/uvs6
-	 naZQxC+NfHiQUPiTN8q7eNtnXlHcp6TPaVtlPWcF0Z5bhWN6xI0lvWq+SyQ15G6LQtFco
-	 SC7iMY2mj8r3rYyb2fM/mZOJlnAyetFTRreuheWuKl1KbmpUXfx9pRyhwnR3sJIuYdg==
+	t=1796056601;
+	b=a1usLzus862ND4VH0+N0kNc7hhYE8UPBPwgmG4Jv352+0+Kb8ZUAizyyMEfXU3JdLuHj
+	 ky8y24qaeW6kJ3VDvbwlwQ5R196e+0MXIw0GYHcZ5wr4r0zqFb3R65ddacP3i6+jLwECu
+	 9GRW614lVBV39J5BAm5C/2kba3jia7u2exNqI9yJlEXqYeL4KWuDkSIV2QjM/xeJFjmvX
+	 BDg/UHPsaMIMD29iYM1XbPIe9vBQyyRhFYzABnAYLDXn+XtCVWb8P1KouE2COUdjGIB6q
+	 B/lUhPxlOMM38SYbaIL1838cSLwnUKdAtRYNC/Q0aHJETIsVWN2BtRIusf6SHcxZrKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056520;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id;
-	bh=dK/TrZKhHyoOYWKMVgW0YIjDgBo7nhZ9l0vvUtBxrlw=;
-	b=hyWl/Fv3Sp/n20wfXeApjQDPp99Zbjf/d3GnMCLJsjyDnChKss59ZZFl6RHPgMkU6B1O
-	 FhLeCII+AWcEFKVJYi8LVFu8R3lG2pnDFVjxrd6qo0CzxX6j8qWz/+omR/r3R6mYJ4Yqw
-	 wPUIOgewZlUtTBXzgA9KBbzbseS2ge1/6snvYmWPNAb+jn3sYVbEMFzEkDCTxGpy85j0d
-	 7b7cD5D/LzaIGbygy4PTijkMkSuZkT3dTL4uhRY+9pwInIpJeqBKR3TtG2hmj3lX7rC7i
-	 qU8u5eYJ57sryE3gc0vUF7J5CKv+5y346OAbMPw/vfW48X7RipquG9ubUOSHnB+k/nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056601;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ja9dpTy3frFFCCxWQHEI0oOrzZcy6I+eYnr9o5I2Ps4=;
+	b=iZfiLtK7OWzsKx5e4GcwvyI119MXGb6FK1GqBk8mg8T/Yt5DT8GBx9Ulk/KJQy3FPUxQ
+	 yh790Xfk/dLrhL/MWFnf7vEnAqTg4s903c6GhBPv5kKrAkH+Jpw9E/whDP6Iv/hQ2Ppbw
+	 nLGhaEAoTggEN+etwuP4ZbJU25ih65/yQl7ESP1uWuugwALrDCAF2qIufycKVCixSil0r
+	 ftI7+82mxVA8c4c9VIAvTE5Ui+wbfj1TgK3DDxkLbD34shDQV4G7V7jiDjolAAHpBo3qO
+	 i9E+VjRU/Wi3eS4vwiQj00mgzJAMVykaN/UKTe7dcCtL5wD+PllZ3nbh0vIo91IZKew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krisman.be;
-	spf=pass smtp.mailfrom=krisman.be;
-	dkim=pass header.d=krisman.be header.i=@krisman.be header.a=rsa-sha256 header.s=MBO0001 header.b=lv35dtpM;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=HQd20sG6;
+	arc=none smtp.remote-ip=43.163.128.53
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BEE606A32D;
-	Mon, 30 Nov 2026 16:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09BEE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krisman.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krisman.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB77606A31C;
+	Mon, 30 Nov 2026 16:36:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB77606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=krisman.be header.i=@krisman.be header.a=rsa-sha256 header.s=MBO0001 header.b=lv35dtpM
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jdV4J2nrtzKvmn;
-	Mon, 30 Nov 2026 17:35:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=krisman.be; s=MBO0001;
-	t=1796056512;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dK/TrZKhHyoOYWKMVgW0YIjDgBo7nhZ9l0vvUtBxrlw=;
-	b=lv35dtpMWwqgOyn2Ub8biisIG6ZAC1A1hHuIQSlBzfUNJVyMFUsf8MpMhvEjSWEbZ2Saq7
-	IdKQQo2lryuRFa8tAewnymGMKiXA2mf0Hf7+wtvtVDpJua+0OcxLDZ0WcfDzn+Tc07lAkU
-	/+1LVYpqup6S+jrQfi1Z3IwE/oEy5f8yc9CEr1p4sAwEVHsyagxmVDKoP1PV9IzaLatc2F
-	BYb0cH9A2UeWWgdvYpC1rwaxUo0P2WJaZ25Cju+UcdFqz4nZJY8+pTBkvUotRpLxwNJwGB
-	625tsXngrpnGihAsFz0d8ZH+iGDG4PFwvKq+lWH/ni8fNUQL8R7cq14PFMxnrQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of gabriel@krisman.be designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=gabriel@krisman.be
-From: Gabriel Krisman Bertazi <gabriel@krisman.be>
-To: Edward Adam Davis <eadavis@sina.com>,
- syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Cc: djwong@kernel.org, jack@suse.cz, linux-ext4@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com, tytso@mit.edu
-Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
-In-Reply-To: <20261130110526.116017-1-eadavis@sina.com>
-References: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
- <20261130110526.116017-1-eadavis@sina.com>
-Date: Mon, 30 Nov 2026 11:35:07 -0500
-Message-ID: <87tskyb7lw.fsf@cartola>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=HQd20sG6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796056589; bh=ja9dpTy3frFFCCxWQHEI0oOrzZcy6I+eYnr9o5I2Ps4=;
+	h=From:To:Cc:Subject:Date;
+	b=HQd20sG6/pXLVqOO5w/uPijFnqCvWG3uZENvcEGH3Zn5IkXYUpIEjitvprpwn+0Mf
+	 olkde4iwCpZ164FzM1bnD+FAek/CoVAm7xlw5/dKnaWpSnFiNWwexzhc/UnzppzeCu
+	 fB09+BQ1Yw6rZ6i/qQU2D1bHws9692rxRiYdCmMo=
+Received: from [172.18.4.77] ([202.113.185.209])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 91B998B3; Tue, 01 Dec 2026 00:36:27 +0800
+X-QQ-mid: xmsmtpt1796056587tosoclm4a
+Message-ID: <tencent_222E4C65A3387C84A3C85205BE2B46649D09@qq.com>
+X-QQ-XMAILINFO: OYKM/pSuXZktsklcyXykPRBTIfkZF3/v4r2vuQLLsN4DvDwz87iRSY+psvMe/u
+	 BTXrZ0qGtvVx+dTXudtKyElBQha7RgWhy5ZGqe2dBbIoEtmBfb4h9vpIdjUk92Vk27KoNefUcViq
+	 tu2BG+39lcVQJk1RWaKzqC5zwiMu4cWy/dXCVE2vtdGtcUoRjYuJHRL+C2a5l8MuegzH2QKZKzQN
+	 VBwbZ5eliMLEzw4Oxczy58xmT9eiyHXnUzeu7LxiCVsAIPTwOgQJxDl6kpE6ixXu9/1HzS5ZfF9z
+	 OS2G6FEb1s/NPo/mpF/d+e+PlMSI77szvPjuzpLH/MFr3mrFjWXTusWyv+fQLmr7UeQojkQ8rqML
+	 bvzCniKMfwdpjubeDbt25GPGDu2zVYpRGxDYnZ3DsMJlW9q+q92HM561sJUctahDnL+PvuO/FlTB
+	 SGqh/mhmBfZiHjrIK9hZudSyPNYLWqIhlGO3Hz4eyKIfJ28NJrMdMPNcnmXXygbDRZJggSOyrXgG
+	 mtSPtySIrXswaLPKU/cfuPHMD0Cjun3nwfxf67pJ8j8RyiVn1L34Vxji/3eE1b1ZUdFW89O9lnUZ
+	 4S9UpMAe4dUJkgcYxGrlpudXS6SvaHe2O7WAaUoXbxXJrakLjcUvkfJTsqVFDK0woIg5zGxzY5Oq
+	 yYAFOVBZ91VVZSkzNIQN+VDxxx++Btzc8YnokrYknI7KS5IhGGKsMxG9Rr+7QzFfg0ldcw2H4Vcy
+	 kBHCF2c/A4OcHuXnN2p1RacJt9oY6cwvgnV5P05RFXycg9EvSb1k7hXWmn3Vsz67WRMHGMUFoi9x
+	 pGOVEUPLdrw1AxDrkJCQsNOTevc3+G4w/n0iCkFIVJInqQQ9eOfNK8G0uRi+5SZ+39uv+KCrd4hk
+	 DqJ5h1UXopD+S8CSRhwte/NdCNP9oDXgoeGevodf9A9qx0rrhAG+vrPh7Dm8nezoIKs0yajdnUh0
+	 ok3xHiWxfDDza04qzhdYF5gzQ8DRDyY2KytQMBn8baFFQ9ADSbYU0Kj8xmDtHAnhT4Dq9eZQcwFG
+	 6XT5ocdlKG+UPyFfAkiT22+e1LO8qVzEhXK96RhQ==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Guikun Yang <yangguikun19@qq.com>
+To: linux-ext4@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [Bug report] ext4: EXT4_IOC_MOVE_EXT with len == 0 clamps the length
+ to the whole origin file and overwrites the donor
+Date: Tue, 01 Dec 2026 00:40:00 +0800
+X-OQ-MSGID: <ext4-mext-len0-oob-20261201@qq.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -74,37 +75,75 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Queue-Id: 4jdV4J2nrtzKvmn
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Edward Adam Davis <eadavis@sina.com> writes:
+Hi Ted, Jan,
 
-> The EXT4_FEATURE_INCOMPAT_CASEFOLD feature is not enabled during the file
-> system mount process; consequently, s_encoding is not loaded into the
-> superblock. When the EXT4_FEATURE_INCOMPAT_CASEFOLD feature is enabled via
-> EXT4_IOC_SET_TUNE_SB_PARAM, sb->s_encoding is not initialized.
-> After the EXT4_CASEFOLD_FL flag is set on a dir via ext4_ioctl_setflags(),
-> the lookup operation performed on that directory triggers a call to the
-> ext4_fname_setup_ci_filename() function. This function passes the NULL
-> value of dir->i_sb->s_encoding to utf8_casefold(), which subsequently leads
-> to a null-ptr-deref of um->tables within utf8nlookup().
->
-> Added validity checks related to casefold feature to prevent referencing
-> an uninitialized encoding.
+A regular (non-corrupted) ext4 filesystem lets EXT4_IOC_MOVE_EXT with
+me.len == 0 destroy the donor file's data.  The ioctl returns 0 with
+moved_len == 1; after a remount the donor file is left empty and
+e2fsck reports a clean filesystem throughout.
 
-Yeah, I don't think we can really have FEATURE_INCOMPAT_CASEFOLD
-correctly enabled at runtime via SET_TUNE_SB_PARAM and working
-immediately, because we cannot safely overwrite d->d_ops of all existing
-dentries. Even if we start setting ->d_ops for newer dentries after
-setting this flag, or somehow when flipping +F, we need vfs support when
-instantiating negative dentries and ugh.
+## The clamp turns 0 into the whole file
 
-I also don't know if people really need to set FEATURE_INCOMPAT_CASEFOLD
-at runtime, but if the need exists, it should be after a umount-mount to
-ensures the tree is completely pruned from the cache.
+fs/ext4/move_extent.c, mext_check_adjust_range():
 
-Either way if we disable it, like this patch suggests, GET_TUNE_SB_PARAM
-should be changed too to not say it is supported.
+	if (orig_eof <= orig_start)
+		*len = 0;
+	else if (orig_eof < orig_start + *len - 1)
+		*len = orig_eof - orig_start;
+	if (donor_eof <= donor_start)
+		*len = 0;
+	else if (donor_eof < donor_start + *len - 1)
+		*len = donor_eof - donor_start;
+	if (!*len)
+		return -EINVAL;
 
--- 
-Gabriel Krisman Bertazi
+With *len == 0 and orig_start == 0, "orig_start + *len - 1" evaluates
+to U64_MAX, the second comparison is true, and *len is assigned
+orig_eof - orig_start, i.e. the whole origin file.  The subsequent
+"!*len" check passes because *len is no longer zero, and the main loop
+in ext4_move_extents() moves the clamped length as usual.
+
+f18b2b83a727 ("ext4: fix argument checking in EXT4_IOC_MOVE_EXT")
+added the start-beyond-EOF branches to this function, but the
+zero-length request still slips through the "len should not be 0"
+check, because the underflow above it rewrites *len before the check
+runs.
+
+## Reproducer
+
+Two regular files on the same clean ext4 filesystem, origin larger
+than donor:
+
+  ioctl(orig_fd, EXT4_IOC_MOVE_EXT, &(struct move_extent){
+      .orig_start = 0, .donor_start = 0, .len = 0,
+      .donor_fd = donor_fd, .moved_len = 0 });
+
+  returns 0, me.moved_len == 1 for the one-block donor; the donor file
+  is left empty, the change is crossmount-persistent and the original
+  donor contents are unrecoverable.  e2fsck reports no errors before
+  or after.
+
+The reproducer is the ioctl sequence above on a clean ext4 image with
+two regular files; no special image layout is required.
+
+## Fix direction
+
+Reject the zero length before the underflow comparison, e.g. in
+ext4_move_extents() right after locking:
+	if (!len)
+		return -EINVAL;
+
+The new KUnit suite
+(ext4_mext_check_adjust_range_test(), 0940fb9b934c) covers the
+"start beyond EOF clamps len to 0" case but has no len == 0 input
+case; adding one would keep this from regressing.
+
+The clamp logic is unchanged on mainline as of 2026-11-30
+(move_extent.c:557-564) and in v6.19.5.
+
+Thanks,
+Guikun
+
