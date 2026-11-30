@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044956;
-	b=MvGsqk+ANcDeeLYPeDnjt/9k2LIKk17ysGoeD/5l6vZZ67hsD7Bek5gHF4mMwoZHyPls
-	 gNnkxdIzKHgAFyjERjMehhcWGtCpIRTV4E2ZNAmG8fCdLQpNGaj4n0oAcwltz3prJLXul
-	 v6UL5r3joBSGF2PFXlc+ZidzPPdYI0kI8Pj0CVFK59EyKTWiUBFAmw8I99cB/uLHF770Z
-	 HQ+o/aLKyYuwIDyI36Bi9DIguF7zz17zKfXL5rRfzdgL+2ZnEYupGwwQMwfAiwG5gg4t7
-	 hU/xbHc/V9kfnA2p3xKnwuKwIFqro+bWrTDf/93GccgIQVlBc4GJeIS5KeqZPBknHkA==
+	t=1796044963;
+	b=FgkJcCwPvRHJGYMJrTCr4rpSHjmt+JSOzFyI7m2HeNSbf2a5Ho0KoqPhF/4V+Kv9DBC9
+	 OjGPu138k/9tY7HuxkrL+Hy4xIXKuowOXZExp7EcrBDcWQsz1/koJv9MnYCCzU7HKC9XW
+	 3545B5m7dETNp5/0cgKFNBaIfRPlw/61IWMFMQw3lB6UvlWtEHOZ75z9vyxYYDqp8Mycw
+	 Yo2Yw48gAeyNuMxXGER0rY03b5I1gbflhkhuzt23xW02DRk/yLOF0rOVGrY+LNBqmTIXA
+	 e7qdn7iQNsb4UleeCY4h2bzxvmug0UtMmkiOyaTcT8fO2GvBKbKEtOoOLXGWUZOfjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044956;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=oXEyLbc8M7gmio+gvGip3buD25VfJ4KphAoOcxFEq9w=;
-	b=pbnWIcLo0LCjamq+RHYqZ9hATLUuX50aOknqauEqS2VQMUFHj6yBpb3crolCxkiXfRCk
-	 hhhcVMjcXHQMYlLayzaHAXQfq3lbYhUTaWMM78BBrL8NE7ovafgun+Xw2Xd0NxkvihGZi
-	 G4tpI5a//Kv/hGtqofm2iIJYbjClQoevIt0mYjsPyAndW6MEBTIQZfpKPgR7EC4CcVzMI
-	 B21opfYcTBB9zKFb2ALxjulcsiImrsz/+Owa/sSKm0mGKm3gJS9cfn74T803r7PYWvume
-	 RCCduImUrpIb0dhmcB7STWXc2bikWWGgnejx9dOsoGNeeXPydGgj8h7EjfsxlD8Tqnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044963;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=asMUtailRPaALx5ZCGVvJyo7+UlOokKeW0UtY4c+yNc=;
+	b=Z7ox97uiDCKl8idw5nnLW4JZ5OM5nOOe++GPbhfLok+1qA6C8IDDSpam3WLeFQuqSf1Y
+	 0nG758d8cHD5bJeV9fc7kwAOiuS8Frv4zW3k4tkxgSaoMuF1KxO+x0a3VGnhZAjVnkaM5
+	 9dAyVeKWh9OENF//+f0eCRt91XPuLYozDUNw6ApkFk7An6Jfy1HRk+AoOFkGf93N73VX/
+	 aZU9moZAiWbsCNtT+rdzMpeRtTfEkNrcDWU28Hpkvimwe+zkbwXqQW19lzxSbciTA68Ro
+	 CtuO9Q+9/m/wFWzYUiPCt3z8LKIiVigOoA+mC0xX3ttTK3xDg4R0DXlaPM4OKUupW1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imdzfnY7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y27TjeaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8863F606A31C;
-	Mon, 30 Nov 2026 13:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCA2606A680;
+	Mon, 30 Nov 2026 13:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imdzfnY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A67F1F00897;
-	Mon, 30 Nov 2026 13:22:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y27TjeaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9531F00924;
+	Mon, 30 Nov 2026 13:22:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044956;
-	bh=oXEyLbc8M7gmio+gvGip3buD25VfJ4KphAoOcxFEq9w=;
-	h=From:Subject:Date:To:Cc;
-	b=imdzfnY7i+HWeHXD74nePt3wPzMGoBg5dFrA/OTLlghqDmFNkzMk028kAdJUB19N5
-	 RzVKBa7h9Gg6YnYs/FaucS56yNd/1wxRr/tVEkl3Cz0Dx5Cxwu4VS2JtKhhO3pLnqs
-	 CcAUVfkIKueG6T26fv83/4sHmk4z8ZAIF7ZWbGAQeHQs+GBVqhzudDTANuBRN5nheb
-	 akbjaq/FSAkGZJ0Y8G5qALFz7lPMHtIUpt1XLJ92Xo/csoq85jhn1sSFeOf5sZhb1c
-	 FqWCS4uyicWUqB42KElCuLZLxxkzHBWZGf7uG7nz2I4LC0sggQDivUzJ96avPxyNhU
-	 412rODTFcMFzQ==
+	s=k20260515; t=1796044962;
+	bh=asMUtailRPaALx5ZCGVvJyo7+UlOokKeW0UtY4c+yNc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Y27TjeaVeB0AgfIQ2YnwqiQ00NX5howOHuDiP0f/niAdjtgNqrqYe1Bq2tzQhzViN
+	 wGxvD7R+c3yAHoA/TQhpGYxv5sq9/SUlGJHSd1bHM0RBr8gr5sjdrVf5c0qzFUrTa2
+	 CNwykQazjilaVAiFe6xj397f2qdonhYtDMOUImu3JwqNLZma6/Lfwnq4ExTfa6EJgK
+	 ybQCNtg+jnQ/16d75BPj34t8uVnDnsREsAeK51KnBluq2OCh7KBjUG0tb81xnxLF2F
+	 i5FaDYIT7ibB64/CQIyaBrZ578PsoKRKWUTmYO8+2X49RQJWN+i3+9imiOzrPzHZ8Q
+	 8H1AxGkT8ZZbw==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/4] ext4: don't fail FS_IOC_{SETFLAGS,FSSETXATTR} after
- applying them aka things that fell out of my uapi16 library work
-Date: Mon, 30 Nov 2026 14:22:12 +0100
-Message-Id: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
+Date: Mon, 30 Nov 2026 14:22:15 +0100
+Subject: [PATCH 3/4] ext4: split the flag checks out of
+ ext4_ioctl_setflags()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -56,99 +55,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/13MywrCMBCF4Vcps3ZKU0NBX0VEkjhJ4yWVmaiF0
- nc30Z3L/3D4FhDiSAL7ZgGmV5Q4pRJq04AbTQqE8Vwa+q4flNp2+J74ijRnjULZ30yQ0z0GNpl
- QK1I7rwevSUEBHkw+zl/8cPy1PO2FXK5ifVgjhJZNcmOdqt1Wu/232/qEdf0Akvmvf7AAAAA=
-X-Change-ID: 20261130-work-ext4-setflags_migrate-41e19f46f4e1
+Message-Id: <20261130-work-ext4-setflags_migrate-v1-3-80f1875cfadc@kernel.org>
+References: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
+In-Reply-To: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
 To: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
  linux-ext4@vger.kernel.org
 Cc: linux-fsdevel@vger.kernel.org, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4004; i=brauner@kernel.org;
- h=from:subject:message-id; bh=ZKA9WCPQA7SZ2JwmPZy1ncjHQOPHXLDnKwnNq7qb4w4=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzVkw2CmaNuxtix/65XnLnhS38NRHfPScu+brB8oKN3
- zpLG9njHaUsDGJcDLJiiiwO7Sbhcst5KjYbZWrAzGFlAhnCwMUpABNp12BkmGX4PqTs4km3/TPE
- Lh9VPjOrJzJSa53SnfREbnvXy+L7DjEy3HkQK/A9J/fQCeXEvfGp5199vmk8U2yqr/LzjfZFLsJ
- HOAE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3377; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=NUNKaoapUgnfPQlONeHtaATAo4NP5CyrLhu11RwCm5g=;
+ b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzVkwzuRRStGfdY4ani703fD/2hu3AS7sj2wy6g07lz
+ Pob97lQqqOUhUGMi0FWTJHFod0kXG45T8Vmo0wNmDmsTCBDGLg4BWAivscZ/gcc4e69JlPLFXJ6
+ 8cSXvo6Tbn3esHPTF+vzdUsds18V2uYz/BWSaRDzXF3nm534tkp2Ye2LtrNWdQw31yqvmvD/NVN
+ sORsA
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-I'm working on a uapi16 shared library and tool that generates
-filesystem manifests according to https://uapi-group.org/specifications/specs/file_manifest
-
-It's a Rust crate + C shared library + Rust binary. It has extensive
-testing and as part of that some ext4 misbehavior was detected. So
-here's my attempt at fixing it:
-
-ext4 fails FS_IOC_SETFLAGS and FS_IOC_FSSETXATTR after it has already
-written part of the request. The flags and the ctime are written first
-and only then is the block mapping converted, the journaling mode
-switched or the project ID changed. If one of those is refused the call
-fails but the flags stick. We hit this with a test that passed
-FS_NODUMP_FL | FS_NOATIME_FL to FS_IOC_SETFLAGS without reading the
-flags first. It got EOPNOTSUPP back with both flags set.
-
-xfs and btrfs check everything before they write anything and then do
-the whole change in a single transaction. This gets ext4 there for
-everything that can share a handle. Converting to block mapping and
-changing the project ID now happen in the same handle as the flags.
-
-The first patch fixes ext4_ext_migrate(). Since v5.5 it returns the
-result of its last credit check instead of its own, so a conversion to
-extents that fails with ENOSPC is reported as success and a restarted
-handle comes back as 1. Once the conversion runs before the flags that
-1 would silently drop the rest of the call.
-
-The one real question is what to do about a cleared extent flag that
-ext4 can't honor. Callers that don't start from FS_IOC_GETFLAGS leave
-the flag out. Today that silently converts small files to block mapping
-and fails for everything else. I'm treating it like the other visible
-but unsettable flags. If anything else was asked for the rest is applied
-and the call succeeds. If clearing the extent flag is all that was asked
-for it still fails and nothing changes. btrfs silently leaves NOCOW
-alone on a non-empty file too.
-
-Failing and changing nothing would be stricter but it would break
-restore tools that only work today because the flags stick. BorgBackup
-before 1.4.2 builds its flags from scratch and ignores EOPNOTSUPP for
-example. Borg switched to FS_IOC_GETFLAGS in 1.4.2 after running into
-exactly this (cf. [1]) but the older releases are still around. The
-downside is that repeating such a call fails the second time because
-then only the extent flag differs. That's the same request as chattr -e
-though so I don't see a way to tell them apart.
-
-A refused attempt to set the extent flag, i.e., no extents feature or
-inline data, still fails but doesn't apply the rest anymore. I didn't
-give it the same treatment as the cleared flag. If you'd rather have
-that it's a small change.
-
-Setting the extent flag and switching the journaling mode still use
-their own handles. ext4_ext_migrate() builds the new tree in a temporary
-inode across several handles and the mode switch flushes the journal.
-Their refusals happen before anything is written now but an I/O error
-between them and the flags handle can still leave part of the change
-behind.
-
-Tested in VMs on 4k and 1k blocks with bigalloc, ext3, inline data,
-buffered_iomap, dioread_lock, DAX and project quota, and with two new
-fstests cases that I'll send separately.
-
-[1]: https://github.com/borgbackup/borg/issues/9039
+Move the checks that refuse a flags change into
+ext4_ioctl_check_setflags() and call it from ext4_fileattr_set() before
+ext4_ioctl_setflags(). The next patch needs them to run before the
+project ID is changed. No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (4):
-      ext4: don't lose the result of ext4_ext_migrate()
-      ext4: don't fail FS_IOC_SETFLAGS after applying it
-      ext4: split the flag checks out of ext4_ioctl_setflags()
-      ext4: don't fail FS_IOC_FSSETXATTR after applying it
+ fs/ext4/ioctl.c | 62 ++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 31 insertions(+), 31 deletions(-)
 
- fs/ext4/ext4.h    |   3 +-
- fs/ext4/ioctl.c   | 333 ++++++++++++++++++++++++++++++------------------------
- fs/ext4/migrate.c |  69 ++++++-----
- 3 files changed, 218 insertions(+), 187 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261130-work-ext4-setflags_migrate-41e19f46f4e1
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index a541f67c274e9..d341e5dbda108 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -587,61 +587,58 @@ static bool dax_compatible(struct inode *inode, unsigned int oldflags,
+ 	return true;
+ }
+ 
+-static int ext4_ioctl_setflags(struct inode *inode,
+-			       unsigned int flags)
++static int ext4_ioctl_check_setflags(struct inode *inode, unsigned int flags)
+ {
+-	struct ext4_inode_info *ei = EXT4_I(inode);
+-	handle_t *handle = NULL;
+-	int err = -EPERM, rc, alloc_ctx = 0;
+-	struct ext4_iloc iloc;
+-	unsigned int oldflags, mask, i;
++	unsigned int oldflags = EXT4_I(inode)->i_flags;
+ 	struct super_block *sb = inode->i_sb;
+-	bool others, to_ind = false;
+ 
+ 	/* Is it quota file? Do not allow user to mess with it */
+ 	if (ext4_is_quota_file(inode))
+-		goto flags_out;
++		return -EPERM;
+ 
+-	oldflags = ei->i_flags;
+ 	/*
+ 	 * The JOURNAL_DATA flag can only be changed by
+ 	 * the relevant capability.
+ 	 */
+ 	if ((flags ^ oldflags) & (EXT4_JOURNAL_DATA_FL)) {
+ 		if (!capable(CAP_SYS_RESOURCE))
+-			goto flags_out;
++			return -EPERM;
+ 	}
+ 
+-	if (!dax_compatible(inode, oldflags, flags)) {
+-		err = -EOPNOTSUPP;
+-		goto flags_out;
+-	}
++	if (!dax_compatible(inode, oldflags, flags))
++		return -EOPNOTSUPP;
+ 
+ 	if ((flags ^ oldflags) & EXT4_CASEFOLD_FL) {
+-		if (!ext4_has_feature_casefold(sb)) {
+-			err = -EOPNOTSUPP;
+-			goto flags_out;
+-		}
++		if (!ext4_has_feature_casefold(sb))
++			return -EOPNOTSUPP;
+ 
+-		if (!S_ISDIR(inode->i_mode)) {
+-			err = -ENOTDIR;
+-			goto flags_out;
+-		}
++		if (!S_ISDIR(inode->i_mode))
++			return -ENOTDIR;
+ 
+-		if (!ext4_empty_dir(inode)) {
+-			err = -ENOTEMPTY;
+-			goto flags_out;
+-		}
++		if (!ext4_empty_dir(inode))
++			return -ENOTEMPTY;
+ 	}
+ 
+ 	/*
+ 	 * Changes to the journaling mode can cause unsafe changes to
+ 	 * S_DAX if the inode is DAX
+ 	 */
+-	if (((flags ^ oldflags) & EXT4_JOURNAL_DATA_FL) && IS_DAX(inode)) {
+-		err = -EBUSY;
+-		goto flags_out;
+-	}
++	if (((flags ^ oldflags) & EXT4_JOURNAL_DATA_FL) && IS_DAX(inode))
++		return -EBUSY;
++
++	return 0;
++}
++
++static int ext4_ioctl_setflags(struct inode *inode,
++			       unsigned int flags)
++{
++	struct ext4_inode_info *ei = EXT4_I(inode);
++	handle_t *handle = NULL;
++	int err, rc, alloc_ctx = 0;
++	struct ext4_iloc iloc;
++	unsigned int oldflags = ei->i_flags, mask, i;
++	struct super_block *sb = inode->i_sb;
++	bool others, to_ind = false;
+ 
+ 	/*
+ 	 * Callers that don't start from GETFLAGS leave the extent flag out, so
+@@ -1058,6 +1055,9 @@ int ext4_fileattr_set(const struct mnt_idmap *idmap,
+ 	if (ext4_mask_flags(inode->i_mode, flags) != flags)
+ 		goto out;
+ 	err = ext4_ioctl_check_immutable(inode, fa->fsx_projid, flags);
++	if (err)
++		goto out;
++	err = ext4_ioctl_check_setflags(inode, flags);
+ 	if (err)
+ 		goto out;
+ 	err = ext4_ioctl_setflags(inode, flags);
+
+-- 
+2.53.0
 
