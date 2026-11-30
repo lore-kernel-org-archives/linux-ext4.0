@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036743;
-	b=JcsRM71Q6Fv3wJWSbgTZPBnYhZul5++0XdOZgogovfgplvd2dHUoIoNo49uXFmvu8x4k
-	 keIbkUs+pBky+L2JpQ9jaGJleSzPeRo0rD3J7lCnC5kW2N9J37/JLTXtviNqIEjvaqtC2
-	 pELm5abQsHmPCK+ALLPGk+ExPjVd1duTCVaqFv/eAniawC6iZoaYvVvR5cLAXNU6Gsibj
-	 7jphlmVSATE9Bypkc+YHdXpXLoL22de7mmOPkd6t6ARu2p0dyNMcoUY9NR4RO0UNtcbPW
-	 MEQ7XjRulwUE/LbWb9XTtvMYI/shCMygK5EeVPKRuFh9Dt2k1HkADkQrCcBWjB8eFXw==
+	t=1796037283;
+	b=rtOqgm3Nw/tAir5RxOYTfl0keY79JkyYS/AJcI9dxIP+B3LcRTc/v9PCiqwPveQBkI1m
+	 +tnL+wQV3KiFCU/SOnY1aZ66vsj2BlwGy+Y675vr4cHDxt6Kgr9TVHvHVde63eKwGBZbJ
+	 VY3kNB7Xdcizx3hQRDvAx7ncru1PHEyj9dHi9UuTXsKGfOkXJSBbLYohPEX+CDdtl0Qyj
+	 i93Uqhhvvr5iAfLjXOfjABE0f4d6oLQcMfkCG+MASuC+bCtL13vWlzARvjja5vFTthyAA
+	 dWNobOi10xf/xVksHSxgnHPEvxTVy5JbbqTyZthiy+eemfMqQyXQgMjzSTQoClSoNuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036743;
-	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
-	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xUHE0rzAGG0i3BCLH7uYE/X5xCSKhC3s5LdrQ6+dySc=;
-	b=sInbuzbPgBrs4YW++iyqrvI8wV40qdAHKairZ5DiXjTSmXWs4gFoOXB4qBOpfBar9B7U
-	 CapLFgLa3B5HezfRdNYtdFOFS+ASKlhyK4wcQV1WXe6VVf+pfzN7t1xDJgFKclH8MUigQ
-	 i3AoLPOb0qZqX7vk77IfopVdHp1spAIctAkLuVL1rwNde6ikcwKoR5j0DEvc+D2WK3jiS
-	 nOf3kspExLV3L5/eYJEFXypAeMxDN3WxMVzDoqnctacHK9SwXPRCfXdVCP3oakTnbNYS4
-	 zBK9icIq01fQ+gBZPvLgwGH+UYgYI+7k2+wdMOvAZQ++3FKYeB+jitvlhbsKtIlJEdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037283;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DUNdKHF/qaBKO/xt5sCeMLffGoUSJZPhDA3/3YiFmFc=;
+	b=IWTchihAOeYPWz9VhfYPYQrPq34WKkBGq2AyqIAWaWFpVhck37/v1X7p5IJclLuj3rYZ
+	 H0v09aCYHgEV7QgIwJi7QyPyq5YHSq+YEodIeOU3R4bpe2m/okRIPA6kCYY4j4qSTfW+Y
+	 zm8zQlARhLdOG+nbwkO27m3fBHc6douLWzxSaHi+QKjvcdyTTPGM2mgHFuCa1Vm0HVIVG
+	 GdzuqjtlrX82GzijYRvLUN8IP5pA/m7jF4tNhaPBPQzmAXlckx1kumSREd4JMd1jlCFC1
+	 lFQM5dcJncmgX9DjKS3xJ5mQBGl3IoXYB7Ip905cMOZmvXXleaOnUTU/mLCkifAFaGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sina.com;
-	spf=pass smtp.mailfrom=sina.com;
-	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=z3rPdU60;
-	arc=none smtp.remote-ip=61.135.153.163
-Received: from smtp153-163.sina.com.cn (smtp153-163.sina.com.cn [61.135.153.163])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2jpExaT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A855606A325
-	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 11:05:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A855606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A8A9606A320
+	for <linux-ext4@vger.kernel.org>; Mon, 30 Nov 2026 11:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=z3rPdU60
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1796036739;
-	bh=xUHE0rzAGG0i3BCLH7uYE/X5xCSKhC3s5LdrQ6+dySc=;
-	h=From:Subject:Date:Message-ID;
-	b=z3rPdU60bBiMM7zR39Tc9U3YHcAJYTEjFFPUF9Yzv74z0xCBSTG1imHwFLqzGWBp9
-	 3f4xlWkMaBY7Bpyn7z7QPPGCZVJzqShaJGb95+WtoW5oIFkMiB5UjYXXNhw07d0Dxy
-	 KwHOIrRY7Jc1uP9PF9L2gJk8l5PZjGOmorxKiiv0=
-X-SMAIL-HELO: lxu-pcd
-Received: from unknown (HELO lxu-pcd)([111.198.225.163])
-	by sina.com (10.54.253.32) with ESMTP
-	id 6B0D587600005E89; Mon, 30 Nov 2026 19:05:29 +0800 (CST)
-X-Sender: eadavis@sina.com
-X-Auth-ID: eadavis@sina.com
-Authentication-Results: sina.com;
-	 spf=none smtp.mailfrom=eadavis@sina.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=eadavis@sina.com
-X-SMAIL-MID: 5159164456697
-X-SMAIL-UIID: 15B987859FF24BD8847380E0A377E838-20261130-190529-1
-From: Edward Adam Davis <eadavis@sina.com>
-To: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Cc: djwong@kernel.org,
-	jack@suse.cz,
-	krisman@kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	tytso@mit.edu
-Subject: [PATCH] ext4: Add validity checks for the casefold feature
-Date: Mon, 30 Nov 2026 19:05:26 +0800
-Message-ID: <20261130110526.116017-1-eadavis@sina.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2jpExaT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170291F000C1;
+	Mon, 30 Nov 2026 11:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796037283;
+	bh=DUNdKHF/qaBKO/xt5sCeMLffGoUSJZPhDA3/3YiFmFc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V2jpExaT4KVhI3vhi1FkNZU7ZzwCdYiF+Lvx5Hi9f36WTYP7MJ+LnwUA1//QrobYy
+	 Wvv5VyddX3v7WQ3v5KrSXLnRk4Z6eBl+O2+Gi+GAs+yIzM1pvL7wYwpkPYI757l1a+
+	 6eKs1A1ZiWhm0aHybt1gt0kmOVsXOXZN7jy3QY9ZRdRgFF6J8lV/aGdHzhXJJKHN9k
+	 rswN3ZvYM6kEHYKpApy147nk7SUUQPBEnZ20vdKN2H4tKZhQGY8OGyD9IjBQFMvPZF
+	 n4/k5iZYPF7uRqHSXBQxCUN9kUAWC2kQ6SSasd/MMjCjHMygAbzgnOXWkVH937/nKB
+	 ktZs0LGc5C+Dg==
+Message-ID: <sashiko-outbox-240927@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Edward Adam Davis" <eadavis@sina.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261130110526.116017-1-eadavis@sina.com>
 References: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
+ <20261130110526.116017-1-eadavis@sina.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:14:42 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -74,46 +59,71 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The EXT4_FEATURE_INCOMPAT_CASEFOLD feature is not enabled during the file
-system mount process; consequently, s_encoding is not loaded into the
-superblock. When the EXT4_FEATURE_INCOMPAT_CASEFOLD feature is enabled via
-EXT4_IOC_SET_TUNE_SB_PARAM, sb->s_encoding is not initialized.
-After the EXT4_CASEFOLD_FL flag is set on a dir via ext4_ioctl_setflags(),
-the lookup operation performed on that directory triggers a call to the
-ext4_fname_setup_ci_filename() function. This function passes the NULL
-value of dir->i_sb->s_encoding to utf8_casefold(), which subsequently leads
-to a null-ptr-deref of um->tables within utf8nlookup().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ext4: build failure in ext4_validate_tune_sb_params() when
+  !CONFIG_UNICODE
+- [High] ext4: !sb->s_encoding check in ext4_validate_tune_sb_params()
+  breaks casefold
+--
 
-Added validity checks related to casefold feature to prevent referencing
-an uninitialized encoding.
+commit b69d2db6559fe89244b924e5c930a3c0e5ee3784
+Author: Edward Adam Davis <eadavis@sina.com>
 
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
-Signed-off-by: Edward Adam Davis <eadavis@sina.com>
----
- fs/ext4/ioctl.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ext4: Add validity checks for the casefold feature
 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712..48d30c529490 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1464,7 +1464,10 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- 		    (params->clear_feature_incompat_mask &
- 		     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
- 		    (params->clear_feature_ro_compat_mask &
--		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP))
-+		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
-+		    (params->set_feature_incompat_mask &
-+		     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
-+		     !sb->s_encoding))
- 			return -EOPNOTSUPP;
- 
- 		/*
--- 
-2.43.0
+This commit rejects setting EXT4_FEATURE_INCOMPAT_CASEFOLD in
+ext4_validate_tune_sb_params() when sb->s_encoding is not initialized.
 
+> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+> index 83630cd40712c..48d30c5294908 100644
+> --- a/fs/ext4/ioctl.c
+> +++ b/fs/ext4/ioctl.c
+> @@ -1464,7 +1464,10 @@ static int ext4_validate_tune_sb_params(struct sup=
+er_block *sb,
+>  		    (params->clear_feature_incompat_mask &
+>  		     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
+>  		    (params->clear_feature_ro_compat_mask &
+> -		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP))
+> +		     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
+> +		    (params->set_feature_incompat_mask &
+> +		     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
+> +		     !sb->s_encoding))
+>  			return -EOPNOTSUPP;
+> =20
+>  		/*
+
+[Severity: High]
+Does accessing sb->s_encoding directly break the build when
+CONFIG_UNICODE is disabled?  struct super_block only defines s_encoding
+under #if IS_ENABLED(CONFIG_UNICODE), and CONFIG_EXT4_FS does not depend
+on CONFIG_UNICODE.
+
+[Severity: High]
+Does requiring sb->s_encoding here make it impossible to ever enable
+EXT4_FEATURE_INCOMPAT_CASEFOLD via EXT4_IOC_SET_TUNE_SB_PARAM?
+
+At mount time, ext4_encoding_init() only populates sb->s_encoding if
+EXT4_FEATURE_INCOMPAT_CASEFOLD is already set in the superblock:
+
+fs/ext4/super.c:ext4_encoding_init() {
+	if (!ext4_has_feature_casefold(sb) || sb->s_encoding)
+		return 0;
+
+When the feature is not yet set, sb->s_encoding is NULL and this check
+returns -EOPNOTSUPP.  When the feature was already set at mount time,
+ext4_validate_tune_sb_params() clears already-enabled features from
+params->set_feature_incompat_mask right below, so the enabling_casefold
+branch and the EXT4_TUNE_FL_ENCODING handling become unreachable dead
+code (and test_validate_tune_sb_params() in fs/ext4/ioctl-test.c fails).
+
+If EXT4_IOC_SET_TUNE_SB_PARAM is meant to write the feature to the
+superblock for subsequent mounts without loading sb->s_encoding online,
+should ext4_ioctl_setflags() check sb_has_encoding(sb) alongside
+ext4_has_feature_casefold(sb) before allowing EXT4_CASEFOLD_FL to be set
+on a directory?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130110526.1160=
+17-1-eadavis@sina.com?part=3D1
