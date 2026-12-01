@@ -1,109 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131063;
-	b=r7KbjaTx0FWFKJ+Q9If2DUoutmltQZ33vAaIPdzzFgiuhE3XWsrwtcLNabsWJp0kI5V+
-	 Ud5nnpE9ptTFfZiSonthPQA2zcVqmmkdg/bjeUM0r4tEq8F74g+jyeQwRAumDjVYDeTWV
-	 STVHbiOssw76w/bIzni4OYlCwNmFa5BUBI/uN8KAeursZHRb1AGJTiCsNae3ZQMawCw2c
-	 bs1S689+3sn57wbAmXWQBl1Y5KNxn7BeQRu7Ej1cXBZO6rRgd3Wl3+qhhZnHsM6IEg+y4
-	 G+59dL3gx9CvcluT/m0y3HOJTk+lkRJaE4CRPAVOQGRG68FlA1bLZZBJerfqvUvo7zw==
+	t=1796131079;
+	b=Bg7QOTLXCAmrrzG8ATUu7N8IjjejhROC2bXFHxeEylViJFxNhjcKp5soL0QRWf3+31Y8
+	 l/HPjjruUyehYU5f6bRdPHOvwvFhtgTNb1hrxXVE8GfyZNXJKoQs2EghdOKhcWSuhUq10
+	 18WA9XszDrMgAq431Ay5LpyD7BAN83Vl76PadhKsJr3mnS4EZKgopbqZPWWV7V5nSsAYk
+	 IuphJWIVN2i6mjt1gyE6T/fu8aLLbfRJJ2/C5KTIPq5cbDYv5XkVrDRycEuLAyLmtjfqk
+	 yr2zrPRMkcEJK3VKR3XvUuLZIf1MJc+/J+BWiNumRcOA8SyuqxquUQddYOvKEw3le4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131079;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
-	b=w4aASiLeiP2CYj43xrNCAoBgMVthQNmxLVbopvZTD+Px+5cciYpmGA0Fb72JnKusEEyK
-	 K86v3s2xBGfqL3u2IjeXZ5aFfz9tts0i2K7rGpeK3dlECbhXv5uQt1z29Tygslf8ROPEk
-	 c+sJ9TK1r9jqwjBnkwzbmD8H66DkJIx/qieWlaWxp22jy0CUOhdCQbFbfPYX7RnMigNNr
-	 l0bm8lg4mkSj4rxSF/NsFhKPqTBIPpa/+IWN6NDjo8hTHbg9k/RvHi7fAYyuCr8xLQ4YN
-	 59+sVDgY8QNZKqQ6oUXqRmtopYDOBlOOJO0lTRh96IlLQ5FgJxy4cr55h06103yjcag==
+	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
+	b=3R68hgmj0FEZxSQhKfjzsJNL/eZhOmFUgljgL2wn4bDDsmgkTsFlgVJ3ukPwWCJl5Tjd
+	 1i+ki97kBNoKiCxLNKS8+SXcHHxYKVsgC3O6Dn4yCfpXfKMhSldzmZhbzNb9a4sJAr316
+	 hH1KttGPtKOZjwcABGOgNsFUeIuFc2Zmhl/F36Qo1+7hCLZmV9Wu/qP1AeQDtMzbe7EQY
+	 Hgvz3fCg3JKjb8y9SXpkXQyAmXxdEzGDS5RR+Y0nyO2vR9cTE/mXqf53CQRINVPmOvKFn
+	 pwOK9NHbrFb8wCFHGFkn9/RYsquK0gY4sJ/FW1DNgA8wkW/J+z3/7pka0vssbOsInCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ddslQrcM;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jPKiUxZL;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bToSuTjU;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nB5e8jti;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14287606A31A;
-	Tue,  1 Dec 2026 13:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14287606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC9D606A31A;
+	Tue,  1 Dec 2026 13:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC9D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ddslQrcM;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jPKiUxZL;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bToSuTjU;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nB5e8jti
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2CFB92204D;
-	Tue,  1 Dec 2026 13:17:41 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id D36611F766;
+	Tue,  1 Dec 2026 13:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796131061; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796131077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
-	b=XrhCV0xotOBt5RouLN94Lv0RyDjbj9C+5DxNSv4d4UK3EVktaLmEFgNqt5SCYfIMBq1TxZ
-	CaDX10LvM+ndLlNMjihQndlcfLq4KsQxk33Z9zuMru5BmETsuP3XcqgmNNv3S0aoLlk8+y
-	20K8QWCkSJpdMb6ATQB4AdqGjIMbvkk=
+	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
+	b=ddslQrcMsfzqs8qW2JySQFpM/ZAZH8YgF9U5hLShMSnpZHZ3mhixKP8kh8PzJqLx7D5Jfu
+	X+tWXRc85S8ZTbGXLLQN8KcEOu8zjNTB0ARLiRtIfBJTsYIHXLbAkE/UrCDSvqoVwnBpin
+	3s0MdJVgDhQzGCqttrsIjCtGc4aAB3k=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796131061;
+	s=susede2_ed25519; t=1796131077;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
-	b=jwc4cOJk9SXtH5kr57OYMVr2rxJrw/g2FDNOYWM/PSwI1FhztcBCmS+BY1woCqyr9/0THd
-	m2AlH4D80utO/VDw==
-Authentication-Results: smtp-out1.suse.de;
+	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
+	b=jPKiUxZLt+fehjfqlAnhO/T08HwYJkcJcpllExnKpX3msnFTdT7M5GmjuJ4HVXC4QLc+la
+	tiew8mBtRjeYCXDA==
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796131061; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796131075; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
-	b=XrhCV0xotOBt5RouLN94Lv0RyDjbj9C+5DxNSv4d4UK3EVktaLmEFgNqt5SCYfIMBq1TxZ
-	CaDX10LvM+ndLlNMjihQndlcfLq4KsQxk33Z9zuMru5BmETsuP3XcqgmNNv3S0aoLlk8+y
-	20K8QWCkSJpdMb6ATQB4AdqGjIMbvkk=
+	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
+	b=bToSuTjUoq7gxB5Lyoc7xvLJ6X3tOIE3fDIEgF/VsDzXywSZ3CQbayjnnid6PsfkwOR/Rv
+	7AE4jXMwSzfef67YXaBeqSxoKORPkNnhTMYowA16xErmdaOpo5mEKSVx/EJNDgpw8+gZgj
+	3eTO9c1E7+KJtTN3Gv2TXwQfI6hpiC8=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796131061;
+	s=susede2_ed25519; t=1796131075;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
-	b=jwc4cOJk9SXtH5kr57OYMVr2rxJrw/g2FDNOYWM/PSwI1FhztcBCmS+BY1woCqyr9/0THd
-	m2AlH4D80utO/VDw==
+	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
+	b=nB5e8jtiME7Y/FgQYyZqvQAhGXNLYnCX5oyMAkl7wUl99zPrhEi5fh60l06rmwGGDvi3RN
+	y+66Y7UFTkXTOCAw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E169A133F6;
-	Tue,  1 Dec 2026 13:17:40 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4557133F6;
+	Tue,  1 Dec 2026 13:17:55 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yvpKLvTIDmumAwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 13:17:40 +0000
+	id ZrDwJQPJDmtBBAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 13:17:55 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 6BD0151510; Tue, 01 Dec 2026 14:17:40 +0100 (CET)
-Date: Tue, 1 Dec 2026 14:17:40 +0100
+	id 61A7C51512; Tue, 01 Dec 2026 14:17:55 +0100 (CET)
+Date: Tue, 1 Dec 2026 14:17:55 +0100
 From: Jan Kara <jack@suse.cz>
 To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
+Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
 	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
 	Zhang Yi <yi.zhang@huaweicloud.com>, stable@vger.kernel.org
 Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN
  abort
-Message-ID: <ckqiugut657flnongacezhlunyz6qzjdwxuux26bufyitrqvo2@zrj552bnr2nk>
+Message-ID: <knt266lm2fzohbf5obtsu4bfamfh5la7l5jrobzovhlof6brvc@vvfpmoqlwnjs>
 References: <20261201073538.33788-1-zhujia.zj@bytedance.com>
- <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
- <20261201123234.85345-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -115,7 +113,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201123234.85345-1-zhujia.zj@bytedance.com>
+In-Reply-To: <20261201073538.33788-1-zhujia.zj@bytedance.com>
 X-Spamd-Result: default: False [-12.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -128,7 +126,7 @@ X-Spamd-Result: default: False [-12.80 / 50.00];
 	MISSING_XM_UA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email];
 	RCVD_COUNT_THREE(0.00)[3];
 	TO_DN_SOME(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
@@ -136,79 +134,86 @@ X-Spamd-Result: default: False [-12.80 / 50.00];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,suse.cz:email,imap1.dmz-prg2.suse.org:helo,suse.com:email]
 X-Spam-Score: -12.80
 X-Spam-Level: 
 X-Spam-Flag: NO
 
-On Tue 01-12-26 20:32:34, Jia Zhu wrote:
-> On Tue, Dec 01, 2026 at 11:29:06AM +0100, Jan Kara wrote:
-> > Thanks for the fix but I think instead of this special-casing of shutdown,
-> > we should just modify jbd2_write_superblock() to properly detect dead
-> > device and stop doing IO to it. In fact we have there such check:
-> >
-> >         /* Buffer got discarded which means block device got invalidated */
-> >         if (!buffer_mapped(bh)) {
-> >                 unlock_buffer(bh);
-> >                 return -EIO;
-> >         }
-> >
-> > but it doesn't work for this shutdown path because invalidate_bdev() gets
-> > called only after ->mark_dead() callback is done. So just enhance this
-> > check to something like:
-> >
-> >         /*
-> >          * If buffer got discarded or gendisk is dead, the device doesn't
-> >          * exist anymore.
-> >          */
-> >         if (!buffer_mapped(bh) || !disk_live(bh->b_bdev->bd_disk))
+On Tue 01-12-26 15:35:38, Jia Zhu wrote:
+> Removing a block device with a mounted ext4 filesystem can trigger a
+> hung task (or hang indefinitely) in ext4_shutdown():
 > 
-> Hi Jan,
+>   EXT4-fs (nvme3n1p1): shut down requested (2)
+>   Aborting journal on device nvme3n1p1-8.
+>   INFO: task kworker/u456:2:885880 blocked for more than 122 seconds.
+>   Workqueue: kacpi_hotplug acpi_hotplug_work_fn
+>   Call Trace:
+>    __wait_on_buffer
+>    jbd2_write_superblock
+>    jbd2_journal_update_sb_errno
+>    jbd2_journal_abort
+>    ext4_force_shutdown
+>    ext4_shutdown
+>    fs_bdev_mark_dead
+>    bdev_mark_dead
+>    blk_report_disk_dead
+>    __del_gendisk
+>    del_gendisk
+>    nvme_ns_remove
+>    nvme_remove_namespaces
+>    nvme_remove
+>    pci_device_remove
+>    ...
+>    acpiphp_disable_and_eject_slot
 > 
-> Thanks for the review!
+> Stalling here holds sb->s_umount, device_lock, and (on ACPI/PCI hotplug)
+> the ordered kacpi_hotplug workqueue and pci_rescan_remove_lock, blocking
+> teardown, umount, subsequent hotplug, and device_shutdown().
 > 
-> My concern with !disk_live() in jbd2_write_superblock() is that on an
-> orderly removal of a healthy disk, disk_live() becomes false before
-> the final sync:
+> Commit fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer") switched
+> shutdown aborts from 0 to -ESHUTDOWN so a racing error abort could be
+> cleared back to s_errno = 0, inadvertently causing an initial -ESHUTDOWN
+> abort to write 0 over an already-zero s_errno (and attempt writes on
+> read-only mounts or NOLOGFLUSH shutdowns).
 > 
->   __del_gendisk()
->     bdev_unhash(part)                      /* disk_live() is now false */
->     blk_report_disk_dead(disk, false)
->       fs_bdev_mark_dead(bdev, false)
->         sync_filesystem(sb)                /* disk can still do I/O */
->           ...
->           jbd2_journal_commit_transaction()
->             if (JBD2_FLUSHED)
->               jbd2_journal_update_sb_log_tail()  /* retval ignored */
->                 jbd2_write_superblock()          /* -EIO, no abort */
->             /* commit succeeds with on-disk s_start still 0 */
->         sb->s_op->shutdown(sb)
+> Skip jbd2_journal_update_sb_errno() on the initial abort path when errno
+> is -ESHUTDOWN, leaving the existing JBD2_ABORT override path for racing
+> error aborts unchanged.
 > 
-> Recovery could then treat the journal as empty and skip that transaction.
-> (GD_DEAD isn't set until after blk_report_disk_dead() either.)
-> 
-> Checking disk_live() also misses blk_mark_disk_dead() (which doesn't
-> unhash part0) and EXT4_IOC_SHUTDOWN(EXT4_GOING_FLAGS_NOLOGFLUSH) on an
-> unresponsive device that is still live.
+> Fixes: fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
-Fair, what I've suggested doesn't work.
+Looks ok. Feel free to add:
 
-> Fixing this in jbd2_journal_abort() instead avoids touching
-> jbd2_write_superblock() at all.  When the journal has not been aborted
-> before, there is no prior error recorded in s_errno, and
-> jbd2_journal_update_sb_errno() would only convert -ESHUTDOWN to 0 and
-> write 0 again.  If an error abort already happened first, the existing
-> JBD2_ABORT branch still writes 0 to clear that error.
-> 
-> Would you be OK with keeping the fix in jbd2_journal_abort()?
-
-I'm a bit nervous with skipping the superblock write (the errno update
-isn't needed, that's correct, I was more concerned about some other fields
-needing to be written back as this is practically their last chance to be
-written). But after some more thinking that shouldn't be an issue so I'm ok
-with your fix.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
 								Honza
+
+> ---
+>  fs/jbd2/journal.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index eb8e944f1f9e6..866132fbcd8c9 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+> @@ -2629,9 +2629,11 @@ void jbd2_journal_abort(journal_t *journal, int errno)
+>  
+>  	/*
+>  	 * Record errno to the journal super block, so that fsck and jbd2
+> -	 * layer could realise that a filesystem check is needed.
+> +	 * layer could realise that a filesystem check is needed.  Skip
+> +	 * -ESHUTDOWN since no error needs to be recorded on disk.
+>  	 */
+> -	jbd2_journal_update_sb_errno(journal);
+> +	if (errno != -ESHUTDOWN)
+> +		jbd2_journal_update_sb_errno(journal);
+>  	mutex_unlock(&journal->j_abort_mutex);
+>  }
+>  
+> -- 
+> 2.39.5 (Apple Git-154)
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
