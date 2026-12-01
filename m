@@ -1,62 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102345;
-	b=L1SG1badxr8tg8Jsjx+xBkm0Fl61z1BjycN+/Xsj/H2dXnoXqqKc02GMTY8CIaacqnuq
-	 yvBNHjdxNajdSHtI3zvZKF2tr/C6MdBsgCQg7q/v+7KCzlFlD7jPPPmxExQMfTE7J27/A
-	 uD51NfujnbMTz9D35w81gZHiyhDbrTu9/k2IzJK2X3imHTiG0aTq2BY/xpRyWrGMKDzye
-	 9wjL2TOiouvHFoDmsjHeNzKwxcAF5YG0YAz/mIhMGnXbrBT+H1OjdJ2cp3ERAx4BKmFbm
-	 xhijAzp1fFQnkc3tZxz9youRLQSnGvVjiFdMvHvoRkTwMkRrSIXnX66ipIO6ti94Mkw==
+	t=1796105652;
+	b=HvicIQl9i+3wpMAGZeB7LGt8NsRSPaJwXBndW7JfAXGMHfUX8R/3WkR4F7quOqRdR8pB
+	 PBnO1NOLaiIxXarF20rZZ7kvBKa1FzgZnFotDjpDMkK6BOC9pQqkXFa/dD5g41zNVNr1n
+	 7iN3URVoqpBRy0pxAz2kbDMe8podkD/pkepHFvzxtp7SEfxgHH5XtL9fO4UF2DacPA+M4
+	 UxLdhVfUyEv08UJqOhZy3lyj2FrqyQd3IM2Cl5v9YbrN2pVxaFgHc/0EWUe/HjLhw95+9
+	 xFsSUe4Lh994LwsyRsd9BJ2VCNeIWH16AsoUrlbWROZICgREbIPZ6FPAM9MEET+3+iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102345;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105652;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=7HUSj6A6dpMZCiVIR3QsodicYOHUU6OeW4YvJSyZi0U=;
-	b=Nn4Hh94KR81Lah2D5lKx+SEYtHTDGitMaxSZm4dCCyWzTIMXgMPRa9uBIijkGKZjwmEb
-	 KkYgYMGVmDyYPKzVWZEVHKDIClb4yc/a60UGIzKYCllsuZx09gHWFiaQ/7FGKzDjAaLBV
-	 O8rMTfH8eyWWY0l3dx8EXMqNjWRUbx/i7s/kCW455Klw08pC8jjB/D5Q+BB37yiSlE79F
-	 vC4vVG0KeZj1XsS1SNX/A5SJzUNyauheIbbSkknYUv65Ez6pYcJM4LN8lWG7aH63YxJ7d
-	 nBen3J02VlCWYnZzFFaGZJwf8inT8g4nvljw4bp/fIuDCkniupnlJnwCXmt8PO2X4aA==
+	bh=+ZsQX3qm15/ESwxVzKRBbrkpNVMN+TregQsE5wdvlKc=;
+	b=NVxb0pN4XRvBfFs9rJyRaRrijNEQzq7L6HhbsVZxHK8ePEhQCsMxFWAp+G/MBNyRdEQc
+	 enLMJMukJjWCADdRgQ5zD58rW1dDCwFh1Sa5bns0bx68XOdPh3WgQgSBn6iKaoPweRsaS
+	 UGK40U1lzslM1xHuYdT5XQBVfUtRPAMmL5MkAvhy8eQAyeLVsiD72L3Aa6uSSWQb1kzUH
+	 guxJZ5Dh23z+BFa/xFWpxz/PY5RXpIH6q+3stajlILw0Hcp+5CYmypTT0X8iIYn9UDJoY
+	 YjLLlcN/zzOsShfiB+ANJ/UdOoRaSTnrnYrlgQCD54acYlV0gNBXyo9BzKs3Iktimrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mit.edu;
-	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=MA+Br20k;
-	arc=none smtp.remote-ip=18.9.28.11
-Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWgW4emv;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED462606A31A
-	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 05:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C003606A320;
+	Tue,  1 Dec 2026 06:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C003606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=MA+Br20k
-Received: from macsyma.thunk.org (pool-173-48-111-149.bstnma.fios.verizon.net [173.48.111.149])
-	(authenticated bits=0)
-        (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6B15Ipg2011770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 1 Dec 2026 00:18:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1796102332; bh=7HUSj6A6dpMZCiVIR3QsodicYOHUU6OeW4YvJSyZi0U=;
-	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
-	b=MA+Br20kQja/8VxHrBOm3iCinis2RLK+D7ZB71f668vLUy5/vZg2h0Qgw2o/ulA6a
-	 CT4lSVb0DvqCO6bpeAWqh+j5S3NaSFBgvI9qTBVw8sE9W2tVdRpZRjwdfE5XK7OKhl
-	 u4YSfHdy74pRd5rgt/q0Du+pspDSV8zeKwzHoDzD2y5fWXLQE3T6XcB8I2s8ClRJzQ
-	 zq7Uvgh5CZocy5KlRzN7Rp/rnOojQtk3ypQcPNncqJp2JiOnBoIc93xvPM7jRAfLq+
-	 gkjmEvNTcurwbiOug28P7mCnDJV2raay+sWT0bkKIhMeZsw9LyWHBlllpsZZ8u3bJD
-	 tJkRUZ8R7/0dw==
-Received: by macsyma.thunk.org (Postfix, from userid 15806)
-	id EF1802A618E4; Tue,  1 Dec 2026 00:18:50 -0500 (EST)
-Date: Tue, 1 Dec 2026 00:18:50 -0500
-From: "Theodore Tso" <tytso@mit.edu>
-To: Guikun Yang <yangguikun19@qq.com>
-Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [Bug report] ext4: EXT4_IOC_MOVE_EXT with len == 0 clamps the
- length to the whole origin file and overwrites the donor
-Message-ID: <aw5Xc_DYmmoUyLNM@mit.edu>
-References: <tencent_222E4C65A3387C84A3C85205BE2B46649D09@qq.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FWgW4emv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796105652; x=1827641652;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+ZsQX3qm15/ESwxVzKRBbrkpNVMN+TregQsE5wdvlKc=;
+  b=FWgW4emv5RrefQxtqRPuI7WxhD7DvkxiqeX/iVhl1388PsKGeJ9KuRp8
+   6PPBj//qGakaztK9xyDycJhg2lCCdPxegaoAXQZ5WxQHbnRvjK1EQYj4w
+   pga4xgKcn7k9Kr+uCcT0ek3Z9KHF8CCtm+1KWY4c4tT1jbrHcw7Th5Km+
+   U7NvhmMs1Vg91AlFSh1NZxYAs/XseM46Az/DPcV99O2YLW9ICnZIrh6EI
+   xlAvKXkwsSxDLMLV0uIfmIIl+o62oAVCOlv7BVvQDrNSlFGUD72v1Yg6Z
+   b2h4uqnBrZojaqvZYavtJrzVykPwoH3R19ROa+xi6vfEu/chCiHzaH+FT
+   g==;
+X-CSE-ConnectionGUID: hLpc6S74Qde2XBYBkkOjHQ==
+X-CSE-MsgGUID: Q54d5at7RIqPHWhWo56tMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4871841"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4871841"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:14:11 -0800
+X-CSE-ConnectionGUID: BgYlEMSsQy+Mr9VHwdGERA==
+X-CSE-MsgGUID: WK6VxEknT9+Pv/26DzslSQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13376382"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 30 Nov 2026 22:14:08 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYH7t-00000001cFt-3OCR;
+	Tue, 01 Dec 2026 06:14:05 +0000
+Date: Tue, 1 Dec 2026 14:13:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xing Ma <maxing.lan@bytedance.com>, linux-ext4@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+	Xin Yin <yinxin.x@bytedance.com>,
+	Xing Ma <maxing.lan@bytedance.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] ext4: keep tracking newer transactions while older
+ tid is fc-ineligible
+Message-ID: <20261201135934.3nyhX0Cn-lkp@intel.com>
+References: <20261130163819.13819-4-maxing.lan@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -68,27 +92,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_222E4C65A3387C84A3C85205BE2B46649D09@qq.com>
+In-Reply-To: <20261130163819.13819-4-maxing.lan@bytedance.com>
 
-On Tue, Dec 01, 2026 at 12:40:00AM -0500, Guikun Yang wrote:
-> Hi Ted, Jan,
-> 
-> A regular (non-corrupted) ext4 filesystem lets EXT4_IOC_MOVE_EXT with
-> me.len == 0 destroy the donor file's data.  The ioctl returns 0 with
-> moved_len == 1; after a remount the donor file is left empty and
-> e2fsck reports a clean filesystem throughout.
+Hi Xing,
 
-Why should we care about the donor file's data?  The normal path is
-that e4defrag allocates blocks associated with the new donor inode,
-and if the donor inode is more contiguous than the target inode, we
-then copy the contents of the target inode to the blocks in the donor
-inode, and then the those blocks are assigned to the target inode ---
-and then e4defrag will delete the the donor inode.
+kernel test robot noticed the following build warnings:
 
-IF the file system gets corrupted, or the data in the target inode is
-getting corrupted, that would be really serious.  Your bug report is
-focused onthe donor inode, and not what is happening with the target
-inode.  So there may be a problem here, but it appears that it's not
-terribly serious.  What am I missing?
+[auto build test WARNING on aceadbccd428fb8e6593b27a3091d961f80225d1]
 
-						- Ted
+url:    https://github.com/intel-lab-lkp/linux/commits/Xing-Ma/ext4-do-not-skip-fast-commit-for-updates-queued-during-ongoing-commit/20261201-003817
+base:   aceadbccd428fb8e6593b27a3091d961f80225d1
+patch link:    https://lore.kernel.org/r/20261130163819.13819-4-maxing.lan%40bytedance.com
+patch subject: [PATCH 3/3] ext4: keep tracking newer transactions while older tid is fc-ineligible
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261201/20261201135934.3nyhX0Cn-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201135934.3nyhX0Cn-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201135934.3nyhX0Cn-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> fs/ext4/fast_commit.c:232:13: warning: 'ext4_fc_eligible' defined but not used [-Wunused-function]
+     232 | static bool ext4_fc_eligible(struct super_block *sb)
+         |             ^~~~~~~~~~~~~~~~
+
+
+vim +/ext4_fc_eligible +232 fs/ext4/fast_commit.c
+
+b7b80a35fb51319 Ye Bin    2022-09-16  231  
+0f5f14f334c85ef NeilBrown 2026-03-20 @232  static bool ext4_fc_eligible(struct super_block *sb)
+0f5f14f334c85ef NeilBrown 2026-03-20  233  {
+0f5f14f334c85ef NeilBrown 2026-03-20  234  	return !ext4_fc_disabled(sb) &&
+0f5f14f334c85ef NeilBrown 2026-03-20  235  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+0f5f14f334c85ef NeilBrown 2026-03-20  236  }
+0f5f14f334c85ef NeilBrown 2026-03-20  237  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
