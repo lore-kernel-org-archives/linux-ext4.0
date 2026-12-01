@@ -1,106 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112921;
-	b=4NQB4bsvkb+pWYwajZuno5igkTyGZiobCFkYtve0JIpGDhcHU4XkoI6lu689zpkr0Krk
-	 1ClZxqVWyrXJynRUacqPfP9l/DTH4I+R9Ah3YxRzULmV5nofgP/P6G6IaBaLpBef7d8zT
-	 s4ieo5LUJuesFjUvZB+27qzLW6C8H1lgVuNifs8FoymQy269vXC7pO7zQh3Li5vYcDSq+
-	 qynEc3Ejo63AgvlnCfDyKVgI8hE0QO9PJ8cGsfKFDTHNNWH8/ocVSI6MGetgDcJLCXjoZ
-	 l07DxBdL4mTXfNuxmO3lDccvDc8sdYPILSO0h3HHJLyWVlB/8zDnfe2EXncfp/1XGWw==
+	t=1796114923;
+	b=njV3YXT3p5do1Hd66G+Zmr3jRmpMDA0nM6Yx4ju7WJIAZfpKTeLVNpzWwqfse1a9xL3P
+	 X4rQNxgpkOdo9LqP/Qew0kWAtF6hlJAce4YeSnm7U3CmdEdli8M7sBtMLg6Ilv16t3oAL
+	 P3vaujBn0arOtPyk6ds29qH0ChuQt3wM/o6GBfo2UVEceziY6X0alpudNz0H00nxWaORV
+	 UaQlt7Ux6jTTDU72qJ6xANtGhF718Fm8Z4lCY5HoP04cv/ALqCjvrSrZm9p+/+fFdo/1C
+	 g81vdlygasjcGD7fCierz4gLc/mjaSwGGixwrAmnKtJrumgbtjBkigpMYjPczjNH73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112921;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=qytl4h/+Xaew7Qo7cS9YX41MqipGrgmxDcEi6BFrA1I=;
-	b=dbWJXjhg4FRzQ1GcDMIy4KiEUu56DP3w7I1tg4FlL8+apD5B/HHxX3L1U/npOrio4B/c
-	 I/+3yytj4hfZbRBFtoS9X7XPrI24tAyLHZHwya3gmw6Rowa+sLZrMeEa/LM/7ygmc0UG7
-	 lGoekJNA43svJVth2N38t0hDINm6spyrf6HDtQQi46NS9llTH+mMSVEHWhxc9SxRJvAQ0
-	 5LLf4C/rDdd8N4MnMdgHakvnclapqDmvZ+gxi8BipIh9S8FZn5LA1X7eYMVKtjggix5ka
-	 gB7JNNYzGITmNScvbIkgn/kYN484FlcErbF+4E269PGMyyOzw/xnzRdpEEOHNhAogag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+	b=ABhllsfGRWKp0ds7is0tfjmCsF5WueLjlo/6BG26X2Ut/3N7O3Z1XO3H3vzMi3lznp46
+	 vSK0kSg456wbJm05ZW+J+o8DJMc78TPw735YbH9fxWYVGf9EFqv9TNaBNoByfyWDIm9Jc
+	 vGIZRqtETLw+xwvbF9TC052NjmfNdanlslhMcGEzHVtMY7f4WhDVQVGD+Bg6jx9ZdqNPS
+	 bjP5ClW3pmBD7vPwtXfvnk+JyL4bVut/3zS00UVe2nXKjRIpHdW2gibHKTFMHmYw+J2bl
+	 bCwyjWvtWMFW1SW6UH4NFdN/7JCdwup71FzEl8kJjrA0ELYUiKZzAoL9/ycjk/X6o/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JTddIA4K;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C0Ai3huH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JTddIA4K;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C0Ai3huH;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D441606A31A;
-	Tue,  1 Dec 2026 08:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D441606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA452606A329
+	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 08:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA452606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JTddIA4K;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C0Ai3huH;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=JTddIA4K;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C0Ai3huH
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 322291FB62;
-	Tue,  1 Dec 2026 08:15:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qytl4h/+Xaew7Qo7cS9YX41MqipGrgmxDcEi6BFrA1I=;
-	b=JTddIA4KHFr/8mx/nX3jB9ck9AUUhU3tXI5wDQ53pwpwQJECzT6Nlf+M1/y3ybXkwsKup0
-	CZrmW151VsohwENrI5tce4o71GJ6C0/L/ABWWKSaEAgHBEeBx7E5tQs7TPnfGScWRB3MgB
-	pRzx2mfX5HnvpR7c8yKW656L86zZChc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796112919;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qytl4h/+Xaew7Qo7cS9YX41MqipGrgmxDcEi6BFrA1I=;
-	b=C0Ai3huHUkAqsqrppQubPyVHUTkEZlzwdukaRYy5+qsrhHgTIAJwslaurvUm+aGYD9t0jK
-	inql1Eixrxjo49AA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qytl4h/+Xaew7Qo7cS9YX41MqipGrgmxDcEi6BFrA1I=;
-	b=JTddIA4KHFr/8mx/nX3jB9ck9AUUhU3tXI5wDQ53pwpwQJECzT6Nlf+M1/y3ybXkwsKup0
-	CZrmW151VsohwENrI5tce4o71GJ6C0/L/ABWWKSaEAgHBEeBx7E5tQs7TPnfGScWRB3MgB
-	pRzx2mfX5HnvpR7c8yKW656L86zZChc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796112919;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qytl4h/+Xaew7Qo7cS9YX41MqipGrgmxDcEi6BFrA1I=;
-	b=C0Ai3huHUkAqsqrppQubPyVHUTkEZlzwdukaRYy5+qsrhHgTIAJwslaurvUm+aGYD9t0jK
-	inql1Eixrxjo49AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8DF5C136AF;
-	Tue,  1 Dec 2026 08:15:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 1kmwCRaCDmt2RAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 08:15:18 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C8ED0513E2; Mon, 30 Nov 2026 17:58:22 +0100 (CET)
-Date: Mon, 30 Nov 2026 17:58:22 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
-	linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH 4/4] ext4: don't fail FS_IOC_FSSETXATTR after applying it
-Message-ID: <asgtbcbz5amajfrf2ydz44u5kza66m3iv6bxsipyhyogwyuwfy@qnnkd44etu3t>
-References: <20261130-work-ext4-setflags_migrate-v1-0-80f1875cfadc@kernel.org>
- <20261130-work-ext4-setflags_migrate-v1-4-80f1875cfadc@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FrMIfGBF
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso5951312b3a.1
+        for <linux-ext4@vger.kernel.org>; Tue, 01 Dec 2026 00:48:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796114922; x=1796719722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+        b=FrMIfGBFfyAoq9YmnnQaweiIehNISOUZlNJOFv5pI/7oMrOnL62992Hlpu4Baj98WK
+         oHUAUxH6R7WDGQQlRWH0/CWPwG+c4H1/se6vvZAa6pBnGeI13mhxHSF9V1nEm8AX/dFl
+         DFzIXgcUnDS+QSxwtWBKTQ1isN/PUmxsuXquoAygocwxQNmCTUacv9ILji7bZC84t16k
+         DHi56P0O366GoNHuvmw0TLG81FvnbfpDngfpyo9qYSS/3A+XoY9Ql+gk8X+ocBpEAklV
+         RJ8I/HE8TSevbgSzK0WY0ErrSFe12Pvm8OfB6J+M1jcf7YAwgJV8FgyXfOZ1oJqWMK0k
+         71eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114922; x=1796719722;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BTP9QBZ2fh+8BoARD9rzdXWGKe2kI739N9ER6+oAs18=;
+        b=QjjKEevFPZzWtgLHYALpZWYIxT4H2yEREwBCbsnenN/Zs492JV0XEbywOTgnBvHIP3
+         +ckaa4ssD493HDUnyyxKn9teT1fmqqmlWUhyNFSRaCrWV/Pz8lbv2kSnWHLFKRxEFJWv
+         SSS/qR2sNDCKtcTQvbAsHM84CiL08Nst0k0AwMmMThoper53ciU4zA5U2pg6WLxVVpLK
+         ZU8bVArI5OeE4jPftvbVLUIau+rLK7dM43mnAUVrjWBoF3q/1Q8kRxl+Ss4bNcjTeuNF
+         BjIZRfoSt75cbOdUCOOycMo7bzALN/e9B5HJa6H5HnXPjbqm+GwXE36Bk8pnF6HfMPx/
+         LrFA==
+X-Forwarded-Encrypted: i=1; AL+hErETsWGfAYsCsZqZTJEUVbw3kxIE/pb2lq1oQE+IvL3sXhj6ScjsEB5Ywn3kbOmjKQ0dooutiGoTvelq@vger.kernel.org
+X-Gm-Message-State: APuU4Z87nI1elJwhz90Whjv20pPj1WxdqDncGKMtFNYu3kyQqsm17ddn
+	UebqKwPqL8+flgTeaBwhuH14/4De3zVfpJmt8SY+9Opj4Ug5u5qSCH8l
+X-Gm-Gg: AZFdTZeqEywn4BmVSGuxgd4j8+VmAwcZHcZOGJ5we5QfCck1/KeimWvOAa49LqYs0Z1
+	FcCCDL1oeU38md7dMPh5mQD0R2fn4bfI4XyUBz2f2S0FegwS90+RxIE1PeZoOBXzprmDMuEtVol
+	tCPMEImCIWQKkylwxxjE0Su24pRilHWm5YpKkkg/13R6ZeWWO7V2P9YlgeZWmRLHBQ9hdGNc4WP
+	JuHB1rWQ+DRRuFZs5MZX67dHbBhUx9dMZOwz/KGR07dQMbSQJo0u4h2G7MnOrn0LIL16CY60QTs
+	vy6pXkWO9wb0fP0c8DsiNiX0IPyOKu4oyEh+ZM/ygJlLLWs7P6FnxsaAnK50OW8hP4UVXHEj1E3
+	CAQ9SncSJaH7yP9JRvyyuUom5+zp7LXFdtiuGtB0quVmS3B724MQxAlYHrDz7Rl2GdKH6GyjdKJ
+	9AVxh8H3esu3DvEG+OgOo87yJ1mjtfsiAD/atTU21sUnjffWG99EVaDeLJx94XdvjS30cHznrer
+	iMShLsseluA1YGd/AFRBFo2ms3CyHv0olyZ0hdKmUvx7p+sxNfBUF9fwelrr0ppvy0sXEEKQAC3
+	H4dnsXXvXr8Xo2l5u28XE+zcMcGPkon3Kqj+WKBt6tuwkC/znGqWi0eM2d15/SDM0TwhanQrkgs
+	J4c+eCZjAQ3x0cws=
+X-Received: by 2002:a05:6a21:4383:b0:3fe:feae:d0e5 with SMTP id adf61e73a8af0-400aeff58a8mr30231897637.51.1796114921820;
+        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
+Received: from [10.255.0.229] (34.224.142.34.bc.googleusercontent.com. [34.142.224.34])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea748csm18967189a12.4.2026.12.01.00.48.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:48:41 -0800 (PST)
+Message-ID: <1c2ff9ad-243e-4ebc-8f3d-aa2d1f21f09d@gmail.com>
+Date: Tue, 1 Dec 2026 16:48:35 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -110,346 +91,55 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-work-ext4-setflags_migrate-v1-4-80f1875cfadc@kernel.org>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
+To: Christoph Hellwig <hch@lst.de>, Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+ "Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
+ tom.leiming@gmail.com
+References: <20261201034922.203226-1-changfengnan@bytedance.com>
+ <20261201080800.GA26780@lst.de>
+From: Fengnan Chang <fengnanchang@gmail.com>
+In-Reply-To: <20261201080800.GA26780@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon 30-11-26 14:22:16, Christian Brauner wrote:
-> ext4_fileattr_set() writes the flags and the ctime in
-> ext4_ioctl_setflags() and only afterwards calls ext4_ioctl_setproject()
-> which can still refuse the new project ID. It returns EOPNOTSUPP if the
-> filesystem doesn't have the project feature and __dquot_transfer()
-> returns EDQUOT if the inode doesn't fit under the hard limit of the new
-> project. In both cases FS_IOC_FSSETXATTR fails with the flags and the
-> ctime already changed. Asking for a new project ID alone still bumps the
-> ctime before failing.
-> 
-> Check the project ID together with the flags before anything is written
-> and change it in the same handle as the flags. dquot_initialize() and
-> making room for i_projid in the inode still happen before the handle is
-> started. The quota transfer runs first in the handle so a refused
-> transfer leaves the inode alone. The project ID and the flags are now
-> written in a single handle instead of two.
-> 
-> A project ID change never comes together with a conversion or a journal
-> mode switch. FS_IOC_FSSETXATTR can't ask for either because the vfs
-> fills in the flags it doesn't know about from the inode and
-> FS_IOC_SETFLAGS passes the current project ID.
-> 
-> Note that the quota file check in ext4_ioctl_setproject() goes away
-> because ext4_ioctl_check_setflags() already refuses any change to a
-> quota file. The check for 128 byte inodes now only applies if the
-> project ID actually changes. Without CONFIG_QUOTA nothing changes in
-> practice because ext4 doesn't mount a filesystem with the quota or
-> project feature read-write there.
-> 
-> Fixes: 9b7365fc1c82 ("ext4: add FS_IOC_FSSETXATTR/FS_IOC_FSGETXATTR interface support")
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Looks good. Feel free to add:
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+在 01/12/26 16:08, Christoph Hellwig 写道:
+> On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
+>> With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+>> asynchronous kiocb in the submission path. That wait does not poll, and
+>> the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+>> returns.
+>>
+>> Such writes usually do not poll, because a mapping that needs
+>> completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+>> that mapping is reached, and a bio for an earlier mapping may already
+>> have been submitted as polled.
+>>
+>> For example, an ext4 unaligned write that covers a written block
+>> followed by an unwritten block needs sub-block zeroing, so ext4 passes
+>> IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
+>> polled, and the task then waits for it without polling. On a poll
+>> queue the write stalls until the request times out; NVMe then reaps
+>> the completion from its timeout handler, after 30 seconds by default.
+>>
+>> Like synchronous kiocbs, do not poll the bios if the caller will wait
+>> for them: clear IOCB_HIPRI before submitting any bio.
+>>
+>> Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
+>> such an ext4 file on a null_blk device with poll queues: the write
+>> failed with -ETIMEDOUT after the request timeout. With this change it
+>> completes and reads back correctly.
+> 
+> Looks good:
+> 
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> 
+> I've seen you've also posted various other polling fixes.  Any chance
+> you could try to wire up your tests in blktests or xfstests so that we
+> get test coverage for these cases?
 
-								Honza
-
-> ---
->  fs/ext4/ioctl.c | 209 ++++++++++++++++++++++++++++----------------------------
->  1 file changed, 106 insertions(+), 103 deletions(-)
-> 
-> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-> index d341e5dbda108..552ae3505971c 100644
-> --- a/fs/ext4/ioctl.c
-> +++ b/fs/ext4/ioctl.c
-> @@ -629,12 +629,94 @@ static int ext4_ioctl_check_setflags(struct inode *inode, unsigned int flags)
->  	return 0;
->  }
->  
-> -static int ext4_ioctl_setflags(struct inode *inode,
-> -			       unsigned int flags)
-> +#ifdef CONFIG_QUOTA
-> +/* Make room for the project ID before the handle is started. */
-> +static int ext4_ioctl_prepare_setproject(struct inode *inode)
-> +{
-> +	struct super_block *sb = inode->i_sb;
-> +	struct ext4_inode_info *ei = EXT4_I(inode);
-> +	struct ext4_inode *raw_inode;
-> +	struct ext4_iloc iloc;
-> +	int err;
-> +
-> +	err = dquot_initialize(inode);
-> +	if (err)
-> +		return err;
-> +
-> +	err = ext4_get_inode_loc(inode, &iloc);
-> +	if (err)
-> +		return err;
-> +
-> +	raw_inode = ext4_raw_inode(&iloc);
-> +	if (!EXT4_FITS_IN_INODE(raw_inode, ei, i_projid))
-> +		return ext4_expand_extra_isize(inode,
-> +					       EXT4_SB(sb)->s_want_extra_isize,
-> +					       &iloc);
-> +	brelse(iloc.bh);
-> +	return 0;
-> +}
-> +
-> +/* Move the inode reserved in the running handle into the project @kprojid. */
-> +static int ext4_ioctl_setproject(struct inode *inode, kprojid_t kprojid)
-> +{
-> +	struct dquot *transfer_to[MAXQUOTAS] = { };
-> +	int err;
-> +
-> +	transfer_to[PRJQUOTA] = dqget(inode->i_sb, make_kqid_projid(kprojid));
-> +	if (!IS_ERR(transfer_to[PRJQUOTA])) {
-> +
-> +		/* __dquot_transfer() calls back ext4_get_inode_usage() which
-> +		 * counts xattr inode references.
-> +		 */
-> +		down_read(&EXT4_I(inode)->xattr_sem);
-> +		err = __dquot_transfer(inode, transfer_to);
-> +		up_read(&EXT4_I(inode)->xattr_sem);
-> +		dqput(transfer_to[PRJQUOTA]);
-> +		if (err)
-> +			return err;
-> +	}
-> +
-> +	EXT4_I(inode)->i_projid = kprojid;
-> +	return 0;
-> +}
-> +#else
-> +static int ext4_ioctl_prepare_setproject(struct inode *inode)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static int ext4_ioctl_setproject(struct inode *inode, kprojid_t kprojid)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-> +
-> +/* Refuse a project ID change before anything is written. */
-> +static int ext4_ioctl_check_setproject(struct inode *inode, __u32 projid)
-> +{
-> +	struct super_block *sb = inode->i_sb;
-> +
-> +	if (projid_eq(make_kprojid(&init_user_ns, (projid_t)projid),
-> +		      EXT4_I(inode)->i_projid))
-> +		return 0;
-> +
-> +	if (!IS_ENABLED(CONFIG_QUOTA) || !ext4_has_feature_project(sb))
-> +		return -EOPNOTSUPP;
-> +
-> +	if (EXT4_INODE_SIZE(sb) <= EXT4_GOOD_OLD_INODE_SIZE)
-> +		return -EOPNOTSUPP;
-> +
-> +	return 0;
-> +}
-> +
-> +static int ext4_ioctl_setflags(struct inode *inode, unsigned int flags,
-> +			       __u32 projid)
->  {
->  	struct ext4_inode_info *ei = EXT4_I(inode);
-> +	kprojid_t kprojid = make_kprojid(&init_user_ns, (projid_t)projid);
-> +	bool set_prj = !projid_eq(kprojid, ei->i_projid);
->  	handle_t *handle = NULL;
-> -	int err, rc, alloc_ctx = 0;
-> +	int err, rc, credits = 1, alloc_ctx = 0;
->  	struct ext4_iloc iloc;
->  	unsigned int oldflags = ei->i_flags, mask, i;
->  	struct super_block *sb = inode->i_sb;
-> @@ -645,8 +727,9 @@ static int ext4_ioctl_setflags(struct inode *inode,
->  	 * a refused conversion to block mapping only fails the call if nothing
->  	 * else was asked for.
->  	 */
-> -	others = (flags ^ oldflags) & EXT4_FL_USER_MODIFIABLE &
-> -		 ~EXT4_EXTENTS_FL;
-> +	others = set_prj ||
-> +		 ((flags ^ oldflags) & EXT4_FL_USER_MODIFIABLE &
-> +		  ~EXT4_EXTENTS_FL);
->  
->  	/* Convert to extents first so that a refusal changes nothing. */
->  	if (!(oldflags & EXT4_EXTENTS_FL) && (flags & EXT4_EXTENTS_FL)) {
-> @@ -672,6 +755,15 @@ static int ext4_ioctl_setflags(struct inode *inode,
->  			goto flags_out;
->  	}
->  
-> +	/* The project ID changes in the same handle as the flags. */
-> +	if (set_prj) {
-> +		err = ext4_ioctl_prepare_setproject(inode);
-> +		if (err)
-> +			goto flags_out;
-> +		credits = EXT4_QUOTA_INIT_BLOCKS(sb) +
-> +			  EXT4_QUOTA_DEL_BLOCKS(sb) + 3;
-> +	}
-> +
->  	/*
->  	 * Wait for all pending directio and then flush all the dirty pages
->  	 * for this file.  The flush marks all the pages readonly, so any
-> @@ -689,7 +781,7 @@ static int ext4_ioctl_setflags(struct inode *inode,
->  	if (to_ind)
->  		alloc_ctx = ext4_writepages_down_write(sb);
->  
-> -	handle = ext4_journal_start(inode, EXT4_HT_INODE, 1);
-> +	handle = ext4_journal_start(inode, EXT4_HT_INODE, credits);
->  	if (IS_ERR(handle)) {
->  		err = PTR_ERR(handle);
->  		goto out_unlock;
-> @@ -700,6 +792,12 @@ static int ext4_ioctl_setflags(struct inode *inode,
->  	if (err)
->  		goto flags_err;
->  
-> +	if (set_prj) {
-> +		err = ext4_ioctl_setproject(inode, kprojid);
-> +		if (err)
-> +			goto out_dirty;
-> +	}
-> +
->  	if (to_ind) {
->  		err = ext4_ind_migrate(handle, inode);
->  		if (err == -EOPNOTSUPP && others)
-> @@ -739,101 +837,6 @@ static int ext4_ioctl_setflags(struct inode *inode,
->  	return err;
->  }
->  
-> -#ifdef CONFIG_QUOTA
-> -static int ext4_ioctl_setproject(struct inode *inode, __u32 projid)
-> -{
-> -	struct super_block *sb = inode->i_sb;
-> -	struct ext4_inode_info *ei = EXT4_I(inode);
-> -	int err, rc;
-> -	handle_t *handle;
-> -	kprojid_t kprojid;
-> -	struct ext4_iloc iloc;
-> -	struct ext4_inode *raw_inode;
-> -	struct dquot *transfer_to[MAXQUOTAS] = { };
-> -
-> -	if (!ext4_has_feature_project(sb)) {
-> -		if (projid != EXT4_DEF_PROJID)
-> -			return -EOPNOTSUPP;
-> -		else
-> -			return 0;
-> -	}
-> -
-> -	if (EXT4_INODE_SIZE(sb) <= EXT4_GOOD_OLD_INODE_SIZE)
-> -		return -EOPNOTSUPP;
-> -
-> -	kprojid = make_kprojid(&init_user_ns, (projid_t)projid);
-> -
-> -	if (projid_eq(kprojid, EXT4_I(inode)->i_projid))
-> -		return 0;
-> -
-> -	err = -EPERM;
-> -	/* Is it quota file? Do not allow user to mess with it */
-> -	if (ext4_is_quota_file(inode))
-> -		return err;
-> -
-> -	err = dquot_initialize(inode);
-> -	if (err)
-> -		return err;
-> -
-> -	err = ext4_get_inode_loc(inode, &iloc);
-> -	if (err)
-> -		return err;
-> -
-> -	raw_inode = ext4_raw_inode(&iloc);
-> -	if (!EXT4_FITS_IN_INODE(raw_inode, ei, i_projid)) {
-> -		err = ext4_expand_extra_isize(inode,
-> -					      EXT4_SB(sb)->s_want_extra_isize,
-> -					      &iloc);
-> -		if (err)
-> -			return err;
-> -	} else {
-> -		brelse(iloc.bh);
-> -	}
-> -
-> -	handle = ext4_journal_start(inode, EXT4_HT_QUOTA,
-> -		EXT4_QUOTA_INIT_BLOCKS(sb) +
-> -		EXT4_QUOTA_DEL_BLOCKS(sb) + 3);
-> -	if (IS_ERR(handle))
-> -		return PTR_ERR(handle);
-> -
-> -	err = ext4_reserve_inode_write(handle, inode, &iloc);
-> -	if (err)
-> -		goto out_stop;
-> -
-> -	transfer_to[PRJQUOTA] = dqget(sb, make_kqid_projid(kprojid));
-> -	if (!IS_ERR(transfer_to[PRJQUOTA])) {
-> -
-> -		/* __dquot_transfer() calls back ext4_get_inode_usage() which
-> -		 * counts xattr inode references.
-> -		 */
-> -		down_read(&EXT4_I(inode)->xattr_sem);
-> -		err = __dquot_transfer(inode, transfer_to);
-> -		up_read(&EXT4_I(inode)->xattr_sem);
-> -		dqput(transfer_to[PRJQUOTA]);
-> -		if (err)
-> -			goto out_dirty;
-> -	}
-> -
-> -	EXT4_I(inode)->i_projid = kprojid;
-> -	inode_set_ctime_current(inode);
-> -	inode_inc_iversion(inode);
-> -out_dirty:
-> -	rc = ext4_mark_iloc_dirty(handle, inode, &iloc);
-> -	if (!err)
-> -		err = rc;
-> -out_stop:
-> -	ext4_journal_stop(handle);
-> -	return err;
-> -}
-> -#else
-> -static int ext4_ioctl_setproject(struct inode *inode, __u32 projid)
-> -{
-> -	if (projid != EXT4_DEF_PROJID)
-> -		return -EOPNOTSUPP;
-> -	return 0;
-> -}
-> -#endif
-> -
->  int ext4_force_shutdown(struct super_block *sb, u32 flags)
->  {
->  	struct ext4_sb_info *sbi = EXT4_SB(sb);
-> @@ -1060,10 +1063,10 @@ int ext4_fileattr_set(const struct mnt_idmap *idmap,
->  	err = ext4_ioctl_check_setflags(inode, flags);
->  	if (err)
->  		goto out;
-> -	err = ext4_ioctl_setflags(inode, flags);
-> +	err = ext4_ioctl_check_setproject(inode, fa->fsx_projid);
->  	if (err)
->  		goto out;
-> -	err = ext4_ioctl_setproject(inode, fa->fsx_projid);
-> +	err = ext4_ioctl_setflags(inode, flags, fa->fsx_projid);
->  out:
->  	return err;
->  }
-> 
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Sure, I'll do it later.
