@@ -1,110 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126487;
-	b=OboW8R1/tEUxpK7j8Z59qkWz4+KJ5EbiQoquO4SsnIZYLF0jAPPsMg3ZBM263mtmqAaR
-	 yoCmIkQ7c1e5RcDWrfgqD4ObzaDvTS1+fHV8KdCTajxWz0M1lWG3p9bTF+ZqIvtF/BiK1
-	 FbBno09gHb8j/ZY7QMoVY8/8Dj+ATxzaVx+mLEYx4ShSAzz7Hjma8p/64+MUB16jABjM3
-	 4gIggkNqRAo7R/nxGn7oS3G/JFKXSb4yFBT5eouiWtnACLS7MXowSnRv0linw44qITFqw
-	 cG4WET9px9K+sUTuIgyvb36Jz1anbpOGJYb6EyhcSOR+FygL3BpVpVCfGEKCaqYZONg==
+	t=1796128366;
+	b=GWlkqbZXG+yWVMAZDwhJBde6MI4mHnKWnCgO3oXR4aGhyIw+RS9aJcaK2JZ4ccyXgNKp
+	 ChEMqCZpOQ/B4SgDuQFOqfnGRzMOfEFqlj3I1VVKhR7Tr9J7MSNRx5UGeQZCBSRJUDQkj
+	 PYeJZgzEb9vFEwdp/MoKIv6rS554pkBdsFyio3dZt74+XlrUileHgYMqCejL71MPh5Rde
+	 uFMHl50L25OXL5ie00bFmTjeo74bf52hZCDSwlBi6gt6cTomA4IQo0eWsvafqu0T++cDb
+	 B5mr/UZHMs4eI8MCsrVf2rmU6I87t6/UKzdseHUWLpO4aGXnf6MzYXNoHQ49hdcLgNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126487;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=Mgepj8NfUBSLQOlkVfv6kvAFA/eqDYzDChF6h4h9B0s=;
-	b=tBpXV4XiRG3LFp+jxoDLsrtDZFD+bUenSYOgGjyQLC0gFyaugcTXFZye2I4BzQ7ukA8g
-	 dmtIkabsnkq+xrkN0dDyhI35Rh25Y6DRz0Sq3UNvEAgYHom53SNX7pdDjwGlRdNjJ6/GV
-	 ba3aN8ttFVBcAan02CV/jjZWpusJLs7DGFq9l/zKGJq4bHUw4qEJj1EoJ/dUwzUjspfSJ
-	 8j+TJqWAU9CT0Ja1vPBFaJGa2j3+Uy7uCPFdt40mN/gZu1rl43eR5xy/byKdXtXQf9p7w
-	 qUch11TyOI+AnEWvBrFVSlvBQpAgptxe8nudyHk86o1rRu5xWZt7otsl2w5gSU4Jjrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128366;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:Mime-Version:In-Reply-To:To:
+	 From:Date:Content-Transfer-Encoding:Subject:X-Mailer:X-Original-From:
+	 Content-Type:Cc:X-Lms-Return-Path:References;
+	bh=Bhwjuej1W7Wsg97pB3QngbNpUfRKMXdlJXMWWcO0Evw=;
+	b=N7s/+bR+IrnY/LUXHSK6p/nMMEp+z33KFLDDdxzbttYF5p9i0PibnSDcuOPzLg1B0d8G
+	 /P4Zq+p2O7oCZ3Xb+2159LRqWsTM11P3VMzMExGU5a8VpLOcwmGd9kQ8PMDeJekCfIW9u
+	 e8fwVnAnvv0OJ164XIJ8CHUJCnQsRTvYX8I0f0w4k3zUsT2szftvjm1BRDzgE+s44e73x
+	 V3J5rasyxRlqKCqQQg8bTwG1aC5ivdDxLdAZTJRfqAEeO9b5zAY/qLFc1yUMSDjNkstI+
+	 5N7vrdcNWkkvkGtGzpfGDgC9WnZ73phQJHd4+Gq4PsKzUUXs9H16p/ORcmPw+KcyM+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mxche0oA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KJMorXig;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c+XPigse;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eshqn7UQ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="EUmiLB/p";
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761DF606A327;
-	Tue,  1 Dec 2026 12:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761DF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F33606A31A
+	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 12:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F33606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Mxche0oA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KJMorXig;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c+XPigse;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eshqn7UQ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B19D0222A0;
-	Tue,  1 Dec 2026 12:01:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796126484; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mgepj8NfUBSLQOlkVfv6kvAFA/eqDYzDChF6h4h9B0s=;
-	b=Mxche0oABRvdvFFUmcRzC8hqnq4/Btf62DeWOunsl6xXQjgZWsxpFL1mGOyVS2u2FqoIYE
-	5o040SuEGlrJBKjLrA9pdj0g+fd60Nl8gZrFuemb9v2SsOx0eCcDWGgscgAMgRizbcHwhH
-	2XlScW8cdrx5LsYr5qWhXg/3zkLcewY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796126484;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mgepj8NfUBSLQOlkVfv6kvAFA/eqDYzDChF6h4h9B0s=;
-	b=KJMorXigYdbQGmmyu3/Wevr9+RXPb59jd7NwyLr9yIe/0uai2F5hY2WLRKIRH87xO1dEc3
-	FVymwuIW6yfiwOCA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796126482; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mgepj8NfUBSLQOlkVfv6kvAFA/eqDYzDChF6h4h9B0s=;
-	b=c+XPigseo9jB466jLqcvUUxUp5AfR22lJzDulnIEJ/X7YsJrz2x8Y8eK2GROZP/cgLR2hW
-	bAAQZfqjI3jmR43DvP+Lu9GL0tc6JE2J6RhZQ0GLhUb6/vCOct+wgCiUUL6oN9XrAeGgr5
-	8Ai2YEMlZagcsaileVsvT9as7rG5+G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796126482;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mgepj8NfUBSLQOlkVfv6kvAFA/eqDYzDChF6h4h9B0s=;
-	b=eshqn7UQmoMKYBXIeQFdf/z5++SURrwK5NDtB5FLSMYifVdZPEqCrfoMekzYLJrFBh5E0y
-	YMhAvi9BVXt+zRAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8B050134E9;
-	Tue,  1 Dec 2026 12:01:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id v59CGxK3Dms7MQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 12:01:22 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 1C38A514E4; Tue, 01 Dec 2026 13:01:22 +0100 (CET)
-Date: Tue, 1 Dec 2026 13:01:22 +0100
-From: Jan Kara <jack@suse.cz>
-To: Xing Ma <maxing.lan@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Harshad Shirwadkar <harshadshirwadkar@gmail.com>, 
-	Xin Yin <yinxin.x@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] jbd2, ext4: clear commit ongoing flags under
- s_fc_lock in ext4_fc_cleanup()
-Message-ID: <zi42hjqbruws5wie4u2zcpky37u2raksfksci4nv2euuqfod7i@4vgj6k3jkkhj>
-References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
- <20261201013742.1562967-2-maxing.lan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EUmiLB/p
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796128361; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Bhwjuej1W7Wsg97pB3QngbNpUfRKMXdlJXMWWcO0Evw=;
+ b=EUmiLB/pbkLKEkoEoWXjZ+G3R0vus67vg9i800hkB2BTZ8c65/qMLBOkkRYaprdQ/AWxXL
+ FbbvMGZfac096J9pzQiC356cH1XcQgk//JyXTXwU5YrQyPS+PWEANs/UBKxdbGJWamyPYL
+ ++JONAiekFkmIoOX8EEZPJ86FmHeNOwaCx8wOnY9F3rWF3+JBramxt6pdSvyZPWkoAofsz
+ k0HjrJzW+EiskuMOUCINqgI0icUtoPlHVS/HG/v9W/s9Y7ruNaom0tGl6Cw4dD2KZBJyC3
+ m89Dn2Pfijl8B14rJ56srlm/T7cjKAE0ELgy8QIG4o17br4ekl2iRBk8z6eFWQ==
+Message-Id: <20261201123234.85345-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -113,110 +52,79 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201013742.1562967-2-maxing.lan@bytedance.com>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,mit.edu,dilger.ca,suse.cz,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,bytedance.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:email,imap1.dmz-prg2.suse.org:helo,bytedance.com:email]
-X-Spam-Score: -11.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+Mime-Version: 1.0
+In-Reply-To: <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
+To: "Jan Kara" <jack@suse.cz>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Tue,  1 Dec 2026 20:32:34 +0800
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN abort
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Theodore Ts'o" <tytso@mit.edu>, <linux-ext4@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Christoph Hellwig" <hch@lst.de>, 
+	"Zhang Yi" <yi.zhang@huaweicloud.com>, <stable@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b0ebe67+9a8cf7+vger.kernel.org+zhujia.zj@bytedance.com>
+References: <20261201073538.33788-1-zhujia.zj@bytedance.com> <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
 
-On Tue 01-12-26 01:37:43, Xing Ma wrote:
-> In both __jbd2_fc_end_commit() and jbd2_journal_commit_transaction(),
-> j_fc_cleanup_callback (ext4_fc_cleanup()) splices FC_Q_STAGING into
-> FC_Q_MAIN and releases s_fc_lock BEFORE JBD2_FAST_COMMIT_ONGOING /
-> JBD2_FULL_COMMIT_ONGOING is cleared under j_state_lock.
-> 
-> If a concurrent writer calls ext4_fc_track_template() or
-> __track_dentry_update() in that window, it still observes the ONGOING
-> flag set and inserts its inode or dentry update onto FC_Q_STAGING after
-> ext4_fc_cleanup() has already drained it.  That update then stays
-> stranded on FC_Q_STAGING across the next fast commit, silently losing
-> fsync()'d changes after a crash.
-> 
-> Clear JBD2_FULL_COMMIT_ONGOING / JBD2_FAST_COMMIT_ONGOING under
-> journal->j_state_lock inside ext4_fc_cleanup() while still holding
-> s_fc_lock (the lock order s_fc_lock -> j_state_lock is safe because
-> s_fc_lock is a mutex and j_state_lock is an rwlock).  In
-> __jbd2_fc_end_commit(), set JBD2_FULL_COMMIT_ONGOING before invoking
-> j_fc_cleanup_callback() on fallback so writers keep routing to
-> FC_Q_STAGING without a gap.  In jbd2_journal_commit_transaction(),
-> finish dropping commit_transaction before calling
-> j_fc_cleanup_callback() and leave flag clearing to the callback when
-> registered.  Also read j_flags under j_state_lock in
-> ext4_fc_track_template() and __track_dentry_update() so queue selection
-> synchronizes with the flag update.
-> 
-> Fixes: bdc8a53a6f2f ("ext4: fast commit may miss file actions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+On Tue, Dec 01, 2026 at 11:29:06AM +0100, Jan Kara wrote:
+> Thanks for the fix but I think instead of this special-casing of shutdown,
+> we should just modify jbd2_write_superblock() to properly detect dead
+> device and stop doing IO to it. In fact we have there such check:
+>
+>         /* Buffer got discarded which means block device got invalidated */
+>         if (!buffer_mapped(bh)) {
+>                 unlock_buffer(bh);
+>                 return -EIO;
+>         }
+>
+> but it doesn't work for this shutdown path because invalidate_bdev() gets
+> called only after ->mark_dead() callback is done. So just enhance this
+> check to something like:
+>
+>         /*
+>          * If buffer got discarded or gendisk is dead, the device doesn't
+>          * exist anymore.
+>          */
+>         if (!buffer_mapped(bh) || !disk_live(bh->b_bdev->bd_disk))
 
-The fix looks good. Feel free to add:
+Hi Jan,
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Thanks for the review!
 
-Just two nits below:
+My concern with !disk_live() in jbd2_write_superblock() is that on an
+orderly removal of a healthy disk, disk_live() becomes false before
+the final sync:
 
-> +static bool ext4_fc_commit_ongoing(journal_t *journal)
-> +{
-> +	bool ongoing;
-> +
-> +	read_lock(&journal->j_state_lock);
-> +	ongoing = journal->j_flags &
-> +		(JBD2_FULL_COMMIT_ONGOING | JBD2_FAST_COMMIT_ONGOING);
-> +	read_unlock(&journal->j_state_lock);
-> +	return ongoing;
-> +}
+  __del_gendisk()
+    bdev_unhash(part)                      /* disk_live() is now false */
+    blk_report_disk_dead(disk, false)
+      fs_bdev_mark_dead(bdev, false)
+        sync_filesystem(sb)                /* disk can still do I/O */
+          ...
+          jbd2_journal_commit_transaction()
+            if (JBD2_FLUSHED)
+              jbd2_journal_update_sb_log_tail()  /* retval ignored */
+                jbd2_write_superblock()          /* -EIO, no abort */
+            /* commit succeeds with on-disk s_start still 0 */
+        sb->s_op->shutdown(sb)
 
-This should be jbd2 helper rather than ext4 since the flags belong to the
-journal.
+Recovery could then treat the journal as empty and skip that transaction.
+(GD_DEAD isn't set until after blk_report_disk_dead() either.)
 
-> @@ -1770,6 +1779,19 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
->  
->  	if (full)
->  		sbi->s_fc_bytes = 0;
-> +
-> +	/*
-> +	 * Clear the ongoing commit flag while still holding s_fc_lock so no
-> +	 * concurrent tracking call can observe the flag set and land on
-> +	 * FC_Q_STAGING after the splice above has already drained it.
-> +	 */
-> +	write_lock(&journal->j_state_lock);
-> +	if (full)
-> +		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
-> +	else
-> +		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-> +	write_unlock(&journal->j_state_lock);
+Checking disk_live() also misses blk_mark_disk_dead() (which doesn't
+unhash part0) and EXT4_IOC_SHUTDOWN(EXT4_GOING_FLAGS_NOLOGFLUSH) on an
+unresponsive device that is still live.
 
-And this belongs into some jdb2 helper as well to maintain proper layering.
-Ext4 should not directly modify jbd2 flags...
+Fixing this in jbd2_journal_abort() instead avoids touching
+jbd2_write_superblock() at all.  When the journal has not been aborted
+before, there is no prior error recorded in s_errno, and
+jbd2_journal_update_sb_errno() would only convert -ESHUTDOWN to 0 and
+write 0 again.  If an error abort already happened first, the existing
+JBD2_ABORT branch still writes 0 to clear that error.
 
-								Honza
+Would you be OK with keeping the fix in jbd2_journal_abort()?
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Best regards,
+Jia
