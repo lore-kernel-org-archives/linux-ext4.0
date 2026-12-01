@@ -1,106 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136148;
-	b=XFUy5grLkcRPOarU7GQI/f4sGYdiBpHFSCZ7j+/qEpQUyuCxevBt7IKLTE8bxZFjosRl
-	 auagSGYPg3dqETLwzEthZfHTHCJ49cC5Yh6/oGUyQ76JRQG60B6CvWhrXmWtY+a2v5Zfg
-	 V5DJYh+jlvQ6i+GxovToHl9HNJ3OPsKo33Tp3y9vwAwBFkrXx6qvIFL93s/1Oa7AeQIpk
-	 H0PugILO9wKH/081T3LD7WCF2uBeqN1wFZxu9+zXmu75z1EoFxAKvYSlFwX+OdibTZw3n
-	 Gj+VxHsd9IZkrFfhmhI06zcfthw47suGbNdLxQwL6hbDJfyVOaiWcO77OK3CQ77da/w==
+	t=1796143057;
+	b=tBOlPuhgyHu3nK2U6yS0y98jGO8+Un5hodbhU5ZNyYV6vWK48qk0mKNYHEaDn7g0e/Iv
+	 Frac1768QhxS1ArWOhQPsoeCXENI5LdLG4axDQaNcEZnUiM8WgYCwi+lFugit2n1xQCdA
+	 9HzuvD/J9cO/N9PEiLjM8jejNZK2RMxznRRgyWpnk67RQfo6KU4W5Kv+92yc8ijM9aqfs
+	 sQ1MatRDHSBvNXi8pvtTl+JcjjddbDqy46TsLx7hod0I5/qfAjsVmXXcWmXKvr/9HimqP
+	 4D2V00AqTcWVDXxrqzyYhdXH29lydFIUK1tKgf0sIzDYnuIz8xoFMutp08KbyzxR0UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136148;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=FxhQRnqG1to7wgqFzmWmausvCH4YHTPMd44HfkvRiaQ=;
-	b=lcrqYzlEipVEBpTDfgKzsOy2IW7xvP1cQXxsuqhshJZVfVk1+cCVN7zHwY7nIm7YQi6H
-	 +0Q9QgfCWH3a6gSG2EXJbR7cPboZOEXOJ0/3ZNIdVO5jGOo3cMtTpBJd5G5kt43aimDmt
-	 OnQrfK26BeeXfq0vU42RfaJ70NN8g3m51Sjg8nvyqn6FNyPx9fy9AOnYHa3mY1ztLuEHb
-	 60szx0WUMH5c2HC97oHAIhxrvJa6yrdWo0u2zew4fwRvSo5RNnZJT3VPgjU4yRs8caTA5
-	 ++ejZvZhYbs2cUJMUYTlCkZAi7yt2pqrQj3rEGINBbeqnXOnB0piwharPha115KuuAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143057;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=DEi7KBLiKyVRUy23bje36mT7DJxn28sueuB/90k3Z8s=;
+	b=fO5+KX3ahEnG2mdrghSYC0O9A9BIPjR2vDxr8DVxJTZvCqoHB2ZZoWWWz5SWRIrzq2OR
+	 TYqK3fq9ZGdNn+8/EFZbyJh9hh/ILreNaDAwl6ohzUfIDxJf7CoXJq2R19OzNmrHiYqJC
+	 92YFTZnbnOiA9j/4dDnnAMxN0Lhnj8WEMH21u6M0yvW9C6sQ6RoPmkYU/JiXOgWYqMXSZ
+	 ZE4D6f3cFsEgAAZBD/jyuJAEC5wwdXXXSSIxD+DUHkJ4actnBvPZ4oHQJzPydot4pZU9h
+	 fBERILlcfM3cvApvIkCIsM16CJefu9DYKC9AeP8o3GXa79TyfE9tFFVMxWdAKn46Lig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QwGcWY4v;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uv3pneBu;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QwGcWY4v;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uv3pneBu;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=UBhm0qgp;
+	arc=none smtp.remote-ip=198.177.127.220
+Received: from out-utut-a220.jellyfish.systems (out-utut-a220.jellyfish.systems [198.177.127.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50F2606A320
-	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 14:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50F2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13C2606A329
+	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 16:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13C2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QwGcWY4v;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uv3pneBu;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QwGcWY4v;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uv3pneBu
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=UBhm0qgp
+Received: from fedora (unknown [151.145.76.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 374511F766;
-	Tue,  1 Dec 2026 14:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796136146; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FxhQRnqG1to7wgqFzmWmausvCH4YHTPMd44HfkvRiaQ=;
-	b=QwGcWY4vsAO9j8cq+17zx2btsA4KOXlcgaLW5pw4+tcU+PD+d0meeRtQ7jtMbSeE65oODX
-	QsMPIfuDKDOf2GKZO9cdEGURb39NIRe0I/71HuHknjwPV7VsvxPdSFxP7xKhH5ENvkAxdB
-	T1cV0MspQTlhk6LClxm5bk7CtZvE6qY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796136146;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FxhQRnqG1to7wgqFzmWmausvCH4YHTPMd44HfkvRiaQ=;
-	b=uv3pneBuM5mxf1uDcMlmFLfAy9z0FVTshJlmO3QpTuJ12jZn41foeccnEnmoMi3BTGdDfF
-	gkalcRN6xaP3zpAw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796136146; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FxhQRnqG1to7wgqFzmWmausvCH4YHTPMd44HfkvRiaQ=;
-	b=QwGcWY4vsAO9j8cq+17zx2btsA4KOXlcgaLW5pw4+tcU+PD+d0meeRtQ7jtMbSeE65oODX
-	QsMPIfuDKDOf2GKZO9cdEGURb39NIRe0I/71HuHknjwPV7VsvxPdSFxP7xKhH5ENvkAxdB
-	T1cV0MspQTlhk6LClxm5bk7CtZvE6qY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796136146;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FxhQRnqG1to7wgqFzmWmausvCH4YHTPMd44HfkvRiaQ=;
-	b=uv3pneBuM5mxf1uDcMlmFLfAy9z0FVTshJlmO3QpTuJ12jZn41foeccnEnmoMi3BTGdDfF
-	gkalcRN6xaP3zpAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1048C134E9;
-	Tue,  1 Dec 2026 14:42:26 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Xn0vN9HcDmsPXAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:42:26 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9059951552; Tue, 01 Dec 2026 15:42:17 +0100 (CET)
-Date: Tue, 1 Dec 2026 15:42:17 +0100
-From: Jan Kara <jack@suse.cz>
-To: Shawn Shao <shawnq1@163.com>
-Cc: Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH v2] ext2: validate directory entries before rename
-Message-ID: <erxegy64itdmncjgj3hfzrtuk22a4g2zqlgtbh4udgavjm3bhr@pfjnbwsumgm3>
-References: <20261128045214.2649994-1-shawnq1@163.com>
- <4bwzyxnv3vfqbbkdrdx4bz3u2fahssmxnjvfh6t2jwc25zvd7n@utyjr2gpy7fd>
- <179613469562.187341.6558824516172704292.1796134695.4-1-shawnq1@163.com>
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jf64L2XjNz8sWP;
+	Tue, 01 Dec 2026 16:37:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1796143045;
+	bh=DEi7KBLiKyVRUy23bje36mT7DJxn28sueuB/90k3Z8s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UBhm0qgpQxKNZUbr2tILoPyAmi3mwZ6ismGURrEpLA28SOXG06i/qYI0nC034hurC
+	 jDznG4LgbbKPnaLWMrft/WkztofcoFHKWgTpjaw7jqr8jRuNl37uXehilgkDFAV1h1
+	 CIB/DGl7nQhBfraOuyVfiapt2A+D/OyKTFFqJ049Y0VIS/vJHSbJDMKfIzbe4vClZP
+	 tvH7pySgGK8PVdz4wjDWwEmZcKi/Ih2PUu4VGNodgs6/LRlbI/nNLr3GcntbZj7OqR
+	 uVMr3CUJqISckN6gcegjNSdOBs0+LVFOuZrpK62Wm3IvNF4l/dEMZATk+u5W4kTL7H
+	 RxZ9hYtOMYGHQ==
+From: Tianyi Chen <hi@tychen.cc>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hi@tychen.cc
+Subject: ext4: fsync waits for journal credits behind throttled writeback
+Date: Wed,  2 Dec 2026 01:37:08 +0900
+Message-ID: <20261201163709.467333-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -110,148 +73,27 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179613469562.187341.6558824516172704292.1796134695.4-1-shawnq1@163.com>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[163.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-On Tue 01-12-26 14:18:15, Shawn Shao wrote:
-> Hello Jan,
-> 
-> Thanks for the suggestion. I moved validation of the `.` and `..` records
-> to `ext2_check_folio()` for the first directory folio, after the existing
-> record-boundary checks. `ext2_get_folio()` runs this validation before a
-> caller can use a directory-entry pointer. The `..` inode comparison stays
-> in `ext2_rename()`, where `old_dir` is available.
-> 
-> The malformed image still makes cross-directory rename return `-EIO`; the
-> valid-image rename control succeeds. I also rebuilt the full x86-64 kernel
-> and ran both cases in QEMU.
-> 
-> Tested on Linux 7.4-rc4, commit
-> 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, tree
-> 194227446ae61b4971eea1b7bed06856fe3cc477, with gcc 11.4.0 and QEMU 6.2.0.
-> The reproducer, image builder, kernel configuration, and updated console
-> logs are collected here:
-> https://gist.github.com/shaos26/afcee45e1ee5b8da6bbfdb8b642093a8
-> 
-> Changes in v2:
-> - Validate the first two directory entries in `ext2_check_folio()`.
-> - Keep the expected-parent check in `ext2_rename()`.
-> 
-> Thanks,
-> Shawn Shao
-> 
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+Hi Ted, Jan,
 
-Thanks. I've merged your patch. Just the changelog wasn't really provided,
-it was more a description email so I had to write one myself.
+An uncapped writer's fsync slowed down when it shared an ext4
+filesystem with a write-limited group (io.max wbps=16 MiB/s). On
+unmodified f47d223627f8 in one KVM boot, the uncapped writer's fsync
+p95 was 222 ms on the shared filesystem and 3.8 ms with separate
+filesystems on the same disk. The other group's cap was unchanged.
 
-								Honza
+With the default dioread_nolock, I saw 28 add_transaction_credits()
+waits of at least 10 ms on the shared filesystem (12.2 s total), and
+none with separate filesystems. In all 28, the task that woke the
+writer was a kworker just seen entering jbd2_journal_start_reserved().
+This test did not identify the particular reservation or bio.
 
-> 
-> ---
->  fs/ext2/dir.c   | 28 +++++++++++++++++++++++++++-
->  fs/ext2/namei.c |  6 ++++++
->  2 files changed, 33 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-> index 5de32c221a83b..10f33a2de0acc 100644
-> --- a/fs/ext2/dir.c
-> +++ b/fs/ext2/dir.c
-> @@ -112,9 +112,11 @@ static bool ext2_check_folio(struct folio *folio, int quiet, char *kaddr)
->  		limit = offset_in_folio(folio, dir->i_size);
->  		if (limit & (chunk_size - 1))
->  			goto Ebadsize;
-> -		if (!limit)
-> +		if (!limit && folio_pos(folio))
->  			goto out;
->  	}
-> +	if (!limit)
-> +		goto bad_dot;
->  	for (offs = 0; offs <= limit - EXT2_DIR_REC_LEN(1); offs += rec_len) {
->  		p = (ext2_dirent *)(kaddr + offs);
->  		rec_len = ext2_rec_len_from_disk(p->rec_len);
-> @@ -132,6 +134,24 @@ static bool ext2_check_folio(struct folio *folio, int quiet, char *kaddr)
->  	}
->  	if (offs != limit)
->  		goto Eend;
-> +	if (!folio_pos(folio)) {
-> +		unsigned int dot_len, dotdot_len;
-> +
-> +		p = (ext2_dirent *)kaddr;
-> +		dot_len = ext2_rec_len_from_disk(p->rec_len);
-> +		if (p->name_len != 1 || p->name[0] != '.' ||
-> +		    le32_to_cpu(p->inode) != dir->i_ino ||
-> +		    dot_len > chunk_size - EXT2_DIR_REC_LEN(2))
-> +			goto bad_dot;
-> +
-> +		p = (ext2_dirent *)(kaddr + dot_len);
-> +		dotdot_len = ext2_rec_len_from_disk(p->rec_len);
-> +		if (p->name_len != 2 || p->name[0] != '.' || p->name[1] != '.' ||
-> +		    !le32_to_cpu(p->inode) ||
-> +		    dotdot_len < EXT2_DIR_REC_LEN(2) ||
-> +		    dotdot_len > chunk_size - dot_len)
-> +			goto bad_dot;
-> +	}
->  out:
->  	folio_set_checked(folio);
->  	return true;
-> @@ -175,6 +195,12 @@ static bool ext2_check_folio(struct folio *folio, int quiet, char *kaddr)
->  			dir->i_ino, folio_pos(folio) + offs,
->  			(unsigned long) le32_to_cpu(p->inode));
->  	}
-> +	goto fail;
-> +bad_dot:
-> +	if (!quiet)
-> +		ext2_error(sb, __func__,
-> +			   "directory #%llu has invalid '.' or '..' entry",
-> +			   dir->i_ino);
->  fail:
->  	return false;
->  }
-> diff --git a/fs/ext2/namei.c b/fs/ext2/namei.c
-> index bfb6a463a95e0..a5b5aff1cfb45 100644
-> --- a/fs/ext2/namei.c
-> +++ b/fs/ext2/namei.c
-> @@ -350,6 +350,12 @@ static int ext2_rename (const struct mnt_idmap * idmap,
->  		dir_de = ext2_dotdot(old_inode, &dir_folio);
->  		if (!dir_de)
->  			goto out_old;
-> +		if (le32_to_cpu(dir_de->inode) != old_dir->i_ino) {
-> +			ext2_error(old_inode->i_sb, __func__,
-> +				   "directory #%llu has incorrect '..' entry",
-> +				   (unsigned long long)old_inode->i_ino);
-> +			goto out_dir;
-> +		}
->  	}
->  
->  	if (new_inode) {
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+In a separate run on a modified kernel I could follow the flusher's
+reservation until the conversion worker returned the credits. Is it
+expected that a group's pending writeback can tie up journal credits
+long enough to delay an unrelated writer on the same filesystem?
+
+Thanks,
+Tianyi
