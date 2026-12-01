@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144127;
-	b=RYJ/6d2yhlnSALiT2oRkUewHy9mqdh93lRRWaARs3+G5bApM75p9ByP73ur5t7s7pJF5
-	 WqbPk1scIdeQxGeHIuFIsZ4izKRJ4jOaL6DovcetNnfZ5LBDY6DbRRD+XbpkIGJ6K6DPq
-	 KSFBHa8D55fC1lzJfMrHRkyFnRvUz7gRqSEpLvS/BZoic96BmrsvExhduA0zSs2dI9uwa
-	 +R4zmEv9PAJgc5u9+mssE2NqMQ0tX956dtDcuF4qwtJYVfsBYrsfa6akbMOeHFtIAQTlx
-	 8WOjufZdYzbG3EbzFq4cFNOzbaOuc91IgfXh9LBSXqoEJ53ijEIxrrYZmWUhigsBeLA==
+	t=1796145012;
+	b=a8wOz7KZAO99c0/xFkDiCXhCifp7dg8EsKkpZr0O2MTvdpBAl1CVz9cVsXzRco5bcVRO
+	 LoPWvC7Nr7o+GmpsoSktBe0srkuGF3Mk6IH+gODQUNPegDjLhPM88to7paEoMOJxuu/oJ
+	 Q1sttlTudXZi0IbnpclB+wbMwNh4Rh4hZTtYbOpX7/8/W6Wy0fawCwbteyACA4y9a5g8D
+	 3cC8WqP3T5wCJ1AhOLKwBjlS82E8JLhUH2m5ydSOzcQJZESK08PebU3t2zKdbHu2pEuNK
+	 wydvUE2T4W57amfOgEbsSjzrHSlkD+wpJs51hYk0GaFd8tmh/tyHUhO7dQGm417F8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144127;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
-	b=D8Lh13KlOble9xMOHmpp/js1zle4FSFpqJTaGfHlnmepBc/vcmaE0KerD93VIowqtu9q
-	 paSuEj+0if4rwsdRGZKv6LZZEyrPxP+skvfNlI3N6robo1x1/mJVzEoieIi4H8NJtNJjM
-	 X6rPdwrxAGC9BuS7svQshfcasAFJP3xeAlMg0s0DBLIJJgU6proy+I60HYhYTZfahTZFo
-	 tYGjg1wXkhADoTc8mNcLipQYQcC23TgVaKVpqTOLblrwLEqMDSc4c0pP+aJlpAQiE2xRN
-	 mRqTzRpJGNMJB6kWvePTcDF8LbwUNT4jVViWfCt8AMfl2TxMGod+wqU7/RYGYQ0dSAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145012;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WCMZENKmB/GIRTzr1e2qbYP7UDHBaKeLv1kz7BvwjQA=;
+	b=IZMTKrzqdtrzIqXR3RlFbE3PSqk5aD5f03TzDWt/XoTM0dISxEmHSoq4OACmOzcQoBIS
+	 0cLYWbzbPoIOXuqJD0c7Rq/0Esq8PSu9wkC7mz2NRF9nzghC3LiSMYd1wtFMoBg36Y0Si
+	 0l6Ffd3x5aQ/GFqhEelGQIOwVHHxGuMULUt9bmAGmTe3HZFNazojmrAEb6BesYcLIYNTn
+	 w/3jDMr1Mz4M89+8q8R38tRtbzY+LJo21VcMx8XXU5dQPBKestakpf8fnJu98zHo6BK9E
+	 2+FK/HfpWySDzP8Kg3fG91zxNRAQ+EGc4mdHiDg3eI2fM3f7OMFKZRjhW78Z0f20rVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkjwLDUQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC30E606A68F;
-	Tue,  1 Dec 2026 16:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC30E606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E928606A32C;
+	Tue,  1 Dec 2026 17:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k;
-	Tue,  1 Dec 2026 16:55:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144124;
-	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=r3wEAJbG4skXiRKCTrCfSeCuvjY1WfK6d/x3+vEiN2Ap+oV9rr6BaeoiSiGVHfY2O
-	 u9CYW5l0CT0TuEaeIYlwg+hjtWhDbKmdPlah6iZkQWza3cRwcksa9g+1KyrLeNOxnA
-	 qa2UmadUnGPgLSRvLeXYfrJduoortU1ez2vvq66U=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165523epcas5p1af0c24ed76e1c5683fbde21487160bf2~tL5B0fifU2536225362epcas5p1T;
-	Tue,  1 Dec 2026 16:55:23 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6T715PVz2SSKY; Tue,  1 Dec
-	2026 16:55:23 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a~tLL8ShxYy0377203772epcas5p32;
-	Tue,  1 Dec 2026 16:03:45 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160340epsmtip124f7cc41561b707a4ab9b1f788c7e590~tLL37B0q50877208772epsmtip1f;
-	Tue,  1 Dec 2026 16:03:40 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
-	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
-	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
-	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
-	<jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
-	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
-	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
-	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
-	<zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
-	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
-	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 13/13] ext4: support dma-buf registered buffers for
- direct I/O
-Date: Tue,  1 Dec 2026 21:29:33 +0530
-Message-Id: <20261201155938.3028275-14-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkjwLDUQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93821F00899;
+	Tue,  1 Dec 2026 17:10:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145011;
+	bh=WCMZENKmB/GIRTzr1e2qbYP7UDHBaKeLv1kz7BvwjQA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XkjwLDUQdCqB6kuIXodPaLXAOlLxFXJJ/4nO4H1Fo131lBAhv5aYYSh0e9BTGeNCl
+	 Dhrad0q203nfH0+uVv6tYCKI6Ul4j1Z2lxrLu46rMadhB/ZMP/+2wp6c4zEfg1LWao
+	 WjBX63fG7wVCfk+943Sg+sKkdMM8ygYVTyVz4J1w55YWVU6luWUug4bM/q3zNbV0JI
+	 FDR2jeRRK1Gi1eEpH3Ny4222Fu+SiItayFOJFXGxgIlA3tM+KcRvOk0EwEG9jnkDN8
+	 Gja18cRVLBZRlL7Jl9+MNPFpDXxSjS4+XuV+1Db4klluCRHGqR6M5jg6WhRgcyk3ac
+	 0SPuW/twqpvzw==
+Message-ID: <sashiko-outbox-243793@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 05/13] io_uring/dma-buf: switch to tag file
+ filtering
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nitesh Shetty" <nj.shetty@samsung.com>
+Cc: dri-devel@lists.freedesktop.org, nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu, media-ci@linuxtv.org
+In-Reply-To: <20261201155938.3028275-6-nj.shetty@samsung.com>
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+ <CGME20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064@epcas5p4.samsung.com>
+ <20261201155938.3028275-6-nj.shetty@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 17:10:11 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -94,175 +61,65 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
-	<CGME20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a@epcas5p3.samsung.com>
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] io_uring/dma-buf: fput() in __io_register_dmabuf() unpins
+  importer module
+--
 
-Implement init_dma_buf_io_ctx and dma_buf_io_tag for ext4, using s_bdev.
-Inodes that can't do direct I/O without the page cache get no tag,
-namely DAX, encryption, verity, inline data and data=journal.
+commit 2e02bfbc83fd62e0046f2d9e78bfc97e418c5fff
+Author: Pavel Begunkov <asml.silence@gmail.com>
 
-Refuse dma-buf iterators in the buffered and DAX paths.
-A short direct write is returned as is instead of falling back to
-buffered I/O.
+io_uring/dma-buf: switch to tag file filtering
 
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
----
- fs/ext4/ext4.h | 10 ++++++++++
- fs/ext4/file.c | 45 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 52 insertions(+), 3 deletions(-)
+This commit replaces the exact target_file check on registered dma-bufs
+with tag-based file compatibility checking via dma_buf_io_file_compatible()
+and drops the target_file reference at the end of __io_register_dmabuf().
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..5e622175df97 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -4402,6 +4402,16 @@ static inline bool ext4_inode_can_atomic_write(struct inode *inode)
- 		ext4_dio_alignment(inode) != 0;
- }
- 
-+/*
-+ * Encrypted inodes can do direct I/O, but it may go through the blk-crypto
-+ * fallback, which copies the data through the CPU.
-+ */
-+static inline bool ext4_inode_can_dmabuf_io(struct inode *inode)
-+{
-+	return !IS_DAX(inode) && !IS_ENCRYPTED(inode) &&
-+	       ext4_dio_alignment(inode) != 0;
-+}
-+
- extern int ext4_block_write_begin(handle_t *handle, struct folio *folio,
- 				  loff_t pos, unsigned len,
- 				  get_block_t *get_block);
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index cfb22d0d5728..c35ce9eecd39 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -30,6 +30,7 @@
- #include <linux/uio.h>
- #include <linux/mman.h>
- #include <linux/backing-dev.h>
-+#include <linux/blkdev.h>
- #include "ext4.h"
- #include "ext4_jbd2.h"
- #include "xattr.h"
-@@ -66,6 +67,14 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
- 	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
- }
- 
-+static ssize_t ext4_buffered_read_iter(struct kiocb *iocb, struct iov_iter *to)
-+{
-+	if (iov_iter_is_dmabuf_map(to))
-+		return -EOPNOTSUPP;
-+
-+	return generic_file_read_iter(iocb, to);
-+}
-+
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	ssize_t ret;
-@@ -88,7 +97,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		 * taken.
- 		 */
- 		iocb->ki_flags &= ~IOCB_DIRECT;
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 
- 	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-@@ -119,7 +128,7 @@ static ssize_t ext4_dax_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (!IS_DAX(inode)) {
- 		inode_unlock_shared(inode);
- 		/* Fallback to buffered IO in case we cannot support DAX */
--		return generic_file_read_iter(iocb, to);
-+		return ext4_buffered_read_iter(iocb, to);
- 	}
- 	ret = dax_iomap_rw(iocb, to, ext4_iomap_next);
- 	inode_unlock_shared(inode);
-@@ -146,7 +155,7 @@ static ssize_t ext4_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	if (iocb->ki_flags & IOCB_DIRECT)
- 		return ext4_dio_read_iter(iocb, to);
- 
--	return generic_file_read_iter(iocb, to);
-+	return ext4_buffered_read_iter(iocb, to);
- }
- 
- static ssize_t ext4_file_splice_read(struct file *in, loff_t *ppos,
-@@ -362,6 +371,9 @@ static ssize_t ext4_buffered_write_iter(struct kiocb *iocb,
- 	if (iocb->ki_flags & IOCB_ATOMIC)
- 		return -EOPNOTSUPP;
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	inode_lock(inode);
- 
- 	/*
-@@ -696,6 +708,13 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		ssize_t err;
- 		loff_t endbyte;
- 
-+		/*
-+		 * A dma-buf iterator can't go through the page cache, so return
-+		 * the short write instead of falling back to buffered I/O.
-+		 */
-+		if (iov_iter_is_dmabuf_map(from))
-+			return ret;
-+
- 		/*
- 		 * Buffered I/O provides no torn-write protection, so never
- 		 * finish an atomic write through the page cache. iomap must
-@@ -740,6 +759,9 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	bool extend = false;
- 	struct inode *inode = file_inode(iocb->ki_filp);
- 
-+	if (iov_iter_is_dmabuf_map(from))
-+		return -EOPNOTSUPP;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock(inode))
- 			return -EAGAIN;
-@@ -1059,10 +1081,27 @@ loff_t ext4_llseek(struct file *file, loff_t offset, int whence)
- 	return vfs_setpos(file, offset, maxbytes);
- }
- 
-+static u64 ext4_file_dma_buf_io_tag(struct file *file)
-+{
-+	struct inode *inode = file_inode(file);
-+
-+	if (!ext4_inode_can_dmabuf_io(inode))
-+		return 0;
-+	return bdev_dma_buf_io_tag(inode->i_sb->s_bdev);
-+}
-+
-+static int ext4_file_init_dma_buf_io_ctx(struct file *file,
-+					 struct dma_buf_io_ctx *ctx)
-+{
-+	return bdev_init_dma_buf_io_ctx(file_inode(file)->i_sb->s_bdev, ctx);
-+}
-+
- const struct file_operations ext4_file_operations = {
- 	.llseek		= ext4_llseek,
- 	.read_iter	= ext4_file_read_iter,
- 	.write_iter	= ext4_file_write_iter,
-+	.init_dma_buf_io_ctx = ext4_file_init_dma_buf_io_ctx,
-+	.dma_buf_io_tag	= ext4_file_dma_buf_io_tag,
- 	.iopoll		= iocb_bio_iopoll,
- 	.unlocked_ioctl = ext4_ioctl,
- #ifdef CONFIG_COMPAT
--- 
-2.47.3
+> diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
+> index fd9b8769818ad..fe735a8773b73 100644
+> --- a/io_uring/dma-buf.c
+> +++ b/io_uring/dma-buf.c
+> @@ -4,7 +4,6 @@ static inline void io_release_dmabuf(void *priv)
+>  {
+>  	struct io_buf_dma *bd =3D io_priv_to_dmabuf(priv);
+> =20
+> -	fput(bd->target_file);
+>  	dma_buf_io_ctx_release(bd->ctx);
+>  	kfree(bd);
+>  }
+> @@ -52,13 +51,13 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+>  	if (ret)
+>  		goto err;
+> =20
+> -	bd->target_file =3D target_file;
+>  	imu->len =3D dmabuf->size;
+>  	imu->release =3D io_release_dmabuf;
+>  	imu->priv =3D bd;
+>  	imu->flags =3D IO_REGBUF_F_DMABUF;
+>  	imu->dir =3D IO_BUF_DEST | IO_BUF_SOURCE;
+>  	dma_buf_put(dmabuf);
+> +	fput(target_file);
+>  	return 0;
 
+[Severity: High]
+Can dropping target_file in __io_register_dmabuf() allow the importer
+driver module to be unloaded while bd->ctx is still registered?
+
+When userspace closes target_fd and no other files remain open on the
+device (such as an NVMe namespace), nvme_ns_release() and bdev_release()
+drop the module references on nvme.ko and nvme-core.ko.  Neither
+dma_buf_io_ctx_create() nor nvme_init_io_ctx_locked() pins the importer
+module; nvme_init_io_ctx_locked() only takes a kobject reference via
+nvme_get_ctrl(ctrl) and sets ctx->dev_ops =3D &nvme_dma_buf_io_ops.
+
+If nvme.ko is then unloaded while the buffer stays registered,
+nvme_remove() detaches the dma-buf and drops the driver's ctrl reference,
+and the later io_release_dmabuf() -> dma_buf_io_ctx_release() call invokes
+ctx->dev_ops->release(ctx) and ctrl->ops->free_ctrl(ctrl) in unmapped
+module memory.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201155938.3028=
+275-1-nj.shetty@samsung.com?part=3D5
