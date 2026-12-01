@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110557;
-	b=2voqEEya6w7yTVgGjP49vW8ViJNypH5t1MC4OAbIa+xiZWrbWQ3iYnSrvfFRK1WarYOK
-	 dnpKCQ7xY2Sd3nAhg3dyk8l7ogbBDn9/p5gmbb5N0zIxmg0sPlXXLxNm3AFOuNRKNhYJK
-	 5JB4np/x68oaZVCRE7AgDVeoGsyEBpydWhtZqyLtwBb5GJFq2zidaRmJCRQBAUXo9twcg
-	 fPxV6SXAI5pUEcqn/7n33qtaEREW377HTc10Demeo2FnT1MJm0dCm9/H/xEe4iyTO6I09
-	 elhAEV61hYhFjNK0iwHNb0VzsAGkwCPnrSxP3mXW2YYBWkVEdn8iu22GzrCHvA4OvbQ==
+	t=1796110971;
+	b=y5wnXiYJdHk/zpBF4vCXgGFmPd/gv2GrKZp3rKupLtzOl3jS+NodQ7CDka2kLgZx5dRo
+	 nQrbLa6NT76/8Nhp0fhR62BTYhEUb443AO+0Hs2fHNXGryHOwLAMhTYujxkKLIFWH62nF
+	 yWH8vaOeJ+r/XoqSOPuZZ1sD77b7WP/VGwULiZ9wLIYem3UVqveTli+6A9JNnmcf349Dz
+	 Ks59hTNk6M3DiHfue5cIgT+Z8V9/iSp9nROMpXNB3l0s4tX5fepMQWaILklODcHHjEhMa
+	 ZNIlKLmaH+kSQsWBDcvq3lHuCh+WWY61fKd+Mvc24quouzqbW9aDUjBou+Zv/ozf9rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110557;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:To:From:X-Mailer:
-	 Message-Id:Content-Transfer-Encoding:X-Original-From:Subject:
-	 Mime-Version:Content-Type:Cc:Date;
-	bh=P2uO6AiRD5zZC03Diq4FHHdgdXJMMXGu9vRIb67sPtg=;
-	b=4LJDyyd8peJ5tcwnRdotQ+ACWWtcu3xWJfl0c530HGiMShzZPPIhfpphHe7Z2GvITKzj
-	 hs9ZoTZfupQTX9m9eLQLFXTRGQ8wf6xHQQkCE3YehOI9oXjOHvDauJ40QIQu8z22RZKg7
-	 x4/T5w6x9CludFP49bRD9H3ABtvEovNMdBR0fRd4lv2zKpOUCmoWMA6uOs6lQ+EdJzJqq
-	 5+N/7jUAaSChES/hM5UbozejGZm8yPbfhr1YWHlHqfxb8cw+S6fmXeoq4zI2ITyKvVxwx
-	 M4zF9+gDhU0etCEYmXSCZjmwNV+BRWwAYatfotYYLzxC8cF8ifUhtzjtx2+Uq01LtoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110971;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2iVdO/xrCMYfR5jZ4v7F66u4gcgXvNBVdcH2q5w15xg=;
+	b=svg2Jvh8OVj9eLolmh+1zWaUXu3VnxreEz37grPcakxzdi7qub96LYJiQEWTLtW+90Q3
+	 vI7RRNZ0yhSiUW3Dy9bhu9MagUJo7cDgn1m+PHeCDp3as82A7sS24Ob/jkNfS7In73IoZ
+	 NQFpZmQla2V6nSHQcOhs5m632xU9o5qetInHJ4q+SuNt5bsUb1PAVPnlmiUdVTmlk8Tpv
+	 4eO0wYQdVNTP+XIpYDN+9OM1Jz72eOka3mCfApnKLj1p1ICzIsOcvmsonANIg1TzP67l4
+	 L8p1G8+9o9w/2e6Z50xxnfOtDPVe6aLDqQVAsxrHIqUc7cB101/xsdg+u//0PaQPPVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WA9f6gw7;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lj3X+Wg5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D209606A325
-	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 07:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D209606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513FE606A31A
+	for <linux-ext4@vger.kernel.org>; Tue,  1 Dec 2026 07:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WA9f6gw7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796110544; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=P2uO6AiRD5zZC03Diq4FHHdgdXJMMXGu9vRIb67sPtg=;
- b=WA9f6gw7D6G3FmmVmr19ZU/ibMRhA7nT24SI1+uNEMFxs1w01KfHMlx9CbGeSBR5sLCVJn
- HilrHfrJBySMIu+xZxe5Mbz+3+7uVu2YAhlFmu7XggEPuqfbMNhnkcZfcgoCLYV7BK8mGo
- oj2Z7hbnK540u37wQCUu1WV4qI2Gj1/VcWvbgLY62cwUFrmRsxX/XDmoUCqMbT8e0vQ0/a
- N3/+2ZCLMrxl0FFugGQhSV9fmJ3gFJisrd05LzfpqrdIblk8UC+YO/fLCmx7T/peBjHEz0
- MqaoAYzOHF3O7teo9eeCmFDGzkoLsor3BPY+axrl/3irTHpiiaLqLG3IAm+6Ww==
-X-Lms-Return-Path: <lba+26b0e78ce+03cce0+vger.kernel.org+zhujia.zj@bytedance.com>
-To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Message-Id: <20261201073538.33788-1-zhujia.zj@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Subject: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN abort
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lj3X+Wg5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B811F000C1;
+	Tue,  1 Dec 2026 07:42:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796110970;
+	bh=2iVdO/xrCMYfR5jZ4v7F66u4gcgXvNBVdcH2q5w15xg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lj3X+Wg5RaU9rqcCSEXsWHb8BqnLYNscDFOiXeotxpzo+i/HqfdpLPxtRKe+5W+kA
+	 qYMVZp/sFppF7Jnpl7WqNiPmvpBvAnlqJMoqe9q7VyUXhJV2yhdyVfKMGH76sE0hXJ
+	 X267rnVNAATvC6LUBHUmBIxj7/DLjbwL2Xtx66cRQAFsxkxXyDlEb7NF3wPro7xwiQ
+	 lGkFVMLoEk0fe6Jlsnv/Cr+IvF9S1/jd2TojS5IxbGPNccycEAc21hx4TajagG0Cyb
+	 WqGoQf0p0MKErQjqawStVGDIQGaN1hKGU9zPOjCg91baJuFMIOn7xDABvHeVzytEQ3
+	 bRtDP3c/o73Tw==
+Message-ID: <sashiko-outbox-242794@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN
+ abort
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jia Zhu" <zhujia.zj@bytedance.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261201073538.33788-1-zhujia.zj@bytedance.com>
+References: <20261201073538.33788-1-zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 07:42:50 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,77 +59,31 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Cc: <linux-ext4@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>, "Zhang Yi" <yi.zhang@huaweicloud.com>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>, <stable@vger.kernel.org>
-Date: Tue,  1 Dec 2026 15:35:38 +0800
 
-Removing a block device with a mounted ext4 filesystem can trigger a
-hung task (or hang indefinitely) in ext4_shutdown():
+> Removing a block device with a mounted ext4 filesystem can trigger a
+> hung task (or hang indefinitely) in ext4_shutdown():
+>=20
+>   EXT4-fs (nvme3n1p1): shut down requested (2)
+>   Aborting journal on device nvme3n1p1-8.
+>   INFO: task kworker/u456:2:885880 blocked for more than 122 seconds.
+>   Workqueue: kacpi_hotplug acpi_hotplug_work_fn
+>   Call Trace:
+>    __wait_on_buffer
+>    jbd2_write_superblock
+>    jbd2_journal_update_sb_errno
+>    jbd2_journal_abort
+>    ext4_force_shutdown
+>    ext4_shutdown
+>    fs_bdev_mark_dead
+> [ ... ]
+> error aborts unchanged.
+>=20
+> Fixes: fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
-  EXT4-fs (nvme3n1p1): shut down requested (2)
-  Aborting journal on device nvme3n1p1-8.
-  INFO: task kworker/u456:2:885880 blocked for more than 122 seconds.
-  Workqueue: kacpi_hotplug acpi_hotplug_work_fn
-  Call Trace:
-   __wait_on_buffer
-   jbd2_write_superblock
-   jbd2_journal_update_sb_errno
-   jbd2_journal_abort
-   ext4_force_shutdown
-   ext4_shutdown
-   fs_bdev_mark_dead
-   bdev_mark_dead
-   blk_report_disk_dead
-   __del_gendisk
-   del_gendisk
-   nvme_ns_remove
-   nvme_remove_namespaces
-   nvme_remove
-   pci_device_remove
-   ...
-   acpiphp_disable_and_eject_slot
+Sashiko has reviewed this patch and found no issues.
 
-Stalling here holds sb->s_umount, device_lock, and (on ACPI/PCI hotplug)
-the ordered kacpi_hotplug workqueue and pci_rescan_remove_lock, blocking
-teardown, umount, subsequent hotplug, and device_shutdown().
-
-Commit fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer") switched
-shutdown aborts from 0 to -ESHUTDOWN so a racing error abort could be
-cleared back to s_errno = 0, inadvertently causing an initial -ESHUTDOWN
-abort to write 0 over an already-zero s_errno (and attempt writes on
-read-only mounts or NOLOGFLUSH shutdowns).
-
-Skip jbd2_journal_update_sb_errno() on the initial abort path when errno
-is -ESHUTDOWN, leaving the existing JBD2_ABORT override path for racing
-error aborts unchanged.
-
-Fixes: fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
- fs/jbd2/journal.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index eb8e944f1f9e6..866132fbcd8c9 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -2629,9 +2629,11 @@ void jbd2_journal_abort(journal_t *journal, int errno)
- 
- 	/*
- 	 * Record errno to the journal super block, so that fsck and jbd2
--	 * layer could realise that a filesystem check is needed.
-+	 * layer could realise that a filesystem check is needed.  Skip
-+	 * -ESHUTDOWN since no error needs to be recorded on disk.
- 	 */
--	jbd2_journal_update_sb_errno(journal);
-+	if (errno != -ESHUTDOWN)
-+		jbd2_journal_update_sb_errno(journal);
- 	mutex_unlock(&journal->j_abort_mutex);
- }
- 
--- 
-2.39.5 (Apple Git-154)
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201073538.3378=
+8-1-zhujia.zj@bytedance.com?part=3D1
