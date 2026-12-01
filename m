@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144041;
-	b=MZO1vx89y6+slmWHRx8O3yY9W9CshuvDjkoUjxkmBdWDqo9lOmehf2NssnDGrh6739X9
-	 RCS1QOO1nDBKDrRprnJLuwxNp7OpXbEtPABj/at7kVCdFv02pnH22PqbSCRL5gi7QknMW
-	 lJazmoaituMmNC7C8yAR99thS1uF1iKOv3amcOUQOMh/Md2ll1PTqz2Ma3I1jOtlyu8mN
-	 zAcX+WXQOAZFJiWaSH9AOMeASTGrPJaCH9PaybDHdHJKuWtENVviGe1MNtAUXiJR5w+sZ
-	 1RU9Mi4H/jzqeFPDBpFIrSfOjNtsqqvS0V+KG3+sANKnPdyDRooAahb/JveALn5ppkw==
+	t=1796144054;
+	b=3jMkeNhl9NJq+xjW35jqf9EUhgOigVUb7y4u9fC/F02Mfrza8uETEtzNrZk9VDl2bG4k
+	 QDCCY60ZHIg0P4hzxZPXjJWGfg4R0dEHdKnPJTjUCNxim0JJsg+M/tRzkwp5TuHCmC13c
+	 DR0Y3O4uumeaw9qsHL9fff2O7yiAjIm5d903JgrXUqcR4ThsDE9dtHY/S/0CfxOQxw9hA
+	 T6W2fYAhA3RUL96+OWjRqJkKDeknga58xciRrQKHB5HBkgmzLN2QSTGKHhtPfvMFZmQq6
+	 B7S8aM8c0SkxuxqSgkzDQikNA/GSRqSRjKT0itjwLm/1q2Jplm2ifMx3G8yJ2CVQh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144054;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:
-	 X-CMS-RootMailID:References;
-	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
-	b=QiwjKkn2EGLtiyHVzeoCEsVOslMO1jsGxf5OThd95e8MBzHPc2NDYt6NoTyOw9jTmcIB
-	 0Waie4ngxSRub537Os9ktnddJwaPrg6mHBM5pFRrueLcT7X7i6Yzan4APNx+1HzKzsY34
-	 +f+Ovc9NS28xKO0+EzDYUNhlz2uuXVrvJUsvk5kAcNisgS9vbn2GELaZ02G151fJyJE5G
-	 xpWRKZ5EZa1OewW2x5OxoLnkUk+MQmtl6eFkuHsSrlZw8nlEF1SfaaOebOxCOfrwJPztO
-	 RYsCzg86Gk/g1gfJtgyNJpdeCIhvwGWIHhoRxxzlbpLdUV89hOyS/95fHlNJUFYSFew==
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=Xu3tmFFNh3/v/oE3ozncavzZ/u7pU4uZPYa4CeyZhKY=;
+	b=YwvUSw9qAP5aWgzTtwWXbb10VSDRy4U6uimfOsIHjEuhaeJEUfXqNRHeLijnOxLiyRGa
+	 VYtCxOZHnz5sIp5g+VfGRlo2m4dFzbmnHFLo5BLhaUBlDIHOLkxzIKuJ8bUIP9vEjBwtD
+	 NTz3z/p2/L5G4n7Z+5cqNH/QG6Uvq2qXCCBPkuVIfnCZfc/o1aKzl533+OruealflKX9G
+	 KyjC+ZbH6WDfpRVoWsd80KAJ726ggEF8NX4kSdd46nZK9dsmOp/ai61utEb91LMTzq50u
+	 p9YqNT1okk55O6Dh0YjJxE9zsBKBsxSG/A6O/kCboAM5cDy19+m5jwdDgd8czR+8z0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="htLZ/ffE";
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OF4r2vZb;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFE7606A329;
-	Tue,  1 Dec 2026 16:53:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFE7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8C8606A325;
+	Tue,  1 Dec 2026 16:54:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8C8606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=htLZ/ffE
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K;
-	Tue,  1 Dec 2026 16:53:51 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OF4r2vZb
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261201165410epoutp011ad227949e2d9eb38041e2db43ffadc8~tL39gvmrn1613016130epoutp01Q;
+	Tue,  1 Dec 2026 16:54:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261201165410epoutp011ad227949e2d9eb38041e2db43ffadc8~tL39gvmrn1613016130epoutp01Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144031;
-	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=htLZ/ffElFMDXHfiDUo8m3TCuyxx1H1bAtAW0Ksy68nL2Slc3ejVSX+xnRdX8yOR4
-	 eJTF6ti5Fvz4a1wNSEbmLIJZVeOwYBdo2K19cxJVcJ/vyc2HNTxjWkmwJmONR5IzIB
-	 x+jOwHycBsrYFgZ0lsjoPqaKF6CCZt88LSgEs464=
+	s=mail20170921; t=1796144050;
+	bh=Xu3tmFFNh3/v/oE3ozncavzZ/u7pU4uZPYa4CeyZhKY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=OF4r2vZbKsd24twiEnwUjlWbU63R78IuklKjoPRWE8VlOA1xyn/zlQ8mHzETWmLDy
+	 Ui8e+zy8fRecsViaCyrn1ylhs+HPzrCB2kfnzvxzKguZSPxUgnSi2QQ85v+pYwvu8j
+	 CSsoGcT8SPLI9bAMDmJOgc+VHWBIoRnbczJ0ChHE=
 Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
 	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165350epcas5p3d6da7dfba381a1b889e1198c2e11cfb6~tL3q9SIQQ2010620106epcas5p3f;
-	Tue,  1 Dec 2026 16:53:50 +0000 (GMT)
+	20261201165409epcas5p3f73befde4719b834c46c8fc084f8bbcf~tL38omc3x1151611516epcas5p34;
+	Tue,  1 Dec 2026 16:54:09 +0000 (GMT)
 Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6RK66pKz6B9m5; Tue,  1 Dec
-	2026 16:53:49 +0000 (GMT)
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6Rh3lq4z6B9m8; Tue,  1 Dec
+	2026 16:54:08 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
 	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1~tLJyIklpg0902409024epcas5p2E;
-	Tue,  1 Dec 2026 16:01:17 +0000 (GMT)
+	20261201160152epcas5p24d40e70fc224d1dbaacd91f165097c38~tLKTMA4WE0510005100epcas5p2a;
+	Tue,  1 Dec 2026 16:01:52 +0000 (GMT)
 Received: from green245.samsungds.net (unknown [107.99.41.245]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160112epsmtip17358ed1035e877bc7b340b9a380cb16a~tLJuKPjkx0935309353epsmtip17;
-	Tue,  1 Dec 2026 16:01:12 +0000 (GMT)
+	20261201160148epsmtip12c346e0af5f05a9d412b2d5596333603~tLKPG3kTb0808208082epsmtip1g;
+	Tue,  1 Dec 2026 16:01:48 +0000 (GMT)
 From: Nitesh Shetty <nj.shetty@samsung.com>
 To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
 	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
@@ -73,16 +73,18 @@ To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
  Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
 	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
 Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
-	<nj.shetty@samsung.com>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
-	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
-Date: Tue,  1 Dec 2026 21:29:20 +0530
-Message-Id: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	<nj.shetty@samsung.com>, Anuj Gupta <anuj20.g@samsung.com>,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 02/13] dma-buf-io: add tags to share a context
+ between files
+Date: Tue,  1 Dec 2026 21:29:22 +0530
+Message-Id: <20261201155938.3028275-3-nj.shetty@samsung.com>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -93,84 +95,84 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+X-CMS-MailID: 20261201160152epcas5p24d40e70fc224d1dbaacd91f165097c38
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
-References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
+X-CMS-RootMailID: 20261201160152epcas5p24d40e70fc224d1dbaacd91f165097c38
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	<CGME20261201160152epcas5p24d40e70fc224d1dbaacd91f165097c38@epcas5p2.samsung.com>
 
-This series extends io_uring dma-buf registered buffers from block
-devices to direct I/O on XFS and ext4 files.
-It combines the XFS [1] and ext4 [3] series and builds on Pavel's work
-to share a registration across files [2].
+A dma-buf I/O context can only be used with the file it was created on.
+File systems need to share it between files on the same device.
 
-A new dma_buf_io_tag() file operation returns a tag for the device a
-file does I/O to, or 0 if it can't do dma-buf I/O.
-One registration serves all files with the same tag.
-Block devices use the disk sequence number.
-ext4 and XFS use the tag of the device holding the file's data, namely
-s_bdev for ext4, and the data or realtime device for XFS.
+Add a dma_buf_io_tag() file operation.
+It returns a tag for the device a file does I/O to, or 0 if the file
+can't do dma-buf I/O.
+The context stores the tag of the creating file and can be used with
+any file with the same tag.
+A file's tag can change after open, e.g. when O_DIRECT is cleared, so
+compare it on every I/O.
 
-Paths that copy data through the CPU refuse dma-buf iterators, namely
-buffered fallbacks, DAX, holes inside the file, inline data, bounce
-buffers, the blk-crypto fallback and integrity metadata.
+Based on a patch by Pavel Begunkov:
+https://lore.kernel.org/all/7165ab453cc680276b88f47f9ae89bc4967543cd.1793751001.git.asml.silence@gmail.com/
 
-Changes since [1], [2] and [3]:
-- Merge the XFS and ext4 series.
-- Replace the struct file field of [2] and FMODE_CAN_DMABUF_IO of [3]
-  with a dma_buf_io_tag() file operation.
-- Refuse I/O to another device with the tag, instead of one context
-  per device.
-- Use the disk sequence number as the block device tag instead of the
-  gendisk pointer.
-- Step over holes past EOF in iomap (Yun Wang).
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+---
+ include/linux/dma-buf-io.h | 19 +++++++++++++++++++
+ include/linux/fs.h         |  1 +
+ 2 files changed, 20 insertions(+)
 
-[1] https://lore.kernel.org/linux-xfs/20261016091919.971295-1-anuj1072538@gmail.com/
-[2] https://lore.kernel.org/all/7165ab453cc680276b88f47f9ae89bc4967543cd.1793751001.git.asml.silence@gmail.com/
-[3] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux.dev/
-
-Mengmeng Zhao (4):
-  iomap: don't ask for a buffered fallback for dma-buf iterators
-  blk-crypto: refuse dma-buf bios in the fallback path
-  dax: refuse dma-buf iterators in dax_iomap_rw()
-  ext4: support dma-buf registered buffers for direct I/O
-
-Nitesh Shetty (6):
-  block: factor out bdev_init_dma_buf_io_ctx()
-  dma-buf-io: add tags to share a context between files
-  block: set dma-buf-io tag for block files
-  dma-buf-io: require O_DIRECT and a tag in dma_buf_io_ctx_create()
-  iomap: add dma-buf direct I/O guards
-  xfs: support dma-buf registered buffers for direct I/O
-
-Pavel Begunkov (3):
-  io_uring: add data to dma-buf conversion helpers
-  io_uring/dma-buf: switch to tag file filtering
-  io_uring/dma-buf: get rid of struct io_buf_dma
-
- .../filesystems/iomap/operations.rst          |  3 ++
- block/bdev.c                                  | 28 +++++++++++
- block/blk-crypto.c                            |  8 +++
- block/fops.c                                  | 16 +++---
- drivers/dma-buf/dma-buf-io.c                  | 16 ++++--
- fs/dax.c                                      |  4 ++
- fs/ext4/ext4.h                                | 10 ++++
- fs/ext4/file.c                                | 45 +++++++++++++++--
- fs/iomap/direct-io.c                          | 49 +++++++++++++++++--
- fs/xfs/xfs_file.c                             | 40 +++++++++++++++
- include/linux/blkdev.h                        | 18 +++++++
- include/linux/dma-buf-io.h                    | 19 +++++++
- include/linux/fs.h                            |  1 +
- io_uring/dma-buf.c                            | 19 ++-----
- io_uring/dma-buf.h                            | 24 +++++----
- 15 files changed, 257 insertions(+), 43 deletions(-)
-
-
-base-commit: 71da94f340e4edf35a3995f38d47bc754aeb6819
+diff --git a/include/linux/dma-buf-io.h b/include/linux/dma-buf-io.h
+index d9f27650a851..0f5d391706cf 100644
+--- a/include/linux/dma-buf-io.h
++++ b/include/linux/dma-buf-io.h
+@@ -48,10 +48,29 @@ struct dma_buf_io_ctx {
+ 	enum dma_data_direction			dir;
+ 	bool					is_dead;
+ 
++	/* set by the importer, matched against ->dma_buf_io_tag() */
++	u64					importer_tag;
++
+ 	void					*dev_priv;
+ 	const struct dma_buf_io_ops		*dev_ops;
+ };
+ 
++/* The tag can change after open, so check it for every I/O. */
++static inline u64 dma_buf_io_file_tag(struct file *file)
++{
++	if (!file->f_op->dma_buf_io_tag || !(file->f_flags & O_DIRECT))
++		return 0;
++	return file->f_op->dma_buf_io_tag(file);
++}
++
++static inline bool dma_buf_io_file_compatible(const struct dma_buf_io_ctx *ctx,
++					      struct file *file)
++{
++	u64 tag = dma_buf_io_file_tag(file);
++
++	return tag && tag == ctx->importer_tag;
++}
++
+ int dma_buf_io_ctx_create(struct file *file,
+ 			   struct dma_buf *dmabuf,
+ 			   enum dma_data_direction dir,
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100aba77..48c1a2c95ba8 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1965,6 +1965,7 @@ struct file_operations {
+ 				unsigned int poll_flags);
+ 	int (*mmap_prepare)(struct vm_area_desc *);
+ 	int (*init_dma_buf_io_ctx)(struct file *, struct dma_buf_io_ctx *);
++	u64 (*dma_buf_io_tag)(struct file *file);
+ } __randomize_layout;
+ 
+ /* Supports async buffered reads */
 -- 
 2.47.3
 
