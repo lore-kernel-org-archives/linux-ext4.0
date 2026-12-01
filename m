@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145012;
-	b=a8wOz7KZAO99c0/xFkDiCXhCifp7dg8EsKkpZr0O2MTvdpBAl1CVz9cVsXzRco5bcVRO
-	 LoPWvC7Nr7o+GmpsoSktBe0srkuGF3Mk6IH+gODQUNPegDjLhPM88to7paEoMOJxuu/oJ
-	 Q1sttlTudXZi0IbnpclB+wbMwNh4Rh4hZTtYbOpX7/8/W6Wy0fawCwbteyACA4y9a5g8D
-	 3cC8WqP3T5wCJ1AhOLKwBjlS82E8JLhUH2m5ydSOzcQJZESK08PebU3t2zKdbHu2pEuNK
-	 wydvUE2T4W57amfOgEbsSjzrHSlkD+wpJs51hYk0GaFd8tmh/tyHUhO7dQGm417F8OA==
+	t=1796145411;
+	b=fl9UNt+jwv3BTl+pUx82Rbo9vtIdPH4PpAAR3cdE1JwLdHHKIjZL3cQqlTWAiNJ72M1X
+	 YuL828w+5U7ijuaJ9P4oKkXq6feSIKnmGI+VoM5adocJ6gA1iJ6HYJ6vB5jdlmWz3/U4j
+	 FfdL2I+67tEGFOms6eYlqJjgWbxvbcGuPH1zgGUpXFnxHpJamjW1jhXEcBw9Y9kYxCUBZ
+	 WZEEkbVVbHGFBEengLBzaSz/NCmERCdNrOmFrU2itE8RPTw24qsH78C043KuI01vDiIDm
+	 siVClbdc1MdIJF8paE5H86JhIwel5j9q6uk5JtGqXFMpiEbE61ZIdYsI0YTEvX6TEtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145411;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WCMZENKmB/GIRTzr1e2qbYP7UDHBaKeLv1kz7BvwjQA=;
-	b=IZMTKrzqdtrzIqXR3RlFbE3PSqk5aD5f03TzDWt/XoTM0dISxEmHSoq4OACmOzcQoBIS
-	 0cLYWbzbPoIOXuqJD0c7Rq/0Esq8PSu9wkC7mz2NRF9nzghC3LiSMYd1wtFMoBg36Y0Si
-	 0l6Ffd3x5aQ/GFqhEelGQIOwVHHxGuMULUt9bmAGmTe3HZFNazojmrAEb6BesYcLIYNTn
-	 w/3jDMr1Mz4M89+8q8R38tRtbzY+LJo21VcMx8XXU5dQPBKestakpf8fnJu98zHo6BK9E
-	 2+FK/HfpWySDzP8Kg3fG91zxNRAQ+EGc4mdHiDg3eI2fM3f7OMFKZRjhW78Z0f20rVw==
+	bh=XKoAaVW3YaIO4aRBjFq/1VNeGxh+Pe/DA/G7FAWTZHY=;
+	b=5kh+hHK9sgRlLok2hgZ77+5LU5lDkv6WNxITY5O/LW18yN16HAIogQAI+oW4Op0EZhl+
+	 gLFIG0KYPeWVqptCrpX8ecumQ454N0vnfuo7a1RQE1lQccomd8uXuonM0+uYXnR9KEUYu
+	 wby4NZEwR8pE6frec0l7ye5iWi+OI1OE2OrbMvdytXezWUHS3Cpi8h4usYhySVqjXxFoO
+	 aZE2+xFH3BkMh2icxaIDP9s9ZqTyI+flSAGkzZHz2Nk/9/G+yWN9pB4FgqcDs+U/i1mZ1
+	 qp9su9JePKnQwWxtmDHkSqD6fLAwCb4Fe1CZabg64oOoE9t5CkS5Tyj+/l6Lnt06W8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkjwLDUQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehMkNMZy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E928606A32C;
-	Tue,  1 Dec 2026 17:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD042606A320;
+	Tue,  1 Dec 2026 17:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkjwLDUQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93821F00899;
-	Tue,  1 Dec 2026 17:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehMkNMZy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFFA71F00919;
+	Tue,  1 Dec 2026 17:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145011;
-	bh=WCMZENKmB/GIRTzr1e2qbYP7UDHBaKeLv1kz7BvwjQA=;
+	s=k20260515; t=1796145411;
+	bh=XKoAaVW3YaIO4aRBjFq/1VNeGxh+Pe/DA/G7FAWTZHY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XkjwLDUQdCqB6kuIXodPaLXAOlLxFXJJ/4nO4H1Fo131lBAhv5aYYSh0e9BTGeNCl
-	 Dhrad0q203nfH0+uVv6tYCKI6Ul4j1Z2lxrLu46rMadhB/ZMP/+2wp6c4zEfg1LWao
-	 WjBX63fG7wVCfk+943Sg+sKkdMM8ygYVTyVz4J1w55YWVU6luWUug4bM/q3zNbV0JI
-	 FDR2jeRRK1Gi1eEpH3Ny4222Fu+SiItayFOJFXGxgIlA3tM+KcRvOk0EwEG9jnkDN8
-	 Gja18cRVLBZRlL7Jl9+MNPFpDXxSjS4+XuV+1Db4klluCRHGqR6M5jg6WhRgcyk3ac
-	 0SPuW/twqpvzw==
-Message-ID: <sashiko-outbox-243793@kernel.org>
+	b=ehMkNMZywUrBgil2lIIq+ChR+6YbwUdSrVsYj9YSoJ0pBGbcMEtIo3wbF1uSJqQG1
+	 QsJ8bHID+SGD6maSMNY56Vx5N+E0OLQ8Gi7RIvQ3lXKdafyTJSjm31BZ/k8EI+seIY
+	 yzpu3hdLaBl+h5tK5b3fCmsBdMQQwxLnCjLtpRXSYaH2ITp/Hm9nqR4XeagQyU45St
+	 /ZoC+eZuD+ky8sWC1qi2/1MEb1bzs2AsaYWrrqqpQOLKcv0O6P/fom2JkzwLlpqqVu
+	 ih/CVbv0r+Bv7/xM0zw992OPcDphTMQst/Dd/CEZXcJsBc8dDRqhu3SyGCn/LhWghZ
+	 GhMBhxaUzuIEQ==
+Message-ID: <sashiko-outbox-243800@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 05/13] io_uring/dma-buf: switch to tag file
- filtering
+Subject: Re: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback
+ for dma-buf iterators
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nitesh Shetty" <nj.shetty@samsung.com>
 Cc: dri-devel@lists.freedesktop.org, nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu, media-ci@linuxtv.org
-In-Reply-To: <20261201155938.3028275-6-nj.shetty@samsung.com>
+In-Reply-To: <20261201155938.3028275-10-nj.shetty@samsung.com>
 References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064@epcas5p4.samsung.com>
- <20261201155938.3028275-6-nj.shetty@samsung.com>
+ <CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
+ <20261201155938.3028275-10-nj.shetty@samsung.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 17:10:11 +0000
+Date: Tue, 01 Dec 2026 17:16:50 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -64,62 +64,81 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] io_uring/dma-buf: fput() in __io_register_dmabuf() unpins
-  importer module
+- [High] iomap: blocking -EAGAIN on -EBUSY in __iomap_dio_rw() breaks
+  XFS and IOPOLL
 --
 
-commit 2e02bfbc83fd62e0046f2d9e78bfc97e418c5fff
-Author: Pavel Begunkov <asml.silence@gmail.com>
+commit e6c38297f83152550306506a0aa0d60de11399b1
+Author: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-io_uring/dma-buf: switch to tag file filtering
+iomap: don't ask for a buffered fallback for dma-buf iterators
 
-This commit replaces the exact target_file check on registered dma-bufs
-with tag-based file compatibility checking via dma_buf_io_file_compatible()
-and drops the target_file reference at the end of __io_register_dmabuf().
+This commit updates __iomap_dio_rw() so that dma-buf iterators do not
+return -ENOTBLK to request a buffered I/O fallback, instead mapping page
+invalidation -EBUSY failures to -EAGAIN and zero-progress -ENOTBLK
+callbacks to -EOPNOTSUPP.
 
-> diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
-> index fd9b8769818ad..fe735a8773b73 100644
-> --- a/io_uring/dma-buf.c
-> +++ b/io_uring/dma-buf.c
-> @@ -4,7 +4,6 @@ static inline void io_release_dmabuf(void *priv)
->  {
->  	struct io_buf_dma *bd =3D io_priv_to_dmabuf(priv);
-> =20
-> -	fput(bd->target_file);
->  	dma_buf_io_ctx_release(bd->ctx);
->  	kfree(bd);
->  }
-> @@ -52,13 +51,13 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
->  	if (ret)
->  		goto err;
-> =20
-> -	bd->target_file =3D target_file;
->  	imu->len =3D dmabuf->size;
->  	imu->release =3D io_release_dmabuf;
->  	imu->priv =3D bd;
->  	imu->flags =3D IO_REGBUF_F_DMABUF;
->  	imu->dir =3D IO_BUF_DEST | IO_BUF_SOURCE;
->  	dma_buf_put(dmabuf);
-> +	fput(target_file);
->  	return 0;
+> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+> index 1cd907204501f..be7f3ef57d8a4 100644
+> --- a/fs/iomap/direct-io.c
+> +++ b/fs/iomap/direct-io.c
+[ ... ]
+> @@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *=
+iter,
+>  					 * the caller tries again.
+>  					 */
+>  					ret =3D -EAGAIN;
+> +				} else if (iov_iter_is_dmabuf_map(iter)) {
+> +					/*
+> +					 * a busy folio is transient, let the
+> +					 * caller retry the direct write
+> +					 */
+> +					if (ret =3D=3D -EBUSY)
+> +						ret =3D -EAGAIN;
+>  				} else {
+>  					/* fall back to buffered write */
+>  					ret =3D -ENOTBLK;
 
 [Severity: High]
-Can dropping target_file in __io_register_dmabuf() allow the importer
-driver module to be unloaded while bd->ctx is still registered?
+Can mapping -EBUSY to -EAGAIN when IOCB_NOWAIT is clear trigger an
+ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned()?
 
-When userspace closes target_fd and no other files remain open on the
-device (such as an NVMe namespace), nvme_ns_release() and bdev_release()
-drop the module references on nvme.ko and nvme-core.ko.  Neither
-dma_buf_io_ctx_create() nor nvme_init_io_ctx_locked() pins the importer
-module; nvme_init_io_ctx_locked() only takes a kobject reference via
-nvme_get_ctrl(ctrl) and sets ctx->dev_ops =3D &nvme_dma_buf_io_ops.
+When IOCB_NOWAIT is not set, kiocb_invalidate_pages() blocks on
+writeback and returns -EBUSY from invalidate_inode_pages2_range() if a
+folio in the target range remains pinned or dirty.  For a sector-aligned
+but block-unaligned blocking direct write in XFS, the exclusive retry
+pass clears IOMAP_DIO_OVERWRITE_ONLY and assumes -EAGAIN can only come
+from the initial overwrite-only attempt:
 
-If nvme.ko is then unloaded while the buffer stays registered,
-nvme_remove() detaches the dma-buf and drops the driver's ctrl reference,
-and the later io_release_dmabuf() -> dma_buf_io_ctx_release() call invokes
-ctx->dev_ops->release(ctx) and ctrl->ops->free_ctrl(ctrl) in unmapped
-module memory.
+fs/xfs/xfs_file.c:xfs_file_dio_write_unaligned() {
+    ...
+retry_exclusive:
+		iolock =3D XFS_IOLOCK_EXCL;
+		flags =3D IOMAP_DIO_FORCE_WAIT;
+    ...
+	ret =3D iomap_dio_rw(iocb, from, &xfs_direct_write_iomap_ops,
+			   &xfs_dio_write_ops, flags, NULL, 0);
+
+	/*
+	 * Retry unaligned I/O with exclusive blocking semantics if the
+	 *DIO layer rejected it for mapping or locking reasons. If we are
+	 * doing nonblocking user I/O, propagate the error.
+	 */
+	if (ret =3D=3D -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
+		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
+		xfs_iunlock(ip, iolock);
+		goto retry_exclusive;
+	}
+    ...
+}
+
+Returning -EAGAIN on the retry_exclusive pass trips this ASSERT and
+loops back to retry_exclusive indefinitely while the folio stays busy.
+On an io_uring ring configured with IORING_SETUP_IOPOLL, returning
+-EAGAIN to a blocking io-wq worker similarly causes io_write() and
+io_wq_submit_work() to spin retrying io_issue_sqe().  Leaving ret as
+-EBUSY returns the invalidation failure directly to the caller.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201155938.3028=
-275-1-nj.shetty@samsung.com?part=3D5
+275-1-nj.shetty@samsung.com?part=3D9
