@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181367;
-	b=mZSTTqRP4CIzpKDsEut2QCl7rD7a2EpxSQM8p8eBh6mzjTy9T9zgnRiGTVF/LKrsLA28
-	 Bo24f+fcs0yXxrIhfmwwfNv2BoNpVkdHnyfffKhV4pmkqBzU1YdPMmBw4JksnSq0PF4WW
-	 cDl61S6BdxGe19WbkoZDyy0mqRAW6tjPu+GlyrYEusRaWEh5sGiejiVoEZSsLT+2zZ+qr
-	 KZB4Hm2R2py3T1GmSei1p2NRMJ0ni0or5tH9NbdZRezFNF+oU/HS0R7VvKVp41saqgitf
-	 n459lNyUL3Vbd4tNvJXZ+UcB8poe9J1BULeIOQ8pKEcNp49+gRNwd4WyJ/pFWotbOcg==
+	t=1796187733;
+	b=b91OvYrqaPtOSadJRUOg3qFtz4zere/W38x08fgzrRGxofkqL91LKhdwSBvXTx7j/0n2
+	 WbYuwrzV75TY0Y8yypH3r1P68oSVMPCNT28vnQnsy2xuNW+UTnx8MXRC/iyRTx4f9LDSN
+	 f30AEw1+maFFjHPAUCvSxS+T/OKZ+svMQOwS/Cb9PHqR8/A09+BxWahOlaumiA7kegixP
+	 L77bdo14gKirkB24BvK6YOq2GSGHjcMFMUzAD0XepvGmOAuhckhXryuprxjrW3wzpubO6
+	 iXS8MwxQWupTDkAxhwNrvzpDLUHoywQL6id/cE128alBSyzRQfiX6mDV5Xh0EXRWNzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181367;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BbwqC1xnen2ynOvkGNFN3vQELsWstmtGqEGVNIKCvfs=;
-	b=dErZMzK9gsPVdL38bPdPQHcmSNnMWHamine5lg3jWrzODXSRhjhfh/DUAH3HlcZ3+rST
-	 rjZyS/NaganLAoUDnH5muG9YLtwxphnZQtTA2VZZ0ftRFdmjMxPsV0UGxf5nHLtMokqca
-	 zmR2UlanHRMtGeAOjAKK09ZzoBI3KAvNszfaE5i2t05QTvKwGuQlOxVaXTrFrjV8Zm6XB
-	 NRskJe5pIIQ/oMzTTfSdmlK/GAQgHgHFSEOJVlGMrX69LTA+JBWMETcca3RTRMyKdpjdt
-	 aTzMWESdRuUJvuKgPSrjVMBKXYV7L8IHFvWWEqwsupxv8RXZZLaPEOuJ4sYxIY3nYog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187733;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iu5pRHKl26fXq60cuEUMbQ3NesEBWAIk0QgU8vPUb0c=;
+	b=t8tLo0A8qBsvdBkr9wCcwL64fQM9EE/2h+0VmNKa9AT4LI+8Kjf2U4oO6jZOSenYdus4
+	 5ObK9JrehCfkFdZaW2a/rcU77xFu+20iqVTVl9OuyhrA5Xi5aRJW7Gv0drZ1e0NoaYZP/
+	 76O0Q+/minC3pWsJeaZYLhAsbfiqSEGg3ICmre9nQxtopfnN/h+kwkFYYjWJeOu1EH9UN
+	 BUgyn9x3ksrUHXpET5S8wIGAstGS6xpk7RaDuccXmz/f9MeAfLbmZ0l0GkYgM33tpjaYj
+	 uzQFUApXj5vVk6jUkNYQgSwWs+k0sO1r77oMiTxTfxjg+UuGACMFsP+WoPQgjrCpb0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBpOGdT5;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mit.edu;
+	spf=pass smtp.mailfrom=mit.edu;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=ktGMmuU5;
+	arc=none smtp.remote-ip=18.9.28.11
+Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF42E606A693
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 03:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF42E606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D2606A31A
+	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 05:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBpOGdT5
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492690dd5daso9681682f8f.1
-        for <linux-ext4@vger.kernel.org>; Tue, 01 Dec 2026 19:16:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181365; x=1796786165; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BbwqC1xnen2ynOvkGNFN3vQELsWstmtGqEGVNIKCvfs=;
-        b=rBpOGdT5VzYK039YZ4xhzx5h26GDjw1Si1zyFvvEl3jXTkoaLbU/rt5wxEMkojz43P
-         U58CmioYNFVwLiMCYh9QI56d9BtgrplYGfwCVrxbuvnIZRDy7EuY/8rx2CqWlwsfSNZ+
-         ZWNMSuYr5xTBbQhFRNrrJ1vZ5L7soXu+HxvHKqqtVkRC6yzBQzfByTRy89X1T5V29WvX
-         +H8NBDt0XhE7T2Ei57eFWVlr2vCNlXsQuSX8kTzEJOOPdIMeI2/iO/DnwQfcoS/vyXjz
-         49jsym7LoCc2CMrLXRlyJDKUvp7eo1IE932h2f1zDPu8aQWbusE0yNJRpXfYpCPQX0Uu
-         2Sdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181365; x=1796786165;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BbwqC1xnen2ynOvkGNFN3vQELsWstmtGqEGVNIKCvfs=;
-        b=AmaJXbqlYc9bZA9G1oXBqgtBYqORyy/nTuOb+CWvXIgAK3BNsCIOw6ZAtlCfvYc+3f
-         sEfYgY1vPaxNgdw24bd9jJRXZd2jWcYt2WtfPyTc76qhJz7OLz6l3cnSFnCu/a+ZXqiO
-         uVJvoKCsU2a5gTzj0qfHNG8Wn68hqXFG1CMd+tx4mvqmc3vouTK89sCBxN7XO/bRcBQU
-         Kbqo4csXq6+dV0WU18Y7o8U5Nv3cb1z+V73i4d4j0+cfIdHSamvlMomWeTlIYbsFHAU7
-         W/ValUhMGWN0Usdba0azoaWi5JxTRYyb5alJCIlD5XFNggyr4TW0RJbfLBgIW4cMvCCq
-         CbtQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzTkMllHhWXLZ3i1WLC51pz3/PzdMTM1v17LETcAW1G4H8CpZ6VoCfrZStBE/mEIMOM+OU2ldw3SSW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LM9R3GeEWGqCsdgfaA/trLUHr6YHbGN2WLM4dPYWipabU3jSs
-	v57SG1PDryKM1I+RBTDNDL7GPBaafryZF9mDS8Cekrovfd0eQY6E7e8E
-X-Gm-Gg: AZFdTZcCHIk7Ih4g+uO+JyF9G7lDk72kNkew6Jh5IF+4FVWKHgXJNcfbHtGGixULuxo
-	aqXurf3X6Jj2agroOCdT3RkwO1t1Nl8qVTRG6zAOJT6LTDlPLFvUuhI2n1ymUdrUIHac4cLWWR6
-	+gcF8lA8XTnacrnGsf7J+gIi6EMPdoMSeWnn6o2J3ZQ0qWH/ckMeIukWyNhDMq2NotkxHrqok6g
-	buKaBzuLFztM0LqYDCGQu+AaDCLdYvWEoW58JvKn19753mTCsi9kUdUEAzOrL2tZuCklkX6s7wL
-	8u0ATafxhLR9vf1VAt6VOcixq1c+QvGrbefpQIGIcRJJps9ffso82BM2UI4i1/I2u76nM/KGAz8
-	aYYk9ZzRQbN00l2WE5rX3pa+lXiGNaW/URiLjHfrevqiXE+nl585da77fkOWj4G1dyWnkCx+zvy
-	R/mafJQSoWahXj4BS5NqX4kc+4BkAIESP3ekpKjznKK7u3QVpEFGZi0lUuyR9Skd8cVfVl2+wsk
-	NKSGjB/oL6mkbBAVuDZrQy5EuDcSFlEDCbs+T7s4hAe05gOX9XMvqnUp29Qe/SVGFVCL7FLSEKV
-	9FB9X1/PE56wXFVmcatkiOyk/6NP+d+wBD6tkw==
-X-Received: by 2002:a05:6000:26cb:b0:4ac:f59:60de with SMTP id ffacd0b85a97d-4ac0f596109mr85211432f8f.18.1796181365183;
-        Tue, 01 Dec 2026 19:16:05 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:04 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Jan Kara <jack@suse.cz>,
-	linux-ext4@vger.kernel.org
-Subject: [RFC PATCH v2 10/22] ext2: Test PAGE_SIZE at run time in the rec_len conversions
-Date: Wed,  2 Dec 2026 03:15:13 +0000
-Message-ID: <20261202031533.1665444-11-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=ktGMmuU5
+Received: from macsyma.thunk.org (pool-108-26-156-184.bstnma.fios.verizon.net [108.26.156.184])
+	(authenticated bits=0)
+        (User authenticated as tytso@ATHENA.MIT.EDU)
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6B251a2I026678
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 2 Dec 2026 00:01:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
+	t=1796187700; bh=iu5pRHKl26fXq60cuEUMbQ3NesEBWAIk0QgU8vPUb0c=;
+	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
+	b=ktGMmuU5wKoyaEz3LT4NRxOfAKjU2rnjV965K+aBD+A3miRS7XIPt/7K0TtT1rM8p
+	 lpecKIrcBczI4lSpvBb3abKDg4KEVjwsyKJ60Fl1Nxd1SKlR/t0o1LSvn4b59cdi8d
+	 Uwack9whGSrsgLEamy3DTyQHKhQaD8N86e9ZFeBMEw7NT8hzkvKfS3fC1v9KykdbUn
+	 8623PmkDcZpTbZ/rLFKk+4Iq7HOeLUZADS2llaH2sIyKYdCgrcDcHXMpbWEOf1Y1uB
+	 uDS6CexfDSgkgz1liG6HIB7ADVVyHjiTUUuDHe+MDMuIPuU1MdBna5UNIPov1SuN8c
+	 d1iPb93s1EwTA==
+Received: by macsyma.thunk.org (Postfix, from userid 15806)
+	id EE9FC2ABD428; Wed,  2 Dec 2026 00:01:35 -0500 (EST)
+Date: Wed, 2 Dec 2026 00:01:35 -0500
+From: "Theodore Tso" <tytso@mit.edu>
+To: Tianyi Chen <hi@tychen.cc>
+Cc: Jan Kara <jack@suse.cz>, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>,
+        Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+        Ritesh Harjani <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: ext4: fsync waits for journal credits behind throttled writeback
+Message-ID: <aw-WvovdhCOTk5FJ@mit.edu>
+References: <20261201163709.467333-1-hi@tychen.cc>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -98,54 +69,84 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201163709.467333-1-hi@tychen.cc>
 
-From: Eric Curtin <eric.curtin@docker.com>
+On Wed, Dec 02, 2026 at 01:37:08AM -0500, Tianyi Chen wrote:
+> Hi Ted, Jan,
+> 
+> An uncapped writer's fsync slowed down when it shared an ext4
+> filesystem with a write-limited group (io.max wbps=16 MiB/s). On
+> unmodified f47d223627f8 in one KVM boot, the uncapped writer's fsync
+> p95 was 222 ms on the shared filesystem and 3.8 ms with separate
+> filesystems on the same disk. The other group's cap was unchanged.
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot be used in #if.
+In general, if you try to use proportional I/O (where different
+cgroups have different capped I/O bandwidth), there are always some
+potential priority inversions.  Even without the journal, if one
+process is blocked waiting on some lock which is being held by another
+process in a different cgroup which is capped, the high priority
+process can get blocked behind the lower priority process.
 
-Replace the #if (PAGE_SIZE >= 65536) blocks in ext2_rec_len_from_disk()
-and ext2_rec_len_to_disk() with ordinary C conditions. The compiler
-still removes the dead code when PAGE_SIZE is constant.
+Once journalling is enabled, this gets far more tricky.  The simplest
+one is that if the file system is mounted by a capped process, the
+journal commit thread will be capped, and everyone who tries to write
+to the file system may be subject to being blocked until until the
+commit has completed.  Even if the journal thread is not capped, there
+are two other things that bite you.
 
-No functional change for compile-time page sizes.
+First, the commit can't start until all of the processes that are
+currently modifying the file system have finished their operations.
+So when the journal starts getting full, or an fsync() is requested
+forcing a commit to happen, no new "handles can get started"; any
+process attempting to modify file system metadata will block until the
+commit has completed.  Most handles are short, and only involve a few
+metadata blocks worth of mutations.  However, the exception to that is
+a truncate or unlink operation, which may need to read many metadata
+blocks, and modifying them.  So if a process doing a truncate gets
+capped, the time to complete the truncate handle may be significant,
+and all of the other processes that are waiting to start a new handle
+will sit there, twiddling their fingers, until the last process with
+an open handle closes it.
 
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- fs/ext2/dir.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Once all of the handles are closed, then the commit thread can start
+doing its thing.  But one of the things that the commit thread needs
+to do before it can complete the commit is in data=ordered mode, all
+newly allocated blocks must be written to disk.  This is because
+otherwise, the stale data (the previous contents of the data blocks)
+might get exposed after a crash.  This stale data might be Personally
+Identifiable Information --- someone's SSN, credit card numbers, birth
+date, etc, or something embarassing (some one's love letter, or an
+offer to sell export controlled GPU's to a restricted country ---
+actually, that might be illegal, but if the US President has promised
+to pardon the CEO in question, it's merely only embarassing :-).
 
-diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-index 5de32c221a83..267f071188b4 100644
---- a/fs/ext2/dir.c
-+++ b/fs/ext2/dir.c
-@@ -40,21 +40,19 @@ static inline unsigned ext2_rec_len_from_disk(__le16 dlen)
- {
- 	unsigned len = le16_to_cpu(dlen);
- 
--#if (PAGE_SIZE >= 65536)
--	if (len == EXT2_MAX_REC_LEN)
-+	if (PAGE_SIZE >= 65536 && len == EXT2_MAX_REC_LEN)
- 		return 1 << 16;
--#endif
- 	return len;
- }
- 
- static inline __le16 ext2_rec_len_to_disk(unsigned len)
- {
--#if (PAGE_SIZE >= 65536)
--	if (len == (1 << 16))
--		return cpu_to_le16(EXT2_MAX_REC_LEN);
--	else
--		BUG_ON(len > (1 << 16));
--#endif
-+	if (PAGE_SIZE >= 65536) {
-+		if (len == (1 << 16))
-+			return cpu_to_le16(EXT2_MAX_REC_LEN);
-+		else
-+			BUG_ON(len > (1 << 16));
-+	}
- 	return cpu_to_le16(len);
- }
- 
+But the writeback thread caps the I/O write rate based on which
+process first dirtied the page.  So if the page was dirtied by a
+capped process, that's going to slow down the writeback, and until all
+of the writeback has been completed --- the commit is not going to
+complete.  And so the process trying to do the fsync(), as well as any
+other process waiting to get a handle so they can modify the file
+system, will all be sitting their twiddling their fingers until the
+writeback has completed, so the commmit can complete.
+
+Now, if you mount the file system using data=writeback, then it won't
+require the writeback before the commit is allowed to complete.
+However, after a crash, you risk stale data exposure, which might
+(depending on your legal obligations) open you up to civil or criminal
+penalties.  Or, it might just be embarassing.  YMMV.
+
+But remember, while data=writeback will reduce one of the larger
+causes of priority inversion, it won't completely eliminate it.
+Ultimately, using proportional I/O with a shared journalling file
+system is always going to be fraught.  This has always been true, and
+has been for years.
+
+Changes in the kernel, or in the workload, might make this problem
+better or worse.  But fundamentally this sort of thing has always
+been an issue.
+
+Cheers,
+
+						- Ted
