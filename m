@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221794;
-	b=HZUfOF3KttgEc33ZoI1jdOSZhvaBAE3kKwwMHdNIH+sTtXyZWaBvE6QjmrZQgYHr/Tv5
-	 SHS0fXIUkjnQxFvmZgpR9LuVDV7hnHd0uIjRLfI3BJRPh+3VHpovCMju4tvSb70AtGJ70
-	 /lIUMz1z2jhAUQggjxOL4TFebnY1UbleRsjkzynBL6W3ZHLWHX3Z58cxDlyYk6fiW4vFe
-	 74Is5dzXbjnk5I5OtfXnIkSIn6r4x80w+d/lhV2Lr4I8QjX/6T8I0xgK2haui73Frd8oz
-	 j/2YRsMzuVKoyZ/A3HGIxRnidGUJmZobW2TUsv4o+191cGuo2qDUUxSO2KkoDTDpkfA==
+	t=1796221995;
+	b=d4dlkvCdm92p2rXUT6swZ0G4RufhTNdd/eAUcX/lOBA9K0PCxsXotujbPZSpKV9gRV5M
+	 OhTW0E3oRYsj5EKxnY4+SN7d07Rn7B5Eqi8fOmh3Y1hcN0duxOqvKMxpDbRu1bCXACtPq
+	 mwc/KZ6IeUnX3ltyfrTo1RccP0ux0ijQJbUBdwgP8PuBrqIFEmdSes5QcFPSptMvZxFnp
+	 +oztgej73LRVpi2qXAvrBaykAfW708Ejqeiy6zMEdS1EjefXK8NFrHPvVP1P4gG61J2YQ
+	 p2yGxH4s4cdCRIWLmvGKpTvUBKSywOtbTVa1bw80QcqbUGzJk+3ySuv3SVSXi+evRiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221794;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=B/fTrFASzxmNZlisRLBBpdHZXSq8P/aW54p56Zk8BXs=;
-	b=n8a2clpTu0fTtNdrio/GRKUo1hVfauZAUJlr8ECvXe/BrnkVJ3wa6kz+xO3qP/nLtR0t
-	 0nAgTkiPsAiJ5obbvodh0BKQGkPUTWHpURp26Vq+RT9NTTcPbcjIHIHFLGPepJCr2Wfa1
-	 HEj9LyBc/HEcCxnTfuR02qoEItcep97y5H5ybc5/O3AVRAqXzFa0WQxtUaFxZo5PpdLJZ
-	 s9OKHGpAThD3ARUTPj5JiH7kIL1StTTR43AqdELJS6DAcL16cI5oCYz3YoFrWa4nufVwF
-	 Wa6Dr8ogzQx0KMxk2j+pqkCWydKnAY1rPY2xGe8VkBxIwvnO6Og9bxt+zjy9xz0VNPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221995;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VBAyRrozqgyZykICsNYPpfNDoGPJaigd9VeNhH7aFIU=;
+	b=yiMUbjYVoHYW7GRZgBfoffWdsI3MzDBGddE/IcJgPuVVmtyaCgsC0u8MmJcHqKUxrmg0
+	 MANHYXiEJJ9Ie0zyd7vs1DDpbfC56ZWzqGbDjkKHbdf4+YjxMVv0KYoU2Mjvi6DkA9FRI
+	 E3p5oeD/2SBq/dNXmnDMtc9NSLShWtSLMXofgq9Icuiq19b5utNtGTmVwabZgW8HWT8wI
+	 8IPirdWDGCh4P0lIupObCgib3HGaEhEcAyIVtqmnSVNdDZfDlfDjK6vvPXj/5HSUQ4MCT
+	 Q4qNZJNQezZ7rYn6bNtSnonIg+eWwsXZzheLaNP7CF3+1ubVh6juTTwp+JCKmhoqo6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=md+USnF5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=440pyZyJ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=md+USnF5;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=440pyZyJ;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzo9u9la;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4C1606A32E
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 14:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4C1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD1F606A322;
+	Wed,  2 Dec 2026 14:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD1F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=md+USnF5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=440pyZyJ;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=md+USnF5;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=440pyZyJ
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 51B121FF52;
-	Wed,  2 Dec 2026 14:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796221790; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B/fTrFASzxmNZlisRLBBpdHZXSq8P/aW54p56Zk8BXs=;
-	b=md+USnF51JA7s+GSo88bk+BqXoIlpNUv9srZqlXGrUm3ElE19trQUzZeaeVej/JLx370N+
-	u2ThRdymoHPBdIISsj689Ix30Eex8tt99fYBKBJzaKVL9gREd0IL1Yq7My9apRix20euU+
-	mMucS3xbTULN8SrKN5g71ihJP+hcmmI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796221790;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B/fTrFASzxmNZlisRLBBpdHZXSq8P/aW54p56Zk8BXs=;
-	b=440pyZyJUSMH8uJihjObWGdD7z4B4/z60P2GI9VG6JfAWYphvc6jPmQblaekaVDxl+D+B7
-	6yKxP7P6389gQ2DA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=md+USnF5;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=440pyZyJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796221790; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B/fTrFASzxmNZlisRLBBpdHZXSq8P/aW54p56Zk8BXs=;
-	b=md+USnF51JA7s+GSo88bk+BqXoIlpNUv9srZqlXGrUm3ElE19trQUzZeaeVej/JLx370N+
-	u2ThRdymoHPBdIISsj689Ix30Eex8tt99fYBKBJzaKVL9gREd0IL1Yq7My9apRix20euU+
-	mMucS3xbTULN8SrKN5g71ihJP+hcmmI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796221790;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B/fTrFASzxmNZlisRLBBpdHZXSq8P/aW54p56Zk8BXs=;
-	b=440pyZyJUSMH8uJihjObWGdD7z4B4/z60P2GI9VG6JfAWYphvc6jPmQblaekaVDxl+D+B7
-	6yKxP7P6389gQ2DA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0A7DA13505;
-	Wed,  2 Dec 2026 14:29:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id N5HQLF0rEGseYgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:29:50 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 505A68D3BF; Wed, 02 Dec 2026 15:29:49 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:29:49 +0100
-From: Jan Kara <jack@suse.cz>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com
-Subject: Re: [PATCH] ext4: submit pending IO before restarting writeback
- handle
-Message-ID: <fkm5t3pa7f4ecmmyf2egtpky6wxhzjljeopccounyzn4sa5ykr@amrxgasdorda>
-References: <20261202084138.3973158-1-sunjunchao@bytedance.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzo9u9la
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796221988; bh=VBAyRrozqgyZykICsNYPpfNDoGPJaigd9VeNhH7aFIU=;
+	h=From:To:Cc:Subject:Date;
+	b=pzo9u9la2jhfJe8DS1XI6lG8UGyIk+VD6LXghvyIBuaorUyjcJ+P5fclGfzHpRDye
+	 mh4mL9sH0+YKYB9XQ/EweYKgywaLbf1IWnl8u6C72PnZdmYU2y5fvJqlg26j+Dgn7k
+	 BjbWx8gEATV9/r1sanHi+09hoaKgaQ2zxCtxp6Xw=
+Received: from ikun.localdomain ([221.176.157.242])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 83A0D86D; Wed, 02 Dec 2026 22:32:58 +0800
+X-QQ-mid: xmsmtpt1796221978tdd5pmud6
+Message-ID: <tencent_D418BD3910B101F7FD61B0E136A583DE8C0A@qq.com>
+X-QQ-XMAILINFO: MqswyhUqVe0CsHzib63LbtB5UaLffSg3PAFP2p+qs3UgLfzDF0LPf0ZuSdZSab
+	 7x392YM1+JW49YxMxYxmOMnDhYIOv9cD+Vw5uDKJSPlsEVFJCVPVVHM7yeeHKqB/UlWL+/DzsXuL
+	 KTAICsrVkhysQVSdDDmvLarVwXAkoy936ljSS6s6TCaclMh07SI/hxUiLAYVf1CZTcBpbJWoYfKK
+	 5VHXgZ6oldtrU7lM13b9keOopVDhuRMNp3m0fy1NDfLEZrgLHA0BfTuoacL+bPUYdd+kDu6i7RwX
+	 dsb033q40ejzlKx/qGEE7cxl65zFD6enpWHA/K0wT/kMFJKLvUgSTQ48yNOYH5eFSU7VhelBzJtt
+	 qBYd/FkTa9nkX9UM2hWDX5MzaQeQMg0eMYOP5nPDUVdCVQ5V52CO4kWqUukm1+ubIYbdDw82fXAE
+	 cN4Cto1e/T+Sspj6/oB8gWnRcG2YxCZ5owQIhtrVgsoS7VhlBVdOFNE0Ze6xqdaog1+JsK/0N7qt
+	 OQRsnQAD1CQ1vdWGvJ25vtRLHln2htw2GqdGJ2jxikUrgKMcwxUO+w1t61aL8tT04JtwUhHNVOn9
+	 ksJTKvqKy9U7Gz08lYgAh3ShgU5mDgyEe5XyTyAjwnbXYe5f5zndsvvIHXnTC0JnT7CR8AfsDiWh
+	 uHskKzHeBqbWFT1wNHs8YiT9L/B7nKStMJGU8x2Kdy6lrqR+qotavv6FI4dDMRDxu0l2u97pT6Xx
+	 dGODWXpjHJTVG6Dc5kb0dc1bC8rWn44+fXTvvhDmEBB7azgWx9OlyNLNWGNue1MWRzQW8+jK/ecX
+	 2XWCl/IVcdgAzT1EIf7lMGONzK5msglVOHp04v/yRdnydyobcWhhhvfo20GQ3ajZ/lFwwtluNeWv
+	 lozaEU/dQV12ZZJRpiJhQ/daX9A87rxiMh9198+WoxpcGV/M+fany1iyt/GEp+5kQzMN08QzEI82
+	 +Mq6heWJA/RyeeJToxq3dxHcy/vnX+nvq/rJBb95PWkPABxzz7U6PL5qfBzmqtaly9E8atfJzTxo
+	 Kzq1cn9whZ5M7mRrIz
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Alan <3164729207@qq.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: restore group extend counters when the bitmap update fails
+Date: Wed,  2 Dec 2026 22:32:50 +0800
+X-OQ-MSGID: <20261202143250.110348-1-3164729207@qq.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -113,140 +83,76 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202084138.3973158-1-sunjunchao@bytedance.com>
-X-Rspamd-Queue-Id: 51B121FF52
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email,syzkaller.appspot.com:url,appspotmail.com:email]
-X-Spam-Score: -11.51
+Content-Transfer-Encoding: 8bit
 
-On Wed 02-12-26 16:41:38, Julian Sun wrote:
-> In data=journal mode, mpage_prepare_extent_to_map() can deadlock with
-> jbd2 commit when restarting the handle while holding an unsubmitted bio:
-> 
->   Writeback worker            jbd2 commit thread
->   ----------------            ------------------
->   mpage_submit_folio()
->     set folio writeback
->     queue bio in io_bio
->   mpage_journal_page_buffers()
->     redirty folio
->   ext4_journal_ensure_credits()
->     jbd2__journal_restart()
->       wait for commit ------> ext4_journalled_submit_inode_data_buffers()
->                                 folio_wait_writeback()
->   <---------------------------    (blocked on unsubmitted bio)
-> 
-> Submitting the pending bio alone is not enough. With data_err=abort, a
-> failed bio does not call folio_end_writeback() immediately; it defers
-> completion until the last reference to mpd->io_submit.io_end is dropped.
-> Since ext4_do_writepages() holds that reference until
-> mpage_prepare_extent_to_map() returns, keeping the same io_end across a
-> handle restart can still deadlock.
-> 
-> Fix this by using ext4_journal_ensure_credits_fn() with a callback that
-> submits any pending bio, drops the current reference to the old io_end,
-> and replaces it with a new one before restarting the handle. This only
-> runs when a restart is actually needed, so normal bio merging is
-> unaffected.
-> 
-> This deadlock was caught by syzbot; with this patch applied, the
-> reproducer no longer hangs.
-> 
-> Fixes: 3f079114bf52 ("ext4: Convert data=journal writeback to use ext4_writepages()")
-> Reported-by: syzbot+2cc28770f99213896a7c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=2cc28770f99213896a7c
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+ext4_group_extend_no_check() publishes the new block and free block counts
+in the superblock before ext4_group_add_blocks() has marked the new blocks
+free in the block bitmap.  If that call fails (for example, because the
+block bitmap cannot be read), the error path returns without restoring the
+counts.  The modified in-memory superblock is written by
+ext4_commit_super() on unmount, so the filesystem ends up claiming
+capacity that the bitmap does not have; e2fsck reports block bitmap
+differences for the new blocks.
 
-Looks good. Feel free to add:
+The new block count still has to be published before
+ext4_group_add_blocks() because ext4_sb_block_valid() validates the new
+range against it.  Restore the original block and free block counts if
+ext4_group_add_blocks() or ext4_handle_dirty_metadata() fails, so a failed
+resize leaves the filesystem at its old capacity.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Tested on Linux 7.4-rc3 (d135ab453a7400) with QEMU blkdebug: a
+guest-visible EIO on the group 1 block bitmap made
+EXT4_IOC_GROUP_EXTEND return EIO.  Before the change, a normal unmount
+left a superblock block count of 16000 and e2fsck reported block bitmap
+differences for the new blocks.  After the change, the block count is
+restored to 12000 and e2fsck -fn returns 0 with no block bitmap
+differences.  The no-fault control extends the filesystem to 16000 and
+passes e2fsck -fn.
 
-								Honza
+Fixes: 18e3143848f1 ("ext4: add a function which extends a group without checking parameters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alan <3164729207@qq.com>
+---
+ fs/ext4/resize.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-> ---
->  fs/ext4/inode.c | 27 +++++++++++++++++++++++++--
->  1 file changed, 25 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index e3129353d4ed..998ff0eaba50 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -2712,6 +2712,20 @@ static int mpage_journal_page_buffers(handle_t *handle,
->  	return ext4_journal_folio_buffers(handle, folio, len);
->  }
->  
-> +static int mpage_io_restart_fn(struct mpage_da_data *mpd)
-> +{
-> +	ext4_io_end_t *new_io_end;
-> +
-> +	ext4_io_submit(&mpd->io_submit);
-> +	new_io_end = ext4_init_io_end(mpd->inode, GFP_KERNEL);
-> +	if (!new_io_end)
-> +		return -ENOMEM;
-> +
-> +	ext4_put_io_end_defer(mpd->io_submit.io_end);
-> +	mpd->io_submit.io_end = new_io_end;
-> +	return 0;
-> +}
-> +
->  /*
->   * mpage_prepare_extent_to_map - find & lock contiguous range of dirty pages
->   * 				 needing mapping, submit mapped pages
-> @@ -2785,8 +2799,17 @@ static int mpage_prepare_extent_to_map(struct mpage_da_data *mpd)
->  				goto out;
->  
->  			if (handle) {
-> -				err = ext4_journal_ensure_credits(handle, bpp,
-> -								  0);
-> +				/*
-> +				 * Restarting the handle may wait for a commit,
-> +				 * which can wait for writeback of folios in our
-> +				 * pending bio or deferred io_end completion.
-> +				 * Submit pending bios and rotate io_end before
-> +				 * restarting so writeback can complete.
-> +				 */
-> +				err = ext4_journal_ensure_credits_fn(handle,
-> +								     bpp, bpp,
-> +								     0,
-> +								     mpage_io_restart_fn(mpd));
->  				if (err < 0)
->  					goto out;
->  			}
-> -- 
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 5e3ad8393cf833..0a99ce4d1c2baf 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -1774,6 +1774,7 @@ static int ext4_group_extend_no_check(struct super_block *sb,
+ 				      ext4_fsblk_t o_blocks_count, ext4_grpblk_t add)
+ {
+ 	struct ext4_super_block *es = EXT4_SB(sb)->s_es;
++	ext4_fsblk_t o_free_blocks_count = ext4_free_blocks_count(es);
+ 	handle_t *handle;
+ 	int err = 0, err2;
+ 
+@@ -1805,10 +1806,20 @@ static int ext4_group_extend_no_check(struct super_block *sb,
+ 	/* We add the blocks to the bitmap and set the group need init bit */
+ 	err = ext4_group_add_blocks(handle, sb, o_blocks_count, add);
+ 	if (err)
+-		goto errout;
+-	ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
++		goto rollback;
++	err = ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
++	if (err)
++		goto rollback;
+ 	ext4_debug("freed blocks %llu through %llu\n", o_blocks_count,
+ 		   o_blocks_count + add);
++	goto errout;
++
++rollback:
++	lock_buffer(EXT4_SB(sb)->s_sbh);
++	ext4_blocks_count_set(es, o_blocks_count);
++	ext4_free_blocks_count_set(es, o_free_blocks_count);
++	ext4_superblock_csum_set(sb);
++	unlock_buffer(EXT4_SB(sb)->s_sbh);
+ errout:
+ 	err2 = ext4_journal_stop(handle);
+ 	if (err2 && !err)
+
+base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.53.0
+
