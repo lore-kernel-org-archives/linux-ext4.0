@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232959;
-	b=jDFdpgk2OXA33c9cK/wdPn/2RTyaMud00iH2deAqUrE5Kcrup5e8bxisev6aFaRA4kuH
-	 1nxYHixUSYznKbqm1jk7XPJDoWawSqZibY4u+d6V0zeHGFQoTDHP8WJZWK0YqvzMP3Vww
-	 FzzXMGXvqO05hZjeGG24Kl5ZbG5TIrPH80pol5gn+kBaND+jfbDqHDUWYERPgdBvraeJ8
-	 XMxrG1X4evoFD3WBzbBXHnuQWlzJn5pvpvyHhbaakqItKdEEBHtVrjBM/xcn/r1AgZ5Y4
-	 wk0CXSAliOZN2ZsHIBQXnQDxZkmTnS/465ZAkGEVkSWRxiSv16YiwvnC0cAx52JhMsw==
+	t=1796233753;
+	b=0HGJROP2UjfiKp1X28vPDknZEVWNpuRXxVoGduTwaX8LNdOSRE8H/5+uDUro+DqSFQfy
+	 KhcAZTsd6Ou4SkBKHHBoT9OfieX7a1iVVy1QKs97WIW97dzUW/lh1TzCQGOn3/76EwY/T
+	 0JYY0J1HNoWg1+Jd+e3ncN4nj6kKaMcdmSuFfUeu5Se8sYDyyHLJ2wknOs/Jkne4/nyo3
+	 O7Aalku3tl7c1m97pzl3Y7YPs8iIUFomMmPyYenp37/c++4tey4kaUPLiVWgFhpMqjQVq
+	 57zyXxptPae85jdEis1g4TeLVNtxHeCPQFqz920svScW8g14UDGF7UZ45i3MVYNcEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233753;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=S1UfRSZhr40/oCx0YH9voUxKRqAYNSW2/X2WRpwe9ck=;
-	b=Kq46WNSisxUhPfGLp1/GlKLHv1tCCG0i6c9IQPMF/7znpnTD5d5OmyVrzdSXfgq2oNfT
-	 MgVKZ7WjbUD1qoXPRaVZ37TVeN7690fSAvzUN8Q8Wgd79pP/plUOCxqrIqWJy4KzfoF2F
-	 t6LVLmAkKZkrxyZmWal3EBZJv6rw2tCne68KQJNXBVsxSqGRVMAxXcBx1JOOf9+rAK4nY
-	 HM5VqFgrH7WU39GjJvEoBCM6I++MZ2zpPqY+RPYwdODStX/VHSkgRPvFIl4HOXZd90JTG
-	 pI9ocAilyfRjrGfYZKAgDrKZTMn/yMYoJjC9S1enm02Lo9VUG2f0nqy9AeNn5QC3V9w==
+	bh=aTPXZdeXfJWPQSAvmKbnm2hGgDSWXQ6p9UaiKeL1ung=;
+	b=qh5Q7DDfnw6ktO5Bs9gqRbNkVQYeOxb/3Eh6JItys+by8SO71kq7AnAED7ohcAIZ1mAX
+	 9BAyf5m4Zd7C7IJSifaPHrTZJPwdgZCeom9Cvm9Z9rnc6w22BQqlmfXU5wqflKXI52pZn
+	 SXuaM0lQqLN3VkXniZPHRufRq7UUj94ODG6zWbFNtnxL6Kc5/Uiom3Wn1glisOaYMTHkv
+	 lJssYOvOwDb+2a9rHWKQddJU66WXH2POf/4XQ183ZMVHfdwOtWEycXFoJTnhBhvHCrWe0
+	 6SF/LL6eGAXKWWA+Wdqz2OZke4qSH6Ndm2C6Ft3smmF7QL2DSglF2VYXWJ60shpqQfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow1P7T+V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8wX+kIH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5088B606A32D;
-	Wed,  2 Dec 2026 17:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E772606A322;
+	Wed,  2 Dec 2026 17:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow1P7T+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BCEE1F00899;
-	Wed,  2 Dec 2026 17:35:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8wX+kIH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91FB71F000C1;
+	Wed,  2 Dec 2026 17:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232958;
-	bh=S1UfRSZhr40/oCx0YH9voUxKRqAYNSW2/X2WRpwe9ck=;
+	s=k20260515; t=1796233753;
+	bh=aTPXZdeXfJWPQSAvmKbnm2hGgDSWXQ6p9UaiKeL1ung=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ow1P7T+Vi6o8c4aNH7umudK1oZL6W2D8w65xBIiMYJpChiSb+HvVyFTekAnPyEjcl
-	 Dd5/EbDab0iYYTAPjmbyugWMIcn8f8dDUB3jLbtdCuG/dVnJQIBTU7hvv5kvSXoeaM
-	 qVllOKy2wWPDticlfuMnU6FVxLzP76ifur/Dl0a8/67U0wKEDWUtBIC6NjP3PForDE
-	 ESIz8bK7MZt1vENHYldx69jkLI3sbgw5fCaL+LZOd09OdtNfmk6Q75fa8Qc8/VI+TK
-	 l6Xdr6Suwrg0SzGZZT2QmwmbV6JKQfQgcpuRK4BzePz+j4wkVQWipY1ir1oHtfToC1
-	 uyW5U1uPaHsmw==
-Message-ID: <sashiko-outbox-246340@kernel.org>
+	b=E8wX+kIHczDTnEpXDKvPEiARl9nkY/G2uLZ9WZciU95cXaq/H3R2UeA9ymdsllFht
+	 OJtMoV4fc+htho0TqqkdkuyjlTAokuQXcoSY2LpVK8GReTzLwVNRtD14o6sBV/fobC
+	 Cf8RZ197yYE/2xlOGrvLA9JzOoTBoZgMCd0tM3qjybnbb1uBxJgRi9z+xF5pb2XDZl
+	 JNG8JdcGJ9kvogsga3/KFZSKGyC9YwNMTAs6WmqDvU6dj5MlGlOvLrq4Q15m7V0i85
+	 IQZJZZ3NPQSAEB8TwuZ2VYHSqlv8m0GqKQkKYI6YFvq90hzG1rj4ujPIcKgDxwcEsh
+	 aBIjQFYdveW7Q==
+Message-ID: <sashiko-outbox-246390@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v20 21/23] xfs: check and repair the verity
- inode flag state
+Subject: Re: [f2fs-dev] [PATCH v20 17/23] xfs: add fs-verity support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrey Albershteyn via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
 Cc: david@fromorbit.com, "Christian Brauner" <brauner@kernel.org>, "Andrey
- Albershteyn" <aalbersh@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261202165653.767961-22-aalbersh@kernel.org>
+ Albershteyn" <aalbersh@kernel.org>, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261202165653.767961-18-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-22-aalbersh@kernel.org>
+ <20261202165653.767961-18-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:35:57 +0000
+Date: Wed, 02 Dec 2026 17:49:12 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -64,428 +63,413 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] xfs: XFS_DIFLAG2_VERITY on metadata inodes causes repair to
-  unmap quota blocks
-- [Medium] xfs: CONFIG_FS_VERITY guard in xrep_dinode_flags() fails
-  dinode repair
-- [Medium] xfs: unhandled error codes in xchk_inode_setup_verity() abort
-  scrub and repair
-- [Medium] xfs: missing VERITY+APPEND check in xchk_inode_flags2() and
-  flag sync in repair
-- [Medium] xfs: zero block reservation in xrep_dinode_core() for
-  bigrtalloc verity zap
-- [Medium] xfs: verity scrub and repair mishandle corrupt or zapped data
-  forks
-- [Medium] xfs: race in xchk_prepare_iscrub() leaves stale post-EOF
-  verity folios
-- [Low] xfs: xchk_inode() passes sm_ino instead of I_INO(sc->ip) on
-  broken verity
-- [Low] xfs: xrep_inode_verity() runs after reflink and flag repairs in
-  xrep_inode()
+- [High] xfs: unlocked iomap_fsverity_write() in
+  xfs_fsverity_write_merkle()
+- [Medium] xfs: broken error rollback in xfs_fsverity_reset_inode()
+- [Medium] xfs: missing verity di_size check in xfs_dinode_verify()
+  causes overflow
+- [Medium] xfs: missing extent bounds check in
+  xfs_fsverity_get_descriptor()
+- [Medium] xfs: xfs_ioctl_setattr_xflags() allows setting RT flag on
+  extentless verity inode
+- [Medium] xfs: race changing i_extsize in
+  xfs_ioctl_setattr_check_extsize() during verity
+- [Low] xfs: !buf_size return in xfs_fsverity_get_descriptor() skips
+  checks
+- [Low] xfs: off-by-one s_maxbytes check in
+  xfs_fsverity_get_descriptor()
 --
 
-commit bc2ede889b804f9a3cfcdae388d72f25dd72bc0e
-Author: Darrick J. Wong <djwong@kernel.org>
+commit b9564e67a9b1a0520488741ca90d7b445b9145e2
+Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-xfs: check and repair the verity inode flag state
+xfs: add fs-verity support
 
-This commit adds dinode verification, online scrub checks, and repair
-support for the fsverity inode flag and post-EOF Merkle tree extents.
+This commit integrates XFS with fs-verity, storing the Merkle tree and
+verity descriptor in the inode data fork at 64k-aligned offsets past EOF
+and wiring up the fsverity_operations callbacks.
 
-> diff --git a/fs/xfs/scrub/common.c b/fs/xfs/scrub/common.c
-> index cbfe5e6f779df..29b7d67a270c4 100644
-> --- a/fs/xfs/scrub/common.c
-> +++ b/fs/xfs/scrub/common.c
-> @@ -45,6 +45,8 @@
->  #include "scrub/health.h"
->  #include "scrub/tempfile.h"
-> =20
-> +#include <linux/fsverity.h>
-> +
->  /* Common code for the metadata scrubbers. */
-> =20
->  /*
-> @@ -1765,3 +1767,60 @@ xchk_inode_count_blocks(
->  	return xfs_bmap_count_blocks(sc->tp, sc->ip, whichfork, nextents,
->  			count);
->  }
-> +
-> +/*
-> + * If this inode has S_VERITY set on it, read the verity info. If the re=
-ading
-> + * fails with anything other than ENOMEM, the file is corrupt, which we =
-can
-> + * detect later with fsverity_active.
-> + *
-> + * Callers must hold the IOLOCK and must not hold the ILOCK of sc->ip be=
-cause
-> + * activation reads inode data.
-> + */
-> +int
-> +xchk_inode_setup_verity(
-> +	struct xfs_scrub	*sc)
-> +{
-> +	int			error;
-> +
-> +	if (!fsverity_active(VFS_I(sc->ip)))
-> +		return 0;
-> +
-> +	error =3D fsverity_ensure_verity_info(VFS_I(sc->ip));
-> +	switch (error) {
-> +	case 0:
-> +		/* fsverity is active */
-> +		break;
-> +	case -EFBIG:
-> +	case -EINVAL:
-> +	case -ENODATA:
-> +	case -EMSGSIZE:
-> +	case -EFSCORRUPTED:
-> +	case -ERANGE:
-> +	case -EBADMSG:
+> diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
+> index 13042e1eaf351..fdcfc1f3f472b 100644
+> --- a/fs/xfs/libxfs/xfs_inode_buf.c
+> +++ b/fs/xfs/libxfs/xfs_inode_buf.c
+> @@ -764,6 +764,17 @@ xfs_dinode_verify(
+>  			return __this_address;
+>  		if (!S_ISREG(mode))
+>  			return __this_address;
 > +		/*
-> +		 * The nonzero errno codes above are the error codes that can
-> +		 * be returned from fsverity on metadata validation errors.
-> +		 *
-> +		 * EINVAL and EFBIG are not always mean corruption. For example,
-> +		 * missing hash algorithm could mean kernel doesn't support it
-> +		 * or fsverity descriptor has corrupted value. Let's clear it.
+> +		 * fs-verity stores the Merkle tree past EOF, so it cannot
+> +		 * coexist with a realtime allocation unit larger than a single
+> +		 * filesystem block. This is because we remove any unwritten
+> +		 * extents beyond EOF for fs-verity inodes. The realtime inode
+> +		 * with larger extents could have EOF in the middle of the
+> +		 * extent. Enabling fsverity on such inode could lead to removal
+> +		 * of data before EOF.
 > +		 */
-> +		return 0;
-> +	default:
-> +		/* runtime errors */
-> +		return error;
-> +	}
+> +		if ((flags & XFS_DIFLAG_REALTIME) && mp->m_sb.sb_rextsize > 1)
+> +			return __this_address;
+>  	}
 
 [Severity: Medium]
-Can unhandled validation errors from fsverity_ensure_verity_info() abort
-inode scrub and repair before xchk_inode() or xrep_inode() can run?
+Should xfs_dinode_verify() also verify that XFS_B_TO_FSB(mp, di_size) does
+not exceed XFS_FSVERITY_LARGEST_FILE_FSB(mp), matching
+xfs_fsverity_begin_enable()?
 
-xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
-PAGE_SIZE, xfs_bmap_last_extent() can return -EFSBADCRC on a BMBT block
-with a bad CRC, and fsverity_verify_signature() can return -ENOKEY,
--EKEYREJECTED, -EPERM, -ENOPKG, -EKEYEXPIRED, or -EKEYREVOKED when
-CONFIG_FS_VERITY_BUILTIN_SIGNATURES is enabled (for example, -ENOKEY for
-any non-zero sig_size when the .fs-verity keyring is empty).  Because
-those codes hit the default branch, xchk_prepare_iscrub() and
-xrep_dinode_core() fail instead of treating verity activation as broken.
+Without that check on disk, a corrupted or crafted verity inode with
+di_size > LLONG_MAX - XFS_FSVERITY_START_ALIGN + 1 passes verification and
+causes round_up(i_size_read(VFS_IC(ip)), XFS_FSVERITY_START_ALIGN) in
+xfs_fsverity_metadata_offset() to overflow signed loff_t to LLONG_MIN.
+xfs_fsverity_is_file_data() then returns false for all non-negative file
+offsets, treating all file data reads as unverified metadata.
 
+> diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
+> index 8fc3e763c017b..1c1cc5a6462bb 100644
+> --- a/fs/xfs/xfs_fsverity.c
+> +++ b/fs/xfs/xfs_fsverity.c
 [ ... ]
-
-> diff --git a/fs/xfs/scrub/inode.c b/fs/xfs/scrub/inode.c
-> index bb8d2bc008e01..09770fec70cad 100644
-> --- a/fs/xfs/scrub/inode.c
-> +++ b/fs/xfs/scrub/inode.c
-> @@ -33,9 +33,28 @@ xchk_prepare_iscrub(
->  	struct xfs_scrub	*sc)
->  {
->  	int			error;
-> +	struct xfs_inode	*ip =3D sc->ip;
-> =20
->  	xchk_ilock(sc, XFS_IOLOCK_EXCL);
-> =20
-> +	error =3D xchk_inode_setup_verity(sc);
-> +	if (error)
-> +		return error;
-> +
+> +static int
+> +xfs_fsverity_get_descriptor(
+> +	struct inode		*inode,
+> +	void			*buf,
+> +	size_t			buf_size)
+> +{
+[ ... ]
 > +	/*
-> +	 * If we're going to repair a file whose fsverity descriptor cannot be
-> +	 * activated, drop the stale Merkle tree folios. Once the
-> +	 * post-EOF Merkle extents are freed during repair, those uptodate
-> +	 * folios would otherwise sit over a hole and could be exposed as file
-> +	 * data by a later extending write or truncate.
-> +	 *
-> +	 * The lock would be unlocked by global scrub machinery.
+> +	 * Make sure we can open large file on a 32-bit kernel
 > +	 */
-> +	if (xchk_could_repair(sc) && xchk_inode_verity_broken(ip)) {
-> +		xchk_ilock(sc, XFS_MMAPLOCK_EXCL);
-> +		truncate_inode_pages(VFS_I(ip)->i_mapping, XFS_ISIZE(ip));
-> +	}
-
-[Severity: Medium]
-Can a concurrent open() fault post-EOF verity folios back into
-i_mapping after truncate_inode_pages() runs here (and in
-xrep_dinode_core()) before xrep_inode_zap_verity() clears S_VERITY?
-
-CPU0                                  CPU1
-xchk_prepare_iscrub()
-  xchk_ilock(sc, XFS_MMAPLOCK_EXCL)
-  truncate_inode_pages(..., isize)
-                                      xfs_file_open()
-                                        fsverity_file_open()
-                                          ...
-                                          xfs_fsverity_get_descriptor()
-                                            xfs_ilock(ip, XFS_ILOCK_EXCL)
-                                            /* S_VERITY is still set */
-                                            xfs_bmap_last_extent(...)
-                                            xfs_iunlock(ip, XFS_ILOCK_EXCL)
-                                            fsverity_pagecache_read()
-                                              read_mapping_folio()
-                                                /* re-populates post-EOF
-                                                 * folio in i_mapping */
-  xchk_trans_alloc(sc, 0)
-  xchk_ino_dqattach(sc)
-  xchk_ilock(sc, XFS_ILOCK_EXCL)
-...
-xrep_inode_zap_verity()
-  xfs_bunmapi_range(...)
-  inode_set_flags(inode, 0, S_VERITY)
-                                      <-- uptodate post-EOF folio remains
-                                          over unmapped hole
-
-Neither xfs_fsverity_get_descriptor() nor read_mapping_folio() takes
-XFS_MMAPLOCK (mapping->invalidate_lock) or XFS_IOLOCK, so holding
-XFS_MMAPLOCK_EXCL does not serialize against concurrent descriptor reads
-while S_VERITY is still set.  Once xrep_inode_zap_verity() unmaps the
-post-EOF blocks and clears S_VERITY, those newly faulted folios remain in
-the page cache and can be exposed as file data by a later extending write
-or truncate.
-
-[ ... ]
-
-> @@ -833,6 +870,9 @@ xchk_inode(
->  	if (S_ISREG(VFS_I(sc->ip)->i_mode))
->  		xchk_inode_check_reflink_iflag(sc, I_INO(sc->ip));
-> =20
-> +	if (xchk_inode_verity_broken(sc->ip))
-> +		xchk_ino_set_corrupt(sc, sc->sm->sm_ino);
+> +	if (rec.br_startoff + rec.br_blockcount >
+> +			XFS_B_TO_FSB(mp, inode->i_sb->s_maxbytes))
+> +		return -EFBIG;
+> +
+> +	last_block_offset =3D
+> +		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
 
 [Severity: Low]
-Should this pass I_INO(sc->ip) instead of sc->sm->sm_ino to
-xchk_ino_set_corrupt()?  When scrubbing by file descriptor with
-sm_ino =3D=3D 0, passing sc->sm->sm_ino records inode 0 in
-trace_xchk_ino_error().
+Should this bound check use XFS_B_TO_FSBT() instead of XFS_B_TO_FSB()?
 
-> diff --git a/fs/xfs/scrub/inode_repair.c b/fs/xfs/scrub/inode_repair.c
-> index a9ccf763c0596..e7e9cecf912b9 100644
-> --- a/fs/xfs/scrub/inode_repair.c
-> +++ b/fs/xfs/scrub/inode_repair.c
+On 64-bit systems s_maxbytes is LLONG_MAX, which XFS_B_TO_FSB() rounds up
+to 1ULL << (63 - sb_blocklog).  An extent ending at that block passes the
+check, and XFS_FSB_TO_B() then overflows signed xfs_fsize_t to LLONG_MIN
+(s_maxbytes + 1).
 
-[ ... ]
-
-> @@ -577,6 +585,24 @@ xrep_dinode_flags(
->  		dip->di_nrext64_pad =3D 0;
->  	else if (dip->di_version >=3D 3)
->  		dip->di_v3_pad =3D 0;
-> +	if (!xfs_has_verity(mp) || !S_ISREG(mode))
-> +		flags2 &=3D ~XFS_DIFLAG2_VERITY;
+> +	if (last_block_offset <=3D xfs_fsverity_metadata_offset(ip))
+> +		return -ENODATA;
 > +
-> +	/*
-> +	 * fs-verity does not work on zoned inodes or on realtime inodes
-> +	 * with a realtime allocation unit larger than a filesystem block.
-> +	 * The realtime flag cannot be cleared here because the file's data
-> +	 * is already stored on the realtime device, so the fsverity flag
-> +	 * has to go.  Free the orphaned Merkle tree past EOF once the inode
-> +	 * can be loaded again.
-> +	 */
-> +	if (IS_ENABLED(CONFIG_FS_VERITY) &&
-> +	    (flags & XFS_DIFLAG_REALTIME) && (flags2 & XFS_DIFLAG2_VERITY) &&
-> +	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1)) {
-> +		flags2 &=3D ~XFS_DIFLAG2_VERITY;
-> +		if (xfs_has_verity(mp) && S_ISREG(mode))
-> +			ri->zap_verity =3D true;
-> +	}
-
-[Severity: Medium]
-Does guarding this block with IS_ENABLED(CONFIG_FS_VERITY) cause dinode
-repair to fail when CONFIG_FS_VERITY is disabled?  xfs_dinode_verify()
-rejects XFS_DIFLAG2_VERITY combined with XFS_DIFLAG_REALTIME on zoned or
-sb_rextsize > 1 filesystems unconditionally, so leaving XFS_DIFLAG2_VERITY
-set here causes the subsequent xchk_iget() in xrep_dinode_core() to fail
-with -EFSCORRUPTED.
-
-[ ... ]
-
-> @@ -1659,6 +1685,22 @@ xrep_dinode_core(
->  	if (iget_error)
->  		return iget_error;
-> =20
-> +	error =3D xchk_inode_setup_verity(sc);
+> +	desc_size_pos =3D last_block_offset - sizeof(__be32);
+> +	error =3D fsverity_pagecache_read(inode, (char *)&d_desc_size,
+> +			sizeof(d_desc_size), desc_size_pos);
 > +	if (error)
 > +		return error;
+> +
+> +	desc_size =3D be32_to_cpu(d_desc_size);
+> +	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE))
+> +		return -ERANGE;
+> +	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos))
+> +		return -ERANGE;
+> +
+> +	if (!buf_size)
+> +		return desc_size;
+> +
+> +	if (desc_size > buf_size)
+> +		return -ERANGE;
+> +
+> +	if (XFS_IS_CORRUPT(mp,
+> +			desc_size < sizeof(struct fsverity_descriptor)))
+> +		return -ERANGE;
+> +
+> +	desc_pos =3D round_down(desc_size_pos - desc_size, blocksize);
+> +	if (desc_pos < xfs_fsverity_metadata_offset(ip))
+> +		return -ERANGE;
+
+[Severity: Low]
+Does returning early on !buf_size make the
+desc_size < sizeof(struct fsverity_descriptor) corruption check
+unreachable from fsverity_get_descriptor()?
+
+fsverity_get_descriptor() always calls ->get_verity_descriptor() with
+buf_size =3D=3D 0 first and aborts with -EMSGSIZE if the returned size is
+smaller than sizeof(struct fsverity_descriptor), so it never makes the
+second call that reaches XFS_IS_CORRUPT() (or the XFS_SICK_INO_FSVERITY
+health update added later in commit "xfs: introduce health state for
+corrupted fsverity metadata").  Checking desc_size and desc_pos before
+if (!buf_size) would also avoid allocating a buffer and re-reading
+desc_size when desc_pos < xfs_fsverity_metadata_offset(ip).
+
+> +
+> +	error =3D fsverity_pagecache_read(inode, buf, desc_size, desc_pos);
+> +	if (error)
+> +		return error;
+> +
+> +	return desc_size;
+> +}
 
 [Severity: Medium]
-What happens when xrep_dinode_core() zaps a corrupt data fork (setting
-XFS_SICK_INO_BMBTD_ZAPPED and resetting the fork to 0 extents) or when an
-inode has a corrupt out-of-line data fork BMBT?
+What happens if the descriptor range [desc_pos, last_block_offset) on a
+corrupted image starts before rec.br_startoff or spans a hole?
 
-If xrep_dinode_zap_forks() just zapped the data fork, calling
-xchk_inode_setup_verity() on the empty fork fails with -ENODATA, which
-causes xrep_inode_verity() to clear XFS_DIFLAG2_VERITY while
-xfs_bunmapi_range() is a no-op on the empty fork; when BMBT repair later
-reconstructs the data fork from rmapbt, it reattaches the post-EOF Merkle
-tree extents onto a non-verity file.  Conversely, if an inode passes
-xfs_iget() with XFS_DIFLAG2_VERITY set but has a corrupt out-of-line
-BMBT, xchk_inode_setup_verity() swallows -EFSCORRUPTED from
-xfs_iread_extents(), causing xchk_inode() to mark the inode core corrupt
-and xrep_inode() to fail in xrep_inode_blockcounts() before BMBT repair
-can fix the data fork.
+xfs_bmap_last_extent() only returns the last extent, and
+xfs_fsverity_get_descriptor() does not check that
+rec.br_state =3D=3D XFS_EXT_NORM and
+desc_pos >=3D XFS_FSB_TO_B(mp, rec.br_startoff).  When
+fsverity_pagecache_read() reads a hole in the verity metadata region while
+fsverity_info is not yet set on the inode (ctx->vi =3D=3D NULL),
+iomap_read_folio_iter() skips fsverity_fill_zerohash() without zeroing the
+folio and marks the uninitialized folio range uptodate:
 
-> +
-> +	/*
-> +	 * If verity activation failed, the descriptor read above may have left
-> +	 * uptodate post-EOF folios in the page cache.  Drop them before
-> +	 * xrep_inode_verity frees the Merkle tree, as xchk_prepare_iscrub does
-> +	 * for the normal setup path.
-> +	 */
-> +	if (xchk_inode_verity_broken(sc->ip) || ri->zap_verity) {
-> +		xchk_ilock(sc, XFS_MMAPLOCK_EXCL);
-> +		truncate_inode_pages(VFS_I(sc->ip)->i_mapping,
-> +				XFS_ISIZE(sc->ip));
-> +	}
-> +
->  	error =3D xchk_trans_alloc(sc, 0);
->  	if (error)
->  		return error;
+fs/iomap/buffered-io.c:iomap_read_folio_iter() {
+    ...
+		if ((iomap->flags & IOMAP_F_FSVERITY) &&
+		    iomap->type =3D=3D IOMAP_HOLE) {
+			if (ctx->vi)
+				fsverity_fill_zerohash(folio, poff, plen,
+						       ctx->vi);
+			iomap_set_range_uptodate(folio, poff, plen);
+		}
+    ...
+}
 
-[Severity: Medium]
-Is a zero block reservation sufficient here when ri->zap_verity is set on
-a realtime inode with sb_rextsize > 1?
+That leaves uninitialized kernel page memory cached as uptodate in
+inode->i_mapping, where FS_IOC_READ_VERITY_METADATA can read it.
 
-When xrep_inode_zap_verity() calls xfs_bunmapi_range() starting at
-XFS_B_TO_FSB(mp, XFS_ISIZE(sc->ip)) on an inode with
-xfs_inode_has_bigrtalloc(ip), __xfs_bunmapi() requires block reservation
-(such as XFS_DIOSTRAT_SPACE_RES(mp, 0)) to split or convert a partial
-realtime extent to unwritten; with t_blk_res =3D=3D 0 it can trip
-ASSERT(tp->t_blk_res > 0), skip unmapping the partial tail extent at
-startoff, or fail a BMBT split with -ENOSPC on a dirty transaction.
+[ ... ]
 
-> @@ -1893,6 +1935,14 @@ xrep_inode_flags(
->  	/* DAX only applies to files and dirs. */
->  	if (!(S_ISREG(mode) || S_ISDIR(mode)))
->  		sc->ip->i_diflags2 &=3D ~XFS_DIFLAG2_DAX;
-> +
-> +	/* DAX and fsverity do not mix. */
-> +	if (sc->ip->i_diflags2 & XFS_DIFLAG2_VERITY)
-> +		sc->ip->i_diflags2 &=3D ~XFS_DIFLAG2_DAX;
-> +
-> +	/* APPEND and fsverity do not mix. */
-> +	if (sc->ip->i_diflags2 & XFS_DIFLAG2_VERITY)
-> +		sc->ip->i_diflags &=3D ~XFS_DIFLAG_APPEND;
->  }
-
-[Severity: Medium]
-Does clearing XFS_DIFLAG_APPEND here leave S_APPEND set in
-VFS_I(sc->ip)->i_flags, and is xchk_inode_flags2() missing the
-corresponding check for (flags2 & XFS_DIFLAG2_VERITY) &&
-(flags & XFS_DIFLAG_APPEND)?
-
-xchk_inode_flags2() checks for VERITY combined with DAX but never checks
-for VERITY combined with APPEND, so xchk_inode() will not flag an inode
-with both flags set as corrupt.  When xrep_inode_flags() does run and
-clears XFS_DIFLAG_APPEND, nothing syncs VFS_I(sc->ip)->i_flags (unlike
-xrep_inode_zap_verity(), which calls inode_set_flags()), leaving the
-in-core VFS inode append-only.
-
-> @@ -2198,6 +2248,60 @@ xrep_inode_reset_dquots(
->  # define xrep_inode_reset_dquots(sc)		(0)
->  #endif
-> =20
-> +/*
-> + * Disable fsverity on this file and free the Merkle tree, which XFS sto=
-res
-> + * in extents beyond EOF.  The stale Merkle tree page cache must have be=
-en
-> + * dropped before calling this function.
-> + */
-> +STATIC int
-> +xrep_inode_zap_verity(
-> +	struct xfs_scrub	*sc)
+> +static int
+> +xfs_fsverity_reset_inode(
+> +	struct xfs_inode	*ip)
 > +{
-> +	struct inode		*inode =3D VFS_I(sc->ip);
-> +	struct xfs_mount	*mp =3D sc->mp;
 > +	int			error;
+> +	struct xfs_mount	*mp =3D ip->i_mount;
+> +	struct xfs_trans	*tp;
 > +
-> +	error =3D xfs_bunmapi_range(&sc->tp, sc->ip, 0,
-> +			XFS_B_TO_FSB(mp, XFS_ISIZE(sc->ip)), XFS_MAX_FILEOFF);
+> +	error =3D xfs_fsverity_delete_metadata(ip);
 > +	if (error)
 > +		return error;
 > +
-> +	sc->ip->i_diflags2 &=3D ~XFS_DIFLAG2_VERITY;
-> +	inode_set_flags(inode, 0, S_VERITY);
+> +	/*
+> +	 * First, let's clean in-memory fsverity flag and then reset it on the
+> +	 * disk
+> +	 */
+> +	inode_set_flags(VFS_I(ip), 0, S_VERITY);
 > +
-> +	xfs_trans_log_inode(sc->tp, sc->ip, XFS_ILOG_CORE);
-> +	return 0;
+> +	/*
+> +	 * Set fsverity inode flag
+> +	 */
+> +	error =3D xfs_trans_alloc_inode(ip, &M_RES(mp)->tr_ichange,
+> +			0, 0, false, &tp);
+> +	if (error)
+> +		return error;
+> +
+> +	ip->i_diflags2 &=3D ~XFS_DIFLAG2_VERITY;
+> +
+> +	xfs_trans_log_inode(tp, ip, XFS_ILOG_CORE);
+> +	xfs_trans_set_sync(tp);
+> +
+> +	error =3D xfs_trans_commit(tp);
+> +	xfs_iunlock(ip, XFS_ILOCK_EXCL);
+> +	return error;
+> +}
+[ ... ]
+> +static int
+> +xfs_fsverity_end_enable(
+> +	struct file		*file,
+> +	const void		*desc,
+> +	size_t			desc_size,
+> +	u64			merkle_tree_size)
+> +{
+[ ... ]
+> +	/*
+> +	 * Set fsverity inode flag
+> +	 */
+> +	error =3D xfs_trans_alloc_inode(ip, &M_RES(mp)->tr_ichange,
+> +			0, 0, false, &tp);
+> +	if (error)
+> +		goto out;
+> +
+> +	/*
+> +	 * Ensure that we've persisted the verity information before we enable
+> +	 * it on the inode and tell the caller we have sealed the inode.
+> +	 */
+> +	ip->i_diflags2 |=3D XFS_DIFLAG2_VERITY;
+> +
+> +	xfs_trans_log_inode(tp, ip, XFS_ILOG_CORE);
+> +	xfs_trans_set_sync(tp);
+> +
+> +	error =3D xfs_trans_commit(tp);
+> +	xfs_iunlock(ip, XFS_ILOCK_EXCL);
+> +	if (error)
+> +		goto out;
+> +
+> +	inode_set_flags(inode, S_VERITY, S_VERITY);
+> +	return error;
+> +
+> +out:
+> +	error2 =3D xfs_fsverity_reset_inode(ip);
+> +	if (error2)
+> +		xfs_alert(ip->i_mount,
+> +"ino 0x%llx failed to clean up new fsverity metadata, err %d",
+> +				I_INO(ip), error2);
+> +
+> +	return error;
+> +}
+
+[Severity: Medium]
+Does xfs_fsverity_reset_inode() ever need to run a transaction to clear
+XFS_DIFLAG2_VERITY on disk, and can it leave XFS_DIFLAG2_VERITY set in
+memory when xfs_trans_commit() fails?
+
+Every goto out before xfs_trans_commit() runs before XFS_DIFLAG2_VERITY or
+S_VERITY has been set in memory or on disk, so xfs_fsverity_reset_inode()
+commits an unnecessary synchronous tr_ichange transaction on every failed
+enablement (such as desc =3D=3D NULL).  Conversely, if xfs_trans_commit() in
+xfs_fsverity_end_enable() fails, the transaction aborts without persisting
+XFS_DIFLAG2_VERITY and shuts down the mount; xfs_fsverity_delete_metadata()
+then fails at xfs_trans_alloc() and returns early from
+xfs_fsverity_reset_inode(), leaving XFS_DIFLAG2_VERITY set in
+ip->i_diflags2 while S_VERITY is clear.
+
+[ ... ]
+
+> +/*
+> + * Write a merkle tree block.
+> + */
+> +static int
+> +xfs_fsverity_write_merkle(
+> +	struct file		*file,
+> +	const void		*buf,
+> +	u64			pos,
+> +	unsigned int		size,
+> +	const u8		*zero_digest,
+> +	unsigned int		digest_size)
+> +{
+> +	struct inode		*inode =3D file_inode(file);
+> +	struct xfs_inode	*ip =3D XFS_I(inode);
+> +	loff_t			position =3D pos +
+> +		xfs_fsverity_metadata_offset(ip);
+> +
+> +	if (position + size > inode->i_sb->s_maxbytes)
+> +		return -EFBIG;
+> +
+> +	if (xfs_fsverity_is_hashes_of_zeroed_blocks(ip, buf, size, zero_digest,
+> +						    digest_size))
+> +		return 0;
+> +
+> +	return iomap_fsverity_write(file, position, size, buf,
+> +			xfs_buffered_write_iomap_next,
+> +			&xfs_iomap_write_ops);
 > +}
 
 [Severity: High]
-What happens if XFS_DIFLAG2_VERITY is corruptly set on a metadata regular
-file such as a quota inode or a META_BTREE inode?
+Is it safe to call iomap_fsverity_write() here without holding
+XFS_IOLOCK_EXCL?
 
-Neither xfs_dinode_verify(), xfs_dinode_verify_metadir(),
-xchk_inode_flags2(), xrep_dinode_flags(), nor xrep_inode_flags() forbids
-or clears XFS_DIFLAG2_VERITY on metadata inodes.  When a metadata inode is
-repaired via xrep_metadata_inode_forks() -> xrep_inode(),
-xrep_inode_zap_verity() unmaps from XFS_B_TO_FSB(mp, XFS_ISIZE(sc->ip)) to
-XFS_MAX_FILEOFF.  On a quota inode, XFS_ISIZE(sc->ip) is always 0 while
-allocated dquot chunks reside in the data fork, so xfs_bunmapi_range()
-frees all dquot blocks from offset 0 while live in-core dquots still
-reference them.  On an XFS_DINODE_FMT_META_BTREE inode, __xfs_bunmapi()
-fails with -EFSCORRUPTED before XFS_DIFLAG2_VERITY can be cleared.
+enable_verity() drops inode_lock() across build_merkle_tree(), and
+deny_write_access() only blocks FMODE_WRITE opens.  Other XFS paths rely
+on XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL to serialize against buffered writes
+and do not check fsverity_is_building(), including background blockgc
+(xfs_inode_free_cowblocks()), O_RDONLY ioctls (FS_IOC_FSSETXATTR, FICLONE,
+FIDEDUPERANGE), and path-based file_setattr():
 
-> +
-> +/*
-> + * If this file was a fsverity file, xchk_prepare_iscrub or xrep_dinode_=
-core
-> + * should have activated it.  If it's still not active, then there's som=
-ething
-> + * wrong with the verity descriptor, so turn verity off and free the orp=
-haned
-> + * Merkle tree that XFS keeps in extents beyond EOF.  We also free the M=
-erkle
-> + * tree if dinode repair had to clear the verity flag.
-> + */
-> +STATIC int
-> +xrep_inode_verity(
-> +	struct xfs_scrub	*sc)
-> +{
-> +	struct xrep_inode	*ri =3D sc->buf;
-> +
-> +	/*
-> +	 * If we had to clear the fsverity flag while repairing the ondisk
-> +	 * inode or we failed to activate the fsverity descriptor, clear the
-> +	 * fsverity flag and free the orphaned Merkle tree that XFS stores
-> +	 * past EOF.
-> +	 */
-> +	if (!xchk_inode_verity_broken(sc->ip) && !(ri && ri->zap_verity))
-> +		return 0;
-> +
-> +	/*
-> +	 * The post-EOF verity folios were dropped by xchk_prepare_iscrub or
-> +	 * xrep_dinode_core before we got here.
-> +	 */
-> +	return xrep_inode_zap_verity(sc);
-> +}
-> +
->  /* Repair an inode's fields. */
->  int
->  xrep_inode(
-> @@ -2247,6 +2351,15 @@ xrep_inode(
->  			return error;
+CPU0                                  CPU1
+enable_verity()
+  build_merkle_tree()
+    xfs_fsverity_write_merkle()
+      iomap_fsverity_write()
+        xfs_buffered_write_iomap_begin()
+          /* allocates COW delalloc */
+        iomap_write_begin()
+          xfs_iomap_valid()
+                                      xfs_inode_free_cowblocks()
+                                        xfs_ilock(ip, XFS_IOLOCK_EXCL |
+                                                      XFS_MMAPLOCK_EXCL)
+                                        xfs_reflink_cancel_cow_range()
+                                          /* cancels COW delalloc */
+                                        xfs_iunlock(...)
+        iomap_write_end()
+          /* dirties folio over canceled reservation;
+             writeback maps a hole and drops the Merkle block */
+
+Acquiring XFS_IOLOCK_EXCL around iomap_fsverity_write() (or checking
+fsverity_is_building() in the racing paths) would prevent concurrent COW
+block freeing, reflink remapping, and fileattr changes from racing with
+Merkle tree writes.
+
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index c76e36dadf952..c4199c5f90794 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -562,6 +563,14 @@ xfs_ioctl_setattr_xflags(
+>  		if (xfs_inode_has_filedata(ip))
+>  			return -EINVAL;
+> =20
+> +		/*
+> +		 * fs-verity is incompatible with a realtime allocation unit
+> +		 * larger than a single filesystem block, so don't let a file be
+> +		 * converted to realtime while verity is being enabled.
+> +		 */
+> +		if (fsverity_is_building(VFS_IC(ip)))
+> +			return -EINVAL;
+
+[Severity: Medium]
+Should this also reject changing the realtime flag when verity is already
+enabled on the inode (IS_VERITY(VFS_IC(ip)) or
+(ip->i_diflags2 & XFS_DIFLAG2_VERITY))?
+
+If a corrupted on-disk inode has XFS_DIFLAG2_VERITY set with zero extents,
+xfs_inode_has_filedata(ip) is false, and the path-based file_setattr()
+syscall can reach xfs_ioctl_setattr_xflags() without opening the file.
+Setting FS_XFLAG_REALTIME on a filesystem with sb_rextsize > 1 then logs an
+inode with both XFS_DIFLAG_REALTIME and XFS_DIFLAG2_VERITY, which trips
+xfs_dinode_verify() on writeback and shuts down the filesystem.
+
+>  		/*
+>  		 * If S_DAX is enabled on this file, we can only switch the
+>  		 * device if both support fsdax, and the zoned code does not.
+> @@ -576,6 +585,17 @@ xfs_ioctl_setattr_xflags(
+>  			return -EINVAL;
 >  	}
 > =20
 > +	/*
-> +	 * Disable fsverity if it cannot be activated.  Activation failure
-> +	 * prohibits the file from being opened, so there cannot be another
-> +	 * program with an open fd to what it thinks is a verity file.
+> +	 * fs-verity is incompatible with DAX, and xfs_fsverity_begin_enable()
+> +	 * verified the inode was not DAX under the inode lock.  That lock is
+> +	 * dropped while the Merkle tree is built, so reject enabling DAX while
+> +	 * verity is being enabled.
 > +	 */
-> +	error =3D xrep_inode_verity(sc);
-> +	if (error)
-> +		return error;
+> +	if ((fa->fsx_xflags & FS_XFLAG_DAX) &&
+> +	    !(ip->i_diflags2 & XFS_DIFLAG2_DAX) &&
+> +	    fsverity_is_building(VFS_IC(ip)))
+> +		return -EINVAL;
 
-[Severity: Low]
-Should xrep_inode_verity() run before xrep_inode_problems() and
-xfs_reflink_clear_inode_flag()?
+[Severity: Medium]
+Should xfs_ioctl_setattr_check_extsize() also reject changing ip->i_extsize
+when fsverity_is_building(VFS_IC(ip)) is true?
 
-Running xrep_inode_problems() first causes xrep_inode_flags() to strip
-XFS_DIFLAG2_DAX and XFS_DIFLAG_APPEND on the basis of a broken
-XFS_DIFLAG2_VERITY flag that xrep_inode_verity() is about to clear.
-Running xfs_reflink_clear_inode_flag() before xrep_inode_verity() also
-scans post-EOF Merkle tree extents before they are unmapped; if only those
-post-EOF extents were shared, XFS_DIFLAG2_REFLINK is left set on an inode
-with no remaining shared extents.
+On a sparse file where i_size > 0 but xfs_inode_has_filedata(ip) is still
+false before the first Merkle tree extent is allocated,
+xfs_iomap_write_direct() computes the transaction block reservation from
+xfs_get_extsz_hint(ip) before acquiring XFS_ILOCK_EXCL.  A concurrent
+FS_IOC_FSSETXATTR or file_setattr() increasing ip->i_extsize in that window
+causes xfs_bmapi_write() to allocate using the larger extent size hint,
+overrunning tp->t_blk_res and shutting down the filesystem:
+
+CPU0                                  CPU1
+xfs_fsverity_write_merkle()
+  iomap_fsverity_write()
+    ...
+      xfs_iomap_write_direct()
+        resaligned =3D xfs_aligned_fsb_count(...,
+                       xfs_get_extsz_hint(ip))
+                                      xfs_fileattr_set()
+                                        xfs_ioctl_setattr_check_extsize()
+                                          /* xfs_inode_has_filedata(ip) =3D=
+=3D 0 */
+                                        ip->i_extsize =3D ...; /* larger */
+        xfs_trans_alloc_inode(...)
+        xfs_bmapi_write()
+          /* allocates with new i_extsize,
+             overrunning tp->t_blk_res */
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165653.7679=
-61-1-aalbersh@kernel.org?part=3D21
+61-1-aalbersh@kernel.org?part=3D17
