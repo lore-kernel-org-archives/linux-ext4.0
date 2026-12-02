@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232365;
-	b=wcdKz9LIyR932D+im5yNLAIlY5YNZtzCD09PElVc4ozj2e6y+Ygb5+VUsWcthDT54wUW
-	 quGIVjWaPdGZ0zkW5IaHxRG1FE0jmxxsaPetwKAmff3dtSybCqLajTyLIVdvWfYDqRWSe
-	 2RBi0CrwgkCmT4JFjnMOvzo2CLv/hrYN1zpISDpc2O5wz3MR45tFt3G76LtDhlu/5ObjU
-	 Jbm/s27hsjOYyPagQtP0oONzVK4AN8k0FXPHtmQWvSi5/D6p833W+URU+sa3+tfLN61sY
-	 q6UsZeucXwvvhiU1iIWpNsE20FK4j/SXq2khzWAf6V/PcUeMr+DJ+CZtsqJjj/7RS4w==
+	t=1796232493;
+	b=NwGWxMvUEFhzHEqeuU9UxQ4RWDpMo5fIIFLjVT9IURWgyFGhn2k8ETxsAihdoc8aBNT0
+	 NdLmHJJTQVw9kzn1IMMO1Jhv/tgF7bTLjmwjtCuDCGf/3dzAq1yWBTRRDrxmnP1UTA1eb
+	 D4RmebTABdjV1do7xDKXg3KnEUYmhr0MsNNHz/XgAj1fq3GEpjfTK/ZcPeiQ3U33YVobq
+	 FJobfopsMFGKV6vVhUukA8to/c9sstBgpY8HLQbD+w45nmFtygL3AHlTAlkzaqOOkvoGW
+	 c6V4f+E5GGaSfphgPeJO+/fufEHY4losojQ/nykbWSIcWyxsJARTKTrDc8UQuoFDUMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232365;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iqmC+c+SP1zg60IYjPQkPliZ8MwcoUYcnbwi92GzSvU=;
-	b=hk6ubZhR7JLTT+wFSPtI6a60H/zeFcJShDzDjC1ijWMUNk3Vv3OunE2IiX2tbgb6f4sx
-	 QYTd1nc1JCekbmGMse2DmAUxNpraqtfjFi0kjQ6iU9cgKGLpmvtP8WFjbfD8PZlRpUNif
-	 e8GDs3rXT0AYHsbRm1ZCnpI1Bboqx/li81vb1bdcn5/RPxTN/WdoFChQYATKSm6Iy+VIP
-	 BAaYKJD6aiG5t0kGDXGoAEHAP+AdcbJPncP5tIt1Cwp4o6EcCb1dp1OgIvFyj/USbibP0
-	 W3YtRGFBYKOYEXhW1Kz0WH2O4a2NCHWgeUDANpCUoiu1I+h4Nymn0NYxmPamqaoVGow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232493;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oVBUS2S3KtI8N7R0yBa/qJvkV7FFvp2UDdSX5X8L3MA=;
+	b=fqqvEuFrdrcao6gOdx14GgWOgfR97QjcE5R/1d0XsTVtYJjUAD4DOfOGiPhA6KKFOCxo
+	 LhpBi0khstDTX8/SJST18qLSjEeJEB1jkQwV53dVYBXTYOMbc1TuDyffloBZvdqlI+ddK
+	 KF8A2Kc3KC4cWJfn8hsOVPRG15Eiqr79dptUgDxoCvuU6Ihhw2N8NanerzH0MI0LpUhIK
+	 MXdV9Sdx8TOMhX2jlkdtnoQ39TQAFwn4U9lKf6Fxq73Id64AQg4ijuYccl3ukSxtG/Xot
+	 GPg6E/sUS34PP7WyDBiGB+Kqln/90wpbzXBkSyiBLusjr05o7YTzvZFK19heiK/TkPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mit.edu;
-	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=fOqPgkHD;
-	arc=none smtp.remote-ip=18.9.28.11
-Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ6RTD67;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1615E606A31A
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 17:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1615E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF84606A322;
+	Wed,  2 Dec 2026 17:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=fOqPgkHD
-Received: from macsyma.thunk.org (pool-108-26-156-184.bstnma.fios.verizon.net [108.26.156.184])
-	(authenticated bits=0)
-        (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6B2HPRJC028930
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 2 Dec 2026 12:25:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1796232331; bh=iqmC+c+SP1zg60IYjPQkPliZ8MwcoUYcnbwi92GzSvU=;
-	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
-	b=fOqPgkHDCRpAbHeLiAiozLW/fosI703+uO5PTKCJXy3TIE7Qbdqb2fHFvyY/kGYld
-	 1phYBtFrHnM73RooxONM6zinB38PVTnnG7SQSwIZo4XESasTZXqZ3l74BEASxffJP9
-	 mAzSTwJja4Lh5KVVQkybzq9VNipLtdRFDPjk3/I8j5P/HyaSP3+ydwquLDFQJ1SIrj
-	 Wgvx89MMcx+tCeBkEDmhfgIzrVqD1IY4vXOtAorBk2p9qlfLsnGu8pqFjHN5SkEJTe
-	 6e5FcVuwiGjmgXEOtUf+AVP1AJPPHn/7sHmEvY2FaWvW70z4HZ80KMnmC04EmjwWj1
-	 0tx8fh72umhog==
-Received: by macsyma.thunk.org (Postfix, from userid 15806)
-	id 4DEA62ACB051; Wed,  2 Dec 2026 12:25:27 -0500 (EST)
-Date: Wed, 2 Dec 2026 12:25:27 -0500
-From: "Theodore Tso" <tytso@mit.edu>
-To: Tianyi Chen <hi@tychen.cc>
-Cc: Jan Kara <jack@suse.cz>, Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>,
-        Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-        Ritesh Harjani <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: ext4: fsync waits for journal credits behind throttled writeback
-Message-ID: <axBTlbudH9paf_dK@mit.edu>
-References: <20261201163709.467333-1-hi@tychen.cc>
- <aw-WvovdhCOTk5FJ@mit.edu>
- <20261202063117.15509-1-hi@tychen.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ6RTD67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E741F000C1;
+	Wed,  2 Dec 2026 17:28:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232493;
+	bh=oVBUS2S3KtI8N7R0yBa/qJvkV7FFvp2UDdSX5X8L3MA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aQ6RTD67AiHSNYVXwrUlEV8+iUIzxluYWiOCGRxR3D0njyX4U3el/lwlituIlzqZ6
+	 4dDijJgAMWIQpICwQxEmfDYkfkfc49FnGbMQWWYbaGZp+s/0fHwnY1xGLIT150bSQI
+	 1+FH1O1n4oLZHUM8TsojwcvEdje9kDWhDjgD2R9NJL8zPF6VzNnq5phyPPQhYNI449
+	 BYYxEBWdRQFI02roKboD9Tn5VOCDLtXlECDgrNeh+yeqXlh+K9j2OTX+vEb14tCT6z
+	 LlgCQF96mxRs9kmutdpn4+aK64uNuT+6pFvFUPoyM6wzK0j9b2DXiKlMYVEVkmH+vS
+	 cZdezhAQvG7zg==
+Message-ID: <sashiko-outbox-246325@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 13/23] xfs: handle fsverity I/O in write/read path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
+ Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
+Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261202165653.767961-14-aalbersh@kernel.org>
+References: <20261202165653.767961-1-aalbersh@kernel.org>
+ <20261202165653.767961-14-aalbersh@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:28:11 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -70,34 +61,87 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202063117.15509-1-hi@tychen.cc>
 
-On Wed, Dec 02, 2026 at 03:31:17PM -0500, Tianyi Chen wrote:
-> On Wed, Dec 02, 2026 at 12:01:35AM -0500, Theodore Tso wrote:
-> > Changes in the kernel, or in the workload, might make this problem
-> > better or worse.  But fundamentally this sort of thing has always
-> > been an issue.
-> 
-> Thanks, Ted! That clears it up for me. I wasn't expecting love letters
-> in an fsync thread. :)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] xfs: signed loff_t overflow in xfs_fsverity_metadata_offset()
+--
 
-Yeah, this has come up before.  A few years back, someone was trying
-to use Kubernetes, and they wanted to cap how much I/O various
-containers might be using so one container couldn't cause problems for
-the others.
+commit 4a03a70110386ebb0ec2056edfff5268071a3316
+Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-In that case, the only real solution was to use separate block devices
-for each containers and then use prop i/o on the block device;
-however, (a) this inhibits sharing between containers, which might not
-be an issue, and (b) it's potentially wasteful of storage space.  You
-can use something like thin-provisioning (dm-thin) to mitigate the
-waste of storage space, but this doesn't solve the data isolation
-problem, and you still have wasted space because of the file system
-metadata.
+xfs: handle fsverity I/O in write/read path
 
-Cheers,
+This commit passes the mapping offset to xfs_bmbt_to_iomap() and sets
+IOMAP_F_FSVERITY when the offset falls within the inode's fs-verity
+metadata region.
 
-						- Ted
+> diff --git a/fs/xfs/libxfs/xfs_verity.c b/fs/xfs/libxfs/xfs_verity.c
+> new file mode 100644
+> index 0000000000000..c1731b89a5a12
+> --- /dev/null
+> +++ b/fs/xfs/libxfs/xfs_verity.c
+> @@ -0,0 +1,20 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2026 Red Hat, Inc.
+> + */
+> +#include "xfs_platform.h"
+> +#include "xfs_fs.h"
+> +#include "xfs_shared.h"
+> +#include "xfs_format.h"
+> +#include "xfs_log_format.h"
+> +#include "xfs_trans_resv.h"
+> +#include "xfs_mount.h"
+> +#include "xfs_inode.h"
+> +#include "xfs_verity.h"
+> +
+> +loff_t
+> +xfs_fsverity_metadata_offset(
+> +	const struct xfs_inode	*ip)
+> +{
+> +	return round_up(i_size_read(VFS_IC(ip)), XFS_FSVERITY_START_ALIGN);
+> +}
+> diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
+> index 50eae7ff61453..5117704530f69 100644
+> --- a/fs/xfs/xfs_iomap.c
+> +++ b/fs/xfs/xfs_iomap.c
+
+[ ... ]
+
+> @@ -54,6 +56,15 @@ xfs_alert_fsblock_zero(
+>  	return -EFSCORRUPTED;
+>  }
+> =20
+> +static bool
+> +xfs_iomap_is_fsverity_metadata(
+> +	struct xfs_inode	*ip,
+> +	loff_t			offset)
+> +{
+> +	return offset >=3D xfs_fsverity_metadata_offset(ip) &&
+> +	       (fsverity_is_building(VFS_I(ip)) || fsverity_active(VFS_I(ip)));
+> +}
+
+[Severity: Medium]
+Can round_up() in xfs_fsverity_metadata_offset() overflow a signed 64-bit
+loff_t and wrap to LLONG_MIN when i_size > LLONG_MAX -
+(XFS_FSVERITY_START_ALIGN - 1)?
+
+Because xfs_iomap_is_fsverity_metadata() calls
+xfs_fsverity_metadata_offset() before checking fsverity_is_building() or
+fsverity_active(), every non-xattr xfs_bmbt_to_iomap() call executes this
+calculation even on non-verity files (which can be truncated up to
+s_maxbytes =3D=3D LLONG_MAX) and when CONFIG_FS_VERITY is disabled.  In
+addition, on a crafted or corrupted on-disk image where an
+XFS_DIFLAG2_VERITY inode has di_size > 0x7fffffffffff0000, the wrap to
+LLONG_MIN causes xfs_iomap_is_fsverity_metadata() to return true and set
+IOMAP_F_FSVERITY for every non-negative file offset.
+
+Checking fsverity_is_building() || fsverity_active() before calling
+xfs_fsverity_metadata_offset(), and validating di_size against the maximum
+fs-verity file size for XFS_DIFLAG2_VERITY inodes in xfs_dinode_verify(),
+would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165653.7679=
+61-1-aalbersh@kernel.org?part=3D13
