@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195738;
-	b=shizCBGFBMDnYid8FC7IOLMqT7Iv40eL59RinQcI0IT1juYqBiHhNkKGE1lBWsurXq/F
-	 kra+IpvhWUGsPDh0azZmifvtTcbV/RFlUhgF3PPFUSt86oJ3RzbabGa9kZXsJRfKFo+zp
-	 Aw4D6Ll7+I2LJwtaEib/HPkgcD0iEfo65rWOsPXTTppD5oeergsRuOsYOKg0UKri6G87t
-	 5TSCazpAlJTLiinVyeW8RvM3eMzDoQM30u964AlPC1nZlPxQwJgqbz05EAmIroS+/x/oR
-	 dE6GupTDTiwbjxGtbzy6/4JaVyxzMXU45dg/m2MYMXeFXBplSHTBOsOLLpvF5UblYmQ==
+	t=1796198026;
+	b=xlGVdvMMby/bILFfRfxR/wAWeaJDVCVvC5uuO4VB7viiR1AaS4MomOE7TrVSiB1N6jyC
+	 MnMBJCQt75YgmCFllfHHNagkDg36G65nFelgFPqTX5ZMPteG9DfGQltgWzZ47y6lfdjm/
+	 CMZ9DJinujt6UO/n3fNgZm4WYs+ol8TO7KexNGIsfP1/HZwBbgAFJts9fj6VCcS45LSbO
+	 0e4uHKgf9goD4Mvx2sC10pbzBWFzpNO9mAOurzWSTZgO1IHNLNiLJKduk2XAovpPdVOUW
+	 4VndiakMnN05Q2ZRTKvNgH95EtQyWgBHwTsbcaJRDwkytitbtJZfkYamkPyQ79il+sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195738;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DDdha4paWKijlzEsH+sBDysdC//PWzFA0u+76ykRxDU=;
-	b=rWsnvRWU+NH1+4YFO9bu95ynZ8p7mXTkt+wsu5rEzGWOi7sAe5jX3FcMP3LKcZryeU/v
-	 kY2mQuHpfbn5VhVQWDudocNPu0f11E6dDyvVKV4+iw1Q9xwRReDQETOb5POe1Q9daj6mG
-	 jsUA+M+OSiEaKGIL/H5VxSVuPA5ylCk2ZCwML4VDhV6ZoOa6p3I7ecjl7kofM4+Tv2WRH
-	 0ojOzyCy8BmE6bElSIViLA8Eac4uRIuJjGGES1K8K0qfV7PngPi08dFv08dU/C0U2s2wz
-	 13RpARiQPu7/u1rSrTrLc62shX2p3bkKdt5fyfjkO3hD5p0+9Heg3CmvebBhqiN+i+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198026;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Cc:
+	 X-Original-From:Date:Message-Id:To:Subject:In-Reply-To:User-Agent:
+	 From:Content-Type:X-Lms-Return-Path:Mime-Version:References;
+	bh=Wujg1dGLGolVPWCKjkIG3NVGDGUml6AZawI1zurLSiU=;
+	b=o8TiFBI2HQVKOc+DsLQLVI93M9Oo4hdxtuKuOPtM3hiCjp6s7FNJs8Vz7ZnMC2Ok4Ix4
+	 +ZOUXCgT1AuCcScY+8OLM/4DfmRO7gy9m5KAV9QHncaSLk88AJk302FrZ/9616N2nEN/4
+	 4a0VE2AZ09qdlvUMrJFVTUQXGVhHjAWlcHZ9zLoSSoxzBZtD0gkc+AY9s6gdilwHsGAXm
+	 68Nc/jVLGVj7J2na+7XCdk9V3ve/16zIToyRe1BRqx3HFRopCE48iY93tnN9SU/2ky0t+
+	 qOcmfePF+SlTO9MIzXHvtcz19dKwwpgJMb38n5CBbirae7RqRcwOU/AOWm0Zh7IMgOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kyZ2guiV;
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ISYygrYr;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2390C606A31A
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 07:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2390C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6117606A322
+	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 07:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6117606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kyZ2guiV
-X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BYk4ajGvqyckVeuiId8i/zcSNCUXb6Beqb9/8YlR0eQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796195735; v=1; x=1796800535;
- b=kyZ2guiVsqNOC2FIsFDeCgBdRumRJIv93yexzdpz/WQDfX+bNm7q4nqy5JXM2nmFoZhBdud5
- lpeXWg5s7kY4KqgV5z0g4sjWBkxaATEwcWyvvb9W0idXvcap0fDNn+uO+tlLd+ydp1PkAf65ZPI
- S9CdgSlXte5wiIHaJquRyoxo=
-X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e2c2f53b6f237415;
-	Wed, 02 Dec 2026 07:15:34 +0000
-X-Mizu-Trace-ID: e2c2f53b6f237415
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4b4c56b6-ce9f-47e6-9e64-708283eec59c@linux.dev>
-Date: Wed, 2 Dec 2026 15:15:25 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ISYygrYr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796198019; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Wujg1dGLGolVPWCKjkIG3NVGDGUml6AZawI1zurLSiU=;
+ b=ISYygrYreeLSqu0v9r/qpsiykfhK9FzBCqCz8FRDo0I7VgMjXDrZHhchzXeDM12sewZqXq
+ RLl+4KhBTKGgwr96KPjXTC0S199SjB9ha0sKQo9QolNV0kvm6FvCGWkUf5FHmWgmbm5TfA
+ c/7QElkbQQJiorhMJLl4pdvUiGfI4x8q+ZeuCnqdPG4lNvC1xB676RxBj1p+H4tGFX1Uyk
+ 3pUktHyEbQsrh1Qiz3x5g2zv3IM5WMdquDot6v12FPq7u2uKc8dJjSf03B57uqXyzYJcrU
+ PvR15uUeLhzfdLq6dyHoIYGnzUqG115HVX3x9GyD6xV7s/o3f7clw0fgL2G1iw==
+Content-Transfer-Encoding: quoted-printable
+Cc: "Christoph Hellwig" <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+	<linux-xfs@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>, 
+	<linux-ext4@vger.kernel.org>, <tom.leiming@gmail.com>
+X-Original-From: Fengnan <changfengnan@bytedance.com>
+Date: Wed, 2 Dec 2026 15:53:14 +0800
+Message-Id: <84dd8106-5b90-4245-a44c-59375382e54f@bytedance.com>
+To: "Christian Brauner" <brauner@kernel.org>
+Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
+In-Reply-To: <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com>
+User-Agent: Mozilla Thunderbird
+From: "Fengnan" <changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b0fce81+0b176d+vger.kernel.org+changfengnan@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -57,52 +65,112 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ext4: mark extent tree block reads as metadata I/O
-To: Xin Yin <yinxin.x@bytedance.com>
-Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com,
- jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com,
- yi.zhang@huawei.com, linux-ext4@vger.kernel.org
-References: <20261130080420.797601-1-yinxin.x@bytedance.com>
-Content-Language: en-US
-From: libaokun <baokun.li@linux.dev>
-In-Reply-To: <20261130080420.797601-1-yinxin.x@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261201034922.203226-1-changfengnan@bytedance.com> <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner> <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com>
 
-On 2026/11/30 16:04, Xin Yin wrote:
-> Extent tree lookups can issue synchronous reads under i_data_sem.
-> A writer holding an active journal handle can wait for that lock,
-> leaving journal commit waiting on I/O queued by blk-throttle under a
-> low read limit.
-> 
-> Submit extent tree block reads with REQ_META so blk-throttle can dispatch
-> the metadata promptly while still charging it to the issuing cgroup.
-> 
-> Signed-off-by: Xin Yin <yinxin.x@bytedance.com>
+=E5=9C=A8 02/12/26 09:56, Fengnan =E5=86=99=E9=81=93:
+>=20
+>=20
+> =E5=9C=A8 01/12/26 21:26, Christian Brauner =E5=86=99=E9=81=93:
+>> On Tue, Dec 01, 2026 at 03:49:22AM +0000, Fengnan Chang wrote:
+>>> +	if (wait_for_completion)
+>>> +		iocb->ki_flags &=3D ~IOCB_HIPRI;
+>>
+>> One question. wait_for_completion can also flip to true after we've
+>> already submitted, no?
+>>
+>> * partial -EFAULT with IOMAP_DIO_PARTIAL
+>> * -ENOTBLK fallback
+>>
+>> In both cases it's set after the iomap_iter() loop.
+>>
+>> By then the first bio might have gone out with REQ_POLLED. Can't that
+>> end up in the same stall? I might misunderstand.
+>>
+> Yes, you're right, thanks. Both the IOMAP_DIO_PARTIAL -EFAULT case and
+> the -ENOTBLK fallback set wait_for_completion after the iomap_iter()
+> loop, when the first bio may already have been submitted with
+> REQ_POLLED, so they can hit the same stall.
+>=20
+> Clearing IOCB_HIPRI up front can't cover those. For v2 I plan to poll
+> from the wait loop instead, i.e. call iocb_bio_iopoll() while
+> iocb->private is set and fall back to blk_io_schedule() otherwise,
+> similar to what the loop did before sync polling was removed. That
+> covers the FORCE_WAIT case and both late paths. I'll send v2 after
+> testing it.
 
-Looks good to me.
+Hi Christian,
 
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+A correction to my plan: polling from the wait loop doesn't work.
+blk_hctx_poll() gives up after two jiffies and no longer keeps the task
+running, so the waiter can sleep with nothing to wake it. I still saw
+30 second stalls with it.
 
-> ---
->  fs/ext4/extents.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index b65b0261ee5c..ec1ca2b90c7c 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -578,7 +578,7 @@ __read_extent_tree_block(const char *function, unsigned int line,
->  
->  	if (!bh_uptodate_or_lock(bh)) {
->  		trace_ext4_ext_load_extent(inode, pblk, _RET_IP_);
-> -		err = ext4_read_bh(bh, 0, NULL, false);
-> +		err = ext4_read_bh(bh, REQ_META, NULL, false);
->  		if (err < 0)
->  			goto errout;
->  	}
-> 
-> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+Instead I'd only poll a bio that carries the whole request:
 
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -68,8 +68,14 @@ static void iomap_dio_submit_bio(const struct iomap_iter=
+ *iter,
+=20
+ 	atomic_inc(&dio->ref);
+=20
+-	/* Sync dio can't be polled reliably */
+-	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
++	/*
++	 * Only poll a bio that starts at the beginning of the request and
++	 * carries all of it, and only if the dio does not wait for completion.
++	 * Once that bio is submitted the iteration is done, so a short I/O
++	 * can't make __iomap_dio_rw() wait for it later.
++	 */
++	if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
++	    pos =3D=3D iocb->ki_pos && bio->bi_iter.bi_size =3D=3D iter->len) {
+ 		bio->bi_opf |=3D REQ_POLLED;
+ 		WRITE_ONCE(iocb->private, bio);
+ 	}
+@@ -729,6 +735,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *ite=
+r,
+ 	dio->error =3D 0;
+ 	dio->flags =3D dio_flags & (IOMAP_DIO_FSBLOCK_ALIGNED | IOMAP_DIO_BOUNCE)=
+;
+ 	dio->done_before =3D done_before;
++	dio->wait_for_completion =3D wait_for_completion;
+=20
+ 	dio->submit.iter =3D iter;
+ 	dio->submit.waiter =3D current;
+
+Today, a bio is polled if IOCB_HIPRI is still set when it is submitted.
+For a multi-mapping I/O where the first mapping fits in one bio and does
+not need completion work, IOCB_HIPRI is only cleared after that mapping.
+So its bio can be submitted as polled even though a later mapping may
+fail with -EFAULT or -ENOTBLK, or the dio was going to wait anyway
+(IOMAP_DIO_FORCE_WAIT).
+
+With this change, a bio is polled only if:
+- the dio does not already wait for completion (sync kiocb or
+  IOMAP_DIO_FORCE_WAIT), and
+- it starts at iocb->ki_pos and its size equals iter->len, i.e. it
+  carries the whole request.
+
+Such a bio exhausts the iterator, so no other mapping follows and
+wait_for_completion cannot flip to true after submission. The existing
+IOCB_HIPRI clears stay, so mappings that need completion work are still
+not polled.
+
+Normal single-bio I/Os are polled as before. Besides IOMAP_DIO_FORCE_WAIT,
+these are no longer polled:
+- I/O that spans multiple mappings -- including fragmented files and
+  reads whose initial mapped extent is followed by a hole or unmapped
+  space past EOF (today the first mapping's bio may be polled while the
+  rest complete by interrupt);
+- the tail-zeroing bio after a sub-block write ending at an unaligned
+  EOF (today it is also marked REQ_POLLED and overwrites iocb->private,
+  though note the data bio itself still matches pos =3D=3D iocb->ki_pos &&
+  bi_size =3D=3D iter->len if the filesystem did not set
+  IOMAP_DIO_FORCE_WAIT).
+
+Does this look OK? If so I'll send it as v2.
+
+Thanks,
+Fengnan
