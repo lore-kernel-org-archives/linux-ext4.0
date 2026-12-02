@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203240;
-	b=atV4ZQYUBiWOo7ESMzOXqXy59DV7LyjxBlgXiKMii9qXhY+dLG48RVOG9B4Bl1hKQ2Co
-	 kXqxnVtWD+zxxd9PpV8l3cLmZ6/IaUH9d0+Q5riLgq2IPGzjNTM04R6VUfx8XZ/kq8etM
-	 RVcZvK6zkx/dmk3dKYSy2FPjBzxV61fNvHaDUwALYrRANrvBBdWNh7U0SfCJgNTLyvTn6
-	 tDP9qfXvfM07vnDuWo+LUhuErdSqF49nN+852tR9JQ9o7UCM9ydkhXZkRUTp9g71TTx2c
-	 CLqXWbRsf/W02cmaiHmVsAce351/E/kMvYhiya66IWh6w7Gtc3Fubw+ycltEHkU1lhw==
+	t=1796205671;
+	b=ZC7/O3iD1MObT3+i1yJ67Rz4w7OpKQ8KHEB7GxcdmMPSOj+hdaxh0Ew0fD1TEsv7T5Wj
+	 eDuCWUJwPG6GSkP14FuQaV6q8/UolPhbEagyrebLG/TXp2IF3iDsNi2SC9694hp0stBhj
+	 +JiXwG+BQpmVwTgnKwDOSRNatcgUBCjw8Uz9Ox1WpooE3VaSjVgCDzMki1+RnDMZvoRTH
+	 2AjesRgZ2j9d+vMq9GBIL2prw/EmrVYhO71T6X6DcjEDcNw5KxvuFo6YFUddL8c5jdx+g
+	 Wdlg2/awpZ6Vkpv7UOQIZ6RPCNiO/r598B/QeGfu9JfOY3sL4ayqeUV7nwa4R7IC0NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203240;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GpBa6qz/Q4KwydSVgLsArbR3s6xQogldhweZQMoJ/y4=;
-	b=OvnTQBW7Pm9YqtON+8MeYZ48nSdk55zE/rANucW6Os356/ByAJ3SZ6HEti8dLC/oil3S
-	 p8ebgTTiN9m/o4tIq97va1R+OupObCbxDkchv1zc+CHwayt5mdUw8tPwfIXk1LeVrtGB5
-	 UE+fZ+QAZ94uXjHROD+MjMV2MAhriaczJjtDS1lxRn9VoXAmxBEKSuCutMKZkRSGM6PLM
-	 wcZLcVSjTatAhQ9vKL6Qk1tGlBPNPvxw9en/RX7a9CVt6saOTfXkjM/Hd/QNyDSWzC9NA
-	 QpmfyM7c9sHmUn591iEh0CPpQe7RPFk5YiFpuRit5wyBpqXpDLYfY86PJbEJg551ieA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205671;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/nrigvQhG98v6/CXfAbt1d8JNZzqF5ZWKf3aNBrvPyI=;
+	b=C065KMRH7a+VDnXPGw5THO75LMLBU0ROj+4F85msBUeTFivSEZovu1nq/Nc3Nl+7uByx
+	 /X01j0nAdNE2/Sm5IA7hIkTihwZxVXf6NQBvLTYRGeLdbmtCdDoVlRigVYitQBtHYuP0R
+	 S0OlcFfIBJ5DVezDYcO0nlApuULNGO6bdNjfTD4D6gVvGXMPGK8BnzOB4FE84RspcSN/n
+	 2bcxZ6u4ZR+Af5P+j3LarZYg0172jb0t1w05abqYJCSJwEssaVqVcqni1HeRKnRkUhliZ
+	 l9G56q5N78kRws/5kHm61GOuAi60xp8Dbg3NsJtg1f4OavuFZDsFNybab+r26ucwgng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SVpKDacS;
-	arc=none smtp.remote-ip=95.215.58.137
-Received: from mta1.migadu.com (out-137.mta1.migadu.com [95.215.58.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18CC606A681
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 09:20:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18CC606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OzfixwOa;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE554606A32D;
+	Wed,  2 Dec 2026 10:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE554606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SVpKDacS
-X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hDJEFcI0u0IQOsfJ/cCAnAc7tVaES5EXB/lXQfGKTBI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796203233; v=1; x=1796808033;
- b=SVpKDacSBGrkr3IyGU2bkEQr+ymlhnjaqHG78lGRPaKLu0wPPUvZqbVIk+pqe5O4Ix5nLlAv
- Gek1wIVGf469EJ7kKQikoVIgUZmEvl5QAvp4S2/f/sSmhSPNM+Wxx3Ejr1KIEvdpYL/ZRa79RwN
- b+Gk89Jh2UwHa758yzaD9XfE=
-X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 264c7c6c2b7dd311;
-	Wed, 02 Dec 2026 09:20:30 +0000
-X-Mizu-Trace-ID: 264c7c6c2b7dd311
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <903f1523-bfa3-4cbd-9b46-9e4f7cd153e4@linux.dev>
-Date: Wed, 2 Dec 2026 09:20:26 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OzfixwOa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=OzfixwOahxiqqpLGWcsbgutKoZH1q50qj1NqI6Rmsv/48HAref6hX+yH/WHZU8OynGnUR2qI9d/yY
+	 /FVCk4S7XD8oGxuj+0ogFSy5xgzaYcakrtk06avfeiGiOjxuQnjfnSFJbXjA0i32gtovyB7zc5fsmE
+	 +0PAIn0CLslvc74s=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0fec5be86-ccb4e;
+	Wed, 02 Dec 2026 18:01:00 +0800 (CST)
+X-RM-TRANSID:2ee26b0fec5be86-ccb4e
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0fec59904-cabc8;
+	Wed, 02 Dec 2026 18:00:59 +0800 (CST)
+X-RM-TRANSID:2eea6b0fec59904-cabc8
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	yangguikun19@qq.com,
+	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
+	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Subject: [PATCH] ext4: load the casefold encoding when it is enabled online
+Date: Wed,  2 Dec 2026 18:00:56 +0800
+Message-ID: <20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,66 +77,109 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iomap: disable I/O polling when direct I/O must wait
-To: Christoph Hellwig <hch@lst.de>, Fengnan <changfengnan@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>,
- "Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org,
- tom.leiming@gmail.com
-References: <20261201034922.203226-1-changfengnan@bytedance.com>
- <20261201-dagegen-dorthin-feinschliff-8edb53131611@brauner>
- <0afaa2fd-95d8-4b83-b863-bce2cc267ac4@bytedance.com>
- <84dd8106-5b90-4245-a44c-59375382e54f@bytedance.com>
- <20261202082008.GA5166@lst.de>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261202082008.GA5166@lst.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 08:20, Christoph Hellwig wrote:
->   	bio->bi_end_io = iomap_dio_bio_end_io;
->   
-> @@ -368,15 +361,26 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
->   				bdev_dma_alignment(bio->bi_bdev), alignment - 1);
->   	if (unlikely(ret))
->   		goto out_put_bio;
-> -	ret = bio->bi_iter.bi_size;
->   
-> -	/*
-> -	 * An atomic write bio must cover the complete length.  If it doesn't,
-> -	 * error out.
-> -	 */
-> -	if ((op & REQ_ATOMIC) && WARN_ON_ONCE(ret != iomap_length(iter))) {
-> -		ret = -EINVAL;
-> -		goto out_bio_release_pages;
-> +	if (pos == iocb->ki_pos && bio->bi_iter.bi_size == iomap_length(iter)) {
-> +		/*
-> +		 * Only async bios can be polled, and polling is only supported
-> +		 * for single bio per kiocb.
-> +		 */
-> +		if ((iocb->ki_flags & IOCB_HIPRI) &&
-> +		    !dio->wait_for_completion) {
-> +			bio->bi_opf |= REQ_POLLED;
-> +			WRITE_ONCE(iocb->private, bio);
-> +		}
-> +	} else {
-> +		/*
-> +		 * An atomic write bio must cover the complete length.  If it
-> +		 * doesn't, error out.
-> +		 */
-> +		if (WARN_ON_ONCE(op & REQ_ATOMIC)) {
-> +			ret = -EINVAL;
-> +			goto out_bio_release_pages;
-> +		}
+EXT4_IOC_SET_TUNE_SB_PARAM can enable casefold on a mounted
+filesystem, but the runtime unicode map (sb->s_encoding) is only
+built by ext4_encoding_init() from the mount path.  With the feature
+bit set and sb->s_encoding left NULL, a lookup in a casefolded
+directory dereferences NULL:
 
-Note that we are still hoping to remove this now-duplicated check:
+  KASAN: null-ptr-deref in utf8nlookup fs/unicode/utf8-norm.c:306
+   ext4_fname_setup_ci_filename fs/ext4/namei.c:1226
+   ext4_lookup fs/ext4/namei.c:1619
 
-https://lore.kernel.org/linux-fsdevel/20261107-blkdev-atomic-bounce-v1-2-f66344262096@columbia.edu/
+Load the encoding after enabling the feature, and refuse to enable
+it when the kernel has no unicode support, like the mount path does.
 
-Thanks,
-John
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
+Reported-by: Guikun Yang <yangguikun19@qq.com>
+Link: https://lore.kernel.org/r/tencent_B079992E4541FB5447D9A4067D6F8D40380A@qq.com
+Cc: stable@vger.kernel.org
+---
+ fs/ext4/ext4.h  |  9 +++++++++
+ fs/ext4/ioctl.c | 11 +++++++++++
+ fs/ext4/super.c |  7 +------
+ 3 files changed, 21 insertions(+), 6 deletions(-)
 
->   	}
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a16..001b95a78cfff 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -3494,6 +3494,15 @@ extern int ext4_convert_meta_bg_test(struct super_block *sb,
+ #endif
+ 
+ /* super.c */
++#if IS_ENABLED(CONFIG_UNICODE)
++int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es);
++#else
++static inline int ext4_encoding_init(struct super_block *sb,
++				      struct ext4_super_block *es)
++{
++	return 0;
++}
++#endif
+ extern struct buffer_head *ext4_sb_bread(struct super_block *sb,
+ 					 sector_t block, blk_opf_t op_flags);
+ extern struct buffer_head *ext4_sb_bread_unmovable(struct super_block *sb,
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712c..f227304d3490c 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1480,6 +1480,8 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
+ 		if (params->set_feature_incompat_mask &
+ 		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
+ 			enabling_casefold = 1;
++			if (!IS_ENABLED(CONFIG_UNICODE))
++				return -EOPNOTSUPP;
+ 			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
+ 				params->encoding = EXT4_ENC_UTF8_12_1;
+ 				params->set_flags |= EXT4_TUNE_FL_ENCODING;
+@@ -1555,6 +1557,15 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
+ 		return ret;
+ 
+ 	ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
++
++	if ((params.set_feature_incompat_mask &
++	     EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
++	    ext4_has_feature_casefold(sb)) {
++		int err = ext4_encoding_init(sb, sbi->s_es);
++
++		if (err && !ret)
++			ret = err;
++	}
+ 	mnt_drop_write_file(filp);
+ 
+ 	if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04b..9cdf610293dfe 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -4737,7 +4737,7 @@ static int ext4_inode_info_init(struct super_block *sb,
+ }
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+-static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
++int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
+ {
+ 	const struct ext4_sb_encodings *encoding_info;
+ 	struct unicode_map *encoding;
+@@ -4777,11 +4777,6 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
+ 
+ 	return 0;
+ }
+-#else
+-static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
+-{
+-	return 0;
+-}
+ #endif
+ 
+ static int ext4_init_metadata_csum(struct super_block *sb, struct ext4_super_block *es)
+-- 
+2.43.0
+
+
 
