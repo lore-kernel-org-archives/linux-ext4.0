@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230742;
-	b=d19IhlSrBPfpnQyBMDtJ25CLZCt0lPRhzx03hnpR1htrxBubL52ZSCOAqfk1kHS5XRDu
-	 f9lvCqb9TgjEaV5ZBWwobFkIanWELiE/w38cBEeDqKa7zdmjLjDE8thq/IflycVeE0h8L
-	 mTniLy4JMqQhXszIdF3MDwWYeE7VudvE9s5ox3dQePkRe+FDWaLk+jkCciQmRbIKl7xmY
-	 2GCjS/QwGAbe8tSxBq+2uvs2LMYq90D53+BezC+7lOzq3P0ZBms2lNNyd06GJafEMVTy7
-	 bsIRRoV4gKIhGLnMTP48pB8pSdk+K7vWSdGFDyf4EmmwA42qGcuKnSpFDzXlOGqbF8Q==
+	t=1796231354;
+	b=h4zGHrJFZyNax8LxpsW/lbMnDAUkvbVwDHz+K8R/DezNze8omcKOV9GrP+TnDO2MbGbW
+	 Hiw+wwGdwf88qTcxvl81UavX7RdR/38e3w7XTPL09VZyzw11rEfTjTqx+SjqknsAf1OBG
+	 9hA7dt0C+4OuyuaJ2mJOpyVRfgOrBEzC6jpMy4I40CNRlDlIeBE0/TwHTRUa9wTfM9nvg
+	 xexcrAC4FS/HZS3ei102Ql6F+quz5gcAIFLUaSswSZ77gdia3hvqIX6TbRdhpNYSiKFy/
+	 sqELIZ/75ntd2VmQdU0ZgNQWMta4NIDTl5S8SHv48v4lk0khDukdcS0RUgTCc7U9vOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230742;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HHWem00G8Gahpb1/Wmkqx8FmClIL7Qz2ORw6Q6L7T+s=;
-	b=lCAqUB8GxShHITEQAAyOalkoXeF/dEl2jygHBXZPBHewkD6ij3wOFcngvwu66z0Pb4+X
-	 qhX0g8z1sunSlxzRjFzfT3VD5puuKR3JiVhN37df3AFBuHP0i58CU/tFFl3ZOfScPZLDM
-	 0pYs2lunqNUqGoLFdBPVP6k0JEa1Fv/IhXmWfrml58Hsj/JbYE4HE68Xx+ut00127ayTV
-	 2DDxUIXVEofRddTC5iUQ72sB4WWkJS3fWruCyb30tEQcU+tsCY8sPoXzTYXhs6XwbS3xN
-	 IgTkjhlwFmNccTEfumbM95uEI4ZsZq5eM2lbkmm3kfvglNnvISv4n7rBC2STynmg6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231354;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WVhvxe+X7t1AcRgOPwyyPS92khG0CgPiuG4u7kjK2OM=;
+	b=4tPMOIIrgy3uRPzTtyMRC0qtDkxsBvIX52Vht/h3jMT9JCPnemyN5dxJ4V/q/MYV39WJ
+	 2lzeieb9ntTyEjkOh3JJxBDspvRqgKOE8pajhqBOamooD3X2Z4C5M745HVOzWftzvqGsJ
+	 ROrYmW+AOjWpkNHOH7vnzT/u9c9KoYWljdWJMeghP6ZF/HUKXRzaPqdAod4J9+3lbTgk9
+	 HU66Kajkcs0lHtLFNreg3ZvrGMm8i2/c0b4tyP+GfQ3397jUsP2FvGKzwzrHgxF4OY1r2
+	 zwK7dTgRAZzpx1w8SZeU8gPlET7r00At1tbAuEZ6mAjuJpldEABupQa2nzAh5k6CW3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaULFp0e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAFp2z8n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932E5606A31A;
-	Wed,  2 Dec 2026 16:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00835606A322;
+	Wed,  2 Dec 2026 17:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaULFp0e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6741F00893;
-	Wed,  2 Dec 2026 16:58:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAFp2z8n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0961F000C1;
+	Wed,  2 Dec 2026 17:09:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230742;
-	bh=HHWem00G8Gahpb1/Wmkqx8FmClIL7Qz2ORw6Q6L7T+s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IaULFp0eaiNLYS2Onf1Y89K5diCPnlmVeY0Pr1uqSHug8/jDLuOKxIRU1D64DWtPp
-	 K63yY+O+UkByRjOdqFufxcEY1VoC1LrnVgSdpAmd3NfeLYa1ueVchqil8eMl6ZIUnP
-	 J8NGW+aJZERXq50Pic6MdX2CtvlDk+JTBveOon7JMS3SI8El/8zVjUX77n0T/HgXXp
-	 sU/+8DwFIKeZESu7xAfdFE8MV5ArcEm1ghF4vN/3cougrUVXnwyTlJDJqkQpY0mcaZ
-	 asIggrfHXRUy9hkxGaS+q8fqc/kUpn2KyUTFegMHpvAWWkAxMV6r2oqiVTsACimsQC
-	 lDCUUC/BXcZvw==
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
-	"linux-ext4" <linux-ext4@vger.kernel.org>,
-	"linux-btrfs" <linux-btrfs@vger.kernel.org>,
-	"linux-f2fs" <linux-f2fs-devel@lists.sourceforge.net>,
-	"Eric Biggers" <ebiggers@kernel.org>,
-	"Christoph Hellwig" <hch@lst.de>,
-	"Carlos Maiolino" <cem@kernel.org>,
-	"fsverity" <fsverity@lists.linux.dev>,
-	"linux-xfs" <linux-xfs@vger.kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v20 22/23] xfs: introduce health state for corrupted fsverity metadata
-Date: Wed,  2 Dec 2026 17:56:52 +0100
-Message-ID: <20261202165653.767961-23-aalbersh@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
+	s=k20260515; t=1796231353;
+	bh=WVhvxe+X7t1AcRgOPwyyPS92khG0CgPiuG4u7kjK2OM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WAFp2z8nzYQGI5sbsbjpEdgNcDf34sloMN1FRzg8g4uDmZSY4p/CIfBxhr0NQYNcd
+	 nHaOxFEUVvIL198ogkI/olQkvQvOZXiXL5i/LktgmDeZ/QMI6k7Ip/WWs2rbEbf0B6
+	 mRK7V3pJdy8He5fLwUWWMT/ZQF+G336iJlSrXRjiqfAD4/U7h1MdyjguYlLh+WJjnT
+	 w4WC31+uTkX49EDuj9GbqbqVQdo78fIllXz+AYuF5Sq5PnJacxGVvF6aqnh4KUhrAt
+	 /tm2nUyqwnHpz0/JO7raSMi2B4MzqurR/iLxLOxD48V8n0i0Oqh1mrlFjwKeuj0P0W
+	 6vab1wqi9ZSvw==
+Message-ID: <sashiko-outbox-246295@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 05/23] iomap: use fsverity_is_building() to check
+ for fsverity IO
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
+ Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
+Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261202165653.767961-6-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
+ <20261202165653.767961-6-aalbersh@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:09:12 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,132 +62,33 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Report corrupted fsverity descriptor through health system.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iomap: missing Fixes trailer for stale wpc->iomap.flags check in
+  writeback
+--
 
-Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
----
- fs/xfs/libxfs/xfs_fs.h     |  1 +
- fs/xfs/libxfs/xfs_health.h |  4 +++-
- fs/xfs/xfs_fsverity.c      | 25 +++++++++++++++++++------
- fs/xfs/xfs_health.c        |  1 +
- 4 files changed, 24 insertions(+), 7 deletions(-)
+commit f4f7538054fc0ce5e97bd1cf5ad27c0075c5ad9c
+Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
-index c80133784419..84d62b7506a9 100644
---- a/fs/xfs/libxfs/xfs_fs.h
-+++ b/fs/xfs/libxfs/xfs_fs.h
-@@ -422,6 +422,7 @@ struct xfs_bulkstat {
- #define XFS_BS_SICK_SYMLINK	(1 << 6)  /* symbolic link remote target */
- #define XFS_BS_SICK_PARENT	(1 << 7)  /* parent pointers */
- #define XFS_BS_SICK_DIRTREE	(1 << 8)  /* directory tree structure */
-+#define XFS_BS_SICK_FSVERITY	(1 << 9)  /* fsverity metadata */
- 
- /*
-  * Project quota id helpers (previously projid was 16bit only
-diff --git a/fs/xfs/libxfs/xfs_health.h b/fs/xfs/libxfs/xfs_health.h
-index 1d45cf5789e8..932b447190da 100644
---- a/fs/xfs/libxfs/xfs_health.h
-+++ b/fs/xfs/libxfs/xfs_health.h
-@@ -104,6 +104,7 @@ struct xfs_rtgroup;
- /* Don't propagate sick status to ag health summary during inactivation */
- #define XFS_SICK_INO_FORGET	(1 << 12)
- #define XFS_SICK_INO_DIRTREE	(1 << 13)  /* directory tree structure */
-+#define XFS_SICK_INO_FSVERITY	(1 << 14)  /* fsverity metadata */
- 
- /* Primary evidence of health problems in a given group. */
- #define XFS_SICK_FS_PRIMARY	(XFS_SICK_FS_COUNTERS | \
-@@ -140,7 +141,8 @@ struct xfs_rtgroup;
- 				 XFS_SICK_INO_XATTR | \
- 				 XFS_SICK_INO_SYMLINK | \
- 				 XFS_SICK_INO_PARENT | \
--				 XFS_SICK_INO_DIRTREE)
-+				 XFS_SICK_INO_DIRTREE | \
-+				 XFS_SICK_INO_FSVERITY)
- 
- #define XFS_SICK_INO_ZAPPED	(XFS_SICK_INO_BMBTD_ZAPPED | \
- 				 XFS_SICK_INO_BMBTA_ZAPPED | \
-diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
-index 1c1cc5a6462b..cc1c42df7ba3 100644
---- a/fs/xfs/xfs_fsverity.c
-+++ b/fs/xfs/xfs_fsverity.c
-@@ -98,8 +98,10 @@ xfs_fsverity_get_descriptor(
- 	if (error)
- 		return error;
- 
--	if (is_empty)
-+	if (is_empty) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ENODATA;
-+	}
- 
- 	/*
- 	 * Make sure we can open large file on a 32-bit kernel
-@@ -110,8 +112,10 @@ xfs_fsverity_get_descriptor(
- 
- 	last_block_offset =
- 		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
--	if (last_block_offset <= xfs_fsverity_metadata_offset(ip))
-+	if (last_block_offset <= xfs_fsverity_metadata_offset(ip)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ENODATA;
-+	}
- 
- 	desc_size_pos = last_block_offset - sizeof(__be32);
- 	error = fsverity_pagecache_read(inode, (char *)&d_desc_size,
-@@ -120,10 +124,15 @@ xfs_fsverity_get_descriptor(
- 		return error;
- 
- 	desc_size = be32_to_cpu(d_desc_size);
--	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE))
-+	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
--	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos))
-+	}
-+
-+	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	if (!buf_size)
- 		return desc_size;
-@@ -132,12 +141,16 @@ xfs_fsverity_get_descriptor(
- 		return -ERANGE;
- 
- 	if (XFS_IS_CORRUPT(mp,
--			desc_size < sizeof(struct fsverity_descriptor)))
-+			desc_size < sizeof(struct fsverity_descriptor))) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	desc_pos = round_down(desc_size_pos - desc_size, blocksize);
--	if (desc_pos < xfs_fsverity_metadata_offset(ip))
-+	if (desc_pos < xfs_fsverity_metadata_offset(ip)) {
-+		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
- 		return -ERANGE;
-+	}
- 
- 	error = fsverity_pagecache_read(inode, buf, desc_size, desc_pos);
- 	if (error)
-diff --git a/fs/xfs/xfs_health.c b/fs/xfs/xfs_health.c
-index 239b843e83d4..be66760fb120 100644
---- a/fs/xfs/xfs_health.c
-+++ b/fs/xfs/xfs_health.c
-@@ -625,6 +625,7 @@ static const struct ioctl_sick_map ino_map[] = {
- 	{ XFS_SICK_INO_DIR_ZAPPED,	XFS_BS_SICK_DIR },
- 	{ XFS_SICK_INO_SYMLINK_ZAPPED,	XFS_BS_SICK_SYMLINK },
- 	{ XFS_SICK_INO_DIRTREE,	XFS_BS_SICK_DIRTREE },
-+	{ XFS_SICK_INO_FSVERITY,	XFS_BS_SICK_FSVERITY },
- };
- 
- /* Fill out bulkstat health info. */
--- 
-2.54.0
+> iomap: use fsverity_is_building() to check for fsverity IO
+>
+> Recently, inode gained new I_VERITY_BUILDING flag. This flag indicates
+> that inode is undergoing fsverity metadata construction. Previously, it
+> was indicated by stale iomap flag on the IO, now we can check the inode
+> instead.
+>
+> Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 
+[Severity: Low]
+This fixes checking unmapped or stale wpc->iomap.flags in
+iomap_writeback_handle_eof() before iomap_writeback_range() maps
+wpc->iomap for the current folio.  Should this include:
+
+  Fixes: 63e242afa466 ("iomap: introduce IOMAP_F_FSVERITY and teach writeba=
+ck to handle fsverity")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165653.7679=
+61-1-aalbersh@kernel.org?part=3D5
