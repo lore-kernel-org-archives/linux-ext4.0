@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230697;
-	b=f1W2CckbKvwL6+WVuy9Ufb2mdN+9Y9+SwqrkalLpcJrXgRimvnuFc7eN1D9/UI3VbHdr
-	 Bsee7+Yr2t/0QeYFfciQEoKsBzf3f34/2xTaBz2butZRM2Vb3TMgR7iz4+ElJfyPa4gNS
-	 5b/o//a/PHxVZ2IOUxnVEVhiFYuRGxTlQ0NMmeJtOo2E4qJT5+X3wSfCaqVmEHuvivDBO
-	 AXQDACmj7DvOpib1XEcL7EYICi6RqMUgqaEuwIREvWyM6ZNlEz1I4OfiAlQFTNxxcwos+
-	 AKArUi9xePGZsK0vbw/rlvJHzILDekUPiBpNJVjYmRbkA6VTnQ2eEwZLFqDdu5MyzmA==
+	t=1796230701;
+	b=phoFmyvTUikswgA5KxuagglEkyYtjMqgnuAUZSZPBBVN/NwHW5v6JaRk5rvqiACod4w2
+	 VMgnvvs2LkKQSiItdxH70Q9OGE/Jaq+vpP9ICGaXpqtnLhUWHclC8Ir6VxmPflPKX77wQ
+	 /1XXEtlMfJdfHErWsh5JHsUn61Xlvp9CQn1oyoOXl7Vvkeol+ID6SWKHaTIzGgyjN9YO1
+	 nc5sFHI2ZS+rfdqiCU7tcZZs9nrGozy7nvMfiHDZ3/OhFlCEJQhSA0FMpIZgDJARD/0tP
+	 YA5Lp3bpBFZ7T0dwXPtGyKsChGGo2JDNvxVkfkB6Im4qgyr8O5f3fcLwcZ+SQMapV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rJCoMTsGEnPSPCv73gqZSzLX62CcaufyHsIYY5LIXKs=;
-	b=X6T4zd9fyIR/uPX52rC+X5rFwva9ccboiuuki7wLuJELKB8UVYbLj5OJU6f5zLTVxlSL
-	 JkEPlb1XKH6BzATqB3OEqQpfz3EN4XAm5wQjiNPDO7yvX7ZT/Jo91Ziz/TKI52pwCykc0
-	 cFVYeo1GvYjoWeRbKUi67i07j1rLsjjFHxzzmZuDijAwUbeK3mgcpIcHBIqAdIIxcBg89
-	 dPsLbo75GaNIB14tP29EQZKA7+9ns7xG46c/odHw0z1KKPFC/ZHRj6AmGnWY7xzGZ3CVu
-	 MihWTBnz4eeA210pVRtEZoxEyNAZmpXIjSGEkCywoqlE4qHqke5ehgNYB4DgSrynpaw==
+	bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=;
+	b=4ByxZmcx4bb3hEAMesVVvFC/7LzR0zgaIwSOmWSdXbypNKnSTtWgGfBu/a/75wvmGZ+l
+	 uaBmJGUI9eNm+fQJqWTXo2DnWDMdmoPWxzMqzypE3UOTSKgqVRgk15scp1FCwih7esY3n
+	 cHxx2usjEnZ+6Yw+7/44ui7hN3raQCrwCtQnalxakZXrMLceyp6TgPHJCiElxW64P71wt
+	 4ydLc1na/eBIiKqSYM59VKpxt1+YTI6N6j8+/Rqg5c0WPY7n7wiM2w1nYYiB+9K+Z937G
+	 IZXUDeq/gMHza911sbDs1yE/OG80AwwgFLYEUUMaAIKdM+DU0XTWrZIO0sBSaUUGAnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GymDITAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+qe9KjQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA73606A33C;
-	Wed,  2 Dec 2026 16:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C91606A327;
+	Wed,  2 Dec 2026 16:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GymDITAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F741F00936;
-	Wed,  2 Dec 2026 16:58:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+qe9KjQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98A61F00919;
+	Wed,  2 Dec 2026 16:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230696;
-	bh=rJCoMTsGEnPSPCv73gqZSzLX62CcaufyHsIYY5LIXKs=;
+	s=k20260515; t=1796230700;
+	bh=tZe6GXOF1ULQdtgGHMHITELvVgRI49n2blmiBLhvtBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GymDITAgImTy9ZZXG44ugi+usXwCocoUXerAMndYR92lELUiFbMQGzTIoIJCFR90P
-	 TzOJOWSN+XzoB9e5PkTLMdZ08WTEQjD1FyALhi6ye6xgWbs14gH61RhHKLFzKi+Fi7
-	 sqK4R520h3WHRWYuuZgS7l7M+Xf/A3tsSw09emJhL6jrZyBb9BuOIQQp3ZZz3LlOgE
-	 1nfptY39xZCC5m7HpIx7HV4Ioti8rY4SY2SUin1aLUmR9r+/lVhtqLC5NGZTq61cIm
-	 ST4eqccRAo7IjO0/qZ+YBFnhp72int/XKClJVr3khv5DjnkuD8x/7KIe613rqudbW+
-	 aKBEZjcNK2hyA==
+	b=P+qe9KjQ7CC7pr0ruR3YeO2okMYZPA11b835P6dKd2grDk7JusZqJJHvu+DcgOHaA
+	 EimrminKuvGH579de0sYS8RCTlUZ9CLZs8ETcF82fi3kewVpG+TNCO0NZ7S0UUOeOC
+	 TYvi0cpL+T96Xd1J4ubGGgpHm59Eavy5STnDiuM56eTnzyZadqTkKikf/JeQSxUu+i
+	 to8LUVOnj2pleEcc4pLCwxttlUhgjfbELWSets2ZGlhG9EOYpjAFBAmw0q4C8RAmc3
+	 d5dcaKu9za7FsiqxhTm2pNn3ylXsvxXSocm7htPd2C1s0tEu+g3PzWiVCwOmKs+Vo4
+	 MYWXRMk2UkBlA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com,
 	"Darrick J. Wong" <djwong@kernel.org>
-Subject: [PATCH v20 10/23] xfs: don't allow to enable DAX on fs-verity sealed inode
-Date: Wed,  2 Dec 2026 17:56:40 +0100
-Message-ID: <20261202165653.767961-11-aalbersh@kernel.org>
+Subject: [PATCH v20 11/23] xfs: disable direct read path for fs-verity files
+Date: Wed,  2 Dec 2026 17:56:41 +0100
+Message-ID: <20261202165653.767961-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202165653.767961-1-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
@@ -70,30 +70,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fs-verity doesn't support DAX. Forbid filesystem to enable DAX on
-inodes which already have fs-verity enabled. The opposite is checked
-when fs-verity is enabled, it won't be enabled if DAX is.
+The direct path is not supported on verity files. Attempts to use direct
+I/O path on such files should fall back to buffered I/O path.
+
+Add a fall back to buffered I/O at two place, in a common fast path and
+latter when lock is acquired. The second check prevents TOCTOU issue
+with reading fsverity_active() status and resetting IOCB_DIRECT flag.
+
+If one thread saw fsverity_active() to be false, and then second thread
+acquired XFS_IOLOCK_EXCL and enabled fsverity. The first thread will go
+through the DIO path.
 
 Signed-off-by: Darrick J. Wong <djwong@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/xfs/xfs_iops.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/xfs/xfs_file.c | 61 +++++++++++++++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 20 deletions(-)
 
-diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index 8c2c06cadf70..bb9c1da6c852 100644
---- a/fs/xfs/xfs_iops.c
-+++ b/fs/xfs/xfs_iops.c
-@@ -1391,6 +1391,8 @@ xfs_inode_should_enable_dax(
- 		return false;
- 	if (!xfs_inode_supports_dax(ip))
- 		return false;
-+	if (ip->i_diflags2 & XFS_DIFLAG2_VERITY)
-+		return false;
- 	if (xfs_has_dax_always(ip->i_mount))
- 		return true;
- 	if (ip->i_diflags2 & XFS_DIFLAG2_DAX)
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index ad1ce4f99ad8..4349e28d4641 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -38,6 +38,7 @@
+ #include <linux/mount.h>
+ #include <linux/filelock.h>
+ #include <linux/bio-integrity.h>
++#include <linux/fsverity.h>
+ 
+ static const struct vm_operations_struct xfs_file_vm_ops;
+ 
+@@ -189,6 +190,25 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
+ 	.bio_set	= &iomap_ioend_bioset,
+ };
+ 
++STATIC ssize_t
++xfs_file_buffered_read(
++	struct kiocb		*iocb,
++	struct iov_iter		*to)
++{
++	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
++	ssize_t			ret;
++
++	trace_xfs_file_buffered_read(iocb, to);
++
++	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
++	if (ret)
++		return ret;
++	ret = generic_file_read_iter(iocb, to);
++	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++
++	return ret;
++}
++
+ STATIC ssize_t
+ xfs_file_dio_read(
+ 	struct kiocb		*iocb,
+@@ -207,6 +227,17 @@ xfs_file_dio_read(
+ 	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+ 	if (ret)
+ 		return ret;
++
++	/*
++	 * Re-check verity status after acquiring lock. This prevents TOCTOU in
++	 * xfs_file_read_iter() while falling back from DIO to buffered I/O as
++	 * now we are holding a lock
++	 */
++	if (fsverity_active(VFS_I(ip))) {
++		xfs_iunlock(ip, XFS_IOLOCK_SHARED);
++		iocb->ki_flags &= ~IOCB_DIRECT;
++		return xfs_file_buffered_read(iocb, to);
++	}
+ 	if (mapping_stable_writes(iocb->ki_filp->f_mapping)) {
+ 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
+ 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
+@@ -226,7 +257,8 @@ xfs_file_dax_read(
+ 	struct kiocb		*iocb,
+ 	struct iov_iter		*to)
+ {
+-	struct xfs_inode	*ip = XFS_I(iocb->ki_filp->f_mapping->host);
++	struct inode		*inode = iocb->ki_filp->f_mapping->host;
++	struct xfs_inode	*ip = XFS_I(inode);
+ 	ssize_t			ret = 0;
+ 
+ 	trace_xfs_file_dax_read(iocb, to);
+@@ -244,25 +276,6 @@ xfs_file_dax_read(
+ 	return ret;
+ }
+ 
+-STATIC ssize_t
+-xfs_file_buffered_read(
+-	struct kiocb		*iocb,
+-	struct iov_iter		*to)
+-{
+-	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
+-	ssize_t			ret;
+-
+-	trace_xfs_file_buffered_read(iocb, to);
+-
+-	ret = xfs_ilock_iocb(iocb, XFS_IOLOCK_SHARED);
+-	if (ret)
+-		return ret;
+-	ret = generic_file_read_iter(iocb, to);
+-	xfs_iunlock(ip, XFS_IOLOCK_SHARED);
+-
+-	return ret;
+-}
+-
+ STATIC ssize_t
+ xfs_file_read_iter(
+ 	struct kiocb		*iocb,
+@@ -277,6 +290,14 @@ xfs_file_read_iter(
+ 	if (xfs_is_shutdown(mp))
+ 		return -EIO;
+ 
++	/*
++	 * In case fs-verity is enabled, we also fallback to the buffered read
++	 * from the direct read path. Therefore, IOCB_DIRECT is set and need to
++	 * be cleared (see generic_file_read_iter())
++	 */
++	if (fsverity_active(inode))
++		iocb->ki_flags &= ~IOCB_DIRECT;
++
+ 	if (IS_DAX(inode))
+ 		ret = xfs_file_dax_read(iocb, to);
+ 	else if (iocb->ki_flags & IOCB_DIRECT)
 -- 
 2.54.0
 
