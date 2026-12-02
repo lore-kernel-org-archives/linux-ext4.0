@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163872;
-	b=arI5jHCXEWnXr13Jv0NraQJ86i73HEm1Q0WK/rTJL4842yfe72teYe2T5La3YA/BqwwL
-	 G+BgIyDdMBr+mCIX0uYCo5r8UX8U4jLD6PA49y3p6DX91oKjcduDFg/ob525zBTyFZXcl
-	 VZJL68tXAH33ug4oZp/5TWARX0QNWkdK9Bxfr7SvZirxEFM5dY8JykrmNhH0hEUctg0D9
-	 BffgTvxHLXccARkzc7sLwoB07qeqoorGMWhO0IaPhoVhTxLz8JGQMwTdRCIvlhOp6ifmS
-	 DUyofBW+JjLirDyA2e6ShZMJZT0CspYWEm36YLRZXFMfkNmhZpnF9lc6XsV3QXQzDNg==
+	t=1796172766;
+	b=NTb89eVh0ZlIseTePVgfqzxNEfKta3qVgenF1EQxgUu4e9Grd0h71egqAUEiNr3wIvO1
+	 Jk9jYO7fo39IA/CQ3QaR/Lb9L7v9o+7mw3rOWradoCBUL15COUtR+RZkEwyARciopMQ/S
+	 sTKUVomY6okY2kvqMUSDuLK8WFehJPBLO5vz68zx5yHQLRP+8NgX5ibVqCbKuXPy4Gru5
+	 MjKIJsy3bjF4kHXybXKW/aR+OeEy1u4ZTEP8OlB4yWuZPO0ec/0XpqYZdWCJ9jbT7NYjJ
+	 s0j2djcPIHcpqePZTJAByUo0CSgDNpb8E3HscY+90bHiAN1A5+hJBTh90T73CHGnXDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163872;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=puJr91iM3e3C0a5Y4stIOtF5aYIDEbN/T9zeIkkdC4A=;
-	b=nEOu5oj5CQRGoxHoIKY14KIuJ84Y651PKxVgtBNdaWvGHVVGEgiu6pDN/ze3bf2l+JLn
-	 wkH2b3LMrSA5SrrhlrBTlX03c37B6l82iLDtrU5+FyVWeGtZkEZaNk+p7Y61igkM21cDR
-	 8+bAEptmPgzBt5efwe/GxLDi+1p1Fvf8fgmP/vPYVwueSu7HikZLj0Iu+xAmJuPusmPlq
-	 rTNyEfd8z1Oh1aRUFj3VpAiOIAJi1ifF58eLKxM9LBLb6XeW5XS1KQZ7dO8R6jak7iFnB
-	 1DBAakvQK9dZYtrR2WgW7O/9mPEq28Kug1ebf1WHPtDTnthyoShC+38/Mf2MqVjf80Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172766;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=e0+8IBnN1IPlA7sxYirWWfwXP7gYQf4ksZAbHdb8rSM=;
+	b=x+wF1ew1xZmNtLpyTm94SnTiIVYgEV6z/2EEUdPviO+FRYAlDjpsmHGm4STJWooVE+um
+	 m3CARdl9yvo3q6tTROV4VZ20w/+Ixp/T02YsW1TYhQCCpDKakWGNCKu+9m8/Cce+YriN8
+	 3fnR6ByMduqcLqRsSqGB41+pxEjlFOXEFnPMK/Q0bGkCfrcJ0CjAbD3zjGMMdi/Qy7ibB
+	 Kt/nzVXqLwqevRp/NWF2M2VncqCi15t/PwfHzLx8yTfPXyzLq9CdQmu5froWcqhHPTG0K
+	 zk1SpAoPKCmQbwSPT10uUCtemWyXFh1gS/g/MkCKtNvKf2WBgNbhJ1BEjVSuO0UPLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiEy56aY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xvHYUkzC;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E057606A325;
-	Tue,  1 Dec 2026 22:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6CB606A31A;
+	Wed,  2 Dec 2026 00:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiEy56aY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBB51F00897;
-	Tue,  1 Dec 2026 22:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163872;
-	bh=puJr91iM3e3C0a5Y4stIOtF5aYIDEbN/T9zeIkkdC4A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iiEy56aYP6s3lQP0BoJ4h5rwvwNw6hnPd7o6bg+wFcku16t77vpWPIXeKkgnulhKk
-	 osDlRzxFRObpmiWwo6iYUvi1Jcp0MmcySMoW3MkV+rSTKqcSud5tEqc4+wCP5ftH1N
-	 5zKf1tqsvFRPXRCvRcLIecsH3oNCIR8quBZ3JlHqZY7qrXF7T4CMJB8Q+zmRp6uIln
-	 8ZyageZdcSw1aI7vOhNPxOLCTiShWX28ly849P5MLNQsjcM2yYEtUab2QSqatJoPLG
-	 Xa04Rsjz0IZ2d2MNlFcxfdhk6Dc6PX17COdS6seby+fBEkrqz1ZPec4keKdlL/IZkJ
-	 IWdcItaoa97SQ==
-Message-ID: <sashiko-outbox-244341@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: keep internal quota inode growth out of fast
- commits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wesley Atwell" <atwellwea@gmail.com>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261201.da276679711b4a31aaa4af05bfcbc1be@gmail.com>
-References: <20261201.da276679711b4a31aaa4af05bfcbc1be@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 22:24:31 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xvHYUkzC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796172755; bh=e0+8IBnN1IPlA7sxYirWWfwXP7gYQf4ksZAbHdb8rSM=;
+	h=From:To:Cc:Subject:Date;
+	b=xvHYUkzCLzTogIG4BI2uj8o8zQ0ymERg1BTQpWHhB/fGA7S+CZtp5rkiNcZBByV4L
+	 z7pP3VXgo59L7zgFoL4kP7LkZUPWBBDS/99AL5tvkrBR8O3LxeGwSdIiie9mCOs7ft
+	 uXZfRE7+M+wbFw2NISnHcG1MHfdQ+n/S2D+WLBD4=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D21118A3; Wed, 02 Dec 2026 08:52:33 +0800
+X-QQ-mid: xmsmtpt1796172753t51vvbyfz
+Message-ID: <tencent_3040B83162C313DDEEB5D2112CF0F2F34D08@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJQepeg5Rz9wmxcnQpbwwx3L3GNOTFJZthj1gDEniHnV0Zfa8VnZ
+	 o6A/L7iKOCdHGP7pBOqFMoOBy+A7NpPEN9ZKVJCYt/XqL8G65eCZlvuY+rKby+NTJd49UBdsNTR1
+	 fuIC8xEVtGSjyg3q/ZT4pdvFHRQQAKPavZuFtx03QsFzKqFC6LXwUjAVY47nkDpEX7Sku4ybt6XZ
+	 8xnXGOHuUvZfP01oL89A58ZiQV3k5WEY9dKJzyYcpdz3PO71PgzyzO8Yyc8jakWEL/EC2v6bH6pj
+	 1z+CXcJhYf/jgTrKS8UK8on7q6t3hRFoX/HlaRO+Va+yy5fvqMvKto8SYFSmIV0l2ldbmtxHGTYw
+	 7GqthZWWB46RCmz9LbopYhNbs+OWo7nYB2n8xMnUcEI+m+Oh8nQi1RjZx/E6kQtUB9JHd4P+WJi/
+	 s90I9KB2gujTUs+uyhA+6KAqTdD8wd/94af6qnFfKHwIT9EoVysJF1UCo7fWYAFtOqjz4wpamy1c
+	 cuPYfV+YWH1rcOQ5Nty3X08+ENDCW7uL8OQJF7thDISEyOISa5C1AZWXZhKVs+6TvFjeh7Y5Gu0Z
+	 E3WvDX0/HCOgng1Ydg15SK3ioJAaOfqzcQzcns3nL4uNoHgrSR72RVbgljweM1VXvDAoJCWHH5g6
+	 retJp8Il8Cuy0OXNw05nsaLQN+45alFVfIKLUttWD4/PQcpa6w9qWRtH7dDpA9RKFEY8gis31vum
+	 bx+uJYyrpO4kN5Sbwc4Niibi2sQ0CafvBfP/+26EWtjXDrWpD/jB72MxJ3Eke0OXNOQ1+DMkPS8p
+	 1AvoBjiIanybSFlqdZuUbvKS1zoH2WNCH+FYU7wgzxe0wCW22hcrnFO10D5kzZFFXvJ3CC9duqMU
+	 18oQF8PGBHkysPTD+dHmaLCVrPSom3sdyGrQtN5RkVWMD3Mmuw4EAj4330O6b9qgvUahQQnX3yEN
+	 9ZFfb9mEFAjF4oqeRZJ2sznmt31atZzqHqK/NpZNutJ6T5IHKcKwoMm5TH1e+B/YtpwQY+29UuKu
+	 qUyDnyti2xUqPz1LizAzg08vQt8OZ5YSsPNqLlTzmq3oVnFlGhIha1nmO0GDLwCy/eQefM4g==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH v2] ext4: fix NULL s_encoding after runtime tune_sb enables casefold
+Date: Wed,  2 Dec 2026 08:52:32 +0800
+X-OQ-MSGID: <20261202005232.2461785-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,264 +79,234 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ext4: internal quota inode queued on s_fc_q when fallback
-  clears ineligible flag
-- [Medium] ext4: premature return in ext4_fc_commit() when fallback
-  clears ineligible flag
-- [Low] ext4: missing EXT4_FC_REASON_QUOTA_INODE in ext4_fc_stats
-  tracepoint TP_printk
-- [Low] ext4: duplicate ext4_fc_mark_ineligible() call on
-  block-allocating quota writes
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] ext4: stale FC_Q_STAGING entries survive full commit in
-  ext4_fc_cleanup() [1]
---
+When EXT4_IOC_SET_TUNE_SB_PARAM is used at runtime to enable the
+CASEFOLD incompat feature, ext4_validate_tune_sb_params() auto-sets
+encoding parameters (defaulting to UTF8_12_1), and ext4_sb_setparams()
+updates the on-disk superblock and the in-memory sbi->s_es copy.
+However, ext4_ioctl_set_tune_sb() never calls ext4_encoding_init()
+to actually load sb->s_encoding.
 
-commit dcaa353a248a8dfde49d12865c6eaba385032da3
-Author: Wesley Atwell <atwellwea@gmail.com>
+This leaves sb->s_encoding as NULL while ext4_has_feature_casefold()
+returns true. A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
+a directory succeeds (the tune_sb validation passes), and any lookup
+in that directory calls ext4_match() or ext4_fname_setup_ci_filename()
+which invoke utf8_casefold() or generic_ci_match() with a NULL um
+pointer.
 
-ext4: keep internal quota inode growth out of fast commits
+Reproducer trace from syzbot:
+  mount(ext4) → EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) →
+  mkdir → FS_IOC_SETFLAGS(FS_CASEFOLD_FL) → open triggers lookup →
+  utf8_casefold(NULL, ...) → utf8nlookup+0x39 NULL ptr deref → GPF
 
-This commit marks the filesystem fast-commit ineligible when an internal
-quota inode maps blocks or grows in size, and rechecks ineligibility in
-ext4_fc_perform_commit() and ext4_fc_commit().
+The v1 fix called ext4_encoding_init() after tune_sb and added
+defensive NULL checks in ext4_fname_setup_ci_filename() and
+ext4fs_dirhash(). Sashiko AI review found five additional issues;
+this v2 addresses them all:
 
-Link: https://lore.kernel.org/all/20261201013742.1562967-1-maxing.lan@byted=
-ance.com/
+1. ext4_match() was missed in v1 — it calls generic_ci_match() which
+   dereferences sb->s_encoding directly. Add a NULL guard there and
+   use READ_ONCE() on the s_encoding reads in ext4_match() and
+   ext4_fname_setup_ci_filename().
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..0c072cf800a4e 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -1414,13 +1414,20 @@ static int ext4_fc_perform_commit(journal_t *jour=
-nal, tid_t commit_tid)
->  	 * doing logical-to-physical mapping.
->  	 */
->  	alloc_ctx =3D ext4_fc_lock(sb);
-> +	/* A drained handle may have made this transaction ineligible. */
-> +	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock_fc;
-> +	}
->  	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
->  		ext4_set_inode_state(&iter->vfs_inode,
->  				     EXT4_STATE_FC_COMMITTING);
->  	}
+2. ext4_encoding_init() was called after mnt_drop_write_file(),
+   leaving a window where sb feature flags said casefold but
+   sb->s_encoding was still NULL. Move the call before the drop.
 
-[Severity: High]
-This problem wasn't introduced by this patch, but can ext4_fc_cleanup()
-promote stale entries [1] from FC_Q_STAGING into FC_Q_MAIN when an
-active handle in the committing transaction tracks updates after
-JBD2_FULL_COMMIT_ONGOING is set?
+3. The s_encoding/s_encoding_flags assignments in
+   ext4_encoding_init() were not ordered, so a concurrent reader
+   could see a mismatched pair. Use WRITE_ONCE() with flags
+   published first to guarantee either-both-old or both-new.
 
-CPU0 (transaction T)              CPU1 (kjournald2, transaction T)
-ext4_unlink()
-  ext4_journal_start()
-                                  jbd2_journal_commit_transaction()
-                                    j_flags |=3D JBD2_FULL_COMMIT_ONGOING
-  ext4_fc_track_unlink()
-    __track_dentry_update()
-      list_add_tail(...,
-        &s_fc_dentry_q[FC_Q_STAGING])
-  ext4_journal_stop()
-                                    jbd2_journal_wait_updates()
-                                    ...
-                                    ext4_fc_cleanup(journal, 1, T)
-                                      /* drains FC_Q_MAIN only */
-                                      list_splice_init(
-                                        &s_fc_dentry_q[FC_Q_STAGING],
-                                        &s_fc_dentry_q[FC_Q_MAIN])
-                                        <-- stale T entry in FC_Q_MAIN
+4. ext4fs_dirhash() read s_encoding twice without READ_ONCE.
+   Consolidate into a single READ_ONCE() + use the local variable.
 
-__track_dentry_update() and ext4_fc_track_template() queue updates onto
-FC_Q_STAGING while JBD2_FULL_COMMIT_ONGOING is set.  Because
-jbd2_journal_commit_transaction() sets that flag before calling
-jbd2_journal_wait_updates(), in-flight handles in transaction T land on
-FC_Q_STAGING.
+5. Missing Fixes trailer for the commit that introduced tune_sb.
 
-At the end of full commit T, ext4_fc_cleanup() only drains FC_Q_MAIN and
-splices FC_Q_STAGING into FC_Q_MAIN for transaction T+1.  A fast commit in
-T+1 then logs those already-committed updates, so crash recovery replays
-them after full commit T and corrupts directory state.
+Also call generic_set_sb_d_ops() after encoding_init so that newly
+created dentries get case-insensitive VFS dcache lookups. Existing
+dentries keep their original d_op (a pre-existing limitation of
+runtime casefold enablement).
 
-> +out_unlock_fc:
->  	ext4_fc_unlock(sb, alloc_ctx);
-> =20
-> -	ret =3D ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
-> +	if (!ret)
-> +		ret =3D ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
->  				      &snap_inodes, &snap_ranges, &snap_err);
->  	jbd2_journal_unlock_updates(journal);
->  	locked_ns =3D ktime_to_ns(ktime_sub(ktime_get(), lock_start));
-> @@ -1604,6 +1611,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commi=
-t_tid)
->  restart_fc:
->  	ret =3D jbd2_fc_begin_commit(journal, commit_tid);
->  	if (ret =3D=3D -EALREADY) {
-> +		/* An ongoing commit may not cover this ineligible transaction. */
-> +		if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE) &&
-> +		    !jbd2_transaction_committed(journal, commit_tid)) {
-> +			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE, 0, 0,
-> +					commit_tid);
-> +			return jbd2_complete_transaction(journal, commit_tid);
-> +		}
+The ext4_encoding_init() stub was previously defined as static inline in
+super.c for CONFIG_UNICODE=n. Move the stub declaration into ext4.h so it
+is available to callers in other translation units.
 
-[Severity: Medium]
-Can a waiter returning -EALREADY from jbd2_fc_begin_commit() miss
-EXT4_MF_FC_INELIGIBLE and return 0 before the fallback full commit of
-commit_tid finishes?
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ fs/ext4/ext4.h  |  6 ++++++
+ fs/ext4/hash.c  |  3 ++-
+ fs/ext4/ioctl.c | 27 +++++++++++++++++++++++++++
+ fs/ext4/namei.c |  6 +++++-
+ fs/ext4/super.c | 18 +++++++++---------
+ 5 files changed, 49 insertions(+), 11 deletions(-)
 
-CPU0                          CPU1                          CPU2
-/* fast commit on T,
- * s_fc_subtid =3D=3D N,
- * past unlock_updates */
-                              ext4_fc_mark_ineligible()
-                              ext4_fc_commit(T)
-                                subtid =3D N
-                                jbd2_fc_begin_commit(T)
-                                  /* sleeps on j_fc_wait */
-atomic_inc(&s_fc_subtid)
-jbd2_fc_end_commit()
-  wake_up(&j_fc_wait)
-                                                            ext4_fc_commit(=
-T)
-                                                              jbd2_fc_begin=
-_commit(T)
-                                                              jbd2_fc_end_c=
-ommit_fallback()
-                                                                ext4_fc_cle=
-anup(0, T)
-                                                                  clear EXT=
-4_MF_FC_INELIGIBLE
-                                                                wake_up(&j_=
-fc_wait)
-                                /* wakes, returns -EALREADY */
-                                test EXT4_MF_FC_INELIGIBLE
-                                  -> false
-                                s_fc_subtid <=3D subtid
-                                  -> false (N + 1 <=3D N)
-                                return 0  <-- T not yet committed
-                                                                jbd2_comple=
-te_transaction(T)
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a16..1425ad717442b 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -2958,6 +2958,7 @@ extern unsigned ext4_free_clusters_after_init(struct super_block *sb,
+ ext4_fsblk_t ext4_inode_to_goal_block(struct inode *);
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
++extern int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es);
+ extern int ext4_fname_setup_ci_filename(struct inode *dir,
+ 					const struct qstr *iname,
+ 					struct ext4_filename *fname);
+@@ -2968,6 +2969,11 @@ static inline void ext4_fname_free_ci_filename(struct ext4_filename *fname)
+ 	fname->cf_name.name = NULL;
+ }
+ #else
++static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
++{
++	return 0;
++}
++
+ static inline int ext4_fname_setup_ci_filename(struct inode *dir,
+ 					       const struct qstr *iname,
+ 					       struct ext4_filename *fname)
+diff --git a/fs/ext4/hash.c b/fs/ext4/hash.c
+index 978bd92da0ad3..59c40b313d267 100644
+--- a/fs/ext4/hash.c
++++ b/fs/ext4/hash.c
+@@ -315,12 +315,13 @@ int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
+ 		   struct dx_hash_info *hinfo)
+ {
+ #if IS_ENABLED(CONFIG_UNICODE)
+-	const struct unicode_map *um = dir->i_sb->s_encoding;
++	const struct unicode_map *um = READ_ONCE(dir->i_sb->s_encoding);
+ 	int r, dlen;
+ 	unsigned char *buff;
+ 	struct qstr qstr = {.name = name, .len = len };
+ 
+ 	if (len && IS_CASEFOLDED(dir) &&
++	   um &&
+ 	   (!IS_ENCRYPTED(dir) || fscrypt_has_encryption_key(dir))) {
+ 		buff = kzalloc(PATH_MAX, GFP_KERNEL);
+ 		if (!buff)
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712c..b661a6bea2ff1 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1555,6 +1555,33 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
+ 		return ret;
+ 
+ 	ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
++
++	if (ret == 0) {
++		int enc_ret;
++
++		/*
++		 * Call ext4_encoding_init() before mnt_drop_write_file()
++		 * so that the in-memory s_encoding is established while
++		 * we still hold the write barrier.  This prevents the
++		 * window where ext4_has_feature_casefold() returns true
++		 * but sb->s_encoding is still NULL.
++		 */
++		enc_ret = ext4_encoding_init(sb, sbi->s_es);
++		if (enc_ret < 0)
++			ext4_msg(sb, KERN_WARNING,
++				 "runtime tune_sb: encoding_init failed (%d)",
++				 enc_ret);
++
++		/*
++		 * After runtime casefold enablement, switch the default
++		 * dentry operations so that newly created dentries
++		 * perform case-insensitive VFS dcache lookups.
++		 */
++		if (IS_ENABLED(CONFIG_UNICODE) &&
++		    ext4_has_feature_casefold(sb))
++			generic_set_sb_d_ops(sb);
++	}
++
+ 	mnt_drop_write_file(filp);
+ 
+ 	if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f4..0daa6a4bba30d 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1211,9 +1211,12 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
+ 	struct qstr *cf_name = &name->cf_name;
+ 	unsigned char *buf;
+ 	struct dx_hash_info *hinfo = &name->hinfo;
++	const struct unicode_map *um;
+ 	int len;
+ 
++	um = READ_ONCE(dir->i_sb->s_encoding);
+ 	if (!IS_CASEFOLDED(dir) ||
++	    !um ||
+ 	    (IS_ENCRYPTED(dir) && !fscrypt_has_encryption_key(dir))) {
+ 		cf_name->name = NULL;
+ 		return 0;
+@@ -1223,7 +1226,7 @@ int ext4_fname_setup_ci_filename(struct inode *dir, const struct qstr *iname,
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+-	len = utf8_casefold(dir->i_sb->s_encoding, iname, buf, EXT4_NAME_LEN);
++	len = utf8_casefold(um, iname, buf, EXT4_NAME_LEN);
+ 	if (len <= 0) {
+ 		kfree(buf);
+ 		buf = NULL;
+@@ -1266,6 +1269,7 @@ static bool ext4_match(struct inode *parent,
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+ 	if (IS_CASEFOLDED(parent) &&
++	    READ_ONCE(parent->i_sb->s_encoding) &&
+ 	    (!IS_ENCRYPTED(parent) || fscrypt_has_encryption_key(parent))) {
+ 		/*
+ 		 * Just checking IS_ENCRYPTED(parent) below is not
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04b..8e466a7c14e5b 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -4737,13 +4737,14 @@ static int ext4_inode_info_init(struct super_block *sb,
+ }
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+-static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
++int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
+ {
+ 	const struct ext4_sb_encodings *encoding_info;
+ 	struct unicode_map *encoding;
+ 	__u16 encoding_flags = le16_to_cpu(es->s_encoding_flags);
+ 
+-	if (!ext4_has_feature_casefold(sb) || sb->s_encoding)
++	if (!ext4_has_feature_casefold(sb) ||
++	    READ_ONCE(sb->s_encoding))
+ 		return 0;
+ 
+ 	encoding_info = ext4_sb_read_encoding(es);
+@@ -4772,16 +4773,15 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
+ 		unicode_rev(encoding_info->version),
+ 		encoding_flags);
+ 
+-	sb->s_encoding = encoding;
+-	sb->s_encoding_flags = encoding_flags;
++	/*
++	 * Publish s_encoding_flags before s_encoding so that concurrent
++	 * readers either see both old values or both new values.
++	 */
++	WRITE_ONCE(sb->s_encoding_flags, encoding_flags);
++	WRITE_ONCE(sb->s_encoding, encoding);
+ 
+ 	return 0;
+ }
+-#else
+-static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
+-{
+-	return 0;
+-}
+ #endif
+ 
+ static int ext4_init_metadata_csum(struct super_block *sb, struct ext4_super_block *es)
+-- 
+2.43.0
 
-Inside jbd2_fc_end_commit_fallback() -> __jbd2_fc_end_commit(),
-ext4_fc_cleanup(journal, 0, tid) clears EXT4_MF_FC_INELIGIBLE before
-jbd2_complete_transaction(journal, tid) runs.  If CPU0's earlier fast
-commit already incremented s_fc_subtid without covering CPU1's post-snapshot
-ineligible update, CPU1 sees neither EXT4_MF_FC_INELIGIBLE nor
-s_fc_subtid <=3D subtid and returns to ext4_sync_file() while commit_tid is
-still uncommitted.
-
-[ ... ]
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..eec8cf33a4e73 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -929,6 +929,11 @@ int ext4_map_blocks(handle_t *handle, struct inode *=
-inode,
->  		internal_handle =3D true;
->  	}
-> =20
-> +	/* Internal quota inode mappings cannot be replayed by fast commit. */
-> +	if (ext4_is_quota_file(inode) &&
-> +	    is_special_ino(inode->i_sb, inode->i_ino))
-> +		ext4_fc_mark_ineligible(inode->i_sb,
-> +					EXT4_FC_REASON_QUOTA_INODE, handle);
->  	ext4_fc_track_inode(handle, inode);
-
-[Severity: Medium]
-Can the internal quota inode still be queued onto s_fc_q[FC_Q_STAGING] if a
-concurrent fast commit falls back before ext4_fc_track_inode() or
-ext4_fc_track_range() runs?
-
-CPU0 (transaction T)                  CPU1 (transaction T)
-ext4_map_blocks(quota_inode)
-  ext4_fc_mark_ineligible(..., T)
-                                      ext4_fc_commit(T)
-                                        /* sees EXT4_MF_FC_INELIGIBLE */
-                                        jbd2_fc_end_commit_fallback()
-                                          ext4_fc_cleanup(journal, 0, T)
-                                            clear EXT4_MF_FC_INELIGIBLE
-                                          j_flags |=3D JBD2_FULL_COMMIT_ONG=
-OING
-  ext4_fc_track_inode(quota_inode)
-    /* ext4_fc_eligible() is true */
-    list_add_tail(...,
-      &s_fc_q[FC_Q_STAGING])
-                                          jbd2_complete_transaction(T)
-                                            ...
-                                            ext4_fc_cleanup(journal, 1, T)
-                                              list_splice_init(
-                                                &s_fc_q[FC_Q_STAGING],
-                                                &s_fc_q[FC_Q_MAIN])
-                                              <-- quota_inode on FC_Q_MAIN
-
-Both ext4_map_blocks() and ext4_quota_write() (via ext4_mark_inode_dirty())
-still call ext4_fc_track_inode() on the internal quota inode after marking
-the filesystem ineligible, relying on EXT4_MF_FC_INELIGIBLE to make
-ext4_fc_eligible() return false.  However, jbd2_fc_end_commit_fallback()
-runs ext4_fc_cleanup(journal, 0, tid) before jbd2_complete_transaction()
-waits for open handles on tid to drain, and ext4_fc_cleanup() clears
-EXT4_MF_FC_INELIGIBLE even when full =3D=3D 0.  Once spliced onto FC_Q_MAIN,
-the special quota inode is written out by the next fast commit and causes
-mount recovery to fail in ext4_fc_replay_inode().
-
-Should ext4_fc_track_inode() and ext4_fc_track_range() ignore special quota
-inodes directly (or should ext4_fc_cleanup() only clear
-EXT4_MF_FC_INELIGIBLE when full is set)?
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..76d617e023d2c 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -7539,6 +7539,10 @@ static ssize_t ext4_quota_write(struct super_block=
- *sb, int type,
->  			(unsigned long long)off, (unsigned long long)len);
->  		return -EIO;
->  	}
-> +	/* Size can grow even when the quota inode's last block is mapped. */
-> +	if (inode->i_size < off + len && ext4_is_quota_file(inode) &&
-> +	    is_special_ino(sb, inode->i_ino))
-> +		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA_INODE, handle);
-> =20
->  	do {
->  		bh =3D ext4_bread(handle, inode, blk,
-
-[Severity: Low]
-When a write to an internal quota file grows i_size and allocates a new
-block via ext4_bread(..., EXT4_GET_BLOCKS_CREATE), doesn't this call
-ext4_fc_mark_ineligible() twice for the same write=E2=80=94once here and ag=
-ain in
-ext4_map_blocks()=E2=80=94taking s_fc_lock twice and double-counting
-fc_ineligible_reason_count[EXT4_FC_REASON_QUOTA_INODE]?
-
-> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> index 92048da9dae43..f73288d0d6ffe 100644
-> --- a/include/trace/events/ext4.h
-> +++ b/include/trace/events/ext4.h
-
-[ ... ]
-
-> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
->  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
->  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
->  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
-> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
-> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
-> +		{ EXT4_FC_REASON_QUOTA_INODE, "QUOTA_INODE"})
-
-[Severity: Low]
-show_fc_reason() is only used by FC_REASON_NAME_STAT() in
-TRACE_EVENT(ext4_fc_stats).  Should TP_printk in TRACE_EVENT(ext4_fc_stats)
-also be updated to print FC_REASON_NAME_STAT(EXT4_FC_REASON_QUOTA_INODE)?
-
-[1] https://sashiko.dev/#/bug/linux-1abe6f8d-3af8-47e4-9040-53c37377486a
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201.da27667971=
-1b4a31aaa4af05bfcbc1be@gmail.com?part=3D1
