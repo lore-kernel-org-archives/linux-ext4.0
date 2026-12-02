@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206568;
-	b=i549Ngyock7CImHnCl8Q+aoMiTv/6GhvC3u++MBet28xCcFwx1PzJY+DTL1nuQpkSpp6
-	 d6k9nPsMS46mrjdQb2kVNFXNB2rK4ZlsCh7kMob0lX1m1NmzHEY0WPH00QbY6dDKRSMyG
-	 /6TTNgYaqnuZ03f3hzmLxrsgx7Rzy3t7URgeIfPpG2ROKGa160Hm7RQZhgBJoDVEz4d97
-	 hMxsQT3P46UCrUPLXCDLmpI/INRRYZI0ruJYpAYi3ecyCpk3CkLao139Ggh04dnMpVOCd
-	 3p4p5gwoLpj3UKzeHgZGYdIzEFDwhPztDNGnWjDhvOY3L8kUtcKJQgNQcJZcOcYWijw==
+	t=1796209391;
+	b=qfryG/Fwut6vLWVA+A1uGE4GVID89xB1fcyOGJjCrFnkV6vZmPjdDRO8UvhOyGUbmoHd
+	 4pWp6TIWVt4Wp0a3Hztcy8JOIT223p8duytwHpH6eozUi6tlNL/NYI8CdDB+PYXh8atYe
+	 SzFAqULXx/Gv3yNIKF6O5xCNIkfkCyaW6pQXBoANNDZuyFDSgtpBUDYZjOR+ZpmsJKFtk
+	 HLBcdgfiZ+xLE5BDQ86qKDHOQlcb+5CmIRQcfmj6AKRbb8TYjm4lwL2DviohY2QpMlspy
+	 70LK/nJ1XVwLIJqlyFJmvBCNCjijk0tFG+uBpuRiXFfcq+p6CoSRve2UBIVoMeyUCVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206568;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UVzGg/4ZRMVytLT+Lg5NeHCw7KPjrS7J4gyfX0dN7y8=;
-	b=hsx7Dv9UwB4UC/hYB3cSG+Hozqh++KWgSkNMORbfxLbTBKWmvS9jCQzPb8LJ0lE899rS
-	 slxSW4B/G9dRblV39uelHSNpJ/+hDjo05XMQhxW1xoJ9iYVFEykEh29ucDpapoRwsbr94
-	 AVXRz+PBk7jqE72hcSPHIl7i7o0B/OwanPiH3xovgvkTJK/FBrKRXkTiOoCDdikrZpPGA
-	 mZgrA/z9Vv9ZlvbwPA9VFhh2tHXsHvpjSyBg0H380MbL/6/Js8EAC8XXjW5I+vX7h2tjB
-	 4fKyTkkLmJ8qjAxM49hBWAoVrifBPOw7khYCBd4l+L3gyiuTgFlEj9QqMmyS0GVOVUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209391;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=wr84VbQPiKic4p59nYIMq5NSuJL3GZxC8BwArFAF+AE=;
+	b=i9qbR854VbpTQcKwE7saC8whjDhRCoq0XSxDregbuHuK9+kp4P4yy9wR6+s7f8I8c+TS
+	 KaK24Ki10F66qPtQ2LraIpXuTaTHBIi8DDCerI4w770S2kkw5UrTlQWUwzDgrGfyy/MZ8
+	 R8366QKnNVorfgq4VaelpfHAu5IEZyV0EeFCT5+1RVEwCdioP/NuE6g6ldcg55Mw2CL3o
+	 GqWNjvI3jdONiWfjz9CBTdME8RxyfSUG8pUgTwn4dGgpFJ95WYk+5E+jNfvwwuavkOy0Y
+	 KJubFy3VJMAp4ZAz+2tgbnzy5iJQbSkc+DQyJNK8Tx81JI/YUt4vQiLhuXailH+wZog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNPurrgq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC632606A329
-	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 10:16:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNPurrgq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC771F0089B;
-	Wed,  2 Dec 2026 10:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796206568;
-	bh=UVzGg/4ZRMVytLT+Lg5NeHCw7KPjrS7J4gyfX0dN7y8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QNPurrgqsRgiOsSdb/08yLYOitvbQkircbILfo0eMEfaWp3pzi31/QdJ46VT2I29U
-	 Tf7eZ33PWJfICne5mKtVYyKEkuuAoo6GDGg6HkVO9/XRRh8ZcgtepBcivgonZ3vAw7
-	 rpivFS8igv/oj299hAQNweIjsyPjDjCSTW4pdqyLpSgwaLN0XEgEpmIPkObbVVqeX4
-	 +DakZfynILCJoEw/8HwBr31RfCa/ZWOpfsAC8GZvbQ4O9DFTjogv61DSIBZgMAT6qE
-	 cG3xk39Ink7CYXcqzhgiSN2Vu+AW37VKGdnJEQ4YDrXlbWtFEL1+lC0o/+leUxV0Ip
-	 Xo8HF5p0eP/mA==
-Message-ID: <sashiko-outbox-245412@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: load the casefold encoding when it is enabled
- online
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 10:16:07 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28837606A335;
+	Wed,  2 Dec 2026 11:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28837606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jfZbs4xhKz1rqvs;
+	Wed,  2 Dec 2026 19:02:49 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 78CF7405EC;
+	Wed,  2 Dec 2026 19:03:05 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZvXn+g9rObGdGg--.28744S3;
+	Wed, 02 Dec 2026 19:03:05 +0800 (CST)
+Message-ID: <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
+Date: Wed, 2 Dec 2026 19:03:03 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,168 +50,260 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 05/13] ext4: add support to track convert pending
+ ranges in ext4_map_blocks()
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:gCh0CgAnZvXn+g9rObGdGg--.28744S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxKr4UWF1DtF47XF1fuF47XFb_yoW3Jr4UpF
+	WvyF1ruF4jgw45urWxCF4jvF1Sgw1rKFWDCa1xWrW5u342yr1SyF1FyF1fCFW3trWfZw4Y
+	qFW5G348Cws3G37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUyGb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x
+	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAK
+	I48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
+	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xII
+	jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw2
+	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
+	67AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1veHDUUUUU==
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] ext4: missing Signed-off-by trailer in commit message
-- [High] ext4: ext4_ioctl_set_tune_sb() misses generic_ci_dentry_ops on
-  casefold enable
-- [Medium] ext4: ext4_ioctl_set_tune_sb() enables casefold before
-  ext4_encoding_init()
-- [Medium] ext4: concurrent ext4_encoding_init() calls leak unicode_map
-  and module ref
-- [Medium] ext4: test_validate_tune_sb_params() fails when
-  CONFIG_UNICODE is disabled
---
-
-commit 091d1e5fe40a962324e509a8c40b8bbc5b4f7c7d
-Author: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-
-> ext4: load the casefold encoding when it is enabled online
->
-> EXT4_IOC_SET_TUNE_SB_PARAM can enable casefold on a mounted
-> filesystem, but the runtime unicode map (sb->s_encoding) is only
-> built by ext4_encoding_init() from the mount path.  With the feature
-> bit set and sb->s_encoding left NULL, a lookup in a casefolded
-> directory dereferences NULL:
->
->   KASAN: null-ptr-deref in utf8nlookup fs/unicode/utf8-norm.c:306
->    ext4_fname_setup_ci_filename fs/ext4/namei.c:1226
->    ext4_lookup fs/ext4/namei.c:1619
->
-> Load the encoding after enabling the feature, and refuse to enable
-> it when the kernel has no unicode support, like the mount path does.
->
-> Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock=
- parameters")
-> Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D68178aa1e39c8606392e
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Link: https://lore.kernel.org/r/tencent_B079992E4541FB5447D9A4067D6F8D403=
-80A@qq.com
-> Cc: stable@vger.kernel.org
-
-[Severity: High]
-The commit message is missing a Signed-off-by: trailer.
-
-> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-> index 83630cd40712c..f227304d3490c 100644
-> --- a/fs/ext4/ioctl.c
-> +++ b/fs/ext4/ioctl.c
-> @@ -1480,6 +1480,8 @@ static int ext4_validate_tune_sb_params(struct supe=
-r_block *sb,
->  		if (params->set_feature_incompat_mask &
->  		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
->  			enabling_casefold =3D 1;
-> +			if (!IS_ENABLED(CONFIG_UNICODE))
-> +				return -EOPNOTSUPP;
->  			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
->  				params->encoding =3D EXT4_ENC_UTF8_12_1;
->  				params->set_flags |=3D EXT4_TUNE_FL_ENCODING;
-
-[Severity: Medium]
-Does this break test_validate_tune_sb_params() when CONFIG_UNICODE is
-disabled?
-
-CONFIG_EXT4_KUNIT_TESTS does not depend on CONFIG_UNICODE, and
-test_validate_tune_sb_params() in fs/ext4/ioctl-test.c unconditionally
-expects 0 when enabling EXT4_FEATURE_INCOMPAT_CASEFOLD:
-
-fs/ext4/ioctl-test.c:test_validate_tune_sb_params() {
-    ...
-	memset(&params, 0, sizeof(params));
-	params.set_flags =3D EXT4_TUNE_FL_EDIT_FEATURES;
-	params.set_feature_incompat_mask =3D EXT4_FEATURE_INCOMPAT_CASEFOLD;
-	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
-			0);
-	KUNIT_EXPECT_EQ(test, params.encoding, EXT4_ENC_UTF8_12_1);
-	KUNIT_EXPECT_EQ(test, params.encoding_flags, 0);
-    ...
-}
-
-Also, EXT4_TUNE_SET_INCOMPAT_SUPP still includes
-EXT4_FEATURE_INCOMPAT_CASEFOLD unconditionally, so
-ext4_ioctl_get_tune_sb() continues to advertise casefold as supported when
-!IS_ENABLED(CONFIG_UNICODE).
-
-> @@ -1555,6 +1557,15 @@ static int ext4_ioctl_set_tune_sb(struct file *fil=
-p,
->  		return ret;
-> =20
->  	ret =3D ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
+On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> Introduce a new get block flag to indicate that the caller is about to
+> issue IO over unwritten ranges and hence wants them to be marked as
+> convert pending. This allows upcoming changes to query such ranges before
+> trying to zero them out in endio.
+> 
+> We need to be careful to always add the CONVERT_PENDING extent status entry
+> under i_data_sem because the upcoming changes will use that sem to
+> serialize with the endio zeroout path.
+> 
+> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> ---
+>  fs/ext4/ext4.h              |  9 ++++++++-
+>  fs/ext4/inode.c             | 23 +++++++++++++++++++++--
+>  include/trace/events/ext4.h |  1 +
+>  3 files changed, 30 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+> index 646c017dda1c..8cce99d68978 100644
+> --- a/fs/ext4/ext4.h
+> +++ b/fs/ext4/ext4.h
+> @@ -748,6 +748,12 @@ struct ext4_new_flex_group_data {
+>   */
+>  #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
+>  
+> +/*
+> + * This range will get converted from unwritten to written soon due to endio
+> + * conversion.
+> + */
+> +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
 > +
-> +	if ((params.set_feature_incompat_mask &
-> +	     EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
-> +	    ext4_has_feature_casefold(sb)) {
-> +		int err =3D ext4_encoding_init(sb, sbi->s_es);
+>  /*
+>   * The bit position of these flags must not overlap with any of the
+>   * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
+> @@ -766,7 +772,8 @@ struct ext4_new_flex_group_data {
+>   */
+>  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
+>  				 EXT4_EX_NOFAIL |\
+> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
+> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
+> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
+>  
+>  /*
+>   * Flags used by ext4_free_blocks
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index f7fc5fb7e819..3e4c0e1396ab 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -750,6 +750,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+>  
+>  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
+>  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
+> +	if (status == EXTENT_STATUS_UNWRITTEN &&
+> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
+> +		status = EXTENT_STATUS_CONVERT_PENDING;
+>  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
+>  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
+>  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
+> @@ -911,8 +914,17 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  	}
+>  
+>  	/* If it is only a block(s) look up */
+> -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
+> +	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0) {
+> +		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+> +		    flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+> +		    !ext4_map_mark_convert_pending(inode, map)) {
+> +			map->m_flags = 0;
+> +			map->m_len = orig_mlen;
+> +			goto create_retry;
+> +		}
 > +
-> +		if (err && !ret)
-> +			ret =3D err;
+>  		return retval;
 > +	}
->  	mnt_drop_write_file(filp);
+>  
+>  	/*
+>  	 * Returns if the blocks have already allocated
+> @@ -934,8 +946,15 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
+>  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+>  			ret = check_block_validity(inode, map);
+> -			if (!ret)
+> +			if (!ret) {
+> +				if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+> +				    !ext4_map_mark_convert_pending(inode, map)) {
+> +					map->m_flags = 0;
+> +					map->m_len = orig_mlen;
+> +					goto create_retry;
+> +				}
+>  				map->m_flags |= EXT4_MAP_MAPPED;
+> +			}
+>  			goto out;
+>  		}
+>  	} else if (retval == 0) {
 
-[Severity: High]
-Does enabling casefold online leave the VFS dcache without
-generic_ci_dentry_ops?
+Hi Ojaswin,
 
-On the mount path in __ext4_fill_super(), ext4_encoding_init() runs before
-generic_set_sb_d_ops(sb) and d_make_root(root), which sets
-sb->__s_d_op =3D &generic_ci_dentry_ops and adds DCACHE_OP_HASH |
-DCACHE_OP_COMPARE to sb->s_d_flags.  When a filesystem is mounted without
-casefold, sb->s_encoding is NULL at mount time, so generic_ci_dentry_ops is
-not installed.
+Regarding the change in ext4_map_blocks(), maybe we can clean it up a
+bit further. The current logic feels a little convoluted. For example,
+something like the following, it would also let us drop the
+ext4_map_mark_convert_pending() helper added in patch 4. What do you
+think?
 
-Calling ext4_encoding_init() later from ext4_ioctl_set_tune_sb() populates
-sb->s_encoding without updating sb->__s_d_op, sb->s_d_flags, or existing
-cached dentries.  As a result, VFS dcache lookups in casefolded directories
-remain case-sensitive while ext4_lookup() matches case-insensitively on
-disk, creating duplicate positive dentry aliases with different casings for
-the same regular file inode and bypassing SB_ENC_STRICT_MODE_FL UTF-8
-checks in generic_ci_d_hash().
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 041b7d872604..5d0ba049dabe 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -796,7 +796,6 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
 
-[Severity: Medium]
-Can setting EXT4_FEATURE_INCOMPAT_CASEFOLD in ext4_update_superblocks_fn()
-before ext4_encoding_init() still leave sb->s_encoding NULL while
-ext4_has_feature_casefold(sb) is true?
+ 	KUNIT_STATIC_STUB_REDIRECT(ext4_map_blocks, handle, inode, map, flags);
 
-CPU0                                  CPU1
-ext4_ioctl_set_tune_sb()
-  ext4_update_superblocks_fn()
-    ext4_update_primary_sb()
-      ext4_sb_setparams()
-        /* sets CASEFOLD in s_es */
-                                      ext4_fileattr_set()
-                                        /* sets EXT4_CASEFOLD_FL */
-                                      ext4_lookup()
-                                        ...
-                                          utf8nlookup()
-                                            /* NULL deref on s_encoding */
-  ext4_encoding_init()
-    sb->s_encoding =3D encoding;
+-	map->m_flags = 0;
+ 	ext_debug(inode, "flag 0x%x, max_blocks %u, logical block %lu\n",
+ 		  flags, map->m_len, (unsigned long) map->m_lblk);
 
-ext4_update_primary_sb() and the backup superblock loop perform synchronous
-buffer I/O after EXT4_FEATURE_INCOMPAT_CASEFOLD is already live in
-sbi->s_es.  In addition, if ext4_encoding_init() fails (for example when
-utf8_load() fails to load utf8data.ko or runs out of memory), the feature
-bit is not rolled back in sbi->s_es or on disk, and retrying
-EXT4_IOC_SET_TUNE_SB_PARAM cannot initialize sb->s_encoding because
-ext4_validate_tune_sb_params() masks out features already set in
-es->s_feature_incompat.
+@@ -821,7 +820,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+ 	else
+ 		ext4_check_map_extents_env(inode);
 
-[Severity: Medium]
-Can concurrent EXT4_IOC_SET_TUNE_SB_PARAM calls race in
-ext4_encoding_init() and leak a struct unicode_map and utf8data module
-reference?
+-create_retry:
++retry:
++	map->m_flags = 0;
++	map->m_len = orig_mlen;
+ 	/* Lookup extent status tree firstly */
+ 	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
+ 		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
+@@ -882,36 +883,53 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+ 			goto out;
+ 	}
 
-Both ext4_validate_tune_sb_params() and ext4_encoding_init() run outside
-the EXT4_FLAGS_RESIZING lock used by ext4_update_superblocks_fn(), and
-ext4_encoding_init() is called even when ext4_update_superblocks_fn()
-returns -EBUSY.  Two threads enabling casefold concurrently can both retain
-EXT4_FEATURE_INCOMPAT_CASEFOLD in params.set_feature_incompat_mask, both
-observe sb->s_encoding =3D=3D NULL in ext4_encoding_init(), and both call
-utf8_load(), overwriting the first sb->s_encoding pointer and leaking its
-allocation and symbol_request(utf8_data_table) reference.
+-	/* If it is only a block(s) look up */
+-	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
++	/* It is only a block(s) look up */
++	if (!(flags & (EXT4_GET_BLOCKS_CREATE |
++		       EXT4_GET_BLOCKS_CONVERT_PENDING)))
+ 		return retval;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100056.1419=
--1-zhaimingbing@cmss.chinamobile.com?part=3D1
+-	/*
+-	 * Returns if the blocks have already allocated
+-	 *
+-	 * Note that if blocks have been preallocated
+-	 * ext4_ext_map_blocks() returns with buffer head unmapped
+-	 */
++	/* Got a written or unwritten extent. */
+ 	if (retval > 0) {
+-		/*
+-		 * If we need to convert written extent to unwritten or
+-		 * convert unwritten extent to written, continue and do
+-		 * the actual work in ext4_ext_map_blocks().
+-		 */
+-		if (map->m_flags & EXT4_MAP_MAPPED &&
+-		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
+-			goto out;
+-		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+-		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
++		if (map->m_flags & EXT4_MAP_MAPPED) {
++			/* Return if we don't convert blocks to unwritten. */
++			if (!(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
++				goto out;
++			goto create;
++		}
++
++		/* The caller accepts the unwritten mapping as-is. */
++		if ((flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
++			      EXT4_GET_BLOCKS_CONVERT_PENDING)) &&
+ 		    !(flags & (EXT4_GET_BLOCKS_CONVERT |
+ 			       EXT4_GET_BLOCKS_SPLIT_NOMERGE))) {
+-			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+ 			ret = check_block_validity(inode, map);
+-			if (!ret)
++			if (ret)
++				goto out;
++
++			/*
++			 * If the tree changed since the lookup, the mapping
++			 * is stale and must be looked up again.
++			 */
++			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
++				down_read(&EXT4_I(inode)->i_data_sem);
++				if (map->m_seq !=
++				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
++					up_read(&EXT4_I(inode)->i_data_sem);
++					goto retry;
++				}
++				ext4_es_mark_convert_pending(inode, map->m_lblk,
++						map->m_len, map->m_pblk);
++				up_read(&EXT4_I(inode)->i_data_sem);
++			}
++
++			if (flags & EXT4_GET_BLOCKS_CREATE)
+ 				map->m_flags |= EXT4_MAP_MAPPED;
+ 			goto out;
+ 		}
++	/* Got a hole or delalloc extent. */
+ 	} else if (retval == 0) {
++		if (!(flags & EXT4_GET_BLOCKS_CREATE))
++			goto out;
+ 		/*
+ 		 * Do not allocate blocks for holes in the context of
+ 		 * data submission path.
+@@ -920,6 +938,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+ 			goto out;
+ 	}
+
++create:
+ 	if (!handle) {
+ 		handle = ext4_journal_start(inode, EXT4_HT_MAP_BLOCKS,
+ 				ext4_chunk_trans_blocks(inode, orig_mlen));
+@@ -949,9 +968,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+ 	 */
+ 	if (map->m_seq != READ_ONCE(EXT4_I(inode)->i_es_seq)) {
+ 		up_write(&EXT4_I(inode)->i_data_sem);
+-		map->m_flags = 0;
+-		map->m_len = orig_mlen;
+-		goto create_retry;
++		goto retry;
+ 	}
+ 	retval = ext4_map_create_blocks(handle, inode, map, flags);
+ 	up_write((&EXT4_I(inode)->i_data_sem));
+
+
+
+
