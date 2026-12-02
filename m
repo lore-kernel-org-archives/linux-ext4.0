@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224503;
-	b=yq4EsmWrGr06kB5ew7noUEy8IMmlsdjPxMTCLPkuzYWpVSKGClkch+tjXsJ/FvPum6C9
-	 IAXSkaSNS8b4niZ8Tkk9lZOG7WCQPn1V9RMjIIbROV+P0wuUwMAHygBmmftwK7djdkfI2
-	 sesjhyVsDjafhZGqOiCFMgV+dSychJGPP8eHcxGJ1ZpMP6maKCiY/QArWwf6KI9g32QCs
-	 ec+OzVHSjXKRafYeZdda8N+gBKCafdPu4GAIDo/pJzu4vkvHmIDngTYYOSe4Ws7qp2Mlf
-	 Z6VAxPhd0GRxJEQP6ukFy+IqqVUg4WEkxyo69yNZhRFE36X/V1eYPrrLLCJtzZo+fnA==
+	t=1796225828;
+	b=X0EawTMVoImYzDkcyA9Kwq4dZ1gNYO6eu78inFAi/Vm5xIOki47Z9g+aSYDYzRmoFngL
+	 4b62Y/LLsy/r/lbswE9vD0z/l7PDgDLihWilbWpG8UjTdh2Aor1K8PKVvuPa5hZKLHr93
+	 ddTrVMR0DtsYXFaTCir/SYpHIHjHrQBQzBQJDOdID6d3rhIHIi3M4LivWlFsLrUEu1Gg4
+	 GQ4jVUHTU3PrEn4iNOA+gV7gJbsUaW/6Yhfyi93ht10Tm4qDvrEwNLHpwXloSyL31m6GK
+	 HrgvZgbI2xiL7RA2DmZoCkIC7ecS1JrQ4gUvza0gdZgSyN1nttg8jJKL2cA8Hv1n/iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224503;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	b=nts6usnk5fnxlDklfLetRTXOQNIssYAQtpfjY3NtNrg0S46+PJU0L4N7yJ50eDNqiOxZ
-	 MFsrMh5lJvJeSxKSDpO15Al2Cxb4L2h9fAilAqhmd3+PkmYSwSNeWi6ZLrTdAlxbdcVk0
-	 a1EYjM+kkvyow77vFYWq59uSjaN7lbrmfnXXruJmwaiWOT31EuzRhAlKKBFl55F7SeT88
-	 Ngwfslb/AlORZ+6kYFHqRfIR3ES3vjbO4qlp/Ps9+dtUR+UZy04ubM6oryGhXjxG6BESd
-	 R3q4UpJCI2xcoQV7uNqu9EuNZhLXd3EMB/Kh5iKhD751rXDX/2i8PtBgb95Y6uSFjTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225828;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=eNmCxfRwVkZ3h8y+dj0LACtDnkHiv5LJ/piE3uWDj+I=;
+	b=XjPMzzmFPUFwwyZ7s+b3c0WiHiyP+YA7UQERW7EzBw3IKW4d4xrokhIglvNbYqqswByc
+	 f40NnKRIB7ykGKKLeBc80sEk50lvaC2TA3uHsmeKUmqeYHkd+KwoY1+pKv00YAKnJpyzH
+	 6g+KaMbzbQ6Br3YGs5UMu+zcZ/N7gJWkMIBuZqZ3hH6fvHGSgZoPQAU9CzWKyrJNhAnSy
+	 Q0Uv3zbH/3/JKwSLs4W8wo4CeVNO+xFqdhDQEW8QIwNoSbUE5qoSE0iUzAhZKhxUj72cL
+	 6TAKb4m1STPfvQR1/SQ/Cs85vaUd6lMikO5X2wogC3u1gwneaC4+HnQyc2Rpqa8MV2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM6kLMrX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C24A606A327;
-	Wed,  2 Dec 2026 15:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C24A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7851606A31A
+	for <linux-ext4@vger.kernel.org>; Wed,  2 Dec 2026 15:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796224495; bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	h=From:To:Cc:Subject:Date;
-	b=LhwID97xIKhXdwe9pApEuhw2J8HkYYzgNt/V3EqG5gPt3dh9TzfLwEml8ZllR4/hS
-	 3nmOKWEf2lfar54gSLrH2g/oMB6SF3EKN1R5LugrYn7CTpcBaGbAaMB2xyBt79dedD
-	 xpJwtA4NANt0gU5vpMfgp1LXR9eqHouKLA6Q4fjE=
-Received: from ikun.localdomain ([221.176.157.242])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 3AB3FCCD; Wed, 02 Dec 2026 23:14:43 +0800
-X-QQ-mid: xmsmtpt1796224483tmfb4udkn
-Message-ID: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XOn9nIv5MPQmy6L9WTjvB/YphB1YhoWmmmK7jOzCujowoU+C1vM
-	 47y2wOfILGQv6ZP0mNabJIOcrAHPDR+JlopfIossVlMLqtnyzixq2UJ1EuZ6Jv6o/WyL5Wz8sKR9
-	 2ryEwtHkHjILdcFPCJuncBZ27eUywv5QyUqnzLm2jFs3cj2+K0QxKIyLFIiNgVbZmcS0zHQO7VtD
-	 qQa8SJOwnXTfKq4jsGV6d7ilzsupwlTfZsxQs5P+xcYoG2lYGHzumpAOjUBz9djBq2MhFg1sjm4j
-	 tRqcOOgEmJJWuJ/0tOg++hqEs9PnFjm0AyW1VUtPfBTyQrM00oogKLhUUXGJGs4J2LKxv1lQe+eY
-	 vFHCIRfu8lEg6yK6bZjWRLLt3U1mrRTVEPbaiBahPMo7HW0FzgMQYUkbzPZ4foUUGQqpYUW1IUur
-	 NJ6RzNNu58EjBKCbmFzpMeLv/qr7oLyy8yVJ4U9ISLnVsTrr3V/HhXn5hooBQuWcW92UqsbCf2Np
-	 ucONhOHij6DsU8MUQsMp/TnTwzk/VdF3uxHyg4C37UbiBLvpkSwuhzFNo9i9IALBWCZJ6qfBsZmE
-	 DbWKQr2oQvATWO2sQ+cIP3uVmntes9uF6GZapkicoCB96GvjktNyWLFZ1BYcvoTeQG9AkjB6ONlA
-	 Zn+H2SPre3rY6X8zJOJqF7VieUzm4lHnyiVsMLCc2ZtVGhJPtJuwGWEd0oG6GW03uh+Uwe4nOXXv
-	 x4HEtpIPZ2zyIPZRMh1Z1GpuI8k3MH6IUfotiJs4v3dhTtlIsz2szchlLFOAZz8mEsfhDIhly7XI
-	 Wzj4BBACFLzSi4acDKJPVMp6PrAVeG5TXWUPZve3SYaoAcVH0Bwg05w5X4Qm1wSk0WhSVhI4ibe/
-	 /8fv8XVhbZN2z/pQKnc26NPCYePkJTJs9DvTyJe8zg2eUnhbNGFLcUEoj1b9lhfZNPG6VSHsF6lm
-	 qAsvht1gAtNEKcCVgaYwLXDwED7mRT1kF6jv6vq/Rg6gnvQ6D/+IMy27q4jdt1jruHGW70gOgojN
-	 hy126yOagccHBilA2FNKEBNHdEcPs=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Alan <3164729207@qq.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: restore the old mode if the ACL update fails
-Date: Wed,  2 Dec 2026 23:14:40 +0800
-X-OQ-MSGID: <20261202151441.148824-1-3164729207@qq.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM6kLMrX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEE31F00893;
+	Wed,  2 Dec 2026 15:37:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225827;
+	bh=eNmCxfRwVkZ3h8y+dj0LACtDnkHiv5LJ/piE3uWDj+I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NM6kLMrXFpf2Ru0Tjwo2mPB44sONhkUqZUAMjtpXzDhukohW4gXdnCUUYS48ZbpYH
+	 w3FzY54fFgmgaf4dq0dcrQYo26Rkq6wCrS7eAT4sKJYf9t+VbIpn6ZlpA0A9S4Rpow
+	 3Qx2Z/NGX3TjMOvveacrP4lnw9Uy+ZR/VUcIVt4E9PRuZdqLHoA7qH8Fob3cpfffGw
+	 5/TBw9mpivrnZdau/JyeHBXDhfK9MOZwmKpqx4u8Yyvnd3nmaUqs5jVW5Dc0BVXUFK
+	 1wviW8cQaftaLA/YgAWmBJQvEOGriH8wiLQwlSJUc8IJHb0tN/3tGjbAc8wVvpv+NZ
+	 dsu2oh8TN38Zw==
+Message-ID: <sashiko-outbox-246114@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: restore the old mode if the ACL update fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Alan <3164729207@qq.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
+References: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:37:07 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -82,67 +58,68 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ext4_setattr() applies setattr_copy() and mark_inode_dirty() before
-posix_acl_chmod().  When chmod() only changes the mode, the new mode is
-already dirty when the ACL update fails (for example with ENOSPC).  The
-syscall returns an error, but the inode mode is persisted while the access
-ACL still describes the old mode, violating the ACL/mode invariant.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ext4: restoring old_mode in ext4_setattr() re-enables
+  S_ISUID/S_ISGID
+--
 
-Save the old mode and restore it (and mark the inode dirty again) when
-posix_acl_chmod() fails, so a failed chmod() leaves both the mode and the
-ACL at their old values.
+commit 25d855847832145fc418799835c609dfdd478477
+Author: Alan <3164729207@qq.com>
 
-Tested on Linux 6.12.1 and 7.4-rc3 with two files sharing an access ACL on
-a full filesystem.  chmod(A, 0700) returns ENOSPC.  Before the change A's
-mode was 0700 while the ACL mask remained r-x; after the change A's mode
-remains 0650 with the same ACL.  The control file B is unchanged and
-e2fsck -fn passes in both cases.
+ext4: restore the old mode if the ACL update fails
 
-Fixes: 64e178a7118b ("ext2/3/4: use generic posix ACL infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alan <3164729207@qq.com>
----
- fs/ext4/inode.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+This commit saves the previous inode->i_mode in ext4_setattr() and restores
+it if posix_acl_chmod() fails after setattr_copy() has already dirtied the
+new mode.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index b4d581aa5ee1ae..9de412540ddef1 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -7029,6 +7029,7 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		 struct iattr *attr)
- {
- 	struct inode *inode = d_inode(dentry);
-+	umode_t old_mode = inode->i_mode;
- 	int error, rc = 0;
- 	int orphan = 0;
- 	const unsigned int ia_valid = attr->ia_valid;
-@@ -7173,8 +7174,19 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (orphan && inode->i_nlink)
- 		ext4_orphan_del(NULL, inode);
- 
--	if (!error && (ia_valid & ATTR_MODE))
-+	if (!error && (ia_valid & ATTR_MODE)) {
- 		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
-+		if (rc) {
-+			/*
-+			 * The mode was already copied into the inode and marked
-+			 * dirty.  If the ACL update failed, chmod() returns an
-+			 * error but the new mode must not remain on disk while
-+			 * the ACL still describes the old mode.
-+			 */
-+			inode->i_mode = old_mode;
-+			mark_inode_dirty(inode);
-+		}
-+	}
- 
- err_out:
- 	if  (error)
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index b4d581aa5ee1a..9de412540ddef 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -7029,6 +7029,7 @@ int ext4_setattr(const struct mnt_idmap *idmap, str=
+uct dentry *dentry,
+>  		 struct iattr *attr)
+>  {
+>  	struct inode *inode =3D d_inode(dentry);
+> +	umode_t old_mode =3D inode->i_mode;
+>  	int error, rc =3D 0;
+>  	int orphan =3D 0;
+>  	const unsigned int ia_valid =3D attr->ia_valid;
+> @@ -7173,8 +7174,19 @@ int ext4_setattr(const struct mnt_idmap *idmap, st=
+ruct dentry *dentry,
+>  	if (orphan && inode->i_nlink)
+>  		ext4_orphan_del(NULL, inode);
+> =20
+> -	if (!error && (ia_valid & ATTR_MODE))
+> +	if (!error && (ia_valid & ATTR_MODE)) {
+>  		rc =3D posix_acl_chmod(idmap, dentry, inode->i_mode);
+> +		if (rc) {
+> +			/*
+> +			 * The mode was already copied into the inode and marked
+> +			 * dirty.  If the ACL update failed, chmod() returns an
+> +			 * error but the new mode must not remain on disk while
+> +			 * the ACL still describes the old mode.
+> +			 */
+> +			inode->i_mode =3D old_mode;
+> +			mark_inode_dirty(inode);
+> +		}
+> +	}
 
-base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
--- 
-2.53.0
+[Severity: High]
+Can restoring the full old_mode re-enable S_ISUID or S_ISGID after the file
+has already been truncated or chowned?
 
+During truncate() or chown() on a setuid or setgid file, notify_change()
+translates ATTR_KILL_SUID and ATTR_KILL_SGID into ATTR_MODE with those bits
+cleared in attr->ia_mode.  ext4_setattr() commits UID/GID updates and
+performs truncation before calling setattr_copy() and posix_acl_chmod().
+
+If posix_acl_chmod() then fails (for example with -ENOSPC when unsharing a
+shared xattr block), writing back old_mode restores S_ISUID and S_ISGID on
+an inode whose ownership or contents have already been modified on disk.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9246D288C78=
+18FCDAA2F130315D73AFDEE05@qq.com?part=3D1
