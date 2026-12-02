@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231756;
-	b=u9mh2SxOFgC55AucdKXpw92T4dpQugkgDUiAKwATl7UUv2XRpNaT+n0UDp5Gcxg6T4uI
-	 8kqhGsRWKHv3WGoto7M7OO/EInftwPzjNJwoehZzKoq7xCHY0Ys5TiTc+9j5mNqHEYvHM
-	 P4OKpUSBCkG+PxWPnH5K+E7US3jf8DM4TBEPVYWU/tbGleLgvxeeLtAK8m12O1GAeyiZb
-	 4qmC4Au336Klavk9mFLb1XPGzttK5owJK5pwGqsJDz5iFJ4pzmBKzwXcCddQQvJT3Hti9
-	 aWHb15RimSw8AW0B+u7Sl0Ak/wK3Bx2bvRl3DNOvum42fm9Ky7rIL7s7r4U6kxvNNXg==
+	t=1796231857;
+	b=XJbLHmcvwcs8kjTizm/eG+q0ObUiQnqMEdg/0JEKNU1jJtkYfYr2fJGGSmAKB4N2oB9T
+	 Odxg3UDfT1RG+1ZDKvIsxh3qgslI7/4Ytrl+wZBxC6L7KSkMBENf8uUpUKpc69TOhqalD
+	 rtiJ6sWBiCcNEoaDo1jFe2iLcTjWgl2PMllwmGlpQ+u8RVOsYHsdhuNdnMhEaFW+g8glC
+	 9Ge0RSGVvFpzyOX3tQKRKJweBYcItmTNHl7rxlxmVknxvTZPmdPwGJ1SnOgMsr0BVESvg
+	 KSYPdlYyCcGFq2ClezSKYAsaTQ0vxWU8B9Qrkcau3yxytXPv9YyBqoIUk/eZ5Ro00XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231857;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=c5rK5noO/T5h7vnAKN7f4U495R6wgLBwHe6G1kE9l1E=;
-	b=Px/f+qfnTePELGBV2uq+N4nAlVNSpsSK5CllZ5RKs2ZqU+rro6BXKInesL+P5WntnFd2
-	 CAq1Inxc6XWBumx/fvczMVtbx3dEnZw29OxT/v+zdEPR1jO7MMGMKR4Xyvp14UH4zUXoG
-	 N8Z301opseSPxvoDDH5uUkdNGK9UZJnOIlnx3F19EieLskAXLGa5rM/6+4C7FsILmoCML
-	 2kv4YukWYW4cw/QiBCqqT7lMwnv7FkyBjlBcdrKkixeZFl7ZG817C8C5cX4gkqcc1Bv0F
-	 8qGiFkL6nP3CpAQN9MYOyYzCLK+be2SHZg7xK0EJPHE2XgOvUFfRPJ24nlmCGmig/yQ==
+	bh=u/NEUQIlje9t9/erjhE+l1l31Qx6tit+Sdd4Lpmfji0=;
+	b=r048ssGXzQ3AR/Fjn6n7SkSkmWy5pXwC1a/7APMjsOX0vWBg4komhV/bzNz1Otz4OH4k
+	 yvI7qC4aHCvVfOdjaXZj/6hubwrdASoOqoMoffD2U2OUQv8ILNsjmWwaLIFQnQoWz1Xbq
+	 XMgMiMIXWHE3DFduEWjcINvmvty5ojVljRgEH6nY/gA+WIl6RVZ0EsmE+I8xpkb3Lm3ku
+	 eSA8rrMEDIr/NgaLIYLZeZdQHb9KCfMv1x/lzsIjoP7//r8G7uNfkJOJn3hZ5d2piEFKW
+	 z4lRKLna8IoHJgkg2RAp3EILMOLHQRxFifLEMsfeu0mJxMdRdZUPWepA+ZQzvJKzHMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeUugYXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTRl8ROK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C56606A322;
-	Wed,  2 Dec 2026 17:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9764606A31A;
+	Wed,  2 Dec 2026 17:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeUugYXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128F11F00893;
-	Wed,  2 Dec 2026 17:15:56 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTRl8ROK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25541F000C1;
+	Wed,  2 Dec 2026 17:17:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231756;
-	bh=c5rK5noO/T5h7vnAKN7f4U495R6wgLBwHe6G1kE9l1E=;
+	s=k20260515; t=1796231856;
+	bh=u/NEUQIlje9t9/erjhE+l1l31Qx6tit+Sdd4Lpmfji0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YeUugYXdaOYiDHwDG3IFFPgbi0yxc0dvt1pGrN8ZlmO6mMS+f9ca3988vIS2BRf5f
-	 bUYeHoxpHZb74QdNExHxWnWzkH4DfatHJNGU5VIiKqo/BrUtMchkevH8bdivpsFqoc
-	 SQ5q3X2vBPDAYWE1g0xq25ZoopA0Y6sXWot6Z82v1E91CzY18uLGRAZEUGA3S5uoAN
-	 jpZawSsdbC/90TGyZM7AdRcU0zO7B+abn14Xap6pFXl9dIt5OxckCv4u+QKrpZkBvX
-	 HndflZaLooeEX+NC2iFxQ8uDH83VkUEsvP71CcsQM2KH0LrlnyhhwMtalWGtFTJ8ZM
-	 zFWeRKQ9VZM8A==
-Message-ID: <sashiko-outbox-246315@kernel.org>
+	b=cTRl8ROKQ3aakLzEFFzpPnrFXKFMnKkB6EnzOKkxNrJ0LNN0XgGCCyCLaXpQLa3Zl
+	 sm815CaAq/Kq/mx468EQ+L2zLHcHgH/tgPLEfU8tO3tefH4/2AvPCytaPuvjoxMPQ5
+	 CUifpGeAMCM2GxGNxhMkegVunryrFl1zowpbp0iogCEnEY965S7KYxf2r0ddczt1FR
+	 5CrZuKmD11XwANWiqQHVw3MuILil851Pr5yiErENve+1XbEJNYf9GaxDfVvwQLXGuc
+	 jdDm0gbN0nYzeQ3p2d9g7SxrBmyVKYrbsJer3fCEsfTTWxiT9kA5FwBH3Vl94SzGPB
+	 WYuS+qRVVCQAA==
+Message-ID: <sashiko-outbox-246316@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 14/23] xfs: use read ioend for fsverity data
- verification
+Subject: Re: [f2fs-dev] [PATCH v20 23/23] xfs: enable ro-compat fs-verity
+ flag
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
+To: "Andrey Albershteyn via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
-Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261202165653.767961-15-aalbersh@kernel.org>
+Cc: david@fromorbit.com, "Christian Brauner" <brauner@kernel.org>, "Andrey
+ Albershteyn" <aalbersh@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261202165653.767961-24-aalbersh@kernel.org>
 References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-15-aalbersh@kernel.org>
+ <20261202165653.767961-24-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:15:55 +0000
+Date: Wed, 02 Dec 2026 17:17:35 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,117 +64,86 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] xfs: workqueue deadlock on mempool_alloc() in xfs_end_io_read()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] xfs: XFS_SB_FEAT_RO_COMPAT_VERITY enabled when CONFIG_FS_VERITY
+  is unset
+- [Medium] xfs: missing XFS_SICK_INO_FSVERITY clearing in xchk_inode()
+  and repair
 --
 
-commit 8bb973f44a8ada1e9937d03966b5a5b1e3c30932
+commit 5ecf493df61beb05b9242fc3c51aecbbc49d52d6
 Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-xfs: use read ioend for fsverity data verification
+xfs: enable ro-compat fs-verity flag
 
-This commit uses read ioends to defer fsverity data verification to the
-fsverity workqueue, passing fsverity_info down from the iomap read context.
+This commit adds XFS_SB_FEAT_RO_COMPAT_VERITY to XFS_SB_FEAT_RO_COMPAT_ALL
+so that filesystems with the fs-verity ro-compat feature flag can be
+mounted read-write.
 
-> diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
-> index 7f4a4a95afe50..61f211a3b8052 100644
-> --- a/fs/xfs/xfs_ioend.c
-> +++ b/fs/xfs/xfs_ioend.c
-> @@ -18,7 +18,26 @@
->  #include "xfs_ioend.h"
->  #include "xfs_error.h"
->  #include "xfs_errortag.h"
-> +#include "xfs_fsverity.h"
->  #include <linux/bio-integrity.h>
-> +#include <linux/fsverity.h>
-> +
-> +static void
-> +xfs_end_fsverity_io_read(
-> +	struct work_struct		*work)
-> +{
-> +	struct xfs_fsverity_ioend	*fsv_ioend =3D
-> +			container_of(work, struct xfs_fsverity_ioend, work);
-> +	struct iomap_ioend		*ioend =3D fsv_ioend->ioend;
-> +	struct bio			*bio =3D &ioend->io_bio;
-> +
-> +	mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
-> +
-> +	if (!bio->bi_status)
-> +		fsverity_verify_bio(ioend->io_vi, bio);
-> +
-> +	iomap_finish_ioends(ioend, blk_status_to_errno(bio->bi_status));
-> +}
-
-[ ... ]
-
-> @@ -117,6 +138,24 @@ xfs_end_io_read(
->  		}
->  	}
-> =20
-> +	/*
-> +	 * If we have fsverity on this bio, we need to run fsverity verification
-> +	 * of data folios from a separate fsverity workqueue. This is necessary
-> +	 * to avoid deadlocking due to fsverity issuing more reads of fsverity
-> +	 * metadata which would be processed by the same worker in the BIO
-> +	 * completion workqueue.
-> +	 */
-> +	if (IS_ENABLED(CONFIG_FS_VERITY) && !error && ioend->io_vi &&
-> +			xfs_fsverity_is_file_data(ip, ioend->io_offset)) {
-> +		fsv_ioend =3D mempool_alloc(&xfs_fsverity_ioend_pool,
-> +				GFP_NOFS);
-> +		fsv_ioend->ioend =3D ioend;
-> +		INIT_WORK(&fsv_ioend->work, xfs_end_fsverity_io_read);
-> +
-> +		fsverity_enqueue_verify_work(&fsv_ioend->work);
-> +		return;
-> +	}
-> +
->  	iomap_finish_ioends(ioend, error);
->  }
+> diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
+> index 2cb375bdbd76b..16d6e8931df06 100644
+> --- a/fs/xfs/libxfs/xfs_format.h
+> +++ b/fs/xfs/libxfs/xfs_format.h
+> @@ -378,8 +378,9 @@ xfs_sb_has_compat_feature(
+>  #define XFS_SB_FEAT_RO_COMPAT_ALL \
+>  		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
+>  		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
+> -		 XFS_SB_FEAT_RO_COMPAT_REFLINK| \
+> -		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
+> +		 XFS_SB_FEAT_RO_COMPAT_REFLINK | \
+> +		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT | \
+> +		 XFS_SB_FEAT_RO_COMPAT_VERITY)
+>  #define XFS_SB_FEAT_RO_COMPAT_UNKNOWN	~XFS_SB_FEAT_RO_COMPAT_ALL
+>  static inline bool
+>  xfs_sb_has_ro_compat_feature(
 
 [Severity: High]
-Can mempool_alloc(&xfs_fsverity_ioend_pool, GFP_NOFS) here deadlock
-bio_complete_wq against fsverity_read_workqueue?
+As reported by Christoph Hellwig on v18 [1], should
+XFS_SB_FEAT_RO_COMPAT_VERITY be excluded from XFS_SB_FEAT_RO_COMPAT_ALL when
+CONFIG_FS_VERITY is disabled?
 
-xfs_ioend_submit_read() sets BIO_COMPLETE_IN_TASK, so xfs_end_io_read()
-runs from bio_complete_work_fn() on the per-CPU bio_complete_wq.
-Because bio_complete_batch has a single work_struct per CPU and drains
-completed bios sequentially, blocking in xfs_end_io_read() stalls all
-later BIO_COMPLETE_IN_TASK completions queued on that CPU.
+Allowing read-write mounts on a !CONFIG_FS_VERITY kernel lets online scrub
+and repair run with fsverity_active() stubbed out to false, and
+xrep_dinode_flags() skips clearing XFS_DIFLAG2_VERITY on realtime or zoned
+inodes because of its IS_ENABLED(CONFIG_FS_VERITY) guard:
 
-Meanwhile, fsv_ioend is only returned to xfs_fsverity_ioend_pool once
-xfs_end_fsverity_io_read() begins executing on fsverity_read_workqueue.
-Under memory pressure, if the active fsverity_read_workqueue workers are
-blocked in fsverity_verify_bio() waiting for Merkle tree metadata reads
-or memory reclaim, pending work items on fsverity_read_workqueue can
-hold all 128 preallocated pool elements:
+fs/xfs/scrub/inode_repair.c:xrep_dinode_flags() {
+	...
+	if (IS_ENABLED(CONFIG_FS_VERITY) &&
+	    (flags & XFS_DIFLAG_REALTIME) && (flags2 & XFS_DIFLAG2_VERITY) &&
+	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1)) {
+		flags2 &=3D ~XFS_DIFLAG2_VERITY;
+		if (xfs_has_verity(mp) && S_ISREG(mode))
+			ri->zap_verity =3D true;
+	}
+	...
+}
 
-bio_complete_wq                   fsverity_read_workqueue
----------------                   -----------------------
-bio_complete_work_fn()            xfs_end_fsverity_io_read()
-  (128 data bios allocate           fsverity_verify_bio()
-   fsv_ioend and queue work)          read_merkle_tree_page()
-                                        (waits for metadata read /
-                                         reclaim BIO_COMPLETE_IN_TASK
-                                         completion on bio_complete_wq)
-  xfs_end_io_read() (129th bio)
-    mempool_alloc(&xfs_fsverity_ioend_pool, GFP_NOFS)
-      <-- sleeps waiting for queued xfs_end_fsverity_io_read()
-          to call mempool_free()
+Because xfs_dinode_verify() rejects that flag combination whenever
+xfs_has_verity(mp) is true, xrep_dinode_core() logs and commits an inode
+buffer that trips the write verifier and shuts down the filesystem.
 
- *** DEADLOCK ***
+[Severity: Medium]
+Now that XFS_SB_FEAT_RO_COMPAT_VERITY filesystems can be mounted read-write
+and repaired online, does inode scrub or repair ever clear
+XFS_SICK_INO_FSVERITY?
 
-When bdev_has_integrity_csum() is true, xfs_get_iomap_read_ops() selects
-xfs_iomap_read_ops for Merkle tree metadata reads as well, so their
-completions also require bio_complete_work_fn() on bio_complete_wq, as
-do failed metadata read bios that defer completion via
-bio_complete_in_task() in iomap_read_end_io() and reclaim I/O
-completions on bio_complete_wq.
+When xfs_fsverity_get_descriptor() fails (including during
+xchk_prepare_iscrub() -> xchk_inode_setup_verity()), it sets
+XFS_SICK_INO_FSVERITY on ip->i_sick.  However,
+type_to_health_flag[XFS_SCRUB_TYPE_INODE] only maps to XFS_SICK_INO_CORE,
+and neither xchk_inode() nor xrep_inode_zap_verity() adds
+XFS_SICK_INO_FSVERITY to sc->healthy_mask via xchk_mark_healthy_if_clean().
 
-Could fsv_ioend be allocated before submit_bio() (or embedded in the
-read ioend) so the bio completion path never blocks on the mempool?
+After xrep_inode_zap_verity() repairs a broken verity inode, the post-repair
+xchk_update_health() pass clears XFS_SICK_INO_CORE and XFS_SICK_INO_FORGET
+while leaving XFS_SICK_INO_FSVERITY set.  When the repaired inode is later
+evicted, xfs_inactive_health() sees XFS_SICK_INO_FSVERITY without
+XFS_SICK_INO_FORGET and marks the parent AG sick with XFS_SICK_AG_INODES.
+
+[1] https://lore.kernel.org/r/aums8EgQ8eIoDL_w@infradead.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165653.7679=
-61-1-aalbersh@kernel.org?part=3D14
+61-1-aalbersh@kernel.org?part=3D23
