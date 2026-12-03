@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796292397;
-	b=awGTKJMTpPq3LrNM+ZsUtOa1gu31ISY1GQWSBg7qh22shmCA6LrMxgEp3exkbzgLY7l9
-	 Jeudug+3MLFSEtTCiau27caZWSX+ZBVOJ++hPEy0+8FC2B1UffhQ7lw4IED/3xl1G/Ut4
-	 Ik9IZgA9N7OZ7mPTScVjL5Ff9XB8HMlzIYN+iHfGPeeNxKLxgaYCkCWJ/QS/mznmn6WtI
-	 tF43DK89shhsCGKHUm2y3idgC1/SAx3y9PFKBuwoHqskid10XN5pWveqZCE3YkhgT30uc
-	 QixHpH27DI8QTeBeLaNAiq3E1XoEr51hfSL6Z7Wlu5E0cFIwV++7wM1lP3IueumAqtg==
+	b=kn7MugySeJ57x2dUxdtQFRBPd+Xd8ZbWQ7ucNMDRtaMezbxCVTIpIPhYfyqxdYaY9scJ
+	 mzcbHKSoQC0anUsys0NJUiBFxc3wYcTHuwMoqtG/aEmNFY43Nwjg2UTMSHaGkOJDiyIiU
+	 opneShNY16NGDAU3/zrnxsReZaD7bdUB5GlcJb/QP1uvA2GB4mkfcBJYb+TDznCQmkQTK
+	 OwxWZ1DnQrZ/wvlyzvd4e3Kd3dyl729eqVf85kNJk0nR8JqgbvbsPV4trj8MyQ4qxD6wh
+	 VebwtH417RgfKpBqTZCwCcKQgSofZD0kpWt/y2D4E5QdzueMcCIl/Ys1DxpeDZpE3sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796292397;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=V4Vk0MewPi4tuG6ohjrvFIcNcjIrSEAGInDv17+X2AY=;
-	b=0FuAlKvno35zzE8TM3pYeSo2MI9yFU1vbCqre/qalxZt/ocXI7q5bEP4MPxXTB94bUO5
-	 Q8wJnsmylKyFcoMWMJ8LtY6n5sALf2J4lJKMnmmzyRmx2zAVr8mrr+FOZtUNkRkQC2cVy
-	 WJ0ZBuQZhw5ryI74ffzj1PY6n9+/gxumPJRmBQCUF4XHfjDgc4KafaIrZctKhWqrnQlsh
-	 rBcpjgQIYMWHrXiyVcF8kShHZ6E7KOAcBC+JVaUG0u6hCVrILgRJw5D1VECUaTQgLWkqV
-	 QnaLb7+AHhas0yN1xywy8aWZGR8M9+PJcp3LrFc6S6L/GCGqbRgl06PLIj4DroRARVA==
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ot2zeo+FP90CzaiJxfnWY06ueMUTOx3t/tJjSW0prmE=;
+	b=KaHQgMqHde9U49vmqs9vRTxLVgDbwis/HRpjp03inANfnFrtpCJ1ZfNAQLbJRvImKhT7
+	 mRSzd1lXqixbK0TwP2Y+yxoUz1+R9Xcf4WOD2mBNed8DollQEn064xSA/nKXO91ubSo1Y
+	 XKSYoTBuC5QKA0SpcOips1bh9/p3d4JZkIJlTKpapY77UFBJFmztBaxXiWEc1pYT4oO84
+	 1RnduXBquyIKrCW0QNsjCeLoJFHYXXfUsa/LBUSMOq0glNdOK9zXIXcIMP3RxkHe23BHC
+	 fVz8DGxZ/tfc58qjJBTS7enTuue0XQyqag7if7Pqbng37f3Ml2euEdAHneBMzK7paug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=geekplace.eu;
 	spf=pass smtp.mailfrom=geekplace.eu;
@@ -25,18 +25,19 @@ Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54884606A32D
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 10:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54884606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4EA606A32C;
+	Thu,  3 Dec 2026 10:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4EA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=geekplace.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
 Received: from neo-pc.sch (unknown [IPv6:2001:4091:a245:83c3:34fb:50ff:feac:591b])
-	by zulu.geekplace.eu (Postfix) with ESMTPSA id 478FC4A04E3;
-	Thu, 03 Dec 2026 11:06:33 +0100 (CET)
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id 284364A04E1;
+	Thu, 03 Dec 2026 11:06:32 +0100 (CET)
 From: Florian Schmaus <flo@geekplace.eu>
-Date: Thu, 03 Dec 2026 11:06:30 +0100
-Subject: [PATCH 2/2] ext4: test that ext4_readpage_inline() keeps uptodate
- buffers
+Subject: [PATCH 0/2] ext4: fix data loss when reading during inline data
+ conversion
+Date: Thu, 03 Dec 2026 11:06:28 +0100
+Message-Id: <20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -48,9 +49,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-ext4-inline-readpage-v1-2-1dd69e69f53b@geekplace.eu>
-References: <20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu>
-In-Reply-To: <20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu>
+X-B4-Tracking: v=1; b=H4sIACQ/EWsC/yXM0QqEIBSE4VeJc52gJhW9yrIXZlOdCDe0IojeP
+ bcuP5j5T4oIjEhNdlLAzpF/PkHlGbnR+gGCu2TSUpdKy0LgWI1gP7OHCLDdYtPGSFmrylUGqqB
+ 0XQJ6Pp7s5/s6bu0Et/5bdF03BSV4THgAAAA=
+X-Change-ID: 20261203-ext4-inline-readpage-400817c74e13
 To: Theodore Ts'o <tytso@mit.edu>, 
  Andreas Dilger <adilger.kernel@dilger.ca>, 
  Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
@@ -58,88 +60,55 @@ To: Theodore Ts'o <tytso@mit.edu>,
  "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
  Zhang Yi <yi.zhang@huawei.com>, Tao Ma <boyu.mt@taobao.com>
 Cc: linux-ext4@vger.kernel.org, Florian Schmaus <flo@geekplace.eu>, 
- =?utf-8?q?Ulrich_M=C3=BCller?= <ulm@gentoo.org>
+ =?utf-8?q?Ulrich_M=C3=BCller?= <ulm@gentoo.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2655; i=flo@geekplace.eu;
- h=from:subject:message-id; bh=V0beQRqF9ZBngYL0VLVVEhhnzdgZFquowj2Pa5WhCpI=;
- b=owGbwMvMwMWoZLn8xddWhSDG02pJDNmC9uqfvRb7eW51fNGQ5JFervhbwMTSNIjhcGuVPUONy
- Q9pVfNOxvUsDIxcDDPFFFmml7LOt1K88zD7ye91MINYmUCmSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChYxQPkdNj0MgsLi5NLdJNKyhyyMsvSSzJzM8r1ssvSM0rSC/QS8tMK8nIyC8qTgUaoZeXWmJ
- pbm5qYGrpZuxoZOji7Gpo5uRq4ubk6GpkZGzpaO5q4WZqYWpkYGrEwMUpAHON3kn2v3K31qYm2m
- 94xaw+VW7DX8fqN/KFy349N9ptbGP4s+mL6PpYlkM1kU0bCjRk2p01cwI3ntFauEvPs6o/Nz1jc
- UHr90Ybf55vOY/qn9iviND/67oz8WjHA7n/77PqJeTq17AfYZY5ev1SlEt1boPGslVm7qtWWuk2
- Mq2ftWPG8W1qoc/avtp7K3vcmPVA5PWdPzxVuvYR+X9bxE7/+jdp0zuxKTz1vwrqlPO3+DhHt0z
- 2L2plPfHizPrURecljte3Wvgk2ERPT0y6N1vDaY7LMz2PqbyvO4JuJblnbtF/+FzYfscct5pr7P
- 3b7D+/5CkLkaw3+eESYJ03Ld4svE+x3OlQgPPm1gert7mtbWEBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1515; i=flo@geekplace.eu;
+ h=from:subject:message-id; bh=7igjg+JBxitI6y/QqYwX0Wcab3RdHKZ/xSkADIxHupU=;
+ b=owGbwMvMwMWoZLn8xddWhSDG02pJDNmC9uqVVsc1fi6oWcR7o0TlZMOOpcdnnOL3tmw3NuwO2
+ bAwRd+gk3E9CwMjF8NMMUWW6aWs860U7zzMfvJ7HcwgViaQKdIiDQxAwMLAl5uYV2qkY6Rnqm2o
+ Zwhk6BjFQ+T0GDQyi4tLU4t00wqKHPLySxJLMvPzivXyC1LzCtIL9NIy00oyMvKLilOBRujlpZZ
+ YmpubGphauhk7Ghm6OLsamjm5mrg5OboaGRlbOpq7WriZWpgaGZgaMXBxCsBcI5HOwbCqYfnLaM
+ Og7qyJs0QOLZLh99URWnHy6dmLX48oLkm/dWDlp21lrKZnakNb1p5rqw0Xm1QnIrfva+LUz2vFh
+ BJuRftMEts30WvazaNPVrrN2OP0siEuRqfyjNa5Kzxh5gaZbhPFMp6WXj/Mnqh1ffu2+hKLms9P
+ Jydevj/t2/XJiuFtbOlzuOY9nylQo7iqZoXQmqlX8m0OHPnVMzG7LudH1uF7yoLXBZWm/E5a9Ce
+ 3zjsx6dhH1VlRd603Tzq3+cUS7+9fm9q8L+5L0VMt21J4bhJfFbMF93XrnXqb18w8svRhzHQji7
+ UXslVzDlr8PSvnaBn+tpPB+fNWU7eCd+pFnJpuIptOr93Cui3xsIUFAA==
 X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
  fpr=1357B01865B2503C18453D208CAC2A9678548E35
 
-After a delalloc conversion of inline data, buffered writes can leave a
-folio past the first one partially uptodate until writeback. Add a case
-to the inline data KUnit tests that checks that ext4_readpage_inline()
-keeps the uptodate buffer of such a folio, zeroes the other buffers and
-marks all of them uptodate.
+Ulrich reported that on ext4 with 1 KiB blocks and inline_data, files
+written with many small writes can end up with NUL bytes at the end [1].
+Gentoo's portage ran into it once Python 3.14 started to read files with
+a larger buffer.
+
+After a delalloc conversion of inline data, ext4_readpage_inline() keeps
+handling reads until writeback, and it zero-fills folios that already
+hold written, uptodate buffers. Patch 1 fixes this and is tagged for
+stable. Patch 2 adds a KUnit case for it. It is not tagged for stable,
+as the inline data KUnit tests are new in 7.4.
+
+Tested on 7.4-rc5 with files written as in the reproducer from patch 1
+and read back through read(2), mmap, splice and sendfile. Without the
+fix, all of these return NUL bytes, and the zeroes end up on disk. With
+the fix, none do. All 562 ext4 KUnit tests pass, and the new case fails
+without the fix.
+
+[1] https://lore.kernel.org/ucxrjwzcv@gentoo.org
 
 Signed-off-by: Florian Schmaus <flo@geekplace.eu>
 ---
+Florian Schmaus (2):
+      ext4: don't zero uptodate buffers in ext4_readpage_inline()
+      ext4: test that ext4_readpage_inline() keeps uptodate buffers
+
  fs/ext4/inline-test.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ fs/ext4/inline.c      | 40 +++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 73 insertions(+), 3 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-ext4-inline-readpage-400817c74e13
 
-diff --git a/fs/ext4/inline-test.c b/fs/ext4/inline-test.c
-index b3d7c51ad216..1558454d9d8b 100644
---- a/fs/ext4/inline-test.c
-+++ b/fs/ext4/inline-test.c
-@@ -895,6 +895,7 @@ static void test_readpage_inline_link_and_iomap(struct kunit *test)
- {
- 	struct inline_test_ctx *ctx = test->priv;
- 	struct inode *inode = &ctx->ei.vfs_inode;
-+	struct buffer_head *head, *bh;
- 	struct folio *folio;
- 	struct iomap iomap = { 0 };
- 	char content[85];
-@@ -960,6 +961,41 @@ static void test_readpage_inline_link_and_iomap(struct kunit *test)
- 	kunmap_local(kaddr);
- 	folio_put(folio);
- 
-+	/*
-+	 * 3b. ext4_readpage_inline on folio->index > 0 with only some buffers
-+	 * uptodate: keeps their data, zeroes the other buffers and marks all
-+	 * of them uptodate. Buffered writes after a delalloc conversion
-+	 * leave such a folio behind until writeback destroys the inline data.
-+	 */
-+	folio = __filemap_get_folio(&inode->i_data, 2,
-+				    FGP_LOCK | FGP_ACCESSED | FGP_CREAT,
-+				    GFP_KERNEL);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(folio));
-+	kaddr = kmap_local_folio(folio, 0);
-+	memset(kaddr, 0xff, PAGE_SIZE);
-+	memset(kaddr + TEST_BLOCK_SIZE, 0xab, TEST_BLOCK_SIZE);
-+	kunmap_local(kaddr);
-+	head = create_empty_buffers(folio, TEST_BLOCK_SIZE, 0);
-+	set_buffer_uptodate(head->b_this_page);
-+
-+	ret = ext4_readpage_inline(inode, folio);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_TRUE(test, folio_test_uptodate(folio));
-+	KUNIT_EXPECT_FALSE(test, folio_test_locked(folio));
-+	kaddr = kmap_local_folio(folio, 0);
-+	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr, 0, TEST_BLOCK_SIZE));
-+	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr + TEST_BLOCK_SIZE, 0xab,
-+					   TEST_BLOCK_SIZE));
-+	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr + 2 * TEST_BLOCK_SIZE, 0,
-+					   PAGE_SIZE - 2 * TEST_BLOCK_SIZE));
-+	kunmap_local(kaddr);
-+	bh = head;
-+	do {
-+		KUNIT_EXPECT_TRUE(test, buffer_uptodate(bh));
-+		bh = bh->b_this_page;
-+	} while (bh != head);
-+	folio_put(folio);
-+
- 	/* 4. ext4_readpage_inline when ext4_get_inode_loc fails -> propagates error */
- 	truncate_inode_pages(&inode->i_data, 0);
- 	ctx->get_inode_loc_err = -EIO;
-
--- 
-2.56.1
+Best regards,
+--  
+Florian Schmaus <flo@geekplace.eu>
 
