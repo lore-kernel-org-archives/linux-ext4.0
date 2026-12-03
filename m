@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291069;
-	b=l5FmerkuvgRb/Eeype7+Tp9RwlkPiomSiqXNAlX7UYnc13D09rEo+8ggTHFc7GC3bS0K
-	 HQDxb9OmZkJN2q4jiO6Cunlql4cqgf0Kjz/hUhFgacfV8xnYkE8vidiKrRlc6yd4xD0g8
-	 u36kG9/aITqRECXhV9Hu3wja+38aRL+2LnXAxzsMBLd/BzMluq+lsBHr3XNzQCD1HOCT0
-	 NhtWLjMGxTvOpo1l3DAwCVn+7MQzAszMEgQYDSvOvIa72/RFuP/UDJU8j2tlLvPXR1tp9
-	 nWTek2XsqLZ+NU4DcDcsVtj9mQyh2XRMrNPWwrIMDb80xxvcjg6O9bHvLR8smPLekyQ==
+	t=1796291292;
+	b=PmExG/dvcfNCiaVrurPqZwRxsD/wOVkv5LuJD4WHQ1Pk5xAurcuuixvKvcW8ivbwgXjO
+	 dF0C6Pqjpf/bkcV4cWv86j5eeHrmq6OEiaYFGXxjMDPzGlBEtb81yIoUXBHOoJsteqVgu
+	 XbvEPrQglx8Wu0fsLIQXXi4a2lKTJpIWAfVHcArvkUHYIgaLxkV9ody103/26pAVpCxJv
+	 QudxMk3B8OcR5PL0ySboDRBtzxJiVEO41yTq7fk+/+aWyHFxDRgbPN3IWX5TbtZB1G6dB
+	 uxLYNEZLdX10yjhVLisuedCwpbXOiBsjqhG1bMiP4RarpKyJKxAYMRM2rJOioB8cktQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291292;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fFCgYXtLCvzz6LasTL4frnLcqbCVOrexjsZBa2ZbSSw=;
-	b=2cnBonF86is4O7Xuf4N589zOkt0kxuRLA0RI978X4X/M45LSbq2z0wZ0Ntizjo11RtVE
-	 QXgL6lldXr+OoBEkvoqqu29+3iN0L0ZSaIMPZY5Rz5We38nGWhrJkmOjXQU2oT3YQde88
-	 mUcrKMPaBTsTpZjrpf5jAyJIqV3M9M8K9sB3vBmbEYqbj7Er+N7miBpLr2kwb/RCDuzxu
-	 CMxUet0GOyJLZrdTiyd9fzk6qFCg7nolp4DfEiJDYpruKXFSP9KvZdmzVZZlIhKAkim3F
-	 V0IbwChgPaLmFUCNZdS9+mvVSMoEo13nDtXbB8pIe+7ImnRvJ2iGXMTbGeujAMNMasQ==
+	bh=m4GV+14dFV9sesWVtpO6wwui0imEB80M/ETqwe+eG94=;
+	b=rlMxxxnn+POqO4et08V+0Z/bp0cudhYC26LW0imTo5YwwH0mDZSrL5cH25tgWOeiPzSX
+	 cjkNkhVaJi8LexTPl3XrQAwK1LyEZdK5MrSBm8EjW4S6+RQJDpdNdRt4FuRAdUzk+Icfq
+	 6qAM0DwcWzzYajBDWjRITpu350xdLEEIt9LM5+RtjDf29tcTlVs0LJD7dSonACj8VeoUK
+	 gCo+VrSRzvSTFa/zXjE0PRZ/jDPZH5BXu3aznmW3oVvGgqzXKol1CruSadXqeRB3d2Bay
+	 1/sZbOpOWEyVwjcg+J8TI9Brew7bVKxFtDdZodAlGUC34K4bOJ854RDL954SbrPCFrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMA9PCqz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5UR9nro;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4924606A334
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABE8606A337
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMA9PCqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE7D1F00899;
-	Thu,  3 Dec 2026 09:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5UR9nro
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F4A1F00893;
+	Thu,  3 Dec 2026 09:48:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291069;
-	bh=fFCgYXtLCvzz6LasTL4frnLcqbCVOrexjsZBa2ZbSSw=;
+	s=k20260515; t=1796291292;
+	bh=m4GV+14dFV9sesWVtpO6wwui0imEB80M/ETqwe+eG94=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TMA9PCqzmIbK5GqJ5IQCt8L4ByntzJT2E4zdlN7QVVshlR63hwtM3/XHHBy6rnAzv
-	 x0mozLhbat/1KrySXE1HiLCKDAxEtqCgJ5vOKkuooHwmOxQOkaWEbalWoLJXD3zx4d
-	 b8kTASJNVVcp0jGRW3TPFoU6MGaeleXov3ywyG5qjJi0Tyyf/IWbkn/l9BA9z7kiGA
-	 3HkbQmQVgGze5PUasvfHF9c3RN2AmAXE7fc/kMT9Yoa78TSEPve+0Px6uHxObnCPcR
-	 ygtFAvaYt3a/i1xIY7JCwR3v+eNwAbIm9+2Kj1YfzKs9y4vB6VMSBriBekQ3A0D/wc
-	 xhldzmsMVChtw==
-Message-ID: <sashiko-outbox-247494@kernel.org>
+	b=I5UR9nrocL4E/9cydp2eS/HplmXCrtmRp6v0o+owFDDitHGouoV1Uvr/HLHgCPRL2
+	 I0hOHJYp77C8LG1BIUMADJ2e9nvLttcw3huQshRJW1epPKfxiWCt3anfXBLBWUv8W2
+	 DtKdyIzio/CjNUNKSTZbC7nfmBgLSIJIUohx+T60XAdNCwiMh21XdQeLCbFX+6mnXg
+	 +PawQHe38IV1aTdnbCgDgEXn1IAXdmadGFqJvvbVJWkqa/o3lQVlaWpwC68+RnGqFJ
+	 PJoTlox3SGxD/vbDJbpTNhzazVxf1MnyMKVPVXoF77fT7r+N6ovbkbc0dwncirFTns
+	 ccu6hgeyZ1qOw==
+Message-ID: <sashiko-outbox-247499@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: punch hole beyond i_size
+Subject: Re: [PATCH v4] ext4: restore mode precisely when ACL chmod fails
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ding Feng" <dingf3ng@gmail.com>
+To: Alan <3164729207@qq.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261203091435.73786-1-dingf3ng@gmail.com>
-References: <20261203091435.73786-1-dingf3ng@gmail.com>
+In-Reply-To: <tencent_DEB80DE95137BB46140E9E6CB67DE0180008@qq.com>
+References: <tencent_9DB0E32EA413DD3419E9397CB335F565620A@qq.com>
+ <tencent_DEB80DE95137BB46140E9E6CB67DE0180008@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:44:29 +0000
+Date: Thu, 03 Dec 2026 09:48:11 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,160 +60,259 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] ext4: exclusive end_lblk in ext4_fc_track_range() overflows on
-  punch hole
-- [Low] ext4: Fixes trailer cites a4bb6b64e39a instead of 2be4751b21ae
-- [Low] ext4: ext4_punch_hole() zeroes past EOF when offset is in EOF
-  block tail
+- [High] ext4: split ACL and i_mode updates across separate JBD2
+  transactions
+- [High] ext4: ext4_setattr() can persist uid/gid with uncleared setid
+  bits on disk
+- [Medium] ext4: ext4_acl_chmod() ignores ext4_journal_stop() error
+  return
+- [Medium] ext4: ext4_setattr() bypasses inode_set_ctime_deleg() for
+  ATTR_CTIME_SET
+- [Medium] ext4: ext4_setattr() unconditionally stamps ctime after
+  setattr_copy()
+- [Low] ext4: ext4_setattr() updates ctime on ATTR_MODE without
+  ATTR_CTIME
+- [Low] ext4: ext4_acl_chmod() has unused params and duplicates
+  ext4_set_acl()
+- [Low] ext4: ext4_setattr() dirties inode on failed setattr with
+  unchanged uid/gid
+- [Low] ext4: ext4_setattr() runs redundant in_group_or_capable() before
+  ACL chmod
 --
 
-commit 6c7b0de4bc9b53afc710b59ac9a160251726fde0
-Author: Ding Feng <dingf3ng@gmail.com>
+commit a1eb006c5ae5fa01330ebb5ffaa3d22edaa6640c
+Author: Alan <3164729207@qq.com>
 
-> ext4: punch hole beyond i_size
->
-> ext4_punch_hole() returns early when the hole starts at or past i_size,
-> and otherwise ends it at the block that holds i_size. Blocks that
-> fallocate(FALLOC_FL_KEEP_SIZE) allocated past EOF can therefore never be
-> punched out; only a truncate frees them. XFS and tmpfs remove them.
-> fallocate(2) says that "within the specified range, partial filesystem
-> blocks are zeroed, and whole filesystem blocks are removed
-> from the file".
->
-> A 4096-byte file with 1 MiB allocated by FALLOC_FL_KEEP_SIZE, then
-> PUNCH_HOLE|KEEP_SIZE over [4096, 1M), on v7.4-rc5 (x86_64, QEMU):
->
->   ext4   st_blocks 2048 -> 2048
->   xfs    st_blocks 2048 -> 8
->   tmpfs  st_blocks 2048 -> 8
->
-> Hugh Dickins reported this in 2012 [1]. Allison Henderson's fix removed
-> the early return [2], and Lukas Czerner carried it in a later series,
-> but it was held back: the LSF 2012 discussion concluded to wait for range
-> locks rather than take i_mutex for a punch beyond i_size [3]. Today
-> ext4_punch_hole() always runs with the inode lock held.
->
-> Remove extents up to the end of the range. Partial-block zeroing still
-> stops at the block that holds i_size, so nothing past EOF is written.
->
-> [1] https://lists.openwall.net/linux-ext4/2012/01/12/3
-> [2] https://lists.openwall.net/linux-ext4/2012/01/14/7
-> [3] https://lists.openwall.net/linux-ext4/2012/05/16/3
->
-> Reported-by: Hugh Dickins <hughd@google.com>
-> Fixes: a4bb6b64e39a ("ext4: enable "punch hole" functionality")
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+ext4: restore mode precisely when ACL chmod fails
+
+This commit adds ext4_acl_chmod() and reorders ext4_setattr() to update
+the access ACL before calling setattr_copy() and mark_inode_dirty(), with
+a recovery path to persist ownership or setid changes if the ACL update
+fails.
+
+> diff --git a/fs/ext4/acl.c b/fs/ext4/acl.c
+> index 59fac55a24261..26ae3c60091d6 100644
+> --- a/fs/ext4/acl.c
+> +++ b/fs/ext4/acl.c
+> @@ -269,6 +269,75 @@ ext4_set_acl(const struct mnt_idmap *idmap, struct d=
+entry *dentry,
+>  	return error;
+>  }
+> =20
+> +/*
+> + * Update the access ACL for a mode change without touching inode->i_mod=
+e.
+> + * ext4_setattr() uses this so a failed ACL update cannot persist the new
+> + * mode through an unrelated mark_inode_dirty() from the xattr path.
+> + */
+> +int
+> +ext4_acl_chmod(const struct mnt_idmap *idmap, struct dentry *dentry,
+> +	       umode_t mode)
+> +{
+> +	struct inode *inode =3D d_inode(dentry);
+> +	struct posix_acl *acl;
+> +	handle_t *handle;
+> +	int error, credits, retries =3D 0;
+> +
+> +	if (!IS_POSIXACL(inode))
+> +		return 0;
+> +	if (!inode->i_op->set_acl)
+> +		return -EOPNOTSUPP;
 
 [Severity: Low]
-Commit a4bb6b64e39a ("ext4: enable "punch hole" functionality") did not
-check offset >=3D inode->i_size or clamp the hole end to i_size.  Both were
-introduced in commit 2be4751b21ae ("ext4: fix 2nd xfstests 127 punch hole
-failure").  Should the Fixes tag be updated to:
+This isn't a bug, but idmap is unused here and dentry is only used to
+extract d_inode(dentry) for an ext4-internal helper called only from
+ext4_setattr().  The inode->i_op->set_acl check is also unnecessary since
+ext4_acl_chmod() never calls ->set_acl and notify_change() already
+rejects symlinks.
 
-  Fixes: 2be4751b21ae ("ext4: fix 2nd xfstests 127 punch hole failure")
+The journal and -ENOSPC retry loop below also duplicates ext4_set_acl();
+sharing a common helper would avoid the duplication and make it easier to
+keep the ACL and i_mode updates in a single transaction.
+
+[ ... ]
+
+> +	error =3D __ext4_set_acl(handle, inode, ACL_TYPE_ACCESS, acl,
+> +			       0 /* xattr_flags */);
+> +	ext4_journal_stop(handle);
+
+[Severity: High]
+Does stopping the handle here split the access ACL update and the
+inode->i_mode update across two separate JBD2 transactions?
+
+Inside __ext4_set_acl() -> ext4_xattr_set_handle(), ext4_mark_iloc_dirty()
+serializes the old inode->i_mode into the first transaction, and for
+IS_SYNC(inode) files ext4_handle_sync() commits it synchronously before
+ext4_setattr() updates inode->i_mode via setattr_copy() and
+mark_inode_dirty() -> ext4_dirty_inode() in a second, non-synchronous
+transaction.
+
+This is a durability regression for IS_SYNC inodes and opens a
+crash-consistency window: if a crash or journal abort drops the second
+transaction after chmod(0640) on a 0604 file with an ACL, disk retains
+the new ACL with stale i_mode 0604, and acl_permission_check() skips ACL
+evaluation when (mode & S_IRWXG) is zero, honoring the stale other-read
+bit.  Updating inode->i_mode and calling ext4_mark_inode_dirty(handle,
+inode) inside this same handle after __ext4_set_acl() succeeds, as
+ext4_set_acl() does, would keep both updates atomic on disk.
+
+[Severity: Medium]
+Can ignoring the return value of ext4_journal_stop(handle) silently drop
+synchronous commit or handle-abort errors?
+
+When IS_SYNC(inode) is set, ext4_xattr_set_handle() marks the handle
+synchronous so ext4_journal_stop() waits for commit and returns any I/O
+or abort error.  Discarding it lets ext4_setattr() proceed with
+setattr_copy() and return 0 to userspace despite the failed commit.
+Capturing error2 =3D ext4_journal_stop(handle) and assigning error =3D erro=
+r2
+when !error, as ext4_xattr_set() does, would propagate the failure.
+
+[ ... ]
 
 > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..8031463792b15 100644
+> index b4d581aa5ee1a..4869ca72d22e2 100644
 > --- a/fs/ext4/inode.c
 > +++ b/fs/ext4/inode.c
 
 [ ... ]
 
-> @@ -5371,19 +5372,16 @@ int ext4_punch_hole(struct file *file, loff_t off=
-set, loff_t length)
->  	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
->  		max_end =3D EXT4_SB(sb)->s_bitmap_maxbytes - sb->s_blocksize;
+> @@ -7173,8 +7178,67 @@ int ext4_setattr(const struct mnt_idmap *idmap, st=
+ruct dentry *dentry,
+>  	if (orphan && inode->i_nlink)
+>  		ext4_orphan_del(NULL, inode);
 > =20
-> -	/* No need to punch hole beyond i_size */
-> -	if (offset >=3D inode->i_size || offset >=3D max_end)
-> +	if (offset >=3D max_end)
->  		return 0;
-> -
-> -	/*
-> -	 * If the hole extends beyond i_size, set the hole to end after
-> -	 * the block that contains i_size to save pointless tail block zeroing.
-> -	 */
-> -	if (end >=3D inode->i_size)
-> -		end =3D round_up(inode->i_size, sb->s_blocksize);
->  	if (end > max_end)
->  		end =3D max_end;
->  	length =3D end - offset;
-
-[Severity: High]
-Can removing the i_size clamp cause ei->i_fc_lblk_len to overflow to 0 in
-fast commit tracking?
-
-With huge_file enabled, ext4_max_size() sets sb->s_maxbytes to
-0xffffffffLL << blkbits.  Without the i_size clamp, punching
-[0, sb->s_maxbytes) on a file of any size sets end_lblk to 0xffffffffU,
-which ext4_punch_hole() passes to an inclusive-end API:
-
-fs/ext4/inode.c:ext4_punch_hole() {
-    ...
-	start_lblk =3D EXT4_B_TO_LBLK(inode, offset);
-	end_lblk =3D end >> inode->i_blkbits;
-    ...
-	ext4_fc_track_range(handle, inode, start_lblk, end_lblk);
-}
-
-In __track_range(), ei->i_fc_lblk_len is computed as
-__arg->end - __arg->start + 1 in 32-bit ext4_lblk_t arithmetic.  When
-start_lblk is 0 and end_lblk is 0xffffffffU, ei->i_fc_lblk_len wraps to 0.
-
-On fsync(), ext4_fc_snapshot_inode_data() treats 0 as no modified ranges
-and succeeds without logging DEL_RANGE or prior ADD_RANGE records.  Crash
-recovery then resurrects the punched extents (risking block cross-linking)
-and drops prior writes from the same transaction.
-
-For ordinary post-EOF punches, tracking exclusive end_lblk also includes
-an uncached block past the hole, hitting EXT4_FC_SNAP_ERR_ES_MISS and
-falling back to a full journal commit.  On sub-block punches, calling it
-outside if (end_lblk > start_lblk) passes start_lblk >=3D end_lblk.
-
-Moving ext4_fc_track_range(handle, inode, start_lblk, end_lblk - 1)
-inside if (end_lblk > start_lblk) fixes both.
-
-> +	/*
-> +	 * Blocks past i_size (from FALLOC_FL_KEEP_SIZE) are removed too, but
-> +	 * nothing after the block that contains i_size needs zeroing.
-> +	 */
-> +	zero_end =3D min_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize=
-));
-> =20
->  	ret =3D ext4_update_disksize_before_punch(inode, offset, length);
->  	if (ret)
->  		return ret;
-> =20
-> @@ -5394,9 +5392,12 @@ int ext4_punch_hole(struct file *file, loff_t offs=
-et, loff_t length)
->  	if (ret)
->  		return ret;
-> =20
-> -	ret =3D ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed=
-);
-> -	if (ret)
-> -		return ret;
-> +	if (offset < zero_end) {
-> +		ret =3D ext4_zero_partial_blocks(inode, offset, zero_end - offset,
-> +					       &partial_zeroed);
-> +		if (ret)
-> +			return ret;
-> +	}
+> -	if (!error && (ia_valid & ATTR_MODE))
+> -		rc =3D posix_acl_chmod(idmap, dentry, inode->i_mode);
+> +	if (!error && (ia_valid & ATTR_MODE)) {
+> +		umode_t new_mode =3D attr->ia_mode;
+> +
+> +		if (!in_group_or_capable(idmap, inode,
+> +					 i_gid_into_vfsgid(idmap, inode)))
+> +			new_mode &=3D ~S_ISGID;
 
 [Severity: Low]
-Will this still zero and dirty the EOF block when offset is at or past
-i_size?
+Is this in_group_or_capable() check dead work before ext4_acl_chmod()?
 
-When i_size is not block-aligned and a punch starts in the EOF block tail
-(i_size <=3D offset < round_up(i_size, sb->s_blocksize)), offset < zero_end
-is true.  ext4_zero_partial_blocks() then reads and dirties or journals
-the written EOF block, triggering writeback (synchronously under O_SYNC).
+ext4_acl_chmod() passes new_mode only to __posix_acl_chmod_masq() (which
+reads only S_IRWXU, S_IRWXG, and S_IRWXO) and posix_acl_equiv_mode(),
+ignoring S_ISGID, and setattr_copy() immediately runs the same
+in_group_or_capable() check again.  When inode->i_gid is not in the
+caller's groups, this triggers a duplicate audited CAP_FSETID LSM check
+on every chmod().
 
-Guarding the call with if (offset < inode->i_size) avoids writing past
-EOF while keeping zero_end for punches starting below i_size.
+> +
+> +		/*
+> +		 * Update the ACL without touching inode->i_mode.  The xattr
+> +		 * path can dirty the inode (for example through dquot) while
+> +		 * this runs; changing i_mode here would let that write persist
+> +		 * a mode whose ACL update later fails.
+> +		 */
+> +		rc =3D ext4_acl_chmod(idmap, dentry, new_mode);
+
+[Severity: High]
+Can moving setattr_copy() after ext4_acl_chmod() persist a new i_uid or
+i_gid on disk with S_ISUID or S_ISGID still set?
+
+Earlier in ext4_setattr(), the ownership transaction writes the new i_uid
+and i_gid to the journal while inode->i_mode still retains S_ISUID and
+S_ISGID.  Before this patch, setattr_copy() and mark_inode_dirty()
+cleared those bits immediately; now ext4_acl_chmod() runs first and can
+force-commit that state via IS_SYNC(inode) or ext4_should_retry_alloc()
+on -ENOSPC, or abort the journal on an xattr I/O error so the recovery
+mark_inode_dirty() silently drops the clear in ext4_dirty_inode().
+
+When a privileged chown() changes a user-created 04755 ACL executable to
+root, a crash or journal abort in this window can leave a setuid-root
+executable on disk.
+
+[ ... ]
+
+> +			if (restore !=3D old_mode ||
+> +			    (ia_valid & (ATTR_UID | ATTR_GID))) {
+> +				inode->i_mode =3D restore;
+
+[Severity: Low]
+Should this check whether ownership actually changed instead of testing
+ia_valid & (ATTR_UID | ATTR_GID)?
+
+Callers such as __nfsd_setattr() can pass ATTR_UID or ATTR_GID alongside
+ATTR_MODE even when the requested uid/gid already matches the inode, so
+the earlier ownership transaction does not run.  If ext4_acl_chmod() then
+fails on a directory or non-setid file, this still advances ctime,
+increments i_version, and dirties the inode even though no attribute
+changed.
+
+> +				if (ia_valid & ATTR_CTIME_SET)
+> +					inode_set_ctime_to_ts(inode,
+> +							      attr->ia_ctime);
+> +				else
+> +					inode_set_ctime_current(inode);
+
+[Severity: Medium]
+Can calling inode_set_ctime_to_ts() for ATTR_CTIME_SET violate ext4's
+FS_MGTIME contract?
+
+Because ext4_fs_type sets FS_MGTIME, concurrent stat() callers run
+fill_mg_cmtime() locklessly and can race with the plain WRITE_ONCE()
+stores in inode_set_ctime_to_ts():
+
+CPU0                              CPU1
+ext4_setattr()
+  inode_set_ctime_to_ts()
+    WRITE_ONCE(i_ctime_sec, ...)
+                                  fill_mg_cmtime()
+                                    atomic_fetch_or(I_CTIME_QUERIED, pcn)
+    WRITE_ONCE(i_ctime_nsec, ...) <-- clears I_CTIME_QUERIED
+
+It also skips inode_set_ctime_deleg()'s monotonicity and future-clamping
+checks when an NFSv4 delegated setattr combines ATTR_CTIME_SET with
+ownership and mode changes.  Using inode_set_ctime_deleg() here would
+match setattr_copy_mgtime().
+
+[ ... ]
+
+> +	if (!error && !rc) {
+> +		if (inc_ivers)
+> +			inode_inc_iversion(inode);
+> +		setattr_copy(idmap, inode, attr);
+> +		/*
+> +		 * ext4_xattr_set_handle() advanced ctime while updating the
+> +		 * ACL.  Do not let setattr_copy() rewind it to the timestamp
+> +		 * snapshotted before the ACL transaction.
+> +		 */
+> +		if ((ia_valid & ATTR_MODE) && !(ia_valid & ATTR_CTIME_SET))
+> +			inode_set_ctime_current(inode);
+
+[Severity: Medium]
+Can this unconditional inode_set_ctime_current() break i_mtime =3D=3D i_cti=
+me
+on FS_MGTIME ext4 mounts and add redundant multigrain timestamp work?
+
+Because ext4_fs_type sets FS_MGTIME, setattr_copy() dispatches to
+setattr_copy_mgtime(), which already calls inode_set_ctime_current() when
+ATTR_CTIME is set (never rewinding to attr->ia_ctime) and reuses that
+same timestamp for i_mtime.  Calling inode_set_ctime_current() a second
+time on a combined ATTR_MODE | ATTR_MTIME | ATTR_CTIME operation such as
+truncate() on a setid file can advance i_ctime past i_mtime if a
+concurrent stat() sets I_CTIME_QUERIED or the coarse clock ticks between
+the two calls.
+
+Rewind protection is only needed when !is_mgtime(inode) && (ia_valid &
+ATTR_CTIME) && !(ia_valid & ATTR_CTIME_SET) and an ACL xattr was actually
+updated.
+
+[Severity: Low]
+Does this also advance i_ctime when ATTR_MODE is passed without
+ATTR_CTIME?
+
+Internal callers such as ovl_set_attr() and __remove_privs() invoke
+notify_change() with ATTR_MODE and without ATTR_CTIME, where
+setattr_copy() intentionally leaves i_ctime untouched.  This regression
+updates i_ctime unconditionally even when no POSIX ACL exists.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203091435.7378=
-6-1-dingf3ng@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_DEB80DE9513=
+7BB46140E9E6CB67DE0180008@qq.com?part=3D1
