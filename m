@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287075;
-	b=4wdad234bgbI1Ua6lrlZBwRUINyCulEVAY9lF88zfktpsULOfKBnsqBteXtT/iDGms4W
-	 kOGQf/hgoRgm0VJ35+DtT9f0iOfWQqr9wlSHeJwF8/4/H+74nctid7RKQ0JD1DtrTyT89
-	 WqmcRKoP5tKmwJp4BAD05XRBAwo1lXi5KDrFjl1B8t3lWzhSHxLCgYsl+w/NsD+w2A/fi
-	 +MD9EHk/OmZ26z1P5efTdNrZe0RtyQhQ63VcvUQi8yudRVqF/Ph2Aw5mr72rC6ptiEhN6
-	 HZGzIMH4Wti7PkvIFnl4pHsATJutDqzo6gqTRzY2M3+EmojHMW4vjYVS/NBGFODRvzA==
+	t=1796288432;
+	b=ttPL9t0SThb5s2aagNQdOgOToMM/ihSifXfekE20sQJHtBf7q72AZ3DMbH1jER6K534g
+	 DM8lsDr+7+nD6W/YbS24Ap4PctkWKCO4T5UHbHvOIbG1kvLDhy7IQjT2b+5/lLAeUEGoc
+	 AsySpPrKZEQIdGkDue2Z/bH9891jHM4ZyvFTmMTlETzzMxKqSuZYgkMXpY9dAY0jf1R3e
+	 TsU1Pj629m6Nb9+ULWDqZT9nTFhK10uO3QbKzPTUCoVxDp4HEvm6w3gIWOh2TenzCyQPz
+	 0eN8xBrc1ri/ReK3cm4sm8nPhT19LBF0Qmkj2cVSBHYjxO6r4hi4XVOWFZwqkf1y+uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287075;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-SRS-Rewrite;
-	bh=gxEpii5jY98AEKydDPtvoD+EhnWyFHNCFHAdryjWeqY=;
-	b=d5zoT5Q+0pdlW62TOc/XLQctIwwhvY31WOP/oQtU5Rcroy+vtkYiBit7HHO7zlSVjWnp
-	 yoPwCVcW+P6qAjYuuytS9GW8IJ66eOdy6a4nSn18I9E7gZ8/9wnPU5xfSWY1A6ebJH6Xf
-	 AeAAPoc+7cM+ET6C9eeYJmJVtyBNjilldxBJMXaTDWHYJkpKHt6E8FbKNF17AtGI4D0Hp
-	 f6XomZhf+g8+LP7a3Y6nA8zafx64DeCtPjKXtqchKD8X8AZ5uSqREo0B87N0I6zXAvdfU
-	 OZTzVs2uPhXXnWFAyRWTVBkVKM5qLI8VKQB4XgdNyeJ+zTkqy6Kc9iFPsu7VGKYjZXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288432;
+	h=DMARC-Filter:DKIM-Signature:To:Subject:X-Mailer:Cc:From:Date:
+	 Content-Type:Message-Id:Mime-Version:X-Lms-Return-Path:
+	 X-Original-From:Content-Transfer-Encoding;
+	bh=eb+rj5L+yxMHWK9Sg6xXDshFJafjxzNTfggzj9f+ivQ=;
+	b=mogtpRcmPZUSWGJRSFAmbWRCUPzU46+bM/165nhzBcBs3/+qNhw+D9dqOnTKKBPzJxeV
+	 EuXMO/vdbMKI47n9a9BFp5bHr+0ovMQY2M3zF7yetvcgp8YIolc2kxad+/hS1ZQgBCmDe
+	 YeOefiy87iFs9tI9+FTvZEVNULMdN9PAZuqX+txCNVqOQFxDl3qj8VEhOncw4PA2kzWVO
+	 HtaaZ+m2YAFqExfPSVCiZ+AHojx/HpOOrTfjbtyPot6BO6XdSU7TUqp6OclTG8cldafd7
+	 dZSGH5u4+fSKo8EouqMwflZoTyvMDQoZtezBI9/2uUKA0FOs/q8WkKEJ1mpEYN6/shA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=lst.de;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o9c+Y8ev;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="AiO/hzhE";
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E18606A322;
-	Thu,  3 Dec 2026 08:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E18606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD810606A322
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD810606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o9c+Y8ev
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AiO/hzhE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
-	Content-ID:Content-Description:In-Reply-To:References;
-	bh=gxEpii5jY98AEKydDPtvoD+EhnWyFHNCFHAdryjWeqY=; b=o9c+Y8evy5qj0j8iduph4O4ySK
-	rzytJl9IlI1J+uZRoNhiiYm5DRbnw8HT/Gbv0rHyhz4uDpMwxrevOfFmlc8nwVb/l8FPgBYGiMw+G
-	myDrPN07jt+4PR0sJZ3J29OiOoXhdk7yYLx+tSBNK1/sUKU08RHC8dukO7Osev6HpTI8nptZFgDva
-	w6qD3Tmy2Je+xK+fz+g2Qc+cz42hn2ahjZfjaoeegteFIttFrrkh3TqhYapi1uR7so141CD728xd/
-	T0i3WpoWzEtMIjVeYb78Zh/OPFrmRAc3wzJ0+gfI/P28IJV7kGHd8C465VmUlgTlpvqC4J9cAAGtM
-	Wub2Ai4w==;
-Received: from 2a02-8389-2301-9f00-1d8d-b225-bb4b-bd8f.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:1d8d:b225:bb4b:bd8f] helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2K5-0000000Dsh2-0eLy;
-	Thu, 03 Dec 2026 08:37:49 +0000
-From: Christoph Hellwig <hch@lst.de>
-To: brauner@kernel.org
-Cc: cem@kernel.org,
-	tytso@mit.edu,
-	changfengnan@bytedance.com,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] iomap: don't use iomap_iter for simple dio reads
-Date: Thu,  3 Dec 2026 09:36:40 +0100
-Message-ID: <20261203083744.2089627-1-hch@lst.de>
-X-Mailer: git-send-email 2.53.0
+ s=2212171451; d=bytedance.com; t=1796288425; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=eb+rj5L+yxMHWK9Sg6xXDshFJafjxzNTfggzj9f+ivQ=;
+ b=AiO/hzhEaGtxmLp6eXrPzTFxYgpRM3rSyGpk/CzVuOuRAYcPBIP0k+jdhE47R3t0uFM5M4
+ w999BHWV1E4UlhGO693fknAHoXPIV0DFAw4H9nYz5P6s0qxeASXpOmobUMK/5P0DQ5Bjd9
+ eQlwRy6xMHoYqapDpTAPXkwTsO7kswCQP3g1oDZGCyZ1NH4ClQ95JtAla2CzyT/Z7OaMhV
+ ifZp8TDznOIHg6UgEJ+PQEEAVeVDxwchPIoAC2KZf9qsdqeoItoVkuKAuHxXNucvkfLWL5
+ t/9i6tY74YIfMIIBeoDpCzCEqKOiAT8QhcfFBFIGLp8X/RRTDZ0cByB6n0ZrhQ==
+To: "Theodore Ts'o" <tytso@mit.edu>, 
+	"Andreas Dilger" <adilger.kernel@dilger.ca>
+Subject: [PATCH v2 RESEND] ext4: cancel dirty accounting for folios without buffers
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Cc: "Baokun Li" <libaokun@linux.alibaba.com>, "Jan Kara" <jack@suse.cz>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, 
+	"Zhang Yi" <yi.zhang@huawei.com>, "Zhang Yi" <yizhang089@gmail.com>, 
+	"Muchun Song" <muchun.song@linux.dev>, <linux-ext4@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Date: Thu,  3 Dec 2026 17:00:09 +0800
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261203090009.16730-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,377 +65,69 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b112fa0+0d8fb9+vger.kernel.org+zhujia.zj@bytedance.com>
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-Simple dio reads do not use the iter model, instead they only support
-a one-time mapping.  Removing the relatively larger iomap_iter and
-provide separate callbacks that directly do the read-only mapping.
-The downside of this is a bit of code duplication for the file system
-callbacks, although even that has the small upside of only inlining
-the smaller special-purpose version compared to the generic one.
+Since commit cc5095747edf ("ext4: don't BUG if someone dirty pages
+without asking ext4 first"), mpage_prepare_extent_to_map() handles dirty
+folios without buffer heads by warning, clearing PG_dirty, and skipping
+them. ext4 cannot write these folios because there are no buffer heads to
+map and submit.
 
-Fengnan Chang tested this with the workloads that originally motived
-the simple dio read code, and the results are encouraging:
+That recovery leaves dirty accounting behind: folio_clear_dirty() clears
+PG_dirty but does not undo the accounting charged when the folio was
+dirtied. We have seen this in production as Dirty/nr_dirty staying high
+while Writeback/nr_writeback and device write IO stayed near zero, with
+many writer tasks blocked in balance_dirty_pages() throttling. Thus the
+warning-and-skip recovery can still become a dirty-throttle DoS.
 
-Single-core performance improves significantly:
+Use folio_cancel_dirty() so dropping PG_dirty also cancels the dirty
+accounting. Then cycle the folio through writeback state so the generic
+writeback helpers update the xarray DIRTY/TOWRITE tags.
 
-  ext4 / IOPOLL:	+4.77% to +6.86%
-  ext4 / IRQ:		+3.51% to +7.73%
-  XFS / IOPOLL:		+4.77% to +12.03%
-  XFS/ IRQ:		+8.74% to +9.30%
-
-perf stat reports a reduction by ~201 insns/IO on ext4 (5155.6 -> 4954.2)
-and by ~365 +insns/IO on XFS (5501.7 -> 5136.7).
-
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Tested-by: Fengnan Chang <changfengnan@bytedance.com>
+Fixes: cc5095747edf ("ext4: don't BUG if someone dirty pages without asking ext4 first")
+Cc: stable@vger.kernel.org
+Suggested-by: Zhang Yi <yizhang089@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 ---
- fs/ext4/ext4.h        |  3 ---
- fs/ext4/file.c        | 39 +++++++++++++++++++++++++++++++++-
- fs/ext4/inode.c       |  3 +--
- fs/iomap/direct-io.c  | 26 ++++++++++++-----------
- fs/xfs/xfs_file.c     | 49 ++++++++++++++++++++++++++++++++++++++++++-
- fs/xfs/xfs_iomap.c    |  2 +-
- fs/xfs/xfs_iomap.h    |  4 ----
- include/linux/iomap.h | 37 ++++++++++++++++----------------
- 8 files changed, 120 insertions(+), 43 deletions(-)
+Resend notes:
+- No code changes since v2 (rebased onto v7.4-rc4+, commit ca20d5a011d3).
+- Collected Reviewed-by from Zhang Yi.
+- Previous submission:
+  https://lore.kernel.org/all/20260626100740.52455-1-zhujia.zj@bytedance.com/
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..128198ecf064 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -4371,9 +4371,6 @@ DECLARE_IOMAP_ITER_NEXT(ext4_iomap_buffered_da_write_next);
- 
- extern const struct iomap_write_ops ext4_iomap_write_ops;
- 
--int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
--		unsigned flags, struct iomap *iomap, struct iomap *srcmap);
--
- static inline int ext4_buffer_uptodate(struct buffer_head *bh)
- {
- 	/*
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index cfb22d0d5728..856bfb2b5654 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -66,6 +66,43 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
- 	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
- }
- 
-+static int ext4_simple_begin(struct inode *inode, loff_t offset, loff_t length,
-+		unsigned flags, struct iomap *iomap)
-+{
-+	struct ext4_map_blocks map;
-+	u8 blkbits = inode->i_blkbits;
-+	int ret;
-+
-+	if ((offset >> blkbits) > EXT4_MAX_LOGICAL_BLOCK)
-+		return -EINVAL;
-+	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
-+		return -ERANGE;
-+
-+	/*
-+	 * Calculate the first and last logical blocks respectively.
-+	 */
-+	map.m_lblk = offset >> blkbits;
-+	map.m_len = min_t(loff_t, (offset + length - 1) >> blkbits,
-+			  EXT4_MAX_LOGICAL_BLOCK) - map.m_lblk + 1;
-+
-+	ASSERT(!(flags & IOMAP_WRITE));
-+
-+	ret = ext4_map_blocks(NULL, inode, &map, 0);
-+	if (ret < 0)
-+		return ret;
-+	if ((map.m_flags & EXT4_MAP_UNWRITTEN) ||
-+	    !(map.m_flags & EXT4_MAP_MAPPED))
-+		return -ENOTBLK;
-+
-+	iomap->flags = 0;
-+	iomap->type = IOMAP_MAPPED;
-+	iomap->bdev = inode->i_sb->s_bdev;
-+	iomap->addr = (u64)map.m_pblk << blkbits;
-+	iomap->offset = EXT4_LBLK_TO_B(inode, map.m_lblk);
-+	iomap->length = EXT4_LBLK_TO_B(inode, map.m_len);
-+	return 0;
-+}
-+
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	ssize_t ret;
-@@ -91,7 +128,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		return generic_file_read_iter(iocb, to);
- 	}
- 
--	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-+	ret = iomap_dio_read_simple(iocb, to, ext4_simple_begin);
- 	if (ret == -ENOTBLK)
- 		ret = iomap_dio_rw(iocb, to, ext4_iomap_next, NULL, 0, NULL, 0);
- 	inode_unlock_shared(inode);
+Changes since v1:
+- After folio_cancel_dirty(), cycle the folio through writeback state so
+  generic writeback helpers update PAGECACHE_TAG_DIRTY/TOWRITE, as
+  suggested by Yi and Jan.
+
+ fs/ext4/inode.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..f987991b48c2 100644
+index 07a62d8569d3..2716b859f759 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -4012,8 +4012,7 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
- 	return ret;
- }
- 
--
--int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
-+static int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 		unsigned flags, struct iomap *iomap, struct iomap *srcmap)
- {
- 	int ret;
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 0d6ce1a30b2c..6fa1ca9c30b7 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -980,30 +980,32 @@ static void iomap_dio_simple_end_io(struct bio *bio)
- }
- 
- ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
--		struct iomap_iter *iomi)
-+		unsigned flags, struct iomap *iomap)
- {
--	gfp_t gfp = (iomi->flags & IOMAP_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
-+	struct inode *inode = file_inode(iocb->ki_filp);
-+	size_t count = iov_iter_count(iter);
-+	gfp_t gfp = (flags & IOMAP_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
- 	struct iomap_dio_simple *sr;
- 	unsigned int alignment;
- 	struct bio *bio;
- 	ssize_t ret;
- 
--	if (iomi->iomap.type != IOMAP_MAPPED ||
--	    iomi->iomap.offset + iomi->iomap.length < iomi->pos + iomi->len ||
--	    (iomi->iomap.flags & IOMAP_F_INTEGRITY)) {
-+	if (iomap->type != IOMAP_MAPPED ||
-+	    iomap->offset + iomap->length < iocb->ki_pos + count ||
-+	    (iomap->flags & IOMAP_F_INTEGRITY)) {
- 		ret = -ENOTBLK;
- 		goto out_dio_end;
- 	}
- 
--	alignment = iomap_dio_alignment(iomi->inode, iomi->iomap.bdev, 0);
--	if ((iomi->pos | iomi->len) & (alignment - 1)) {
-+	alignment = iomap_dio_alignment(inode, iomap->bdev, 0);
-+	if ((iocb->ki_pos | count) & (alignment - 1)) {
- 		ret = -EINVAL;
- 		goto out_dio_end;
- 	}
- 
- 	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
- 
--	bio = bio_alloc_bioset(iomi->iomap.bdev,
-+	bio = bio_alloc_bioset(iomap->bdev,
- 			       bio_iov_vecs_to_alloc(iter, BIO_MAX_VECS),
- 			       REQ_OP_READ, gfp, &iomap_dio_simple_pool);
- 	if (!bio) {
-@@ -1014,7 +1016,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
- 	sr->iocb = iocb;
- 	sr->dio_flags = 0;
- 
--	bio->bi_iter.bi_sector = iomap_sector(&iomi->iomap, iomi->pos);
-+	bio->bi_iter.bi_sector = iomap_sector(iomap, iocb->ki_pos);
- 	bio->bi_ioprio = iocb->ki_ioprio;
- 
- 	ret = bio_iov_iter_get_pages(bio, iter, BIO_MAX_SIZE,
-@@ -1023,7 +1025,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
- 	if (unlikely(ret))
- 		goto out_bio_put;
- 
--	if (bio->bi_iter.bi_size != iomi->len) {
-+	if (bio->bi_iter.bi_size != count) {
- 		iov_iter_revert(iter, bio->bi_iter.bi_size);
- 		ret = -ENOTBLK;
- 		goto out_bio_release_pages;
-@@ -1049,7 +1051,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
- 	}
- 	bio->bi_end_io = iomap_dio_simple_end_io;
- 	submit_bio(bio);
--	trace_iomap_dio_rw_queued(iomi->inode, iocb->ki_pos, iomi->len);
-+	trace_iomap_dio_rw_queued(inode, iocb->ki_pos, count);
- 	return -EIOCBQUEUED;
- 
- out_bio_release_pages:
-@@ -1057,7 +1059,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
- out_bio_put:
- 	bio_put(bio);
- out_dio_end:
--	inode_dio_end(iomi->inode);
-+	inode_dio_end(inode);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(__iomap_dio_read_simple);
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index ad1ce4f99ad8..ba46156128df 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -189,6 +189,53 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
- 	.bio_set	= &iomap_ioend_bioset,
- };
- 
-+static int
-+xfs_read_simple_begin(
-+	struct inode		*inode,
-+	loff_t			offset,
-+	loff_t			length,
-+	unsigned		flags,
-+	struct iomap		*iomap)
-+{
-+	struct xfs_inode	*ip = XFS_I(inode);
-+	struct xfs_mount	*mp = ip->i_mount;
-+	xfs_fileoff_t		offset_fsb = XFS_B_TO_FSBT(mp, offset);
-+	struct xfs_bmbt_irec	imap;
-+	struct xfs_iext_cursor	icur;
-+
-+	ASSERT(!(flags & ~(IOMAP_DIRECT | IOMAP_NOWAIT)));
-+
-+	if (xfs_is_shutdown(mp))
-+		return -EIO;
-+	if (xfs_need_iread_extents(&ip->i_df))
-+		return -ENOTBLK;
-+
-+	if (flags & IOMAP_NOWAIT) {
-+		if (!xfs_ilock_nowait(ip, XFS_ILOCK_SHARED))
-+			return -EAGAIN;
-+	} else {
-+		xfs_ilock(ip, XFS_ILOCK_SHARED);
-+	}
-+
-+	/* Hole, unwritten or dealloc? Pass. */
-+	if (!xfs_iext_lookup_extent(ip, &ip->i_df, offset_fsb, &icur, &imap) ||
-+	    imap.br_startoff > offset_fsb ||
-+	    imap.br_state == XFS_EXT_UNWRITTEN ||
-+	    isnullstartblock(imap.br_startblock)) {
-+		xfs_iunlock(ip, XFS_ILOCK_SHARED);
-+		return -ENOTBLK;
-+	}
-+	xfs_iunlock(ip, XFS_ILOCK_SHARED);
-+
-+	iomap->flags = 0;
-+	iomap->type = IOMAP_MAPPED;
-+	iomap->addr = BBTOB(xfs_fsb_to_db(ip, imap.br_startblock));
-+	iomap->offset = XFS_FSB_TO_B(mp, imap.br_startoff);
-+	iomap->length = XFS_FSB_TO_B(mp, imap.br_blockcount);
-+	iomap->bdev = xfs_inode_buftarg(ip)->bt_bdev;
-+	return 0;
-+}
-+
- STATIC ssize_t
- xfs_file_dio_read(
- 	struct kiocb		*iocb,
-@@ -211,7 +258,7 @@ xfs_file_dio_read(
- 		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
- 				&xfs_dio_read_bounce_ops, 0, NULL, 0);
- 	} else {
--		ret = iomap_dio_read_simple(iocb, to, xfs_read_iomap_begin);
-+		ret = iomap_dio_read_simple(iocb, to, xfs_read_simple_begin);
- 		if (ret == -ENOTBLK)
- 			ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next, NULL,
- 					0, NULL, 0);
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..08bd39294ebf 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -2201,7 +2201,7 @@ xfs_buffered_write_iomap_end(
- DEFINE_IOMAP_ITER_NEXT_END(xfs_buffered_write_iomap_next,
- 		xfs_buffered_write_iomap_begin, xfs_buffered_write_iomap_end);
- 
--int
-+static int
- xfs_read_iomap_begin(
- 	struct inode		*inode,
- 	loff_t			offset,
-diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-index 071fff666507..975201b7aad0 100644
---- a/fs/xfs/xfs_iomap.h
-+++ b/fs/xfs/xfs_iomap.h
-@@ -66,10 +66,6 @@ xfs_aligned_fsb_count(
- 	return count_fsb;
- }
- 
--int xfs_read_iomap_begin(struct inode *inode, loff_t offset,
--		loff_t length, unsigned flags, struct iomap *iomap,
--		struct iomap *srcmap);
--
- DECLARE_IOMAP_ITER_NEXT(xfs_buffered_write_iomap_next);
- DECLARE_IOMAP_ITER_NEXT(xfs_direct_write_iomap_next);
- DECLARE_IOMAP_ITER_NEXT(xfs_zoned_direct_write_iomap_next);
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4f..6db4f005fdfc 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -740,20 +740,20 @@ void iomap_dio_bio_end_io(struct bio *bio);
-  * The caller can only provide an iomap begin handler, and the iterator
-  * is never advanced.
-  */
-+typedef int (*iomap_simple_begin_fn)(struct inode *inode, loff_t pos,
-+		loff_t length, unsigned flags, struct iomap *iomap);
- ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
--		struct iomap_iter *iomi);
-+		unsigned flags, struct iomap *iomap);
- static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
--		struct iov_iter *iter, iomap_iter_begin_fn begin)
-+		struct iov_iter *iter, iomap_simple_begin_fn begin)
- {
--	struct iomap_iter iomi = {
--		.inode		= file_inode(iocb->ki_filp),
--		.pos		= iocb->ki_pos,
--		.len		= iov_iter_count(iter),
--		.flags		= IOMAP_DIRECT,
--	};
-+	struct inode *inode = file_inode(iocb->ki_filp);
-+	size_t count = iov_iter_count(iter);
-+	unsigned flags = IOMAP_DIRECT;
-+	struct iomap iomap;
- 	ssize_t ret;
- 
--	if (!iomi.len)
-+	if (!count)
- 		return 0;
- 
- 	/*
-@@ -761,29 +761,28 @@ static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
- 	 * early as it's the most common case to fail for typical direct IO
- 	 * workloads.
- 	 */
--	if (iomi.len > iomi.inode->i_sb->s_blocksize)
-+	if (count > inode->i_sb->s_blocksize)
- 		return -ENOTBLK;
--	if (iocb->ki_pos + iomi.len > i_size_read(iomi.inode))
-+	if (iocb->ki_pos + count > i_size_read(inode))
- 		return -ENOTBLK;
--	if (IS_ENCRYPTED(iomi.inode))
-+	if (IS_ENCRYPTED(inode))
- 		return -ENOTBLK;
- 
--	ret = kiocb_write_and_wait(iocb, iomi.len);
-+	ret = kiocb_write_and_wait(iocb, count);
- 	if (ret)
- 		return ret;
- 
- 	if (iocb->ki_flags & IOCB_NOWAIT)
--		iomi.flags |= IOMAP_NOWAIT;
-+		flags |= IOMAP_NOWAIT;
- 
--	inode_dio_begin(iomi.inode);
--	ret = begin(iomi.inode, iomi.pos, iomi.len, iomi.flags, &iomi.iomap,
--			&iomi.srcmap);
-+	inode_dio_begin(inode);
-+	ret = begin(inode, iocb->ki_pos, count, flags, &iomap);
- 	if (ret) {
--		inode_dio_end(iomi.inode);
-+		inode_dio_end(inode);
- 		return ret;
- 	}
- 
--	return __iomap_dio_read_simple(iocb, iter, &iomi);
-+	return __iomap_dio_read_simple(iocb, iter, flags, &iomap);
- }
- 
- #ifdef CONFIG_SWAP
+@@ -2913,7 +2913,15 @@ static int mpage_prepare_extent_to_map(struct mpage_da_data *mpd)
+ 			 */
+ 			if (!folio_buffers(folio)) {
+ 				ext4_warning_inode(mpd->inode, "page %lu does not have buffers attached", folio->index);
+-				folio_clear_dirty(folio);
++				/*
++				 * folio_cancel_dirty() pairs the dropped dirty
++				 * state with dirty accounting. Cycle through
++				 * writeback state so the generic writeback
++				 * helpers update the xarray tags.
++				 */
++				folio_cancel_dirty(folio);
++				folio_start_writeback(folio);
++				folio_end_writeback(folio);
+ 				folio_unlock(folio);
+ 				continue;
+ 			}
 -- 
-2.53.0
-
+2.39.5
