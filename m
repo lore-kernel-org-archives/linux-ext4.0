@@ -1,110 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289732;
-	b=oYyAOg1o+vVqoGtzqtfgaRscFE0La/nkuqLskpJ3cALoI6CW4TZ/sH+HHCTwbbla4gJK
-	 rBDtyxK3LPOUFgmVhNv8h7gdCFlYzenitv5AhUCiq8idR32VU60wHh82HmtiA9z1lII1I
-	 Pq4XxfGDb7KRwfCpz1YtJv62PxAfKsbV2Ji57wvK0qlkQ8ZLVYYq9rDnbJYhyueHOxWOP
-	 6boa7sQfO92+dZPlOO3wzTndYHtA7HpCdv/HKLcYEdFVgKTxmQSlc53sRuLDYaQj4N+Yo
-	 LZZvVnQWWb5K80l4Eqj8byWVvtr3oWHO/5XFMrcpMfue9rTxgyZ7JhP8qKeZC1NDjLg==
+	t=1796290215;
+	b=gmwYR7LPu+WCWrNG1jMUzYkkfesbFYQTPyKjDqseT6Bmy4KrWW90Q2RHPdrG0Vp253Ua
+	 DeSfHdwp//LeNV+WXWA5bJA9svzle5UbhyRKs227d9wzR7yvZs6I7uHtg83n3M8AazNGM
+	 KaI998p0l1j7VRE9w95COlaQB9DjrCRRweuky2z8UL7HttOejDW94pX4C5y4DHhu4D0X+
+	 gV4NlfGn1WBqNNU4Z/JyMVgSoMKxFw1QJTCQCltcpgk+bE35BeInfJeF8dqygcqknpypw
+	 0H4+Pd6UXylJAvILtGMtqtz1xUG/6aTpPQbRFIpzmXDmXm3IumPJ8HW7L0cpEbJXxcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289732;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=9WG8ztvVWC7HtkUVjFP0aR4nqiva5KMqx/jHMH67jko=;
-	b=LSb3QawLF4PIM6ySlHe9sHpdmtxlVzYE6sdh/RMij4tidtK1Zebx/FEsy5foA9kFblZ2
-	 Cu9EYnJ6Wu02KdcG6Q660yqty+WwTE450IZgO5AnxPLnkmhN71EDBR464nEcews7xmye8
-	 E0yXwhq+qut6wmd0TEFV8ftNPdJx5AEEy0A1/zf7bq+HOPq8XfRMeE8H+HuoBlA0a2N3C
-	 M8t5rUNoPVqniCz1wvdqQToUmZJa0r02yP2AOhXBy+isYImc74juGQfBEC+R8itUTocwe
-	 I07gtZvN4cuLcI2xSfGPukuXidnB2HLYsaDWLQrYOJDGWCBUUwVRMp9/FOzY6nro/QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290215;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=unqRygJXQ9+C4RGHiiAIt5bQteP7OycsZ7aDHALSWYA=;
+	b=TTVm1ZnmYNcBXHKrVYVsjglec6GEAWr17ts37lvRWgvIo2hcIkR6nMiqYtgNfm7G7PcB
+	 m5UJwO8jKLyYNTfODP7zv24AcNFPRfT3cuqTMdr8vaXtnW9KxM1d4E8pCiQxeYg6av4Jf
+	 jpIKNxvVVVuBsR6k1Ee707Z9gyUTeYDPxoOWMoDGj0B3wDHjrrBTqvgMwJaD9MDjvuikn
+	 2YFP0Kh8MQLbkvBGyCJN79+6PLuP/5AoD8xVJxq5PnYDU8/bFY9G2TuNeexvCxuq5gDqq
+	 3WavET5iRH2EAWq51b75g5X/9TS2Z9FGZAAtSKLKzvp2JNzNlWh/4vsUiKy6Z8zNNPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=X25nUGXL;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3i8kGSbq;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c35Wd77i;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s5bNpP56;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epeDv6ur;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63888606A33D;
-	Thu,  3 Dec 2026 09:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63888606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D2C606A32D
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=X25nUGXL;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3i8kGSbq;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=c35Wd77i;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s5bNpP56
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 64A5B22051;
-	Thu,  3 Dec 2026 09:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796289729; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9WG8ztvVWC7HtkUVjFP0aR4nqiva5KMqx/jHMH67jko=;
-	b=X25nUGXL8rgXUX3Ki0rYVu96GhRPSDLlexx2EdQ4pjPCr28aeVbCd6EAG93//eWyeeRg4V
-	OKlkUQBeR0Uwutoa6K8sruSOo87CbWbd0YWhj0xLLk4q9YizfveOcs358jIBgvnHdsr4SN
-	5UIUaiwEXXJAxNVVWaC4dHumVSQh5Gw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796289729;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9WG8ztvVWC7HtkUVjFP0aR4nqiva5KMqx/jHMH67jko=;
-	b=3i8kGSbqipBPyyJwQgEPvj4GAjmKLvAK1EKWvLnDjEvemIV6JK6zeDCeVuRstYqgdkueZO
-	dJzC16gvRJBhLdCg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=c35Wd77i;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=s5bNpP56
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796289727; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9WG8ztvVWC7HtkUVjFP0aR4nqiva5KMqx/jHMH67jko=;
-	b=c35Wd77iXosrVqp3Rx8rrp19F7yFdNpFhPVEPaVUrw/Ru2F79srSYikSU2BGBoVXUAl4ml
-	D+pcsaKr0h4RxMA6WJRxzhzcZEddmG/0vUopa5p4H9hvjybnMv+4LWN+FSmPwxsrM4gkQ7
-	GNoZ4IMuSlvSVxoYnJntCFDnB88xQno=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796289727;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9WG8ztvVWC7HtkUVjFP0aR4nqiva5KMqx/jHMH67jko=;
-	b=s5bNpP56h24/yyJSWYmOKfEg0e1AxA4SJTQzt4c9BSIDk6oLskUkkYUvrMg+OuTOBf439z
-	GZbhL9E96CztqkCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 36C001348F;
-	Thu,  3 Dec 2026 09:22:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ENw0Bb80EWtiWQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 09:22:07 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id B53858D7C9; Thu, 03 Dec 2026 10:22:06 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:22:06 +0100
-From: Jan Kara <jack@suse.cz>
-To: Alan <3164729207@qq.com>
-Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, 
-	jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ext4: restore group extend counters when the bitmap
- update fails
-Message-ID: <ri4ltv2vfpwtbss2iqiwc4ynzcvdcmbc533zpcka7xzhqd4cb2@lcqjlf3ddoct>
-References: <tencent_D418BD3910B101F7FD61B0E136A583DE8C0A@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epeDv6ur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD531F00896;
+	Thu,  3 Dec 2026 09:30:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290214;
+	bh=unqRygJXQ9+C4RGHiiAIt5bQteP7OycsZ7aDHALSWYA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=epeDv6urzVxYa5OmsuZKmxBC6eyNzUDkaxz0ZCnJgmDffOXNWRV8baeoHgTlY2KzE
+	 8HyoplEnmYU33RHYxTi+WnQKmTSA6QRDeUoNz1ss80fQUxczEMjzaF/spcsBcbP3MT
+	 /dZaxqbt7OVqqL0eT19EPP/d+Nd+vGCNrJiU8ZKq2zRzJgbr+1ax8y6Yx+E7nn/dvm
+	 br8UF/4Vtw7NioJ2n3XPv5gMHIxA6QSU0OLZ6I/YIUq4SjgXnUnDSMkHEhuwLCOk+I
+	 dmT2UeLBwXdMLR9sR+Reyfj2QSp+wWcDMqZj35vNPjAD6Y7ura+Upm4yqpLUg4BVoR
+	 tCZ5uNtDYJ6Yg==
+Message-ID: <sashiko-outbox-247464@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] generic: punch a hole past EOF over preallocated blocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ding Feng" <dingf3ng@gmail.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261203091452.74081-1-dingf3ng@gmail.com>
+References: <20261203091452.74081-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 09:30:14 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -113,129 +58,92 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_D418BD3910B101F7FD61B0E136A583DE8C0A@qq.com>
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,qq.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	FREEMAIL_TO(0.00)[qq.com];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 64A5B22051
 
-On Wed 02-12-26 22:32:50, Alan wrote:
-> ext4_group_extend_no_check() publishes the new block and free block counts
-> in the superblock before ext4_group_add_blocks() has marked the new blocks
-> free in the block bitmap.  If that call fails (for example, because the
-> block bitmap cannot be read), the error path returns without restoring the
-> counts.  The modified in-memory superblock is written by
-> ext4_commit_super() on unmount, so the filesystem ends up claiming
-> capacity that the bitmap does not have; e2fsck reports block bitmap
-> differences for the new blocks.
-> 
-> The new block count still has to be published before
-> ext4_group_add_blocks() because ext4_sb_block_valid() validates the new
-> range against it.  Restore the original block and free block counts if
-> ext4_group_add_blocks() or ext4_handle_dirty_metadata() fails, so a failed
-> resize leaves the filesystem at its old capacity.
-> 
-> Tested on Linux 7.4-rc3 (d135ab453a7400) with QEMU blkdebug: a
-> guest-visible EIO on the group 1 block bitmap made
-> EXT4_IOC_GROUP_EXTEND return EIO.  Before the change, a normal unmount
-> left a superblock block count of 16000 and e2fsck reported block bitmap
-> differences for the new blocks.  After the change, the block count is
-> restored to 12000 and e2fsck -fn returns 0 with no block bitmap
-> differences.  The no-fault control extends the filesystem to 16000 and
-> passes e2fsck -fn.
-> 
-> Fixes: 18e3143848f1 ("ext4: add a function which extends a group without checking parameters")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alan <3164729207@qq.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] fstests: stat -c %b limit in generic/810 ignores inode
+  metadata blocks
+- [Medium] fstests: hardcoded 4k/1m offsets in generic/810 ignore file
+  block size
+- [Low] fstests: generic/810 leaves TEST_DIR test file behind without
+  _cleanup()
+--
 
-For this to fail, the filesystem already has to be corrupted or there has
-to be hardware error (such as EIO) after which we mark the filesystem as
-having errors. Getting sb couters wrong in these cases is the least of our
-troubles so we won't complicate code for it. Please think whether your
-changes are actually useful before sending them...
+commit ddbdf0d7928967d0167f771003c32e951506eb24
+Author: Ding Feng <dingf3ng@gmail.com>
 
-								Honza
+generic: punch a hole past EOF over preallocated blocks
 
-> ---
->  fs/ext4/resize.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-> index 5e3ad8393cf833..0a99ce4d1c2baf 100644
-> --- a/fs/ext4/resize.c
-> +++ b/fs/ext4/resize.c
-> @@ -1774,6 +1774,7 @@ static int ext4_group_extend_no_check(struct super_block *sb,
->  				      ext4_fsblk_t o_blocks_count, ext4_grpblk_t add)
->  {
->  	struct ext4_super_block *es = EXT4_SB(sb)->s_es;
-> +	ext4_fsblk_t o_free_blocks_count = ext4_free_blocks_count(es);
->  	handle_t *handle;
->  	int err = 0, err2;
->  
-> @@ -1805,10 +1806,20 @@ static int ext4_group_extend_no_check(struct super_block *sb,
->  	/* We add the blocks to the bitmap and set the group need init bit */
->  	err = ext4_group_add_blocks(handle, sb, o_blocks_count, add);
->  	if (err)
-> -		goto errout;
-> -	ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
-> +		goto rollback;
-> +	err = ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
-> +	if (err)
-> +		goto rollback;
->  	ext4_debug("freed blocks %llu through %llu\n", o_blocks_count,
->  		   o_blocks_count + add);
-> +	goto errout;
+This commit adds fstest generic/810 to verify that punching a hole past
+EOF frees blocks preallocated with FALLOC_FL_KEEP_SIZE without changing
+the file size or data below EOF.
+
+> diff --git a/tests/generic/810 b/tests/generic/810
+> new file mode 100755
+> index 0000000000000..60f92b38a270f
+> --- /dev/null
+> +++ b/tests/generic/810
+
+[ ... ]
+
+> +file=3D$TEST_DIR/$seq.file
+> +rm -f $file
+
+[Severity: Low]
+Should this test override _cleanup() to remove $file on exit?  TEST_DIR
+persists across tests, and the default _cleanup() only removes $tmp.*,
+leaving $TEST_DIR/$seq.file behind after every run or interruption.
+
 > +
-> +rollback:
-> +	lock_buffer(EXT4_SB(sb)->s_sbh);
-> +	ext4_blocks_count_set(es, o_blocks_count);
-> +	ext4_free_blocks_count_set(es, o_free_blocks_count);
-> +	ext4_superblock_csum_set(sb);
-> +	unlock_buffer(EXT4_SB(sb)->s_sbh);
->  errout:
->  	err2 = ext4_journal_stop(handle);
->  	if (err2 && !err)
-> 
-> base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> +$XFS_IO_PROG -f -c "pwrite -S 0x61 0 4k" -c "falloc -k 0 1m" -c fsync \
+> +	$file >> $seqres.full
+> +before=3D$(md5sum < $file)
+> +
+> +$XFS_IO_PROG -c "fpunch 4k 1020k" -c fsync $file >> $seqres.full
+> +
+> +bs=3D$(_get_file_block_size $TEST_DIR)
+
+[Severity: Medium]
+Can the hardcoded 4k, 1m, and 1020k offsets cause false failures or
+vacuous passes depending on the file block size?
+
+When bs does not divide 1m (such as an XFS realtime volume with a 12k
+rextsize), xfs_bmap_extsize_align() rounds the falloc end past 1m while
+xfs_free_file_space() rounds the fpunch end down, leaving the trailing
+extent allocated and exceeding limit on a working filesystem.
+
+When bs is 1m or larger (such as ext4 bigalloc or XFS rextsize >=3D 1m),
+both pwrite and falloc fit in the first allocation unit.  Because the
+test never checks allocated blocks before fpunch, it passes vacuously
+even on a buggy kernel.
+
+Querying bs first, scaling the write, preallocation, and punch ranges to
+multiples of bs, and verifying that blocks past EOF were allocated before
+punching would avoid both issues.
+
+> +limit=3D$(( (4096 + bs - 1) / bs * bs ))
+> +allocated=3D$(( $(stat -c %b $file) * 512 ))
+> +[ $allocated -le $limit ] || \
+> +	echo "$allocated bytes allocated after punching past EOF, expected at m=
+ost $limit"
+
+[Severity: Medium]
+Can this stat -c %b check fail spuriously because st_blocks includes
+per-inode metadata blocks?
+
+On ext4 with 128-byte inodes under SELinux or default ACLs,
+ext4_xattr_block_set() charges an external xattr block to i_blocks (and
+XFS similarly includes out-of-line attribute fork blocks in
+xfs_vn_getattr()).
+
+On a fragmented TEST_DIR, ext4_ext_grow_indepth() can also allocate an
+extent-tree block that ext4_ext_remove_space() retains while the first
+extent remains, leaving allocated above limit even when all post-EOF data
+blocks are freed.
+
+Checking data extents past EOF directly (for example with xfs_io fiemap)
+or accounting for metadata blocks would avoid these false failures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203091452.7408=
+1-1-dingf3ng@gmail.com?part=3D1
