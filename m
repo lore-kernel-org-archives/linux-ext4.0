@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273865;
-	b=EnSRXEaoQj6jkCBu9mSCKeMgMk25SaVfDM3JdUGx67FQ0xpdSxrDQzewZZF2bQmCyBYM
-	 nIiyI3v5kGNSTzR5XLoY3EP6wyZjMszmHmsEhxEYZmsrWM1GW2IvjScMAY5QKL4ZTBq8F
-	 IZms5bg1OdGUUn2S4OuqNn4Hydd9QZSW3sBctRu+oKPSC0p9OtXx92kR5uFsFuibwjj/h
-	 S+c90H4hCqV6koBTYxmuL/ac24lOi8ydQBfeKhuqNCVy7ioI3TfccSJqRB0bCvcTS+FL0
-	 XxCfhQtJa4mwYcZsosg4IX0zCZoGVDX/LXWfgqNO8k5IXU1ILNFITgajNCiOVb6JOgw==
+	t=1796275497;
+	b=Amos3pTQDnsmquxhUxbpXdulY5s3MCM80TzeGfK8gK7xum8QKKdumub5PVeQJKK/p6p5
+	 JpGhUMqKvzGjpHK3DcETaC81ats1XMKgDZM7ekvDPJbHinwIKKnuKWafvvqIs/2zJ/JL7
+	 yMwlT9KtntRhxgrOSxhQPpyeX26wNDcnJ9VJ+nv+visHEeDCHFBiBHAQEi6GZeiFO3mb1
+	 TyDR4ehR2x1XIQHJoSZygwevDAQGEj2tinL6KMYZQqHzX2Y5NF1PNsUuqTib6nPxuIq0R
+	 2+22rjnehZkZyzGeDEFwNERrySLsLw8+N7pDvJ7VsD2NUuY0mtvXdPW3MkYGy5HUQRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eJl0BPjmsuXSbEhDfEX66kG3q7efggRTYHX5ydY5AOk=;
-	b=JwZICaDZQZFwQfc9P9gjj5YIuhb/8I/A4gHN3438nN1VJJ6ltptBJ3P9k2ONh/8fjcE5
-	 vwflHlgZL6iy/D/7czCZ7JAPIp3OS3QMXV0qFikqzVsLLKttEwkVEPpzv7Bt7mG9XVcyf
-	 NhYXmWVaVq36f5sDYEhcZMZEbw/QrbUolUxTnqOBOSFAId6zSOBBPenz6zMmjEz864io4
-	 kvtvJxGG/I5up8qkTlhCs/lQt3rsPZSZi0VZOhje/e6BrbYB2fKQOc6C9B3jnBP6BqfJ7
-	 Ox1x8vy+BXpK65YR2oloGqaRKUXMqrxM+1fAVfqnE3FvkliYAw+Y8JfHk+SSNyOVpYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+	b=zliUoy6TavAVVDaSIhNRT+p109VlkyiV9EhRs3svlVrJuMaxJAlKESZorQ6NkRaWGnn8
+	 AzGmN24g04I96JR9DGlsTuFEBM2tOUhYQVwpPVjTuEtR6TlgJFKzzEg259LwjpkBif7O5
+	 nIDCbG1sPmQrr6liCRbp2fcWChLD9SMU2wM2Zy4fzvBFShphUMWsQW2okjMZqdnaXULRM
+	 v+cM8Zc6n/MbwlBOOfOAumYcZxxX6xtQRAs440HoJ1XJgICrbhEM7a9tuM2JvmqB9Lcqc
+	 vFiRkujIzPN8JW/vhAU6pul3c0yWzBnKydQFnOCL/xdHcKs0YmjJPicp6VTAY48eGdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gG6+OWri;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5Ybjbtk;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19BA606A322
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 04:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB13606A32D
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 05:24:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB13606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gG6+OWri
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BFF41F000C1;
-	Thu,  3 Dec 2026 04:57:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796273865;
-	bh=eJl0BPjmsuXSbEhDfEX66kG3q7efggRTYHX5ydY5AOk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gG6+OWrijIZXwuUJvLjZDesi88ZUtNOfdhxBHo7Ir8r4m6b4eBF58pqvpfMMuzVBW
-	 llHD9ooUZnkqrhEg7DReVH0PTH4/0d5IZXMrvdcG8KhIJRD8k5t3GE2VZZ+g0BmkpD
-	 rjYv89wwY33IFh5bbY7FSoWp7N/Td+TVAx5nwNtYTosb/1eWaEZwby37EPV3Fb3nsw
-	 NTaquA0r1Tax26B/mrvE2+aEt+v7a3Lp9qqLUxAeE7tVtD8LmicZY6Yp95pJ5JVmRr
-	 mChhqQ1ObRFI31YietyjzQUKJlnv+x+ojMhamXT4Dz/v3uDf37Qo1EOg+r+gKaRkng
-	 GlygCHDPW2trw==
-Message-ID: <sashiko-outbox-247169@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: restore mode precisely when ACL chmod fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Alan <3164729207@qq.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <tencent_16875A36A63E6B8C6DDCD274A49B38A37D07@qq.com>
-References: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
- <tencent_16875A36A63E6B8C6DDCD274A49B38A37D07@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 04:57:44 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5Ybjbtk
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04e3bf46dso104658115ad.2
+        for <linux-ext4@vger.kernel.org>; Wed, 02 Dec 2026 21:24:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796275496; x=1796880296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+        b=t5Ybjbtk4Tg9Qo9mEhyN3u4Xz8qlPlIkm5Eh/xxQtsSUWSJRFD0dycC0LSa/breF3d
+         LlwfXpfjmBhAyjF1NtCR3+ejg3fHvhSykAQBJnkh18yv4f+oeXdjkHy6mpAs4XmCIHS3
+         2vc3xXYPFk90kyewohU93IN5nAYm+9LkWKnzINDctcrCrBwjrn7koai3PD5dqe195Rd1
+         cX6+VjMy5tTxMFg/AP6yUzNxWfdaST+i+mCQKXjy/jJPzi2kcDISIlarpnKE5s3CkVIF
+         ERukFERQybexZvFUuJEEs6gF/mWvGzURE7LHIYsI3l3YPu2cT2ivQR3e6phFEq08ls2C
+         G8AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796275496; x=1796880296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1ZMrKUT07XBMlO5yBHCsJx5Sfj8KaYSyJWLzhIs2m/U=;
+        b=CmNBGdVn8CKdmB4EGK/iYMxGiKpzwtKPrBL973ooKRhYKOd7w7vNRmnOvOSnmdpYrT
+         o7TZSPDuEhd/igzRoCBpn/92hmTBYOoT2b8GCho/Xe1cN5L2rGQ3rSk8+ukteWbmrs3R
+         j8WZ4Ir74PfqsUJL2i2Yx5fxz7mZjysq6I5H1MvnQPflhuyM3KErJvyYunumN0Ek8hsQ
+         1YyYy0W1uqZgJKCAyJ9pejlLOYKKKtkPZGcXesJOt2FEAkBpjJMrHGF7Pof6B1v5h8Me
+         L9uwbbuDcKhQbniJFZXt503RlB7fQDbCmgShu179m7GHAr7QyZF4BqSrGBSpcbozhgGT
+         yskw==
+X-Forwarded-Encrypted: i=1; AL+hErH0j2VkyiVBx8cvYYi0357gjlzJ7u0KEe6LXlF2OAfAdN45k482aHa9dv019MAHzemuKnP2eheJ6vkT@vger.kernel.org
+X-Gm-Message-State: APuU4Z9haJasyECdniAheKNbxnxbHd1O/5DYEwdbNlA+QuVxSKKxgiGb
+	nYC89uRRbxIF1r//IKtjlbhuyY99JwwgR/E6AOYPvds8dUPhq1/tttsyxnIBgw==
+X-Gm-Gg: AZFdTZe6o/sOEgN4X+8Mc0wzk0NktAo0IZ/iOsyaVtAlxjvBqKefLUclUQ7Lp9Wt/v8
+	o3h/QN6pXaBYIBUJlT+YriHudhM4973obZbviyTSgZuH3IjXa04i6BWExpbat0v+MTob/lRQVUi
+	W5ILcQ89/0cM+Ini6T5YYsnQHx+ZQv4HHkZ3+aLXzKSNBgNO6O368JFdJi5FyDQmzfZo6TMcu2I
+	SOGXV6ejDSXqrl2hsakDUamV7Myx12p+igUPxoPmaJrP4sFIfoM64b1uwO8c21jg5veKNMV+j+k
+	7PhRehAKPB8DxVVNlUEuKke6GVm+4ltyXxmLMYOMj4HPaRUziMVLliGC3Kl5HJTfYIb2yGeTNHx
+	y5KKQW7pAxMjZ5baN0J0e7yQfLl13NA+b2aKLJTOzyiHhIfGpAy8sKbBGrz3mRc0q3wdtuQgsjp
+	tFA88P0P9SYWcQCQ02NdV2pMpu2BOlFuqlpLz6paA64XIxblG0oUE8A44Kh1UAp0v5dB7N1CALm
+	EnWJIo4XVY4ZIec80vSPB3iCwiYVoixQTMsrvbho7NeXMNBn7cJ+WDRkXy+qVdtQqKkd4ZoAZUQ
+	nPITNOCR2nczDf7daQxqnWjNMQ==
+X-Received: by 2002:a17:90b:5287:b0:3b4:d22:8601 with SMTP id 98e67ed59e1d1-3b41c8fa9c8mr40935872a91.23.1796275495711;
+        Wed, 02 Dec 2026 21:24:55 -0800 (PST)
+Received: from localhost.localdomain ([2404:c140:2100:6::1b:9648])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm2376754a91.12.2026.12.02.21.24.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 21:24:55 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: "Theodore Ts'o" <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Ding Feng <dingf3ng@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: apply RLIMIT_FSIZE to FALLOC_FL_INSERT_RANGE
+Date: Thu,  3 Dec 2026 13:24:48 +0800
+Message-ID: <20261203052448.53714-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,182 +100,75 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ext4: ext4_setattr() rollback can revive S_ISGID|S_IXGRP
-  after chown
-- [Medium] ext4: ext4_setattr() rollback strips S_ISGID from directories
-  on error
-- [Medium] ext4: ext4_setattr() rollback via mark_inode_dirty() drops
-  journal errors
-- [Medium] ext4: mode rollback in ext4_setattr() skips i_version and
-  ctime updates
-- [Medium] ext4: two-step i_mode store in ext4_setattr() exposes
-  transient setid bits
---
+ext4_insert_range() grows i_size by len but checks the new size only
+against s_maxbytes, so an insert can take a file past the caller's
+RLIMIT_FSIZE. On the same file, ftruncate() and an extending fallocate()
+fail with EFBIG and SIGXFSZ, and XFS refuses the insert.
 
-commit b94d8fab0f3cb4ea38b7c97bc032debd416caa17
-Author: Alan <3164729207@qq.com>
+With a 4096-byte file and RLIMIT_FSIZE 4096, on v7.4-rc5 (x86_64, QEMU):
 
-ext4: restore mode precisely when ACL chmod fails
+  ext4  FALLOC_FL_INSERT_RANGE(0, 4096)  ->  0, size 8192
+  xfs   FALLOC_FL_INSERT_RANGE(0, 4096)  ->  EFBIG, size 4096
 
-This commit saves inode->i_mode on entry to ext4_setattr() and restores
-it when posix_acl_chmod() fails, keeping S_ISUID and S_ISGID cleared if
-the setattr also changed ownership or carried ATTR_KILL_SUID or
-ATTR_KILL_SGID.
+The same gap in the SMB client was fixed as CVE-2026-98127 ("smb/client:
+validate new EOF for insert range").
 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index b4d581aa5ee1a..ec5fb850c5d40 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
+Check the new size with inode_newsize_ok(), which sends SIGXFSZ and
+returns -EFBIG when it exceeds RLIMIT_FSIZE.
 
-[ ... ]
+Fixes: 331573febb6a ("ext4: Add support FALLOC_FL_INSERT_RANGE for fallocate")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+Reproducer, run as ./insert_range /mnt/ext4/file. With this patch ext4
+gives EFBIG and keeps the size at 4096, like XFS; an insert with no
+limit still succeeds.
 
-> @@ -7173,8 +7174,32 @@ int ext4_setattr(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
->  	if (orphan && inode->i_nlink)
->  		ext4_orphan_del(NULL, inode);
-> =20
-> -	if (!error && (ia_valid & ATTR_MODE))
-> +	if (!error && (ia_valid & ATTR_MODE)) {
->  		rc =3D posix_acl_chmod(idmap, dentry, inode->i_mode);
-> +		if (rc) {
-> +			umode_t new_mode =3D inode->i_mode;
+	/* A 4096-byte file under RLIMIT_FSIZE 4096: FALLOC_FL_INSERT_RANGE of 4096 bytes at 0. */
+	#define _GNU_SOURCE
+	#include <fcntl.h>
+	#include <signal.h>
+	#include <stdio.h>
+	#include <string.h>
+	#include <sys/resource.h>
+	#include <sys/stat.h>
+	#include <unistd.h>
+	
+	int main(int argc, char **argv)
+	{
+		struct rlimit rl = { 4096, RLIM_INFINITY };
+		char buf[4096];
+		struct stat st;
+		int fd;
+	
+		fd = open(argc > 1 ? argv[1] : "file", O_CREAT | O_RDWR | O_TRUNC, 0644);
+		memset(buf, 'a', sizeof(buf));
+		pwrite(fd, buf, sizeof(buf), 0);
+		signal(SIGXFSZ, SIG_IGN);
+		setrlimit(RLIMIT_FSIZE, &rl);
+		if (fallocate(fd, FALLOC_FL_INSERT_RANGE, 0, 4096))
+			perror("INSERT_RANGE");
+		fstat(fd, &st);
+		printf("%s: size %lld\n", argv[1], (long long)st.st_size);
+		return 0;
+	}
 
-[ ... ]
+ fs/ext4/extents.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-> +			inode->i_mode =3D old_mode;
-> +			if (ia_valid & (ATTR_UID | ATTR_GID | ATTR_KILL_SUID |
-> +				ATTR_KILL_SGID))
-> +				inode->i_mode =3D (old_mode & ~(S_ISUID | S_ISGID)) |
-> +					(old_mode & new_mode &
-> +					 (S_ISUID | S_ISGID));
-
-[Severity: Medium]
-Can this rollback leave a regular file with both S_ISGID and S_IXGRP set
-after its owner or group has already been changed?
-
-nfsd_sanitize_attrs() clears S_ISGID on a combined owner and mode SETATTR
-only when ia_mode has S_IXGRP set:
-
-fs/nfsd/vfs.c:nfsd_sanitize_attrs() {
-    ...
-	if (!S_ISDIR(inode->i_mode) &&
-	    ((iap->ia_valid & ATTR_UID) || (iap->ia_valid & ATTR_GID))) {
-		iap->ia_valid |=3D ATTR_KILL_PRIV;
-		if (iap->ia_valid & ATTR_MODE) {
-			iap->ia_mode &=3D ~S_ISUID;
-			if (iap->ia_mode & S_IXGRP)
-				iap->ia_mode &=3D ~S_ISGID;
-		}
-    ...
-}
-
-If a 02755 file receives a combined owner and mode SETATTR with ia_mode
-02644, nfsd_sanitize_attrs() leaves S_ISGID set because S_IXGRP is
-cleared.  ext4_setattr() commits the new UID/GID first via i_uid_update()
-and i_gid_update(), and if posix_acl_chmod() then fails, this rollback
-restores S_IXGRP from old_mode while keeping S_ISGID from new_mode.
-
-That leaves an executable setgid file (02755) under the new ownership,
-which bprm_fill_uid() honors on execve().  Evaluating setid stripping
-against the restored mode (clearing S_ISUID and checking
-setattr_should_drop_sgid() for non-directories on ATTR_UID/ATTR_GID, plus
-honoring ATTR_KILL_SUID/ATTR_KILL_SGID) instead of intersecting with
-new_mode avoids this regression.
-
-[Severity: Medium]
-Does this strip S_ISGID from directories when a combined ownership and
-mode setattr fails?
-
-Under VFS rules (chown_common() and nfsd_sanitize_attrs()), ownership
-changes on directories do not drop S_ISUID or S_ISGID, because S_ISGID on
-a directory controls group inheritance rather than execution privilege.  If
-a combined ATTR_UID/ATTR_GID and ATTR_MODE setattr from NFSD or ksmbd
-tries to change a 02755 directory to 00755 and posix_acl_chmod() fails,
-this branch clears S_ISGID from the restored mode, silently breaking group
-inheritance even though chmod failed.
-
-The same check also strips S_ISGID from non-executable regular files when
-ATTR_UID/ATTR_GID is set without checking !S_ISDIR(inode->i_mode) and
-setattr_should_drop_sgid().
-
-[Severity: Medium]
-Does writing unmasked old_mode directly to inode->i_mode before masking
-S_ISUID and S_ISGID open a race with concurrent inode readers and writers?
-
-CPU0                              CPU1
-ext4_setattr()
-  inode->i_mode =3D old_mode
-                                  touch_atime() -> ext4_dirty_inode()
-                                    ext4_do_update_inode()
-                                      ext4_fill_raw_inode()
-                                        raw_inode->i_mode =3D inode->i_mode
-                                        <-- snapshots unmasked setid bits
-  inode->i_mode =3D masked_mode
-  mark_inode_dirty(inode)
-
-ext4_fill_raw_inode() runs under ei->i_raw_lock without inode->i_rwsem, so
-a concurrent atime update can journal the transient unmasked setid bits.
-If the following mark_inode_dirty() silently fails in ext4_dirty_inode()
-or a crash occurs before it commits, those setid bits persist on disk
-alongside the already-applied chown or truncate; lockless readers like
-generic_fillattr() can also observe the intermediate mode.
-
-Computing the target mode in a local variable first and only updating
-inode->i_mode and calling mark_inode_dirty() when it differs from new_mode
-avoids the transient store and skips a redundant journal transaction when
-ATTR_KILL_SUID/ATTR_KILL_SGID already matched the masked mode.
-
-> +			mark_inode_dirty(inode);
-
-[Severity: Medium]
-Can rolling back inode->i_mode via mark_inode_dirty() silently lose the
-on-disk update if ext4_journal_start() fails?
-
-ext4_dirty_inode() starts a new transaction and returns silently if
-ext4_journal_start() fails (for example with -ENOMEM under the same memory
-pressure that failed posix_acl_chmod()).  Because ext4_write_inode() does
-not re-copy inode->i_mode into raw_inode, the on-disk buffer keeps
-new_mode while in-memory inode->i_mode holds old_mode, so the failed mode
-reappears after eviction or remount.
-
-On -ENOSPC, ext4_set_acl() calls ext4_should_retry_alloc() ->
-jbd2_journal_force_commit_nested(), which can commit the earlier
-transaction containing new_mode before rollback runs, breaking crash
-atomicity.  While posix_acl_chmod() sleeps, lockless
-acl_permission_check() can also evaluate permissions against the
-unvalidated new_mode, and i_ctime and i_version remain mutated after a
-failed mode-only chmod.
-
-Updating the ACL before dirtying the mode change, or performing both in a
-single JBD2 transaction, avoids split transactions and silent rollback
-failures.
-
-[Severity: Medium]
-Does reverting inode->i_mode without advancing i_version or ctime leave
-concurrent statx() and NFSv4 caches stuck on new_mode?
-
-CPU0                              CPU1
-ext4_setattr()
-  inode_inc_iversion() (V -> V+1)
-  setattr_copy() (new_mode, T1)
-  posix_acl_chmod() (sleeps)
-                                  ext4_getattr() -> generic_fillattr()
-                                    caches (new_mode, V+1, T1)
-  inode->i_mode =3D old_mode
-  mark_inode_dirty(inode)
-                                  revalidates: sees (V+1, T1) unchanged
-                                  <-- keeps stale new_mode cached
-
-ext4_getattr() reads inode->i_mode, ctime, and inode_query_iversion()
-without inode->i_rwsem.  Because the rollback does not call
-inode_maybe_inc_iversion() or update ctime, a reader that observed
-new_mode during posix_acl_chmod() sees the same change cookie and ctime
-afterward and retains new_mode until an unrelated modification updates the
-inode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_16875A36A63=
-E6B8C6DDCD274A49B38A37D07@qq.com?part=3D1
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -5875,6 +5875,10 @@ static int ext4_insert_range(struct file
+ 	/* Check whether the maximum file size would be exceeded */
+ 	if (len > inode->i_sb->s_maxbytes - inode->i_size)
+ 		return -EFBIG;
++	/* The insert grows the file by len, so RLIMIT_FSIZE applies */
++	ret = inode_newsize_ok(inode, inode->i_size + len);
++	if (ret)
++		return ret;
+ 
+ 	/*
+ 	 * Persist the pending zeroed EOF block to ensure i_disksize
