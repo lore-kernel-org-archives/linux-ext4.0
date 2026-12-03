@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262475;
-	b=lyq5/ZUtpIv5aBKatzbVZLSKQbqbm76N+HpKS7WbSP/YQY/U9NGjzk2Uch3MRKH84DVz
-	 QC21ej9muEkJ4EI6VeWPZu4CTGhTs6Bb8A3JXco6wzNQurCiAUv3TC/57Vqhf8/RacJ3s
-	 40AK2cCBJew/l+RnciqPhaI1OJ4kuYvLHtnMnWw9NIV0kOBJP8Z8+lTRNDBQpCaRYP3B6
-	 9zdFfSRGOzr63ojhXognWHVOFnPKDcQDrA7JPo/KLoxURUCTieNqM8ZC81f09CqOKEXLc
-	 NqYVGqh9suUngXlYnmgGwPOaxjryOszLYDvhMny7JvP12GkQIynroD/WG4yicS7US/g==
+	t=1796266503;
+	b=oserWrCacKA/bcWAWejeMiVBAuq1qxQ+xsK/K9IIM/xrJ248DdecoIu2p+Ytaxku+RrX
+	 rkrX1ZxB56n2qEBZoayyJu2wxJEDtndPkj2PHcmxMziiE3flBSW97WkXOrS4ikKLVW0C9
+	 AMWs4Ny12IJvKPofZ49D5vqNzCTd9MYjWyYovHEc6J8ChZam6l7UjgvOoCp4IeO9DmHvq
+	 tY7zeZsPvPpVSxt+H5a+WclrOhnVLb4+3alnMdib/DquJJEv1OV87ncVKld9XB6WnNWLj
+	 xeEYY7QYGJq+YidoyIl+dhtdgBWQzXH5FuQZXDGoxXqcOFTeEwZSBVQJ6T8z/2UpcCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262475;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0pQjOMq9bsliTol1CyNQYCMt9oy4S1z5ZzRO/xgjiCs=;
-	b=pLuKlLSpEtz3V8YQnl/lfG73/WyPe4vYthxI3szuR4VvofRIAgeps9OoF4j/ye+u0rZd
-	 O5Dhi2cREqEqV5lAUyyvsQxqm81UDIHVCOxvX28EMs21h/N4DNlsNMt1pkQmeshJzwjxb
-	 QWPXVbEmpsuc1suUv5+8boUhb3nhZqf0v/Zz9720N0gSl8bJCU1BpgfOt0pI43hlChZv0
-	 OdDnIhQdx29eOImmFxoSetYRCPYSJXYwwXDy6FJqO4+ttqZg+WeiAi0v+tI3CgN8drCG+
-	 7JV2DAMnm1o+/asivIXzBczbQho6WIGHk2atZi9MU9AwMdVsnpTQkwu4QhuAYl2zlMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266503;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YXDZMxtHsn57RQovwNWvqOEDvhj/FAcWpXmzh8EQFoE=;
+	b=jcJXinp6YTWzvvBe6R+fe3UDgq+v+6CnMd0efYEhNxGh+obnzDOqQHMkzEt5YIHHLFZS
+	 0BHWVEK5icaRBnZQhrA6dK/nryiS95P/WngCCxl/YrlCsZLXoZvmr0S6dtkjHlbkiwXBI
+	 K4OTbQGfLf/LNzJW+RIxVCtyABU+BP45Pkz4vG57oklVpE20gUmbXoaUq+48BxPhAo15n
+	 W3phhI3uXFZvdoOqs+IOjFtoFec0hncZjVNu1xL5xVmmEmviV/hFPRa6MKTitM+8jklrB
+	 m4Gc+dBgGQB0o9t4f8frBE1bNwcmLDQ+L38Cd0K2UfDK4pNGQI4tfYt4dpY4vneahFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfocReiM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AP3USAE;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A09606A322
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 01:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC5B606A322
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 02:55:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC5B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfocReiM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F8C1F000C1;
-	Thu,  3 Dec 2026 01:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796262474;
-	bh=0pQjOMq9bsliTol1CyNQYCMt9oy4S1z5ZzRO/xgjiCs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZfocReiMdOg81071Qwyq4TCFJFf5Q/xSAYX+vsugm/NSPapGqaefp6sRU4WQ2Bfzw
-	 SL7GuueYSWLTTqJLm0mYnRPwcx08NdybvQN+O7pM/35DhsQKmrajashbsW+6t8fs18
-	 7vIB7ByG+o2UOuaqjGuI4c4KYaOkbJw4e3ZvFAePq0/JVd9/nMQpCD0ghc5Cuwa0yY
-	 J0WbHoCPDO/6jvjYy6VGvF2r2X+qgutRuGuMqT2JmTHT0IMWFRMfzqwcMLrP8bfr9u
-	 eMg7DlwBy53lz7HBxwN5hE/fLh0GCZyiGx3lhis5J1x0UrtmnPsf6GHvsRwVdku77I
-	 SlKR+cWc4m9Cg==
-Message-ID: <sashiko-outbox-246906@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ext4: fix NULL s_encoding after runtime tune_sb
- enables casefold
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shuai Liu" <847807867@qq.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <tencent_F27193C546272ADCA5A46D593AE4139ABE09@qq.com>
-References: <tencent_F27193C546272ADCA5A46D593AE4139ABE09@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 01:47:54 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0AP3USAE
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-717080a2d50so12512739eaf.0
+        for <linux-ext4@vger.kernel.org>; Wed, 02 Dec 2026 18:55:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796266502; x=1796871302; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YXDZMxtHsn57RQovwNWvqOEDvhj/FAcWpXmzh8EQFoE=;
+        b=0AP3USAEubrEwXXE07Wqp+lQkSFAxIS8FBCeEK1QTHtxkAl3bQsdumcvW9VOzeYrCL
+         ltfG1ZtuGDE58FUpLBBAsUtEOSQrIsQq5HJw6FaJPs8gtgO9AhdWKWhDNOUUzV7yuQTf
+         lwV7DGHndXtmsDmdMI7jyZQJIHvOatZhmEzeeYe0juJqU15rOtCF1ye5J7onDIIwxo+6
+         D8NITxVa/Dx/BeyxzwmHkzgCWmtcjPX1Za8d48wSKTo19LK6OXidhqtPI3Q8noWX92Qz
+         vhjNMvTimPFEOFPe+xqMGbFrNfB68ofLteAmPbr6D4/i7N8VHkkG0fTGONauZjUdJ9MP
+         NMIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796266502; x=1796871302;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YXDZMxtHsn57RQovwNWvqOEDvhj/FAcWpXmzh8EQFoE=;
+        b=KxrACIf1wOYxp2eYwR85y0WXWa+iknST/R4skPQYGARqROHwe4s5E5AUpVc1Q/6XIJ
+         Z4uQMzgEIL3nx35dKiLGZB6tkDGhGlZI6eVhrIbLTfH+wONMqtcSxw74M7RkBTtikaNq
+         nmwWF0q4nVo9nkoz4TbvpqWyfgZVFUdM8pvbYO051yXwm8s1fVTuOVerG84qcO1IC6W2
+         6jP9HCT17XwQNotyEjtQPMNsU/UESfFiLab7MXNQbu25y4l2NdMP41GhOGgkXI5xrlDs
+         +5Oc0zwk7TJI4GZBkkAWlxsGlz4Qr1flKEf+IPWbBs/uh+nLekp2pTBSXtmcRlhFYHMh
+         dCWQ==
+X-Forwarded-Encrypted: i=1; AL+hErErJ46FWjfT2082lrE1Dz1o/md7ihn1SGej8cTShrqUIit9LUNEv1cqswE5BhPzqcPgACf2SUwJ14fm@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eClWNOwsUzA+aE+hcqMglxHV0mUsrdJRYPuYkp5AHCxOwAWvL
+	72Y42cAPiXZ8cF+tRzWnrzz8DujCLIlH0DPJccrdz8wB+ie0gmR2wyg7
+X-Gm-Gg: AZFdTZfB3kMj+FLR8Ol1lR7oBDaWm1v7UrQq51ZsSym9AuZbYi+Be60YAsef0bXNwhw
+	vVrAZJDVvLqNECVyYxbCjYXqlUYkPmvEPi/DTR0jrMEgltxw9fkoKULFfom+Pehn0xYbAOpSvbQ
+	zIruyrz0r6O2odNEEN7wHq+UAw6J88ofnpnL5GMe9hfbmpdnY9NzmMP+VgCbkH4QrrXrntLaPH6
+	9db/hZFGW+xRGjdFH6ZXbsgL0lU7Ah3Sfi61XB1Z5OEFexf0proeav1XcHG4CZxdN00wH2Xq11/
+	rm4hUyLsSxR7LrXTvdANpy+kgyUDl5aVYDct4Q2fE5kflXnozRsoIXh34R+4eIyRy9beiAsuQpt
+	lOLwx1ejosIWY6siho+z8zoPE9h4U6sMkYZNnJyIpNdPsJYbhgFUo1fRY5EG5t6MaHxPqZL4tZV
+	Z4kEJiY5Vxs5xeRh5hp5owz8YiU7VQr5iH43c5qBbVT0aNxM4fDQEqgaq3YuoLR2X0UaFn/FLoZ
+	XjmgbzyrfABSybT7zY8JR24KC9wj4gdrqRDkOyfrprUoqiD1ydo5GBRpio2Q3zxAhQLnFZwr7PX
+	p2NwXMwEDFs17P67p/IM0tPHO2eT83V1DY3JnAp1OtNeLnNLfojsFINHWKMKR3RJoY/aV9myjnZ
+	LrMP+Qbzi+Q7z/Lro/3JiJ/lHvOcggcCaOW7u4Yd3aEkjf/xNwb/rzqvMgcHp857rdNO1
+X-Received: by 2002:a05:6820:221c:b0:71b:b200:252e with SMTP id 006d021491bc7-71bb20026c3mr12833349eaf.39.1796266502243;
+        Wed, 02 Dec 2026 18:55:02 -0800 (PST)
+Received: from Wes-PC.localdomain (108-212-132-20.lightspeed.irvnca.sbcglobal.net. [108.212.132.20])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b3806fc45sm29187615eaf.8.2026.12.02.18.55.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:55:01 -0800 (PST)
+From: Wesley Atwell <atwellwea@gmail.com>
+To: tytso@mit.edu,
+	jack@suse.cz
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	atwellwea@gmail.com
+Subject: [PATCH v2] ext4: require a quota check after unclean fast-commit mounts
+Date: Wed,  2 Dec 2026 19:54:45 -0700
+Message-ID: <kernel-ext4-fc-quota-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,211 +100,285 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ext4: build failure in ext4_ioctl_set_tune_sb() when
-  CONFIG_UNICODE=3Dn
-- [Medium] ext4: runtime casefold enablement in ext4_ioctl_set_tune_sb()
-  lacks ci d_op
-- [Medium] ext4: ext4_ioctl_set_tune_sb() sets CASEFOLD before loading
-  sb->s_encoding
-- [Low] ext4: test_validate_tune_sb_params() KUnit test fails when
-  CONFIG_UNICODE=3Dn
-- [Low] ext4: ext4_encoding_init() publishes s_encoding before
-  s_encoding_flags
-- [Low] ext4: unsynchronized validation in ext4_ioctl_set_tune_sb()
-  desyncs flags
---
+Fast-commit replay can restore an fsynced file's extents without replaying
+the matching internal quota-file updates. The file then survives a crash
+with too little quota charged, allowing its owner to exceed a hard limit.
 
-commit e4196145e161d5e5b3c49424062eabb6e3109d72
-Author: Shuai Liu <847807867@qq.com>
+For filesystems with the quota and fast-commit features, keep the
+superblock marked unclean during a writable mount. Refuse recovery on a
+writable mount until e2fsck replays the journal and reconciles quota
+usage. A read-only mount may replay when the repair marker is already
+durable; it leaves that marker set until e2fsck completes. Restore the
+clean state only after a successful journal shutdown. Ordinary
+quota-accounted writes can continue to use fast commits; the full-check
+cost moves to recovery of unclean mounts.
 
-ext4: fix NULL s_encoding after runtime tune_sb enables casefold
+Writable mounts using an alternate superblock are refused because the
+repair marker must be recorded on the primary superblock. Read-only
+alternate-superblock mounts remain available. The barrier requirement
+applies only when fast commits are enabled at runtime.
 
-This commit probes and initializes sb->s_encoding when
-EXT4_IOC_SET_TUNE_SB_PARAM enables the casefold feature at runtime, adds
-READ_ONCE() NULL checks on s_encoding in directory lookup and hash paths,
-and rejects runtime casefold enablement when CONFIG_UNICODE is disabled.
+Write the marker with its checksum under the superblock buffer lock,
+including when a clean filesystem is mounted writable, so a concurrent
+MMP error writer cannot submit a mismatched checksum. Journal replay can
+restore an older superblock image with the clean bit set. Reassert the
+marker after replay, before read-only recovery clears the journal's
+recovery flag.
 
-Link: https://syzbot.org/bug?extid=3D68178aa1e39c8606392e
-Link: https://lore.kernel.org/all/20261202100056.1419-1-zhaimingbing@cmss.c=
-hinamobile.com/
+Existing quota and fast-commit filesystems need one forced e2fsck check
+before their first writable mount with this change. The marker cannot
+detect an undercharge left on a clean-looking image by older recovery.
 
-> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-> index 83630cd40712c..515ac455074d2 100644
-> --- a/fs/ext4/ioctl.c
-> +++ b/fs/ext4/ioctl.c
-> @@ -1479,6 +1479,8 @@ static int ext4_validate_tune_sb_params(struct supe=
-r_block *sb,
->  			~le32_to_cpu(es->s_feature_ro_compat);
->  		if (params->set_feature_incompat_mask &
->  		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
-> +			if (!IS_ENABLED(CONFIG_UNICODE))
-> +				return -EINVAL;
+On the ext4 dev kernel, a QEMU guest fsynced an 8 MiB file and lost power.
+Direct kernel recovery kept the file but charged only its previous 4 MiB
+and allowed a further 10 MiB write under a 16 MiB hard limit. With this
+change, direct recovery was refused, stock e2fsck -p restored the
+8,392,704-byte charge, and the follow-up write stopped at the limit.
+Read-only recovery of an old crash image with a clean superblock logged
+in the journal kept the repair marker set. The next writable mount still
+required e2fsck, which restored the quota charge and hard-limit check.
 
-[Severity: Low]
-Does this break test_validate_tune_sb_params() in fs/ext4/ioctl-test.c
-when CONFIG_EXT4_KUNIT_TESTS is enabled and CONFIG_UNICODE is disabled?
-That test unconditionally sets EXT4_FEATURE_INCOMPAT_CASEFOLD and expects
-ext4_validate_tune_sb_params_test() to return 0 and default
-params.encoding to EXT4_ENC_UTF8_12_1.
+This contribution was developed with AI assistance.
 
->  			enabling_casefold =3D 1;
->  			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
->  				params->encoding =3D EXT4_ENC_UTF8_12_1;
-> @@ -1539,6 +1541,7 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
->  	struct super_block *sb =3D file_inode(filp)->i_sb;
->  	struct ext4_sb_info *sbi =3D EXT4_SB(sb);
->  	int ret;
-> +	bool enabling_casefold;
-> =20
->  	if (!capable(CAP_SYS_ADMIN))
->  		return -EPERM;
-> @@ -1550,11 +1553,39 @@ static int ext4_ioctl_set_tune_sb(struct file *fi=
-lp,
->  	if (ret)
->  		return ret;
-> =20
-> +	enabling_casefold =3D (params.set_flags & EXT4_TUNE_FL_EDIT_FEATURES) &&
-> +		(params.set_feature_incompat_mask &
-> +		 EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
-> +		!ext4_has_feature_casefold(sb);
+Fixes: aa75f4d3daaeb ("ext4: main fast-commit commit path")
+Link: https://lore.kernel.org/linux-ext4/kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com/
+Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+---
+Changes since v1:
+- Keep routine quota writes eligible for fast commits and require a full
+  quota check only after an unclean shutdown.
+- Preserve the repair marker through read-only replay, including older logs.
 
-[Severity: Low]
-Can two concurrent EXT4_IOC_SET_TUNE_SB_PARAM calls enabling casefold with
-different encoding_flags leave sb->s_encoding_flags out of sync with
-sbi->s_es->s_encoding_flags?
+ fs/ext4/super.c | 134 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 122 insertions(+), 12 deletions(-)
 
-CPU0                                  CPU1
-ext4_ioctl_set_tune_sb()              ext4_ioctl_set_tune_sb()
-  /* encoding_flags =3D STRICT */         /* encoding_flags =3D 0 */
-  ext4_validate_tune_sb_params()        ext4_validate_tune_sb_params()
-  enabling_casefold =3D true              enabling_casefold =3D true
-  ext4_update_superblocks_fn()
-    es->s_encoding_flags =3D STRICT
-  ext4_encoding_init()
-    sb->s_encoding =3D encoding
-    sb->s_encoding_flags =3D STRICT
-                                        ext4_update_superblocks_fn()
-                                          es->s_encoding_flags =3D 0
-                                        ext4_encoding_init()
-                                          if (READ_ONCE(sb->s_encoding))
-                                            return 0;  <-- flags not updated
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04b..00d4150ba9ad1 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -71,6 +71,7 @@ static int ext4_load_journal(struct super_block *, struct ext4_super_block *,
+ static int ext4_show_options(struct seq_file *seq, struct dentry *root);
+ static void ext4_update_super(struct super_block *sb);
+ static int ext4_commit_super(struct super_block *sb);
++static int ext4_commit_super_invalid(struct super_block *sb);
+ static int ext4_mark_recovery_complete(struct super_block *sb,
+ 					struct ext4_super_block *es);
+ static int ext4_clear_journal_err(struct super_block *sb,
+@@ -3207,6 +3208,29 @@ int ext4_seq_options_show(struct seq_file *seq, void *offset)
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_seq_options_show);
+ 
++static bool ext4_fc_quota_guard(struct super_block *sb)
++{
++	return ext4_has_feature_quota(sb) &&
++		ext4_has_feature_fast_commit(sb);
++}
++
++static int ext4_fc_quota_mark_repair_needed(struct super_block *sb)
++{
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	struct ext4_super_block *es = sbi->s_es;
++	int err;
++
++	if (!(le16_to_cpu(es->s_state) & EXT4_VALID_FS) ||
++	    sbi->s_sb_block != 1 || bdev_read_only(sb->s_bdev))
++		return 0;
++
++	/* Keep the fsck requirement through journal-only recovery. */
++	err = ext4_commit_super_invalid(sb);
++	if (err || test_opt(sb, BARRIER))
++		return err;
++	return blkdev_issue_flush(sb->s_bdev);
++}
++
+ static int ext4_setup_super(struct super_block *sb, struct ext4_super_block *es,
+ 			    int read_only)
+ {
+@@ -3240,6 +3264,11 @@ static int ext4_setup_super(struct super_block *sb, struct ext4_super_block *es,
+ 		ext4_msg(sb, KERN_WARNING,
+ 			 "warning: checktime reached, "
+ 			 "running e2fsck is recommended");
++	if (ext4_fc_quota_guard(sb)) {
++		err = ext4_fc_quota_mark_repair_needed(sb);
++		if (err)
++			goto done;
++	}
+ 	if (!sbi->s_journal)
+ 		es->s_state &= cpu_to_le16(~EXT4_VALID_FS);
+ 	if (!(__s16) le16_to_cpu(es->s_max_mnt_count))
+@@ -5618,6 +5647,37 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
+ 			goto failed_mount3a;
+ 	}
+ 
++	if (ext4_fc_quota_guard(sb)) {
++		if (sbi->s_sb_block != 1 && !sb_rdonly(sb)) {
++			ext4_msg(sb, KERN_ERR,
++				 "quota fast commit requires primary superblock");
++			err = -EOPNOTSUPP;
++			goto failed_mount3a;
++		}
++		/* RO replay is safe when the repair marker is already durable. */
++		if ((needs_recovery || !(sbi->s_mount_state & EXT4_VALID_FS)) &&
++		    (!sb_rdonly(sb) ||
++		     (!test_opt(sb, NOLOAD) &&
++		      (sbi->s_mount_state & EXT4_VALID_FS)))) {
++			if (needs_recovery && !sb_rdonly(sb)) {
++				err = ext4_fc_quota_mark_repair_needed(sb);
++				if (err)
++					goto failed_mount3a;
++			}
++			ext4_msg(sb, KERN_ERR,
++				 "run e2fsck before quota fast-commit recovery");
++			err = -EUCLEAN;
++			goto failed_mount3a;
++		}
++		if (!sb_rdonly(sb) && !test_opt(sb, BARRIER) &&
++		    test_opt2(sb, JOURNAL_FAST_COMMIT)) {
++			ext4_msg(sb, KERN_ERR,
++				 "quota fast commit requires barriers");
++			err = -EINVAL;
++			goto failed_mount3a;
++		}
++	}
++
+ 	err = -EINVAL;
+ 	/*
+ 	 * The first inode we look at is the journal inode.  Don't try
+@@ -6314,6 +6374,13 @@ static int ext4_load_journal(struct super_block *sb,
+ 		err = jbd2_journal_load(journal);
+ 		if (enable_write)
+ 			sb->s_flags |= SB_RDONLY;
++		/* Replay can restore an older, clean superblock image. */
++		if (ext4_fc_quota_guard(sb) &&
++		    !(EXT4_SB(sb)->s_mount_state & EXT4_VALID_FS)) {
++			int err2 = ext4_fc_quota_mark_repair_needed(sb);
++
++			err = err ? : err2;
++		}
+ 		if (save && memcmp(((char *) es) + EXT4_S_ERR_START,
+ 				   save, EXT4_S_ERR_LEN)) {
+ 			memcpy(((char *) es) + EXT4_S_ERR_START,
+@@ -6440,16 +6507,23 @@ static void ext4_update_super(struct super_block *sb)
+ 	unlock_buffer(sbh);
+ }
+ 
+-static int ext4_commit_super(struct super_block *sb)
++static int ext4_write_super(struct super_block *sb, bool invalidate)
+ {
+ 	struct buffer_head *sbh = EXT4_SB(sb)->s_sbh;
+ 
+ 	if (!sbh)
+ 		return -EINVAL;
+ 
+-	ext4_update_super(sb);
++	if (!invalidate)
++		ext4_update_super(sb);
+ 
+ 	lock_buffer(sbh);
++	if (invalidate) {
++		/* Submit the repair marker with its matching checksum. */
++		EXT4_SB(sb)->s_es->s_state &= cpu_to_le16(~EXT4_VALID_FS);
++		ext4_superblock_csum_set(sb);
++	}
++
+ 	/* Buffer got discarded which means block device got invalidated */
+ 	if (!buffer_mapped(sbh)) {
+ 		unlock_buffer(sbh);
+@@ -6485,6 +6559,16 @@ static int ext4_commit_super(struct super_block *sb)
+ 	return 0;
+ }
+ 
++static int ext4_commit_super(struct super_block *sb)
++{
++	return ext4_write_super(sb, false);
++}
++
++static int ext4_commit_super_invalid(struct super_block *sb)
++{
++	return ext4_write_super(sb, true);
++}
++
+ /*
+  * Have we just finished recovery?  If so, and if we are mounting (or
+  * remounting) the filesystem readonly, then we will end up with a
+@@ -6711,6 +6795,7 @@ static int __ext4_remount(struct fs_context *fc, struct super_block *sb)
+ 	ext4_group_t g;
+ 	int err = 0;
+ 	int alloc_ctx;
++	bool finish_fc_quota_ro = false;
+ #ifdef CONFIG_QUOTA
+ 	int enable_quota = 0;
+ 	int i, j;
+@@ -6811,6 +6896,15 @@ static int __ext4_remount(struct fs_context *fc, struct super_block *sb)
+ 
+ 	es = sbi->s_es;
+ 
++	if (ext4_fc_quota_guard(sb) && !test_opt(sb, BARRIER) &&
++	    test_opt2(sb, JOURNAL_FAST_COMMIT) &&
++	    (!sb_rdonly(sb) || !(fc->sb_flags & SB_RDONLY))) {
++		ext4_msg(sb, KERN_ERR,
++			 "quota fast commit requires barriers");
++		err = -EINVAL;
++		goto restore_opts;
++	}
++
+ 	if (sbi->s_journal) {
+ 		ext4_init_journal_params(sb, sbi->s_journal);
+ 		set_task_ioprio(sbi->s_journal->j_task, ctx->journal_ioprio);
+@@ -6844,18 +6938,27 @@ static int __ext4_remount(struct fs_context *fc, struct super_block *sb)
+ 			 * readonly, and if so set the rdonly flag and then
+ 			 * mark the partition as valid again.
+ 			 */
+-			if (!(es->s_state & cpu_to_le16(EXT4_VALID_FS)) &&
+-			    (sbi->s_mount_state & EXT4_VALID_FS))
+-				es->s_state = cpu_to_le16(sbi->s_mount_state);
+-
+-			if (sbi->s_journal) {
+-				/*
+-				 * We let remount-ro finish even if marking fs
+-				 * as clean failed...
+-				 */
+-				ext4_mark_recovery_complete(sb, es);
++			if (ext4_fc_quota_guard(sb) && sbi->s_journal) {
++				finish_fc_quota_ro = true;
++			} else {
++				if (!(es->s_state & cpu_to_le16(EXT4_VALID_FS)) &&
++				    (sbi->s_mount_state & EXT4_VALID_FS))
++					es->s_state = cpu_to_le16(sbi->s_mount_state);
++				if (sbi->s_journal)
++					ext4_mark_recovery_complete(sb, es);
+ 			}
+ 		} else {
++			if (ext4_fc_quota_guard(sb) &&
++			    (sbi->s_sb_block != 1 ||
++			     !(le16_to_cpu(es->s_state) & EXT4_VALID_FS) ||
++			     es->s_last_orphan ||
++			     ext4_has_feature_orphan_present(sb) ||
++			     ext4_has_feature_journal_needs_recovery(sb))) {
++				ext4_msg(sb, KERN_ERR,
++					 "run e2fsck before writable quota fast-commit remount");
++				err = -EUCLEAN;
++				goto restore_opts;
++			}
+ 			/* Make sure we can mount this feature set readwrite */
+ 			if (ext4_has_feature_readonly(sb) ||
+ 			    !ext4_feature_set_ok(sb, 0)) {
+@@ -6981,6 +7084,13 @@ static int __ext4_remount(struct fs_context *fc, struct super_block *sb)
+ 	 */
+ 	if (test_opt2(sb, ABORT))
+ 		ext4_abort(sb, ESHUTDOWN, "Abort forced by user");
++	if (finish_fc_quota_ro && !ext4_emergency_state(sb) &&
++	    !ext4_mark_recovery_complete(sb, es) &&
++	    !(es->s_state & cpu_to_le16(EXT4_VALID_FS)) &&
++	    (sbi->s_mount_state & EXT4_VALID_FS)) {
++		es->s_state = cpu_to_le16(sbi->s_mount_state);
++		ext4_commit_super(sb);
++	}
+ 
+ 	return 0;
+ 
 
-Because validation and enabling_casefold run before any lock is taken,
-both callers pass the !ext4_has_feature_casefold(sb) check, and the second
-caller overwrites es->s_encoding_flags on disk and in sbi->s_es while
-ext4_encoding_init() returns early without updating sb->s_encoding_flags.
-
-> +
->  	ret =3D mnt_want_write_file(filp);
->  	if (ret)
->  		return ret;
-> =20
-> +	/* A failed utf8_load() after commit leaves an unmountable fs. */
-> +	if (enabling_casefold && !READ_ONCE(sb->s_encoding)) {
-
-[Severity: High]
-Does this fail to compile when CONFIG_UNICODE is disabled?  In
-include/linux/fs/super_types.h, struct super_block only defines s_encoding
-inside #if IS_ENABLED(CONFIG_UNICODE), whereas ext4_ioctl_set_tune_sb() is
-compiled unconditionally.
-
-> +		ret =3D ext4_encoding_probe(sb, params.encoding);
-> +		if (ret) {
-> +			mnt_drop_write_file(filp);
-> +			return ret;
-> +		}
-> +	}
-> +
->  	ret =3D ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
-> +
-> +	/* Serialise concurrent callers: only one unicode_map may load. */
-> +	if (ret =3D=3D 0 && enabling_casefold) {
-
-[Severity: Medium]
-Can setting EXT4_FEATURE_INCOMPAT_CASEFOLD in sbi->s_es before
-sb->s_encoding is loaded still leave directories with S_CASEFOLD enabled
-while sb->s_encoding is NULL?
-
-ext4_update_primary_sb() invokes ext4_sb_setparams() and sets
-EXT4_FEATURE_INCOMPAT_CASEFOLD in sbi->s_es before synchronous primary and
-backup superblock I/O and before ext4_encoding_init() runs.  In addition,
-if ext4_update_superblocks_fn() fails after modifying sbi->s_es (for
-example during backup superblock I/O or ext4_journal_stop()), or if the
-second utf8_load() allocation in ext4_encoding_init() fails after
-ext4_encoding_probe() unloaded the probed map, sbi->s_es retains
-EXT4_FEATURE_INCOMPAT_CASEFOLD while sb->s_encoding stays NULL for the
-rest of the mount.
-
-Because ext4_fileattr_set() only checks ext4_has_feature_casefold(sb) and
-not sb->s_encoding, a directory can be marked EXT4_CASEFOLD_FL
-(S_CASEFOLD) while sb->s_encoding is NULL.  In that state, the new !um
-early return in ext4_fname_setup_ci_filename() returns 0 before computing
-name->hinfo on encrypted casefolded directories, and dx_probe(),
-make_indexed_dir(), and ext4_insert_dentry() skip ext4fs_dirhash() when
-IS_ENCRYPTED(dir) && IS_CASEFOLDED(dir), writing zero hashes into on-disk
-dirents and HTree nodes; on unencrypted casefolded directories,
-ext4fs_dirhash() and ext4_match() fall back to non-casefolded hashing and
-matching, writing non-casefolded hashes and allowing duplicate
-case-colliding entries on disk.
-
-> +		static DEFINE_MUTEX(casefold_enable_lock);
-> +
-> +		mutex_lock(&casefold_enable_lock);
-> +		ret =3D ext4_encoding_init(sb, sbi->s_es);
-
-[Severity: Medium]
-If casefold is enabled at runtime here, what installs
-generic_ci_dentry_ops on the superblock and existing dentries?
-
-__ext4_fill_super() calls generic_set_sb_d_ops(sb) once at mount time,
-which only installs generic_ci_dentry_ops (DCACHE_OP_HASH |
-DCACHE_OP_COMPARE) if sb->s_encoding is already non-NULL.  When
-sb->s_encoding is populated later via ext4_ioctl_set_tune_sb(),
-generic_ci_dentry_ops is never installed, so VFS dcache lookups in
-S_CASEFOLD directories remain case-sensitive while ext4_lookup() matches
-case-insensitively on disk.
-
-Looking up an existing file under a different case misses in the dcache
-and calls d_splice_alias(inode, dentry) in ext4_lookup(), creating a
-second positive hashed dentry alias for a single-link regular file (so
-unlinking one case variant drops i_nlink to 0 while leaving the other
-positive dentry hashed in the dcache), mutating live subdirectory dentry
-names on read-only lookups of a different case, and bypassing
-SB_ENC_STRICT_MODE_FL validation in generic_ci_d_hash().
-
-[ ... ]
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..37431e0ffbfab 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-
-[ ... ]
-
-> @@ -4772,14 +4772,36 @@ static int ext4_encoding_init(struct super_block =
-*sb, struct ext4_super_block *e
->  		unicode_rev(encoding_info->version),
->  		encoding_flags);
-> =20
-> -	sb->s_encoding =3D encoding;
-> -	sb->s_encoding_flags =3D encoding_flags;
-> +	/* Order wrt utf8_load() stores inside *encoding */
-> +	smp_store_release(&sb->s_encoding, encoding);
-> +	WRITE_ONCE(sb->s_encoding_flags, encoding_flags);
-
-[Severity: Low]
-Should WRITE_ONCE(sb->s_encoding_flags, encoding_flags) happen before
-smp_store_release(&sb->s_encoding, encoding)?
-
-Readers such as ext4_match() check READ_ONCE(parent->i_sb->s_encoding) and
-then read s_encoding_flags via sb_no_casefold_compat_fallback() and
-generic_ci_match().  Publishing s_encoding before writing s_encoding_flags
-lets a concurrent reader observe a non-NULL s_encoding while
-s_encoding_flags is still 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_F27193C5462=
-72ADCA5A46D593AE4139ABE09@qq.com?part=3D1
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
