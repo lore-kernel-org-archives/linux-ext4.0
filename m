@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323830;
-	b=uMLcc0sVFwoTT4gpyH9c2Nz14wnad6m2e2x+R5LXoQXCuoAyGR9s5zHXbh9tDk1XLDdg
-	 j6BSxkF3L6v2Y6LJkLzCr01HSme4x6du0Md8vtPbIAQqL29XBLDItAqqdi8LfoZ9dISvF
-	 celE212dx0oIRataamvYN3YclJLYK93t7u1+ZKDhqasyoIzmOd6RGX7h02ZYPTeLzTBLn
-	 OCuxYtz9NxtCTPYy5fMnUExoPmDhR2Z5eFshX6PbMkds3Fnb6Ia8qwYJqFeUuOZrlfNsj
-	 PKnt8V5V4FHIS1n898Q4S3klsC5Tfr7fJalOv8ck0uCQELxzowZF83AkG8YT5HcVAiA==
+	t=1796323831;
+	b=vvXvzcSBOuHUSYcyrjjsRLNpcJopwyLjRbXKBR3BIc7iuXfq3Fjz9aakk3oGaZLUQkDy
+	 T/hkumNR+nczoezcujgPPuZUG4DXKU+Rk5QTJuG8j2ch80g6NUj29HMugscFkDle99G4Z
+	 Klb8kr53cAH9U2ryusjx8gcsdDYQQ5gWaEc51e7bmgcCZ+t52vWvcRjpUcLwKS9dQta2i
+	 dQSCLV+Tm6f5uCu9/Ji1vu9oUSdth+JXDv5qo+2N4Pr+0fxpNjJeIJP9i/ibSwMayG3OX
+	 ZGeScYyW1RJUZwYhhThRLD9kEPfnT2wMeWLchLWnKmNIiInqmdBvElDJxjLLUhVwjNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5/b/xETL80UweLsqxfIei9OWeoZaeQccbg/naeP8wGY=;
-	b=2aZiE4/vTX1tbbbUPcS8ltwWpZGSwciMkmvXAQCt90BuoViWXnsHLEK1BpnYvzpn9un+
-	 5YqrSzELGkleQzsZ+9ETif6oSkS7mhWyBN/yHMDG+hcfo9+S9s35zyg6TPGZ3i1MWM7pz
-	 BC+KaIq7z+emaXbpawVjyDLp7+jOkZVLjEG1TMVEC/mDPlxp9l4xLRjidC7wkYQsC8mkP
-	 sHdDrIq+GpwNu6PtpU58vjwmw1lJFG+LSIyD5D8eiLlbJiBfkxohnF3+JYcbNGCFsermN
-	 cabKQdqdKCoSQUSM4T1mOFX7BoiUBuWCRl70TYhlHqBwXf+1rTnMMPhhk6YObJFx5oQ==
+	bh=3u/OjDoU7RbOy6j2D/8w29KzkxVg0nSfsdtiOa5ddJI=;
+	b=xAZmHO3sFqt+JnIraH1luh85v10Cr5nV8Bs4aALgr8ugu8c42vpPVyEmkZgam6r4zJn5
+	 DoeAaovEHOBB5cuC6UTmHDn7UdCGaRQAkIq7P/J0aXHpEPAHCaWfHlevkeGI7GQBqR2ea
+	 zV6LLYAMTTAPPD91kQASSvsJtMVN4iHIVGWAd1aqZSJACiSPhFxil9+3aw/pbnDsr0ncS
+	 iLGrg4rPJLTl5elGNH7UXtjYhJ2tnWjwrTCIngrDYHfHG3F8aSfjID61vXkbz7j25xKhw
+	 V8VO1XomNrDExDGnABbeXd+IHLVbPAs02PhgotXoIC2fziU2Vt4wsbO2Qm2/X9CHO1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaWfIQL2;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvksMnMI;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0F8606A32D
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0F8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439FC606A336
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439FC606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaWfIQL2
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso109024f8f.1
-        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvksMnMI
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso112735f8f.1
+        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323829; x=1796928629; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796323830; x=1796928630; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5/b/xETL80UweLsqxfIei9OWeoZaeQccbg/naeP8wGY=;
-        b=NaWfIQL2FCEqCXdqOWnrVcWb5yu37sMrxab7nqyo4fJMzTZOq92aaQPzFhO7SVhReK
-         KQ+ttVSf7HnBda6Ru9CmQAzLL8+WufIrtkK/67D5P389NeoiuNCHOmcGot/lxZ1echDm
-         aAFw/KsHaIV4eziAmAexXEvzT5gnKc/g0CphvVOPhVGnRyAUhUCKQwDgpggTJQaOm7DW
-         Z6ict2AiFazdWZzKtF2sHFo5lPMYEyoA9qndRr6UWQNKsf1E5OB46q2ZsNikC2ebWNUz
-         GS76LfMpjcN+srWc8zLTGbwrvMz3SqnNQhPejM6mmpvsejzGJNwU2tGzKPkcxETv2lP2
-         HCtw==
+        bh=3u/OjDoU7RbOy6j2D/8w29KzkxVg0nSfsdtiOa5ddJI=;
+        b=LvksMnMIDouHCKpiJ3mDylL510N8jn1qRMKMEJwluh1/drw/QUgBH6qsMUSF5cmaCE
+         mf6aWBqoUoDuA0sZ79CTZj5DmD4pI3BHEsA3NyU3ccpQFtYYWHcaUkkxMiirv1BSlVm6
+         Wa6SOgZ7rJy0rMWn9bqJajGwgNkMCXwRNiZjHkjczzm15zqBhTMsJ1BcCrpHVzQQQGeh
+         YuSJqkEMcbo93+JbyF1l7KWvgqGRY1bSdkh2metu6G68SEJNs7SfNpABSnQBGvbNl7F+
+         k4qnvfJGmamojdBt+KYwEBCV+O45UgmX+eZ1/352DfiGxe4aHwaIFMUXH4r+veeUNpqy
+         sXDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323829; x=1796928629;
+        d=1e100.net; s=20260707; t=1796323830; x=1796928630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5/b/xETL80UweLsqxfIei9OWeoZaeQccbg/naeP8wGY=;
-        b=W20Wsult4RqGMjZhZggS0X94cW+BQAy4vxE6rwmZOZOptqKQ+9c8SlhzEaiJxR0Rg8
-         ZjtpC3r/GsqZFPsR3fJ2Je4IGtH55lRLu9Jk8VKlEkcnOmUM0BYi3mF9CyuwTNyKCog9
-         rH0WjwpqfzOdf2H34LQM3+glKd5TNrPIafjgXFX+p3DnBwYONdZq4ZuUdfFTnJ8UhaTw
-         J55nBGAlLy2isj/ukvL/Vx05PA0XC/5yhyeMgEhmSy6naMw33VvllvOO87k3qBR+0IBB
-         u4yzcjbOlkv5t0Bor5mP8WLmFbZbkxXNBhyNYO8wGOsRRHR2h+XyQ3Eu83jisL2hWQSa
-         7rvg==
-X-Gm-Message-State: APuU4Z8lL2QU4Pfl0jvKVUQncpecE3VRJ+8N9TiazAWoUumYfE2hCDdw
-	oJd9PIUjXkx7IfiUZ+LRXjFhhdYRh2M9HDHPHaEzoAqxMA4+B/A2OViE7N7wHAv6dVc=
-X-Gm-Gg: AZFdTZcMg3ennvy4faN8+FAw2ZSuvq12YM3CVZAKZiaSaItQfeBn5iKIRfkknKoxfsy
-	zecQ9y2Pb1Kv0iaoTATNP0dm++fPoTxt7/gfGP1BpiXykrcRXPRe/S6GmK0i3Xx6FCP/N997phV
-	V4TK84A3UetRif93aRTyzo05nmzjOZP4b6mQR30HrTiAdewssbPN4i6I9PTHdHhLL0MPNs6UyzL
-	d0j3zRVKnovLUQUvz8jY6UWY3/KFRQIqXTaRpq9+HqZREhtWXCrOWDxWuSkHWjdmXKH6F3NGFf1
-	bMg7HJqAYD2/+Mi/1jDSop+xMO7icKLS58IN9XFNHEtoN71sbOhNJV45YMx7dMywlqCky9vz6Hy
-	2LIM9vYSTBV2zw65+cT8U55xQHSnDfOFCxMhEHfyaxqLS6Kn5kem4JJMVx0VaceJIkwiScT7mMP
-	tz6krou0yxsivYq+0Xh6cc89nOsZqw3VqPPIqdM+l4cRJjLhnbuOTb/Il1ZIDDqWwVANL+rBWSU
-	RVg0albnxUTvdSc5BYy3WFtfetRiTBITiX+Mml7rhen4Zbim5u3nbB+sp15rrpMteuMq4tE+xCF
-	XxI46gXCk0tf/b5thsWXoGP03sqODKyD4nNJ0oZYH378cUSjZPcoN9QoXP7mgHLNZeu1zmAgnkX
-	DMBF4
-X-Received: by 2002:a05:6000:2585:b0:4a6:d298:8329 with SMTP id ffacd0b85a97d-4abb6b1b034mr85495671f8f.43.1796323828880;
-        Thu, 03 Dec 2026 10:50:28 -0800 (PST)
+        bh=3u/OjDoU7RbOy6j2D/8w29KzkxVg0nSfsdtiOa5ddJI=;
+        b=LifW0y2Dr2+UPYkPxcHNSm1C5UdNlSfNXJ00F7X2G6nJNycTgLe/072julSaLSRWfh
+         ltUoQNveRrByze4qTTf6odi18HuZ+JBVpMCQX1NzA83Nse1x7uCIMCajxseAC+HTBLGL
+         hIB8oT0liy5Vdf3DH897zQPcbESUMXaJcDrCqLiZqS6eHUkQxFosvOxMJYqSED4w+qTJ
+         +w3a4R2AjVSmcuvQMDi6C89CcPT0bZgPeqLa1f+QjTR6HQp7npCkvdly0pW5YGj5EPUt
+         lgloV2CLpobwEqcG/AhNE3v45bcvfpUY91j8ndPnff+8oFpvaUQj/9MRouWGxtkJ5NZ1
+         Siow==
+X-Gm-Message-State: APuU4Z/HhQwJNf7f8sZUzsrhf4vOkUXGdSXf2Mt9EA8zVfzM+8k5w7f7
+	Ub7hN3Pwn+dEA8BvLu4lpYXDUO7+K37Ay7REuWHTXlbIKKorqLvea7t7agRMxC4tpkQ=
+X-Gm-Gg: AZFdTZfKO5PBlDJ+IK4hJxJLCQuCjo5ekOUj17kiby0brGmCOoNhBSWdrsP2/0XgGNy
+	GjIcmEZ/9Jgr6SykY0kR7xMvIUCF1Ducfu6U91aJHGSv1fgSFAW3+GKIEHrd6VpIwl6u2g1bwO2
+	nK0SXiXuNVYGK46tf6np7LzUwUiNYwLMYINCUxAMg1wa0qc+CvygrgEBmWkiJWOwR4mEPnB0bJv
+	Ou54/0WrFvyH27pwQsbzcA4xydddA3EeM6aCjQBAHpIO2kr/6bKnjxz9ttDnpwChrYeGJrTrVA8
+	6B59Y/PJ1VBcJsEB5tBuDSHeSAVYpkeijfKYbV1L4pemI/rVf/htz55pavtftuDLsExCESInRj5
+	d+qhCKDOFWQd8qrsLZzn2rwK0ocUYucUlADK2LZLgItO6fJWwBvPVi6Ydo2U8nmL38zyHde2iLa
+	dweOzHAbW7gPljvTM7vsxZTHoiIgWg11FKedU0iOYYV2SOuO3TpYopdwS0mcPqGZoYxmchNvkQt
+	RheEnw45BM411MBb1G6z5tpFMJuWS8uXDDVStYCn2EZFhNGDgjoLTxhnQn+kRpO4hZQA00vj9LP
+	lTBK0IxjtwTvvzBr5lQ5Q2ZReItIu7+ZsgrUex5Yjn7FLOSvr5NtEMgETCHHtKAyossOwO1U9YY
+	gNl9+
+X-Received: by 2002:a05:6000:18ad:b0:4cd:f74a:cc73 with SMTP id ffacd0b85a97d-4cdf74ace4cmr9013078f8f.45.1796323829615;
+        Thu, 03 Dec 2026 10:50:29 -0800 (PST)
 Received: from Cluster2.powerhub ([2a0a:ef40:979:8501:225:90ff:fefc:9ffe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:50:28 -0800 (PST)
+        Thu, 03 Dec 2026 10:50:29 -0800 (PST)
 From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 X-Google-Original-From: Artem Blagodarenko <ablagodarenko@thelustrecollective.com>
 To: linux-ext4@vger.kernel.org
@@ -85,11 +85,10 @@ Cc: tytso@mit.edu,
 	jack@suse.cz,
 	adilger.kernel@dilger.ca,
 	ablagodarenko@thelustrecollective.com,
-	xiaowu.417@qq.com,
 	Artem Blagodarenko <artem.blagodarenko@gmail.com>
-Subject: [PATCH v15 01/13] ext4: validate count against limit in ext4_dx_csum_verify/_set
-Date: Thu,  3 Dec 2026 18:49:23 +0000
-Message-ID: <20261203184938.422849-2-ablagodarenko@thelustrecollective.com>
+Subject: [PATCH v15 02/13] ext4: use the e2fsck limit for htree index nodes
+Date: Thu,  3 Dec 2026 18:49:24 +0000
+Message-ID: <20261203184938.422849-3-ablagodarenko@thelustrecollective.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
 References: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
@@ -104,49 +103,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dx_countlimit's count field was read from disk and used directly to
-compute the checksummed range (count_offset + count * sizeof(dx_entry))
-without ever being checked against limit -- only limit itself was
-bounds-checked against the block size. A corrupted or maliciously
-crafted filesystem image that sets count to a large value (e.g. 65535)
-makes ext4_chksum() read far past the end of the directory block
-buffer, hitting adjacent slab objects.
+From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 
-Reported-by: xiaowu.417@qq.com
+Since commit 471fbbea7ff7 ("ext4: handle casefolding with encryption"),
+dx_node_limit() passes the directory to ext4_dir_rec_len(), which for a
+casefolded+encrypted directory reserves 8 bytes for a hash in the fake
+dirent at the start of an index node.  That dirent never holds a name or
+a hash, and e2fsck computes the limit without it.  e2fsck also only
+treats a block as an index node when its limit has that value.
+
+As a result, on a casefolded+encrypted directory deep enough to have
+index nodes, e2fsck reports the index nodes the kernel wrote as corrupt
+leaf blocks ("directory corrupted"), and the kernel refuses the index
+nodes that e2fsck -D wrote ("dx entry: limit 510 != node limit 509",
+4k blocks with metadata_csum).
+
+Compute the limit without the hash, as e2fsck does, and keep accepting
+the old value so that directories written by older kernels can still be
+read.  Older kernels already reject index nodes written by e2fsck -D;
+they will reject those written by this kernel in the same way.
+
+Fixes: 471fbbea7ff7 ("ext4: handle casefolding with encryption")
 Signed-off-by: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
 ---
- fs/ext4/namei.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/ext4/namei.c |  2 +-
+ fs/ext4/namei.h | 25 +++++++++++++++++++++++--
+ 2 files changed, 24 insertions(+), 3 deletions(-)
 
 diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index b2753daad49f..1d3b71cd51d6 100644
+index 1d3b71cd51d6..1caa041b4286 100644
 --- a/fs/ext4/namei.c
 +++ b/fs/ext4/namei.c
-@@ -395,6 +395,11 @@ static int ext4_dx_csum_verify(struct inode *inode,
- 		warn_no_space_for_csum(inode);
- 		return 0;
- 	}
-+	if (count > limit) {
-+		EXT4_ERROR_INODE(inode, "dir seems corrupt (%i > %i)?  "
-+				 "Run e2fsck -D.", count, limit);
-+		return 0;
-+	}
- 	t = (struct dx_tail *)(((struct dx_entry *)c) + limit);
+@@ -768,7 +768,7 @@ dx_probe(struct ext4_filename *fname, struct inode *dir,
  
- 	if (t->dt_checksum != ext4_dx_csum(inode, dirent, count_offset,
-@@ -424,6 +429,11 @@ static void ext4_dx_csum_set(struct inode *inode, struct ext4_dir_entry *dirent)
- 		warn_no_space_for_csum(inode);
- 		return;
- 	}
-+	if (count > limit) {
-+		EXT4_ERROR_INODE(inode, "dir seems corrupt (%i > %i)?  "
-+				 "Run e2fsck -D.", count, limit);
-+		return;
-+	}
- 	t = (struct dx_tail *)(((struct dx_entry *)c) + limit);
+ 		entries = ((struct dx_node *) frame->bh->b_data)->entries;
  
- 	t->dt_checksum = ext4_dx_csum(inode, dirent, count_offset, count, t);
+-		if (dx_get_limit(entries) != dx_node_limit(dir)) {
++		if (!dx_node_limit_ok(dir, dx_get_limit(entries))) {
+ 			ext4_warning_inode(dir,
+ 				"dx entry: limit %u != node limit %u",
+ 				dx_get_limit(entries), dx_node_limit(dir));
+diff --git a/fs/ext4/namei.h b/fs/ext4/namei.h
+index 2539ed588966..41a12410433a 100644
+--- a/fs/ext4/namei.h
++++ b/fs/ext4/namei.h
+@@ -149,16 +149,37 @@ static inline unsigned int dx_root_limit(struct inode *dir, unsigned int infosiz
+ 	return entry_space / sizeof(struct dx_entry);
+ }
+ 
+-static inline unsigned int dx_node_limit(struct inode *dir)
++static inline unsigned int __dx_node_limit(struct inode *dir,
++					   const struct inode *hash_dir)
+ {
+ 	unsigned int entry_space = dir->i_sb->s_blocksize -
+-			ext4_dir_rec_len(0, dir);
++			ext4_dir_rec_len(0, hash_dir);
+ 
+ 	if (ext4_has_feature_metadata_csum(dir->i_sb))
+ 		entry_space -= sizeof(struct dx_tail);
+ 	return entry_space / sizeof(struct dx_entry);
+ }
+ 
++/*
++ * The fake dirent at the start of an index node never holds a name, so no
++ * room is reserved for a casefold+fscrypt hash in it.  This is the limit
++ * e2fsck computes and expects.
++ */
++static inline unsigned int dx_node_limit(struct inode *dir)
++{
++	return __dx_node_limit(dir, NULL);
++}
++
++/*
++ * Older kernels did reserve the hash in casefolded+encrypted directories,
++ * so their index nodes have a limit one smaller.  Accept those too.
++ */
++static inline bool dx_node_limit_ok(struct inode *dir, unsigned int limit)
++{
++	return limit == dx_node_limit(dir) ||
++	       limit == __dx_node_limit(dir, dir);
++}
++
+ #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
+ struct buffer_head *ext4_append_test(handle_t *handle, struct inode *inode,
+ 				     ext4_lblk_t *block);
 -- 
 2.52.0
 
