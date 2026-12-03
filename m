@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796323837;
-	b=USBkIMXsmWXk3Kb37Y3WXbN+1W0jyNPplycA6keJ18xtLMEntMrN+NbobjLDaVx6XQiP
-	 LW6DhvYNYwrmf8JCZyXvrFeGOksgowHSCXL5XENsxrXk3lE1peI+0AMj9EikvgnGRfMVj
-	 vWXJdmR6UxOHTKF3uRsOu73u1Xa4trMy7k1RiTtohksfqJKXjLMKmZTeIWASBmt3sYJjs
-	 9CAuWkp1fabPtQT5FU8OJmk0kadneNWRZPCxEP+OeFl2KgxhO6/jD3Vuzsy9Ond3vOoZf
-	 U66hpcMfZFivuWdW4/TBH0lt+WX32SYtJIjlXEXDv0Xxwi2jHNPZEeFZcEcsvBqR5KQ==
+	b=39A8lA6mDI+OS074f4fNmBo4tFUkZ/Rp26Cx5JPPUbuQZ4bBbsWmoCacjMVVOnWwailW
+	 Kk6+/r6xqHm7aTX6QRDVvNuTCft1KyUr6hDlOQ6lepxhWcn/E3CFFMBFYtsqTwT7+dtEq
+	 XMzeoexpY1GDd3QbEUli0XJFhG7BbiaQ+QkBKoOw6x56fvFf4I+5pk3IMWkvP45ziocOg
+	 x7UNIKfJxlSfPQhsNqbiPsSbJEge4hMw/fObW9IEDffF+jdaZzNvvJlqh4wZANC1JV74B
+	 B57gA6E5QoXYt8oSjkA3sjJ6M6cL0xf6QB84s0RDGE0cc2bc3+4WrUu1JoEQSNEkdnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796323837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Z4EkzzZ7wCqYKPC6LvmnePqZDtLSJ7UbHf8QxgJ4PAI=;
-	b=KFk6NvSkYOnDWmwD81Ro8Y+4djdgeacXXxqBRDXprJ2FKv/7NOKkYklOtud/4d+1Sejz
-	 2g5op9ZzPgXGPcsMliByf8R47gAdxSinj1QQQWv3aMLzwfSgBuBrtXZl2ZIGhb3/2OAvY
-	 jlSiIVUuo4lDmJTTPvn9jLBxJyoybhVIqoVi0KSrEJuWh34Gpd3aBNXc3H6dQ4GW6Rffo
-	 2jUJq9mbjlGyorshsbetVb1B5+QQYNW05Xf9P9NXKpXrgLJyYTwH8/lrxr3XpmRxs7fVm
-	 atAh/6KafceDiMsDht/yhYR+IR3yDJroiU+C7hANgoxlGJBkFdBnwc41MPgEFp9ZsRg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ak8BKccvnuvgohBzmnbhTgZf+CtjyMsHS2nzIQx9FP4=;
+	b=zhYlNvlZSu+3ncAWS9q3DJh1lM3+RKzvtUROSOQMgI/HlPx+5RVgYrw16ObdRaL5JZCp
+	 t0aP5yI9X/tA8e7u5VEXtJUvXFOj20iBSvNiYfBDhiNQgIkOj3oedyWMOTWdPRhoUO4hr
+	 Mh+tvHmtcpRY4eGb/yjlidGAo90/Vgo8I8apGLuuCm1O/Gs4fDk79SUQFCOgbLUoKd8c4
+	 ezXK6YqybQTBcpb6XAD3wB0775kaqjJZrdyz8ggstF4jDeZJlfJDDihbuguXKu3esEkgs
+	 51xoEKdXzPyxwIklCDcx2k9+tIqQVxrBctfiK4P49xzksRIN3FAkkYMxkDgSJFxeCVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OoGYftXu;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VG86xgJs;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92DCF606A32D
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92DCF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416EB606A32C
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416EB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OoGYftXu
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490d59c3edaso79120f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VG86xgJs
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492690dd5daso145610f8f.1
         for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796323835; x=1796928635; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z4EkzzZ7wCqYKPC6LvmnePqZDtLSJ7UbHf8QxgJ4PAI=;
-        b=OoGYftXu4QM/LQflAGf/E7VPJ8HcZADBiX3LZvpulrGT5bjHHY+mRxMtUIMsXtvIih
-         Zo522LGnzGl1k9dwH+mg1ywGBnCOrJ9ZSa4YTSm35LDpBmq1pvgI1EvpvSsku7uRj6ye
-         6fBj9SW6M4evz4GbPZoHbj8v8ZZvAYw0+IgeBkJofrg6Tmr91xhS9IVQkjxGz+m1AVMC
-         T0hNdky4WjXLQ5Xl1+O6xXpOYaDSr0NWUGJ+YVrCKR42JLbpCzN/HuZEonyFvvOOiIg3
-         04hW1uXq42pUFZXCHgnGAh3Cld2Z4JZL8oXYH1mFSqUxQxpjS9ODeC9iIRZgkQusBZTD
-         CfbA==
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ak8BKccvnuvgohBzmnbhTgZf+CtjyMsHS2nzIQx9FP4=;
+        b=VG86xgJsizW6c3tmYkv9ir5LfqwVsClXNgzhXj7bVsryJdJHPEdB+dYqyQ64T6oN2I
+         QAGNypVU5PmJEy3FQJFKfB5Rmx9FKrrBoQ2XScUsz/ml3V2HhM0WHpqA+mxVInqi+5Kd
+         Tg6v/VGwDpTHgBZDL0wNpyBS91swqa+nh/oBGULF5p65PdRYBigEcxCmhDUz9YR3Hhne
+         MYjEKuYNKyDSu33b7XP3gjUaAmVnW3E9xkDait4yonLYr6tKMlDMKea+Wt2ziGQIOGvO
+         M0FLlxDuN1u6MYyePOIFdFBbe5eoz1qZ4CNHHL9+h+N/VdjvTaHnlvbpe+7LhYcpB2SH
+         Xr9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796323835; x=1796928635;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z4EkzzZ7wCqYKPC6LvmnePqZDtLSJ7UbHf8QxgJ4PAI=;
-        b=mMEA1r3/wkbszF37gv9IoGdrvRdiirb+wpG97gjiXpm3iHMX5HsTZfdihvQzANI1XS
-         KVjtpKsoMGJAImqU3XK8FlJbDo0HB5NJG2OYZErQ02W7Is3WuegPb5JKrZTGEbdPdMaF
-         gsdSsAgpSnDzQ3ZkbCTtxUaxjfSFcT0e0qI3El2t7htM8YnVq8XkSTWk36rRcM73x6Xz
-         TMGog33QHEELi6Ki5C4Pk5nQ5N+ARblfOddxET4irGs1nxabsnY67uIb7ltazMxiR/Yc
-         dmFPvWdX3TXiOQRgc3uuTFngM/b3t520tbQ9HlSvhMvnh/TMfYBMOgb049dsju4lFrM4
-         A7zw==
-X-Gm-Message-State: APuU4Z9z0b/p2Ryyid6ysI02yyzk4aZW2WZoTCbAPrhyj2nimYiTSVuK
-	cLy1HkJtUc4StDL0+6gQ6eZQun1M3bchhMuGgOPCOQ/ppk47FTp+g97czO/0gwYelDg=
-X-Gm-Gg: AZFdTZew+6vm0AZ9Tet2EfzuNtI1O0qg03VB30Ub6HnK2KQbCTFkKRHtnd/exs0aP4v
-	S1nDiT0DM6VFWFN58kFThAgvOdzaTuSB+0KFpIoTG+9OZLPpwHBdTZMcY6FUlN0OhNw0l0XcCFM
-	kAr5I0PRyAKdxvxnC+1yfOGF3/iYPXgles/b5QDgjt0QxVm+kKgaG2r/yBsKi00MS88EoyfrdSX
-	gHV9Gyj2wclQBMHIzazX3K8WUTH0P8PugE5/ZsNob6VNBoF2BdgvTOYAKZdW2s9v11hl7BRt7MX
-	rOZJ1ku+rwwdy/l8iJsWQe4z1u5tGrDGsLSY5mjkuTRShMfw22svYjBezAspT8ZntU8Ub6RM/0L
-	xwcmDlQpZJTpskFYPHN3cTEEhDCUtSQMUkys6gZlZ3q/K8hyBcpb1oszLKbc3PTKMXRdfqlTi8q
-	CJ2cKxFCNLhIbQ/RhDKa3Wl6q/llS46U6hlrXU6sMEoBPbgiLM6tt5nXlVK7HS0lEVfpvn84DKv
-	gFUYzhLi+ZhoYViGYLvj2vtXCbgQZJUf8COrTDZP9dtNHafoNBJuaS9pzQbrRzyOlA6GQyThUwY
-	eSPztyPB4KSsKgmuY2DPWEsMK63q/JGtCnRYaW5bRRzhHyavu17lGyb+3z21RwSiWDNMMXc5Qbm
-	ArJR7FQ==
-X-Received: by 2002:a05:6000:2909:b0:492:2b36:a149 with SMTP id ffacd0b85a97d-4cf4bb393b1mr6464509f8f.25.1796323834748;
-        Thu, 03 Dec 2026 10:50:34 -0800 (PST)
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ak8BKccvnuvgohBzmnbhTgZf+CtjyMsHS2nzIQx9FP4=;
+        b=oLTnhGqDgin88Ms+iEsiBMnJ+YzELK+O3dYbnWGAfm44qviirL4exh9yFRiGIlMIrL
+         uaIAJSZMt6dmfRxvUNZrupu/RD4RKTirEvbSjmj2fkzgyCzamhVAoU+DP4xnlIff7kQk
+         IjVoTCh6vpHSoRw4QC8IGsb1MN49+sWrI0QeAi1dFlA/9+i4psQCRdDGd/+0Sgu/yFHh
+         Z33Ip5Gs7fkIoL+TQH3e07BWgE6mSi6OOyrnvVWryQtfJ4Tojy1t3zCgTD64DztBeKwq
+         p2b+m6v8UOMTluuR7t2xP3cCj31OYdpc5H1GXNvr5akryWayOJmakw4zpBKu0JGO+GzA
+         CaQw==
+X-Gm-Message-State: APuU4Z+e72hymDwHRCT71DO3P+GBMqu9FX95WWlsOBqR4+fechCQglw7
+	/gV4nXUr2rQdXVZXhbi0/BmNsqGfSdrdHruaWBBcfOpvnuexyXqhhye1bPi7PvTRNMs=
+X-Gm-Gg: AZFdTZcrtVsfrtq7i9p6gcf7AMt1WsHtOMS+UOQmbvzwwaWRofwFLaVkXlqfcVYIgyc
+	xMlLnlWcwck5QVNO/FzItod0PTfMWRrRjBJVLIhXypxaG1SPW6G7jvsqferaAv8hZqM9FpvyKeW
+	V/4clRjorJPTMuIO7MuTu3BGRQZo/OX71WkXEG3IuRMRCT1w+mA4QQirDRWgp/HPBt5x8XceAkf
+	OrMRzbX/iGqaovCiayK0NLJ3geXnLevLco4+fTDtDXhM4lrQrBj/n3JtLqDl2+9JRloQi4FpLrh
+	NAdUCttSYPEkfJUEUxprZ5KAKXet1vfaa/sMwIHAAbbb+PqYUllQr5HFtIFDSsddG9HfpdKKiw7
+	TwlCy5bPaECmvLookT6R91JypNoMihTHCYc9PSLYI6PwIptnHzTC1ivxe1q+MsILmmLualdl66j
+	Cp70lmtBZsmCynpy+ZjSRLQtiYCWzQznc1JjezDD8C9jovszic2QRdzkb2IMepfpKL0urxUor6w
+	eSBL9punUmaYitqPn3QczIA3IpexWAKg7fGWnh38hdfVCP3VG2oS+mxXO9C927DS5WCsFLTw1Ou
+	QpU89Mh5HO2KCynm6V01zTvhnZWpWBqzl42l4QBeCRkoTZ5C9fY/U+hP2I0=
+X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4abb514607bmr84682431f8f.57.1796323835520;
+        Thu, 03 Dec 2026 10:50:35 -0800 (PST)
 Received: from Cluster2.powerhub ([2a0a:ef40:979:8501:225:90ff:fefc:9ffe])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:50:34 -0800 (PST)
+        Thu, 03 Dec 2026 10:50:35 -0800 (PST)
 From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 X-Google-Original-From: Artem Blagodarenko <ablagodarenko@thelustrecollective.com>
 To: linux-ext4@vger.kernel.org
@@ -85,11 +86,10 @@ Cc: tytso@mit.edu,
 	jack@suse.cz,
 	adilger.kernel@dilger.ca,
 	ablagodarenko@thelustrecollective.com,
-	Artem Blagodarenko <artem.blagodarenko@gmail.com>,
-	Pravin Shelar <pravin.shelar@sun.com>
-Subject: [PATCH v15 09/13] ext4: dirdata feature
-Date: Thu,  3 Dec 2026 18:49:31 +0000
-Message-ID: <20261203184938.422849-10-ablagodarenko@thelustrecollective.com>
+	Artem Blagodarenko <artem.blagodarenko@gmail.com>
+Subject: [PATCH v15 10/13] ext4: add dirdata LUFID support for directory entry rename
+Date: Thu,  3 Dec 2026 18:49:32 +0000
+Message-ID: <20261203184938.422849-11-ablagodarenko@thelustrecollective.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
 References: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
@@ -102,568 +102,421 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
+ext4_setent() updates the inode number and file_type in an existing
+directory entry but did not handle the dirdata extension payload.
+Extend it with a src_fid parameter so that the source LUFID travels
+with the inode through rename.
 
-When fscrypt and casefold are enabled together for a directory,
-all ext4_dir_entry[_2] in that directory store a n 8-byte hash
-of the filename after 'name' between 'name_len' and 'rec_len'.
+When the destination entry has a LUFID record of the same size, the
+source record is copied over it.  Otherwise the LUFID record of the
+destination is removed, moving any records that follow it down, and
+the source record is added in place if the entry has room for it.  If
+it has not, the entry is left without a LUFID.
 
-However, there is no clear indication there is important data
-stored in these bytes, which are only for padding and alignment
-in other directory entries.  This adds complexity to code handling
-the on-disk directory entries, and there is no provision for other
-metadata to be stored in each dir entry after 'name'.
+CFHASH is a property of the destination name, not of the inode, so it
+is kept.
 
-The dirdata feature adds a mechanism to store multiple metadata
-entries in each dir entry after 'name' (including the fchash).
-The unused high 4 bits of 'file_type' are used to indicate whether
-additional data fields are stored after 'name'.  If a bit is set,
-the corresponding dirdata record is present, starting after a NUL
-filename terminator.  If present, a record starts with a 1-byte
-length (including the length byte itself) and the data immediately
-follows the length byte without any alignment.
+Both ext4_rename() and ext4_cross_rename() snapshot the source LUFID
+into a stack buffer before any setent() call, so that a cross-directory
+swap reads both sides before either is overwritten.  When a
+RENAME_WHITEOUT rename fails after the old entry became the whiteout,
+ext4_resetent() puts the snapshot back into the old entry.
 
-This allows up to four different dirdata records to be stored in
-each entry, and allows unhandled record bytes to be skipped without
-having to process the contents, providing forward compatibility.
-
-If and when the fourth and last dirdata record is needed, it is
-recommended to further subdivide it into sub-records, with
-the first byte being the total length, and then there being a
-second byte that gives the sub-record length, etc. as long as
-the total record length is less than 255 bytes.  However, this
-would not affect compatibility with the current code since the
-record length would allow it to be skipped without processing.
-
-Signed-off-by: Pravin Shelar <pravin.shelar@sun.com>
 Signed-off-by: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
 ---
- fs/ext4/dir.c         |  2 +
- fs/ext4/ext4.h        | 99 ++++++++++++++++++++++++++++++++++++++++---
- fs/ext4/fast_commit.c |  1 +
- fs/ext4/fast_commit.h |  1 +
- fs/ext4/inline.c      | 22 +++++++---
- fs/ext4/namei.c       | 96 ++++++++++++++++++++++++++++-------------
- fs/ext4/sysfs.c       |  2 +
- 7 files changed, 181 insertions(+), 42 deletions(-)
+ fs/ext4/namei.c | 261 ++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 243 insertions(+), 18 deletions(-)
 
-diff --git a/fs/ext4/dir.c b/fs/ext4/dir.c
-index 06d8d2eb52ea..4372e23abb81 100644
---- a/fs/ext4/dir.c
-+++ b/fs/ext4/dir.c
-@@ -95,6 +95,8 @@ int __ext4_check_dir_entry(const char *function, unsigned int line,
- 		error_msg = "rec_len % 4 != 0";
- 	else if (unlikely(next_offset > size))
- 		error_msg = "directory entry overrun";
-+	else if (unlikely(ext4_dirent_data_corrupt(dir->i_sb, de, rlen)))
-+		error_msg = "dirdata record overruns entry";
- 	else if (unlikely(rlen < ext4_dir_entry_len(de, size, fake ? NULL : dir)))
- 		error_msg = "rec_len is too small for name_len";
- 	else if (unlikely(next_offset > size - ext4_dirent_rec_len(1,
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index e34d91cd63ec..98014749e5d4 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2385,6 +2385,7 @@ EXT4_FEATURE_INCOMPAT_FUNCS(casefold,		CASEFOLD)
- 					 EXT4_FEATURE_INCOMPAT_FLEX_BG| \
- 					 EXT4_FEATURE_INCOMPAT_EA_INODE| \
- 					 EXT4_FEATURE_INCOMPAT_MMP | \
-+					 EXT4_FEATURE_INCOMPAT_DIRDATA | \
- 					 EXT4_FEATURE_INCOMPAT_INLINE_DATA | \
- 					 EXT4_FEATURE_INCOMPAT_ENCRYPT | \
- 					 EXT4_FEATURE_INCOMPAT_CASEFOLD | \
-@@ -2655,6 +2656,18 @@ struct ext4_dirent_hash {
- 	__le32				dh_minor_hash;
- } __packed;
- 
-+static inline
-+struct ext4_dirent_fid *ext4_dentry_get_fid(struct super_block *sb,
-+					    struct ext4_dentry_param *p)
-+{
-+	if (!ext4_has_feature_dirdata(sb))
-+		return NULL;
-+	if (p && p->edp_magic == EXT4_LUFID_MAGIC)
-+		return (struct ext4_dirent_fid *)p->edp_dfid;
-+
-+	return NULL;
-+}
-+
- #define EXT4_FT_DIR_CSUM	0xDE
- 
- /*
-@@ -2777,6 +2790,8 @@ struct ext4_filename {
- #if IS_ENABLED(CONFIG_UNICODE)
- 	struct qstr cf_name;
- #endif
-+	/* LUFID/dirdata payload to embed in the new directory entry, or NULL */
-+	struct ext4_dirent_fid *dfid;
- };
- 
- #define fname_name(p) ((p)->disk_name.name)
-@@ -3097,10 +3112,18 @@ extern int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
- 			     struct ext4_filename *fname,
- 			     struct ext4_dir_entry_2 **dest_de,
- 			     int dlen);
--void ext4_insert_dentry(struct inode *dir, struct inode *inode,
--			struct ext4_dir_entry_2 *de,
--			int buf_size,
--			struct ext4_filename *fname);
-+void ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
-+			     struct ext4_dir_entry_2 *de,
-+			     int buf_size,
-+			     struct ext4_filename *fname,
-+			     void *data);
-+static inline void ext4_insert_dentry(struct inode *dir, struct inode *inode,
-+				      struct ext4_dir_entry_2 *de,
-+				      int buf_size,
-+				      struct ext4_filename *fname)
-+{
-+	ext4_insert_dentry_data(dir, inode, de, buf_size, fname, NULL);
-+}
- static inline void ext4_update_dx_flag(struct inode *inode)
- {
- 	if (!ext4_has_feature_dir_index(inode->i_sb) &&
-@@ -3494,8 +3517,14 @@ extern int ext4_ext_swap_inode_data_test(handle_t *handle, struct inode *inode,
- #endif
- 
- /* namei.c */
--extern int ext4_init_new_dir(handle_t *handle, struct inode *dir,
--			     struct inode *inode);
-+extern int ext4_init_new_dir_data(handle_t *handle, struct inode *dir,
-+				  struct inode *inode,
-+				  const void *data1, const void *data2);
-+static inline int ext4_init_new_dir(handle_t *handle, struct inode *dir,
-+				    struct inode *inode)
-+{
-+	return ext4_init_new_dir_data(handle, dir, inode, NULL, NULL);
-+}
- extern int ext4_dirblock_csum_verify(struct inode *inode,
- 				     struct buffer_head *bh);
- extern int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
-@@ -4509,6 +4538,28 @@ static inline int ext4_dirent_get_data_len(struct ext4_dir_entry_2 *de,
- 	return dlen;
- }
- 
-+/*
-+ * ext4_dirent_data_corrupt() - check the dirdata records of an entry
-+ * @sb:      super block
-+ * @de:      directory entry
-+ * @rec_len: the record length of the directory entry (decoded)
-+ *
-+ * On a dirdata filesystem every record flagged in the high bits of
-+ * de->file_type must fit inside the entry.  ext4_dirent_get_data_len()
-+ * returns 0 when one does not, which would make the length of the entry
-+ * depend on its current rec_len; callers treat that as corruption
-+ * instead.  Without the feature the flags are not interpreted.
-+ */
-+static inline bool ext4_dirent_data_corrupt(struct super_block *sb,
-+					    struct ext4_dir_entry_2 *de,
-+					    unsigned int rec_len)
-+{
-+	if (!ext4_has_feature_dirdata(sb) || ext4_dir_entry_is_tail(de) ||
-+	    !(de->file_type & ~EXT4_FT_MASK))
-+		return false;
-+	return ext4_dirent_get_data_len(de, rec_len) == 0;
-+}
-+
- /*
-  * ext4_dir_entry_len() - Compute the required rec_len for a directory entry.
-  * @de:        directory entry (used to read name_len and any dirdata length)
-@@ -4539,6 +4590,42 @@ static inline unsigned int ext4_dir_entry_len(struct ext4_dir_entry_2 *de,
- 		   ext4_dirent_rec_len(de->name_len, dir));
- }
- 
-+/*
-+ * ext4_dirent_new_data_len() - dirdata length for a new entry in @dir
-+ * @dir:  directory inode
-+ * @dfid: LUFID record to store, or NULL
-+ *
-+ * Returns the bytes of dirdata records (without the NUL byte after the
-+ * name) that ext4_dirdata_set() will write: the LUFID record, and on a
-+ * dirdata filesystem the casefold+fscrypt hash as a CFHASH record.
-+ */
-+static inline unsigned int
-+ext4_dirent_new_data_len(const struct inode *dir,
-+			 const struct ext4_dirent_fid *dfid)
-+{
-+	unsigned int dlen = dfid ? dfid->df_header.ddh_length : 0;
-+
-+	if (ext4_hash_in_dirent(dir) && ext4_has_feature_dirdata(dir->i_sb))
-+		dlen += sizeof(struct ext4_dirent_hash);
-+	return dlen;
-+}
-+
-+/*
-+ * ext4_dirent_new_rec_len() - record length for a new entry in @dir
-+ * @dir:      directory inode
-+ * @name_len: length of the name
-+ * @dlen:     dirdata length from ext4_dirent_new_data_len()
-+ */
-+static inline unsigned int ext4_dirent_new_rec_len(const struct inode *dir,
-+						   unsigned int name_len,
-+						   unsigned int dlen)
-+{
-+	/* With dirdata the hash, if any, is a record counted in @dlen */
-+	if (dlen)
-+		return ext4_dirent_rec_len(name_len + 1 + dlen, NULL);
-+	return ext4_dirent_rec_len(name_len, dir);
-+}
-+
- 
- DECLARE_IOMAP_ITER_NEXT(ext4_iomap_next);
- DECLARE_IOMAP_ITER_NEXT(ext4_iomap_next_report);
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 9beb423b208f..6af083956b63 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2726,6 +2726,7 @@ static const char * const fc_ineligible_reasons[] = {
- 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
- 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
- 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
-+	[EXT4_FC_REASON_DIRDATA] = "Dirdata LUFID (not recorded by fast-commit)",
- };
- 
- int ext4_fc_info_show(struct seq_file *seq, void *v)
-diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
-index 2f77a37fb101..899faeb4e6e0 100644
---- a/fs/ext4/fast_commit.h
-+++ b/fs/ext4/fast_commit.h
-@@ -100,6 +100,7 @@ enum {
- 	EXT4_FC_REASON_MIGRATE,
- 	EXT4_FC_REASON_VERITY,
- 	EXT4_FC_REASON_MOVE_EXT,
-+	EXT4_FC_REASON_DIRDATA,
- 	EXT4_FC_REASON_MAX
- };
- 
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index e3d3853f6f27..d43d9d03d0a1 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -1001,12 +1001,12 @@ static int ext4_add_dirent_to_inline(handle_t *handle,
- {
- 	int		err;
- 	struct ext4_dir_entry_2 *de;
-+	/* fname->dfid was set in ext4_add_entry() */
-+	struct ext4_dirent_fid *dfid = fname->dfid;
-+	unsigned int dlen = ext4_dirent_new_data_len(dir, dfid);
- 
--	/* 'dlen' reserves space for dirdata extensions (LUFID, CFHASH) in the
--	 * slot.  The dirdata types are defined in the next patch; until then
--	 * dlen stays 0 and ext4_find_dest_de() ignores dirdata overhead. */
- 	err = ext4_find_dest_de(dir, iloc->bh, inline_start,
--				inline_size, fname, &de, 0);
-+				inline_size, fname, &de, dlen);
- 	if (err)
- 		return err;
- 
-@@ -1015,7 +1015,7 @@ static int ext4_add_dirent_to_inline(handle_t *handle,
- 					    EXT4_JTR_NONE);
- 	if (err)
- 		return err;
--	ext4_insert_dentry(dir, inode, de, inline_size, fname);
-+	ext4_insert_dentry_data(dir, inode, de, inline_size, fname, dfid);
- 
- 	ext4_show_inline_dir(dir, iloc->bh, inline_start, inline_size);
- 
-@@ -1300,12 +1300,14 @@ int ext4_inlinedir_to_tree(struct file *dir_file,
- 	int err = 0, count = 0;
- 	unsigned int parent_ino;
- 	int pos;
-+	unsigned int de_len;
- 	struct ext4_dir_entry_2 *de;
- 	struct inode *inode = file_inode(dir_file);
- 	int ret, inline_size = 0;
- 	struct ext4_iloc iloc;
- 	void *dir_buf = NULL;
--	struct ext4_dir_entry_2 fake;
-+	/* zeroed: without the filetype feature, file_type is never set */
-+	struct ext4_dir_entry_2 fake = {};
- 	struct fscrypt_str tmp_str;
- 
- 	ret = ext4_get_inode_loc(inode, &iloc);
-@@ -1361,14 +1363,20 @@ int ext4_inlinedir_to_tree(struct file *dir_file,
- 			de = &fake;
- 			pos = EXT4_INLINE_DOTDOT_SIZE;
- 		} else {
-+			if (pos + EXT4_BASE_DIR_LEN > inline_size) {
-+				ret = count;
-+				goto out;
-+			}
- 			de = (struct ext4_dir_entry_2 *)(dir_buf + pos);
--			pos += ext4_rec_len_from_disk(de->rec_len, inline_size);
-+			de_len = ext4_rec_len_from_disk(de->rec_len, inline_size);
-+			/* reports rec_len below the minimum and overruns */
- 			if (ext4_check_dir_entry(inode, dir_file, de,
- 					 iloc.bh, dir_buf,
- 					 inline_size, pos)) {
- 				ret = count;
- 				goto out;
- 			}
-+			pos += de_len;
- 		}
- 
- 		if (ext4_hash_in_dirent(dir)) {
 diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index 6050dbfd9f78..12ffd34cf46d 100644
+index 12ffd34cf46d..8a1c292ddd2f 100644
 --- a/fs/ext4/namei.c
 +++ b/fs/ext4/namei.c
-@@ -329,23 +329,33 @@ static struct dx_countlimit *get_dx_countlimit(struct inode *inode,
- {
- 	struct ext4_dir_entry_2 *de;
- 	struct dx_root_info *root;
--	int count_offset;
-+	int count_offset, dotdot_rec_len;
- 	int blocksize = EXT4_BLOCK_SIZE(inode->i_sb);
- 	unsigned int rlen = ext4_rec_len_from_disk(dirent->rec_len, blocksize);
- 
--	if (rlen == blocksize)
-+	if (rlen == blocksize) {
- 		count_offset = sizeof(struct dx_node);
--	else if (rlen == 12) {
--		de = (struct ext4_dir_entry_2 *)(((void *)dirent) + 12);
--		if (ext4_rec_len_from_disk(de->rec_len, blocksize) != blocksize - 12)
-+	} else {
-+		if (rlen < EXT4_BASE_DIR_LEN ||
-+		    rlen + EXT4_BASE_DIR_LEN > blocksize)
-+			return NULL;
-+		de = (struct ext4_dir_entry_2 *)(((char *)dirent) + rlen);
-+		if (ext4_rec_len_from_disk(de->rec_len, blocksize) !=
-+		    (unsigned int)(blocksize - rlen))
-+			return NULL;
-+		/* de->rec_len covers whole dx_root block, calculate actual length.
-+		 * This is the '..' entry, which never carries the casefold+fscrypt
-+		 * hash, so pass NULL for dir regardless of the directory's flags */
-+		dotdot_rec_len = ext4_dir_entry_len(de, blocksize, NULL);
-+		if (rlen + dotdot_rec_len + sizeof(struct dx_root_info) +
-+		    sizeof(struct dx_countlimit) > blocksize)
- 			return NULL;
--		root = (struct dx_root_info *)(((void *)de + 12));
-+		root = (struct dx_root_info *)(((char *)de + dotdot_rec_len));
- 		if (root->reserved_zero ||
- 		    root->info_length != sizeof(struct dx_root_info))
- 			return NULL;
--		count_offset = 32;
--	} else
--		return NULL;
-+		count_offset = root->info_length + rlen + dotdot_rec_len;
-+	}
- 
- 	if (offset)
- 		*offset = count_offset;
-@@ -463,6 +473,7 @@ static struct dx_root_info *dx_get_dx_info(struct inode *dir, void *de_buf)
- 
- 	rlen = ext4_rec_len_from_disk(de->rec_len, blocksize);
- 	if (rlen < EXT4_BASE_DIR_LEN || rlen + EXT4_BASE_DIR_LEN > blocksize ||
-+	    ext4_dirent_data_corrupt(dir->i_sb, de, rlen) ||
- 	    ext4_dir_entry_len(de, blocksize, NULL) > rlen)
- 		return ERR_PTR(-EFSCORRUPTED);
- 	off = rlen;
-@@ -470,6 +481,7 @@ static struct dx_root_info *dx_get_dx_info(struct inode *dir, void *de_buf)
- 	de = (struct ext4_dir_entry_2 *)((char *)de_buf + off);
- 	rlen = ext4_rec_len_from_disk(de->rec_len, blocksize);
- 	if (rlen < EXT4_BASE_DIR_LEN || off + rlen > blocksize ||
-+	    ext4_dirent_data_corrupt(dir->i_sb, de, rlen) ||
- 	    ext4_dir_entry_len(de, blocksize, NULL) > rlen)
- 		return ERR_PTR(-EFSCORRUPTED);
- 	off += ext4_dir_entry_len(de, blocksize, NULL);
-@@ -586,7 +598,9 @@ static struct stats dx_show_leaf(struct inode *dir,
- 				       (unsigned) ((char *) de - base));
- #endif
- 			}
--			space += ext4_dirent_rec_len(de->name_len, dir);
-+			if ((char *)de + EXT4_BASE_DIR_LEN > base + size)
-+				break;
-+			space += ext4_dir_entry_len(de, size, dir);
- 			names++;
- 		}
- 		de = ext4_next_entry(de, size);
-@@ -1953,7 +1967,8 @@ int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
- 		      int dlen)
- {
- 	struct ext4_dir_entry_2 *de;
--	unsigned short reclen = ext4_dirent_rec_len(fname_len(fname) + dlen, dir);
-+	unsigned short reclen = ext4_dirent_new_rec_len(dir, fname_len(fname),
-+							dlen);
- 	int nlen, rlen;
- 	unsigned int offset = 0;
- 	char *top;
-@@ -1981,13 +1996,10 @@ int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_find_dest_de);
- 
--void ext4_insert_dentry(struct inode *dir,
--			struct inode *inode,
--			struct ext4_dir_entry_2 *de,
--			int buf_size,
--			struct ext4_filename *fname)
-+void ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
-+			     struct ext4_dir_entry_2 *de, int buf_size,
-+			     struct ext4_filename *fname, void *data)
- {
--
- 	int nlen, rlen;
- 
- 	nlen = ext4_dir_entry_len(de, buf_size, dir);
-@@ -2004,6 +2016,10 @@ void ext4_insert_dentry(struct inode *dir,
- 	ext4_set_de_type(inode->i_sb, de, inode->i_mode);
- 	de->name_len = fname_len(fname);
- 	memcpy(de->name, fname_name(fname), fname_len(fname));
-+	/* 'data' (the LUFID payload) and the CFHASH are written by
-+	 * ext4_dirdata_set(), which is introduced in the next patch that adds
-+	 * the dirdata set/get helpers.  Until then, only the casefold hash is
-+	 * stored at the legacy fixed offset for encrypted+casefolded dirs. */
- 	if (ext4_hash_in_dirent(dir)) {
- 		struct dx_hash_info *hinfo = &fname->hinfo;
- 
-@@ -2012,7 +2028,7 @@ void ext4_insert_dentry(struct inode *dir,
- 						cpu_to_le32(hinfo->minor_hash);
- 	}
- }
--EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_insert_dentry);
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_insert_dentry_data);
- 
- /*
-  * Add a new entry into a directory (leaf) block.  If de is non-NULL,
-@@ -2029,14 +2045,20 @@ static int add_dirent_to_buf(handle_t *handle, struct ext4_filename *fname,
- {
- 	unsigned int	blocksize = dir->i_sb->s_blocksize;
- 	int		csum_size = 0;
--	int		err, err2;
-+	int		err, err2, dlen = 0;
-+	struct ext4_dirent_fid *dfid;
- 
- 	if (ext4_has_feature_metadata_csum(inode->i_sb))
- 		csum_size = sizeof(struct ext4_dir_entry_tail);
- 
-+	/* dfid is resolved once by ext4_add_entry() and stored in fname so
-+	 * that all add_dirent_to_buf() calls within the same add operation
-+	 * use a consistent value without touching the shared i_dirdata field. */
-+	dfid = fname->dfid;
-+	dlen = ext4_dirent_new_data_len(dir, dfid);
- 	if (!de) {
- 		err = ext4_find_dest_de(dir, bh, bh->b_data,
--					blocksize - csum_size, fname, &de, 0);
-+					blocksize - csum_size, fname, &de, dlen);
- 		if (err)
- 			return err;
- 	} else {
-@@ -2051,8 +2073,8 @@ static int add_dirent_to_buf(handle_t *handle, struct ext4_filename *fname,
- 		unsigned int rlen = ext4_rec_len_from_disk(de->rec_len,
- 							   blocksize);
- 
--		if (nlen > rlen ||
--		    rlen - nlen < ext4_dirent_rec_len(fname_len(fname), dir)) {
-+		if (nlen > rlen || rlen - nlen <
-+		    ext4_dirent_new_rec_len(dir, fname_len(fname), dlen)) {
- 			EXT4_ERROR_INODE(dir,
- 				"no room for new entry in split block %llu",
- 				(unsigned long long)bh->b_blocknr);
-@@ -2069,7 +2091,7 @@ static int add_dirent_to_buf(handle_t *handle, struct ext4_filename *fname,
- 	}
- 
- 	/* By now the buffer is marked for journaling */
--	ext4_insert_dentry(dir, inode, de, blocksize, fname);
-+	ext4_insert_dentry_data(dir, inode, de, blocksize, fname, dfid);
- 
- 	/*
- 	 * XXX shouldn't update any times until successful
-@@ -2311,7 +2333,8 @@ static int make_indexed_dir(handle_t *handle, struct ext4_filename *fname,
-  */
- static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 			  const struct qstr *d_name,
--			  struct inode *inode)
-+			  struct inode *inode,
-+			  struct ext4_dentry_param *edp)
- {
- 	struct buffer_head *bh = NULL;
- 	struct ext4_dir_entry_2 *de;
-@@ -2336,6 +2359,13 @@ static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 	if (retval)
- 		return retval;
- 
-+	/* Resolve the LUFID payload once here and store it in fname so every
-+	 * add_dirent_to_buf() call in this add operation uses the same value
-+	 * without touching the shared EXT4_I(inode)->i_dirdata field. */
-+	fname.dfid = ext4_dentry_get_fid(sb, edp);
-+	if (fname.dfid)
-+		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_DIRDATA, handle);
-+
- 	if (ext4_has_inline_data(dir)) {
- 		retval = ext4_try_add_inline_entry(handle, &fname, dir, inode);
- 		if (retval < 0)
-@@ -2420,7 +2450,8 @@ static int ext4_add_entry(handle_t *handle, struct dentry *dentry,
- 
- 	if (fscrypt_is_nokey_name(dentry))
- 		return -ENOKEY;
--	return __ext4_add_entry(handle, dir, &dentry->d_name, inode);
-+	return __ext4_add_entry(handle, dir, &dentry->d_name, inode,
-+				dentry->d_fsdata);
- }
- 
- /*
-@@ -2930,8 +2961,9 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_init_dirblock);
- 
--int ext4_init_new_dir(handle_t *handle, struct inode *dir,
--			     struct inode *inode)
-+int ext4_init_new_dir_data(handle_t *handle, struct inode *dir,
-+			   struct inode *inode,
-+			   const void *data1, const void *data2)
- {
- 	struct buffer_head *dir_block = NULL;
- 	ext4_lblk_t block = 0;
-@@ -2955,7 +2987,7 @@ int ext4_init_new_dir(handle_t *handle, struct inode *dir,
- 	brelse(dir_block);
- 	return err;
- }
--EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_init_new_dir);
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_init_new_dir_data);
- 
- static struct dentry *ext4_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
- 				 struct dentry *dentry, umode_t mode)
-@@ -3435,10 +3467,16 @@ int __ext4_link(struct inode *dir, struct inode *inode,
+@@ -3467,11 +3467,6 @@ int __ext4_link(struct inode *dir, struct inode *inode,
  	if (IS_DIRSYNC(dir))
  		ext4_handle_sync(handle);
  
-+	/* Fast-commit does not record dirdata in its journal format; force a
-+	 * full journal commit so the LUFID survives crash+replay. */
-+	if (ext4_dentry_get_fid(dir->i_sb, dentry ? dentry->d_fsdata : NULL))
-+		ext4_fc_mark_ineligible(dir->i_sb, EXT4_FC_REASON_DIRDATA, handle);
-+
+-	/* Fast-commit does not record dirdata in its journal format; force a
+-	 * full journal commit so the LUFID survives crash+replay. */
+-	if (ext4_dentry_get_fid(dir->i_sb, dentry ? dentry->d_fsdata : NULL))
+-		ext4_fc_mark_ineligible(dir->i_sb, EXT4_FC_REASON_DIRDATA, handle);
+-
  	inode_set_ctime_current(inode);
  	ext4_inc_count(inode);
  
--	err = __ext4_add_entry(handle, dir, d_name, inode);
-+	err = __ext4_add_entry(handle, dir, d_name, inode,
-+			       dentry ? dentry->d_fsdata : NULL);
- 	if (!err) {
- 		err = ext4_mark_inode_dirty(handle, inode);
- 		/* this can happen only for tmpfile being
-diff --git a/fs/ext4/sysfs.c b/fs/ext4/sysfs.c
-index faa76f021099..a433418a8182 100644
---- a/fs/ext4/sysfs.c
-+++ b/fs/ext4/sysfs.c
-@@ -362,6 +362,7 @@ EXT4_ATTR_FEATURE(verity);
- #endif
- EXT4_ATTR_FEATURE(metadata_csum_seed);
- EXT4_ATTR_FEATURE(fast_commit);
-+EXT4_ATTR_FEATURE(dirdata);
- #if IS_ENABLED(CONFIG_UNICODE) && defined(CONFIG_FS_ENCRYPTION)
- EXT4_ATTR_FEATURE(encrypted_casefold);
- #endif
-@@ -385,6 +386,7 @@ static struct attribute *ext4_feat_attrs[] = {
- #endif
- 	ATTR_LIST(metadata_csum_seed),
- 	ATTR_LIST(fast_commit),
-+	ATTR_LIST(dirdata),
- #if IS_ENABLED(CONFIG_UNICODE) && defined(CONFIG_FS_ENCRYPTION)
- 	ATTR_LIST(encrypted_casefold),
- #endif
+@@ -3645,8 +3640,81 @@ static int ext4_rename_dir_finish(handle_t *handle, struct ext4_renament *ent,
+ 	return 0;
+ }
+ 
++/*
++ * ext4_dirent_drop_lufid() - remove the LUFID record from a directory entry
++ * @de:      directory entry
++ * @rec_len: decoded rec_len of @de
++ *
++ * The records that follow LUFID (such as CFHASH) are moved down so they
++ * stay where the parser expects them.  If the records cannot be parsed,
++ * none of them can be trusted and all dirdata flags are cleared.
++ */
++static void ext4_dirent_drop_lufid(struct ext4_dir_entry_2 *de,
++				   unsigned int rec_len)
++{
++	unsigned int off = EXT4_BASE_DIR_LEN + de->name_len + 1;
++	unsigned int dlen, end, llen;
++
++	if (!(de->file_type & EXT4_DIRENT_LUFID))
++		return;
++	dlen = ext4_dirent_get_data_len(de, rec_len);
++	if (!dlen) {
++		de->file_type &= EXT4_FT_MASK;
++		return;
++	}
++	/* ext4_dirent_get_data_len() checked every record against rec_len */
++	llen = *((u8 *)de + off);
++	end = EXT4_BASE_DIR_LEN + de->name_len + dlen;
++	memmove((char *)de + off, (char *)de + off + llen, end - off - llen);
++	de->file_type &= ~EXT4_DIRENT_LUFID;
++}
++
++/*
++ * ext4_dirent_add_lufid() - add a LUFID record to a directory entry in place
++ * @dir:     directory inode
++ * @de:      directory entry without a LUFID record
++ * @rec_len: decoded rec_len of @de
++ * @fid:     LUFID record to add
++ *
++ * LUFID is the first record, so any records already present are moved up.
++ * Returns false, leaving @de untouched, when the entry has no room.
++ */
++static bool ext4_dirent_add_lufid(struct inode *dir,
++				  struct ext4_dir_entry_2 *de,
++				  unsigned int rec_len,
++				  const struct ext4_dirent_fid *fid)
++{
++	unsigned int off = EXT4_BASE_DIR_LEN + de->name_len + 1;
++	unsigned int flen = fid->df_header.ddh_length;
++	unsigned int dlen = ext4_dirent_get_data_len(de, rec_len);
++	unsigned int end;
++
++	if ((de->file_type & ~EXT4_FT_MASK) && !dlen)
++		return false;
++	/* without a CFHASH record the hash sits right after the name */
++	if (ext4_hash_in_dirent(dir) && !(de->file_type & EXT4_DIRENT_CFHASH))
++		return false;
++	end = dlen ? EXT4_BASE_DIR_LEN + de->name_len + dlen : off;
++	if (end + flen > rec_len)
++		return false;
++	memmove((char *)de + off + flen, (char *)de + off, end - off);
++	*((char *)de + EXT4_BASE_DIR_LEN + de->name_len) = 0;
++	memcpy((char *)de + off, fid, flen);
++	de->file_type |= EXT4_DIRENT_LUFID;
++	return true;
++}
++
++/*
++ * ext4_setent() - point a directory entry at another inode
++ * @src_fid: LUFID record of that inode, or NULL
++ *
++ * LUFID is inode-specific, so the record of @ent is replaced by @src_fid.
++ * Other records (CFHASH) belong to the name and are kept.  If the entry
++ * has no room for @src_fid, the entry is left without a LUFID.
++ */
+ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
+-		       unsigned ino, unsigned file_type)
++		       unsigned ino, unsigned file_type,
++		       const struct ext4_dirent_fid *src_fid)
+ {
+ 	int retval, retval2;
+ 
+@@ -3656,8 +3724,33 @@ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
+ 	if (retval)
+ 		return retval;
+ 	ent->de->inode = cpu_to_le32(ino);
+-	if (ext4_has_feature_filetype(ent->dir->i_sb))
+-		ent->de->file_type = file_type;
++	if (ext4_has_feature_filetype(ent->dir->i_sb)) {
++		if (ext4_has_feature_dirdata(ent->dir->i_sb)) {
++			unsigned int rec_len =
++				ext4_rec_len_from_disk(ent->de->rec_len,
++						ent->dir->i_sb->s_blocksize);
++			unsigned int off =
++				EXT4_BASE_DIR_LEN + ent->de->name_len + 1;
++			struct ext4_dirent_fid *fid =
++				(struct ext4_dirent_fid *)((char *)ent->de + off);
++
++			if (src_fid &&
++			    (ent->de->file_type & EXT4_DIRENT_LUFID) &&
++			    ext4_dirent_get_data_len(ent->de, rec_len) &&
++			    fid->df_header.ddh_length ==
++			    src_fid->df_header.ddh_length) {
++				memcpy(fid, src_fid,
++				       src_fid->df_header.ddh_length);
++			} else {
++				ext4_dirent_drop_lufid(ent->de, rec_len);
++				if (src_fid)
++					ext4_dirent_add_lufid(ent->dir, ent->de,
++							      rec_len, src_fid);
++			}
++		}
++		ent->de->file_type = (file_type & EXT4_FT_MASK) |
++				     (ent->de->file_type & ~EXT4_FT_MASK);
++	}
+ 	inode_inc_iversion(ent->dir);
+ 	inode_set_mtime_to_ts(ent->dir, inode_set_ctime_current(ent->dir));
+ 	retval = ext4_mark_inode_dirty(handle, ent->dir);
+@@ -3673,7 +3766,8 @@ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
+ }
+ 
+ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+-			  unsigned ino, unsigned file_type)
++			  unsigned ino, unsigned file_type,
++			  const struct ext4_dirent_fid *fid)
+ {
+ 	struct ext4_renament old = *ent;
+ 	int retval = 0;
+@@ -3694,7 +3788,7 @@ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+ 		return;
+ 	}
+ 
+-	ext4_setent(handle, &old, ino, file_type);
++	ext4_setent(handle, &old, ino, file_type, fid);
+ 	brelse(old.bh);
+ }
+ 
+@@ -3793,6 +3887,69 @@ static struct inode *ext4_whiteout_for_rename(const struct mnt_idmap *idmap,
+ 	return wh;
+ }
+ 
++/*
++ * Stack buffer sized for 1-byte header + 4 × 16-byte FIDs, covering virtually
++ * all real-world LUFID payloads without a heap allocation.  ddh_length is u8
++ * so the absolute maximum is 255 bytes; larger payloads fall back to kmalloc.
++ */
++#define EXT4_LUFID_INLINE_SIZE  65
++
++struct ext4_lufid_snap {
++	struct ext4_dirent_fid *fid;	/* NULL or valid; never ERR_PTR */
++	bool on_heap;
++	u8 buf[EXT4_LUFID_INLINE_SIZE];
++};
++
++/*
++ * ext4_lufid_snapshot - copy the LUFID record from a directory entry
++ *
++ * Fills @snap with a copy of the on-disk LUFID record.  For payloads up to
++ * EXT4_LUFID_INLINE_SIZE bytes the inline buffer is used; larger payloads
++ * fall back to a heap allocation.  Returns 0 on success (snap->fid is NULL
++ * when no LUFID is present), or -ENOMEM when a heap allocation fails.
++ * Call ext4_lufid_snap_release() when done.
++ */
++static int ext4_lufid_snapshot(struct ext4_dir_entry_2 *de,
++			       unsigned int blocksize,
++			       struct ext4_lufid_snap *snap)
++{
++	unsigned int ddh_off = EXT4_BASE_DIR_LEN + de->name_len + 1;
++	unsigned int rec_len = ext4_rec_len_from_disk(de->rec_len, blocksize);
++	struct ext4_dirent_fid *disk_fid;
++	unsigned int dlen;
++
++	snap->fid = NULL;
++	snap->on_heap = false;
++
++	if (!(de->file_type & EXT4_DIRENT_LUFID))
++		return 0;
++	if (ddh_off + sizeof(disk_fid->df_header) > rec_len)
++		return 0;
++	disk_fid = (struct ext4_dirent_fid *)((char *)de + ddh_off);
++	dlen = READ_ONCE(disk_fid->df_header.ddh_length);
++	if (dlen < sizeof(disk_fid->df_header) || ddh_off + dlen > rec_len)
++		return 0;
++
++	if (dlen <= sizeof(snap->buf)) {
++		memcpy(snap->buf, disk_fid, dlen);
++		snap->fid = (struct ext4_dirent_fid *)snap->buf;
++	} else {
++		snap->fid = kmemdup(disk_fid, dlen, GFP_NOFS);
++		if (!snap->fid)
++			return -ENOMEM;
++		snap->on_heap = true;
++	}
++	/* the length byte may have changed under us: keep the checked one */
++	snap->fid->df_header.ddh_length = dlen;
++	return 0;
++}
++
++static void ext4_lufid_snap_release(struct ext4_lufid_snap *snap)
++{
++	if (snap->on_heap)
++		kfree(snap->fid);
++}
++
+ /*
+  * Anybody can rename anything with this: the permission checks are left to the
+  * higher-level routines.
+@@ -3819,8 +3976,11 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	int force_reread;
+ 	int retval;
+ 	struct inode *whiteout = NULL;
++	struct ext4_dentry_param *edp = NULL;
+ 	int credits;
+ 	u8 old_file_type;
++	struct ext4_lufid_snap old_snap = {};
++	bool old_replaced = false;
+ 
+ 	if (new.inode && new.inode->i_nlink == 0) {
+ 		EXT4_ERROR_INODE(new.inode,
+@@ -3926,29 +4086,67 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	force_reread = (new.dir->i_ino == old.dir->i_ino &&
+ 			ext4_test_inode_flag(new.dir, EXT4_INODE_INLINE_DATA));
+ 
++	if (ext4_has_feature_dirdata(old.dir->i_sb)) {
++		/* Snapshot before whiteout's ext4_setent() clears the LUFID
++		 * flag in old.de; the snapshot is also needed for the !new.bh
++		 * path below where we must carry the LUFID to the new entry. */
++		retval = ext4_lufid_snapshot(old.de,
++					     old.dir->i_sb->s_blocksize,
++					     &old_snap);
++		if (retval)
++			goto end_rename;
++		if (!old_snap.fid)
++			old_file_type &= ~EXT4_DIRENT_LUFID;
++	}
++
++	/* Allocate the LUFID wrapper for ext4_add_entry() before any
++	 * destructive changes to the old entry.  An OOM failure after
++	 * ext4_setent() has already compacted the extensions would trigger
++	 * the lossy resetent path; pre-allocating here avoids that. */
++	if (!new.bh && old_snap.fid) {
++		unsigned fid_size = old_snap.fid->df_header.ddh_length;
++
++		edp = kmalloc(offsetof(struct ext4_dentry_param,
++				       edp_dfid) + fid_size, GFP_NOFS);
++		if (!edp) {
++			retval = -ENOMEM;
++			goto end_rename;
++		}
++		edp->edp_magic = EXT4_LUFID_MAGIC;
++		memcpy(&edp->edp_dfid, old_snap.fid, fid_size);
++	}
++
+ 	if (whiteout) {
+ 		/*
+ 		 * Do this before adding a new entry, so the old entry is sure
+ 		 * to be still pointing to the valid old entry.
+ 		 */
++		/* from here on, a failure must put the old entry back */
++		old_replaced = true;
+ 		retval = ext4_setent(handle, &old, whiteout->i_ino,
+-				     EXT4_FT_CHRDEV);
++				     EXT4_FT_CHRDEV, NULL);
+ 		if (retval)
+ 			goto end_rename;
+ 		retval = ext4_mark_inode_dirty(handle, whiteout);
+ 		if (unlikely(retval))
+ 			goto end_rename;
+-
+ 	}
+ 	if (!new.bh) {
++		new.dentry->d_fsdata = edp;
+ 		retval = ext4_add_entry(handle, new.dentry, old.inode);
++		new.dentry->d_fsdata = NULL;
+ 		if (retval)
+ 			goto end_rename;
+ 	} else {
+ 		retval = ext4_setent(handle, &new,
+-				     old.inode->i_ino, old_file_type);
++				     old.inode->i_ino, old_file_type, old_snap.fid);
+ 		if (retval)
+ 			goto end_rename;
++		/* ext4_setent() writes the LUFID in-place without going through
++		 * __ext4_add_entry(), so mark ineligible here if needed. */
++		if (old_snap.fid)
++			ext4_fc_mark_ineligible(old.dir->i_sb,
++						EXT4_FC_REASON_DIRDATA, handle);
+ 	}
+ 	if (force_reread)
+ 		force_reread = !ext4_test_inode_flag(new.dir,
+@@ -4033,10 +4231,12 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	retval = 0;
+ 
+ end_rename:
++	kfree(edp);
+ 	if (whiteout) {
+ 		if (retval) {
+-			ext4_resetent(handle, &old,
+-				      old.inode->i_ino, old_file_type);
++			if (old_replaced)
++				ext4_resetent(handle, &old, old.inode->i_ino,
++					      old_file_type, old_snap.fid);
+ 			drop_nlink(whiteout);
+ 			ext4_mark_inode_dirty(handle, whiteout);
+ 			ext4_orphan_add(handle, whiteout);
+@@ -4048,6 +4248,7 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		ext4_journal_stop(handle);
+ 	}
+ release_bh:
++	ext4_lufid_snap_release(&old_snap);
+ 	brelse(old.dir_bh);
+ 	brelse(old.bh);
+ 	brelse(new.bh);
+@@ -4069,8 +4270,9 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 		.dentry = new_dentry,
+ 		.inode = d_inode(new_dentry),
+ 	};
+-	u8 new_file_type;
++	u8 new_file_type, old_de_file_type;
+ 	int retval;
++	struct ext4_lufid_snap old_snap = {}, new_snap = {};
+ 
+ 	if ((ext4_test_inode_flag(new_dir, EXT4_INODE_PROJINHERIT) &&
+ 	     !projid_eq(EXT4_I(new_dir)->i_projid,
+@@ -4149,12 +4351,33 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 			goto end_rename;
+ 	}
+ 
++	if (ext4_has_feature_dirdata(old.dir->i_sb)) {
++		retval = ext4_lufid_snapshot(old.de, old.dir->i_sb->s_blocksize,
++					     &old_snap);
++		if (retval)
++			goto end_rename;
++		retval = ext4_lufid_snapshot(new.de, new.dir->i_sb->s_blocksize,
++					     &new_snap);
++		if (retval)
++			goto end_rename;
++		if (old_snap.fid || new_snap.fid)
++			ext4_fc_mark_ineligible(old.dir->i_sb,
++						EXT4_FC_REASON_DIRDATA, handle);
++	}
++
++	old_de_file_type = old.de->file_type;
++	if (!old_snap.fid)
++		old_de_file_type &= ~EXT4_DIRENT_LUFID;
+ 	new_file_type = new.de->file_type;
+-	retval = ext4_setent(handle, &new, old.inode->i_ino, old.de->file_type);
++	if (!new_snap.fid)
++		new_file_type &= ~EXT4_DIRENT_LUFID;
++	retval = ext4_setent(handle, &new, old.inode->i_ino, old_de_file_type,
++			     old_snap.fid);
+ 	if (retval)
+ 		goto end_rename;
+ 
+-	retval = ext4_setent(handle, &old, new.inode->i_ino, new_file_type);
++	retval = ext4_setent(handle, &old, new.inode->i_ino, new_file_type,
++			     new_snap.fid);
+ 	if (retval)
+ 		goto end_rename;
+ 
+@@ -4187,6 +4410,8 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	retval = 0;
+ 
+ end_rename:
++	ext4_lufid_snap_release(&old_snap);
++	ext4_lufid_snap_release(&new_snap);
+ 	brelse(old.dir_bh);
+ 	brelse(new.dir_bh);
+ 	brelse(old.bh);
 -- 
 2.52.0
 
