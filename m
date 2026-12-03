@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300562;
-	b=aJzMWNjeyZErnryP83n7OnPK4NTffLeEX+c19d+GIm6VU6yVXm5uyhKcQ8bejVUlSu04
-	 PJSxfCATTfB4/XY0DMllJ3mkrJ0oNlRlz/46+/eOhRN8/zt9UC4WF7jhKE9UTtbe3LmP+
-	 7rJSuiwIHmIFSXarkw5hn0SRskF2WemOK+NHuI/mnPehUkkfh5gadzqmhLBBYUPDmgTrX
-	 qHsPf4xbcS56w7nK5/Xpml1LaiCslYvRFLy/J0vbrOodKZ7mHwlwERsxWxLYf5ygpuN3O
-	 8Ox1I/jiD/5Fd5vxhL/SmzuMM9/MGdjnTu54BhuDWZPrD3a7cK1eoTSuV1sw9Gd0PUw==
+	t=1796300571;
+	b=5gf9mrTGOyjynRyYk3JEeV9YRxGFGAlZrNK/bFIA0Rq5lXMfu16wS+tVNACqXAqyPPBs
+	 xBZFIdleR+ncSM/2CZDj/D48dC1nWqevciBRDL/PDr/O0d3ZcsOytD09uUOak1s7JNhYL
+	 TAUpxI/bBFh5HqjMEZ3uehk3+Cn9XIap0RRfjACincmYePdqpm9rmVa7PW14FNahhktbO
+	 H/AXCpozeUr/JLxCwsGLyxzdlJmO+fEJkycevp5k6rflPSZ5uddnLizcccT+5QZOqT+GI
+	 oPc8UWUAcvKkIoukrStQgdS5Jju+VjOk5IHbEyWnSe4wmTHtxBlQepykv6mAWBXxgtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6ZGFZxzWStBU3yOO2FVLpgD+ZepPqKAjAw0z8Dov2Lo=;
-	b=38IHB5BWwWipN8reXI9v5H1Y1iHea1PoR5h69dYGw/NL4zODcQN6QBxEjGY89zkwDmY6
-	 z09ijAZm1qiMwS/i2kgPa9RZOgRZmVqDORhNqgTq5oTld9wm9PwcU1GsX1XhV7jXG/4E2
-	 Kuf9AUqxiA3Hi68JF5UWJ0RiJsx/M3eRF55tVKdDz5oPeD0F+Af8agRInnF/VQo/31b+X
-	 XE+4OpJ3SkwnH9WucXL5pI6Xv/CqSEpqYjTWo4TABGdrAG8cXJOLYguktQuGJRt/BmHSR
-	 muA4IghbEqKlHQtCfj5I04nzPDysDg3tZVrhHow71Edex49I0fZSPuHn9JbbamYrK6w==
+	bh=q3PoRN27p3fmi8avUaT+D4Uvi/VRJFqYfo1X8Ze5wzg=;
+	b=mh6lPa2x9jngUuANDir0Yv4/OTjqJ+cqMTWpxekgLve7Xbi09pUW6RNfxW2UEnutDdku
+	 YSuUjmKeMACOIivoeRC6Oya8n1K8ML9pUJsArAKhtJ0/VQDhOmWqYbBMNHSqWEWPm/JwT
+	 o4LBxloXj/hwBePyh30BjwRveR1hr4qJX3Bn9YGh0riRtqutVAf0gIUUYzfQNUgl1AnhV
+	 avDXIsbgXH2t7N8xCEma64Qaq6DxHJSQDt3k8v/2zf62cWg5qBtS1AQAASWlrFVGdaZCi
+	 tM3MfofHGjhDC10M8AfwX47RQ7w4f0cwsDFE7RwWK2RxLEqWimsK6yjQFqd3tNVJaKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8JY5dU9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO2fSu6R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF474606A332
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 12:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7BE606A332
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 12:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8JY5dU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2371F000C1;
-	Thu,  3 Dec 2026 12:22:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO2fSu6R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E035E1F00893;
+	Thu,  3 Dec 2026 12:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300562;
-	bh=6ZGFZxzWStBU3yOO2FVLpgD+ZepPqKAjAw0z8Dov2Lo=;
+	s=k20260515; t=1796300571;
+	bh=q3PoRN27p3fmi8avUaT+D4Uvi/VRJFqYfo1X8Ze5wzg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g8JY5dU97vIHU3ssXDcHL2dpqMH5Mr2OKG5t3AoBflmNOZyM+ba3oEZlS+RFRy2Us
-	 k5LLYfkiHBXSsflcGcfBg8/gcYCYtqstiLfJRyDEfB3dnmsLGQPNRnoXN4ITvu44zG
-	 I82848EhlVwNOeJFMAfPcZmA+HqQbLazJUA1HcAtD0WnXDlCnIe8eQKWRxv5WPVW/3
-	 sE6bSArmPlPjT9RbCoD5Ak6n3oGMAtD50tmKVD3jBR8mVQ9EV4qfULQqzUsMPxkXce
-	 nR5dE83J25EBdJUbclv5NnWgzykQTnjGzOpJtCfvddrW4SqfD/rDEs9H5Rv3ipI7Tw
-	 eogFmQUjlVC8A==
-Message-ID: <sashiko-outbox-247711@kernel.org>
+	b=lO2fSu6RtVEn4wOA2UUtvju/yJjP3KS8PgGhwFGzj+o3c/lv4A1sq0zL6QGveS7W+
+	 ddtquZISBuDlvWI74MK/HXr3aGS3MrYJzF+2p/ri9t5SbMapC+XVyZBAyT76ZG9JYz
+	 q62nTU4WHpoPLdoaV0IECL/mskRxVJEpRz0VBVidiaRTEv9xMrhGiZOslDeGz+xCGf
+	 mJHaU2YcXG0b7oSlliHFmM231RhOSCDsHAA5nFWtyq3Dl4etSJNGeqJsinAZdCGksM
+	 RKbbheVolnte4YjSqJHEgmcFm29w65ulp/2ac2VurpkgjhP/ylKWVWHPiUsFdzkEG2
+	 Na326d2XsDLFw==
+Message-ID: <sashiko-outbox-247712@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ext4: punch hole beyond i_size
+Subject: Re: [PATCH v2 0/2] ext4: punch hole beyond i_size
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ding Feng" <dingf3ng@gmail.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261203115201.48810-3-dingf3ng@gmail.com>
+In-Reply-To: <20261203115201.48810-1-dingf3ng@gmail.com>
 References: <20261203115201.48810-1-dingf3ng@gmail.com>
- <20261203115201.48810-3-dingf3ng@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:22:40 +0000
+Date: Thu, 03 Dec 2026 12:22:47 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,95 +59,14 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ext4: ext4_punch_hole() drops EOF block round-up when end
-  reaches i_size
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit fa94f38a0bf415aa375c8cc034c22fb0d79dfa23
-Author: Ding Feng <dingf3ng@gmail.com>
+- Patch 1: no issues found.
+- Patch 2 ("ext4: punch hole beyond i_size"): 1 potential issue (1
+  Medium)
 
-ext4: punch hole beyond i_size
-
-This commit updates ext4_punch_hole() to remove extents allocated beyond
-i_size instead of returning early or stopping at the block containing
-i_size, while restricting partial block zeroing to holes starting below
-i_size.
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 26cf00ff8630a..7f491a7237357 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-[ ... ]
-> @@ -5371,19 +5372,16 @@ int ext4_punch_hole(struct file *file, loff_t off=
-set, loff_t length)
->  	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
->  		max_end =3D EXT4_SB(sb)->s_bitmap_maxbytes - sb->s_blocksize;
-> =20
-> -	/* No need to punch hole beyond i_size */
-> -	if (offset >=3D inode->i_size || offset >=3D max_end)
-> +	if (offset >=3D max_end)
->  		return 0;
-> -
-> -	/*
-> -	 * If the hole extends beyond i_size, set the hole to end after
-> -	 * the block that contains i_size to save pointless tail block zeroing.
-> -	 */
-> -	if (end >=3D inode->i_size)
-> -		end =3D round_up(inode->i_size, sb->s_blocksize);
->  	if (end > max_end)
->  		end =3D max_end;
->  	length =3D end - offset;
-> +	/*
-> +	 * Blocks past i_size (from FALLOC_FL_KEEP_SIZE) are removed too, but
-> +	 * nothing after the block that contains i_size needs zeroing.
-> +	 */
-> +	zero_end =3D min_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize=
-));
-> =20
->  	ret =3D ext4_update_disksize_before_punch(inode, offset, length);
->  	if (ret)
-> @@ -5394,9 +5392,12 @@ int ext4_punch_hole(struct file *file, loff_t offs=
-et, loff_t length)
->  	if (ret)
->  		return ret;
-> =20
-> -	ret =3D ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed=
-);
-> -	if (ret)
-> -		return ret;
-> +	if (offset < inode->i_size) {
-> +		ret =3D ext4_zero_partial_blocks(inode, offset, zero_end - offset,
-> +					       &partial_zeroed);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does removing the upward round-up of end regress EOF block reclamation and
-reintroduce tail-block zeroing when end falls in
-[i_size, round_up(i_size, sb->s_blocksize))?
-
-The deleted check both clamped end downward and rounded it upward to the
-end of the EOF block, which commit d37a7ddd3a38 ("ext4: make
-ext4_punch_hole() support large block size") kept to free the EOF block
-and avoid pointless tail-block zeroing.
-
-With this change, punching [0, 5000) on a 5000-byte file with 4096-byte
-blocks leaves both end and zero_end at 5000.  ext4_zero_partial_blocks()
-then reads, zeros, and dirties the EOF block, and end_lblk excludes that
-block so it stays allocated on disk instead of being freed.
-
-If the same file is punched over [0, 6000), zero_end stays at 6000 and
-ext4_zero_partial_blocks() also writes zeroes over [5000, 6000) past
-i_size while leaving the EOF block allocated.
-
-Preserving the upward round-up when end >=3D inode->i_size with
-end =3D max_t(loff_t, end, round_up(inode->i_size, sb->s_blocksize)) before
-clamping against max_end would still punch blocks past i_size without
-regressing EOF block reclamation or tail-block zeroing.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203115201.4881=
-0-1-dingf3ng@gmail.com?part=3D2
+0-1-dingf3ng@gmail.com
