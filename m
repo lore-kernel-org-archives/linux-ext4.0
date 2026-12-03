@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337006;
-	b=jSnxLfTtq+qCssnAOx6gE6oaBdeXngJoxc2o+g4dJ4BsecpftSVxnxhO2ZKreyc637fv
-	 aO1YDfIiw96oOcNSwC1Wwx6Ur/J9D0wHE1y5IAMn8KoHLwf96Sq/JjeM3j41p+FIOYeew
-	 jVVzsWxqWT5fQIy8xRHOrlDpKlPViBKa9YRAIstSL2LohRmVIUg8hd4b8qnh1fSjTh1Pf
-	 1/JZmsmLyizfn1IOiTOROpCJzkF8YdKRKRk4iAYayAqb/SQ38s0JzB8Y+aejDF7qyQyu8
-	 q3qZw5Z9rqgBAkylINoAFbj7d6SfnVNWq1amaeNHBia2nN+8cYxB9yR5cUFyna0WEOA==
+	t=1796338920;
+	b=kaWeP/pDrRhJY0ySL0o9TfQAUdLCON1lzL6yion2LXzdmiWLPHozuu1XZACPCkL0V4cs
+	 hOzKdsJBRWJnvBAeyOiHhxGu2emMYDf/Wge1MjreE5H5X2iGAdFBnF9p/NU+JPhU3k8eC
+	 yjrxu/362T4oxFgQa5SOCZRByPE8OE3aFmSjU2ws4fkTCs/WigpTJi+oICXRibjlxOjFz
+	 BJoOU6Y6w47xF5iZKE9xD4SyVYH92B4AmEHYoSZ8o2ITJC6VASg2c35pw2NCKoSpQ9Rql
+	 3/KNvs74UngWa75xK29HdgbZ6nj76qxfj4sOhbkh8OfjaloZWmgSMoCvPYsi+UtYGaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338920;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2+7PFNsljxTMGfbwKHVkcbTZ2I82inOBLk88fV7vusg=;
-	b=4e+PgPwQuh63dDD2mqv7RbKUGhBGAyCdcQQRjZZx7kP74rvVeXRUbMH3JXcwn/IT2d4l
-	 0dJmwQO74Yp4SPCRgUc6airnU62Kf7wDN3VGrmI4jeqUjmwBt3Ur2kuntJvv2ibpq1NwK
-	 TcnlZ4lhG/k0ac1jtzSgcZ3UR/fTu/3Wk1K2WmIeNLE8aFKwgO9HW4ZvXkzgpcyBCWFlr
-	 IAhX4WFyLg6uCaXgW56aFlu47SbKaJw4JiHkvgxFf3c2dsLoZp8I2NxlIcRHLrDJZMw0S
-	 +cREOipIF8Y5/rR8mSJmmObcYMrO9e+jBAD55eEkqKtQQwV0hQIX+MmL2EZLxx1nhDw==
+	bh=R6BzFY0zfG90kukDpetJhyf3MIZ/73FXDO+ER38duuI=;
+	b=HxnTg7NsUCr0b3DiE2y2Pn7Z6Ksw8l19DgC5v0wiATRxKf0LXBGoH4UjbTZDR2FtmxlC
+	 BZ/AxIocxQytgwBaQO31WqRisumGBc2XtahGZ1pinZGl6bH+Tuebmzi6nt3w/NkmJoG+F
+	 mD1FKZvOgowSX4pCGkz2x7Seo/Z2XN3U35BGteO5VpOLX43tEXreXVX9opPs9NqbLV1PT
+	 aUq4AE8cZWXWR5RmNEVGkYkywtoq0ALP2GtRZP9nixgaXX7VDOlYWXYTiSKzkQmG/ANl0
+	 tQiR8mu/fSDC8KlWjQ2+PWGeYqO0f7MbjTtAnU+mq2/8cVAmm2r0atKu0GRN7t0URFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQHmCiMb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSmnvpZU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DB6606A32D
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 22:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5CA606A322
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 23:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQHmCiMb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9C21F000CE;
-	Thu,  3 Dec 2026 22:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSmnvpZU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED521F000C2;
+	Thu,  3 Dec 2026 23:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796337006;
-	bh=2+7PFNsljxTMGfbwKHVkcbTZ2I82inOBLk88fV7vusg=;
+	s=k20260515; t=1796338920;
+	bh=R6BzFY0zfG90kukDpetJhyf3MIZ/73FXDO+ER38duuI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HQHmCiMbFipj6oLlQBSqQigMjrcQxoBnSDekhzNfVlIZ3UXUIRsH5w/E2alY3fEfw
-	 ybvl+vCE/GxycPDmZ7MILUTBqe8lp3DENGdIcYxIQ3US0lrlTAcbfC4YH0P8lSiR2T
-	 dmMcJt5/5b05gZfts4CBoxYPru8V49EEKat3cqd28Nf7/lcS3XXMwcc6wJ2psVi0Ju
-	 rPwMWL1X9yaezHpqyyZxKMmbk8Ua2R1KlB47FQGOAnd6bfs8WGORd3jrELSCJtx6dR
-	 lWaZSdzYGeJoMsWRrOUpGklWwnoYgYrjdPM3fCBvH2z9SSsT3vOswJAn8ooSE8kCAj
-	 Yy978zah051BA==
-Message-ID: <sashiko-outbox-248742@kernel.org>
+	b=jSmnvpZUqsisGT0EHkw1arsljV/+aJdh38oCJu6wcN2OheQxwpZ5SQkY5OFZiFS4j
+	 hd84IaCct+Wb1IWeYNnGsKSeMee7kTC3Vrbz5ki4cm5vsmURiKqKYyGv5rp0aSWvLH
+	 afR4JU2p6s9r5GmLI7X8xyKK8OEkTwwjDTvsYkVlqS/2dudKOLjuWfhLh/jCq+FMOI
+	 QU+vOrczhs6fh36aFnSWIRZudTNkS+rdu7YhN1rt8RiGnfRp/FXs5bwGQfMsWA938M
+	 1ObJyQ9/26S0jMpGGOjBFufeE/2FVlDAcwwROPXBZmExeqxOluZRVvKcLJLD2E3eGC
+	 iByZGrZNaKJww==
+Message-ID: <sashiko-outbox-248770@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 11/13] ext4: add dirdata set/get helpers
+Subject: Re: [PATCH v15 12/13] ext4: Add EXT4_IOC_SET_LUFID ioctl for
+ setting LUFID on directory entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Artem Blagodarenko" <artem.blagodarenko@gmail.com>, linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu
-In-Reply-To: <20261203184938.422849-12-ablagodarenko@thelustrecollective.com>
+In-Reply-To: <20261203184938.422849-13-ablagodarenko@thelustrecollective.com>
 References: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
- <20261203184938.422849-12-ablagodarenko@thelustrecollective.com>
+ <20261203184938.422849-13-ablagodarenko@thelustrecollective.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:30:05 +0000
+Date: Thu, 03 Dec 2026 23:01:59 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,205 +61,368 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] ext4: unchecked FILETYPE dependency when writing dirdata
-  flags
-- [Low] ext4: inconsistent legacy hash fallback in ext4_dirdata_get()
-  and docs
-- [Low] ext4: dx_show_leaf() still reads EXT4_DIRENT_HASH() directly
-- [Low] ext4: ext4_dirdata_get() lacks dfid buffer size check and tail
-  entry guard
+- [Critical] ext4: rollback in ext4_dirdata_set_lufid() reuses stale
+  buffer_head
+- [Critical] ext4: casefold ignorable code points bypass dot/dotdot
+  check in set_lufid
+- [High] ext4: TOCTOU race on directory permissions and IS_IMMUTABLE in
+  set_lufid
+- [Medium] ext4: ext4_dirdata_set_lufid() drops non-LUFID/CFHASH dirdata
+  records
+- [Medium] ext4: ext4_dirdata_set_lufid() sets LUFID without filetype
+  feature
+- [Medium] ext4: ext4_dirdata_set_lufid() skips in-place update and
+  over-reserves credits
+- [Medium] ext4: EXT4_IOC_SET_LUFID UAPI lacks extensibility, alignment,
+  and read/clear
+- [Low] ext4: commit bundles unrelated fixes and cleanups absent from
+  changelog
+- [Low] ext4: ext4_dirdata_set_lufid() frees fscrypt buffer with raw
+  kfree()
+- [Low] ext4: ext4_dirdata_set_lufid() ignores ext4_mark_inode_dirty()
+  error
+- [Low] ext4: ext4_dirdata_set_lufid() repeats lookup and filename setup
+  unnecessarily
 --
 
-commit 9f42fb8c06ee8e0280f7f4685eb005c37759c828
+commit 7fa00ca4c562c2ac8bca881f8348e7b8059dfb52
 Author: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 
-ext4: add dirdata set/get helpers
+ext4: Add EXT4_IOC_SET_LUFID ioctl for setting LUFID on directory entries
 
-This patch adds ext4_dirdata_get(), ext4_dirent_hash_get(), and
-ext4_dirdata_set() to read and write dirdata records in directory entries,
-and converts existing casefold+encrypted hash readers and
-ext4_insert_dentry_data() to use them.
+This commit adds the EXT4_IOC_SET_LUFID ioctl along with
+ext4_ioctl_set_lufid() and ext4_dirdata_set_lufid() to attach LUFID
+dirdata to an existing directory entry by deleting and re-adding it.
+
+> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+> index 83630cd40712c..a6baba5968f47 100644
+> --- a/fs/ext4/ioctl.c
+> +++ b/fs/ext4/ioctl.c
+> @@ -1563,6 +1563,90 @@ static int ext4_ioctl_set_tune_sb(struct file *fil=
+p,
+
+[ ... ]
+
+> +static long ext4_ioctl_set_lufid(struct file *filp, unsigned long arg)
+> +{
+
+[ ... ]
+
+> +	/* This ioctl mutates directory entries; merely having the directory
+> +	 * open (which only ever requires read access) is not enough.
+> +	 * MAY_EXEC is required for entry lookup; MAY_WRITE for modification. */
+> +	err =3D inode_permission(idmap, dir, MAY_WRITE | MAY_EXEC);
+> +	if (err)
+> +		return err;
+> +
+> +	/* Copy arguments from user space */
+> +	if (copy_from_user(&lufid_args, (struct ext4_set_lufid __user *)arg,
+> +			   sizeof(lufid_args)))
+> +		return -EFAULT;
+
+[Severity: High]
+Can a concurrent chattr +i or chmod/chown race with inode_permission()
+here and be bypassed?
+
+inode_permission() checks directory write/exec permissions and
+IS_IMMUTABLE(dir) without holding dir->i_rwsem, before the sleepable
+copy_from_user() and mnt_want_write_file().  ext4_dirdata_set_lufid()
+later acquires inode_lock_nested(dir, I_MUTEX_PARENT) and checks
+IS_APPEND(dir), but never re-checks inode_permission() or
+IS_IMMUTABLE(dir).
+
+CPU0 (ioctl)                      CPU1 (chattr +i / chmod)
+ext4_ioctl_set_lufid()
+  inode_permission(dir, ...)
+  copy_from_user()  [stalls]
+                                  vfs_fileattr_set()
+                                    inode_lock(dir)
+                                    set S_IMMUTABLE on dir
+                                    inode_unlock(dir)
+  mnt_want_write_file()
+  ext4_dirdata_set_lufid()
+    inode_lock_nested(dir, ...)
+    ext4_delete_entry()           <-- mutates immutable dir
+
+A user with initial access can stall copy_from_user() (for example via
+userfaultfd) while S_IMMUTABLE is set or permissions are revoked, then
+resume and mutate the directory.  Moving inode_permission(idmap, dir,
+MAY_WRITE | MAY_EXEC) into ext4_dirdata_set_lufid() under
+inode_lock_nested(dir, I_MUTEX_PARENT) closes the window and ensures
+the exported helper enforces directory permissions itself.
+
+[ ... ]
+
+> +	/* '.' and '..' are not ordinary entries -- they must stay the first
+> +	 * two entries in the directory's first block, so they can't go
+> +	 * through the general delete+re-add path this ioctl uses */
+> +	if (!strcmp(lufid_args.esl_name, ".") || !strcmp(lufid_args.esl_name, "=
+.."))
+> +		return -EINVAL;
+
+[Severity: Critical]
+Can a casefolded name with Unicode default-ignorable code points bypass
+this strcmp() check and match "." or ".."?
+
+In a casefolded directory, utf8_casefold() strips default-ignorable code
+points such as U+00AD (soft hyphen), so "." or ".." followed by U+00AD
+passes strcmp() here but still matches "." or ".." in block 0 via
+ext4_find_entry().  Matching "." hits EXT4_ERROR_INODE() on ino =3D=3D
+dir->i_ino on a clean filesystem, triggering emergency read-only remount
+or panic.
+
+Matching ".." proceeds to ext4_delete_entry(), where
+ext4_generic_delete_entry() merges ".." into "." and zeroes de->rec_len.
+In an HTree directory where dotdot->rec_len spans blocksize - 12, that
+wipes the entire dx_root block; in a linear directory, it relocates ".."
+out of slot 2.  Checking whether the matched dirent de is "." or ".." in
+ext4_dirdata_set_lufid() avoids both.
 
 > diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-> index 8a1c292ddd2f4..ae58ce5120e1e 100644
+> index ae58ce5120e1e..f9250407cedbc 100644
 > --- a/fs/ext4/namei.c
 > +++ b/fs/ext4/namei.c
+> @@ -1372,9 +1372,9 @@ bool ext4_dirent_hash_get(struct ext4_dir_entry_2 *=
+de, struct inode *dir,
+> -static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *=
+dir,
+> -			     struct ext4_dirent_fid *dfid,
+> -			     struct ext4_filename *fname)
+> +static int ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *d=
+ir,
+> +			    struct ext4_dirent_fid *dfid,
+> +			    struct ext4_filename *fname)
 
 [ ... ]
 
-> @@ -1196,6 +1200,239 @@ static inline int search_dirblock(struct buffer_h=
-ead *bh,
->   * Directory block splitting, compacting
->   */
-> =20
-> +/*
-> + * ext4_dirdata_get() - Read dirdata fields from a directory entry.
-
-[ ... ]
-
-> +unsigned char ext4_dirdata_get(struct ext4_dir_entry_2 *de, struct inode=
- *dir,
-> +			       int buf_size,
-> +			       struct ext4_dirent_fid *dfid,
-> +			       struct dx_hash_info *hinfo)
-> +{
-
-[ ... ]
-
-> +	if (de->file_type & EXT4_DIRENT_LUFID) {
-> +		struct ext4_dirent_fid *disk_fid =3D
-> +			(struct ext4_dirent_fid *)((char *)de +
-> +			EXT4_BASE_DIR_LEN + data_offset);
-> +		unsigned int dlen;
-> +		/* struct ext4_fid df_fid[] does not provide the array size.
-> +		 * First, verify that the header lies within the valid area, then
-> +		 * verify that the entire record fits within it. */
-> +		if (EXT4_BASE_DIR_LEN + data_offset +
-> +		    sizeof(disk_fid->df_header) > rec_len)
-> +			return ret;
+> @@ -1419,11 +1419,18 @@ static void ext4_dirdata_set(struct ext4_dir_entr=
+y_2 *de, struct inode *dir,
+> -			/* Compatibility: store hash inline after filename */
+> -			if (EXT4_BASE_DIR_LEN + data_offset +
+> -			    sizeof(struct ext4_dir_entry_hash) > rec_len) {
+> +			/* Compatibility: store hash inline after filename.
+> +			 * EXT4_DIRENT_HASHES places the hash at the
+> +			 * 4-byte-aligned offset (8 + name_len + 3) & ~3, which
+> +			 * may be less than EXT4_BASE_DIR_LEN + data_offset when
+> +			 * name_len is a multiple of 4 (gap byte counted twice).
+> +			 * Use the same aligned offset for the bounds check. */
+> +			unsigned int hash_off =3D
+> +				(EXT4_BASE_DIR_LEN + de->name_len + 3) & ~3;
 > +
-> +		dlen =3D disk_fid->df_header.ddh_length;
-> +		if (dlen =3D=3D 0 ||
-> +		    EXT4_BASE_DIR_LEN + data_offset + dlen > rec_len)
-> +			return ret;
-> +
-> +		if (dfid) {
-> +			memcpy(dfid, disk_fid, dlen);
-> +			ret |=3D EXT4_DIRENT_LUFID;
-> +		}
-> +		data_offset +=3D dlen;
-> +	}
-
-[Severity: Low]
-Can memcpy(dfid, disk_fid, dlen) overflow a caller-supplied dfid buffer?
-ddh_length is an on-disk u8 (up to 255 bytes), and ext4_dirdata_get() takes
-no destination buffer size parameter (unlike ext4_lufid_snapshot(), which
-checks dlen against its buffer size).
-
-Also, ext4_dirdata_get() does not skip directory checksum tail entries via
-ext4_dir_entry_is_tail(de).  Because EXT4_FT_DIR_CSUM (0xde) has
-EXT4_DIRENT_LUFID set, a call with a non-NULL dfid on a tail entry treats a
-byte of det_checksum as ddh_length and can copy checksum bytes into dfid.
-
-Adding a dfid_size parameter and returning 0 early when
-ext4_dir_entry_is_tail(de) is true would prevent both.
-
-[ ... ]
-
-> +bool ext4_dirent_hash_get(struct ext4_dir_entry_2 *de, struct inode *dir,
-> +			  int buf_size, struct dx_hash_info *hinfo)
-> +{
-> +	unsigned int rec_len =3D ext4_rec_len_from_disk(de->rec_len, buf_size);
-> +
-> +	if (ext4_has_feature_dirdata(dir->i_sb) &&
-> +	    (de->file_type & ~EXT4_FT_MASK))
-> +		return ext4_dirdata_get(de, dir, buf_size, NULL, hinfo) &
-> +		       EXT4_DIRENT_CFHASH;
-> +
-> +	if (ext4_dirent_rec_len(de->name_len, dir) > rec_len)
-> +		return false;
-> +	hinfo->hash =3D EXT4_DIRENT_HASH(de);
-> +	hinfo->minor_hash =3D EXT4_DIRENT_MINOR_HASH(de);
-> +	return true;
-> +}
-> +
-> +/*
-> + * ext4_dirdata_set() - Write dirdata fields into a directory entry.
-> + * @de:    directory entry (name must already be set)
-> + * @dir:   directory inode
-> + * @data:  LUFID data to store (or NULL)
-> + * @fname: filename info carrying the casefold hash
-
-[Severity: Low]
-Should ext4_dirdata_get() and ext4_dirent_hash_get() agree on whether
-pre-dirdata hashes are read once EXT4_FEATURE_INCOMPAT_DIRDATA is enabled?
-
-ext4_dirent_hash_get() falls back to EXT4_DIRENT_HASH(de) whenever no
-dirdata bits are set in de->file_type, even with dirdata enabled.
-ext4_dirdata_get() instead restricts that fallback to
-!ext4_has_feature_dirdata(dir->i_sb), and its compatibility comment states
-that pre-dirdata entries are misread as having no hash after dirdata is
-enabled.
-
-Separately, the doc comment above ext4_dirdata_set() documents @data while
-the parameter is named dfid.
-
-[ ... ]
-
-> +	if (dfid) {
-> +		unsigned int dlen =3D dfid->df_header.ddh_length;
-> +
-> +		if (EXT4_BASE_DIR_LEN + data_offset + dlen > rec_len) {
-> +			EXT4_ERROR_INODE(dir, "Can not insert FID");
-> +			return;
-> +		}
-> +
-> +		memcpy((char *)de + EXT4_BASE_DIR_LEN + data_offset, dfid, dlen);
-> +		de->file_type |=3D EXT4_DIRENT_LUFID;
-> +		data_offset +=3D dlen;
-> +	}
-> +
-> +	if (ext4_hash_in_dirent(dir)) {
-> +		if (ext4_has_feature_dirdata(dir->i_sb)) {
-> +			struct ext4_dirent_hash *dh =3D
-> +				(struct ext4_dirent_hash *)((char *)de +
-> +					EXT4_BASE_DIR_LEN + data_offset);
-> +
-> +			if (EXT4_BASE_DIR_LEN + data_offset + sizeof(*dh) > rec_len) {
-> +				EXT4_ERROR_INODE(dir, "Can not insert dhash dirdata");
-> +				return;
-> +			}
-> +
-> +			dh->dh_header.ddh_length =3D sizeof(*dh);
-> +			dh->dh_hash =3D cpu_to_le32(hinfo->hash);
-> +			dh->dh_minor_hash =3D cpu_to_le32(hinfo->minor_hash);
-> +			de->file_type |=3D EXT4_DIRENT_CFHASH;
-
-[Severity: Medium]
-Does ext4_dirdata_set() assume EXT4_FEATURE_INCOMPAT_FILETYPE is enabled?
-
-Dirdata flags live in the upper bits of de->file_type, which is the upper
-byte of name_len when filetype is disabled.  ext4_feature_set_ok() does not
-reject mounting a filesystem with EXT4_FEATURE_INCOMPAT_DIRDATA and without
-EXT4_FEATURE_INCOMPAT_FILETYPE, while ext4_setent() gates its rename LUFID
-maintenance on ext4_has_feature_filetype(), leaving stale LUFID records
-after a rename.
-
-Should ext4_feature_set_ok() require EXT4_FEATURE_INCOMPAT_FILETYPE when
-EXT4_FEATURE_INCOMPAT_DIRDATA is set?
-
-[ ... ]
-
-> @@ -1219,11 +1456,13 @@ static int dx_make_map(struct inode *dir, struct =
-buffer_head *bh,
->  					 ((char *)de) - base))
->  			return -EFSCORRUPTED;
->  		if (de->name_len && de->inode) {
-> -			if (ext4_hash_in_dirent(dir))
-> -				h.hash =3D EXT4_DIRENT_HASH(de);
-> -			else {
-> +			if (ext4_hash_in_dirent(dir)) {
-> +				if (!ext4_dirent_hash_get(de, dir, blocksize,
-> +							  &h))
-> +					return -EFSCORRUPTED;
-> +			} else {
->  				int err =3D ext4fs_dirhash(dir, de->name,
-> -						     de->name_len, &h);
-> +							 de->name_len, &h);
->  				if (err < 0)
->  					return err;
+> +			if (hash_off + sizeof(struct ext4_dir_entry_hash) > rec_len) {
+>  				EXT4_ERROR_INODE(dir, "Can not insert dhash");
+> -				return;
+> +				return -EIO;
 >  			}
 
 [Severity: Low]
-Was dx_show_leaf() missed when converting EXT4_DIRENT_HASH(de) callers to
-ext4_dirent_hash_get()?
+This isn't a bug, but the commit bundles several unrelated changes that
+are not mentioned in the changelog: the legacy inline-hash bounds-check
+fix and void-to-int conversion of ext4_dirdata_set() and
+ext4_insert_dentry_data(), caching dot_rec_len in ext4_init_dirblock(),
+simplifying kmalloc/memcpy in ext4_rename(), and comments in
+ext4_dirent_rec_len() and ext4_init_new_dir_data().  Splitting these out
+or folding them into the earlier patches in the series would make the
+history easier to follow and bisect.
 
-Under DX_DEBUG and CONFIG_FS_ENCRYPTION, dx_show_leaf() still reads
-EXT4_DIRENT_HASH(de) directly (before its entry bounds check), which reads
-the wrong offset on dirdata-enabled casefolded+encrypted directories.
+[ ... ]
+
+> @@ -4685,6 +4718,280 @@ static int ext4_rename2(const struct mnt_idmap *i=
+dmap,
+
+[ ... ]
+
+> +int ext4_dirdata_set_lufid(const struct mnt_idmap *idmap, struct inode *=
+dir,
+> +			   const char *filename, int namelen,
+> +			   struct ext4_dentry_param *edp)
+> +{
+
+[ ... ]
+
+> +	if (!ext4_has_feature_dirdata(sb))
+> +		return -EOPNOTSUPP;
+
+[Severity: Medium]
+Should this also require ext4_has_feature_filetype(sb)?
+
+ext4_feature_set_ok() allows mounting a filesystem with dirdata enabled
+and filetype disabled.  In that configuration, ext4_dirdata_set() still
+sets EXT4_DIRENT_LUFID in de->file_type (the high byte of legacy 16-bit
+name_len), while ext4_setent() skips all dirdata maintenance when
+filetype is off, leaving stale LUFIDs attached to the wrong inode on
+later rename overwrites or exchanges.
+
+[ ... ]
+
+> +	handle =3D ext4_journal_start(dir, EXT4_HT_DIR,
+> +				    3 * EXT4_DATA_TRANS_BLOCKS(sb) +
+> +				    2 * EXT4_INDEX_EXTRA_TRANS_BLOCKS);
+
+[Severity: Medium]
+Is it necessary to unconditionally reserve 105 journal credits (with
+extents and quotas) and always delete and re-add the entry instead of
+attempting an in-place LUFID update first?
+
+ext4_setent() already updates LUFID in place via ext4_dirent_drop_lufid()
+and ext4_dirent_add_lufid() when de->rec_len has room.  Always deleting
+and calling ext4_add_fname() causes O(N * B) linear rescans from block 0
+when tagging entries across B blocks in a non-indexed directory, triggers
+avoidable HTree leaf splits on hash-collision chains even for same-size
+LUFID updates, and consumes excessive JBD2 credit budget under concurrent
+metadata workloads.
+
+[ ... ]
+
+> +	/*
+> +	 * Look up the entry again inside the handle and check that it still
+> +	 * refers to the same inode (an unlink and create could have run in
+> +	 * between).
+> +	 */
+> +	bh =3D ext4_find_entry(dir, &d_name, &de, &inlined);
+
+[Severity: Low]
+Why is ext4_find_entry() repeated here after releasing bh from the first
+lookup?
+
+inode_lock_nested(dir, I_MUTEX_PARENT) is held continuously across both
+lookups, so no concurrent unlink or create on dir can run in between;
+keeping bh from the first lookup (as __ext4_unlink() and ext4_rename()
+do) avoids repeating the directory search under an open JBD2 handle.
+Similarly, ext4_fname_setup_filename() is called twice below on the same
+add_name only to hold different dfid pointers, whereas a single
+ext4_filename can swap fname.dfid to old_snap.fid on rollback.
+
+[ ... ]
+
+> +	/* Copy the old LUFID so a failed re-add can restore it */
+> +	err =3D ext4_lufid_snapshot(de, sb->s_blocksize, &old_snap);
+> +	if (err)
+> +		goto out_brelse;
+
+[Severity: Medium]
+Does deleting and re-adding the entry here silently drop non-LUFID,
+non-CFHASH dirdata records such as EXT4_DIRENT_INO64 or 0x80?
+
+Only EXT4_DIRENT_LUFID is snapshotted, and ext4_dirdata_set() only writes
+LUFID and CFHASH, so any other dirdata records present on de are lost on
+both success and rollback.  Preserving trailing records (as ext4_setent()
+does) or rejecting entries with unsupported dirdata flags with
+-EOPNOTSUPP would avoid silent metadata loss.
+
+[ ... ]
+
+> +	err =3D ext4_add_fname(handle, dir, &new_fname, inode);
+> +	if (err) {
+> +		/*
+> +		 * Put the old entry back into the space it was deleted from.
+> +		 * A new lookup by name could pick another block of the same
+> +		 * hash, which may be full.  An inline directory has only the
+> +		 * one buffer, and the space is there.
+> +		 */
+> +		if (inlined)
+> +			err2 =3D ext4_add_fname(handle, dir, &old_fname, inode);
+> +		else
+> +			err2 =3D add_dirent_to_buf(handle, &old_fname, dir,
+> +						 inode, NULL, bh);
+
+[Severity: Critical]
+Can this rollback corrupt the directory by writing old_fname into a stale
+bh after ext4_add_fname() has already transformed that block?
+
+If dir is a 1-block linear directory with dir_index enabled and the
+larger LUFID entry does not fit in block 0 (bh), ext4_add_fname() calls
+make_indexed_dir() on bh.  make_indexed_dir() moves existing entries to
+block 1, converts bh into the HTree dx_root block (setting
+dotdot_de->rec_len to blocksize - 12 and EXT4_INODE_INDEX on dir), and
+then calls do_split().  If do_split() fails (for example with -ENOSPC or
+-EDQUOT), make_indexed_dir() returns an error with bh permanently
+converted to dx_root:
+
+- Without metadata_csum, add_dirent_to_buf() treats the dx_root_info and
+  dx_entry[] area as slack space in dotdot_de, overwrites the HTree root
+  with old_fname, and returns 0, detaching every entry moved to block 1.
+- With metadata_csum, __ext4_check_dir_entry() rejects dotdot_de as
+  overrunning blocksize - csum_size, firing EXT4_ERROR_INODE() and
+  failing rollback so the directory entry is permanently lost and inode
+  is orphaned.
+
+The same staleness occurs in an already-indexed directory if
+ext4_dx_add_entry() commits a leaf split in do_split() and then
+add_dirent_to_buf() fails: rollback writes old_fname into the original bh
+even when its hash now belongs in the new split block bh2, leaving the
+entry unreachable by lookup while readdir still lists it.
+
+[ ... ]
+
+> +	inode_set_ctime_current(dir);
+> +	inode_inc_iversion(dir);
+> +	ext4_mark_inode_dirty(handle, dir);
+
+[Severity: Low]
+Should the return value of ext4_mark_inode_dirty() be checked, or can
+these three lines be removed?
+
+Every success path of ext4_add_fname() (add_dirent_to_buf() and
+ext4_try_add_inline_entry()) already updates dir's ctime and iversion and
+calls ext4_mark_inode_dirty(handle, dir) with error checking, so this
+repeats the work and silently discards any error.
+
+[ ... ]
+
+> +	kfree(stored.name);
+
+[Severity: Low]
+Should the encrypted branch free stored with fscrypt_fname_free_buffer()
+instead of raw kfree()?
+
+When IS_CASEFOLDED(dir) && IS_ENCRYPTED(dir), stored is allocated via
+fscrypt_fname_alloc_buffer(), so freeing it directly with kfree() relies
+on fscrypt's internal allocation strategy.
+
+> diff --git a/include/uapi/linux/ext4.h b/include/uapi/linux/ext4.h
+> index 9c683991c32f9..5d5c8c3df2a43 100644
+> --- a/include/uapi/linux/ext4.h
+> +++ b/include/uapi/linux/ext4.h
+
+[ ... ]
+
+> @@ -92,6 +93,19 @@ struct move_extent {
+>  	__u64 moved_len;	/* moved block length */
+>  };
+> =20
+> +/*
+> + * Structure for EXT4_IOC_SET_LUFID
+> + * Sets LUFID on a directory entry
+> + * Called on parent directory with filename and LUFID data as arguments
+> + */
+> +struct ext4_set_lufid {
+> +	__u8 esl_name_len;	/* length of filename, NOT including NUL terminator
+> +				 * (valid range: 1-255, matching EXT4_NAME_LEN) */
+> +	char  esl_name[255 + 1]; /* filename (NUL-terminated) */
+> +	__u8 esl_data_len;	/* length of LUFID data (1-48) */
+> +	char  esl_data[255]; /* LUFID data (raw bytes) */
+> +};
+
+[Severity: Medium]
+Does struct ext4_set_lufid have several UAPI layout and extensibility
+issues that will be difficult to fix once merged?
+
+Unlike struct fsuuid and struct ext4_tune_sb_params in this header,
+struct ext4_set_lufid has no flags or reserved fields and has an
+unaligned 513-byte size.  esl_data uses signedness-dependent char[255]
+instead of __u8 for raw bytes, yet esl_data_len is capped at 48 bytes
+while the 207 unused tail bytes (and unused esl_name bytes) are never
+checked for zero, preventing future reuse.
+
+In addition, esl_data_len =3D=3D 0 is rejected with -EINVAL so callers cann=
+ot
+clear an existing LUFID, arbitrary lengths from 1 to 48 bytes are
+accepted without validating 16-byte struct ext4_fid alignment, and there
+is no UAPI to read LUFID data back from userspace.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203184938.4228=
-49-1-ablagodarenko@thelustrecollective.com?part=3D11
+49-1-ablagodarenko@thelustrecollective.com?part=3D12
