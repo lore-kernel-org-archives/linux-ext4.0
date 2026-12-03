@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267810;
-	b=izVUcXkfQdwA49+qjVuohu6Fu2cKc++1iVd+3eslsmLXurHE2w24twLCDHw+X/rPdFTA
-	 fyKx0+DkPeKQRQPNCXRKHgyQDbEL/27a2dnYRJ+JT85Yq2rwJMILb0TUh+aI0eMJCeKXp
-	 l1ciPtizvUcsm0gFf15+1Ngvm2P58TL0lBCGZXzkL7ROdsHnV3MxLo/cE6X5lybitKuYb
-	 aU6AA06t0GIZaRADQIPjHJQ3/cFX3l1b+tR6ZM2hVcidxzXK4EtxwSjwvwIv6wx3x46u2
-	 WzZn7r93+o8p03iEmWcilk6cDsumtMOhY86chRM/jLQiq3q6R+HV4Ze0Dmp3ZQK1guA==
+	t=1796268268;
+	b=qfXWJoOaB9PNb1B2shGFNsn950N7jC/s3S+UwW9Rt1a5HQ4pM2pfoUaTHvdav5T4vHV3
+	 RwBOb8Z3utthMOzBZvN1dYxkZ9uHqDYcHm5gZYGP+JpPL6T46ifztzn5D9YNxULRDavcS
+	 W7n5I7xa8FbowXWIHTNQ1fKyDh6OSe1e+2ULumNy6p3bo90cVodYW0jNGAk2NUdkwZSFj
+	 jWE58dMWDjliKHDzR1nsekQJz8DlMuebezW6QKAh5qCJoJlG+F3iTlp4CYKJHKoye77P3
+	 eZme6vdtSnuhRFPSGd0+PJ2JH5fDdY5h+wPRs8VXayV/f5a/NrlnZonG7fdHji2CP0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268268;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/x1qz8UL/TRjYUx25ZrwuIFI5UN7pG8JqGKWBSjYxZk=;
-	b=Bb0/9klgZsc/BrrHwbWiJFNaLX0N95clpiwrC6Hx7gIOP92YjXMDznL6X3FRcLdT7ffW
-	 hlD166ZYlWhbpX39z6h6UIufPMX1tgZZ7wTcVjo2DognGKwSy8bJ+ptavP5AyQIXQ2HCM
-	 /R1fcO70UQOpy93c5k9iqmIBO6Pn9xNqsyecOPk5T/ix2gANum1kUAnTNMUtgSSWRKJSj
-	 O8oHYYCd6n2p89CDb3o/RQ08/jUClhIyTab2IjHy1AZStIMir7KD53jdC6wrovEBQkoFs
-	 SBb95EHv5zvDkXsqGpBY6zmKidiYXLN12uB1PTKcxI3eu8RF8yNLx1+NkVppvpFFm0w==
+	bh=AUN+j4+9TZbDiElaxad3242t5k0C78CojAsYOoIzcbc=;
+	b=1j2jTs9L8H+fs+G7FFLNeKGKS7egNnYbVOTX5HeKc713eAMvXIFAzgiwE8vXskJ9ZxWH
+	 kYWRwVYo7cmEqyjmwNOgeHkM6hwrx22tPVRObBQk77+arZiaf+4pzLw/lmLj+2wiqB38n
+	 icFuEjqmMo8OgUbYFiExoBsbyoTOoEldTYcdl69tyc3+OWvKCefow5vNYrv9jbX5CQZt8
+	 ppyiDZLEGezOziY71WkEMD5s4wezzatQBWZa9twiz8ffsUBCfVVZdwDe6iXxmZzTGl1W9
+	 JLnKM6N/8JM85aiO8F7Cf0Gncxxa+7yxw8sWLci+1rBOMVn4VsUs0P6kVqeqEX0qtwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ruFsAl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arihFJ4J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A41606A687
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 03:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672EF606A32F
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 03:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6ruFsAl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A48DA1F00896;
-	Thu,  3 Dec 2026 03:16:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arihFJ4J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2F31F000C1;
+	Thu,  3 Dec 2026 03:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267809;
-	bh=/x1qz8UL/TRjYUx25ZrwuIFI5UN7pG8JqGKWBSjYxZk=;
+	s=k20260515; t=1796268268;
+	bh=AUN+j4+9TZbDiElaxad3242t5k0C78CojAsYOoIzcbc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e6ruFsAlBnNbmsAyxc7ThUwle9DZpn0gKARO1vfGLehz12nhMDu52Nfpc8HCbhZX0
-	 cNt34j0hX5bmTcCftAn8jsWpoLaRDgGSFrPjBAPVWRravKyWKcqGw2FQi2oirr7Eq4
-	 CTB5u++wUvNLzzmM2u9VZr3r0ZlOp35lAYGNWYYW6VCqic+/MoceInD3aZ22yYbH9k
-	 0MCqk/3la1uH2PKYamGxDaSd8/tyQOTRNgP7IkXMj1NatJDYOjWESUI1gIr/djacNW
-	 M52uYOugH2D0lI8amFRQZZpO+f7+ppr90vI9P6/n0RU9/62jOYW1qG8XXq/zjmzIcF
-	 9eLwWLkvs1UTw==
-Message-ID: <sashiko-outbox-247070@kernel.org>
+	b=arihFJ4JFBh26XAJhGL0EjOYZXaQDSIqCWp9ogJ4GkfO+pGicQG/tXP8xzO19gmCd
+	 MU68SHzHDUknPlNknUiTEVTHeyrcOQPs3MdwnuVPv27QHjxMb3KKNZl88ezPbzJ2Ey
+	 BSUagUhg6uMKWIMlYIrMiY8LJXOrOaB1uBTjJDRe+khQwKOiCn8s0aCfKjLlywur5+
+	 uAR0X1YAtAPoPIcS3CCU061XqXEutxcUaKFI05ZPW6GouvatTCVt3dVAYBBR8aU8M5
+	 3XRY7S/0Sa+cfp0MUMpenmBufkX4fZpglfqJ7NflJYU6UR2rSUTNAwS33dZ6bsu5qS
+	 jLBViLcc9dP9g==
+Message-ID: <sashiko-outbox-247089@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size
- selection on arm64
+Subject: Re: [PATCH v2] ext4: require a quota check after unclean
+ fast-commit mounts
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Curtin" <ericcurtin17@gmail.com>
+To: "Wesley Atwell" <atwellwea@gmail.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+In-Reply-To: <kernel-ext4-fc-quota-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com>
+References: <kernel-ext4-fc-quota-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:16:49 +0000
+Date: Thu, 03 Dec 2026 03:24:25 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,49 +60,190 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 22-patch series:
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] ext4: missing EXT4_VALID_FS restore and clear in
+  ext4_freeze() and unfreeze
+- [Medium] ext4: RO alternate-sb mount replays journal without primary
+  repair marker
+- [Medium] ext4: failure after ext4_setup_super() leaves clean fs marked
+  unclean
+- [Medium] ext4: broken barrier check on remount-ro and noload in
+  __ext4_remount()
+- [Medium] ext4: __ext4_remount() restores EXT4_VALID_FS when
+  es->s_last_orphan !=3D 0
+- [Medium] ext4: unjournaled orphan cleanup on ro,noload mount in
+  __ext4_fill_super()
+--
 
-- Patches 6, 10, 12, and 14: no issues found.
-- Patch 1 ("smb: client: Use PAGE_SIZE_MIN in the lock element b..."): 1
-  potential issue (1 High)
-- Patch 2 ("fs/resctrl: Define the kernfs_ops as page-size varia..."): 1
-  potential issue (1 High)
-- Patch 3 ("ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits"): 1
-  potential issue (1 High)
-- Patch 4 ("ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs..."): 2
-  potential issues (1 High, 1 Medium)
-- Patch 5 ("ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES"): 1 potential
-  issue (1 High)
-- Patch 7 ("jfs: Use PAGE_SIZE_MAX to size the metapage anchor a..."): 1
-  potential issue (1 High)
-- Patch 8 ("isofs: Use PAGE_SIZE_MAX for zisofs_sink_page"): 1 potential
-  issue (1 High)
-- Patch 9 ("ext4: Use PAGE_SIZE_MAX for the inline KUnit test da..."): 1
-  potential issue (1 Medium)
-- Patch 11 ("erofs: Make the decompressor bounce buffers flexible..."):
-  1 potential issue (1 High)
-- Patch 13 ("dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size b..."):
-  1 potential issue (1 High)
-- Patch 15 ("ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks(..."):
-  1 potential issue (1 High)
-- Patch 16 ("btrfs: Use PAGE_SIZE_MAX in a static_assert and min_..."):
-  1 potential issue (1 High)
-- Patch 17 ("afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page"): 2
-  potential issues (1 High, 1 Low)
-- Patch 18 ("fuse: Check CUSE and ioctl buffer sizes against PAGE..."):
-  1 potential issue (1 High)
-- Patch 19 ("btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compi..."):
-  1 potential issue (1 High)
-- Patch 20 ("NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page..."): 1
-  potential issue (1 High)
-- Patch 21 ("coredump: Use PAGE_SIZE_MIN for the zero-fill buffer"): 1
-  potential issue (1 High)
-- Patch 22 ("fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_he..."):
-  2 potential issues (1 High, 1 Medium)
+commit ed35d76551f991fed3ccca432a490ffbc38374a5
+Author: Wesley Atwell <atwellwea@gmail.com>
 
-Detailed reviews have been sent as separate replies to patches 1-5, 7-9,
-11, 13, and 15-22.
+ext4: require a quota check after unclean fast-commit mounts
+
+This commit keeps EXT4_VALID_FS cleared on the primary superblock during
+writable mounts of filesystems with both quota and fast-commit features
+enabled, and refuses writable mounts or remounts after an unclean shutdown
+until e2fsck runs.
+
+Link: https://lore.kernel.org/linux-ext4/kernel-7f509bcdfe16388c-v1.atwellw=
+ea@gmail.com/
+
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c04b..00d4150ba9ad1 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+[ ... ]
+> @@ -3240,6 +3264,11 @@ static int ext4_setup_super(struct super_block *sb=
+, struct ext4_super_block *es,
+>  		ext4_msg(sb, KERN_WARNING,
+>  			 "warning: checktime reached, "
+>  			 "running e2fsck is recommended");
+> +	if (ext4_fc_quota_guard(sb)) {
+> +		err =3D ext4_fc_quota_mark_repair_needed(sb);
+> +		if (err)
+> +			goto done;
+> +	}
+
+[Severity: Medium]
+Should ext4_freeze() and ext4_unfreeze() also restore and re-clear
+EXT4_VALID_FS when ext4_fc_quota_guard(sb) is true?
+
+ext4_setup_super() clears EXT4_VALID_FS in es->s_state on disk for the
+duration of a writable mount.  When ext4_freeze() flushes the journal and
+clears EXT4_FEATURE_INCOMPAT_RECOVER and
+EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT to prepare a clean on-disk state for
+snapshots, EXT4_VALID_FS remains cleared in es->s_state, so any snapshot
+taken while frozen fails writable mounts with -EUCLEAN.
+
+[Severity: Medium]
+If a later step in __ext4_fill_super() or __ext4_remount() fails after
+ext4_setup_super() commits the superblock, does the error path leave a
+clean filesystem marked unclean on disk?
+
+For example, during a read-only to read-write remount in __ext4_remount(),
+ext4_setup_super() clears EXT4_VALID_FS and sets
+EXT4_FEATURE_INCOMPAT_RECOVER on disk before ext4_multi_mount_protect(),
+ext4_setup_system_zone(), and ext4_enable_quotas() run.  If any of those
+fails, restore_opts reverts sb->s_flags to SB_RDONLY without restoring
+es->s_state or clearing the recovery flags on disk, so subsequent writable
+remounts or mounts after umount fail with -EUCLEAN until e2fsck is run.
+
+> @@ -5618,6 +5647,37 @@ static int __ext4_fill_super(struct fs_context *fc=
+, struct super_block *sb)
+>  			goto failed_mount3a;
+>  	}
+> =20
+> +	if (ext4_fc_quota_guard(sb)) {
+> +		if (sbi->s_sb_block !=3D 1 && !sb_rdonly(sb)) {
+> +			ext4_msg(sb, KERN_ERR,
+> +				 "quota fast commit requires primary superblock");
+> +			err =3D -EOPNOTSUPP;
+> +			goto failed_mount3a;
+> +		}
+
+[Severity: Medium]
+Can a read-only mount using an alternate superblock (sbi->s_sb_block !=3D 1)
+without noload replay or wipe the journal without recording the repair
+marker on the primary superblock?
+
+When sb_rdonly(sb) is true and sbi->s_sb_block !=3D 1, sbi->s_mount_state
+and needs_recovery are loaded from the alternate superblock rather than
+block 1, and ext4_fc_quota_mark_repair_needed() in ext4_load_journal() is
+a no-op because it returns early when sbi->s_sb_block !=3D 1.  If the
+alternate superblock has EXT4_VALID_FS cleared and INCOMPAT_RECOVER set
+(for example after an online resize updated backup superblocks while
+mounted), a read-only mount replays and resets the journal without
+reasserting ~EXT4_VALID_FS on the primary superblock; conversely, if the
+alternate superblock is clean and lacks INCOMPAT_RECOVER after a crash,
+ext4_load_journal() calls jbd2_journal_wipe() and wipes the unrecovered
+journal.
+
+> +		/* RO replay is safe when the repair marker is already durable. */
+> +		if ((needs_recovery || !(sbi->s_mount_state & EXT4_VALID_FS)) &&
+> +		    (!sb_rdonly(sb) ||
+> +		     (!test_opt(sb, NOLOAD) &&
+> +		      (sbi->s_mount_state & EXT4_VALID_FS)))) {
+> +			if (needs_recovery && !sb_rdonly(sb)) {
+> +				err =3D ext4_fc_quota_mark_repair_needed(sb);
+> +				if (err)
+> +					goto failed_mount3a;
+> +			}
+> +			ext4_msg(sb, KERN_ERR,
+> +				 "run e2fsck before quota fast-commit recovery");
+> +			err =3D -EUCLEAN;
+> +			goto failed_mount3a;
+> +		}
+
+[Severity: Medium]
+When an unclean filesystem with pending orphans is mounted with -o
+ro,noload on a writable block device, doesn't __ext4_fill_super() still
+run ext4_orphan_cleanup() without replaying the journal?
+
+Exempting test_opt(sb, NOLOAD) here allows the mount to proceed with
+sbi->s_journal =3D=3D NULL into ext4_orphan_cleanup(), which does not check
+test_opt(sb, NOLOAD).  When !bdev_read_only(sb->s_bdev),
+ext4_orphan_cleanup() temporarily clears SB_RDONLY, enables quotas, and
+truncates and deletes orphan inodes using unjournaled handles on top of
+the un-replayed journal; if es->s_last_orphan was the only recovery
+indicator on an image with EXT4_VALID_FS set, this also clears
+es->s_last_orphan on disk without clearing EXT4_VALID_FS.
+
+[ ... ]
+> @@ -6811,6 +6896,15 @@ static int __ext4_remount(struct fs_context *fc, s=
+truct super_block *sb)
+> =20
+>  	es =3D sbi->s_es;
+> =20
+> +	if (ext4_fc_quota_guard(sb) && !test_opt(sb, BARRIER) &&
+> +	    test_opt2(sb, JOURNAL_FAST_COMMIT) &&
+> +	    (!sb_rdonly(sb) || !(fc->sb_flags & SB_RDONLY))) {
+> +		ext4_msg(sb, KERN_ERR,
+> +			 "quota fast commit requires barriers");
+> +		err =3D -EINVAL;
+> +		goto restore_opts;
+> +	}
+
+[Severity: Medium]
+Does checking !sb_rdonly(sb) here reject remounting a writable filesystem
+to read-only when barriers are disabled?
+
+At this point in __ext4_remount(), sb->s_flags still holds the pre-remount
+flags while fc->sb_flags holds the requested remount flags, so a rw-to-ro
+remount with nobarrier sees !sb_rdonly(sb) as true and fails with -EINVAL.
+Also, in __ext4_fill_super(), the barrier check runs before the NOLOAD /
+no-journal branch calls clear_opt2(sb, JOURNAL_FAST_COMMIT), so a clean
+writable mount with -o noload,nobarrier is rejected with -EINVAL even
+though fast commits are disabled.
+
+[ ... ]
+> @@ -6981,6 +7084,13 @@ static int __ext4_remount(struct fs_context *fc, s=
+truct super_block *sb)
+>  	 */
+>  	if (test_opt2(sb, ABORT))
+>  		ext4_abort(sb, ESHUTDOWN, "Abort forced by user");
+> +	if (finish_fc_quota_ro && !ext4_emergency_state(sb) &&
+> +	    !ext4_mark_recovery_complete(sb, es) &&
+> +	    !(es->s_state & cpu_to_le16(EXT4_VALID_FS)) &&
+> +	    (sbi->s_mount_state & EXT4_VALID_FS)) {
+> +		es->s_state =3D cpu_to_le16(sbi->s_mount_state);
+> +		ext4_commit_super(sb);
+> +	}
+
+[Severity: Medium]
+Can this restore EXT4_VALID_FS on disk while es->s_last_orphan is still
+non-zero?
+
+ext4_mark_recovery_complete() checks ext4_orphan_file_empty(sb) but does
+not check es->s_last_orphan.  If es->s_last_orphan is non-zero during a
+read-write to read-only transition (for example, on an emergency remount
+via SB_FORCE that bypasses sb_prepare_remount_readonly(), or after an
+error path calls ext4_orphan_del(NULL, inode) on a linked inode),
+committing EXT4_VALID_FS with es->s_last_orphan !=3D 0 causes subsequent
+mounts=E2=80=94including read-only mounts without noload=E2=80=94to see nee=
+ds_recovery &&
+(sbi->s_mount_state & EXT4_VALID_FS) and fail with -EUCLEAN.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202031533.1665=
-444-1-ericcurtin17@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/kernel-ext4-fc-quot=
+a-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com?part=3D1
