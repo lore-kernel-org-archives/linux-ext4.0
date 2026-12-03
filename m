@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297154;
-	b=a2XCtz4U12PPnXnxaiQwVlE6HLYw11uSO79K9ydxYJvTPdWQ3qb395wLZ8Gkv4MCfsBM
-	 sT4xBLbOyFrVlP1m4d9zVxkTkW1ejO0a6FCbzBHaIm5pfWA78B9B4H4HeS6qDaySyc3Or
-	 v/EF7mSIjiGHaT+PSI0x0sit2hc+FTATSrmHutGDK4EYTpYHe4JLolo1NKcbQfsSvGYmC
-	 bEP9STasPR7YuVD5KnT4nUc+0QqfkB3hpogJgmAl5R8ipGl88U4W1HHnV4WX5e6uEbWKL
-	 DgIUxKbjn+zOYU4K7IYg7BFkUEKe11yd5zGYFs5n3dqSPp/a3PaGvs75VGh/klQ27Dg==
+	t=1796297366;
+	b=vb0VGbYG0X5EeF9jEBgvPCfe6SLCXt5NUMBu0IFtyZcDFhDMHm3HreifVruAwVAa4I3r
+	 K15WjCFax96TO/W5pgcQ7ZYoEY3mFKlmdIcrJ/QSBALZUZ+3x3Rq9KQZOK2cFCxCDeBAW
+	 uOEWS5wj41U7DotcByVA8fSygGR/6ExQlqB1M36My0fPvQHUKLhejw0LkQKPJ5KFPCI+s
+	 H6WxPIO+Jz2h1K9RMa7iWDu17D2wne3rVDYOH2zU0ZvRtG7QXEiC8Sa9E/oZilmY4c4sx
+	 aWs2xEonsTfga+u9i6IOQQlqclTwzWRuer5PTf/HuhPFxK+waQNAe/R3olvqTW5p4Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297154;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xUNO9zBZXR4cWDrBhUh7r3xsyk9G3AHh0x6GuioPN1o=;
-	b=f/kE2sTOYOpmM0Y0cg47OklB8AwPnysOloDFdmGNeDgfTKL4EtxmQ8tnwOxpha+YNQ4t
-	 jokbcxhCuPjTJc4ihPIM6cexWVnzrXRSjSNLRM7tm7GzpvkwF59aiXx48CHrfwpGktCly
-	 oeP3M68LODesExrHCWO5ArYUzuJZ6l9TGHeZFs/lhMLjwy4DCaMTLcpGwyc08ZLqV2p2b
-	 HNQLv9eouBiHMzFEKKSFx2CxjBEEc3OwFKTZMMQ6JVcx/vS0jQR+C2K/YadHJPP9OMeHf
-	 K7uFE6bYfWTcr9dMgtQA4qqObr2MSpQEI7Bxi6axALk2wMr6OK3ChJp9pnh/cJN7Mig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297366;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uRJeRbeFaFNjyr29AX0dL5w3zlPbwsXlp/zxdK39uSc=;
+	b=y1678/fgI7XwWS/Z+dH+vCA9tyaEfdYZHqMXs9QsTL9n4Xc7f7F8sIVyeA3XQevl76L+
+	 xhV1ZCcfKkWcYNWfeqO0bOAgl8W+NKu0VXqnxr+/m2xyveWMwC/QhAxS+FT5nCI7BnScj
+	 5ATvSKAGepMBlNMAtxUeqRajfUXiOza+QXRUeBKCYJVEc47dGmT1T5n2Q33juhsPqBB/J
+	 r9AzX14MAKP/17Yy32fVxyFJz+n340tX1qV2X9Hgo1qslNa0LpYuidaEEYJo7zKY5WSLj
+	 DQe3Hi8ZqlYPC/WVKXj2bBZmu6OxRis1In20FYhT8p1lQlHIAv++YijEyDEG+s0S9vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zc7t9K92;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kL4lr8eK;
+	arc=none smtp.remote-ip=203.205.221.252
+Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com [203.205.221.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D13D606A322;
-	Thu,  3 Dec 2026 11:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD23C606A322;
+	Thu,  3 Dec 2026 11:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD23C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zc7t9K92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 003CC1F000C1;
-	Thu,  3 Dec 2026 11:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297154;
-	bh=xUNO9zBZXR4cWDrBhUh7r3xsyk9G3AHh0x6GuioPN1o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zc7t9K92HdrN7gl2zbRlSLcS4HQ4Z2IgP6VxGILyahbGQePAT441HuW6sxFdsrqeh
-	 9vnHdGQ/k+HjtHUEHDDV08CANZh+qCokVDSjf01omWdb+B7Ggmb987vSy37bn8CQqb
-	 xkP4NIM6eUaXhhgxR9e7F6Ef96VZrpI+tokw7t2JGpPERzpz/BqRt6qxBsDIZC2E+6
-	 7VCAKHuVLdJm95GFF5Il3FQhM0k8HZfic64nYpahdtCz211sDaFfSJX7vY1mqwbpfc
-	 emKNcDv0OOwtO8VQjyENCNS3uKE1r4THb2FKlO14n2I9K5KrKeFT3WZFFJ9GsnBh1w
-	 WmXbBitt9unkQ==
-Date: Thu, 3 Dec 2026 12:25:49 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4 <linux-ext4@vger.kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v20 14/23] xfs: use read ioend for fsverity data
- verification
-Message-ID: <axFQy3cj0V7d-xS8@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-15-aalbersh@kernel.org>
- <sashiko-outbox-246315@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=kL4lr8eK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796297357; bh=uRJeRbeFaFNjyr29AX0dL5w3zlPbwsXlp/zxdK39uSc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kL4lr8eKADYXt5wBZEtClDOY7/3KxN1SI64gj51pQg8k25I72VCv0zLoVyQn/FAV3
+	 DUCAnLvJJsHkQraHMiZCl4S5UNQlPZnYML1WJpWHc355xooIOrRUcVuNvgq05CprpY
+	 i+cTxIGXJStoIBUT4r6cviKWtsjCXTfHMJoGx9SM=
+Received: from ikun.localdomain ([221.176.157.242])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 747BF89C; Thu, 03 Dec 2026 19:29:07 +0800
+X-QQ-mid: xmsmtpt1796297347tv69d9fwe
+Message-ID: <tencent_A4888D4A1C88D882FA54300E719FD3396E09@qq.com>
+X-QQ-XMAILINFO: NvLEZg9r/nOVGUhBh7L1eXiw6EaN6S8rpTUjA0O3no6zFC0kvAaUUn5JT39ZOI
+	 tPFV6rnpT1rAfG1sCzRHUw8iDHTuRpvxIfHg7a7Z/NJGVqgNZxxzLF2GBVkDpCewcedk4o+5tw5D
+	 9esfbgXJ19StAorJnjtftkRHUth+wT/wvx9rTIXw6qvWOk6lyxlcS7CfiEkYj6ENGCM05EcBqbYi
+	 d12kBuvixjxe29GYClDAl8AfcYStOLDecG3ZRCQ3pmxt2e2unoav7TiO4DLTnEE9vMc2RTy98TJg
+	 kLyWpgEaf3019CKPeDVmP6IEtTkBV+RZhUbm/ox6GIpnhmBkVutAQ05bZNb0ocQJBKqTXj5HTdFX
+	 PuiGsvjc9rpH0fBdQ9j795ilvqaN1J+Ej1g2v3O9kNO9TOBWZGX7b9ToqRDKzJQJA/2gBvyuHG0A
+	 EK6kOAypbONA3NeUlCEhzShs2YFufOj3jJko5MFyRpJSc+ad6Er5VyK4p3X6V8DXHsyamcZoEpJz
+	 VjiEw1NnmfZv+clrOGXFS8c2m6AWOSAtJo8RwuPZRsS/tBJSuwtS7NUhtG2w5WzYGZOiEQphUI32
+	 ZwRSqfZsrv6P9s63MLnPeJydpdZZLQzuodzSdPSpQt2DLk2DmBFjBtq0xYaPSxwAA4kO7Okkzu4W
+	 nW46Hee//A/T/O8TU+QueOgowxwTJSs3RtqpwFO+W15tPkvMOLT9vJa4h+gb3qcLeYnKgcPQXyDB
+	 R1lt8L/vuXCTdD7MfDjxJlFzHm0qlNdi8Q6VxutJmtcms1JARWvGq/IVQDfYBEfGjCFYryusmLYY
+	 r8XDBOWDt3YDrTXsiHWMufpbV53t3Q9SWQc+i+YruxxS1euqmtI3sfPehKVXYwpK96apyJexuOsb
+	 aJgof+KiRobe9nKrcibl7cCNj5+dMmrG6owflQkhfUVxc2lAekXhA/dqz1wAkLYGPOwxKisWpt0Y
+	 UZf2lOAY1G5ergFllHW+/lLJ4cvg6+vJFSc9h8SHX15s8QWzBto0QeddqxCCkxXs4o9N7C3op4G/
+	 5IG4XOI2s4TbfnpeESHEYoUfmhDb3vRWp7pvaRKaeAbh+xqCF/xs+qS3iIb7APGP+VTepO/ZgKzl
+	 avpOm4kbDGpU3lzWvNJdBTNMTEug==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Alan <3164729207@qq.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Alan <3164729207@qq.com>
+Subject: [PATCH v5] ext4: restore mode precisely when ACL chmod fails
+Date: Thu,  3 Dec 2026 19:29:04 +0800
+X-OQ-MSGID: <20261203112904.625746-1-3164729207@qq.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <tencent_DEB80DE95137BB46140E9E6CB67DE0180008@qq.com>
+References: <tencent_DEB80DE95137BB46140E9E6CB67DE0180008@qq.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,124 +88,105 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246315@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-02 17:15:55, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] xfs: workqueue deadlock on mempool_alloc() in xfs_end_io_read()
-> --
-> 
-> commit 8bb973f44a8ada1e9937d03966b5a5b1e3c30932
-> Author: Andrey Albershteyn <aalbersh@kernel.org>
-> 
-> xfs: use read ioend for fsverity data verification
-> 
-> This commit uses read ioends to defer fsverity data verification to the
-> fsverity workqueue, passing fsverity_info down from the iomap read context.
-> 
-> > diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
-> > index 7f4a4a95afe50..61f211a3b8052 100644
-> > --- a/fs/xfs/xfs_ioend.c
-> > +++ b/fs/xfs/xfs_ioend.c
-> > @@ -18,7 +18,26 @@
-> >  #include "xfs_ioend.h"
-> >  #include "xfs_error.h"
-> >  #include "xfs_errortag.h"
-> > +#include "xfs_fsverity.h"
-> >  #include <linux/bio-integrity.h>
-> > +#include <linux/fsverity.h>
-> > +
-> > +static void
-> > +xfs_end_fsverity_io_read(
-> > +	struct work_struct		*work)
-> > +{
-> > +	struct xfs_fsverity_ioend	*fsv_ioend =
-> > +			container_of(work, struct xfs_fsverity_ioend, work);
-> > +	struct iomap_ioend		*ioend = fsv_ioend->ioend;
-> > +	struct bio			*bio = &ioend->io_bio;
-> > +
-> > +	mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
-> > +
-> > +	if (!bio->bi_status)
-> > +		fsverity_verify_bio(ioend->io_vi, bio);
-> > +
-> > +	iomap_finish_ioends(ioend, blk_status_to_errno(bio->bi_status));
-> > +}
-> 
-> [ ... ]
-> 
-> > @@ -117,6 +138,24 @@ xfs_end_io_read(
-> >  		}
-> >  	}
-> >  
-> > +	/*
-> > +	 * If we have fsverity on this bio, we need to run fsverity verification
-> > +	 * of data folios from a separate fsverity workqueue. This is necessary
-> > +	 * to avoid deadlocking due to fsverity issuing more reads of fsverity
-> > +	 * metadata which would be processed by the same worker in the BIO
-> > +	 * completion workqueue.
-> > +	 */
-> > +	if (IS_ENABLED(CONFIG_FS_VERITY) && !error && ioend->io_vi &&
-> > +			xfs_fsverity_is_file_data(ip, ioend->io_offset)) {
-> > +		fsv_ioend = mempool_alloc(&xfs_fsverity_ioend_pool,
-> > +				GFP_NOFS);
-> > +		fsv_ioend->ioend = ioend;
-> > +		INIT_WORK(&fsv_ioend->work, xfs_end_fsverity_io_read);
-> > +
-> > +		fsverity_enqueue_verify_work(&fsv_ioend->work);
-> > +		return;
-> > +	}
-> > +
-> >  	iomap_finish_ioends(ioend, error);
-> >  }
-> 
-> [Severity: High]
-> Can mempool_alloc(&xfs_fsverity_ioend_pool, GFP_NOFS) here deadlock
-> bio_complete_wq against fsverity_read_workqueue?
-> 
-> xfs_ioend_submit_read() sets BIO_COMPLETE_IN_TASK, so xfs_end_io_read()
-> runs from bio_complete_work_fn() on the per-CPU bio_complete_wq.
-> Because bio_complete_batch has a single work_struct per CPU and drains
-> completed bios sequentially, blocking in xfs_end_io_read() stalls all
-> later BIO_COMPLETE_IN_TASK completions queued on that CPU.
-> 
-> Meanwhile, fsv_ioend is only returned to xfs_fsverity_ioend_pool once
-> xfs_end_fsverity_io_read() begins executing on fsverity_read_workqueue.
-> Under memory pressure, if the active fsverity_read_workqueue workers are
-> blocked in fsverity_verify_bio() waiting for Merkle tree metadata reads
-> or memory reclaim, pending work items on fsverity_read_workqueue can
-> hold all 128 preallocated pool elements:
-> 
-> bio_complete_wq                   fsverity_read_workqueue
-> ---------------                   -----------------------
-> bio_complete_work_fn()            xfs_end_fsverity_io_read()
->   (128 data bios allocate           fsverity_verify_bio()
->    fsv_ioend and queue work)          read_merkle_tree_page()
->                                         (waits for metadata read /
->                                          reclaim BIO_COMPLETE_IN_TASK
->                                          completion on bio_complete_wq)
->   xfs_end_io_read() (129th bio)
->     mempool_alloc(&xfs_fsverity_ioend_pool, GFP_NOFS)
->       <-- sleeps waiting for queued xfs_end_fsverity_io_read()
->           to call mempool_free()
-> 
->  *** DEADLOCK ***
-> 
-> When bdev_has_integrity_csum() is true, xfs_get_iomap_read_ops() selects
-> xfs_iomap_read_ops for Merkle tree metadata reads as well, so their
-> completions also require bio_complete_work_fn() on bio_complete_wq, as
-> do failed metadata read bios that defer completion via
-> bio_complete_in_task() in iomap_read_end_io() and reclaim I/O
-> completions on bio_complete_wq.
-> 
-> Could fsv_ioend be allocated before submit_bio() (or embedded in the
-> read ioend) so the bio completion path never blocks on the mempool?
+ext4_setattr() applies setattr_copy() and mark_inode_dirty() before
+posix_acl_chmod().  When chmod() only changes the mode, the new mode is
+already dirty when the ACL update fails (for example with ENOSPC).  The
+syscall returns an error, but the inode mode is persisted while the access
+ACL still describes the old mode.
 
-This is quite narrow but seems to be correct, I will move allocation
-before bio submission and pass it in io_private down to completion.
+Restore the old permission bits when posix_acl_chmod() fails.  Do not
+revive setid bits that VFS cleared for chown or truncate: honor
+ATTR_KILL_SUID and ATTR_KILL_SGID, and for a non-directory ownership change
+clear S_ISUID and, when setattr_should_drop_sgid() says so, S_ISGID.
+Directories keep S_ISGID because it controls group inheritance.  A failed
+mode-only chmod restores the complete old mode.
 
+Tested on Linux 7.4-rc3 and 6.12.1 with ENOSPC chmod, setuid/setgid plus
+blkdebug ACL-block EIO during truncate, and successful chmod; e2fsck -fn
+passes in all cases.
+
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alan <3164729207@qq.com>
+---
+ fs/ext4/inode.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index b4d581aa5ee1ae..76f23c8be5291d 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7029,10 +7029,13 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct iattr *attr)
+ {
+ 	struct inode *inode = d_inode(dentry);
++	umode_t old_mode = inode->i_mode;
++	int kill_sgid = 0;
+ 	int error, rc = 0;
+ 	int orphan = 0;
+ 	const unsigned int ia_valid = attr->ia_valid;
+ 	bool inc_ivers = true;
++	bool owner_changed;
+ 
+ 	error = ext4_emergency_state(inode->i_sb);
+ 	if (unlikely(error))
+@@ -7050,6 +7053,9 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (error)
+ 		return error;
+ 
++	owner_changed = i_uid_needs_update(idmap, attr, inode) ||
++			i_gid_needs_update(idmap, attr, inode);
++
+ 	error = fscrypt_prepare_setattr(dentry, attr);
+ 	if (error)
+ 		return error;
+@@ -7096,6 +7102,9 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		}
+ 	}
+ 
++	if (owner_changed && !S_ISDIR(inode->i_mode))
++		kill_sgid = setattr_should_drop_sgid(idmap, inode);
++
+ 	if (attr->ia_valid & ATTR_SIZE) {
+ 		loff_t oldsize = inode->i_size;
+ 		int shrink = (attr->ia_size < inode->i_size);
+@@ -7173,8 +7182,31 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (orphan && inode->i_nlink)
+ 		ext4_orphan_del(NULL, inode);
+ 
+-	if (!error && (ia_valid & ATTR_MODE))
++	if (!error && (ia_valid & ATTR_MODE)) {
+ 		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
++		if (rc) {
++			umode_t restore = old_mode;
++
++			/*
++			 * The mode was already copied into the inode and marked
++			 * dirty.  If the ACL update failed, restore the old
++			 * permission bits, but do not revive setid bits that
++			 * VFS cleared for chown or truncate.
++			 */
++			if (ia_valid & ATTR_KILL_SUID)
++				restore &= ~S_ISUID;
++			if (ia_valid & ATTR_KILL_SGID)
++				restore &= ~S_ISGID;
++			if (owner_changed && !S_ISDIR(old_mode)) {
++				restore &= ~S_ISUID;
++				if (kill_sgid)
++					restore &= ~S_ISGID;
++			}
++
++			inode->i_mode = restore;
++			mark_inode_dirty(inode);
++		}
++	}
+ 
+ err_out:
+ 	if  (error)
+
+base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
 -- 
-- Andrey
+2.53.0
+
