@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268268;
-	b=qfXWJoOaB9PNb1B2shGFNsn950N7jC/s3S+UwW9Rt1a5HQ4pM2pfoUaTHvdav5T4vHV3
-	 RwBOb8Z3utthMOzBZvN1dYxkZ9uHqDYcHm5gZYGP+JpPL6T46ifztzn5D9YNxULRDavcS
-	 W7n5I7xa8FbowXWIHTNQ1fKyDh6OSe1e+2ULumNy6p3bo90cVodYW0jNGAk2NUdkwZSFj
-	 jWE58dMWDjliKHDzR1nsekQJz8DlMuebezW6QKAh5qCJoJlG+F3iTlp4CYKJHKoye77P3
-	 eZme6vdtSnuhRFPSGd0+PJ2JH5fDdY5h+wPRs8VXayV/f5a/NrlnZonG7fdHji2CP0w==
+	t=1796269044;
+	b=XhVKWNGbpQFV0vpuCAASTFUKoyptRnQn48lj1BEa181NlTFfnR6rE0rUtOcwluqnCXIZ
+	 9ysiePjOV0jiZtRxRBzUdXCDaFDjMpJ++48j3O8PLp5PKaSanMq6A+uL0Eta9uGeE8anm
+	 Th50gF6rI1iJc1r+vDnVIl/JryNpw/PoxvjHHL0cF6gbrR123nU3RMGTX3SoyAC41BPaE
+	 VVy1WPm/a1kloFQtx4A+VtpcssGqzHI59E2vT8imJxXjW5OXQHadeiFG1TsQP/YezXNLO
+	 0GckOCsSnPGgWCqJ6Bu1sfAHs5ZXBVGan2MRbZ6KmgZZCNBF1NDmKS8SpAAo8AzXchA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268268;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AUN+j4+9TZbDiElaxad3242t5k0C78CojAsYOoIzcbc=;
-	b=1j2jTs9L8H+fs+G7FFLNeKGKS7egNnYbVOTX5HeKc713eAMvXIFAzgiwE8vXskJ9ZxWH
-	 kYWRwVYo7cmEqyjmwNOgeHkM6hwrx22tPVRObBQk77+arZiaf+4pzLw/lmLj+2wiqB38n
-	 icFuEjqmMo8OgUbYFiExoBsbyoTOoEldTYcdl69tyc3+OWvKCefow5vNYrv9jbX5CQZt8
-	 ppyiDZLEGezOziY71WkEMD5s4wezzatQBWZa9twiz8ffsUBCfVVZdwDe6iXxmZzTGl1W9
-	 JLnKM6N/8JM85aiO8F7Cf0Gncxxa+7yxw8sWLci+1rBOMVn4VsUs0P6kVqeqEX0qtwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269044;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/GeqXvt7iS/71H1uzbcFhjf9TgEY4sUr6328Z/xBOwM=;
+	b=OAt9d1L/iAMhw9JZaB6x276vVIj+WtkXGnikMCGoLg7cxPTpd1TQKi5XePuXgmSuUBoD
+	 eDAz+LT2cnM/s2WuKX6Om6vNQwbQnx00a4Kjfl8PKBwWYNSGP5732n62pVPB9D8+E+Nrf
+	 rIXTaRHvo60mu6EOynDiccE61d9cnM76wAhnwohYusLg03byyQaqFqFwB2GFhe5toynGe
+	 1hn19H05bQz84yf878CNPzEK5RuTDK7EKNMi1VMY128Plbi6kQXniFggsu/ULGUj6zbr1
+	 iHNZh8XrS415r9Bp0AnRQ0zjcPWCoypNnL6+qD9iVdc3Db8HD3tYhf95R/iAE+nSJnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arihFJ4J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672EF606A32F
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 03:24:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arihFJ4J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2F31F000C1;
-	Thu,  3 Dec 2026 03:24:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796268268;
-	bh=AUN+j4+9TZbDiElaxad3242t5k0C78CojAsYOoIzcbc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=arihFJ4JFBh26XAJhGL0EjOYZXaQDSIqCWp9ogJ4GkfO+pGicQG/tXP8xzO19gmCd
-	 MU68SHzHDUknPlNknUiTEVTHeyrcOQPs3MdwnuVPv27QHjxMb3KKNZl88ezPbzJ2Ey
-	 BSUagUhg6uMKWIMlYIrMiY8LJXOrOaB1uBTjJDRe+khQwKOiCn8s0aCfKjLlywur5+
-	 uAR0X1YAtAPoPIcS3CCU061XqXEutxcUaKFI05ZPW6GouvatTCVt3dVAYBBR8aU8M5
-	 3XRY7S/0Sa+cfp0MUMpenmBufkX4fZpglfqJ7NflJYU6UR2rSUTNAwS33dZ6bsu5qS
-	 jLBViLcc9dP9g==
-Message-ID: <sashiko-outbox-247089@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: require a quota check after unclean
- fast-commit mounts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wesley Atwell" <atwellwea@gmail.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <kernel-ext4-fc-quota-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com>
-References: <kernel-ext4-fc-quota-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 03:24:25 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926F2606A322;
+	Thu,  3 Dec 2026 03:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jg0g24pQXz1rqv7;
+	Thu,  3 Dec 2026 11:37:02 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id B17CF40561;
+	Thu,  3 Dec 2026 11:37:19 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPPu4xBrgHn5Gg--.49857S3;
+	Thu, 03 Dec 2026 11:37:19 +0800 (CST)
+Message-ID: <6bf4e431-c240-4842-ad63-2fcf4689cf8c@huaweicloud.com>
+Date: Thu, 3 Dec 2026 11:37:17 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,191 +50,168 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 06/13] ext4: add tracking for unwritten to-be-converted
+ ranges in dio write path
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-6-4106968e4d15@linux.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261127-ext4-endio-zero-bug-v2-6-4106968e4d15@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:gCh0CgAnZPPu4xBrgHn5Gg--.49857S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxtF1xtF48AF1kAF15Cw1UAwb_yoW7Wr1fpa
+	yDAF1rCr45X397uw4fC3WUXr95K3WrGFWUZr93W34rCFWYqryxtF1FyFya9F1SgrW8Xw4j
+	qF4YkryUCa1qvrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
+	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAK
+	I48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
+	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xII
+	jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw2
+	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
+	67AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] ext4: missing EXT4_VALID_FS restore and clear in
-  ext4_freeze() and unfreeze
-- [Medium] ext4: RO alternate-sb mount replays journal without primary
-  repair marker
-- [Medium] ext4: failure after ext4_setup_super() leaves clean fs marked
-  unclean
-- [Medium] ext4: broken barrier check on remount-ro and noload in
-  __ext4_remount()
-- [Medium] ext4: __ext4_remount() restores EXT4_VALID_FS when
-  es->s_last_orphan !=3D 0
-- [Medium] ext4: unjournaled orphan cleanup on ro,noload mount in
-  __ext4_fill_super()
---
+On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> Make sure dio write paths pass the EXT4_GET_BLOCKS_CONVERT_PENDING flag to
+> track unwritten ranges that are about to be converted. This enables
+> tracking such ranges in extent status. This avoid data corruption by
+> allowing endio extent zeroout code to avoid zeroing over such ranges.
+> 
+> Error note:
+> 
+> Ideally, on an IO error we should clear the CONVERT_PENDING bits since they
+> will not be converted, however, this is not straigh forward in dio. This is
+> because nothing stops parallel overlapping dios to mark the same range as
+> CONVERT_PENDING. If one of those fails, clearing CONVERT_PENDING would be
+> wrong because the other dio is still depending on it.
+> 
+> For simplicitly, we just don't clear it at all on dio errors because:
+> 
+> 1. Clearing unconditionally exposes the range for zeroout corruption that
+> CONVERT_PENDING was designed to solve. Not clearning it is much more
+> forgiving because it just disables zeroout fallback on such ranges.
+> 
+> 2. One sideeffect is that we would end up leaving these stale unreclaimable
+> CONVERT_PENDING es entries but this would be rare and hopefully future IOs
+> would consume the stale CONVERT_PENDING ranges if this happens.
+> 
+> 3. Solving it would require much more intrusive changes to refcount track
+> each CONVERT_PENDING extent status.
 
-commit ed35d76551f991fed3ccca432a490ffbc38374a5
-Author: Wesley Atwell <atwellwea@gmail.com>
 
-ext4: require a quota check after unclean fast-commit mounts
+Agreed, this is indeed tricky. Maybe we need to find a steady state to
+clean up these stale pending extents.
 
-This commit keeps EXT4_VALID_FS cleared on the primary superblock during
-writable mounts of filesystems with both quota and fast-commit features
-enabled, and refuses writable mounts or remounts after an unclean shutdown
-until e2fsck runs.
 
-Link: https://lore.kernel.org/linux-ext4/kernel-7f509bcdfe16388c-v1.atwellw=
-ea@gmail.com/
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..00d4150ba9ad1 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-[ ... ]
-> @@ -3240,6 +3264,11 @@ static int ext4_setup_super(struct super_block *sb=
-, struct ext4_super_block *es,
->  		ext4_msg(sb, KERN_WARNING,
->  			 "warning: checktime reached, "
->  			 "running e2fsck is recommended");
-> +	if (ext4_fc_quota_guard(sb)) {
-> +		err =3D ext4_fc_quota_mark_repair_needed(sb);
-> +		if (err)
-> +			goto done;
+> 
+> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> ---
+>  fs/ext4/ext4.h  |  2 ++
+>  fs/ext4/inode.c | 39 +++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 39 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+> index 8cce99d68978..72de06efb4b2 100644
+> --- a/fs/ext4/ext4.h
+> +++ b/fs/ext4/ext4.h
+> @@ -4221,6 +4221,8 @@ extern int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>  			   struct ext4_map_blocks *map, int flags);
+>  extern int ext4_map_query_blocks(handle_t *handle, struct inode *inode,
+>  				  struct ext4_map_blocks *map, int flags);
+> +extern void ext4_clear_convert_pending(struct inode *inode, ext4_lblk_t lblk,
+> +				       ext4_lblk_t len);
+>  extern int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+>  				  struct ext4_map_blocks *map, int flags);
+>  extern int ext4_ext_calc_credits_for_single_extent(struct inode *inode,
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 3e4c0e1396ab..4aafd0aaea69 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -783,6 +783,37 @@ static bool ext4_map_mark_convert_pending(struct inode *inode,
+>  	return ok;
+>  }
+>  
+> +/*
+> + * Drop the convert pending extents in the given range from the extent status
+> + * tree. Convert pending is set when we map an unwritten extent which is
+> + * expected to be converted to written for endio soon. If the IO fails, nobody
+> + * will do that, so just drop the cache.
+> + */
+> +void ext4_clear_convert_pending(struct inode *inode, ext4_lblk_t lblk,
+> +				ext4_lblk_t len)
+> +{
+> +	ext4_lblk_t end = lblk + len - 1;
+> +	struct extent_status es;
+> +
+> +	if (!len)
+> +		return;
+> +
+> +	while (lblk <= end) {
+> +		ext4_lblk_t start, stop;
+> +
+> +		ext4_es_find_extent_range(inode, ext4_es_is_convert_pending,
+> +					  lblk, end, &es);
+> +		if (!es.es_len || es.es_lblk > end)
+> +			break;
+> +		start = max(lblk, es.es_lblk);
+> +		stop = min(end, es.es_lblk + es.es_len - 1);
+> +		ext4_es_remove_extent(inode, start, stop - start + 1);
+> +		if (stop == end)
+> +			break;
+> +		lblk = stop + 1;
 > +	}
+> +}
+> +
 
-[Severity: Medium]
-Should ext4_freeze() and ext4_unfreeze() also restore and re-clear
-EXT4_VALID_FS when ext4_fc_quota_guard(sb) is true?
+This helper is only used in the error paths in patches 7 and 8, and I'd
+prefer to just remove the extents. Although the extents within this
+writeback range may be concurrently marked as U or W due to concurrent
+fallocate, in theory they should not be in delalloc state, so removing
+them directly should not cause problems. Therefore, I think we may not
+need to be this precise. After all, this is just cleanup on an error
+path, so being a bit coarse should be acceptable, which would make the
+code simpler. What do you think?
 
-ext4_setup_super() clears EXT4_VALID_FS in es->s_state on disk for the
-duration of a writable mount.  When ext4_freeze() flushes the journal and
-clears EXT4_FEATURE_INCOMPAT_RECOVER and
-EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT to prepare a clean on-disk state for
-snapshots, EXT4_VALID_FS remains cleared in es->s_state, so any snapshot
-taken while frozen fails writable mounts with -EUCLEAN.
+Thanks,
+Yi.
 
-[Severity: Medium]
-If a later step in __ext4_fill_super() or __ext4_remount() fails after
-ext4_setup_super() commits the superblock, does the error path leave a
-clean filesystem marked unclean on disk?
+>  /*
+>   * The ext4_map_blocks() function tries to look up the requested blocks,
+>   * and returns if the blocks are already mapped.
+> @@ -4012,7 +4043,8 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
+>  	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
+>  		m_flags = EXT4_GET_BLOCKS_CREATE;
+>  	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+> -		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
+> +		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
+> +			  EXT4_GET_BLOCKS_CONVERT_PENDING;
+>  
+>  	if (flags & IOMAP_ATOMIC)
+>  		ret = ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
+> @@ -4082,7 +4114,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+>  		 * especially in multi-threaded overwrite requests.
+>  		 */
+>  		if (offset + length <= i_size_read(inode)) {
+> -			ret = ext4_map_blocks(NULL, inode, &map, 0);
+> +			ret = ext4_map_blocks(NULL, inode, &map,
+> +					      (flags & IOMAP_DAX) ?
+> +					      0 :
+> +					      EXT4_GET_BLOCKS_CONVERT_PENDING);
+>  			/*
+>  			 * For DAX we convert extents to initialized ones before
+>  			 * copying the data, otherwise we do it after I/O so
+> 
 
-For example, during a read-only to read-write remount in __ext4_remount(),
-ext4_setup_super() clears EXT4_VALID_FS and sets
-EXT4_FEATURE_INCOMPAT_RECOVER on disk before ext4_multi_mount_protect(),
-ext4_setup_system_zone(), and ext4_enable_quotas() run.  If any of those
-fails, restore_opts reverts sb->s_flags to SB_RDONLY without restoring
-es->s_state or clearing the recovery flags on disk, so subsequent writable
-remounts or mounts after umount fail with -EUCLEAN until e2fsck is run.
-
-> @@ -5618,6 +5647,37 @@ static int __ext4_fill_super(struct fs_context *fc=
-, struct super_block *sb)
->  			goto failed_mount3a;
->  	}
-> =20
-> +	if (ext4_fc_quota_guard(sb)) {
-> +		if (sbi->s_sb_block !=3D 1 && !sb_rdonly(sb)) {
-> +			ext4_msg(sb, KERN_ERR,
-> +				 "quota fast commit requires primary superblock");
-> +			err =3D -EOPNOTSUPP;
-> +			goto failed_mount3a;
-> +		}
-
-[Severity: Medium]
-Can a read-only mount using an alternate superblock (sbi->s_sb_block !=3D 1)
-without noload replay or wipe the journal without recording the repair
-marker on the primary superblock?
-
-When sb_rdonly(sb) is true and sbi->s_sb_block !=3D 1, sbi->s_mount_state
-and needs_recovery are loaded from the alternate superblock rather than
-block 1, and ext4_fc_quota_mark_repair_needed() in ext4_load_journal() is
-a no-op because it returns early when sbi->s_sb_block !=3D 1.  If the
-alternate superblock has EXT4_VALID_FS cleared and INCOMPAT_RECOVER set
-(for example after an online resize updated backup superblocks while
-mounted), a read-only mount replays and resets the journal without
-reasserting ~EXT4_VALID_FS on the primary superblock; conversely, if the
-alternate superblock is clean and lacks INCOMPAT_RECOVER after a crash,
-ext4_load_journal() calls jbd2_journal_wipe() and wipes the unrecovered
-journal.
-
-> +		/* RO replay is safe when the repair marker is already durable. */
-> +		if ((needs_recovery || !(sbi->s_mount_state & EXT4_VALID_FS)) &&
-> +		    (!sb_rdonly(sb) ||
-> +		     (!test_opt(sb, NOLOAD) &&
-> +		      (sbi->s_mount_state & EXT4_VALID_FS)))) {
-> +			if (needs_recovery && !sb_rdonly(sb)) {
-> +				err =3D ext4_fc_quota_mark_repair_needed(sb);
-> +				if (err)
-> +					goto failed_mount3a;
-> +			}
-> +			ext4_msg(sb, KERN_ERR,
-> +				 "run e2fsck before quota fast-commit recovery");
-> +			err =3D -EUCLEAN;
-> +			goto failed_mount3a;
-> +		}
-
-[Severity: Medium]
-When an unclean filesystem with pending orphans is mounted with -o
-ro,noload on a writable block device, doesn't __ext4_fill_super() still
-run ext4_orphan_cleanup() without replaying the journal?
-
-Exempting test_opt(sb, NOLOAD) here allows the mount to proceed with
-sbi->s_journal =3D=3D NULL into ext4_orphan_cleanup(), which does not check
-test_opt(sb, NOLOAD).  When !bdev_read_only(sb->s_bdev),
-ext4_orphan_cleanup() temporarily clears SB_RDONLY, enables quotas, and
-truncates and deletes orphan inodes using unjournaled handles on top of
-the un-replayed journal; if es->s_last_orphan was the only recovery
-indicator on an image with EXT4_VALID_FS set, this also clears
-es->s_last_orphan on disk without clearing EXT4_VALID_FS.
-
-[ ... ]
-> @@ -6811,6 +6896,15 @@ static int __ext4_remount(struct fs_context *fc, s=
-truct super_block *sb)
-> =20
->  	es =3D sbi->s_es;
-> =20
-> +	if (ext4_fc_quota_guard(sb) && !test_opt(sb, BARRIER) &&
-> +	    test_opt2(sb, JOURNAL_FAST_COMMIT) &&
-> +	    (!sb_rdonly(sb) || !(fc->sb_flags & SB_RDONLY))) {
-> +		ext4_msg(sb, KERN_ERR,
-> +			 "quota fast commit requires barriers");
-> +		err =3D -EINVAL;
-> +		goto restore_opts;
-> +	}
-
-[Severity: Medium]
-Does checking !sb_rdonly(sb) here reject remounting a writable filesystem
-to read-only when barriers are disabled?
-
-At this point in __ext4_remount(), sb->s_flags still holds the pre-remount
-flags while fc->sb_flags holds the requested remount flags, so a rw-to-ro
-remount with nobarrier sees !sb_rdonly(sb) as true and fails with -EINVAL.
-Also, in __ext4_fill_super(), the barrier check runs before the NOLOAD /
-no-journal branch calls clear_opt2(sb, JOURNAL_FAST_COMMIT), so a clean
-writable mount with -o noload,nobarrier is rejected with -EINVAL even
-though fast commits are disabled.
-
-[ ... ]
-> @@ -6981,6 +7084,13 @@ static int __ext4_remount(struct fs_context *fc, s=
-truct super_block *sb)
->  	 */
->  	if (test_opt2(sb, ABORT))
->  		ext4_abort(sb, ESHUTDOWN, "Abort forced by user");
-> +	if (finish_fc_quota_ro && !ext4_emergency_state(sb) &&
-> +	    !ext4_mark_recovery_complete(sb, es) &&
-> +	    !(es->s_state & cpu_to_le16(EXT4_VALID_FS)) &&
-> +	    (sbi->s_mount_state & EXT4_VALID_FS)) {
-> +		es->s_state =3D cpu_to_le16(sbi->s_mount_state);
-> +		ext4_commit_super(sb);
-> +	}
-
-[Severity: Medium]
-Can this restore EXT4_VALID_FS on disk while es->s_last_orphan is still
-non-zero?
-
-ext4_mark_recovery_complete() checks ext4_orphan_file_empty(sb) but does
-not check es->s_last_orphan.  If es->s_last_orphan is non-zero during a
-read-write to read-only transition (for example, on an emergency remount
-via SB_FORCE that bypasses sb_prepare_remount_readonly(), or after an
-error path calls ext4_orphan_del(NULL, inode) on a linked inode),
-committing EXT4_VALID_FS with es->s_last_orphan !=3D 0 causes subsequent
-mounts=E2=80=94including read-only mounts without noload=E2=80=94to see nee=
-ds_recovery &&
-(sbi->s_mount_state & EXT4_VALID_FS) and fail with -EUCLEAN.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/kernel-ext4-fc-quot=
-a-recovery-v2-d1a77368f2d9e49c0f709e35e6b6637186fa2908@gmail.com?part=3D1
