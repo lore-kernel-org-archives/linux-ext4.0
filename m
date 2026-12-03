@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284939;
-	b=FOmINJXa0/eYGK2Qlg8jcqyL6hn7Ju+Gbtlz6jvzCvFmWklWb//dxdhMEl8HabqbfO+e
-	 jMjvLdDN/vxLBmO3hmW+Ul+SJ6Ku7CUk03mFX37MxsgLttYnNkUTaj+54CGVIWkIFP/Jc
-	 FOSuMltt1qzM2xaMVq/cYQJq5vrot6NljfQDJsN0X8FUekghV5CsJGWSr6QcznadRdU5B
-	 i/O/cqAwwIiciFhOZScVRohYGc8hngWmFaeOkftJn5saJs2E2FpD7ZqEOIVAs+87cXOCE
-	 Gl1uQQfFvmrAW63TUflW8dHW6l4Ru7vfqMeTzLYPu+fNIYuYTTtjmvow6g2RSwY9AmA==
+	t=1796286853;
+	b=o2qq6Dk9FjA5yVPKaE7FrwQqgSdf62VzVTqJZPlXt2/U+1ojFqpOK/2B8YGxXkaFEpQ9
+	 js1vMf8pxTJ84v2s9Pr7bvlbdDzlxX1eyY6MMtiPYnRC2oEEhp0b7EHEq3LtDH7nbGBJG
+	 qdaUxWMy4W9R5haBIubtC92rodZbCjS66QvYd3vHnQ4S9ibH2k1xT4FApw6z/OVi5bLsq
+	 POBCrEhSF+dMxoNMp0oU8nF51Lv2k0uQ+3nu2//Z4NQtJHwkNAK/slMCiFtbnG1Jmx6N0
+	 6Ql/5z+YubG6O92eTFrLj9iZ+8twoSUR6sXRm4Z3p7tW9oSEmmTU2jnq3AZfw6kj7kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284939;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XE7VUiNtj+yxGcbG50jgGa51nxyb/xz9q9oHnt2vWhE=;
-	b=GUAjmmZ9SdmPdJisy6Hf6SjKCyWRDUsdYjmqpjKKPHAVApdD9noaZ5ZaMjFG9N/5k3Br
-	 8GQt5DXkEGELEKueOljGcgim70r6vFF7FX3021x43T6lL7fT0F4pvAAX5LDpnRBaqCjQT
-	 2j1dBWQpf9FLW0iHdO3EV0TydXxot5nqIL4iZXXhhpb5r1U3IGgKvr1r2zQVWbtLqLzNp
-	 dRztpTeN+Z0woliTXIjLddSE7rtpnGfJet37VX9a2jHhsmPHQMD0Roy6aKXLEcgTMudW/
-	 sI/xP0mYCiKTNxqZyjzgc5yvJ13djtutf2eUfeYkDQcTjC2Im0t2QEAzDwvFYhIsDdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286853;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j+k8DOzVA1k+/x9NtQtxH2EkgO3jG1iYxEnv+Nc6fG4=;
+	b=T9ifaufE0HfeMX0Ii69doI1akqVWF2GbnmKdsV8ci2nPo0q0YN81tPFVpBmMaaaDAbgA
+	 X3zwPaxX4vmA5g2EnBDEZR/UPp+rLweH4BaBVKzEi1fi0lXTZjWJDTVKiMmjvrsN0J8lI
+	 /PtHnEo92j8fvDQqWIj8qBBnDjn/6a/0Uiyi8o/hB7QU7RS0chtzr9OI/s23rc8a43aBd
+	 JAfdxBYlqVAchCl0zxfNH6cBpKdd1Gad02hUJcRwfFSiZnlRUljymPTaDOUIPUGytRLkP
+	 lQf+V9CFhDbNbT8gS7AokJaBKEsy8Ft03hgaIRl+rqGVegYRxOU0FZXTkT+JAL82PtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RA2EeouQ;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC72606A33C;
-	Thu,  3 Dec 2026 08:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC72606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jg6Xg3Hrnz1yRt;
-	Thu,  3 Dec 2026 16:01:55 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 209A44056B;
-	Thu,  3 Dec 2026 16:02:13 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAXTu0DIhFrefERGw--.46215S3;
-	Thu, 03 Dec 2026 16:02:12 +0800 (CST)
-Message-ID: <a9181b5d-dcab-4bc1-a1f1-f1cd9d7146fa@huaweicloud.com>
-Date: Thu, 3 Dec 2026 16:02:10 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9E7606A32C;
+	Thu,  3 Dec 2026 08:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9E7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RA2EeouQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796286840; bh=j+k8DOzVA1k+/x9NtQtxH2EkgO3jG1iYxEnv+Nc6fG4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RA2EeouQf7eCnnLXAcbeCewuFdAoDTQTvpjVPx279/vqg7L3nq90KT7kepR4ao6H6
+	 ByFhomWUvwtvvNzK1Y93xhH1TuqPDuOr9JcSM9b+3Yg/MhNn78RmC6zeQfPBlJYY0K
+	 fo8jfJFIh44u5nmB9LDlcKHBwJyAui1AuvVTV9x0=
+Received: from ikun.localdomain ([221.176.157.242])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 85FAC4A6; Thu, 03 Dec 2026 16:33:31 +0800
+X-QQ-mid: xmsmtpt1796286811tqef1lndc
+Message-ID: <tencent_9DB0E32EA413DD3419E9397CB335F565620A@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoe1GEfMlNpkhz3G42WpoOQ/RlkQIVSzLu8vMtwXoB3CcnxQY355e
+	 c4EF7chDnaCGoPOfYCJrXlvZy5UG9TtqT9E0cH6jp6tFOfVdyXXWhRJ7lksPEhYLi/oeWbj1b/UU
+	 oquM/YQKPJa23ioxVJBXa2nsNz4xfWM8cdDktOKSSuObUMflJf3LpLo8hPnerb7yosd8rLnj6D9u
+	 GwbJlA6WBH9XPvlnflVnJL4/iQ5V9yHB6DKjz2Kli4kC1zzEQCv256p5UscZxCc0oBmYmRI+r6jW
+	 B9kwzp0dFLGIv4UBmntjnLwNRCfFN8jKy4JY+LT++18ZlThQacRr8kibgVrNFE1CPqQUysOg8/Vd
+	 Iv+NA5VvgQD79aGQuP74TyfEhp31fWCKE4fvQ2s0MWnm8QZYbix5j8IsHk7zpF32vPBCAnszXBIB
+	 T29sThztjHLESDWLNaxxyiNe6qIBgmrJzqPrXpIejUcrt8lNxs9IG2s+ypG/pGSpxj5ofO3h48W4
+	 BokxmyW9n074uKhp9w9pHLwwoIhwgPWl/d5Ze9qaPiT3ElcIa61CVHRsJLy/N4SXIB9OjgWWwHkW
+	 sUEevY2mOBug4nPPJlt547aPIZ4t5HQNlf4oXtsYi/QRjm4ekFpCDKuLuySb6kIPyQsMCoGkn5qv
+	 GYW1tdoHnt66htzPrjOmasXxKEk6TG76mxioZ6lGBGjTyvxOCc1XMLBQTKoe9ioUR6Qhmfvbb23+
+	 /zcEQOx5vAq6TZ/ghQ8Me+d+bxkk8qHxGskYY2SjZll8ttD1cvPRxC009kidwbNdIc3L8V7r9lMv
+	 sJL2OQ7vFASVbfGeNnIAAkbO2AQrF6HbTvS0i0Hmm92JROQm1DKHRjPq52L5yo6LxPNzraSJiPoC
+	 UiTRWSqIYB9mtjlDno2lP8taApMUTOB3JrZ3yuWj6DyI8ZlSAxyjdLOjaH2zALsS/42wrS6WnGCc
+	 xX55/qekXpVKsJPjl0GicICi77PHFjHhQXYG3Fx3XULFu+mDmj/8ePkCvofuzhZrqQzGWthnCGNs
+	 G/P9RzBQ==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Alan <3164729207@qq.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] ext4: restore mode precisely when ACL chmod fails
+Date: Thu,  3 Dec 2026 16:33:28 +0800
+X-OQ-MSGID: <20261203083328.478585-1-3164729207@qq.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
+References: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -51,146 +86,133 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 10/13] ext4: add tracepoints for extent split and
- convert
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-10-4106968e4d15@linux.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261127-ext4-endio-zero-bug-v2-10-4106968e4d15@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:gCh0CgAXTu0DIhFrefERGw--.46215S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr4kJr48AFyDAw13Xr4xZwb_yoWrWr43pw
-	4qkrnakr13KwnFgayxArsrZr1akas7CrWxWry3K345tay2grn3KFy8K3WFyFyrKFW8Xa45
-	ZF40y345C3ZrWFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
-	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Transfer-Encoding: 8bit
 
-On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> Add some useful tracepoint to track how the extent split, conversion and
-> zeroout fallback behave. Also add a tracepoint to track conlicts in extent
-> status cache.
-> 
-> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> ---
->  fs/ext4/extents.c           |  29 +++++++
->  fs/ext4/extents_status.c    |   2 +
->  include/trace/events/ext4.h | 189 ++++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 220 insertions(+)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index b816e9edb041..0f5d9f3c42a9 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -3390,6 +3390,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  			pblk = ext4_ext_pblock(ex);
->  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
->  						 len);
-> +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> +						  ext4_ext_pblock(ex),
-> +						  is_unwrit, lblk, pblk, len,
-> +						  err);
->  			if (err)
->  				/* ZEROOUT failed, just return original error */
->  				return err;
-> @@ -3402,6 +3406,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  			pblk = ext4_ext_pblock(ex) + (map_end - ee_block);
->  			err = ext4_issue_zeroout(handle, inode, lblk, pblk,
->  						 len);
-> +			trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> +						  ext4_ext_pblock(ex),
-> +						  is_unwrit, lblk, pblk, len,
-> +						  err);
->  			if (err)
->  				/* ZEROOUT failed, just return original error */
->  				return err;
-> @@ -3421,6 +3429,9 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  		len = map->m_len;
->  		pblk = ext4_ext_pblock(ex) + (map->m_lblk - ee_block);
->  		err = ext4_issue_zeroout(handle, inode, lblk, pblk, len);
-> +		trace_ext4_extent_zeroout(inode, ee_block, ee_len,
-> +					  ext4_ext_pblock(ex), is_unwrit,
-> +					  lblk, pblk, len, err);
->  		if (err)
->  			/* ZEROOUT failed, just return original error */
->  			return err;
-> @@ -3519,6 +3530,9 @@ static struct ext4_ext_path *ext4_split_extent(handle_t *handle,
->  			goto try_zeroout;
->  	}
->  
-> +	trace_ext4_extent_split(inode, map, ee_block, ee_len, flags,
-> +				unwritten);
-> +
->  	goto success;
->  
->  try_zeroout:
-> @@ -3882,6 +3896,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
->  	struct ext4_extent *ex;
->  	struct ext4_extent converted_ex;
->  	unsigned int ee_len;
-> +	ext4_lblk_t old_ee_block;
-> +	unsigned int old_ee_len;
-> +	bool old_unwrit;
->  	int split_flag = 0, depth, err = 0;
->  	bool did_zeroout = false;
->  
-> @@ -3897,6 +3914,9 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
->  	ee_block = le32_to_cpu(ex->ee_block);
->  	ee_len = ext4_ext_get_actual_len(ex);
->  
-> +	trace_ext4_split_convert_enter(inode, map, ee_block, ee_len, flags,
-> +				       ext4_ext_is_unwritten(ex));
-> +
->  	/* No split needed */
->  	if (ee_block == map->m_lblk && ee_len == map->m_len)
->  		goto convert;
-> @@ -3933,6 +3953,10 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
->  		if (err)
->  			goto err;
->  
-> +		old_ee_block = le32_to_cpu(ex->ee_block);
-> +		old_ee_len = ext4_ext_get_actual_len(ex);
-> +		old_unwrit = ext4_ext_is_unwritten(ex);
-> +
->  		if (flags & EXT4_GET_BLOCKS_CONVERT)
->  			ext4_ext_mark_initialized(ex);
->  		else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN)
-> @@ -3952,6 +3976,11 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
->  		if (err)
->  			goto err;
->  		ex = &converted_ex;
-> +
-> +		trace_ext4_extent_convert(inode, map, old_ee_block, old_ee_len,
-> +				old_unwrit, le32_to_cpu(ex->ee_block),
-> +				ext4_ext_get_actual_len(ex),
-> +				ext4_ext_is_unwritten(ex), flags);
+ext4_setattr() copies the new mode into the inode and marks it dirty
+before calling posix_acl_chmod().  If the ACL update fails, chmod() returns
+an error but the new mode is already dirty; on disk it can disagree with
+the old access ACL.
 
-This looks a bit odd here. You defined three temporary variables, but
-old_ee_block and old_ee_len are actually the same as the values obtained
-from the latest ex. I guess you probably wanted to print the extent
-information before the conversion and the extent information after the
-conversion and merge (if it happens), right?
+Update the access ACL before dirtying the mode.  If the ACL update fails,
+restore the old mode in memory without persisting the new one.  Preserve
+setid bits that VFS required to be cleared for chown or truncate, and
+persist those clears even on failure.  Advance i_version and ctime after
+restoring the old mode so concurrent statx() and NFSv4 readers cannot keep
+the transiently visible new mode cached.
 
-Thanks,
-Yi.
+Tested with an ENOSPC chmod and blkdebug ACL-block EIO during truncate;
+e2fsck -fn passes in both cases.
 
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alan <3164729207@qq.com>
+---
+ fs/ext4/inode.c | 69 ++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 60 insertions(+), 9 deletions(-)
 
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index b4d581aa5ee1ae..24d04ee94a37b7 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7029,6 +7029,8 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct iattr *attr)
+ {
+ 	struct inode *inode = d_inode(dentry);
++	umode_t old_mode = inode->i_mode;
++	int kill_sgid = 0;
+ 	int error, rc = 0;
+ 	int orphan = 0;
+ 	const unsigned int ia_valid = attr->ia_valid;
+@@ -7096,6 +7098,16 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		}
+ 	}
+ 
++	/*
++	 * When ownership changes, setgid must be cleared for non-directories
++	 * according to the same rules as setattr_copy().  Evaluate this after
++	 * the new i_gid has been installed but before i_mode changes; an ACL
++	 * failure may need to restore the old permission bits without reviving
++	 * setid.
++	 */
++	if (!S_ISDIR(inode->i_mode) && (ia_valid & (ATTR_UID | ATTR_GID)))
++		kill_sgid = setattr_should_drop_sgid(idmap, inode);
++
+ 	if (attr->ia_valid & ATTR_SIZE) {
+ 		loff_t oldsize = inode->i_size;
+ 		int shrink = (attr->ia_size < inode->i_size);
+@@ -7159,13 +7171,6 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		filemap_invalidate_unlock(inode->i_mapping);
+ 	}
+ 
+-	if (!error) {
+-		if (inc_ivers)
+-			inode_inc_iversion(inode);
+-		setattr_copy(idmap, inode, attr);
+-		mark_inode_dirty(inode);
+-	}
+-
+ 	/*
+ 	 * If the call to ext4_truncate failed to get a transaction handle at
+ 	 * all, we need to clean up the in-core orphan list manually.
+@@ -7173,8 +7178,54 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (orphan && inode->i_nlink)
+ 		ext4_orphan_del(NULL, inode);
+ 
+-	if (!error && (ia_valid & ATTR_MODE))
+-		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
++	if (!error && (ia_valid & ATTR_MODE)) {
++		umode_t new_mode = attr->ia_mode;
++
++		if (!in_group_or_capable(idmap, inode,
++					 i_gid_into_vfsgid(idmap, inode)))
++			new_mode &= ~S_ISGID;
++
++		/*
++		 * Update the ACL before dirtying the new mode.  If the ACL
++		 * update fails, the old mode is still the one on disk, so we
++		 * only need to restore the in-memory mode and invalidate any
++		 * cached attributes.
++		 */
++		inode->i_mode = new_mode;
++		rc = posix_acl_chmod(idmap, dentry, new_mode);
++		if (rc) {
++			umode_t restore = old_mode;
++
++			if (ia_valid & ATTR_KILL_SUID)
++				restore &= ~S_ISUID;
++			if (ia_valid & ATTR_KILL_SGID)
++				restore &= ~S_ISGID;
++			if (!S_ISDIR(old_mode) &&
++			    (ia_valid & (ATTR_UID | ATTR_GID))) {
++				restore &= ~S_ISUID;
++				if (kill_sgid)
++					restore &= ~S_ISGID;
++			}
++
++			inode->i_mode = restore;
++			inode_inc_iversion(inode);
++			inode_set_ctime_current(inode);
++			/*
++			 * A failed mode-only chmod leaves the on-disk mode
++			 * untouched.  If VFS nevertheless required setid bits
++			 * to be dropped (chown/truncate), persist that part.
++			 */
++			if (restore != old_mode)
++				mark_inode_dirty(inode);
++		}
++	}
++
++	if (!error && !rc) {
++		if (inc_ivers)
++			inode_inc_iversion(inode);
++		setattr_copy(idmap, inode, attr);
++		mark_inode_dirty(inode);
++	}
+ 
+ err_out:
+ 	if  (error)
+
+base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
+-- 
+2.53.0
 
