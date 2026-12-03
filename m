@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288734;
-	b=QlP1SR829dEiSg3nbYlZR83dZFMd2O0Dx6LrFOJDasxrSjmUrqYercEL2UbVL3K2p1PO
-	 c+mMiYIN38Eli3KX/zbkF5Axpj/z/tR4zGnC63XUrM71sNuhDexuVjpcHldF7aGtT026e
-	 5Om46I0OrMyadETOZssdxYAwQoQNNLGdmd7jg8JQB07amRWMY9eR/qwfvdpb79eXCi8hl
-	 261CXacbeePUq3xKHLEZ5ZLJtJdZ+QE6fpkSXF/Djavjg56/how3vLwENkpeENIn8FTCA
-	 ZZlD4MJOV7CoYnIvYki7L0xaeJbVfACK+WrHcry3+d8Tx7mxxN1wubnoP9hyPU8WsIw==
+	t=1796289082;
+	b=GK8CL8/H9+MB7zg+u1e6atIaZHDjnbBOzGr98G5iSsNLvh98E3UW1yVIMt1QBATLqG/j
+	 EQOkwEn+xKtgKOdO0ZAkXqs35pjE3uRSHsTI1EAgJaSvaIOzU3o/SuWivLY916t6y/QOs
+	 KLHdO+5FM8La4qOn7NTNtMMndXHt8ooO2Qc8YKM5Z077XOdjEDRwN/fg3LEsTABToed+u
+	 A4sYV23W+NPqswM2jmPchHNHLD1bMbCvN3f8M3fUWc1IJbBCp3J8QqKDtW0EG5CqxFtM8
+	 OkjSOe1yakoD8rpwSI2o4BN3ySAm7x2q5y1WiJP/z2SoiwJzvWknUJAsXwKZFagrK6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288734;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
-	b=KqwdpnNzf6hfFaEKVFQWI+2N9YJAEL9vpyMJguhVuhPPn8pWnQvVl2Qic6uFRneSbl2b
-	 3ySo+POxHHuiut+MHZdkKpDO+UQkSX/1nj7eOzPNYebz12hnjPh4YTOifN3bcKwkYj9EQ
-	 9UD6fSEoNvDhOHbKil5Cs7ILtG3NAdOF9BYuUYPnkm3FiKUfeFABsSeYF7HqL/NkPe1FK
-	 ysT93QdwEtLDIGAf4W5uqJNIXfdvYxIAm/ptP1biKNwLGEMZy67nhNSuB2aSIDB9Dpsrh
-	 48+Z8OXWMGb/nMYm/Fm2zFPmUHWLnKbVdofF0niYhmU7I5wsXuSBe/tfIbfmSU1NpHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289082;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Lx0QsgdEFG7N3/Fz4Q0tmzjQKC8BfCdY3FdlkIHuk0I=;
+	b=qQHqsle397yDj0N2DbOeb7ji47PCLpcEp2dG08y2EfZzW+2VBtMypGNULcYr53On84Ce
+	 nPdYpjiVHj+3Y4RtGHhl4tmr016CXTpGx66flQ7c2vW4Br/Rhnzykn03Bu2YP7Gw1EDB7
+	 bGwJoYO+m0aOmEps7quKKCB8pTmLqP3Ecmp5EhLeIK2EaaO1df+jxvbD3TQF8TPT7f8pu
+	 KuWZdne1Zzo4LLOW3mjC7UZ2r8RiMk8NEZSli7F+KX+zRpN1CcnpLVMvlxNJwntBBVYcL
+	 76n7yCPIznRzTblZHNkSVyVnaqp1k7adrDW6/k/2HLI5ngFft7Q+uZYLip/Etv0TbRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPj7lU+0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C210606A322;
-	Thu,  3 Dec 2026 09:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB94606A322
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DX9buV0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84A81F00896;
-	Thu,  3 Dec 2026 09:05:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPj7lU+0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E58B51F00893;
+	Thu,  3 Dec 2026 09:11:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288734;
-	bh=YS/3CwYOkpe0wLrkcCv8Wv1EwXarHF0b0PaMUEvSblw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DX9buV0vgyvAjI5G1biAPEGiwr0MBm9w2/X/Ar5JNhNpCbWc8A6NsSzDYQyXMd5BR
-	 UQB+s+gjrclikwb82IRsuIP4kIq865Ga4hPdENTpJkLIafJo97xb3DtNguDl4tqjws
-	 +26cojnxcjZ4OV/bxMoWDMpdqnQ4Ts3lHLgQ+RNg5h3K2MCT3xKjjcnJ3isFdrH29B
-	 w2T5JNEaFs7ywuUukg/2R7UNUcojIgcN4N7nSTkzUOuKJIRzhm4fgNwOny1C1G53bd
-	 a5muCyj5AisULCxoyQ1CIJJwJKKGMHlvJOhxrV3jTG3A+mYhTcJ6uov2tYadAjGE8G
-	 T3PX6riu2nHHg==
-Date: Thu, 3 Dec 2026 10:05:29 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, linux-btrfs <linux-btrfs@vger.kernel.org>, 
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>, Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, linux-xfs <linux-xfs@vger.kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 04/23] fs,fsverity: reject S_APPEND on fsverity inodes
-Message-ID: <axEsWBu5XBlanPOI@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-5-aalbersh@kernel.org>
- <20261203000530.GE338490@google.com>
+	s=k20260515; t=1796289082;
+	bh=Lx0QsgdEFG7N3/Fz4Q0tmzjQKC8BfCdY3FdlkIHuk0I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VPj7lU+0fXWFOzQLYGkKCl5BCRJHM/+fybBz4Qk7+Z5WUVj1I8Hl3yE5YlOkbFYiE
+	 CLMUcE7IzIpHRnqGaOHuk75VFcpd9pOWJ0wGgsle9m19v0qXOV6+AfIro0l9GhOLZO
+	 BTWPdetb1eg3LjH3PHWlfYRKfFaYxfvIrkg33mwviWekZxcY9tfZqiO7hbwFj2wFCt
+	 agOXsiiGr9luoGkLsC6PoT1kcTddbyKYLRYrUTiO/x+q2oas6GlB2Ik9/L0PI/8SQl
+	 yrcI90Cu4E3gpZJWbJBFkeb1VgIrFlSr4A9yNe0Mg+gozq4We6yREhnfk5UVtdKkGF
+	 IvxPusNP+TUTA==
+Message-ID: <sashiko-outbox-247434@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 RESEND] ext4: cancel dirty accounting for folios
+ without buffers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jia Zhu" <zhujia.zj@bytedance.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261203090009.16730-1-zhujia.zj@bytedance.com>
+References: <20261203090009.16730-1-zhujia.zj@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 09:11:19 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,60 +59,34 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203000530.GE338490@google.com>
 
-On 2026-12-03 00:05:30, Eric Biggers wrote:
-> On Wed, Dec 02, 2026 at 05:56:34PM +0100, Andrey Albershteyn wrote:
-> > fs-verity rejects enabling fsverity on append only files. However, there
-> > are two cases when FS_IOC_SETFLAGS can turn inode append only.
-> > 
-> > The first one is right before the lock is taken in the enable_verity(),
-> > making original check useless.
-> > 
-> > The second one is after lock in enable_verity() is unlocked, therefore,
-> > when merkle tree is being build and after fs-verity inode is sealed.
-> > This one is not critical, it just sets incompatible flags on inode but
-> > append-only inode will not get any writes anyway.
-> > 
-> > Fix it by checking S_APPEND again under the lock, serializing this with
-> > vfs_fileattr_set() and reject S_APPEND on fsverity inodes.
-> > 
-> > Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> > Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-> 
-> Does this patch solve an actual problem?  It is not mentioned.
-> 
-> Setting the append-only flag on an inode has never caused writes to
-> already-open fds to be restricted to the end of the file.  Similarly,
-> append-only files can be truncated, unlinked, hardlinked, or have holes
-> punched in them if the syscalls were already in progress -- even though
-> those are operations that the append-only flag normally prevents.
+> Since commit cc5095747edf ("ext4: don't BUG if someone dirty pages
+> without asking ext4 first"), mpage_prepare_extent_to_map() handles dirty
+> folios without buffer heads by warning, clearing PG_dirty, and skipping
+> them. ext4 cannot write these folios because there are no buffer heads to
+> map and submit.
+>=20
+> That recovery leaves dirty accounting behind: folio_clear_dirty() clears
+> PG_dirty but does not undo the accounting charged when the folio was
+> dirtied. We have seen this in production as Dirty/nr_dirty staying high
+> while Writeback/nr_writeback and device write IO stayed near zero, with
+> many writer tasks blocked in balance_dirty_pages() throttling. Thus the
+> warning-and-skip recovery can still become a dirty-throttle DoS.
+>=20
+> Use folio_cancel_dirty() so dropping PG_dirty also cancels the dirty
+> accounting. Then cycle the folio through writeback state so the generic
+> writeback helpers update the xarray DIRTY/TOWRITE tags.
+>=20
+> Fixes: cc5095747edf ("ext4: don't BUG if someone dirty pages without aski=
+ng ext4 first")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Zhang Yi <yizhang089@gmail.com>
+> Reviewed-by: Jan Kara <jack@suse.cz>
+> Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
-ah didn't know about that, yeah, then lockless check is fine
+Sashiko has reviewed this patch and found no issues.
 
-> 
-> The lockless check of IS_APPEND() in fsverity_ioctl_enable() seems
-> consistent with that.  It's considered an operation that's blocked by
-> append-only, but it's accepted that it could occur anyway if it happens
-> to be ongoing at the same time the append-only flag is set.
-> 
-> I assume LLMs don't like the existence of the race, and this is why you
-> added this patch.  However, I don't think it makes much sense to change
-> here unless we commit to also change all the instances in the VFS (which
-> are for much more common file operations than enabling verity).
-> 
-> Also note that if someone does have the append-only flag set on an
-> fsverity file already (which was possible before, by setting the flag
-> afterwards), then this commit breaks the usual FS_IOC_GETFLAGS +
-> FS_IOC_SETFLAGS sequence for changing unrelated flags on such files.
-
-Right. Anyway, without write IO on already sealed inodes this flag
-is harmless I suppose.
-
-I will drop this patch.
-
--- 
-- Andrey
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203090009.1673=
+0-1-zhujia.zj@bytedance.com?part=3D1
