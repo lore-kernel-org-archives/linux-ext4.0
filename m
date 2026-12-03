@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323835;
-	b=bO/5q9y8V6AgRRb6KuPJq7+/0PQj1Ff5dST1zmfLU0WfH3XR25Jh1EZfX1M2SS6oJPvZ
-	 xwC4A8fyMQyl5qhFLcw4MbEmgSh3Z3Kp62gGa8ZG6cLpesKPL3s9Iz/FizBsndismECHa
-	 kN4LTaXffBgPi4vAmFtExk8UW4YmmkvCS3B0YWKRzXtZS08+G7XnxWhQkU8Avn7kJyio/
-	 4lMyiUbeOJSa7gDV2sAtaeiF5MMDWUg6HLEmaMrxZEmuzUHpiB4osrXXBfH3HBlM3e+zi
-	 O5UpZSsLuSZZ3a6SCEwuYWvKSQs3lrcuYUozQI8InXQ/Yb7tJpa+gToe2Td+TdlcQvQ==
+	t=1796323836;
+	b=4f++32Lmh1WSrCB85pWVFXLamVC3P6e8nbr/TrUgMssX19TInJOp+NAVj89zQH8fnJrU
+	 SeZuaV5VfCnf2xVMvnHEdqgahBfxiVAtu5w4AKAydlMPmPORf6ze8EZR4uadOtOHgcTQt
+	 PF0buYzbDfy7PxVFLb3cCg5lgl1WhzgL1kjRkug/ncJGEDHUTI+X6VCNaZm7WnjZykT7M
+	 E0vo6dXZryMYPAsRmW7RT7ua9cI4mB8wWVPquzO17sprQilBkL0lTlWtCCbgWFSySXjJq
+	 l31FB+l8UjOJ092D0lcrQWltOIqalHEXc7zsD2nJosHT8vnfwivt5GRebvZBMJY15/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323836;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rSF8bwYW4/FEy7wSE8NMrEIiim3ChDbwPimWDF9Xmxs=;
-	b=2PjJhowxFUrPlcqdZfBIu5pjuNUvlE1MuCVuHMh34qkjq1aGA/orvk7DVna6uFnHtxKx
-	 +6JK8KHwV74VnwP50WYYigNbG3bbvt5PAS9dEKXhz2ZRElLq0AFGKNisDj7TuMTd7Clel
-	 W16v3GA+UXJ149jrnkbtvXSQ865PdzXq57mTHr+Np3fI17USTlSS/NSStXAZb1NcSliB4
-	 c/qeQhbDwkIHavasyuAtbrihJ4hRhwIOKt+2MVJ36io3iHswvh/L1JMLrN5nKFdoLhlhS
-	 602y32h4dVl5+hi/BuSJi+cVzpZy837yOaqHDiHb0mk9Y0NB24PdwDtuPAf0UABlrig==
+	bh=KlLKiy8idFa3gjbBFPJYLKddakLT7UXzuvM26H34Io4=;
+	b=z05T+DiBUEtrT9DCtP41WlKq9tAfD3NDPXsLwTwH1A4pmItFC3XterA2oc12V9zWA+b2
+	 PplKkou3TBWLK+fIem4Auc2olpc3qCOk9JrxpKkJKUkWI16XSpSkJ1I+teyYeDO6xVZW1
+	 tTPTnmZX8oEv4Cx3I6zAN6Vgb7zHklE4smGMthj6X84zEIe5CvE4MxwqcDCLnRIVnrj/g
+	 pSgAvFaxrGlWbt3pwQ/NbOe3RoKzRLnyczcn+KkkAnVCr7vmAGjxsks/mW03dyenzNYzF
+	 muAPkU3W8fnT6ghllKWHjMGBpcz3aKNCCHuWYaka604bKrskM/thxh9W6TQ4oD5uVaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7HmaqgW;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Avvmy/So";
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0CB606A322
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0CB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE407606A336
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE407606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7HmaqgW
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3edaso79093f8f.1
-        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Avvmy/So
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so175039f8f.0
+        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323833; x=1796928633; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796323834; x=1796928634; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rSF8bwYW4/FEy7wSE8NMrEIiim3ChDbwPimWDF9Xmxs=;
-        b=r7HmaqgWI+Du5s6bOIG1L5jkG2uFj33tfxeYxH2q6SnKnLfZeJtnjmegQ8qpNB/Rvr
-         JeVjzfkOpM0zdUWbnkBr9uX7q57giil9CiY2hSCWT7BeI/VEu3VEGNjQ1WcO+2Q6BpLv
-         XGi3j6ZCtWWzs+gqV5jdo8W1eMOtQMYPPDmXZuIT6R2PJPipaUN5fTwTO60usUOOQMeQ
-         u5clhQM+yLun6OkRiQivh27XC4tH/jllC/ctpmduESshSk0wyT1ovY+ky08l6pK6e4Vv
-         YYvP26kZg4mzWrplM59CZ1qKwdrCFESHbo56fgldhpCMC4tEBALYs9zLBcu4UIZyX7Rk
-         Qk0g==
+        bh=KlLKiy8idFa3gjbBFPJYLKddakLT7UXzuvM26H34Io4=;
+        b=Avvmy/Sozp5aLbw7TgzN30nU17aHtHeQKG6m9ci+KJ6k7RHRJm4qpN2Q9G/RbfDgXP
+         U91CtgxK7s/Oa/jWT479BV07m+SFVmsRc2tghphdJiwJHVo1NvHm6MBmXd+Gdp/02Qwb
+         bG4TCYz0wFyxVdLpekGNyTpf8y6rGukdP3H5+hHs6V21ZLojh6fbLrYmQiAPu3senjWJ
+         VFfKBNu2Ne5evBPS95jKxD5iVDPDs1mx65KbPgUtuIoXCsPLz8Pl6MDJ9F5aw3qdl2cu
+         W22/2B/jrP5pZ1Unq3qUZjjSMQClLFjddp+Sh3NAmDLXhwX/bKT8KailldVedvFjduir
+         gulg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323833; x=1796928633;
+        d=1e100.net; s=20260707; t=1796323834; x=1796928634;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rSF8bwYW4/FEy7wSE8NMrEIiim3ChDbwPimWDF9Xmxs=;
-        b=gK/y0mVKZdE5I5+DEDzkOGG5WARuhUgKScA/jhPjLMGr4QVRCdVl5YYJmvSpY35DuG
-         LPmVfo0gnSoRigF1hJTdGWwh4DM7DcO0wB+J3o67uTr7/i4uus5uBXnzPpW3wa53mINy
-         +lm3QpPdkHGybuiLO4z2XiCaWieoOdD88Y10rZYL1XpTqyYPDTSyEDjm+yqx4Kgukaxj
-         QaN3wcMt/LDYAGTJAA1PHKyt8Cj5T8VZtdoka+AJGqDUwQd3OSXmIbki9SYGYe9FCGmw
-         U7Ryb9xeZeFAvgSlNfamN3CvfD/VRY/74bEPFLg6QWhJOqFFUZcg5ASs/05wLBNss8g1
-         O2mA==
-X-Gm-Message-State: APuU4Z/TKjkX6mM2UMF/JruYDrTZ8/ERQWPUvteagOAWB/YpoZjf7gAD
-	yKOkCC11ndh+Fy8bDWLpasSAIaB00Od6b4DB0ftuPp/ImSJrgiKadvqZcyFUYCxRTZ4=
-X-Gm-Gg: AZFdTZfqp797e70PdafrgVi8OxWXHsfa7LIkcXGz9Xi55Yc/XDI8CcD4gK+U8gnZmTq
-	6mYU7k7nVQhHrFJuCZpZCvx9AxLlVLu2KKt62fLripUMZujeeR43LPw0dBVy9TaxlhIB9WX/p8A
-	e+saqU/Yx4J1gqyYtdhuOapjFIfJMqiYt+j9MfFP66h4Q0P3k8SWJZ52kr4xndNNyMxmYs5SuNl
-	pygfcEHn42V+zgqiRKNQdfPP+ulz2Hm7qz6W6gFW0Rdeyh6hvtXK/r6Hpe3Fg265dBrU3ULqMBB
-	Cz9LsIgfMBeEkNkIFZy7piPbV65gmN04A8T1atdU+Ea1ahYwgnnI8hJ/qLhKsQHY0Hep6uCBp6q
-	q/pkCFE0055YFu6e3K3UD839llhtMgCt41XnjGQ95k24IIrWWsMPFcAP454xblAZAyyjmpBqA/q
-	TRu+WCJYVM3eNgBB1rTUPjQfjwNAFFpwisdXJ9/xrUtkqzLkAAATjkj8FtCsQXA0D9i5vdOO53J
-	5PViv61M+8c5Is3kuZ46+sevf2X7/y1zHtDKb8nphk8iQrPNVysnkeOHKEuy6cZSljlUse9pejQ
-	IxdR/hnF8MU90vgpi1C7yg/zfDFJChDFwP5xZfWGTUCl14n/pxxqgGD8jixWMk2hwpiFmCSDfve
-	wBY89QA==
-X-Received: by 2002:a5d:628c:0:b0:491:e477:6820 with SMTP id ffacd0b85a97d-4cf4699c93dmr4459114f8f.20.1796323833308;
-        Thu, 03 Dec 2026 10:50:33 -0800 (PST)
+        bh=KlLKiy8idFa3gjbBFPJYLKddakLT7UXzuvM26H34Io4=;
+        b=WKHzyg528lXhuUVYTIim32adNJ0D6OMaxQwA11tgpoeSrHhFv0a0fRdGOMAzlc/611
+         UHfZljzOAfugFvl9MEGsitL7ivGK6I0zC8SS+6BBLs4vYEoCMBrDAMdjTQvJg7DIUY6y
+         TwsuGt948P+S04J5QdHK43/BeuEkkhZfEekb8L75Dfv5Z1okA96dS1ylT0YYomfKnhm3
+         xkKfYGRXCC5iIPORxKzr+A6hHbhY8EQMJWWo4XIK1T5oEueVHGnMNyo2KAObsGrjEJO9
+         UFpC3wDv1PCLHW+b/ioyY7RlCo6ModVA2CuqAOFMxE79ngOZ5hijk8DQaYftZAECsb2V
+         dbpw==
+X-Gm-Message-State: APuU4Z/iy6nWe2jfmdtouch0/gInnIBd+CFFIjrLHlVNj4xdMfzFGvNi
+	nH7XlFNwoTJKoQcdEDzin6vxO9WtZrcQ4JTdOeWQDOxV+kZvbV/aLvbQ30OU8qzSaAM=
+X-Gm-Gg: AZFdTZfl9rdenCEjRgP9Sdc4YjKBM0p/oVubtqDv4VVm8IwMTpueWgNvGYJcmzzf7SO
+	b9XeqQcCm9wZoUjB45iWFvVS1UOLrNgl6GuoLuC8i3LxNxS7f1x/RGOgf7+RfIUDYviASzXPXmN
+	KUmymLvAbTdq1LnJK5xTA/7O4Vr4mD8cxqpQM52mp3qQ5qcFGIVbhvNDHOG/y/+mZAP09McsOSb
+	ggS6dXfPjfn4fgRJhDZHhnhtuO918x1+31QPMyFjRXAa1vbQsDPsXskmDxmG2+XevdJ3I461atJ
+	7z16zFB3Dc1LzMzx9T7P6eCPWEE6iOEBQzK7KQ1NJFEJDc1alYyZBsc7FK8mwkNkLSBs/imB33B
+	PBceGBVrZm3Ff+MekGl3ymospj0rf062/bwU0yaFqBOZjCIMnlS+AG0EQIVhg4MoXQiF+VVjRZx
+	BGRJZxJYMGI6Wfi3TimvJXM972V0xNp8WzRr25b+jS1V4RFEbMshpkY7qjkAJ8uubdu5R9JAU9O
+	gOtMy4ws98gWsr+8RPxp+0k1z1XykyFhpO8bphOxTVSVyS3/bIoyxRnjmOpIMyBhxYiabtw/Knx
+	KpI8BCz1JSPAS39jmq38hJV5T2+H1hWSDH9cVuorBx5pi+AmxpYwaQKFb6Y=
+X-Received: by 2002:a05:6000:4009:b0:4ab:7c3:101 with SMTP id ffacd0b85a97d-4abb514617emr88713916f8f.22.1796323834014;
+        Thu, 03 Dec 2026 10:50:34 -0800 (PST)
 Received: from Cluster2.powerhub ([2a0a:ef40:979:8501:225:90ff:fefc:9ffe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:50:32 -0800 (PST)
+        Thu, 03 Dec 2026 10:50:33 -0800 (PST)
 From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 X-Google-Original-From: Artem Blagodarenko <ablagodarenko@thelustrecollective.com>
 To: linux-ext4@vger.kernel.org
@@ -86,9 +85,9 @@ Cc: tytso@mit.edu,
 	adilger.kernel@dilger.ca,
 	ablagodarenko@thelustrecollective.com,
 	Artem Blagodarenko <artem.blagodarenko@gmail.com>
-Subject: [PATCH v15 07/13] ext4: size the htree root from where its dx_entry array starts
-Date: Thu,  3 Dec 2026 18:49:29 +0000
-Message-ID: <20261203184938.422849-8-ablagodarenko@thelustrecollective.com>
+Subject: [PATCH v15 08/13] ext4: rename ext4_dir_rec_len() and clarify dirdata usage
+Date: Thu,  3 Dec 2026 18:49:30 +0000
+Message-ID: <20261203184938.422849-9-ablagodarenko@thelustrecollective.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
 References: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
@@ -105,182 +104,425 @@ Content-Transfer-Encoding: 8bit
 
 From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 
-dx_root_limit() assumed that '.' and '..' take 12 bytes each, so the
-dx_entry array of the root always started 32 bytes into the block.  With
-dirdata, '.' and '..' can be longer.
+Rename ext4_dir_rec_len() to ext4_dirent_rec_len() to better
+reflect that it computes the record length for a directory
+entry based on the provided name length.
 
-Pass the offset of the dx_entry array to dx_root_limit() instead.  Both
-callers already have the array: dx_probe() found it through
-dx_get_dx_info(), and make_indexed_dir() has just placed it.  The root is
-not looked up a second time, so the limit always matches the array that
-was written or read.  For a root without dirdata the offset is
-offsetof(struct dx_root, entries), and the limit is unchanged.
+Update the comment to clarify handling of dirdata-enabled
+directories and document the use of ext4_dir_entry_len()
+when dirdata is present.
 
-Also mask the dirdata flags out of the file type in get_dtype(), so an
-entry that carries dirdata still reports its type to readdir.
+ext4_dir_entry_len() reads the dirdata of an entry, so the length of
+the entry that do_split() hands to add_dirent_to_buf() now depends on
+on-disk data.  add_dirent_to_buf() checks that this entry has room for
+the new one before anything is written, instead of overrunning the
+block when the directory is corrupted.
 
 Signed-off-by: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
 ---
- fs/ext4/ext4.h       |  8 +++++---
- fs/ext4/namei-test.c | 12 ++++++------
- fs/ext4/namei.c      | 12 ++++++------
- fs/ext4/namei.h      | 19 +++++++++++++------
- 4 files changed, 30 insertions(+), 21 deletions(-)
+ fs/ext4/dir.c        | 15 ++++++-------
+ fs/ext4/ext4.h       | 16 +++++++++-----
+ fs/ext4/inline.c     | 21 ++++++++++--------
+ fs/ext4/namei-test.c | 12 +++++------
+ fs/ext4/namei.c      | 51 +++++++++++++++++++++++++++++++-------------
+ fs/ext4/namei.h      |  2 +-
+ 6 files changed, 73 insertions(+), 44 deletions(-)
 
+diff --git a/fs/ext4/dir.c b/fs/ext4/dir.c
+index 43f4f2d451aa..06d8d2eb52ea 100644
+--- a/fs/ext4/dir.c
++++ b/fs/ext4/dir.c
+@@ -89,16 +89,15 @@ int __ext4_check_dir_entry(const char *function, unsigned int line,
+ 	bool fake = is_fake_dir_entry(de);
+ 	bool has_csum = ext4_has_feature_metadata_csum(dir->i_sb);
+ 
+-	if (unlikely(rlen < ext4_dir_rec_len(1, fake ? NULL : dir)))
++	if (unlikely(rlen < ext4_dirent_rec_len(1, fake ? NULL : dir)))
+ 		error_msg = "rec_len is smaller than minimal";
+ 	else if (unlikely(rlen % 4 != 0))
+ 		error_msg = "rec_len % 4 != 0";
+-	else if (unlikely(rlen < ext4_dir_rec_len(de->name_len,
+-							fake ? NULL : dir)))
+-		error_msg = "rec_len is too small for name_len";
+ 	else if (unlikely(next_offset > size))
+ 		error_msg = "directory entry overrun";
+-	else if (unlikely(next_offset > size - ext4_dir_rec_len(1,
++	else if (unlikely(rlen < ext4_dir_entry_len(de, size, fake ? NULL : dir)))
++		error_msg = "rec_len is too small for name_len";
++	else if (unlikely(next_offset > size - ext4_dirent_rec_len(1,
+ 						  has_csum ? NULL : dir) &&
+ 			  next_offset != size))
+ 		error_msg = "directory entry too close to block end";
+@@ -239,7 +238,7 @@ static int ext4_readdir(struct file *file, struct dir_context *ctx)
+ 		if (!inode_eq_iversion(inode, info->cookie)) {
+ 			for (i = 0;
+ 			     i <= sb->s_blocksize -
+-				  ext4_dir_rec_len(1, has_csum ? NULL : inode) &&
++				  ext4_dirent_rec_len(1, has_csum ? NULL : inode) &&
+ 			     i < offset;) {
+ 				de = (struct ext4_dir_entry_2 *)
+ 					(bh->b_data + i);
+@@ -250,7 +249,7 @@ static int ext4_readdir(struct file *file, struct dir_context *ctx)
+ 				 * failure will be detected in the
+ 				 * dirent test below. */
+ 				if (ext4_rec_len_from_disk(de->rec_len,
+-					sb->s_blocksize) < ext4_dir_rec_len(1,
++					sb->s_blocksize) < ext4_dirent_rec_len(1,
+ 									inode))
+ 					break;
+ 				i += ext4_rec_len_from_disk(de->rec_len,
+@@ -264,7 +263,7 @@ static int ext4_readdir(struct file *file, struct dir_context *ctx)
+ 
+ 		if (unlikely(offset < sb->s_blocksize &&
+ 			     offset > sb->s_blocksize -
+-			     ext4_dir_rec_len(1, has_csum ? NULL : inode))) {
++			     ext4_dirent_rec_len(1, has_csum ? NULL : inode))) {
+ 			EXT4_ERROR_FILE(file, bh->b_blocknr,
+ 					"bad entry in directory: %s - offset=%u, size=%lu",
+ 					"directory entry too close to block end",
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index aa45735a9bb7..32401150503e 100644
+index 32401150503e..e34d91cd63ec 100644
 --- a/fs/ext4/ext4.h
 +++ b/fs/ext4/ext4.h
-@@ -3108,12 +3108,14 @@ static const unsigned char ext4_filetype_table[] = {
- 	DT_UNKNOWN, DT_REG, DT_DIR, DT_CHR, DT_BLK, DT_FIFO, DT_SOCK, DT_LNK
- };
- 
--static inline  unsigned char get_dtype(struct super_block *sb, int filetype)
-+static inline unsigned char get_dtype(struct super_block *sb, int filetype)
+@@ -2671,11 +2671,16 @@ struct ext4_dirent_hash {
+  * casefolded and encrypted need to store the hash as well, so we add room for
+  * ext4_extended_dir_entry_2. For all entries related to '.' or '..' you should
+  * pass NULL for dir, as those entries do not use the extra fields.
++ *
++ * For directories with the dirdata feature, extra data may follow the filename.
++ * Use ext4_dir_entry_len() to compute the length of a directory entry
++ * including any dirdata, or ext4_dirent_rec_len() directly when the total
++ * name_len (including dirdata length) is already known.
+  */
+-static inline unsigned int ext4_dir_rec_len(__u8 name_len,
++static inline unsigned int ext4_dirent_rec_len(unsigned int name_len,
+ 						const struct inode *dir)
  {
--	if (!ext4_has_feature_filetype(sb) || filetype >= EXT4_FT_MAX)
-+	unsigned char fl_index = filetype & EXT4_FT_MASK;
-+
-+	if (!ext4_has_feature_filetype(sb) || fl_index >= EXT4_FT_MAX)
- 		return DT_UNKNOWN;
+-	int rec_len = (name_len + 8 + EXT4_DIR_ROUND);
++	unsigned int rec_len = (name_len + 8 + EXT4_DIR_ROUND);
  
--	return ext4_filetype_table[filetype];
-+	return ext4_filetype_table[fl_index];
+ 	if (dir && ext4_hash_in_dirent(dir))
+ 		rec_len += sizeof(struct ext4_dir_entry_hash);
+@@ -3090,7 +3095,8 @@ extern void ext4_htree_free_dir_info(struct dir_private_info *p);
+ extern int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
+ 			     void *buf, int buf_size,
+ 			     struct ext4_filename *fname,
+-			     struct ext4_dir_entry_2 **dest_de);
++			     struct ext4_dir_entry_2 **dest_de,
++			     int dlen);
+ void ext4_insert_dentry(struct inode *dir, struct inode *inode,
+ 			struct ext4_dir_entry_2 *de,
+ 			int buf_size,
+@@ -4529,8 +4535,8 @@ static inline unsigned int ext4_dir_entry_len(struct ext4_dir_entry_2 *de,
+ 	unsigned int rec_len = ext4_rec_len_from_disk(de->rec_len, blocksize);
+ 	unsigned int dirdata = ext4_dirent_get_data_len(de, rec_len);
+ 
+-	return max(ext4_dir_rec_len(de->name_len + dirdata, NULL),
+-		   ext4_dir_rec_len(de->name_len, dir));
++	return max(ext4_dirent_rec_len(de->name_len + dirdata, NULL),
++		   ext4_dirent_rec_len(de->name_len, dir));
  }
- extern int ext4_check_all_de(struct inode *dir, struct buffer_head *bh,
- 			     void *buf, int buf_size);
+ 
+ 
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce4796..e3d3853f6f27 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -1002,8 +1002,11 @@ static int ext4_add_dirent_to_inline(handle_t *handle,
+ 	int		err;
+ 	struct ext4_dir_entry_2 *de;
+ 
++	/* 'dlen' reserves space for dirdata extensions (LUFID, CFHASH) in the
++	 * slot.  The dirdata types are defined in the next patch; until then
++	 * dlen stays 0 and ext4_find_dest_de() ignores dirdata overhead. */
+ 	err = ext4_find_dest_de(dir, iloc->bh, inline_start,
+-				inline_size, fname, &de);
++				inline_size, fname, &de, 0);
+ 	if (err)
+ 		return err;
+ 
+@@ -1081,7 +1084,7 @@ static int ext4_update_inline_dir(handle_t *handle, struct inode *dir,
+ 	int old_size = EXT4_I(dir)->i_inline_size - EXT4_MIN_INLINE_DATA_SIZE;
+ 	int new_size = get_max_inline_xattr_value_size(dir, iloc);
+ 
+-	if (new_size - old_size <= ext4_dir_rec_len(1, NULL))
++	if (new_size - old_size <= ext4_dirent_rec_len(1, NULL))
+ 		return -ENOSPC;
+ 
+ 	ret = ext4_update_inline_data(handle, dir,
+@@ -1342,7 +1345,7 @@ int ext4_inlinedir_to_tree(struct file *dir_file,
+ 			fake.name_len = 1;
+ 			memcpy(fake.name, ".", 2);
+ 			fake.rec_len = ext4_rec_len_to_disk(
+-					  ext4_dir_rec_len(fake.name_len, NULL),
++					  ext4_dirent_rec_len(fake.name_len, NULL),
+ 					  inline_size);
+ 			ext4_set_de_type(inode->i_sb, &fake, S_IFDIR);
+ 			de = &fake;
+@@ -1352,7 +1355,7 @@ int ext4_inlinedir_to_tree(struct file *dir_file,
+ 			fake.name_len = 2;
+ 			memcpy(fake.name, "..", 3);
+ 			fake.rec_len = ext4_rec_len_to_disk(
+-					  ext4_dir_rec_len(fake.name_len, NULL),
++					  ext4_dirent_rec_len(fake.name_len, NULL),
+ 					  inline_size);
+ 			ext4_set_de_type(inode->i_sb, &fake, S_IFDIR);
+ 			de = &fake;
+@@ -1460,8 +1463,8 @@ int ext4_read_inline_dir(struct file *file,
+ 	 * So we will use extra_offset and extra_size to indicate them
+ 	 * during the inline dir iteration.
+ 	 */
+-	dotdot_offset = ext4_dir_rec_len(1, NULL);
+-	dotdot_size = dotdot_offset + ext4_dir_rec_len(2, NULL);
++	dotdot_offset = ext4_dirent_rec_len(1, NULL);
++	dotdot_size = dotdot_offset + ext4_dirent_rec_len(2, NULL);
+ 	extra_offset = dotdot_size - EXT4_INLINE_DOTDOT_SIZE;
+ 	extra_size = extra_offset + inline_size;
+ 
+@@ -1487,7 +1490,7 @@ int ext4_read_inline_dir(struct file *file,
+ 			/* for other entry, the real offset in
+ 			 * the buf has to be tuned accordingly.
+ 			 */
+-			if (i + ext4_dir_rec_len(1, NULL) > extra_size)
++			if (i + ext4_dirent_rec_len(1, NULL) > extra_size)
+ 				break;
+ 			de = (struct ext4_dir_entry_2 *)
+ 				(dir_buf + i - extra_offset);
+@@ -1498,7 +1501,7 @@ int ext4_read_inline_dir(struct file *file,
+ 			 * failure will be detected in the
+ 			 * dirent test below. */
+ 			if (ext4_rec_len_from_disk(de->rec_len, extra_size)
+-				< ext4_dir_rec_len(1, NULL))
++				< ext4_dirent_rec_len(1, NULL))
+ 				break;
+ 			i += ext4_rec_len_from_disk(de->rec_len,
+ 						    extra_size);
+@@ -1528,7 +1531,7 @@ int ext4_read_inline_dir(struct file *file,
+ 		 * kmalloc(inline_size) buffer.  Make sure its header fits before
+ 		 * ext4_check_dir_entry() dereferences de->rec_len.
+ 		 */
+-		if (ctx->pos + ext4_dir_rec_len(1, NULL) > extra_size)
++		if (ctx->pos + ext4_dirent_rec_len(1, NULL) > extra_size)
+ 			goto out;
+ 		de = (struct ext4_dir_entry_2 *)
+ 			(dir_buf + ctx->pos - extra_offset);
 diff --git a/fs/ext4/namei-test.c b/fs/ext4/namei-test.c
-index 2a918fd12b05..bc10fdb13928 100644
+index bc10fdb13928..b45f5ad3b7af 100644
 --- a/fs/ext4/namei-test.c
 +++ b/fs/ext4/namei-test.c
-@@ -629,7 +629,7 @@ static void test_namei_dx_helpers_and_csum(struct kunit *test)
- 	/* Check limits without METADATA_CSUM (1024B block) */
- 	/* Root: (1024 - 12 - 12 - 8) / 8 = 124 */
- 	KUNIT_EXPECT_EQ(test,
--			dx_root_limit(dir, sizeof(struct dx_root_info)), 124U);
-+			dx_root_limit(dir, offsetof(struct dx_root, entries)), 124U);
- 	/* Node: (1024 - 8) / 8 = 127 */
- 	KUNIT_EXPECT_EQ(test, dx_node_limit(dir), 127U);
+@@ -1015,18 +1015,18 @@ static void test_namei_search_insert_delete_dentry(struct kunit *test)
+ 	KUNIT_ASSERT_EQ(test, ext4_fname_setup_filename(dir, &q2, 0, &fname2), 0);
  
-@@ -637,7 +637,7 @@ static void test_namei_dx_helpers_and_csum(struct kunit *test)
- 	ctx->es.s_feature_ro_compat |=
- 		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
- 	KUNIT_EXPECT_EQ(test,
--			dx_root_limit(dir, sizeof(struct dx_root_info)), 123U);
-+			dx_root_limit(dir, offsetof(struct dx_root, entries)), 123U);
- 	KUNIT_EXPECT_EQ(test, dx_node_limit(dir), 126U);
+ 	/* Find space and insert alpha.txt */
+-	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname1, &de);
++	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname1, &de, 0);
+ 	KUNIT_ASSERT_EQ(test, err, 0);
+ 	KUNIT_ASSERT_NOT_NULL(test, de);
+ 	ext4_insert_dentry(dir, file1, de, TEST_BLK_SIZE, &fname1);
+ 	KUNIT_ASSERT_EQ(test, ext4_handle_dirty_dirblock(NULL, dir, bh), 0);
  
- 	/* Set up a valid dx_root in root_bh */
-@@ -658,7 +658,7 @@ static void test_namei_dx_helpers_and_csum(struct kunit *test)
- 	root->info.info_length = sizeof(struct dx_root_info);
- 	root->info.hash_version = DX_HASH_HALF_MD4;
- 	entries = root->entries;
--	dx_set_limit(entries, dx_root_limit(dir, sizeof(struct dx_root_info)));
-+	dx_set_limit(entries, dx_root_limit(dir, offsetof(struct dx_root, entries)));
- 	dx_set_count(entries, 2);
- 	dx_set_block(entries + 0, 0xf0000001U); /* high 4 bits masked */
- 	dx_set_hash(entries + 1, 0x80001234U);
-@@ -858,7 +858,7 @@ static void test_namei_read_dirblock(struct kunit *test)
- 		root->info.info_length = sizeof(struct dx_root_info);
- 		root->info.hash_version = DX_HASH_HALF_MD4;
- 		dx_set_limit(root->entries,
--			     dx_root_limit(dir, sizeof(struct dx_root_info)));
-+			     dx_root_limit(dir, offsetof(struct dx_root, entries)));
- 		dx_set_count(root->entries, 1);
- 		dx_set_block(root->entries, 1);
- 		ext4_dx_csum_set_test(dir, (struct ext4_dir_entry_2 *)bh->b_data);
-@@ -1368,7 +1368,7 @@ static void setup_valid_dx_root(struct inode *dir, struct buffer_head *bh)
- 	root->info.info_length = sizeof(struct dx_root_info);
- 	root->info.hash_version = DX_HASH_HALF_MD4;
- 	dx_set_limit(root->entries,
--		     dx_root_limit(dir, sizeof(struct dx_root_info)));
-+		     dx_root_limit(dir, offsetof(struct dx_root, entries)));
- 	dx_set_count(root->entries, 2);
- 	dx_set_block(root->entries + 0, 1);
- 	dx_set_hash(root->entries + 1, 0x80000000U);
-@@ -1626,7 +1626,7 @@ static void test_namei_dx_index_level_growth_and_fallback(struct kunit *test)
+ 	/* Duplicate insert of alpha.txt must return -EEXIST */
+-	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname1, &de);
++	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname1, &de, 0);
+ 	KUNIT_EXPECT_EQ(test, err, -EEXIST);
  
- 	setup_valid_dx_root(dir, bh0);
- 	root = (struct dx_root *)bh0->b_data;
--	root_limit = dx_root_limit(dir, sizeof(struct dx_root_info));
-+	root_limit = dx_root_limit(dir, offsetof(struct dx_root, entries));
- 	dx_set_limit(root->entries, root_limit);
- 	dx_set_count(root->entries, root_limit);
- 	/* Point every index entry at leaf block 1 in ascending hash order */
+ 	/* Insert beta.txt */
+-	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname2, &de);
++	err = ext4_find_dest_de(dir, bh, bh->b_data, buf_size, &fname2, &de, 0);
+ 	KUNIT_ASSERT_EQ(test, err, 0);
+ 	ext4_insert_dentry(dir, file2, de, TEST_BLK_SIZE, &fname2);
+ 	KUNIT_ASSERT_EQ(test, ext4_handle_dirty_dirblock(NULL, dir, bh), 0);
+@@ -1181,7 +1181,7 @@ static void test_namei_dx_map_pack_and_move(struct kunit *test)
+ 			ext4_fname_setup_filename(dir, &q, 0, &fname), 0);
+ 		KUNIT_ASSERT_EQ(test,
+ 			ext4_find_dest_de(dir, bh, bh->b_data, TEST_BLK_SIZE,
+-					  &fname, &de), 0);
++					  &fname, &de, 0), 0);
+ 		ext4_insert_dentry(dir, file1, de, TEST_BLK_SIZE, &fname);
+ 		ext4_fname_free_filename(&fname);
+ 	}
+@@ -1653,7 +1653,7 @@ static void test_namei_dx_index_level_growth_and_fallback(struct kunit *test)
+ 		err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+ 					TEST_BLK_SIZE -
+ 					sizeof(struct ext4_dir_entry_tail),
+-					&fname, &de);
++					&fname, &de, 0);
+ 		if (err == 0)
+ 			ext4_insert_dentry(dir, file1, de, TEST_BLK_SIZE,
+ 					   &fname);
+@@ -1720,7 +1720,7 @@ static void test_namei_dx_index_level_growth_and_fallback(struct kunit *test)
+ 			err = ext4_find_dest_de(dir, bh1, bh1->b_data,
+ 						TEST_BLK_SIZE -
+ 						sizeof(struct ext4_dir_entry_tail),
+-						&fname, &de);
++						&fname, &de, 0);
+ 			if (err == 0)
+ 				ext4_insert_dentry(dir, file1, de,
+ 						   TEST_BLK_SIZE, &fname);
 diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index edbe033b623e..78ee4936e6cc 100644
+index 78ee4936e6cc..6050dbfd9f78 100644
 --- a/fs/ext4/namei.c
 +++ b/fs/ext4/namei.c
-@@ -666,7 +666,7 @@ static struct dx_frame *
- dx_probe(struct ext4_filename *fname, struct inode *dir,
- 	 struct dx_hash_info *hinfo, struct dx_frame *frame_in)
+@@ -586,7 +586,7 @@ static struct stats dx_show_leaf(struct inode *dir,
+ 				       (unsigned) ((char *) de - base));
+ #endif
+ 			}
+-			space += ext4_dir_rec_len(de->name_len, dir);
++			space += ext4_dirent_rec_len(de->name_len, dir);
+ 			names++;
+ 		}
+ 		de = ext4_next_entry(de, size);
+@@ -961,7 +961,7 @@ static int htree_dirblock_to_tree(struct file *dir_file,
+ 	/* csum entries are not larger in the casefolded encrypted case */
+ 	top = (struct ext4_dir_entry_2 *) ((char *) de +
+ 					   dir->i_sb->s_blocksize -
+-					   ext4_dir_rec_len(0,
++					   ext4_dirent_rec_len(0,
+ 							   csum ? NULL : dir));
+ 	/* Check if the directory is encrypted */
+ 	if (IS_ENCRYPTED(dir)) {
+@@ -1378,7 +1378,7 @@ int ext4_search_dir(struct buffer_head *bh, char *search_buf, int buf_size,
+ 		/* do minimal checking `by hand' */
+ 		if (de->name + de->name_len <= dlimit &&
+ 		    (!ext4_hash_in_dirent(dir) ||
+-		     (char *)de + ext4_dir_rec_len(de->name_len, dir) <= dlimit) &&
++		     (char *)de + ext4_dirent_rec_len(de->name_len, dir) <= dlimit) &&
+ 		    ext4_match(dir, fname, de)) {
+ 			/* found a match - just to be sure, do
+ 			 * a full check */
+@@ -1764,7 +1764,7 @@ dx_move_dirents(struct inode *dir, char *from, char *to,
+ 	while (count--) {
+ 		struct ext4_dir_entry_2 *de = (struct ext4_dir_entry_2 *)
+ 						(from + (map->offs<<2));
+-		rec_len = ext4_dir_rec_len(de->name_len, dir);
++		rec_len = ext4_dir_entry_len(de, blocksize, dir);
+ 
+ 		memcpy (to, de, rec_len);
+ 		((struct ext4_dir_entry_2 *) to)->rec_len =
+@@ -1797,7 +1797,7 @@ static struct ext4_dir_entry_2 *dx_pack_dirents(struct inode *dir, char *base,
+ 	while ((char*)de < base + blocksize) {
+ 		next = ext4_next_entry(de, blocksize);
+ 		if (de->inode && de->name_len) {
+-			rec_len = ext4_dir_rec_len(de->name_len, dir);
++			rec_len = ext4_dir_entry_len(de, blocksize, dir);
+ 			if (de > to)
+ 				memmove(to, de, rec_len);
+ 			to->rec_len = ext4_rec_len_to_disk(rec_len, blocksize);
+@@ -1949,10 +1949,11 @@ static struct ext4_dir_entry_2 *do_split(handle_t *handle, struct inode *dir,
+ int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
+ 		      void *buf, int buf_size,
+ 		      struct ext4_filename *fname,
+-		      struct ext4_dir_entry_2 **dest_de)
++		      struct ext4_dir_entry_2 **dest_de,
++		      int dlen)
  {
--	unsigned count, indirect, level, i;
-+	unsigned count, indirect, level, i, limit;
- 	struct dx_entry *at, *entries, *p, *q, *m;
- 	struct dx_root_info *info;
- 	struct dx_frame *frame = frame_in;
-@@ -749,10 +749,10 @@ dx_probe(struct ext4_filename *fname, struct inode *dir,
+ 	struct ext4_dir_entry_2 *de;
+-	unsigned short reclen = ext4_dir_rec_len(fname_len(fname), dir);
++	unsigned short reclen = ext4_dirent_rec_len(fname_len(fname) + dlen, dir);
+ 	int nlen, rlen;
+ 	unsigned int offset = 0;
+ 	char *top;
+@@ -1965,7 +1966,7 @@ int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
+ 			return -EFSCORRUPTED;
+ 		if (ext4_match(dir, fname, de))
+ 			return -EEXIST;
+-		nlen = ext4_dir_rec_len(de->name_len, dir);
++		nlen = ext4_dir_entry_len(de, buf_size, dir);
+ 		rlen = ext4_rec_len_from_disk(de->rec_len, buf_size);
+ 		if ((de->inode ? rlen - nlen : rlen) >= reclen)
+ 			break;
+@@ -1989,7 +1990,7 @@ void ext4_insert_dentry(struct inode *dir,
  
- 	entries = (struct dx_entry *)(((char *)info) + info->info_length);
+ 	int nlen, rlen;
  
--	if (dx_get_limit(entries) != dx_root_limit(dir, info->info_length)) {
-+	limit = dx_root_limit(dir, (char *)entries - frame->bh->b_data);
-+	if (dx_get_limit(entries) != limit) {
- 		ext4_warning_inode(dir, "dx entry: limit %u != root limit %u",
--				   dx_get_limit(entries),
--				   dx_root_limit(dir, info->info_length));
-+				   dx_get_limit(entries), limit);
- 		goto fail;
+-	nlen = ext4_dir_rec_len(de->name_len, dir);
++	nlen = ext4_dir_entry_len(de, buf_size, dir);
+ 	rlen = ext4_rec_len_from_disk(de->rec_len, buf_size);
+ 	if (de->inode) {
+ 		struct ext4_dir_entry_2 *de1 =
+@@ -2035,9 +2036,29 @@ static int add_dirent_to_buf(handle_t *handle, struct ext4_filename *fname,
+ 
+ 	if (!de) {
+ 		err = ext4_find_dest_de(dir, bh, bh->b_data,
+-					blocksize - csum_size, fname, &de);
++					blocksize - csum_size, fname, &de, 0);
+ 		if (err)
+ 			return err;
++	} else {
++		/*
++		 * do_split() hands over the last entry of a half.  Its length
++		 * comes from on-disk dirdata, so check that the new entry fits
++		 * before it is written.  do_split() has already packed this
++		 * half and left it to us to dirty, so dirty it on failure too.
++		 */
++		unsigned int nlen = de->inode ?
++			ext4_dir_entry_len(de, blocksize, dir) : 0;
++		unsigned int rlen = ext4_rec_len_from_disk(de->rec_len,
++							   blocksize);
++
++		if (nlen > rlen ||
++		    rlen - nlen < ext4_dirent_rec_len(fname_len(fname), dir)) {
++			EXT4_ERROR_INODE(dir,
++				"no room for new entry in split block %llu",
++				(unsigned long long)bh->b_blocknr);
++			ext4_handle_dirty_dirblock(handle, dir, bh);
++			return -EFSCORRUPTED;
++		}
+ 	}
+ 	BUFFER_TRACE(bh, "get_write_access");
+ 	err = ext4_journal_get_write_access(handle, dir->i_sb, bh,
+@@ -2875,7 +2896,7 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
+ 
+ 	de->inode = cpu_to_le32(inode->i_ino);
+ 	de->name_len = 1;
+-	de->rec_len = ext4_rec_len_to_disk(ext4_dir_rec_len(de->name_len, NULL),
++	de->rec_len = ext4_rec_len_to_disk(ext4_dirent_rec_len(de->name_len, NULL),
+ 					   blocksize);
+ 	memcpy(de->name, ".", 2);
+ 	ext4_set_de_type(inode->i_sb, de, S_IFDIR);
+@@ -2887,7 +2908,7 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
+ 	ext4_set_de_type(inode->i_sb, de, S_IFDIR);
+ 	if (inline_buf) {
+ 		de->rec_len = ext4_rec_len_to_disk(
+-					ext4_dir_rec_len(de->name_len, NULL),
++					ext4_dirent_rec_len(de->name_len, NULL),
+ 					blocksize);
+ 		de = ext4_next_entry(de, blocksize);
+ 		header_size = (char *)de - bh->b_data;
+@@ -2896,7 +2917,7 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
+ 			blocksize - csum_size);
+ 	} else {
+ 		de->rec_len = ext4_rec_len_to_disk(blocksize -
+-					(csum_size + ext4_dir_rec_len(1, NULL)),
++					(csum_size + ext4_dirent_rec_len(1, NULL)),
+ 					blocksize);
  	}
  
-@@ -2224,10 +2224,10 @@ static int make_indexed_dir(handle_t *handle, struct ext4_filename *fname,
- 		dx_info->hash_version =
- 				EXT4_SB(dir->i_sb)->s_def_hash_version;
+@@ -3021,8 +3042,8 @@ bool ext4_empty_dir(struct inode *inode)
+ 	}
  
--	entries = (void *)dx_info + sizeof(*dx_info);
-+	entries = (void *)dx_info + dx_info->info_length;
- 	dx_set_block(entries, 1);
- 	dx_set_count(entries, 1);
--	dx_set_limit(entries, dx_root_limit(dir, sizeof(*dx_info)));
-+	dx_set_limit(entries, dx_root_limit(dir, (char *)entries - (char *)dot_de));
- 
- 	/* Initialize as for dx_probe */
- 	fname->hinfo.hash_version = dx_info->hash_version;
+ 	sb = inode->i_sb;
+-	if (inode->i_size < ext4_dir_rec_len(1, NULL) +
+-					ext4_dir_rec_len(2, NULL)) {
++	if (inode->i_size < ext4_dirent_rec_len(1, NULL) +
++					ext4_dirent_rec_len(2, NULL)) {
+ 		EXT4_ERROR_INODE(inode, "invalid size");
+ 		return false;
+ 	}
 diff --git a/fs/ext4/namei.h b/fs/ext4/namei.h
-index e66c5d1c2aae..569409c52f58 100644
+index 569409c52f58..946a5f705f4d 100644
 --- a/fs/ext4/namei.h
 +++ b/fs/ext4/namei.h
-@@ -145,15 +145,22 @@ static inline void dx_set_limit(struct dx_entry *entries, unsigned int value)
- 	((struct dx_countlimit *)entries)->limit = cpu_to_le16(value);
- }
- 
--static inline unsigned int dx_root_limit(struct inode *dir, unsigned int infosize)
-+/*
-+ * Number of dx_entry slots in an htree root block whose dx_entry array starts
-+ * @entries_offset bytes into the block.  The offset depends on the length of
-+ * '.' and '..', which can carry dirdata; for a root without dirdata it is
-+ * offsetof(struct dx_root, entries).
-+ */
-+static inline unsigned int dx_root_limit(struct inode *dir,
-+					 unsigned int entries_offset)
+@@ -167,7 +167,7 @@ static inline unsigned int __dx_node_limit(struct inode *dir,
+ 					   const struct inode *hash_dir)
  {
--	unsigned int entry_space = dir->i_sb->s_blocksize -
--			ext4_dir_rec_len(1, NULL) -
--			ext4_dir_rec_len(2, NULL) - infosize;
-+	unsigned int used = entries_offset;
+ 	unsigned int entry_space = dir->i_sb->s_blocksize -
+-			ext4_dir_rec_len(0, hash_dir);
++			ext4_dirent_rec_len(0, hash_dir);
  
  	if (ext4_has_feature_metadata_csum(dir->i_sb))
--		entry_space -= sizeof(struct dx_tail);
--	return entry_space / sizeof(struct dx_entry);
-+		used += sizeof(struct dx_tail);
-+	if (used >= dir->i_sb->s_blocksize)
-+		return 0;
-+	return (dir->i_sb->s_blocksize - used) / sizeof(struct dx_entry);
- }
- 
- static inline unsigned int __dx_node_limit(struct inode *dir,
+ 		entry_space -= sizeof(struct dx_tail);
 -- 
 2.52.0
 
