@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323839;
-	b=A1ZvxwSenQkVvKrHbnjnL272IuSRH/xxQTfOQQuDNA0uMQdvZy7fFItIwFNmShhjjXpF
-	 gP40GhTUqb1tDQg/Q9NWpmL4CzbTdXVk2G62+OHI/N7sctW+4bAAOKTibx0mXzKcbG3rW
-	 vkdvaZN2vDbgQ3Qg8ywx4bL0lFBt5SZjJ3xshAA4ttdbAUortzmqA+VlFjhMaWNdyc5KR
-	 sDVY8F2XPzpVkoxqSUFyurAMu/XnY+5I/9ru/6VYYm+g5OIhJhbpJKncWKvgRt5Z1DiQp
-	 mGXCQTwzF4L/JuwU2NzzpZEQi+GNZIE4p9vY+Xjxrhp7mTEW4qFkP6NVzTY+5SfzqiA==
+	t=1796323841;
+	b=Cm5wdAKfzb58Ef2+nxx5P2teg99mD4vPidgzbpsemNs7EH/DSU2LH974EEpq5OYv0U2o
+	 EogkEUBN1+/H6Hji1rRNSBSCamjnY1xNxJxERZ5A4tay7ySaUcz0TVFc9PQ1NbrTmCArA
+	 1KiRf2aw/iI7v25E8mcdlP2OgQPv/hj2Cr3d/A1nObOKFYA4NRvnVhmEwqyPTLLGbF/GS
+	 MpNX/RVNXRjj8jCwYlc1xS+HheLqRaO+PVBkI0AEXLIXtXK8UoEXmv41TrBZhOMaI/qKB
+	 xqWMp+JC2c1lp7EkO+ywiIwDxL6OnTWNdJlJJ3rFgWLOb04ZLm0V3DqqqRTdPUgrkQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323841;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LeW331JgDKAZKsAncYSy4r7ijueL8clEafLV8r4AEOE=;
-	b=yNtd9E2FdSwm6SzjiUK1283+fgsQ1ExqVKbig1f+BW4pnsMsdntkJz44mOiHmmoaO+Im
-	 4Gyb2CGsJZmNvgG5kitQv2kJ3cKwlGFWziiZ5lBSPjm7uStokE+0dBSctDsu6bxtVqGl9
-	 sDCjzHoQcHA03js06JYN9Q4hnHk2ATQaxAOGjEsfyc5F8JYUGoNiTvix/I1ZuxqvghEfe
-	 XryhT68bkCYlp2QuLA4x+Y2ukb2uOK2401CQBzvjyibboo+kz/jiO2qinxNLdqVXC48a/
-	 tCWGfsU1IdcA+vzeMT3El1IWjooS5dZPirKIhYiSWE40Wltrt1Cu8urGuRBflkLI2Wg==
+	bh=TOHwUiaj37m+njLET8EgjxeO/nbeb2GpflYe+rpP/ss=;
+	b=lQVf9O+GNWBX7VblHcU1vbvAgfvb4/Y4MPY0uE4taOdBpPzNHKDWShd1nreCyEBTYY8w
+	 FRuASQMi3kmZ0xqMKv805GDA/IEyPuRS9cRKZA6MYXPWR4qXCmXU56fO3hOiKyx3fJdwz
+	 TTLF1QQyUfdeuWtMl9X5Uqi/ipQJlhi6P5L0vyoCegvkvn3vocVriZjzqB0QtU4hn9StL
+	 oAoi9aS4UFOoKJ6UPGNh5TmREvT0X0q/+YqvQmN9QvCS8C/Ooqn0lHS0mtKoYF8kCucRD
+	 t7UQLppbBxxXZnCa0OZ5GjdBIMDyd3IksZB/OLJduu6Hve+N73QTJK5iSZrqGThcqug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXt3uVmE;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqqnkjWt;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17C8606A32D
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D17C8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C26E606A332
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 18:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C26E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXt3uVmE
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso166824f8f.2
-        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqqnkjWt
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso124573f8f.3
+        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 10:50:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323837; x=1796928637; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796323839; x=1796928639; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LeW331JgDKAZKsAncYSy4r7ijueL8clEafLV8r4AEOE=;
-        b=rXt3uVmEmkLZlSIMTBKzQSgnwbxVGo9KQMMrNiXm5x0jARAgcaQ/1d1aJdm4lD2qY7
-         fKCZlYUU8TOLfvpGBQcUgFTABzJ1NmdIVAKu5wwf2U2me4N0itofr7X3rlifayJYCBjV
-         fna0ngTPGPnT+/Obw9vznbRkWJbvGCTZiAX493wJ/ntay8i1pIpTg3cV78oCqA0Ii9Y0
-         zQmG5WrdJVl0b4v7hwYNfOcl/GSXETvdvfVUjYmvutCtbka3yMDaMFapQvBuUJag0jj5
-         7xYgnC7yK274ONtYucZFR5T2nY6LsFHOl0KzNymCNdyUoq/8n+lDaMuIcnoNDV95WlMt
-         FH2Q==
+        bh=TOHwUiaj37m+njLET8EgjxeO/nbeb2GpflYe+rpP/ss=;
+        b=HqqnkjWtUvE2mMb6TgYzrZmnrC0ncOw6E89KVbZ86bb6GRM6VoK3DR1n8Axi0jhYCu
+         BJdE2MnkjBeubjMYBT2qjx40iIQco79Yvj2WDKpOOXmiXA90dULy2qSrjPWHpKa+khjq
+         XxgHGzD+9GFdhLglTOvlnDguRURjfqbicuo5oB2IFJKvolGEAkGQ/DgxQc16Z+iuEe7w
+         J3tqcUHZHTPBOW16/IUf20HEJUiPFWQXqdXUxSD2d0+PSEvhAjqQftJCsPRaLbSJNdGo
+         kBZTXXu3fzwEsRYgjUZ9iwAJgpq01d2+jn8d9mUKnJgidPNpxyepi82maM7/QrGjFoEm
+         CVEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323837; x=1796928637;
+        d=1e100.net; s=20260707; t=1796323839; x=1796928639;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LeW331JgDKAZKsAncYSy4r7ijueL8clEafLV8r4AEOE=;
-        b=OmV/eTsEB04C0fVj2UgvM9Pkm8DRMgSxz4bEbLdc6GckPrM/Ww5H9rRgn2VeEXmZfb
-         BUL8ZfzNqtyaDhpV5QVhstYEA3W46nvIa/n3LCJMYD+LXOsXefwkLGNejFnBUoh7AJ5H
-         1rNn84xyiwScbx1bggqlDxR11mJa8KlTV8CM8bjxa/iYKFZAkVlt2zHLIglPwGcwE7ov
-         df14/1xhidNRJeZ+39E1CE3kQ4GWGFgC8Ojdb+8MJ7tWzEmTc7bUIVK+OWupR/ktH0Jd
-         GkFkTz0Xha73czLaIvpjXTvCbp9MCyqwXot0AZOTZOl7LExWAuMWzqwqOg6min8kuDyG
-         TOTQ==
-X-Gm-Message-State: APuU4Z+wqg6rkMIrpRtuRfYUSn4GxxnVpVmyyFAOrZ8yJKWqlQWrrUcg
-	lGr9zwGQPnXYoL4li8bAnGGIVtE8zoatMwN8UhioRl8mn8DG6alDcDhj5HNIpXc/zZA=
-X-Gm-Gg: AZFdTZf4PnUjhn9C6S5RsgAo+316AOr3zH7KGJQYA6qf6VC5eQ2QuRoq5JNGz0Ivq2c
-	EuLgTPtSaP/gcB200rdehr+h1MlkcLVQ//pm+rDIl6C8DO1JL3ObrHnOhOFI/+VFbQaXM57ZOIH
-	rjWbt2JplqoHRYarwlBZShUEPZ9SL3ghYaVib8jbcB18kbxU2ZIjjMrCunnPOMP9L4EJidCgfkJ
-	Ux08AA67QSt3jP6dm9nu4W3a35HOTtjlcHZrYU1OhUf4H0t7Avz169+TfY18g/e6YuUkiGKP+0V
-	bOcZo8GK7G92Aki+nozqdpCEbt5gCRqfpJTUPoLFl69bb/mvT/CR2+iRATV4FIrZ90uZp7dwrTw
-	we/CgAPjAG2cnxOsONqjxgx+W6X4JfExvQ+lsQFNL7AkrxjCrxNswZiyjDLl8WtnYcal8QI8Ui5
-	ONdJdV1sZuibphmSREjSrFmuhrFUFSTEi5xbzSJSQ8MPmP2VkzvTMr84CNrZP9x1ebLMevqM5nx
-	siGJl+aPUmCxdF50k1fbxp27IUOE2YXf6KOnuUqRJHK4sNyWraF3mtV/Gvw2x9kIDSMF6mGu6r7
-	DsEVZv+40xcz7iKTzL3jibbMz1uxSZUFyU0dfNYPvmJf8G3w4mkOj2UEcSE=
-X-Received: by 2002:a05:600c:3b8c:b0:4b7:6c16:7b43 with SMTP id 5b1f17b1804b1-4bb8881d019mr870821805e9.10.1796323837071;
-        Thu, 03 Dec 2026 10:50:37 -0800 (PST)
+        bh=TOHwUiaj37m+njLET8EgjxeO/nbeb2GpflYe+rpP/ss=;
+        b=bNyisXGXgLTFSDFtlLQA6o42dow4dsLDFQlyxjCdi7fZ3se/OSV7koy1JKHEk0sZAS
+         T7+yrRdQnhJLNOq7X88fy+uFq4Z9fqIxwxvwC7vA6SWQgDqSPn5v4v4H1X2bPNC88M9j
+         DOnUKrsTfKdma84JJ8wZ3JUb83+FLdox+y56137YfFpnFfXe4fCiO464y07DOdCT4kdZ
+         rqK1U0xVDzRGAljQ2U6EY3eh82XzhhtxSZQ4odI4tq3UoTIghXCPZst3tRemWus0wDCQ
+         4qh0uiL5Q0f7KZ1pnmZowC+F4LUM/kFTKR8YGVbimLKp9plYPoKe01JGE7LP1haIq4ON
+         SJlA==
+X-Gm-Message-State: APuU4Z9TBeOiQ4/pTueiQKKutalSrh29fTiHgRIppurPQoAeNrC9XXVV
+	F0HLHid/WD/hxr+HAV7arB8PrNUHyzgZ9Pm5X/kOSsQ4+ahJFifJHxCZSeyvv4eRQSE=
+X-Gm-Gg: AZFdTZeNTSDQyeftJeXPiX3fQuXd/rmmOSmhauwqtN//FfO2IGTsKKojqHVzMA2Lf7O
+	QbkbtBME863Qgfg4ZKSmLnLEJkr5QEZhhQmE3+5GLDDqnUxUth3hM5Zfc88UAI2KX93L4iooRXu
+	Yxe33m6qfgPoT6E2fEaMHe520839cU4gCOEinoCHVqQTZG+Xy5hQIxI2cukAF1gFXqK5A+/mlOQ
+	I/KgUpJpl92nw7WkkTGy1L0uGehcKqL49PkzR9HSHMunKyCc3JHWY7/+RnzOKNkxmkt/Vdjvyq1
+	fhcRyU0jhOHXxbszkDdhEyUKZd4OcZbHDBcW+Ik8Lv9b2ybkeXvpkTGj9Cen0GwWp0+FccbvNHf
+	0wYYTt0Xd7qR0hPVapvgrKJtI3FjKDJYRhedBuOKvx4AQX+CCv10oh/jwG3nalEVahnCFsnWL+t
+	8kenBuGDhR/K4VtGEc+46KdVdZ/rnfLyewSI67wFpsKebTNAvHgN8kZ1k8kB6N513Hr4DXm0KTk
+	dQXyT+QuR2sJgY7XxVuKVPAz9dHLX4UE5UhA6SltO3d/t0qZezLImzl8Cy/91CIqm0sVrtcbhol
+	A4AZPXO/kpns1Vwo/GoFEaW0IpadgN9DepXUPALbc4Vm3FkH4YExdSBLAy8=
+X-Received: by 2002:a5d:5e87:0:b0:4a5:33ad:8724 with SMTP id ffacd0b85a97d-4aba57ea144mr81426296f8f.0.1796323838632;
+        Thu, 03 Dec 2026 10:50:38 -0800 (PST)
 Received: from Cluster2.powerhub ([2a0a:ef40:979:8501:225:90ff:fefc:9ffe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm753124f8f.41.2026.12.03.10.50.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:50:36 -0800 (PST)
+        Thu, 03 Dec 2026 10:50:37 -0800 (PST)
 From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 X-Google-Original-From: Artem Blagodarenko <ablagodarenko@thelustrecollective.com>
 To: linux-ext4@vger.kernel.org
@@ -85,9 +85,9 @@ Cc: tytso@mit.edu,
 	adilger.kernel@dilger.ca,
 	ablagodarenko@thelustrecollective.com,
 	Artem Blagodarenko <artem.blagodarenko@gmail.com>
-Subject: [PATCH v15 12/13] ext4: Add EXT4_IOC_SET_LUFID ioctl for setting LUFID on directory entries
-Date: Thu,  3 Dec 2026 18:49:34 +0000
-Message-ID: <20261203184938.422849-13-ablagodarenko@thelustrecollective.com>
+Subject: [PATCH v15 13/13] ext4: add KUnit tests for dirdata
+Date: Thu,  3 Dec 2026 18:49:35 +0000
+Message-ID: <20261203184938.422849-14-ablagodarenko@thelustrecollective.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
 References: <20261203184938.422849-1-ablagodarenko@thelustrecollective.com>
@@ -102,826 +102,869 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
+Add an ext4_dirdata_test suite next to ext4_namei_test in
+fs/ext4/namei-test.c.  It uses the same mock superblock, inodes and
+directory blocks, and covers:
 
-Add a new ioctl command that allows setting LUFID (Locally Unique File ID)
-data on existing directory entries. This includes:
+ - record lengths: ext4_dirent_get_data_len(), ext4_dir_entry_len(),
+   ext4_dirent_data_corrupt() for records that run past rec_len or
+   have length 0, and get_dtype() with the dirdata flags set;
+ - __ext4_check_dir_entry() on entries whose rec_len does not cover
+   their records;
+ - dx_get_dx_info() with dirdata on '.' and '..', malformed '..'
+   records, and dx_root_limit() for the resulting offsets;
+ - adding entries with and without a LUFID, and without the feature;
+ - converting a directory whose '..' carries a LUFID into an htree and
+   splitting leaves whose entries all carry LUFIDs, then finding every
+   entry and its LUFID again and reading the directory back;
+ - rename within and across directories and RENAME_EXCHANGE, which
+   keep each LUFID with its inode;
+ - ext4_dirdata_set_lufid(), behind EXT4_IOC_SET_LUFID;
+ - the casefold+fscrypt hash from a CFHASH record, from the fixed
+   place used before dirdata, and from entries too short to hold it;
+ - the two htree index node limits accepted for casefolded and
+   encrypted directories.
 
-- ext4_ioctl_set_lufid(): ioctl handler that validates parameters and
-  calls the underlying implementation
-- ext4_dirdata_set_lufid(): Core function that performs the operation by:
-  * Looking up the target directory entry
-  * Retrieving the associated inode
-  * Deleting the old entry and re-creating it with LUFID data attached
+dx_get_dx_info() gets a test wrapper, and ext4_dirdata_get(),
+ext4_dirent_hash_get() and ext4_dirdata_set_lufid() are exported to
+the test module.
 
-The LUFID payload is limited to 48 bytes (three FIDs), so that a
-directory block split always has room for the new entry, even with
-1k blocks, a 255-byte name and a CFHASH record.
+Run with:
 
-The entry is re-created under the name it is stored with, which in a
-casefolded directory may differ in case from the name passed in; in an
-encrypted directory that name is decrypted first, so the key is needed.
-Both names are set up before the old entry is deleted, so a failed
-re-add can put the old entry back without allocating memory.  The
-directory is locked for the whole operation, its quota is initialized
-before the transaction starts, and DIRSYNC is honoured.
-
-This implementation requires the dirdata feature to be enabled on the
-filesystem.
+  ./tools/testing/kunit/kunit.py run --kunitconfig=fs/ext4
 
 Signed-off-by: Artem Blagodarenko <artem.blagodarenko@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
 ---
- fs/ext4/ext4.h            |  36 +++-
- fs/ext4/inline.c          |   4 +-
- fs/ext4/ioctl.c           |  87 +++++++++
- fs/ext4/namei.c           | 393 +++++++++++++++++++++++++++++++++-----
- include/uapi/linux/ext4.h |  14 ++
- 5 files changed, 480 insertions(+), 54 deletions(-)
+ fs/ext4/namei-test.c | 754 ++++++++++++++++++++++++++++++++++++++++++-
+ fs/ext4/namei.c      |   9 +
+ fs/ext4/namei.h      |   1 +
+ 3 files changed, 763 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 0083606e99d0..1eaf22b4b1f0 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2640,6 +2640,14 @@ struct ext4_dirent_fid {
+diff --git a/fs/ext4/namei-test.c b/fs/ext4/namei-test.c
+index b45f5ad3b7af..ba1bb52d2442 100644
+--- a/fs/ext4/namei-test.c
++++ b/fs/ext4/namei-test.c
+@@ -2315,6 +2315,737 @@ static void test_namei_casefold_lookup_and_strict(struct kunit *test)
+ }
+ #endif /* CONFIG_UNICODE */
+ 
++/*
++ * Dirdata tests.
++ *
++ * With the dirdata feature the high four bits of file_type flag records
++ * stored after the name and its NUL byte: a LUFID (a 128-bit file
++ * identifier, used by Lustre), a reserved INO64 record and CFHASH, the
++ * casefold+fscrypt hash.  Each record starts with its own length byte.
++ */
++
++#define TEST_LUFID_LEN	(sizeof(struct ext4_dirent_data_header) + \
++			 sizeof(struct ext4_fid))
++#define TEST_CFHASH_LEN	sizeof(struct ext4_dirent_hash)
++
++static void dirdata_enable(struct namei_test_ctx *ctx)
++{
++	ctx->es.s_feature_incompat |=
++		cpu_to_le32(EXT4_FEATURE_INCOMPAT_DIRDATA);
++}
++
++static void dirdata_fill_fid(u8 *rec, u8 seed)
++{
++	int i;
++
++	rec[0] = TEST_LUFID_LEN;
++	for (i = 0; i < sizeof(struct ext4_fid); i++)
++		rec[1 + i] = seed + i;
++}
++
++/*
++ * Write a directory entry at @buf: @name, its NUL byte, then a LUFID
++ * record made from @fid_seed (if @lufid) and a CFHASH record (if
++ * @cfhash).  Returns the number of bytes used, before rounding.
++ */
++static unsigned int dirdata_make_de(char *buf, u32 ino, const char *name,
++				    u8 ft, bool lufid, u8 fid_seed,
++				    bool cfhash, u32 hash, u32 minor_hash,
++				    unsigned int rec_len)
++{
++	struct ext4_dir_entry_2 *de = (struct ext4_dir_entry_2 *)buf;
++	unsigned int len = strlen(name);
++	unsigned int off = EXT4_BASE_DIR_LEN + len + 1;
++
++	memset(buf, 0, rec_len);
++	de->inode = cpu_to_le32(ino);
++	de->rec_len = ext4_rec_len_to_disk(rec_len, TEST_BLK_SIZE);
++	de->name_len = len;
++	de->file_type = ft;
++	memcpy(de->name, name, len);
++	if (lufid) {
++		dirdata_fill_fid((u8 *)buf + off, fid_seed);
++		de->file_type |= EXT4_DIRENT_LUFID;
++		off += TEST_LUFID_LEN;
++	}
++	if (cfhash) {
++		struct ext4_dirent_hash *dh = (void *)(buf + off);
++
++		dh->dh_header.ddh_length = TEST_CFHASH_LEN;
++		dh->dh_hash = cpu_to_le32(hash);
++		dh->dh_minor_hash = cpu_to_le32(minor_hash);
++		de->file_type |= EXT4_DIRENT_CFHASH;
++		off += TEST_CFHASH_LEN;
++	}
++	return (lufid || cfhash) ? off : EXT4_BASE_DIR_LEN + len;
++}
++
++/* Return true if @de carries the LUFID made from @seed */
++static bool dirdata_has_fid(struct inode *dir, struct ext4_dir_entry_2 *de,
++			    u8 seed)
++{
++	u8 want[TEST_LUFID_LEN];
++	union {
++		struct ext4_dirent_fid fid;
++		u8 raw[TEST_LUFID_LEN + EXT4_LUFID_MAX_DATA_LEN];
++	} got = {};
++
++	if (!(ext4_dirdata_get(de, dir, TEST_BLK_SIZE, &got.fid, NULL) &
++	      EXT4_DIRENT_LUFID))
++		return false;
++	dirdata_fill_fid(want, seed);
++	return !memcmp(got.raw, want, TEST_LUFID_LEN);
++}
++
++static struct ext4_dentry_param *dirdata_make_edp(struct kunit *test, u8 seed)
++{
++	struct ext4_dentry_param *edp;
++
++	edp = kunit_kzalloc(test, sizeof(*edp) + TEST_LUFID_LEN, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, edp);
++	edp->edp_magic = EXT4_LUFID_MAGIC;
++	dirdata_fill_fid(edp->edp_dfid, seed);
++	return edp;
++}
++
++/* Find @name in @dir; the caller releases the returned buffer */
++static struct buffer_head *dirdata_find(struct kunit *test, struct inode *dir,
++					const char *name,
++					struct ext4_dir_entry_2 **de)
++{
++	struct qstr q = QSTR_INIT(name, strlen(name));
++	struct buffer_head *bh;
++
++	*de = NULL;
++	bh = ext4_find_entry_test(dir, &q, de, NULL);
++	KUNIT_ASSERT_FALSE_MSG(test, IS_ERR_OR_NULL(bh), "missing %s", name);
++	KUNIT_ASSERT_NOT_NULL(test, *de);
++	return bh;
++}
++
++/*
++ * Rewrite '..' of a freshly initialized directory block so that it carries
++ * a LUFID, as Lustre does.  '..' keeps the rest of the block.
++ */
++static void dirdata_set_dotdot_fid(struct kunit *test, struct inode *dir,
++				   struct buffer_head *bh, u8 seed)
++{
++	struct ext4_dir_entry_2 *dot = (struct ext4_dir_entry_2 *)bh->b_data;
++	struct ext4_dir_entry_2 *dotdot;
++	unsigned int rlen;
++	char *rec;
++
++	dotdot = ext4_next_entry(dot, TEST_BLK_SIZE);
++	KUNIT_ASSERT_EQ(test, dotdot->name_len, 2);
++	rlen = ext4_rec_len_from_disk(dotdot->rec_len, TEST_BLK_SIZE);
++	KUNIT_ASSERT_GE(test, rlen, 64U);
++	rec = (char *)dotdot + EXT4_BASE_DIR_LEN + 2;
++	rec[0] = 0;
++	dirdata_fill_fid((u8 *)rec + 1, seed);
++	dotdot->file_type |= EXT4_DIRENT_LUFID;
++	KUNIT_ASSERT_EQ(test, ext4_handle_dirty_dirblock(NULL, dir, bh), 0);
++}
++
++/*
++ * Dirdata 1: record lengths (ext4_dirent_get_data_len, ext4_dir_entry_len),
++ * records that do not fit (ext4_dirent_data_corrupt) and the file type
++ * reported to readdir (get_dtype).
++ */
++static void test_dirdata_record_lengths(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct ext4_dir_entry_2 *de;
++	struct buffer_head *bh;
++	char *buf;
++
++	buf = kunit_kzalloc(test, TEST_BLK_SIZE, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, buf);
++	de = (struct ext4_dir_entry_2 *)buf;
++	dirdata_enable(ctx);
++
++	/* No dirdata: 8 + 3 rounded up */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			false, 0, false, 0, 0, 64);
++	KUNIT_EXPECT_EQ(test, ext4_dirent_get_data_len(de, 64), 0);
++	KUNIT_EXPECT_EQ(test, ext4_dir_entry_len(de, TEST_BLK_SIZE, NULL), 12U);
++	KUNIT_EXPECT_FALSE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 64));
++
++	/* LUFID: the NUL byte and the 17-byte record */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, false, 0, 0, 64);
++	KUNIT_EXPECT_EQ(test, ext4_dirent_get_data_len(de, 64),
++			(int)(1 + TEST_LUFID_LEN));
++	KUNIT_EXPECT_EQ(test, ext4_dir_entry_len(de, TEST_BLK_SIZE, NULL),
++			round_up(EXT4_BASE_DIR_LEN + 3 + 1 + TEST_LUFID_LEN,
++				 4));
++	KUNIT_EXPECT_FALSE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 64));
++
++	/* LUFID and CFHASH: the NUL byte is counted once */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, true, 0x1234, 0x5678, 64);
++	KUNIT_EXPECT_EQ(test, ext4_dirent_get_data_len(de, 64),
++			(int)(1 + TEST_LUFID_LEN + TEST_CFHASH_LEN));
++	KUNIT_EXPECT_EQ(test, ext4_dir_entry_len(de, TEST_BLK_SIZE, NULL), 40U);
++
++	/* The flags do not change the type readdir reports */
++	KUNIT_EXPECT_EQ(test, get_dtype(&ctx->sb, de->file_type),
++			(unsigned char)DT_REG);
++
++	/* A LUFID record that runs past rec_len is corruption */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, false, 0, 0, 24);
++	KUNIT_EXPECT_EQ(test, ext4_dirent_get_data_len(de, 24), 0);
++	KUNIT_EXPECT_TRUE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 24));
++
++	/* So is a record of length 0 */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, false, 0, 0, 64);
++	buf[EXT4_BASE_DIR_LEN + 3 + 1] = 0;
++	KUNIT_EXPECT_TRUE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 64));
++
++	/* Without the feature the flags are not interpreted */
++	ctx->es.s_feature_incompat &=
++		~cpu_to_le32(EXT4_FEATURE_INCOMPAT_DIRDATA);
++	KUNIT_EXPECT_FALSE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 64));
++	dirdata_enable(ctx);
++
++	/* The checksum tail is never parsed for dirdata */
++	bh = map_and_get_dir_bh(ctx, dir, 0);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	ext4_initialize_dirent_tail(bh, TEST_BLK_SIZE);
++	de = (struct ext4_dir_entry_2 *)EXT4_DIRENT_TAIL(bh->b_data,
++							 TEST_BLK_SIZE);
++	KUNIT_EXPECT_TRUE(test, ext4_dir_entry_is_tail(de));
++	KUNIT_EXPECT_EQ(test, ext4_dirent_get_data_len(de, 12), 0);
++	KUNIT_EXPECT_FALSE(test, ext4_dirent_data_corrupt(&ctx->sb, de, 12));
++}
++
++/*
++ * Dirdata 2: __ext4_check_dir_entry() accepts an entry with well-formed
++ * records and rejects one whose record overruns it or whose rec_len does
++ * not cover its records.
++ */
++static void test_dirdata_check_dir_entry(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct ext4_dir_entry_2 *de;
++	struct buffer_head *bh;
++
++	bh = map_and_get_dir_bh(ctx, dir, 0);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	de = (struct ext4_dir_entry_2 *)bh->b_data;
++	dirdata_enable(ctx);
++
++	dirdata_make_de(bh->b_data, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, true, 1, 2, TEST_BLK_SIZE);
++	KUNIT_EXPECT_EQ(test, ext4_check_dir_entry(dir, NULL, de, bh,
++						   bh->b_data, TEST_BLK_SIZE,
++						   0), 0);
++
++	/* rec_len 28: the LUFID record ends at byte 29 */
++	dirdata_make_de(bh->b_data, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, false, 0, 0, TEST_BLK_SIZE);
++	de->rec_len = ext4_rec_len_to_disk(28, TEST_BLK_SIZE);
++	KUNIT_EXPECT_NE(test, ext4_check_dir_entry(dir, NULL, de, bh,
++						   bh->b_data, TEST_BLK_SIZE,
++						   0), 0);
++
++	/* rec_len 32 holds the LUFID but not a CFHASH after it */
++	dirdata_make_de(bh->b_data, TEST_FILE1_INO, "abc", EXT4_FT_REG_FILE,
++			true, 1, true, 1, 2, TEST_BLK_SIZE);
++	de->rec_len = ext4_rec_len_to_disk(32, TEST_BLK_SIZE);
++	KUNIT_EXPECT_NE(test, ext4_check_dir_entry(dir, NULL, de, bh,
++						   bh->b_data, TEST_BLK_SIZE,
++						   0), 0);
++}
++
++/*
++ * Dirdata 3: dx_get_dx_info() finds dx_root_info after '.' and '..' of any
++ * length, rejects a root whose '..' records are malformed, and
++ * dx_root_limit() sizes the dx_entry array from where it starts.
++ */
++static void test_dirdata_dx_root_info(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct dx_root_info *info;
++	struct buffer_head *bh;
++	unsigned int dotdot_len;
++	char *b;
++
++	bh = map_and_get_dir_bh(ctx, dir, 0);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	b = bh->b_data;
++	dirdata_enable(ctx);
++
++	/* Plain root: dx_root_info at the offset struct dx_root gives it */
++	dirdata_make_de(b, dir->i_ino, ".", EXT4_FT_DIR, false, 0, false,
++			0, 0, 12);
++	dirdata_make_de(b + 12, TEST_ROOT_INO, "..", EXT4_FT_DIR, false, 0,
++			false, 0, 0, TEST_BLK_SIZE - 12);
++	info = dx_get_dx_info_test(dir, b);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(info));
++	KUNIT_EXPECT_EQ(test, (char *)info - b,
++			(long)offsetof(struct dx_root, info));
++	KUNIT_EXPECT_EQ(test, dx_root_limit(dir,
++					    offsetof(struct dx_root, entries)),
++			124U);
++
++	/* '..' with a LUFID moves dx_root_info by the record */
++	dotdot_len = round_up(EXT4_BASE_DIR_LEN + 2 + 1 + TEST_LUFID_LEN, 4);
++	dirdata_make_de(b + 12, TEST_ROOT_INO, "..", EXT4_FT_DIR, true, 7,
++			false, 0, 0, TEST_BLK_SIZE - 12);
++	info = dx_get_dx_info_test(dir, b);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(info));
++	KUNIT_EXPECT_EQ(test, (char *)info - b, (long)(12 + dotdot_len));
++	KUNIT_EXPECT_EQ(test, dx_root_limit(dir, 12 + dotdot_len +
++					    sizeof(struct dx_root_info)),
++			(TEST_BLK_SIZE - 12 - dotdot_len -
++			 (unsigned int)sizeof(struct dx_root_info)) /
++			(unsigned int)sizeof(struct dx_entry));
++
++	/* '.' with a LUFID too: '..' is found through the rec_len of '.' */
++	dirdata_make_de(b, dir->i_ino, ".", EXT4_FT_DIR, true, 3, false, 0, 0,
++			28);
++	dirdata_make_de(b + 28, TEST_ROOT_INO, "..", EXT4_FT_DIR, true, 7,
++			false, 0, 0, TEST_BLK_SIZE - 28);
++	info = dx_get_dx_info_test(dir, b);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(info));
++	KUNIT_EXPECT_EQ(test, (char *)info - b, (long)(28 + dotdot_len));
++
++	/* A zero-length record in '..' is corruption, not "no dirdata" */
++	b[28 + EXT4_BASE_DIR_LEN + 2 + 1] = 0;
++	KUNIT_EXPECT_TRUE(test, IS_ERR(dx_get_dx_info_test(dir, b)));
++
++	/* So is a rec_len of '.' that leaves no room for '..' */
++	dirdata_make_de(b, dir->i_ino, ".", EXT4_FT_DIR, false, 0, false,
++			0, 0, TEST_BLK_SIZE - 8);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(dx_get_dx_info_test(dir, b)));
++}
++
++/*
++ * Dirdata 4: entries added with a LUFID carry it, entries added without
++ * one do not, and without the feature the LUFID is ignored.
++ */
++static void test_dirdata_add_entry_lufid(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct inode *file2 = get_mock_inode(ctx, TEST_FILE2_INO);
++	struct dentry *dentries, *parent, *child;
++	struct ext4_dir_entry_2 *de;
++	struct buffer_head *bh;
++
++	dentries = kunit_kcalloc(test, 2, sizeof(*dentries), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dentries);
++	parent = &dentries[0];
++	child = &dentries[1];
++	ctx->es.s_feature_ro_compat |=
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
++	dirdata_enable(ctx);
++
++	KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir), 0);
++	init_mock_dentry(parent, NULL, "dir", dir, &ctx->sb);
++
++	init_mock_dentry(child, parent, "with_fid", file1, &ctx->sb);
++	child->d_fsdata = dirdata_make_edp(test, 0x40);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, child, file1), 0);
++
++	init_mock_dentry(child, parent, "no_fid", file2, &ctx->sb);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, child, file2), 0);
++
++	bh = dirdata_find(test, dir, "with_fid", &de);
++	KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
++	KUNIT_EXPECT_EQ(test, de->file_type & ~EXT4_FT_MASK,
++			EXT4_DIRENT_LUFID);
++	KUNIT_EXPECT_EQ(test, de->file_type & EXT4_FT_MASK, EXT4_FT_REG_FILE);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir, de, 0x40));
++	KUNIT_EXPECT_EQ(test, ext4_dir_entry_len(de, TEST_BLK_SIZE, dir),
++			round_up(EXT4_BASE_DIR_LEN + 8 + 1 + TEST_LUFID_LEN,
++				 4));
++	brelse(bh);
++
++	bh = dirdata_find(test, dir, "no_fid", &de);
++	KUNIT_EXPECT_EQ(test, de->file_type, EXT4_FT_REG_FILE);
++	KUNIT_EXPECT_FALSE(test, dirdata_has_fid(dir, de, 0x40));
++	brelse(bh);
++
++	KUNIT_EXPECT_EQ(test, ext4_dirblock_csum_verify(dir,
++				map_and_get_dir_bh(ctx, dir, 0)), 1);
++
++	/* Without the feature the LUFID passed in is not stored */
++	ctx->es.s_feature_incompat &=
++		~cpu_to_le32(EXT4_FEATURE_INCOMPAT_DIRDATA);
++	init_mock_dentry(child, parent, "ignored_fid", file1, &ctx->sb);
++	child->d_fsdata = dirdata_make_edp(test, 0x50);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, child, file1), 0);
++	bh = dirdata_find(test, dir, "ignored_fid", &de);
++	KUNIT_EXPECT_EQ(test, de->file_type, EXT4_FT_REG_FILE);
++	brelse(bh);
++}
++
++/*
++ * Dirdata 5: a one-block directory whose '..' carries a LUFID becomes an
++ * htree (make_indexed_dir): '..' keeps its LUFID, dx_root_info follows it,
++ * the root limit accounts for it, and every entry, each with its own
++ * LUFID, survives the leaf splits and is found again.
++ */
++static void test_dirdata_htree_with_lufids(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct dentry *dentries, *parent, *child;
++	struct ext4_dir_entry_2 *de, *dotdot;
++	struct dir_private_info *dir_info;
++	struct dx_root_info *info;
++	struct dx_entry *entries;
++	struct buffer_head *bh;
++	struct file *dir_file;
++	unsigned int dotdot_len, info_off;
++	__u32 curr_hash = 0, next_hash = 0;
++	int i, total = 0;
++
++	dentries = kunit_kcalloc(test, 2, sizeof(*dentries), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dentries);
++	parent = &dentries[0];
++	child = &dentries[1];
++	dir_file = kunit_kzalloc(test, sizeof(*dir_file), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dir_file);
++	ctx->es.s_feature_ro_compat |=
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
++	dirdata_enable(ctx);
++
++	KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir), 0);
++	bh = map_and_get_dir_bh(ctx, dir, 0);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	dirdata_set_dotdot_fid(test, dir, bh, 0x20);
++	init_mock_dentry(parent, NULL, "dir", dir, &ctx->sb);
++
++	/* 40 bytes per entry: ~24 fit in a block, so the leaves split */
++	for (i = 0; i < 60; i++) {
++		char name[16];
++
++		snprintf(name, sizeof(name), "file_%05d", i);
++		init_mock_dentry(child, parent, name, file1, &ctx->sb);
++		child->d_fsdata = dirdata_make_edp(test, i);
++		KUNIT_ASSERT_EQ_MSG(test,
++				    ext4_add_entry_test(NULL, child, file1), 0,
++				    "failed at entry %d", i);
++	}
++	KUNIT_EXPECT_TRUE(test, ext4_test_inode_flag(dir, EXT4_INODE_INDEX));
++	KUNIT_EXPECT_GE(test, dir->i_size, (loff_t)(4 * TEST_BLK_SIZE));
++
++	/* '..' kept its LUFID and now ends where dx_root_info starts */
++	dotdot = ext4_next_entry((struct ext4_dir_entry_2 *)bh->b_data,
++				 TEST_BLK_SIZE);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir, dotdot, 0x20));
++	dotdot_len = round_up(EXT4_BASE_DIR_LEN + 2 + 1 + TEST_LUFID_LEN, 4);
++	KUNIT_EXPECT_EQ(test, ext4_rec_len_from_disk(dotdot->rec_len,
++						     TEST_BLK_SIZE),
++			TEST_BLK_SIZE - 12);
++	info = dx_get_dx_info_test(dir, bh->b_data);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(info));
++	info_off = (char *)info - bh->b_data;
++	KUNIT_EXPECT_EQ(test, info_off, 12 + dotdot_len);
++	KUNIT_EXPECT_EQ(test, info->info_length,
++			(u8)sizeof(struct dx_root_info));
++	entries = (struct dx_entry *)((char *)info + info->info_length);
++	KUNIT_EXPECT_EQ(test, dx_get_limit(entries),
++			dx_root_limit(dir, info_off + info->info_length));
++	KUNIT_EXPECT_EQ(test, dx_get_limit(entries),
++			(TEST_BLK_SIZE - info_off - info->info_length -
++			 (unsigned int)sizeof(struct dx_tail)) /
++			(unsigned int)sizeof(struct dx_entry));
++	KUNIT_EXPECT_GT(test, dx_get_count(entries), 2U);
++
++	/* Every entry is found through the index, with its own LUFID */
++	for (i = 0; i < 60; i++) {
++		char name[16];
++		struct buffer_head *ebh;
++
++		snprintf(name, sizeof(name), "file_%05d", i);
++		ebh = dirdata_find(test, dir, name, &de);
++		KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
++		KUNIT_EXPECT_TRUE_MSG(test, dirdata_has_fid(dir, de, i),
++				      "wrong LUFID on %s", name);
++		brelse(ebh);
++	}
++
++	/* readdir sees 60 files, '.' and '..' */
++	dir_file->f_inode = dir;
++	while (1) {
++		int cnt;
++
++		dir_info = kzalloc_obj(*dir_info);
++		KUNIT_ASSERT_NOT_NULL(test, dir_info);
++		dir_file->private_data = dir_info;
++		cnt = ext4_htree_fill_tree(dir_file, curr_hash, 0, &next_hash);
++		KUNIT_ASSERT_GE(test, cnt, 0);
++		total += cnt;
++		ext4_htree_free_dir_info(dir_info);
++		if (next_hash == ~0U)
++			break;
++		curr_hash = next_hash;
++	}
++	KUNIT_EXPECT_EQ(test, total, 62);
++}
++
++/* The rename tests look the target up through ext4_iget() */
++static struct inode *dirdata_iget_stub(struct super_block *sb,
++				       unsigned long ino,
++				       ext4_iget_flags flags,
++				       const char *function,
++				       unsigned int line)
++{
++	struct kunit *test = kunit_get_current_test();
++	struct namei_test_ctx *ctx = test->priv;
++	struct mock_inode_slot *slot = find_inode_slot_by_ino(ctx, ino);
++
++	ctx->last_iget_ino = ino;
++	if (!slot)
++		return ERR_PTR(-ESTALE);
++	ihold(&slot->ei.vfs_inode);
++	return &slot->ei.vfs_inode;
++}
++
++/*
++ * Dirdata 6: rename keeps the LUFID of the entry it moves, within a
++ * directory and across directories, and RENAME_EXCHANGE swaps the LUFIDs
++ * together with the inodes.
++ */
++static void test_dirdata_rename_keeps_lufid(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
++	struct inode *dir1 = get_mock_inode(ctx, TEST_DIR_INO);
++	struct inode *dir2 = get_mock_inode(ctx, TEST_DIR2_INO);
++	struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct inode *file2 = get_mock_inode(ctx, TEST_FILE2_INO);
++	struct dentry *dentries, *d1, *d2, *old_dentry, *new_dentry;
++	struct ext4_dir_entry_2 *de;
++	struct buffer_head *bh;
++
++	dentries = kunit_kcalloc(test, 4, sizeof(*dentries), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dentries);
++	d1 = &dentries[0];
++	d2 = &dentries[1];
++	old_dentry = &dentries[2];
++	new_dentry = &dentries[3];
++	ctx->es.s_feature_ro_compat |=
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
++	dirdata_enable(ctx);
++
++	KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir1), 0);
++	KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir2), 0);
++	init_mock_dentry(d1, NULL, "dir1", dir1, &ctx->sb);
++	init_mock_dentry(d2, NULL, "dir2", dir2, &ctx->sb);
++
++	init_mock_dentry(old_dentry, d1, "f1", file1, &ctx->sb);
++	old_dentry->d_fsdata = dirdata_make_edp(test, 0x11);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, old_dentry, file1), 0);
++	old_dentry->d_fsdata = NULL;
++
++	/* Within the directory */
++	init_mock_dentry(new_dentry, d1, "f1_renamed", NULL, &ctx->sb);
++	KUNIT_ASSERT_EQ(test,
++		ext4_dir_inode_operations.rename(&nop_mnt_idmap, dir1,
++			old_dentry, dir1, new_dentry, 0), 0);
++	bh = dirdata_find(test, dir1, "f1_renamed", &de);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir1, de, 0x11));
++	brelse(bh);
++
++	/* Across directories */
++	init_mock_dentry(old_dentry, d1, "f1_renamed", file1, &ctx->sb);
++	init_mock_dentry(new_dentry, d2, "f1_moved", NULL, &ctx->sb);
++	KUNIT_ASSERT_EQ(test,
++		ext4_dir_inode_operations.rename(&nop_mnt_idmap, dir1,
++			old_dentry, dir2, new_dentry, 0), 0);
++	bh = dirdata_find(test, dir2, "f1_moved", &de);
++	KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir2, de, 0x11));
++	brelse(bh);
++
++	/* RENAME_EXCHANGE: each LUFID follows its inode */
++	init_mock_dentry(old_dentry, d1, "f2", file2, &ctx->sb);
++	old_dentry->d_fsdata = dirdata_make_edp(test, 0x22);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, old_dentry, file2), 0);
++	old_dentry->d_fsdata = NULL;
++	init_mock_dentry(new_dentry, d2, "f1_moved", file1, &ctx->sb);
++	KUNIT_ASSERT_EQ(test,
++		ext4_dir_inode_operations.rename(&nop_mnt_idmap, dir1,
++			old_dentry, dir2, new_dentry, RENAME_EXCHANGE), 0);
++	bh = dirdata_find(test, dir1, "f2", &de);
++	KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir1, de, 0x11));
++	brelse(bh);
++	bh = dirdata_find(test, dir2, "f1_moved", &de);
++	KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE2_INO);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir2, de, 0x22));
++	brelse(bh);
++}
++
++/*
++ * Dirdata 7: ext4_dirdata_set_lufid(), behind EXT4_IOC_SET_LUFID, adds a
++ * LUFID to an existing entry and replaces it, and refuses a missing name
++ * and a filesystem without the feature.
++ */
++static void test_dirdata_set_lufid(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *root_dir = get_mock_inode(ctx, TEST_ROOT_INO);
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct dentry *dentries, *parent, *child;
++	struct ext4_dir_entry_2 *de;
++	struct buffer_head *bh;
++
++	kunit_activate_static_stub(test, __ext4_iget, dirdata_iget_stub);
++	dentries = kunit_kcalloc(test, 2, sizeof(*dentries), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dentries);
++	parent = &dentries[0];
++	child = &dentries[1];
++	ctx->es.s_feature_ro_compat |=
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
++	dirdata_enable(ctx);
++
++	KUNIT_ASSERT_EQ(test, ext4_init_new_dir(NULL, root_dir, dir), 0);
++	init_mock_dentry(parent, NULL, "dir", dir, &ctx->sb);
++	init_mock_dentry(child, parent, "target", file1, &ctx->sb);
++	KUNIT_ASSERT_EQ(test, ext4_add_entry_test(NULL, child, file1), 0);
++
++	KUNIT_EXPECT_EQ(test,
++		ext4_dirdata_set_lufid(&nop_mnt_idmap, dir, "target", 6,
++				       dirdata_make_edp(test, 0x30)), 0);
++	bh = dirdata_find(test, dir, "target", &de);
++	KUNIT_EXPECT_EQ(test, le32_to_cpu(de->inode), TEST_FILE1_INO);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir, de, 0x30));
++	brelse(bh);
++
++	KUNIT_EXPECT_EQ(test,
++		ext4_dirdata_set_lufid(&nop_mnt_idmap, dir, "target", 6,
++				       dirdata_make_edp(test, 0x60)), 0);
++	bh = dirdata_find(test, dir, "target", &de);
++	KUNIT_EXPECT_TRUE(test, dirdata_has_fid(dir, de, 0x60));
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, ext4_dirblock_csum_verify(dir,
++				map_and_get_dir_bh(ctx, dir, 0)), 1);
++
++	KUNIT_EXPECT_EQ(test,
++		ext4_dirdata_set_lufid(&nop_mnt_idmap, dir, "missing", 7,
++				       dirdata_make_edp(test, 0x30)), -ENOENT);
++
++	ctx->es.s_feature_incompat &=
++		~cpu_to_le32(EXT4_FEATURE_INCOMPAT_DIRDATA);
++	KUNIT_EXPECT_EQ(test,
++		ext4_dirdata_set_lufid(&nop_mnt_idmap, dir, "target", 6,
++				       dirdata_make_edp(test, 0x30)),
++		-EOPNOTSUPP);
++}
++
++/*
++ * Dirdata 8: in a casefolded and encrypted directory the hash is read from
++ * the CFHASH record, wherever it is, or from its fixed place after the name
++ * of an entry written before dirdata; an entry too short for the hash, such
++ * as '.', or with other records at that place, yields none.
++ */
++static void test_dirdata_hash_get(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct dx_hash_info hinfo;
++	struct ext4_dir_entry_2 *de;
++	char *buf;
++
++	buf = kunit_kzalloc(test, TEST_BLK_SIZE, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, buf);
++	de = (struct ext4_dir_entry_2 *)buf;
++	dir->i_flags |= S_CASEFOLD | S_ENCRYPTED;
++	KUNIT_ASSERT_TRUE(test, ext4_hash_in_dirent(dir));
++	dirdata_enable(ctx);
++
++	/* CFHASH record */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abcd", EXT4_FT_REG_FILE,
++			false, 0, true, 0xaaaa0000, 0x0000bbbb, 64);
++	memset(&hinfo, 0, sizeof(hinfo));
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_dirent_hash_get(de, dir, TEST_BLK_SIZE, &hinfo));
++	KUNIT_EXPECT_EQ(test, hinfo.hash, 0xaaaa0000U);
++	KUNIT_EXPECT_EQ(test, hinfo.minor_hash, 0x0000bbbbU);
++
++	/* CFHASH after a LUFID */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abcd", EXT4_FT_REG_FILE,
++			true, 9, true, 0xcccc0000, 0x0000dddd, 64);
++	memset(&hinfo, 0, sizeof(hinfo));
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_dirent_hash_get(de, dir, TEST_BLK_SIZE, &hinfo));
++	KUNIT_EXPECT_EQ(test, hinfo.hash, 0xcccc0000U);
++	KUNIT_EXPECT_EQ(test, hinfo.minor_hash, 0x0000ddddU);
++
++	/* A LUFID without CFHASH: the LUFID sits where the hash would be */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abcd", EXT4_FT_REG_FILE,
++			true, 9, false, 0, 0, 64);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_dirent_hash_get(de, dir, TEST_BLK_SIZE, &hinfo));
++
++	/* An entry written before dirdata: hash at its fixed offset */
++	dirdata_make_de(buf, TEST_FILE1_INO, "abcd", EXT4_FT_REG_FILE,
++			false, 0, false, 0, 0, 20);
++	EXT4_DIRENT_HASHES(de)->hash = cpu_to_le32(0x12340000);
++	EXT4_DIRENT_HASHES(de)->minor_hash = cpu_to_le32(0x00005678);
++	memset(&hinfo, 0, sizeof(hinfo));
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_dirent_hash_get(de, dir, TEST_BLK_SIZE, &hinfo));
++	KUNIT_EXPECT_EQ(test, hinfo.hash, 0x12340000U);
++	KUNIT_EXPECT_EQ(test, hinfo.minor_hash, 0x00005678U);
++
++	/* '.' is 12 bytes long and has no room for a hash */
++	dirdata_make_de(buf, dir->i_ino, ".", EXT4_FT_DIR, false, 0, false,
++			0, 0, 12);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_dirent_hash_get(de, dir, TEST_BLK_SIZE, &hinfo));
++
++	dir->i_flags &= ~(S_CASEFOLD | S_ENCRYPTED);
++}
++
++/*
++ * Dirdata 9: an htree index node of a casefolded and encrypted directory
++ * may have the limit that the kernel computes or the one that e2fsck
++ * computes, which reserves room for the hash in the fake dirent.
++ */
++static void test_dirdata_dx_node_limit(struct kunit *test)
++{
++	struct namei_test_ctx *ctx = test->priv;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	unsigned int limit = dx_node_limit(dir);
++
++	/* Plain directory: one valid limit */
++	KUNIT_EXPECT_EQ(test, limit, 127U);
++	KUNIT_EXPECT_TRUE(test, dx_node_limit_ok(dir, limit));
++	KUNIT_EXPECT_FALSE(test, dx_node_limit_ok(dir, limit - 1));
++
++	dir->i_flags |= S_CASEFOLD | S_ENCRYPTED;
++	KUNIT_EXPECT_EQ(test, dx_node_limit(dir), limit);
++	KUNIT_EXPECT_TRUE(test, dx_node_limit_ok(dir, limit));
++	KUNIT_EXPECT_TRUE(test, dx_node_limit_ok(dir, limit - 1));
++	KUNIT_EXPECT_FALSE(test, dx_node_limit_ok(dir, limit - 2));
++	KUNIT_EXPECT_FALSE(test, dx_node_limit_ok(dir, limit + 1));
++
++	/* With metadata_csum the dx_tail comes off both */
++	ctx->es.s_feature_ro_compat |=
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_METADATA_CSUM);
++	limit = dx_node_limit(dir);
++	KUNIT_EXPECT_EQ(test, limit, 126U);
++	KUNIT_EXPECT_TRUE(test, dx_node_limit_ok(dir, limit - 1));
++	KUNIT_EXPECT_FALSE(test, dx_node_limit_ok(dir, limit - 2));
++	dir->i_flags &= ~(S_CASEFOLD | S_ENCRYPTED);
++}
++
+ static struct kunit_case namei_test_cases[] = {
+ 	KUNIT_CASE(test_namei_dirent_tail_and_csum),
+ 	KUNIT_CASE(test_namei_dx_helpers_and_csum),
+@@ -2344,6 +3075,27 @@ static struct kunit_suite namei_test_suite = {
+ 	.test_cases = namei_test_cases,
  };
  
- #define EXT4_LUFID_MAGIC    0xAD200907UL
-+
-+/*
-+ * Largest LUFID payload accepted from EXT4_IOC_SET_LUFID.  do_split() needs
-+ * every entry to fit in the free part of either half of a split block; with
-+ * a 255-byte name, the NUL byte, a CFHASH record and 1k blocks that limits a
-+ * LUFID record to about 57 bytes.  Three FIDs leave some headroom.
-+ */
-+#define EXT4_LUFID_MAX_DATA_LEN	(3 * sizeof(struct ext4_fid))
- struct ext4_dentry_param {
- 	__u32	edp_magic;	/* EXT4_LUFID_MAGIC */
- 	__u8	edp_dfid[];	/* struct ext4_dirent_fid payload */
-@@ -2695,6 +2703,11 @@ static inline unsigned int ext4_dirent_rec_len(unsigned int name_len,
- {
- 	unsigned int rec_len = (name_len + 8 + EXT4_DIR_ROUND);
- 
-+	/*
-+	 * Reserve the casefold+fscrypt hash at its fixed position after the
-+	 * name.  Callers whose length already includes the hash as a CFHASH
-+	 * dirdata record pass a NULL @dir (see ext4_dir_entry_len()).
-+	 */
- 	if (dir && ext4_hash_in_dirent(dir))
- 		rec_len += sizeof(struct ext4_dir_entry_hash);
- 	return (rec_len & ~EXT4_DIR_ROUND);
-@@ -3112,17 +3125,17 @@ extern int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
- 			     struct ext4_filename *fname,
- 			     struct ext4_dir_entry_2 **dest_de,
- 			     int dlen);
--void ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
--			     struct ext4_dir_entry_2 *de,
--			     int buf_size,
--			     struct ext4_filename *fname,
--			     void *data);
--static inline void ext4_insert_dentry(struct inode *dir, struct inode *inode,
--				      struct ext4_dir_entry_2 *de,
--				      int buf_size,
--				      struct ext4_filename *fname)
-+int ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
-+			    struct ext4_dir_entry_2 *de,
-+			    int buf_size,
-+			    struct ext4_filename *fname,
-+			    void *data);
-+static inline int ext4_insert_dentry(struct inode *dir, struct inode *inode,
-+				     struct ext4_dir_entry_2 *de,
-+				     int buf_size,
-+				     struct ext4_filename *fname)
- {
--	ext4_insert_dentry_data(dir, inode, de, buf_size, fname, NULL);
-+	return ext4_insert_dentry_data(dir, inode, de, buf_size, fname, NULL);
- }
- static inline void ext4_update_dx_flag(struct inode *inode)
- {
-@@ -3527,6 +3540,9 @@ static inline int ext4_init_new_dir(handle_t *handle, struct inode *dir,
- }
- extern int ext4_dirblock_csum_verify(struct inode *inode,
- 				     struct buffer_head *bh);
-+extern int ext4_dirdata_set_lufid(const struct mnt_idmap *idmap, struct inode *dir,
-+			   const char *filename, int namelen,
-+			   struct ext4_dentry_param *edp);
- extern int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
- 				__u32 start_minor_hash, __u32 *next_hash);
- extern int ext4_search_dir(struct buffer_head *bh,
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index 13309768528d..5028c81ffdf6 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -1015,7 +1015,9 @@ static int ext4_add_dirent_to_inline(handle_t *handle,
- 					    EXT4_JTR_NONE);
- 	if (err)
- 		return err;
--	ext4_insert_dentry_data(dir, inode, de, inline_size, fname, dfid);
-+	err = ext4_insert_dentry_data(dir, inode, de, inline_size, fname, dfid);
-+	if (err)
-+		return err;
- 
- 	ext4_show_inline_dir(dir, iloc->bh, inline_start, inline_size);
- 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712..a6baba5968f4 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1563,6 +1563,90 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
- 	return ret;
- }
- 
-+/*
-+ * ext4_ioctl_set_lufid() - Set LUFID on a directory entry
-+ * @filp:	file pointer (parent directory)
-+ * @arg:	pointer to ext4_set_lufid structure with filename and LUFID data
-+ *
-+ * This ioctl allows setting LUFID data on an existing
-+ * directory entry. It is called on the parent directory with a filename and
-+ * LUFID data.
-+ */
-+static long ext4_ioctl_set_lufid(struct file *filp, unsigned long arg)
-+{
-+	struct inode *dir = file_inode(filp);
-+	const struct mnt_idmap *idmap = file_mnt_idmap(filp);
-+	struct ext4_set_lufid lufid_args;
-+	struct {
-+		__u32 edp_magic;
-+		struct ext4_dirent_data_header df_header;
-+		char df_fid[EXT4_LUFID_MAX_DATA_LEN];
-+	} edp;
-+	int err;
-+
-+	/* Check if parent is a directory */
-+	if (!S_ISDIR(dir->i_mode))
-+		return -ENOTDIR;
-+
-+	/* This ioctl mutates directory entries; merely having the directory
-+	 * open (which only ever requires read access) is not enough.
-+	 * MAY_EXEC is required for entry lookup; MAY_WRITE for modification. */
-+	err = inode_permission(idmap, dir, MAY_WRITE | MAY_EXEC);
-+	if (err)
-+		return err;
-+
-+	/* Copy arguments from user space */
-+	if (copy_from_user(&lufid_args, (struct ext4_set_lufid __user *)arg,
-+			   sizeof(lufid_args)))
-+		return -EFAULT;
-+
-+	/* Validate parameters.  esl_name_len is NUL-excluded length (1-255). */
-+	if (lufid_args.esl_name_len == 0 || lufid_args.esl_name_len > EXT4_NAME_LEN)
-+		return -EINVAL;
-+
-+	/*
-+	 * The payload is capped so that a directory block split always has
-+	 * room for the new entry, see EXT4_LUFID_MAX_DATA_LEN
-+	 */
-+	if (lufid_args.esl_data_len == 0 ||
-+	    lufid_args.esl_data_len > EXT4_LUFID_MAX_DATA_LEN)
-+		return -EINVAL;
-+
-+	/* Ensure filename is NUL-terminated at exactly esl_name_len */
-+	if (lufid_args.esl_name[lufid_args.esl_name_len] != '\0')
-+		return -EINVAL;
-+
-+	/* '.' and '..' are not ordinary entries -- they must stay the first
-+	 * two entries in the directory's first block, so they can't go
-+	 * through the general delete+re-add path this ioctl uses */
-+	if (!strcmp(lufid_args.esl_name, ".") || !strcmp(lufid_args.esl_name, ".."))
-+		return -EINVAL;
-+
-+	/* Prepare the dentry param struct with LUFID data. ddh_length is
-+	 * documented (see struct ext4_dirent_data_header) as the length of
-+	 * the header plus the whole data blob -- include the header here so
-+	 * every dirdata reader/writer that takes ddh_length at face value
-+	 * (e.g. ext4_dirdata_set()'s memcpy) copies the full LUFID payload
-+	 * instead of silently dropping its last byte. */
-+	edp.edp_magic = EXT4_LUFID_MAGIC;
-+	edp.df_header.ddh_length = lufid_args.esl_data_len +
-+				    sizeof(edp.df_header);
-+	memcpy(edp.df_fid, lufid_args.esl_data, lufid_args.esl_data_len);
-+
-+	/* Want write access */
-+	err = mnt_want_write_file(filp);
-+	if (err)
-+		return err;
-+
-+	/* Call the helper function to do the actual work */
-+	err = ext4_dirdata_set_lufid(idmap, dir, lufid_args.esl_name,
-+				    lufid_args.esl_name_len,
-+				    (struct ext4_dentry_param *)&edp);
-+
-+	mnt_drop_write_file(filp);
-+	return err;
-+}
-+
- static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- {
- 	struct inode *inode = file_inode(filp);
-@@ -1949,6 +2033,8 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 					      (void __user *)arg);
- 	case EXT4_IOC_SET_TUNE_SB_PARAM:
- 		return ext4_ioctl_set_tune_sb(filp, (void __user *)arg);
-+	case EXT4_IOC_SET_LUFID:
-+		return ext4_ioctl_set_lufid(filp, arg);
- 	default:
- 		return -ENOTTY;
- 	}
-@@ -2029,6 +2115,7 @@ long ext4_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	case FS_IOC_SETFSLABEL:
- 	case EXT4_IOC_GETFSUUID:
- 	case EXT4_IOC_SETFSUUID:
-+	case EXT4_IOC_SET_LUFID:
- 		break;
- 	default:
- 		return -ENOIOCTLCMD;
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index ae58ce5120e1..f9250407cedb 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1372,9 +1372,9 @@ bool ext4_dirent_hash_get(struct ext4_dir_entry_2 *de, struct inode *dir,
-  * directories requires an e2fsck migration pass before tune2fs sets the
-  * EXT4_FEATURE_INCOMPAT_DIRDATA superblock flag.
-  */
--static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
--			     struct ext4_dirent_fid *dfid,
--			     struct ext4_filename *fname)
-+static int ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
-+			    struct ext4_dirent_fid *dfid,
-+			    struct ext4_filename *fname)
- {
- 	struct dx_hash_info *hinfo = &fname->hinfo;
- 	unsigned int data_offset = de->name_len + 1;
-@@ -1395,7 +1395,7 @@ static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
- 
- 		if (EXT4_BASE_DIR_LEN + data_offset + dlen > rec_len) {
- 			EXT4_ERROR_INODE(dir, "Can not insert FID");
--			return;
-+			return -EIO;
- 		}
- 
- 		memcpy((char *)de + EXT4_BASE_DIR_LEN + data_offset, dfid, dlen);
-@@ -1411,7 +1411,7 @@ static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
- 
- 			if (EXT4_BASE_DIR_LEN + data_offset + sizeof(*dh) > rec_len) {
- 				EXT4_ERROR_INODE(dir, "Can not insert dhash dirdata");
--				return;
-+				return -EIO;
- 			}
- 
- 			dh->dh_header.ddh_length = sizeof(*dh);
-@@ -1419,11 +1419,18 @@ static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
- 			dh->dh_minor_hash = cpu_to_le32(hinfo->minor_hash);
- 			de->file_type |= EXT4_DIRENT_CFHASH;
- 		} else {
--			/* Compatibility: store hash inline after filename */
--			if (EXT4_BASE_DIR_LEN + data_offset +
--			    sizeof(struct ext4_dir_entry_hash) > rec_len) {
-+			/* Compatibility: store hash inline after filename.
-+			 * EXT4_DIRENT_HASHES places the hash at the
-+			 * 4-byte-aligned offset (8 + name_len + 3) & ~3, which
-+			 * may be less than EXT4_BASE_DIR_LEN + data_offset when
-+			 * name_len is a multiple of 4 (gap byte counted twice).
-+			 * Use the same aligned offset for the bounds check. */
-+			unsigned int hash_off =
-+				(EXT4_BASE_DIR_LEN + de->name_len + 3) & ~3;
-+
-+			if (hash_off + sizeof(struct ext4_dir_entry_hash) > rec_len) {
- 				EXT4_ERROR_INODE(dir, "Can not insert dhash");
--				return;
-+				return -EIO;
- 			}
- 
- 			EXT4_DIRENT_HASHES(de)->hash = cpu_to_le32(hinfo->hash);
-@@ -1431,6 +1438,7 @@ static void ext4_dirdata_set(struct ext4_dir_entry_2 *de, struct inode *dir,
- 						cpu_to_le32(hinfo->minor_hash);
- 		}
- 	}
-+	return 0;
- }
- 
- /*
-@@ -2243,9 +2251,9 @@ int ext4_find_dest_de(struct inode *dir, struct buffer_head *bh,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_find_dest_de);
- 
--void ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
--			     struct ext4_dir_entry_2 *de, int buf_size,
--			     struct ext4_filename *fname, void *data)
-+int ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
-+			    struct ext4_dir_entry_2 *de, int buf_size,
-+			    struct ext4_filename *fname, void *data)
- {
- 	int nlen, rlen;
- 
-@@ -2263,7 +2271,7 @@ void ext4_insert_dentry_data(struct inode *dir, struct inode *inode,
- 	ext4_set_de_type(inode->i_sb, de, inode->i_mode);
- 	de->name_len = fname_len(fname);
- 	memcpy(de->name, fname_name(fname), fname_len(fname));
--	ext4_dirdata_set(de, dir, data, fname);
-+	return ext4_dirdata_set(de, dir, data, fname);
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_insert_dentry_data);
- 
-@@ -2328,7 +2336,11 @@ static int add_dirent_to_buf(handle_t *handle, struct ext4_filename *fname,
- 	}
- 
- 	/* By now the buffer is marked for journaling */
--	ext4_insert_dentry_data(dir, inode, de, blocksize, fname, dfid);
-+	err = ext4_insert_dentry_data(dir, inode, de, blocksize, fname, dfid);
-+	if (err) {
-+		ext4_std_error(dir->i_sb, err);
-+		return err;
-+	}
- 
- 	/*
- 	 * XXX shouldn't update any times until successful
-@@ -2568,15 +2580,17 @@ static int make_indexed_dir(handle_t *handle, struct ext4_filename *fname,
-  * may not sleep between calling this and putting something into
-  * the entry, as someone else might have used it while you slept.
-  */
--static int __ext4_add_entry(handle_t *handle, struct inode *dir,
--			  const struct qstr *d_name,
--			  struct inode *inode,
--			  struct ext4_dentry_param *edp)
-+/*
-+ * ext4_add_fname() - add an entry for a name that is already set up
-+ *
-+ * @fname->dfid is the LUFID record to store with the entry, or NULL.
-+ */
-+static int ext4_add_fname(handle_t *handle, struct inode *dir,
-+			  struct ext4_filename *fname, struct inode *inode)
- {
- 	struct buffer_head *bh = NULL;
- 	struct ext4_dir_entry_2 *de;
- 	struct super_block *sb;
--	struct ext4_filename fname;
- 	int	retval;
- 	int	dx_fallback=0;
- 	unsigned blocksize;
-@@ -2589,22 +2603,11 @@ static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 	sb = dir->i_sb;
- 	blocksize = sb->s_blocksize;
- 
--	if (!generic_ci_validate_strict_name(dir, d_name))
--		return -EINVAL;
--
--	retval = ext4_fname_setup_filename(dir, d_name, 0, &fname);
--	if (retval)
--		return retval;
--
--	/* Resolve the LUFID payload once here and store it in fname so every
--	 * add_dirent_to_buf() call in this add operation uses the same value
--	 * without touching the shared EXT4_I(inode)->i_dirdata field. */
--	fname.dfid = ext4_dentry_get_fid(sb, edp);
--	if (fname.dfid)
-+	if (fname->dfid)
- 		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_DIRDATA, handle);
- 
- 	if (ext4_has_inline_data(dir)) {
--		retval = ext4_try_add_inline_entry(handle, &fname, dir, inode);
-+		retval = ext4_try_add_inline_entry(handle, fname, dir, inode);
- 		if (retval < 0)
- 			goto out;
- 		if (retval == 1) {
-@@ -2614,7 +2617,7 @@ static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 	}
- 
- 	if (is_dx(dir)) {
--		retval = ext4_dx_add_entry(handle, &fname, dir, inode);
-+		retval = ext4_dx_add_entry(handle, fname, dir, inode);
- 		if (!retval || (retval != ERR_BAD_DX_DIR))
- 			goto out;
- 		/* Can we just ignore htree data? */
-@@ -2643,14 +2646,14 @@ static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 			bh = NULL;
- 			goto out;
- 		}
--		retval = add_dirent_to_buf(handle, &fname, dir, inode,
-+		retval = add_dirent_to_buf(handle, fname, dir, inode,
- 					   NULL, bh);
- 		if (retval != -ENOSPC)
- 			goto out;
- 
- 		if (blocks == 1 && !dx_fallback &&
- 		    ext4_has_feature_dir_index(sb)) {
--			retval = make_indexed_dir(handle, &fname, dir,
-+			retval = make_indexed_dir(handle, fname, dir,
- 						  inode, bh);
- 			bh = NULL; /* make_indexed_dir releases bh */
- 			goto out;
-@@ -2671,15 +2674,39 @@ static int __ext4_add_entry(handle_t *handle, struct inode *dir,
- 	if (csum_size)
- 		ext4_initialize_dirent_tail(bh, blocksize);
- 
--	retval = add_dirent_to_buf(handle, &fname, dir, inode, de, bh);
-+	retval = add_dirent_to_buf(handle, fname, dir, inode, de, bh);
- out:
--	ext4_fname_free_filename(&fname);
- 	brelse(bh);
- 	if (retval == 0)
- 		ext4_set_inode_state(inode, EXT4_STATE_NEWENTRY);
- 	return retval;
- }
- 
-+static int __ext4_add_entry(handle_t *handle, struct inode *dir,
-+			  const struct qstr *d_name,
-+			  struct inode *inode,
-+			  struct ext4_dentry_param *edp)
-+{
-+	struct ext4_filename fname;
-+	int retval;
-+
-+	if (!generic_ci_validate_strict_name(dir, d_name))
-+		return -EINVAL;
-+
-+	retval = ext4_fname_setup_filename(dir, d_name, 0, &fname);
-+	if (retval)
-+		return retval;
-+
-+	/* Resolve the LUFID payload once here and store it in fname so every
-+	 * add_dirent_to_buf() call in this add operation uses the same value
-+	 * without touching the shared EXT4_I(inode)->i_dirdata field.
-+	 */
-+	fname.dfid = ext4_dentry_get_fid(dir->i_sb, edp);
-+	retval = ext4_add_fname(handle, dir, &fname, inode);
-+	ext4_fname_free_filename(&fname);
-+	return retval;
-+}
-+
- static int ext4_add_entry(handle_t *handle, struct dentry *dentry,
- 			  struct inode *inode)
- {
-@@ -3158,14 +3185,15 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
- 	struct ext4_dir_entry_2 *de = (struct ext4_dir_entry_2 *) bh->b_data;
- 	size_t			blocksize = bh->b_size;
- 	int			csum_size = 0, header_size;
-+	unsigned int		dot_rec_len;
- 
- 	if (ext4_has_feature_metadata_csum(inode->i_sb))
- 		csum_size = sizeof(struct ext4_dir_entry_tail);
- 
- 	de->inode = cpu_to_le32(inode->i_ino);
- 	de->name_len = 1;
--	de->rec_len = ext4_rec_len_to_disk(ext4_dirent_rec_len(de->name_len, NULL),
--					   blocksize);
-+	dot_rec_len = ext4_dirent_rec_len(de->name_len, NULL);
-+	de->rec_len = ext4_rec_len_to_disk(dot_rec_len, blocksize);
- 	memcpy(de->name, ".", 2);
- 	ext4_set_de_type(inode->i_sb, de, S_IFDIR);
- 
-@@ -3185,7 +3213,7 @@ int ext4_init_dirblock(handle_t *handle, struct inode *inode,
- 			blocksize - csum_size);
- 	} else {
- 		de->rec_len = ext4_rec_len_to_disk(blocksize -
--					(csum_size + ext4_dirent_rec_len(1, NULL)),
-+					(csum_size + dot_rec_len),
- 					blocksize);
- 	}
- 
-@@ -3219,6 +3247,12 @@ int ext4_init_new_dir_data(handle_t *handle, struct inode *dir,
- 	dir_block = ext4_append(handle, inode, &block);
- 	if (IS_ERR(dir_block))
- 		return PTR_ERR(dir_block);
-+	/*
-+	 * data1 and data2 are reserved for callers that need to embed
-+	 * dirdata into the '.' and '..' entries of a new directory.
-+	 * That path is not yet implemented here; a caller requiring it
-+	 * must write the dirdata entries after this function returns.
-+	 */
- 	err = ext4_init_dirblock(handle, inode, dir_block, dir->i_ino, NULL, 0);
- out:
- 	brelse(dir_block);
-@@ -4343,14 +4377,13 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	if (!new.bh && old_snap.fid) {
- 		unsigned fid_size = old_snap.fid->df_header.ddh_length;
- 
--		edp = kmalloc(offsetof(struct ext4_dentry_param,
--				       edp_dfid) + fid_size, GFP_NOFS);
-+		edp = kmalloc(sizeof(*edp) + fid_size, GFP_NOFS);
- 		if (!edp) {
- 			retval = -ENOMEM;
- 			goto end_rename;
- 		}
- 		edp->edp_magic = EXT4_LUFID_MAGIC;
--		memcpy(&edp->edp_dfid, old_snap.fid, fid_size);
-+		memcpy(edp->edp_dfid, old_snap.fid, fid_size);
- 	}
- 
- 	if (whiteout) {
-@@ -4685,6 +4718,280 @@ static int ext4_rename2(const struct mnt_idmap *idmap,
- 	return ext4_rename(idmap, old_dir, old_dentry, new_dir, new_dentry, flags);
- }
- 
-+/*
-+ * ext4_dirdata_set_lufid() - Set LUFID data on an existing directory entry
-+ * @dir:        parent directory inode
-+ * @filename:   name of the file in the directory
-+ * @namelen:    length of filename
-+ * @edp:        pointer to initialized dentry param with LUFID data
-+ *
-+ * This function finds an existing directory entry, deletes it, and re-creates it
-+ * with LUFID data attached. Used by the EXT4_IOC_SET_LUFID ioctl.
-+ *
-+ * Returns 0 on success, negative error code on failure.
-+ */
-+int ext4_dirdata_set_lufid(const struct mnt_idmap *idmap, struct inode *dir,
-+			   const char *filename, int namelen,
-+			   struct ext4_dentry_param *edp)
-+{
-+	struct super_block *sb = dir->i_sb;
-+	/* zero-init: safe to free on any path */
-+	struct ext4_filename new_fname = {}, old_fname = {};
-+	struct ext4_dir_entry_2 *de = NULL;
-+	struct buffer_head *bh = NULL;
-+	struct inode *inode = NULL;
-+	handle_t *handle = NULL;
-+	struct ext4_lufid_snap old_snap = {};
-+	struct qstr d_name = QSTR_INIT(filename, namelen);
-+	/* the name as stored on disk, for casefolded directories */
-+	struct fscrypt_str stored = FSTR_INIT(NULL, 0);
-+	struct qstr stored_name;
-+	const struct qstr *add_name = &d_name;
-+	__u32 ino;
-+	int inlined = 0;
-+	int err, err2;
-+
-+	if (!ext4_has_feature_dirdata(sb))
-+		return -EOPNOTSUPP;
-+
-+	if (namelen > EXT4_NAME_LEN)
-+		return -ENAMETOOLONG;
-+	if (namelen != strnlen(filename, namelen + 1))
-+		return -EINVAL;
-+
-+	/* the entry is re-created from its plaintext name */
-+	if (IS_ENCRYPTED(dir)) {
-+		err = fscrypt_prepare_readdir(dir);
-+		if (err)
-+			return err;
-+		if (!fscrypt_has_encryption_key(dir))
-+			return -ENOKEY;
-+	}
-+
-+	err = dquot_initialize(dir);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * The lookup and the change must both be under the directory lock.
-+	 * The entry is deleted and re-added in the same directory, so the
-+	 * target inode itself is not changed and is not locked.
-+	 */
-+	inode_lock_nested(dir, I_MUTEX_PARENT);
-+
-+	/*
-+	 * Look up the entry first to get the inode for the permission
-+	 * checks, without holding a journal handle.
-+	 */
-+	bh = ext4_find_entry(dir, &d_name, &de, NULL);
-+	if (IS_ERR(bh)) {
-+		err = PTR_ERR(bh);
-+		bh = NULL;
-+		goto out_unlock_dir;
-+	}
-+	if (!bh) {
-+		err = -ENOENT;
-+		goto out_unlock_dir;
-+	}
-+	ino = le32_to_cpu(de->inode);
-+	brelse(bh);
-+	bh = NULL;
-+	de = NULL;
-+
-+	/* the same checks as ext4_lookup() */
-+	if (!ext4_valid_inum(sb, ino)) {
-+		EXT4_ERROR_INODE(dir, "bad inode number: %u", ino);
-+		err = -EFSCORRUPTED;
-+		goto out_unlock_dir;
-+	}
-+	if (unlikely(ino == dir->i_ino)) {
-+		EXT4_ERROR_INODE(dir, "'%.*s' linked to parent dir",
-+				 namelen, filename);
-+		err = -EFSCORRUPTED;
-+		goto out_unlock_dir;
-+	}
-+	inode = ext4_iget(sb, ino, EXT4_IGET_NORMAL);
-+	if (IS_ERR(inode)) {
-+		err = PTR_ERR(inode);
-+		inode = NULL;
-+		if (err == -ESTALE) {
-+			EXT4_ERROR_INODE(dir, "deleted inode referenced: %u",
-+					 ino);
-+			err = -EFSCORRUPTED;
-+		}
-+		goto out_unlock_dir;
-+	}
-+	if (IS_ENCRYPTED(dir) &&
-+	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
-+	    !fscrypt_has_permitted_context(dir, inode)) {
-+		ext4_warning(sb, "Inconsistent encryption contexts: %llu/%llu",
-+			     dir->i_ino, inode->i_ino);
-+		err = -EPERM;
-+		goto out_iput;
-+	}
-+
-+	/* Enforce sticky-bit restriction: on a sticky directory only the
-+	 * directory owner, the file owner, or a privileged process may
-+	 * modify entries.  inode_permission(MAY_WRITE) alone does not cover
-+	 * this, so check it explicitly here as may_delete() does. */
-+	if (check_sticky(idmap, dir, inode)) {
-+		err = -EPERM;
-+		goto out_iput;
-+	}
-+
-+	/* The ioctl calls ext4_delete_entry() on the parent directory, which
-+	 * bypasses the VFS may_delete() path.  inode_permission(MAY_WRITE)
-+	 * above blocks IS_IMMUTABLE(dir) but does NOT block IS_APPEND(dir):
-+	 * append-only directories allow new entries but forbid deletion, and
-+	 * that restriction lives only in may_delete(), not in
-+	 * inode_permission().  Enforce it explicitly here. */
-+	if (IS_APPEND(dir)) {
-+		err = -EPERM;
-+		goto out_iput;
-+	}
-+
-+	/* The ioctl deletes and re-creates the directory entry, which
-+	 * effectively modifies the target file's namespace presence.
-+	 * Refuse if the target itself is immutable or append-only. */
-+	if (IS_IMMUTABLE(inode) || IS_APPEND(inode)) {
-+		err = -EPERM;
-+		goto out_iput;
-+	}
-+
-+	handle = ext4_journal_start(dir, EXT4_HT_DIR,
-+				    3 * EXT4_DATA_TRANS_BLOCKS(sb) +
-+				    2 * EXT4_INDEX_EXTRA_TRANS_BLOCKS);
-+	if (IS_ERR(handle)) {
-+		err = PTR_ERR(handle);
-+		handle = NULL;
-+		goto out_iput;
-+	}
-+	if (IS_DIRSYNC(dir))
-+		ext4_handle_sync(handle);
-+
-+	/*
-+	 * Look up the entry again inside the handle and check that it still
-+	 * refers to the same inode (an unlink and create could have run in
-+	 * between).
-+	 */
-+	bh = ext4_find_entry(dir, &d_name, &de, &inlined);
-+	if (IS_ERR(bh)) {
-+		err = PTR_ERR(bh);
-+		bh = NULL;
-+		goto out_journal;
-+	}
-+	if (!bh) {
-+		err = -ENOENT;
-+		goto out_journal;
-+	}
-+	if (le32_to_cpu(de->inode) != ino) {
-+		err = -ENOENT;
-+		goto out_brelse;
-+	}
-+
-+	/*
-+	 * In a casefolded directory the lookup ignores case, so the caller's
-+	 * name may differ from the stored one.  Re-add the stored name, or
-+	 * the entry would be renamed.  In an encrypted directory the stored
-+	 * name is ciphertext, so decrypt it.  Elsewhere the names match.
-+	 */
-+	if (IS_CASEFOLDED(dir)) {
-+		if (IS_ENCRYPTED(dir)) {
-+			struct fscrypt_str disk = FSTR_INIT(de->name,
-+							    de->name_len);
-+
-+			err = fscrypt_fname_alloc_buffer(EXT4_NAME_LEN, &stored);
-+			if (err)
-+				goto out_brelse;
-+			err = fscrypt_fname_disk_to_usr(dir, 0, 0, &disk,
-+							&stored);
-+			if (err)
-+				goto out_brelse;
-+		} else {
-+			stored.name = kmemdup(de->name, de->name_len, GFP_NOFS);
-+			if (!stored.name) {
-+				err = -ENOMEM;
-+				goto out_brelse;
-+			}
-+			stored.len = de->name_len;
-+		}
-+		stored_name = (struct qstr)QSTR_INIT(stored.name, stored.len);
-+		add_name = &stored_name;
-+	}
-+
-+	/* The add checks this too, but only after the entry is gone */
-+	if (!generic_ci_validate_strict_name(dir, add_name)) {
-+		err = -EINVAL;
-+		goto out_brelse;
-+	}
-+
-+	/* Copy the old LUFID so a failed re-add can restore it */
-+	err = ext4_lufid_snapshot(de, sb->s_blocksize, &old_snap);
-+	if (err)
-+		goto out_brelse;
-+
-+	/*
-+	 * Set up both names before the entry is deleted, so neither the
-+	 * re-add nor the rollback has to allocate memory afterwards.
-+	 */
-+	err = ext4_fname_setup_filename(dir, add_name, 0, &new_fname);
-+	if (err)
-+		goto out_brelse;
-+	new_fname.dfid = ext4_dentry_get_fid(sb, edp);
-+	err = ext4_fname_setup_filename(dir, add_name, 0, &old_fname);
-+	if (err)
-+		goto out_brelse;
-+	old_fname.dfid = old_snap.fid;
-+
-+	err = ext4_delete_entry(handle, dir, de, bh);
-+	if (err)
-+		goto out_brelse;
-+
-+	err = ext4_add_fname(handle, dir, &new_fname, inode);
-+	if (err) {
-+		/*
-+		 * Put the old entry back into the space it was deleted from.
-+		 * A new lookup by name could pick another block of the same
-+		 * hash, which may be full.  An inline directory has only the
-+		 * one buffer, and the space is there.
-+		 */
-+		if (inlined)
-+			err2 = ext4_add_fname(handle, dir, &old_fname, inode);
-+		else
-+			err2 = add_dirent_to_buf(handle, &old_fname, dir,
-+						 inode, NULL, bh);
-+		if (err2)
-+			EXT4_ERROR_INODE(dir,
-+				"Failed to set LUFID on '%.*s' (err=%d) and failed to restore the original directory entry (err=%d); inode %llu may be orphaned",
-+				namelen, filename, err, err2,
-+				(unsigned long long)inode->i_ino);
-+		goto out_brelse;
-+	}
-+
-+	inode_set_ctime_current(dir);
-+	inode_inc_iversion(dir);
-+	ext4_mark_inode_dirty(handle, dir);
-+
-+out_brelse:
-+	brelse(bh);
-+out_journal:
-+	ext4_fname_free_filename(&new_fname);
-+	ext4_fname_free_filename(&old_fname);
-+	kfree(stored.name);
-+	ext4_lufid_snap_release(&old_snap);
-+	if (handle) {
-+		err2 = ext4_journal_stop(handle);
-+		if (!err)
-+			err = err2;
-+	}
-+out_iput:
-+	iput(inode);
-+out_unlock_dir:
-+	inode_unlock(dir);
-+
-+	return err;
-+}
-+
- /*
-  * directories can handle most operations...
-  */
-diff --git a/include/uapi/linux/ext4.h b/include/uapi/linux/ext4.h
-index 9c683991c32f..5d5c8c3df2a4 100644
---- a/include/uapi/linux/ext4.h
-+++ b/include/uapi/linux/ext4.h
-@@ -35,6 +35,7 @@
- #define EXT4_IOC_SETFSUUID		_IOW('f', 44, struct fsuuid)
- #define EXT4_IOC_GET_TUNE_SB_PARAM	_IOR('f', 45, struct ext4_tune_sb_params)
- #define EXT4_IOC_SET_TUNE_SB_PARAM	_IOW('f', 46, struct ext4_tune_sb_params)
-+#define EXT4_IOC_SET_LUFID		_IOW('f', 47, struct ext4_set_lufid)
- 
- #define EXT4_IOC_SHUTDOWN _IOR('X', 125, __u32)
- 
-@@ -92,6 +93,19 @@ struct move_extent {
- 	__u64 moved_len;	/* moved block length */
- };
- 
-+/*
-+ * Structure for EXT4_IOC_SET_LUFID
-+ * Sets LUFID on a directory entry
-+ * Called on parent directory with filename and LUFID data as arguments
-+ */
-+struct ext4_set_lufid {
-+	__u8 esl_name_len;	/* length of filename, NOT including NUL terminator
-+				 * (valid range: 1-255, matching EXT4_NAME_LEN) */
-+	char  esl_name[255 + 1]; /* filename (NUL-terminated) */
-+	__u8 esl_data_len;	/* length of LUFID data (1-48) */
-+	char  esl_data[255]; /* LUFID data (raw bytes) */
+-kunit_test_suites(&namei_test_suite);
++static struct kunit_case dirdata_test_cases[] = {
++	KUNIT_CASE(test_dirdata_record_lengths),
++	KUNIT_CASE(test_dirdata_check_dir_entry),
++	KUNIT_CASE(test_dirdata_dx_root_info),
++	KUNIT_CASE(test_dirdata_add_entry_lufid),
++	KUNIT_CASE(test_dirdata_htree_with_lufids),
++	KUNIT_CASE(test_dirdata_rename_keeps_lufid),
++	KUNIT_CASE(test_dirdata_set_lufid),
++	KUNIT_CASE(test_dirdata_hash_get),
++	KUNIT_CASE(test_dirdata_dx_node_limit),
++	{}
 +};
 +
++/* Same fixture as ext4_namei_test */
++static struct kunit_suite dirdata_test_suite = {
++	.name = "ext4_dirdata_test",
++	.init = namei_test_init,
++	.exit = namei_test_exit,
++	.test_cases = dirdata_test_cases,
++};
++
++kunit_test_suites(&namei_test_suite, &dirdata_test_suite);
+ 
+ MODULE_LICENSE("GPL");
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index f9250407cedb..b8a5bd803603 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1323,6 +1323,7 @@ unsigned char ext4_dirdata_get(struct ext4_dir_entry_2 *de, struct inode *dir,
+ 
+ 	return ret;
+ }
++EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_dirdata_get);
+ 
  /*
-  * Flags used by EXT4_IOC_SHUTDOWN
-  */
+  * ext4_dirent_hash_get() - read the hash stored in a casefold+fscrypt entry
+@@ -1355,6 +1356,7 @@ bool ext4_dirent_hash_get(struct ext4_dir_entry_2 *de, struct inode *dir,
+ 	hinfo->minor_hash = EXT4_DIRENT_MINOR_HASH(de);
+ 	return true;
+ }
++EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_dirent_hash_get);
+ 
+ /*
+  * ext4_dirdata_set() - Write dirdata fields into a directory entry.
+@@ -4991,6 +4993,7 @@ int ext4_dirdata_set_lufid(const struct mnt_idmap *idmap, struct inode *dir,
+ 
+ 	return err;
+ }
++EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_dirdata_set_lufid);
+ 
+ /*
+  * directories can handle most operations...
+@@ -5132,6 +5135,12 @@ bool ext4_check_dx_root_test(struct inode *dir, struct dx_root *root)
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_check_dx_root_test);
+ 
++struct dx_root_info *dx_get_dx_info_test(struct inode *dir, void *de_buf)
++{
++	return dx_get_dx_info(dir, de_buf);
++}
++EXPORT_SYMBOL_FOR_EXT4_TEST(dx_get_dx_info_test);
++
+ struct buffer_head *ext4_find_entry_test(struct inode *dir,
+ 					 const struct qstr *d_name,
+ 					 struct ext4_dir_entry_2 **res_dir,
+diff --git a/fs/ext4/namei.h b/fs/ext4/namei.h
+index 946a5f705f4d..3a7560a27720 100644
+--- a/fs/ext4/namei.h
++++ b/fs/ext4/namei.h
+@@ -227,6 +227,7 @@ struct ext4_dir_entry_2 *do_split_test(handle_t *handle, struct inode *dir,
+ 				       struct dx_frame *frame,
+ 				       struct dx_hash_info *hinfo);
+ bool ext4_check_dx_root_test(struct inode *dir, struct dx_root *root);
++struct dx_root_info *dx_get_dx_info_test(struct inode *dir, void *de_buf);
+ struct buffer_head *ext4_find_entry_test(struct inode *dir,
+ 					 const struct qstr *d_name,
+ 					 struct ext4_dir_entry_2 **res_dir,
 -- 
 2.52.0
 
