@@ -1,57 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292073;
-	b=SuN4N/LSqiD3L11lkXdtdc7YVZB5wPdIxBQLxCGKHJuY7mceLq3xb7oEEydHSn1M0OIM
-	 A9NuwL/azgoSj2E3Jmabu3C5Z5Ouhctxpg05k1W6eYm2fk07Jy31AKEQqlLtqp5M112UD
-	 q5aPjL+bgP9tggwa4adN6yrYz21PqOjJya32JD7KiLakt4J1htz2euPDEnDs1eDHEZLeF
-	 kQzcrnYbv+IeOz6LwmYAOIUpqkcVqoOWwv3bjRplizSVX3RfB6rmn1lnFHzYyVbVjP1Ne
-	 AFGL44pMJNBz/VzI0KKHPqRW0XtNVWhZkOBEPJAjUTTX766MMLHwbxNzz6hhISd/IVg==
+	t=1796292397;
+	b=awGTKJMTpPq3LrNM+ZsUtOa1gu31ISY1GQWSBg7qh22shmCA6LrMxgEp3exkbzgLY7l9
+	 Jeudug+3MLFSEtTCiau27caZWSX+ZBVOJ++hPEy0+8FC2B1UffhQ7lw4IED/3xl1G/Ut4
+	 Ik9IZgA9N7OZ7mPTScVjL5Ff9XB8HMlzIYN+iHfGPeeNxKLxgaYCkCWJ/QS/mznmn6WtI
+	 tF43DK89shhsCGKHUm2y3idgC1/SAx3y9PFKBuwoHqskid10XN5pWveqZCE3YkhgT30uc
+	 QixHpH27DI8QTeBeLaNAiq3E1XoEr51hfSL6Z7Wlu5E0cFIwV++7wM1lP3IueumAqtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292073;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3K/x1O/Z4YTvk/POjoqNiV/OW+mmfpaz2r5b4rd7HY0=;
-	b=dfypDKmVCB4w31UI+J3tpLOCaz3C3hIWciUqWoRK23gcnrvbX89DTanLdaGOITbn8hd+
-	 Tv8OWl/HeP6qI18tFOYZ7i/6wU++B8k3XgqKsenFrzPOJvwO7Gb5kmd0wLEALHohodePW
-	 OQjfWTcVEvdZLlXkz1ZkqFJfz2RinFSs1ioZyW9GnTSONMI89/sv+Y69HFX9cpFIknUZQ
-	 9r33iWup6O6HHWdW0mlE3BDH7Nwdr+NHTIAbAfwb8zgjsmzS1NdR94ajEb9/ziLfNBbfT
-	 llbxwt85HHhuIR4aOqCWmaZtPoJvOzFOdfgHGhoYfMyjqMJxpZVO9/OKXH588W9ORag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292397;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=V4Vk0MewPi4tuG6ohjrvFIcNcjIrSEAGInDv17+X2AY=;
+	b=0FuAlKvno35zzE8TM3pYeSo2MI9yFU1vbCqre/qalxZt/ocXI7q5bEP4MPxXTB94bUO5
+	 Q8wJnsmylKyFcoMWMJ8LtY6n5sALf2J4lJKMnmmzyRmx2zAVr8mrr+FOZtUNkRkQC2cVy
+	 WJ0ZBuQZhw5ryI74ffzj1PY6n9+/gxumPJRmBQCUF4XHfjDgc4KafaIrZctKhWqrnQlsh
+	 rBcpjgQIYMWHrXiyVcF8kShHZ6E7KOAcBC+JVaUG0u6hCVrILgRJw5D1VECUaTQgLWkqV
+	 QnaLb7+AHhas0yN1xywy8aWZGR8M9+PJcp3LrFc6S6L/GCGqbRgl06PLIj4DroRARVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYQ5J1DU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=geekplace.eu;
+	spf=pass smtp.mailfrom=geekplace.eu;
+	arc=none smtp.remote-ip=5.45.100.158
+Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2085A606A322;
-	Thu,  3 Dec 2026 10:01:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYQ5J1DU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EDE1F000C1;
-	Thu,  3 Dec 2026 10:01:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292073;
-	bh=3K/x1O/Z4YTvk/POjoqNiV/OW+mmfpaz2r5b4rd7HY0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RYQ5J1DUaclp6aN+3mr7ddBcR9e2ktrnE0ZbCg8kMICLl5cOnjDZjznljT5UgEphr
-	 sAXlCSFIzv6O4c0StBLM7/GbbDgdZlFsL1jk20hp3MggGn/XStQHgE7Xg4++MjuZ0n
-	 ACvHxiVRGG0Jna/YtTI3Gch0trHtknOwUmb7ndETQnlTbQ04S2+z6Q4zetZvFX+Aq4
-	 9aaJo0RW94klMBF3d5qWSJkHLGK0gmEfd4/kHG8BShmkxuN+qyPiIrFiXuWEBD41qy
-	 QYPyx6OChXbcBRPff5WwNjKa/22W1XXyJB+Zb702grGjHRX1FlmRxTMH9jknYNQhEn
-	 R4o8+y8eZ7zbg==
-Date: Thu, 3 Dec 2026 11:01:08 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
-	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v20 23/23] xfs: enable ro-compat fs-verity flag
-Message-ID: <axE4jOJwUJY5qJfA@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-24-aalbersh@kernel.org>
- <sashiko-outbox-246316@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54884606A32D
+	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 10:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54884606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=geekplace.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
+Received: from neo-pc.sch (unknown [IPv6:2001:4091:a245:83c3:34fb:50ff:feac:591b])
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id 478FC4A04E3;
+	Thu, 03 Dec 2026 11:06:33 +0100 (CET)
+From: Florian Schmaus <flo@geekplace.eu>
+Date: Thu, 03 Dec 2026 11:06:30 +0100
+Subject: [PATCH 2/2] ext4: test that ext4_readpage_inline() keeps uptodate
+ buffers
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,76 +46,100 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246316@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-ext4-inline-readpage-v1-2-1dd69e69f53b@geekplace.eu>
+References: <20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu>
+In-Reply-To: <20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu>
+To: Theodore Ts'o <tytso@mit.edu>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Tao Ma <boyu.mt@taobao.com>
+Cc: linux-ext4@vger.kernel.org, Florian Schmaus <flo@geekplace.eu>, 
+ =?utf-8?q?Ulrich_M=C3=BCller?= <ulm@gentoo.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2655; i=flo@geekplace.eu;
+ h=from:subject:message-id; bh=V0beQRqF9ZBngYL0VLVVEhhnzdgZFquowj2Pa5WhCpI=;
+ b=owGbwMvMwMWoZLn8xddWhSDG02pJDNmC9uqfvRb7eW51fNGQ5JFervhbwMTSNIjhcGuVPUONy
+ Q9pVfNOxvUsDIxcDDPFFFmml7LOt1K88zD7ye91MINYmUCmSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChYxQPkdNj0MgsLi5NLdJNKyhyyMsvSSzJzM8r1ssvSM0rSC/QS8tMK8nIyC8qTgUaoZeXWmJ
+ pbm5qYGrpZuxoZOji7Gpo5uRq4ubk6GpkZGzpaO5q4WZqYWpkYGrEwMUpAHON3kn2v3K31qYm2m
+ 94xaw+VW7DX8fqN/KFy349N9ptbGP4s+mL6PpYlkM1kU0bCjRk2p01cwI3ntFauEvPs6o/Nz1jc
+ UHr90Ybf55vOY/qn9iviND/67oz8WjHA7n/77PqJeTq17AfYZY5ev1SlEt1boPGslVm7qtWWuk2
+ Mq2ftWPG8W1qoc/avtp7K3vcmPVA5PWdPzxVuvYR+X9bxE7/+jdp0zuxKTz1vwrqlPO3+DhHt0z
+ 2L2plPfHizPrURecljte3Wvgk2ERPT0y6N1vDaY7LMz2PqbyvO4JuJblnbtF/+FzYfscct5pr7P
+ 3b7D+/5CkLkaw3+eESYJ03Ld4svE+x3OlQgPPm1gert7mtbWEBAA==
+X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
+ fpr=1357B01865B2503C18453D208CAC2A9678548E35
 
-On 2026-12-02 17:17:35, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] xfs: XFS_SB_FEAT_RO_COMPAT_VERITY enabled when CONFIG_FS_VERITY
->   is unset
-> - [Medium] xfs: missing XFS_SICK_INO_FSVERITY clearing in xchk_inode()
->   and repair
-> --
-> 
-> commit 5ecf493df61beb05b9242fc3c51aecbbc49d52d6
-> Author: Andrey Albershteyn <aalbersh@kernel.org>
-> 
-> xfs: enable ro-compat fs-verity flag
-> 
-> This commit adds XFS_SB_FEAT_RO_COMPAT_VERITY to XFS_SB_FEAT_RO_COMPAT_ALL
-> so that filesystems with the fs-verity ro-compat feature flag can be
-> mounted read-write.
-> 
-> > diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
-> > index 2cb375bdbd76b..16d6e8931df06 100644
-> > --- a/fs/xfs/libxfs/xfs_format.h
-> > +++ b/fs/xfs/libxfs/xfs_format.h
-> > @@ -378,8 +378,9 @@ xfs_sb_has_compat_feature(
-> >  #define XFS_SB_FEAT_RO_COMPAT_ALL \
-> >  		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
-> >  		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
-> > -		 XFS_SB_FEAT_RO_COMPAT_REFLINK| \
-> > -		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
-> > +		 XFS_SB_FEAT_RO_COMPAT_REFLINK | \
-> > +		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT | \
-> > +		 XFS_SB_FEAT_RO_COMPAT_VERITY)
-> >  #define XFS_SB_FEAT_RO_COMPAT_UNKNOWN	~XFS_SB_FEAT_RO_COMPAT_ALL
-> >  static inline bool
-> >  xfs_sb_has_ro_compat_feature(
-> 
-> [Severity: High]
-> As reported by Christoph Hellwig on v18 [1], should
-> XFS_SB_FEAT_RO_COMPAT_VERITY be excluded from XFS_SB_FEAT_RO_COMPAT_ALL when
-> CONFIG_FS_VERITY is disabled?
-> 
-> Allowing read-write mounts on a !CONFIG_FS_VERITY kernel lets online scrub
-> and repair run with fsverity_active() stubbed out to false, and
-> xrep_dinode_flags() skips clearing XFS_DIFLAG2_VERITY on realtime or zoned
-> inodes because of its IS_ENABLED(CONFIG_FS_VERITY) guard:
-> 
-> fs/xfs/scrub/inode_repair.c:xrep_dinode_flags() {
-> 	...
-> 	if (IS_ENABLED(CONFIG_FS_VERITY) &&
-> 	    (flags & XFS_DIFLAG_REALTIME) && (flags2 & XFS_DIFLAG2_VERITY) &&
-> 	    (xfs_has_zoned(mp) || mp->m_sb.sb_rextsize > 1)) {
-> 		flags2 &= ~XFS_DIFLAG2_VERITY;
-> 		if (xfs_has_verity(mp) && S_ISREG(mode))
-> 			ri->zap_verity = true;
-> 	}
-> 	...
-> }
-> 
-> Because xfs_dinode_verify() rejects that flag combination whenever
-> xfs_has_verity(mp) is true, xrep_dinode_core() logs and commits an inode
-> buffer that trips the write verifier and shuts down the filesystem.
+After a delalloc conversion of inline data, buffered writes can leave a
+folio past the first one partially uptodate until writeback. Add a case
+to the inline data KUnit tests that checks that ext4_readpage_inline()
+keeps the uptodate buffer of such a folio, zeroes the other buffers and
+marks all of them uptodate.
 
-Right, I wanted to still leave it mountable RW as these fsverity
-inodes will not be possible to open, but sashiko correct here that
-it will not work with xfs_repair.
+Signed-off-by: Florian Schmaus <flo@geekplace.eu>
+---
+ fs/ext4/inline-test.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-I will make it RO without CONFIG_FS_VERITY.
+diff --git a/fs/ext4/inline-test.c b/fs/ext4/inline-test.c
+index b3d7c51ad216..1558454d9d8b 100644
+--- a/fs/ext4/inline-test.c
++++ b/fs/ext4/inline-test.c
+@@ -895,6 +895,7 @@ static void test_readpage_inline_link_and_iomap(struct kunit *test)
+ {
+ 	struct inline_test_ctx *ctx = test->priv;
+ 	struct inode *inode = &ctx->ei.vfs_inode;
++	struct buffer_head *head, *bh;
+ 	struct folio *folio;
+ 	struct iomap iomap = { 0 };
+ 	char content[85];
+@@ -960,6 +961,41 @@ static void test_readpage_inline_link_and_iomap(struct kunit *test)
+ 	kunmap_local(kaddr);
+ 	folio_put(folio);
+ 
++	/*
++	 * 3b. ext4_readpage_inline on folio->index > 0 with only some buffers
++	 * uptodate: keeps their data, zeroes the other buffers and marks all
++	 * of them uptodate. Buffered writes after a delalloc conversion
++	 * leave such a folio behind until writeback destroys the inline data.
++	 */
++	folio = __filemap_get_folio(&inode->i_data, 2,
++				    FGP_LOCK | FGP_ACCESSED | FGP_CREAT,
++				    GFP_KERNEL);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(folio));
++	kaddr = kmap_local_folio(folio, 0);
++	memset(kaddr, 0xff, PAGE_SIZE);
++	memset(kaddr + TEST_BLOCK_SIZE, 0xab, TEST_BLOCK_SIZE);
++	kunmap_local(kaddr);
++	head = create_empty_buffers(folio, TEST_BLOCK_SIZE, 0);
++	set_buffer_uptodate(head->b_this_page);
++
++	ret = ext4_readpage_inline(inode, folio);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, folio_test_uptodate(folio));
++	KUNIT_EXPECT_FALSE(test, folio_test_locked(folio));
++	kaddr = kmap_local_folio(folio, 0);
++	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr, 0, TEST_BLOCK_SIZE));
++	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr + TEST_BLOCK_SIZE, 0xab,
++					   TEST_BLOCK_SIZE));
++	KUNIT_EXPECT_NULL(test, memchr_inv(kaddr + 2 * TEST_BLOCK_SIZE, 0,
++					   PAGE_SIZE - 2 * TEST_BLOCK_SIZE));
++	kunmap_local(kaddr);
++	bh = head;
++	do {
++		KUNIT_EXPECT_TRUE(test, buffer_uptodate(bh));
++		bh = bh->b_this_page;
++	} while (bh != head);
++	folio_put(folio);
++
+ 	/* 4. ext4_readpage_inline when ext4_get_inode_loc fails -> propagates error */
+ 	truncate_inode_pages(&inode->i_data, 0);
+ 	ctx->get_inode_loc_err = -EIO;
 
 -- 
-- Andrey
+2.56.1
+
