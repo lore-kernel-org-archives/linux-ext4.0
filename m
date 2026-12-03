@@ -1,91 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289299;
-	b=dw7gDaCTd+MbhkRL7SBc3IMDm4nSsS+rM44jUi+MuNskLMSBeF8jKhXKah5binNEG4lR
-	 SoNf3I7fH3NbUatqKR7xpOQoTV82ScgpfEoFskOBHfE81ULJO8F5KsoHFTs06w5H3Zkjh
-	 xJnQUCTk5THANucQfEfYhhzlMcHqPW1/GwUcmHCJTnRo/IUOXzs2yTKw7sIPNOcuqWKkj
-	 PLXI/YceJMiVMQOIPRHzmZWVn4A3haA73MF7aDHfmCch3R4ZR4hA9DCvuPdeK9KjvmmYi
-	 NMDFLlggqmgwt6w3xsD2jF6hFocS6erR8IEjWfekbLAcb8DlQSngRrOvAxrGaxTWMuw==
+	t=1796289730;
+	b=MzrymS6lNz0SkoOPHDO59A8UBg8IbxhXulOjd997xy5WKSrdfw/GTIvpzL7UUtg2+EqZ
+	 FDNmEXedAftsysHLbQBqtwwa3OgkUqoT5lhU0tP/KREjy8kfEO5iU8VkrBNVyHzLn2MfC
+	 M04SHYO3sPSBil1RINiaIzua5kBC7xBuQ7qQAfpgKofpvai6tz5i1dTKl6NS5mcPAlp3+
+	 +7yT5PRUAPLqSMdfc5xtAXGjYh7QgRxwW3Tofx5mjmV+dAjiLMIeG0qQu8TOPQ0fM7M4R
+	 e13IGlabA4MTlSfWOL9mlutyAkJUYsdmXjEp0PaHch0XdLdmAQ29OVImXS94JSazKSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289730;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zJTtf7f3oT9L8aJOH8eJIdIU3NQ4LxKj3oqYUgbo0pU=;
-	b=szriIRukMICfsi/auY52xTOcza416DcnHNFwtLwpwChW+b1S1OKUqjCIpQ2LIDlDlT3V
-	 XCfIXEC69sEJvK/Xx7PY3Xndufcc4C3oMJrkbqzB6he1/xbmf95kHR9OBUDB9CqzyGFkR
-	 j5RG8VKdnrYC5Kp9J+k/pH9W4ZiJFFvnaWZGca3WYklIf8AWisH6EFbYDbQXoI7lT81DF
-	 bZj21dKGrowYX906ym3JJvqZVkfGZfFTrvFZzZuDCvwy2dtV3s5afzXYPNbnE1eG0jprp
-	 IuwKmkIN3nYIsQXhfVDS1KkG7VEJ45IjV9qb04ClmL70wkqfVRY6v85jxan5nBYYPYg==
+	bh=KTvHyI7nJc3zxVFcwBehnheuDR1sdBPHdomzFdfB11E=;
+	b=hYRH1ZfBXO60wt+IXXKVMzMLoM0sFZzL82aP/aQ3ZQWI8QbjJHDAJu8m5BDSais+pBuv
+	 mbSWWcJNCVhfurdLwCYF4Fu6YjDvIs/Lkm+7S5p+bDAmNpe0kkIWQ+duWdS4/FK9yPHC8
+	 WFhQIT8TPuDMmbwgLeZ3jntTvrXLHJb5BtMf1wdVMsuZtDjwyGmfmBojW5qyv1iLAUCOA
+	 cnZLrODMmVFHroQ7FdFBsb/97GaQPbnVidFQwBVyH5s5KlMPyAlu07nCOlsF88W4ehobC
+	 wn9xp0oGlZEyx97ztdIFTKdI5Suwp7uZH6jjxy07BvzC12B6NZzPd+biutS+ySmk+9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxVms1ju;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Qg4L8zlJ;
+	arc=none smtp.remote-ip=162.62.63.194
+Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4F8606A33C
-	for <linux-ext4@vger.kernel.org>; Thu,  3 Dec 2026 09:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4F8606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7FB606A330;
+	Thu,  3 Dec 2026 09:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D7FB606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxVms1ju
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cddc597d062so8349707a12.3
-        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 01:14:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796289298; x=1796894098; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zJTtf7f3oT9L8aJOH8eJIdIU3NQ4LxKj3oqYUgbo0pU=;
-        b=cxVms1juFhGfZrqXTmHGRBnwYOqr3YNboYfBAZuYOWxqi9iuKFLpEFIaCo7RV7DTkB
-         74CgNRlgy8mM42vsdXy1gHvStsV9jX2W+VPd3ocl76z9KE9sQAJBLd0yPEDqVzDeQG9f
-         KO5131IJ54CZdA/zg06f5d2V8ACXxS6V19bS/cA8fpgxSb6e49DMyWkWPvbqOQdL5bcd
-         jAaykMyjkylg2tICcA+ThXOdZecuhgLSyowvXeC3dEb8ISeYQ6uUdrWY9K9DYDh+D/C1
-         4ZfcExw0KVlYS7PL5fkjQirWyBiMKTsXnAPPIWCdFqnnRZPu1+iMySHxNMEUyqYSXiGm
-         vw6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289298; x=1796894098;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zJTtf7f3oT9L8aJOH8eJIdIU3NQ4LxKj3oqYUgbo0pU=;
-        b=YFk+d3AolAH4SYD9xWmYlIc7gkABCjbkaWzExNWzTKjVRrTQMk3FaEK5hG1K5Jcy7Q
-         asvSitHdJLbjNM0l/XWzYqkljyDUW0z40/K/9zt+k5J24xh5kdMNKq8g68RH2WQl0mYH
-         pZjIw2xAfs48R3/FJbI/TEpSE+lheWwJEEEGzRnctQ7Qb+UNNvYeErngUWQTaPS1BOQD
-         82MpYvufUDtN8I6FCuUHE1pmsgfoaCXnA6rJuOv//SuQyJ50y6aS/5hd+YS4JR3nt5Xm
-         BjI0/Pes1seneucvBNVWwXN1KjjTHx4f20KVppBUb54yualtusmKT0NdrdirHdyB29cT
-         qS9w==
-X-Forwarded-Encrypted: i=1; AL+hErFu9eNUBDpegWOzrXnf5t63VRYzrwS5G5rm/4y/hvxtJh0DHqFrteREjgsKW+r+kAX3NN5sFP1VUOAF@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kd/Gno2HnC5g5HGW+hI2VOu3oz4mhGgzJfB8jwGVJ1JxM/E+e
-	OZRr3Mm/7bpjTVc8fxz6uB75AeKKffOtez1nmq/seUj6hbzmj9kNURiYxXLYsg==
-X-Gm-Gg: AZFdTZd/bX6TGGXtbuhARovG1UgfJz0YOXqP+YIhuFW+RY3t8OqsMuqyug9z8JAPBOp
-	JXV3ZJsTpq7MLkInRlnHIiITcfaaABgpsAb5M49ZF7W90HZLz4x/+OUF7f2emSVftakj4x4lks5
-	YE8rosvE2O0GhabCfa1sbpaggbRSr/YICiZLYOZF+sLPGU9+sr12aCnXcTgGOiWMRnajbz/Ye6w
-	N2BJiOUjmoP6fFHFbGMPRyqR6sJiZk8UG112XOZrLzsw5rOvmOYl1kkj6ZRI5DlpEfg6dSTrhdU
-	tfRenwf5rIRm60SeAaERNs0Dr1icZGotZKiEIrFNyTyy9DMabIBytXugi7zUgqfhjsLAbgWGptv
-	v7+UqkxT3ElU62XZWO4SkZ6L3c1GVuRF5aPnblEX9PXepO3MV2p8NKUJL+WOlOdeue4vjhqC9C3
-	z+Tv+cdF02ZbBoX3v3jvmNgq5VrDYumOLq4qYAYli0b+wSL0q8S8c1SDN5dgpsUtYYg62VvYNqy
-	8Uwn9w83WAgmdYi1t0raF9mnnYCLWh74/7kSy9bNw9vEq4ATkTI5xAEd6hFWLMuMGc0xAZ6ZP63
-	YPPTDE9noZGTIEBfMYTU6VIzAYX70vPXmv9IvNqnJJCYJqQU3Ey2cfoNz/Kg
-X-Received: by 2002:a05:6a20:a124:b0:3f9:ceaa:90e with SMTP id adf61e73a8af0-4014ca44dcfmr52347412637.23.1796289298111;
-        Thu, 03 Dec 2026 01:14:58 -0800 (PST)
-Received: from localhost.localdomain ([64.118.140.61])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm14827452a12.20.2026.12.03.01.14.55
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 01:14:57 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Zorro Lang <zlang@kernel.org>
-Cc: Ding Feng <dingf3ng@gmail.com>,
-	fstests@vger.kernel.org,
-	linux-ext4@vger.kernel.org
-Subject: [PATCH] generic: punch a hole past EOF over preallocated blocks
-Date: Thu,  3 Dec 2026 17:14:52 +0800
-Message-ID: <20261203091452.74081-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Qg4L8zlJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796289717; bh=KTvHyI7nJc3zxVFcwBehnheuDR1sdBPHdomzFdfB11E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Qg4L8zlJIDqeGVQwNiXG2MdJqtPC2HF+P2qh/JSZGioABJua6/FxRa1jmFXi6gbdh
+	 IQDd7TY0SY6YTlaE1bVxCOkDaoMD6aTUy4aO1e5yszsZRBeG2aW4r/VqTp5/0LON5X
+	 JFU16JV8IJv+d/Tpu5ZBniuALjrjbOqwcBx/xFLw=
+Received: from ikun.localdomain ([221.176.157.242])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 56433031; Thu, 03 Dec 2026 17:21:36 +0800
+X-QQ-mid: xmsmtpt1796289696tuezezhix
+Message-ID: <tencent_DEB80DE95137BB46140E9E6CB67DE0180008@qq.com>
+X-QQ-XMAILINFO: NrOg/jLXzivdMtNrZ2mO2eUOLvlFpwwl0k0vNq/hULGz0G6Gzv9hnGKXQVJPIK
+	 2atGPY/ChV+NMcrMsssCP1Thygd4iUcCgSEt2iR+XMYwZo+kpuKUILkfyyBNHOpJUAULVvmu29Oq
+	 zeWuFmhGm8zJRYZPCv/7kDv5xFHwunPBMazQE4duRXnLzNcH7rpAdYe58mRw8wTGLs5YbtBK2Y31
+	 M5QTmru7tjt20wk37U46BeuBEu9TkgvWn5jH9cjE7RW4gntOfNbCvOJ8ePx1boP/C7vXdpB9pwOe
+	 x3EgkB7BQVdQeRgULhAQpMuveF+Iz6GPQ06BooYgjJiRZcIO1qX4B3jfa5dhku3VaoN3lAaa+J22
+	 s25pAlVhHJN7Pwodno3snYStvb+lHcNoShB3/X3jz+XFw+oliZfnMgw322cukXxK2xHXEp9HLDnF
+	 T64S8uhLruIu4EBogTUmJ91/pmD57gqv7FQw/FD/WpzP0kr5lOD2654TCk47KizQ2PNxjKAR3ffs
+	 M0mrYAUKSntClSr80XRTUVdSDH20Pv0TVJtuq3xYQStcnXJXWUY1vp4rrx879WG5+SWXEkG/QhDw
+	 huCnww7CEC5Pglpqa0MlTlQlNuqQXKLjIBrn/9qmL+2weRKgMK33nlxi8IqcOul4POCfOFzeviyZ
+	 d9vgr1KTRJ6dL5QBIc1LSMqINR3BGPF7I0ZaQP9YF6ck8BmyegE4UKG8DHZ4s7V0CweKqmQO4cg3
+	 OXnhRMljXiESdVEQV5xZPsXxpBDrlhzNJqnuulflrZMpQaG3teKTCGQnK9boWzIuPx9bZyclK2jN
+	 YpbwZTvViIBq+2V76euz8be3QiTQIoh4J8edX/eetasWOdSzSu7DSe2K+/HCac/s8dAaF/yV2Fqe
+	 wGYXYT1xL9GrORekYz2XVSM4AsjaulsejgmFioKPhAkzRinatn4H4dhPjttmUfab/kQK69FBFY8v
+	 eDTXZNtsovbuNGF9OimGH6hr4r9bA+WuBfJewxHHCY05OG9D44KtQ+haPDNFNWN1MPS0kircCgGy
+	 qHAp8qpxNn4BUtyXQKvIk7Bnpn5bIndvNdU/wdbCA7ne0p4HZi8TvrGdqBICO6s0LwLAwSicpxSe
+	 oWGL4g9Kmc/31Dk8hnbRmQXJmJxtY5QzyNxte/BraYQ5HCxmRG5nmzfj/LAg==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Alan <3164729207@qq.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Alan <3164729207@qq.com>
+Subject: [PATCH v4] ext4: restore mode precisely when ACL chmod fails
+Date: Thu,  3 Dec 2026 17:21:33 +0800
+X-OQ-MSGID: <20261203092133.487261-1-3164729207@qq.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <tencent_9DB0E32EA413DD3419E9397CB335F565620A@qq.com>
+References: <tencent_9DB0E32EA413DD3419E9397CB335F565620A@qq.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -97,73 +90,259 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Blocks that fallocate(FALLOC_FL_KEEP_SIZE) allocates past EOF should be
-freed by a later FALLOC_FL_PUNCH_HOLE over them; fallocate(2) says whole
-blocks in the range are removed. XFS and tmpfs do so. ext4 returns
-early for a hole that starts at or past i_size and leaves them allocated.
+ext4_setattr() copies the new mode into the inode and marks it dirty
+before calling posix_acl_chmod().  If the ACL update fails, chmod() returns
+an error but the new mode is already dirty; on disk it can disagree with
+the old access ACL.
 
-Write 4k, preallocate 1M with KEEP_SIZE, punch [4k, 1M), and check that at
-most the block holding EOF stays allocated, and that the size and the data
-below EOF are unchanged.
+Update the access ACL before changing the inode mode.  Add
+ext4_acl_chmod() so the ACL can be updated with an explicit mode without
+temporarily writing inode->i_mode; the xattr path can dirty the inode while
+the ACL is being updated, and it must not observe a mode whose ACL update
+may still fail.
 
-On v7.4-rc5 this fails on ext4 (1048576 bytes stay allocated) and passes on
-XFS. It passes on ext4 with "ext4: punch hole beyond i_size", sent to
-linux-ext4.
+Only after the ACL update succeeds does ext4_setattr() call setattr_copy()
+and mark_inode_dirty().  If the ACL update fails, a failed mode-only chmod
+leaves mode and ctime untouched.  A chown or truncate may already have
+committed an ownership change or a setid drop, so persist that resulting
+mode and freshness state.  Preserve VFS's setid clearing rules, including
+directories keeping S_ISGID.  Do not let setattr_copy() rewind the ctime
+advanced by the ACL transaction.
 
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Tested with an ENOSPC chmod and blkdebug ACL-block EIO during truncate;
+e2fsck -fn passes in both cases.
+
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alan <3164729207@qq.com>
 ---
- tests/generic/810     | 37 ++++++++++++++++++++++++++++++
- tests/generic/810.out |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100755 tests/generic/810
- create mode 100644 tests/generic/810.out
+ fs/ext4/acl.c   | 69 +++++++++++++++++++++++++++++++++++++++++
+ fs/ext4/acl.h   |  9 ++++++
+ fs/ext4/inode.c | 82 +++++++++++++++++++++++++++++++++++++++++++------
+ 3 files changed, 151 insertions(+), 9 deletions(-)
 
-diff --git a/tests/generic/810 b/tests/generic/810
-new file mode 100755
---- /dev/null
-+++ b/tests/generic/810
-@@ -0,0 +1,37 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Ding Feng.  All Rights Reserved.
-+#
-+# FS QA Test No. 810
-+#
-+# Punch a hole past EOF over blocks preallocated with FALLOC_FL_KEEP_SIZE
-+# and check that the blocks are freed while the size and the data below
-+# EOF stay unchanged.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick punch prealloc
+diff --git a/fs/ext4/acl.c b/fs/ext4/acl.c
+index 59fac55a242610..26ae3c60091d63 100644
+--- a/fs/ext4/acl.c
++++ b/fs/ext4/acl.c
+@@ -269,6 +269,75 @@ ext4_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	return error;
+ }
+ 
++/*
++ * Update the access ACL for a mode change without touching inode->i_mode.
++ * ext4_setattr() uses this so a failed ACL update cannot persist the new
++ * mode through an unrelated mark_inode_dirty() from the xattr path.
++ */
++int
++ext4_acl_chmod(const struct mnt_idmap *idmap, struct dentry *dentry,
++	       umode_t mode)
++{
++	struct inode *inode = d_inode(dentry);
++	struct posix_acl *acl;
++	handle_t *handle;
++	int error, credits, retries = 0;
 +
-+_require_test
-+_require_xfs_io_command "falloc" "-k"
-+_require_xfs_io_command "fpunch"
++	if (!IS_POSIXACL(inode))
++		return 0;
++	if (!inode->i_op->set_acl)
++		return -EOPNOTSUPP;
 +
-+file=$TEST_DIR/$seq.file
-+rm -f $file
++	acl = get_inode_acl(inode, ACL_TYPE_ACCESS);
++	if (IS_ERR_OR_NULL(acl)) {
++		if (acl == ERR_PTR(-EOPNOTSUPP))
++			return 0;
++		return PTR_ERR(acl);
++	}
 +
-+$XFS_IO_PROG -f -c "pwrite -S 0x61 0 4k" -c "falloc -k 0 1m" -c fsync \
-+	$file >> $seqres.full
-+before=$(md5sum < $file)
++	error = __posix_acl_chmod(&acl, GFP_KERNEL, mode);
++	if (error)
++		goto out;
 +
-+$XFS_IO_PROG -c "fpunch 4k 1020k" -c fsync $file >> $seqres.full
++	/*
++	 * Match posix_acl_update_mode()'s decision whether the ACL is fully
++	 * represented by mode, but leave i_mode to ext4_setattr().
++	 */
++	error = posix_acl_equiv_mode(acl, &mode);
++	if (error < 0)
++		goto out;
++	if (error == 0) {
++		posix_acl_release(acl);
++		acl = NULL;
++	}
 +
-+bs=$(_get_file_block_size $TEST_DIR)
-+limit=$(( (4096 + bs - 1) / bs * bs ))
-+allocated=$(( $(stat -c %b $file) * 512 ))
-+[ $allocated -le $limit ] || \
-+	echo "$allocated bytes allocated after punching past EOF, expected at most $limit"
-+[ $(stat -c %s $file) -eq 4096 ] || echo "size changed to $(stat -c %s $file)"
-+[ "$(md5sum < $file)" = "$before" ] || echo "data below EOF changed"
++	error = dquot_initialize(inode);
++	if (error)
++		goto out;
 +
-+echo "Silence is golden"
-+status=0
-+exit
-diff --git a/tests/generic/810.out b/tests/generic/810.out
-new file mode 100644
---- /dev/null
-+++ b/tests/generic/810.out
-@@ -0,0 +1,2 @@
-+QA output created by 810
-+Silence is golden
++retry:
++	error = ext4_xattr_set_credits(inode,
++			acl ? ext4_acl_size(acl->a_count) : 0,
++			false /* is_create */, &credits);
++	if (error)
++		goto out;
++
++	handle = ext4_journal_start(inode, EXT4_HT_XATTR, credits);
++	if (IS_ERR(handle)) {
++		error = PTR_ERR(handle);
++		goto out;
++	}
++
++	error = __ext4_set_acl(handle, inode, ACL_TYPE_ACCESS, acl,
++			       0 /* xattr_flags */);
++	ext4_journal_stop(handle);
++	if (error == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
++		goto retry;
++out:
++	posix_acl_release(acl);
++	return error;
++}
++
+ /*
+  * Initialize the ACLs of a new inode. Called from ext4_new_inode.
+  *
+diff --git a/fs/ext4/acl.h b/fs/ext4/acl.h
+index a14838c5bc42d8..bc4c9d842d6df6 100644
+--- a/fs/ext4/acl.h
++++ b/fs/ext4/acl.h
+@@ -58,6 +58,8 @@ static inline int ext4_acl_count(size_t size)
+ struct posix_acl *ext4_get_acl(struct inode *inode, int type, bool rcu);
+ int ext4_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct posix_acl *acl, int type);
++int ext4_acl_chmod(const struct mnt_idmap *idmap, struct dentry *dentry,
++		   umode_t mode);
+ extern int ext4_init_acl(handle_t *, struct inode *, struct inode *);
+ 
+ #else  /* CONFIG_EXT4_FS_POSIX_ACL */
+@@ -70,5 +72,12 @@ ext4_init_acl(handle_t *handle, struct inode *inode, struct inode *dir)
+ {
+ 	return 0;
+ }
++
++static inline int
++ext4_acl_chmod(const struct mnt_idmap *idmap, struct dentry *dentry,
++	       umode_t mode)
++{
++	return 0;
++}
+ #endif  /* CONFIG_EXT4_FS_POSIX_ACL */
+ 
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index b4d581aa5ee1ae..4869ca72d22e2f 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7029,6 +7029,8 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct iattr *attr)
+ {
+ 	struct inode *inode = d_inode(dentry);
++	umode_t old_mode = inode->i_mode;
++	int kill_sgid = 0;
+ 	int error, rc = 0;
+ 	int orphan = 0;
+ 	const unsigned int ia_valid = attr->ia_valid;
+@@ -7096,6 +7098,16 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		}
+ 	}
+ 
++	/*
++	 * When ownership changes, setgid must be cleared for non-directories
++	 * according to the same rules as setattr_copy().  Evaluate this after
++	 * the new i_gid has been installed but before i_mode changes; an ACL
++	 * failure may need to restore the old permission bits without reviving
++	 * setid.
++	 */
++	if (!S_ISDIR(inode->i_mode) && (ia_valid & (ATTR_UID | ATTR_GID)))
++		kill_sgid = setattr_should_drop_sgid(idmap, inode);
++
+ 	if (attr->ia_valid & ATTR_SIZE) {
+ 		loff_t oldsize = inode->i_size;
+ 		int shrink = (attr->ia_size < inode->i_size);
+@@ -7159,13 +7171,6 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		filemap_invalidate_unlock(inode->i_mapping);
+ 	}
+ 
+-	if (!error) {
+-		if (inc_ivers)
+-			inode_inc_iversion(inode);
+-		setattr_copy(idmap, inode, attr);
+-		mark_inode_dirty(inode);
+-	}
+-
+ 	/*
+ 	 * If the call to ext4_truncate failed to get a transaction handle at
+ 	 * all, we need to clean up the in-core orphan list manually.
+@@ -7173,8 +7178,67 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (orphan && inode->i_nlink)
+ 		ext4_orphan_del(NULL, inode);
+ 
+-	if (!error && (ia_valid & ATTR_MODE))
+-		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
++	if (!error && (ia_valid & ATTR_MODE)) {
++		umode_t new_mode = attr->ia_mode;
++
++		if (!in_group_or_capable(idmap, inode,
++					 i_gid_into_vfsgid(idmap, inode)))
++			new_mode &= ~S_ISGID;
++
++		/*
++		 * Update the ACL without touching inode->i_mode.  The xattr
++		 * path can dirty the inode (for example through dquot) while
++		 * this runs; changing i_mode here would let that write persist
++		 * a mode whose ACL update later fails.
++		 */
++		rc = ext4_acl_chmod(idmap, dentry, new_mode);
++		if (rc) {
++			umode_t restore = old_mode;
++
++			if (ia_valid & ATTR_KILL_SUID)
++				restore &= ~S_ISUID;
++			if (ia_valid & ATTR_KILL_SGID)
++				restore &= ~S_ISGID;
++			if (!S_ISDIR(old_mode) &&
++			    (ia_valid & (ATTR_UID | ATTR_GID))) {
++				restore &= ~S_ISUID;
++				if (kill_sgid)
++					restore &= ~S_ISGID;
++			}
++
++			/*
++			 * Mode-only chmod failed: leave both mode and ctime
++			 * alone.  A failed chown/truncate still committed the
++			 * ownership change and/or setid drop, so persist the
++			 * resulting mode and freshness state.
++			 */
++			if (restore != old_mode ||
++			    (ia_valid & (ATTR_UID | ATTR_GID))) {
++				inode->i_mode = restore;
++				if (ia_valid & ATTR_CTIME_SET)
++					inode_set_ctime_to_ts(inode,
++							      attr->ia_ctime);
++				else
++					inode_set_ctime_current(inode);
++				inode_inc_iversion(inode);
++				mark_inode_dirty(inode);
++			}
++		}
++	}
++
++	if (!error && !rc) {
++		if (inc_ivers)
++			inode_inc_iversion(inode);
++		setattr_copy(idmap, inode, attr);
++		/*
++		 * ext4_xattr_set_handle() advanced ctime while updating the
++		 * ACL.  Do not let setattr_copy() rewind it to the timestamp
++		 * snapshotted before the ACL transaction.
++		 */
++		if ((ia_valid & ATTR_MODE) && !(ia_valid & ATTR_CTIME_SET))
++			inode_set_ctime_current(inode);
++		mark_inode_dirty(inode);
++	}
+ 
+ err_out:
+ 	if  (error)
+
+base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
+-- 
+2.53.0
+
