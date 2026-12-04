@@ -1,68 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365045;
-	b=EfX5CutySErowuOyi/noFg9kzi1LJVpPmZ1GZxyV9WJvSUKntnbsdUHAQk6pXhugKnEx
-	 /fZsmFY5zXhKso3cRVG9nQ5Hu+7pXvs9pLrz5rDKPwvzBTU+eWVo7NZznwiYP4bETT70b
-	 jGhNRxpXoq1VaD0TN6MH4DNwXxHDfySXL7fGN4uJnYMHCGAR4rKWpQOXWYSg3YCNJWbiH
-	 jzBvCwpvyk6R3xVaD/RSCSBMm9N12ceVwZCY51oorWBSsFUWLPqQZHvX7ytM4XVxhbxBw
-	 /lqmb6aCjeHeSbWJDThfgAniFIrX7Tr06Gy4QsasIhihrR+HzFC1LuUqm6FbjsxhpGA==
+	t=1796366172;
+	b=zLpsAUmi7lSwGGS/Hfc2uIcPeN1Gu0B7bfxd74nIOV71b8wTDfBEUqfLE81teMelOdJx
+	 VACZPvoNeXTzaXcr8XgON/WKNh4ba8toYdpJrfhjD7/ST4PA1dD3YQspWkjn+A4wY8LTc
+	 uLo4JvBEVU+Q9Ynl+FHS5/ev5z79nRBv34S5SylmNSvJ/YHRzDlYRpsQ72FXqniYyL+uv
+	 aVdku/qG4A5cXysiPP/wDjrdWOiCl6lZ5FhdY3bmuy2hOinX1wMgEG2dMbDWcZx6EERHJ
+	 QLe4ddu63VmkmTnPhVCpEC46S0c+HpcVxPb7INaU0vqabDfvxA6z0jVnfehw9QErurg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365045;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=X7A7LbGvzlL5J0zM3r/951MOnslawZ3ss7CrCSioix8=;
-	b=va1b+S3D1eUtnOZLJIboRb94VENeBHFkZ6t9qJVcLbSTM4+TDCB4Y+zeawIUeEvZazPQ
-	 Keuc4v7T0TMAWdQx7/g3W8+IEVJLuLYrHU3cK8lcoBD09FeM4p6M2g30x7ibCY69Hu0F/
-	 xwhjD6kQanCCb74iW4bIkzm4jDKDdN0YlUPs/cff0+YyuiaqzDDpDgIVbakk4mENuPa3F
-	 CYE7TujYoO0/Oc1SAi1dHCYPg4ZTwQztWU6h6hZVgWfGCOXMkhDEf6PI99UPW7iWnGhIX
-	 BiqT6Y0F++95mieliku76A9JvcXB0XJ6WGDwzCJ5QlI8ne1+Fq6wzTlsNTnFKea3ZdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KC0QM3NNNmO6KLCQDvSd9hPh7Hq9Cd4asg9szZOd4Rs=;
+	b=d4pmYDS+MVtUun20iJzFVmQIJU/XMNwChLtbaoUbZkG7RMnMWZMcrlu9ewvW0Ce2AB8x
+	 //v/Gzeedo7J++DKUHPf6Ni9e7KqxY6TJvsdUCEtrIHD8lc1grhHN1cMYQxA/zD3RMnL5
+	 dXZ+nRFhM+cYJO/n09pqwLcq4Xosg7IpciXL7AqR7wEFESn+XoisoSWmQ3OSHMHL3QqFJ
+	 i2hE26q4pe4Mkoby1bOlmmXO/YXlluRCOoxkBoZeBxup9ZEZwqG8JNr6+0+xHPTtLSRjr
+	 ovzlBOGs6vog35Mn4kM4qklGNKvay8s+Xp1UzWKZs4sg2P0UFP8V6U/OhRbdo0/xNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eqQmzV5O;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B273606A322;
-	Fri,  4 Dec 2026 06:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B273606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a39ZB9r0;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3003606A32F
+	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 06:36:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3003606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eqQmzV5O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a39ZB9r0
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-18818daa3e7so1016285c88.0
+        for <linux-ext4@vger.kernel.org>; Thu, 03 Dec 2026 22:36:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=eqQmzV5O5hk7wVeb2zyO8XRlOkha4owI15yvjOSc2AxwksXWDT5BMXu9lNht2hMGU7rSj+eKMrxgX
-	 9xMcq1z3HS/DHXyJNJlQS/T5C58O+J4AQpqiIE5xBp/9jOe+cepE6SDqhHgOJtNsUFM4eSGhSFjABw
-	 /VJ3kjzMse9IFUJM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b125af26a8-6e26c;
-	Fri, 04 Dec 2026 14:17:22 +0800 (CST)
-X-RM-TRANSID:2ee66b125af26a8-6e26c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [25.255.2.225] (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b125af071e-8c9a5;
-	Fri, 04 Dec 2026 14:17:22 +0800 (CST)
-X-RM-TRANSID:2ee16b125af071e-8c9a5
-From: Jiahao Xu <xujiahao@cmss.chinamobile.com>
-To: Jan Kara <jack@suse.cz>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Guikun Yang <yangguikun19@qq.com>
-Subject: Re: [PATCH] ext4: fix out-of-bounds read in ext4_inlinedir_to_tree()
-Date: Fri, 04 Dec 2026 14:17:19 +0800
-Message-ID: <20261204141719.18432-1-xujiahao@cmss.chinamobile.com>
-In-Reply-To: <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
-References: <20261112091303.723243-1-xujiahao@cmss.chinamobile.com>
- <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
+        d=gmail.com; s=20260707; t=1796366171; x=1796970971; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KC0QM3NNNmO6KLCQDvSd9hPh7Hq9Cd4asg9szZOd4Rs=;
+        b=a39ZB9r0xgPR+KUQj0ktuHf6RWtyECu2PAflprp7OYOkVXYCXJm7tcnDokTyWNcUFb
+         AzNW3kF8xn1n4fjL54RtgCJTHlIlx5swh2jSelM/dSZlB5cYrc44BeCnJ3sA1QTcuDQE
+         uQi+2XCmZjJhxMRO3xyQW3oTqcRhUawWcuhoyaFRDEhLdNwKiPmXwE7RtMAQV/a2ZvHK
+         S3NmzjnGB3waJIzjRdOCcgSr1QFKWJfkvis8sB0Vyb+ZFWWdvLNq/KkbQJD+uJwNLqa7
+         cmStfrNDpmjYaksjZ/lho0iFU8Rulb1rI9827IyyzdQsLDpuOwylZkE53d93c4cknbbC
+         UIJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366171; x=1796970971;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KC0QM3NNNmO6KLCQDvSd9hPh7Hq9Cd4asg9szZOd4Rs=;
+        b=ZCuI+DiNgnjaGrgfcJJP7sCetFLQvnECgVYDxDy+G69yTd9NiHl42eO2DmFW7P2sRS
+         ZuUdAQT6J18SDF0YGCfjVPmoxgSvHP2eREEX3LZxRn5xLu08uR9iajHFlL4HqpWVbedk
+         vLGASGwkw64YnX5vnyC760fJ4uPN61FODCJN1TEHYvykFpuP4SC/XR5eZWhoH4yvfT3g
+         SAFojoR3+s/OIwpnibZmfVEjqUdbzk8OZhn0dhCBuFPj1eRRrKpinQeS6UvrhJJojUuA
+         g8wp+nzygMHsKjrRIrtSpNQ10jKRpaW5JQqxNEGKkegKEte11kLRtoTpKt71U0d2tMwm
+         Drtw==
+X-Forwarded-Encrypted: i=1; AL+hErFy4KQnvNIU81pzAS2w2rB58mhLXMxIm5HJmG+7ifsj9C0pIUDratWb1eayTX6ZqQojIrGZVzrS7kuE@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sUeeg2S6H54mHjs/I+we+bpP9Mv3S9gTxrvIrvs2v2pCa4ksn
+	k63+bRFYxSjG1tqaK0LCq4HM+MsKYKR4kO4W0XlMkh9VRz+zuoxq9+RR
+X-Gm-Gg: AZFdTZexqMLixhJonrESSg12/K8Fsqecq5vT+9czmGT3RE7ooMVia7f8uQ/czUWdd3Z
+	w5HXULr3Og8N/rLi2z42i2jK4652GY+pr5u8sSrXOD17m/ZepJy1Vr2goMzzHBzIE2OBQVDtojo
+	zt13IhW4FMdXwvhzbMayMn6wHl4sz5jKJKtExRMoSCqtbZA0LjEC411OdbKpRkvg5eEa5QPYLxq
+	7O0/TVyrLwp+gaIzhlp/YA67rvGty/XAVYCpHm/+VEkybZ1sSzbIQA3dBPWoYf/sz/71cJv6kjg
+	ZdNygMRjVZ8uIK5Yv0iEPMluenkbOCrMhmBnO+Vmaf4U583TLKRTo7t8vI4gUv4EMhQfs9IjC64
+	HN/PFl14F5SS/fnoiJbwe2zK8/DCw1xsDJ2XUJQUHBrkbAraSV18DpkBcfFo0jWmViLBWVjDeMh
+	79+2Vw9qpWGKtncCW31hwd+6c2StXmZ+n3Ai4iGjMxs7is6PAAGekcYIE7GQU14/F/m6QxW8MSJ
+	wOPYhoUPZ7sVk6+BFTis86C/42Rhmdz47NkYCMUPpiQbtDZfpY5kpiHfUN6Id8JhM7zyu91GaVR
+	XsNq75Ay0VVWupFl3Dxkel+xVk3eqlz6/mIsGkzYSeixgBfO2b73zAJH2URfLjeTJBY=
+X-Received: by 2002:a05:701b:2718:b0:1b5:4d7b:9ea8 with SMTP id a92af1059eb24-1b5d710e5aamr1237525c88.20.1796366170771;
+        Thu, 03 Dec 2026 22:36:10 -0800 (PST)
+Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm4815278c88.8.2026.12.03.22.36.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:36:10 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: validate dot entry before reading dotdot in htree readdir
+Date: Fri,  4 Dec 2026 15:36:06 +0900
+Message-ID: <179636470936.1110822.11479118660789833770@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -72,59 +99,48 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jan,
+ext4_htree_fill_tree() locates the dotdot entry by advancing over the
+dot entry according to its on-disk record length. A corrupt record length
+can make that advance land outside the dx root block before the code reads
+the resulting entry.
 
-Thanks for looking at this, and I agree with the direction: the check belongs
-in __ext4_check_dir_entry() rather than in each reader, since dx_make_map()
-and the others reach that state precisely because the check accepts a fake
-entry where the on-disk format does not allow one.
+Require the advance to land at the fixed dotdot position in struct
+dx_root. This check only runs while the root entries are emitted by
+readdir and adds no work to indexed lookups.
 
-Before reworking it, one thing worth flagging so we do not end up with two
-overlapping fixes in flight: Ted's -v2 series already takes that route.
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+---
+Report: https://lore.kernel.org/all/179485814813.2717208.11773019866458970526@gmail.com/
 
-  [PATCH -v2 21/32] ext4: don't read dirent hashes from fake directory
-  entries
-  <20261119191719.1943298-22-tytso@mit.edu>
+While testing v7.4-rc3 with an LLM-guided test generator that we are
+developing as a research prototype, we found this issue.
 
-That patch promotes is_fake_dir_entry() to ext4_is_fake_dir_entry(), adds
-ext4_dirent_has_hash(), rejects EXT4_FT_DIR_CSUM entries with a nonzero inode
-or name_len in __ext4_check_dir_entry(), and skips the hash reads on fake
-entries in dir.c, namei.c (dx_make_map(), htree_dirblock_to_tree(),
-ext4_match(), ext4_search_dir()) and inline.c. That is a superset of what my
-patch guards, so I will drop the inline.c hunk instead of adding a second
-guard for the same read.
+A reproducer is available on request.
 
-What it does not do is validate where a fake entry is allowed to appear, which
-is the rest of your comment. I prototyped that on top of the current tree to
-see what it would reject, and ran the ext4 KUnit suite against it:
+ fs/ext4/namei.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- - checksum entry: EXT4_FT_DIR_CSUM has to be the 12-byte tail at the end of a
-   full block, i.e. size == blocksize, offset == size - sizeof(struct
-   ext4_dir_entry_tail), rec_len 12, and inode and name_len zero. That covers
-   both the inline-space case and an entry carrying the tail type anywhere in
-   the block.
-
- - "." has to be the first entry of the block.
-
- - ".." has to follow it, but this one needs to be conditional: the
-   unconditional form fails test_namei_dx_map_pack_and_move(), because
-   dx_move_dirents() does move ".." into a new block at a different offset.
-   Gating it on the block actually starting with "." keeps the existing suite
-   (562 tests) green.
-
-With Ted's change the hash reads are skipped for fake entries, so the crafted
-image from the report no longer crashes on its own; the position checks above
-then reject such metadata instead of merely not touching it.
-
-Do you want that as a separate follow-up on top of Ted's series, or would you
-rather have it folded into his "don't read dirent hashes from fake directory
-entries"? Until you tell me which shape you prefer I will not post another
-version of my patch, so there is no duplicate traffic in the meantime.
-
-Thanks,
-Jiahao
-
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f..6b3d82d220a5 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1054,6 +1054,13 @@ int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
+ 	}
+ 	if (start_hash < 2 || (start_hash ==2 && start_minor_hash==0)) {
+ 		de = (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
++		if (unlikely(ext4_rec_len_from_disk(de->rec_len,
++						    dir->i_sb->s_blocksize) !=
++			     offsetof(struct dx_root, dotdot))) {
++			EXT4_ERROR_INODE(dir, "Corrupt dir, invalid rec_len for '.'");
++			err = -EFSCORRUPTED;
++			goto errout;
++		}
+ 		de = ext4_next_entry(de, dir->i_sb->s_blocksize);
+ 		tmp_str.name = de->name;
+ 		tmp_str.len = de->name_len;
+-- 
+2.43.0
 
