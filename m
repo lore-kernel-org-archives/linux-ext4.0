@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364854;
-	b=pvzPISy/q+9IKmrvmsG93N5W9e7RUheOP8KVQIVoh1K1e6b6BOju92GOOxGtLdM+Euox
-	 tUKIYJkV94Us/0ZhHGCW3JHI6B6zeeDf3NO4m354cLH08fB9fqJrJmnRmh/002N3wKT5W
-	 cTA8/A4VCijaVBqdXP+sAF00g3vD8qr/hQeOVczPRzJklmHwl/bsM3PDI4WqHGI0x7M44
-	 e6WFfpnv3K0mFKtZ9Kr9nP1axd8XKDQ9Y+s15XnISs7PxpRIL2RJjAn9JIpFBLFdoNQXy
-	 J2HWQvJ7q4zV1mbHDi0fGdVxsBxmn70bZ4DgLYn7tSJy9z91zFVMk8t9dzs6lOBskIA==
+	t=1796365045;
+	b=EfX5CutySErowuOyi/noFg9kzi1LJVpPmZ1GZxyV9WJvSUKntnbsdUHAQk6pXhugKnEx
+	 /fZsmFY5zXhKso3cRVG9nQ5Hu+7pXvs9pLrz5rDKPwvzBTU+eWVo7NZznwiYP4bETT70b
+	 jGhNRxpXoq1VaD0TN6MH4DNwXxHDfySXL7fGN4uJnYMHCGAR4rKWpQOXWYSg3YCNJWbiH
+	 jzBvCwpvyk6R3xVaD/RSCSBMm9N12ceVwZCY51oorWBSsFUWLPqQZHvX7ytM4XVxhbxBw
+	 /lqmb6aCjeHeSbWJDThfgAniFIrX7Tr06Gy4QsasIhihrR+HzFC1LuUqm6FbjsxhpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364854;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=T2/AWRZkfd9BxDAQzTELW0l9b2RtZQZifvtoxc2zuEg=;
-	b=mVFXhbRc0RhWjkzxHLeGNiO0z0jIeJZs6Uoq4JvBszLS1hv6gPnc3pczuUwMHIWYqpU9
-	 acs74XTA72VMq0GE9naYJTIERH3XHQv2Al22Xb98VrI/QTF5w+zlmxDxbEo0L2Oq0OEcj
-	 H8WKm4qjo+uRGO+gfqbjyG+M6xR9VFKXHaQZkC8QirmKZ9NGFef7OaSgxemPwJQCqDJvo
-	 2Ngz7SF+v8O6xOtdnrJS05Aj72fYe20WI2eMh2r8klyI6eiZ/Ivlclm3s5+mcsuJ6bcaL
-	 7OrJo1/pyb5/FJj4wuBNyiHG5DM7+HCuNT8DLo703YU+s8aA+wVvemveroDBXfY1WxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365045;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=X7A7LbGvzlL5J0zM3r/951MOnslawZ3ss7CrCSioix8=;
+	b=va1b+S3D1eUtnOZLJIboRb94VENeBHFkZ6t9qJVcLbSTM4+TDCB4Y+zeawIUeEvZazPQ
+	 Keuc4v7T0TMAWdQx7/g3W8+IEVJLuLYrHU3cK8lcoBD09FeM4p6M2g30x7ibCY69Hu0F/
+	 xwhjD6kQanCCb74iW4bIkzm4jDKDdN0YlUPs/cff0+YyuiaqzDDpDgIVbakk4mENuPa3F
+	 CYE7TujYoO0/Oc1SAi1dHCYPg4ZTwQztWU6h6hZVgWfGCOXMkhDEf6PI99UPW7iWnGhIX
+	 BiqT6Y0F++95mieliku76A9JvcXB0XJ6WGDwzCJ5QlI8ne1+Fq6wzTlsNTnFKea3ZdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dgTxompA;
-	arc=none smtp.remote-ip=91.218.175.58
-Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C578E606A32C
-	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 06:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C578E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eqQmzV5O;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B273606A322;
+	Fri,  4 Dec 2026 06:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B273606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dgTxompA
-X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=G8aDE+RwJCmm6kGmtHENWakIwKJaDEyt8L48H1Bjd5U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796364851; v=1; x=1796969651;
- b=dgTxompA28W1q5cRu8Yn8USAng3j9dj2edmub0yN24wyXRSuPE5yLXHyKDPJoXSHNt91U6lS
- hMdZYgcUXzAYaeC3rV+pZRj9x0kEKVtuArxGgMzRlPU6UwYNLxGIDfdm5iH36YuEJP7mbCl3zVI
- nsvBAdG/Rk+oNkZNCr/P2VgM=
-X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e3105e3498039673;
-	Fri, 04 Dec 2026 06:14:11 +0000
-X-Mizu-Trace-ID: e3105e3498039673
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 14:14:02 +0800
-From: Mengmeng Zhao <mengmeng.zhao@linux.dev>
-To: sashiko-bot@kernel.org
-Cc: Nitesh Shetty <nj.shetty@samsung.com>, dri-devel@lists.freedesktop.org,
-	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu,
-	media-ci@linuxtv.org
-Subject: Re: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback
- for dma-buf iterators
-Message-ID: <20261204061402.wtqovkkwozxn2ww6@zmm>
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
- <CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
- <20261201155938.3028275-10-nj.shetty@samsung.com>
- <sashiko-outbox-243800@kernel.org>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eqQmzV5O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=eqQmzV5O5hk7wVeb2zyO8XRlOkha4owI15yvjOSc2AxwksXWDT5BMXu9lNht2hMGU7rSj+eKMrxgX
+	 9xMcq1z3HS/DHXyJNJlQS/T5C58O+J4AQpqiIE5xBp/9jOe+cepE6SDqhHgOJtNsUFM4eSGhSFjABw
+	 /VJ3kjzMse9IFUJM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b125af26a8-6e26c;
+	Fri, 04 Dec 2026 14:17:22 +0800 (CST)
+X-RM-TRANSID:2ee66b125af26a8-6e26c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [25.255.2.225] (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b125af071e-8c9a5;
+	Fri, 04 Dec 2026 14:17:22 +0800 (CST)
+X-RM-TRANSID:2ee16b125af071e-8c9a5
+From: Jiahao Xu <xujiahao@cmss.chinamobile.com>
+To: Jan Kara <jack@suse.cz>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Guikun Yang <yangguikun19@qq.com>
+Subject: Re: [PATCH] ext4: fix out-of-bounds read in ext4_inlinedir_to_tree()
+Date: Fri, 04 Dec 2026 14:17:19 +0800
+Message-ID: <20261204141719.18432-1-xujiahao@cmss.chinamobile.com>
+In-Reply-To: <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
+References: <20261112091303.723243-1-xujiahao@cmss.chinamobile.com>
+ <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -69,93 +72,59 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-243800@kernel.org>
 
-On Tue, Dec 01, 2026 at 05:16:50PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] iomap: blocking -EAGAIN on -EBUSY in __iomap_dio_rw() breaks
->   XFS and IOPOLL
-> --
-> 
-> commit e6c38297f83152550306506a0aa0d60de11399b1
-> Author: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-> 
-> iomap: don't ask for a buffered fallback for dma-buf iterators
-> 
-> This commit updates __iomap_dio_rw() so that dma-buf iterators do not
-> return -ENOTBLK to request a buffered I/O fallback, instead mapping page
-> invalidation -EBUSY failures to -EAGAIN and zero-progress -ENOTBLK
-> callbacks to -EOPNOTSUPP.
-> 
-> > diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> > index 1cd907204501f..be7f3ef57d8a4 100644
-> > --- a/fs/iomap/direct-io.c
-> > +++ b/fs/iomap/direct-io.c
-> [ ... ]
-> > @@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
-> >  					 * the caller tries again.
-> >  					 */
-> >  					ret = -EAGAIN;
-> > +				} else if (iov_iter_is_dmabuf_map(iter)) {
-> > +					/*
-> > +					 * a busy folio is transient, let the
-> > +					 * caller retry the direct write
-> > +					 */
-> > +					if (ret == -EBUSY)
-> > +						ret = -EAGAIN;
-> >  				} else {
-> >  					/* fall back to buffered write */
-> >  					ret = -ENOTBLK;
-> 
-> [Severity: High]
-> Can mapping -EBUSY to -EAGAIN when IOCB_NOWAIT is clear trigger an
-> ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned()?
-> 
-> When IOCB_NOWAIT is not set, kiocb_invalidate_pages() blocks on
-> writeback and returns -EBUSY from invalidate_inode_pages2_range() if a
-> folio in the target range remains pinned or dirty.  For a sector-aligned
-> but block-unaligned blocking direct write in XFS, the exclusive retry
-> pass clears IOMAP_DIO_OVERWRITE_ONLY and assumes -EAGAIN can only come
-> from the initial overwrite-only attempt:
-> 
-> fs/xfs/xfs_file.c:xfs_file_dio_write_unaligned() {
->     ...
-> retry_exclusive:
-> 		iolock = XFS_IOLOCK_EXCL;
-> 		flags = IOMAP_DIO_FORCE_WAIT;
->     ...
-> 	ret = iomap_dio_rw(iocb, from, &xfs_direct_write_iomap_ops,
-> 			   &xfs_dio_write_ops, flags, NULL, 0);
-> 
-> 	/*
-> 	 * Retry unaligned I/O with exclusive blocking semantics if the
-> 	 *DIO layer rejected it for mapping or locking reasons. If we are
-> 	 * doing nonblocking user I/O, propagate the error.
-> 	 */
-> 	if (ret == -EAGAIN && !(iocb->ki_flags & IOCB_NOWAIT)) {
-> 		ASSERT(flags & IOMAP_DIO_OVERWRITE_ONLY);
-> 		xfs_iunlock(ip, iolock);
-> 		goto retry_exclusive;
-> 	}
->     ...
-> }
-> 
-> Returning -EAGAIN on the retry_exclusive pass trips this ASSERT and
-> loops back to retry_exclusive indefinitely while the folio stays busy.
+Hi Jan,
 
-Correct, maybe just return original error when the iter is dmabuf 
-without the EAGAIN convertion. Will send a new patch soon. 
+Thanks for looking at this, and I agree with the direction: the check belongs
+in __ext4_check_dir_entry() rather than in each reader, since dx_make_map()
+and the others reach that state precisely because the check accepts a fake
+entry where the on-disk format does not allow one.
 
-> On an io_uring ring configured with IORING_SETUP_IOPOLL, returning
-> -EAGAIN to a blocking io-wq worker similarly causes io_write() and
-> io_wq_submit_work() to spin retrying io_issue_sqe().  Leaving ret as
-> -EBUSY returns the invalidation failure directly to the caller.
-> 
-IOPOLL can't be used with dma-buf, there is check in __io_register_dmabuf
-and return -EOPNOTSUPP.
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201155938.3028275-1-nj.shetty@samsung.com?part=9
+Before reworking it, one thing worth flagging so we do not end up with two
+overlapping fixes in flight: Ted's -v2 series already takes that route.
+
+  [PATCH -v2 21/32] ext4: don't read dirent hashes from fake directory
+  entries
+  <20261119191719.1943298-22-tytso@mit.edu>
+
+That patch promotes is_fake_dir_entry() to ext4_is_fake_dir_entry(), adds
+ext4_dirent_has_hash(), rejects EXT4_FT_DIR_CSUM entries with a nonzero inode
+or name_len in __ext4_check_dir_entry(), and skips the hash reads on fake
+entries in dir.c, namei.c (dx_make_map(), htree_dirblock_to_tree(),
+ext4_match(), ext4_search_dir()) and inline.c. That is a superset of what my
+patch guards, so I will drop the inline.c hunk instead of adding a second
+guard for the same read.
+
+What it does not do is validate where a fake entry is allowed to appear, which
+is the rest of your comment. I prototyped that on top of the current tree to
+see what it would reject, and ran the ext4 KUnit suite against it:
+
+ - checksum entry: EXT4_FT_DIR_CSUM has to be the 12-byte tail at the end of a
+   full block, i.e. size == blocksize, offset == size - sizeof(struct
+   ext4_dir_entry_tail), rec_len 12, and inode and name_len zero. That covers
+   both the inline-space case and an entry carrying the tail type anywhere in
+   the block.
+
+ - "." has to be the first entry of the block.
+
+ - ".." has to follow it, but this one needs to be conditional: the
+   unconditional form fails test_namei_dx_map_pack_and_move(), because
+   dx_move_dirents() does move ".." into a new block at a different offset.
+   Gating it on the block actually starting with "." keeps the existing suite
+   (562 tests) green.
+
+With Ted's change the hash reads are skipped for fake entries, so the crafted
+image from the report no longer crashes on its own; the position checks above
+then reject such metadata instead of merely not touching it.
+
+Do you want that as a separate follow-up on top of Ted's series, or would you
+rather have it folded into his "don't read dirent hashes from fake directory
+entries"? Until you tell me which shape you prefer I will not post another
+version of my patch, so there is no duplicate traffic in the meantime.
+
+Thanks,
+Jiahao
+
+
