@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373344;
-	b=5EZtI4gkvMBrrVsSWNFhUaURVKxdUxRNEhu3AyrcXLk7tgAL7kSE9PZndBdgt6qVLd3D
-	 q5gMVCtNHukETyxYacfWE0zxFNrGd5DF8IH/4atkhTCQasbJLD2WBFeJnlE5zx2xc2fw1
-	 J+XXva3i9LW0KffnN3TLGeUc6nrXqInzHjO3cPq1vTaHgNclto6ZZ/tHRuBfn3I0iQVRI
-	 J18qO715OdfpDyR9hsE+bHsWSOaxvgsmmcNTzWXh+Zr/UXQhdQ46aNOg5AWHJ+wQ217sA
-	 l1NZZjHKDZSf8pRaTHMQmCiagpgoM/x+CAft87JdqZIxyAEAw9hfU/bcIhJDxoQQYiA==
+	t=1796373383;
+	b=bhWOwv0eRRTpv2hMqeKBj1B6t6OPUqFAFcKdU9LWRSCQsR7lKxpVVzwQ3wRKvWffahJa
+	 ap0gMEc/wT70Zf5Te6IkRDn40/AQt1AaynUIZb1HL3gDipG8obojXM0Ab0/FLw5d4S4qL
+	 WG/OtopZkd6ioCVw41XoKNSjte6VR7F7h+cu3Qv3+353GEWU9O8faHW1wxkg4TEBknztS
+	 QMD/UsWXVULpotwznm4xCaClH+RmEznh3pNKDM4ntXEx1J47YRCRHEi+aEtr/VwGsIdQP
+	 jCmMcQZnGat2I7s51BLVASaMbVaPoSNwg4uDSSqTeXu/5wPLUMp/DtwHG9DCebpxfpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373383;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=bms8o4Ku3QO0JoDiTXv8hwvhTcwHYfZaGFPj0VmLMTQ=;
-	b=4fGPFP/XVy09cmp0Cjac4mvvSpujU+LP9pSOd1W0FQ1ye2eJ+kQPr8I1TV6qNlMAP2Yg
-	 8O6JziIkPWOiEPTykAe82fnYSoMVaeL/tJA1C4NsHerUomdLBeaA1z7HzRPPqYFPMiTam
-	 VtKqHOhYdfxZZj7OZGRiFX60lesdQseHTl0fRB/E7qNe9MwktR34fy0qSu6JHQddwQ+Dx
-	 J6oRgtQkPJ+a0BO9C5v5EU2+DD8cmkJD9tPHQ7t7vbe3fpAiGaI0wuuYnLlij3hkDyE4J
-	 g2NC0pPAZxpXpEzKb/Pi3vr0iceei6sznkFtGeiNglahPfrXZ3/vZhUa8Mg6iM5/ayw==
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=gvcoHyUP0Cyl8Mmr27SjPpEKZbxHAaczu40DFOPAiT7XCmx8KAfeCoh4GRZ8KHULLNAo
+	 eZ1XuUOAwHX1dG7YT5RlzcOgQPS4wqZ0TqEbj3V/Izzg8Du70dDMUziLMkMopKz2I/t89
+	 2XwqKmFfcV1gSH+KtIeYVPVbuZ29iukpg8pQi7XpI8L2mkSsrV7jwOtc54qRsWzBm+xqR
+	 Drh8IQidDoISx1I0arGmScS7FQiqm/a1mhjQXCgQgbuj3v5kukPb+OtJLl03JT6iWnfXQ
+	 wzdP5KmKwbvkBmjWqDg63uLCDz/NIohZEF/5H1ZoJdJhIJFNf1GnPtfEoxyoJ4V+KFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,28 +23,29 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C491606A32C
-	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 08:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C491606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBBD60A3816;
+	Fri,  4 Dec 2026 08:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEBBD60A3816
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id E9A3568B05; Fri,  4 Dec 2026 09:35:40 +0100 (CET)
-Date: Fri, 4 Dec 2026 09:35:40 +0100
+	id 79F1168B05; Fri,  4 Dec 2026 09:36:17 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:36:17 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
 	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	linux-btrfs <linux-btrfs@vger.kernel.org>,
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
+	Eric Biggers <ebiggers@kernel.org>,
 	Carlos Maiolino <cem@kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
-	tytso@mit.edu
-Subject: Re: [PATCH v20 15/23] xfs: add XFS_BMAPI_UNWRITTEN to unmap
- unwritten extents in __xfs_bunmapi()
-Message-ID: <20261204083540.GE18079@lst.de>
-References: <20261202165653.767961-1-aalbersh@kernel.org> <20261202165653.767961-16-aalbersh@kernel.org> <sashiko-outbox-246296@kernel.org>
+	linux-xfs <linux-xfs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v20 16/23] xfs: don't remove written extents past EOF
+ on fsverity inodes
+Message-ID: <20261204083617.GF18079@lst.de>
+References: <20261202165653.767961-1-aalbersh@kernel.org> <20261202165653.767961-17-aalbersh@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -56,17 +57,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246296@kernel.org>
+In-Reply-To: <20261202165653.767961-17-aalbersh@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Wed, Dec 02, 2026 at 05:09:18PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Should skipped written extents count against nexts?
-> 
-> Jumping to skip falls through into nodelete and increments extno even
-> though the extent was not modified:
+Looks good:
 
-We can safely skip them, although not skipping them isn't really a bug,
-just less optimal code.  So if we can fix this easily, it would be good
-to not account them.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
