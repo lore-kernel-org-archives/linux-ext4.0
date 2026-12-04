@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373189;
-	b=uiNtPlsVbOk3UDsdWRiJjqcQKZ3G8738Wfdv9o3b5tsGbjm/daVKjt8Jp+eYlRPIrbyT
-	 ZXYGuHU8ejdIi1Cg0Zj7rNQBVdGSAkK7AH3zaOIvALss+yeKZwLKZIT2j5GifNXjnAtWC
-	 M61RkrUsTtOtbwdIlYkr4sEke7YncygLD9mIkxSohwIuDYdpw7KeI9BJmnqDs4bZncj92
-	 ZHY6UP4YVixBiNXFkFYPwLjQx2RI0c85UDRE25fmUQrlymdYz2G1Zr9cTvlCoDIc703aq
-	 WykJUWXPnsDuwGMv+aWLmvwDQdIShZDwg+5og4Vjr6Rmv7nwTK/mw/e/M/nwCI6arJg==
+	t=1796373266;
+	b=VxyHaiUQkzjrcntqoo0jDO7d0B6gqr7sDHVWpaeHJ8mSvQEcs8q4r2bX1wSbva9T6IwR
+	 Yp+3m+zuAhhFAXpa4/aEm6a5eUND3v2oYmwVDWnCpb6+TSYuAaa/Xqa/HaA5xvRw80Dy6
+	 aN1fQjXwwOjGWPKXKKiBgrM9Qh6zHxc4HwXlfjjHRR7Yi3xA0MqLqSeil+j20jzDSzUpT
+	 Qf5R4XCJNjuhVJfZ6XeVhX+MuONQWwCrp6Cth5aPgu8NdHK7WgDDNyslHZ7ZSmlx8xlyD
+	 +m2LxAKIMSOm79XndH/EdvRZCXEKfo23TX1JNiYNAeA2WDGwOtu5i8GACVUDkEJThpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373266;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=vrDeS5JsMVqJsS7pNOHfcx6Psz3RALAnJY3UYWJHCFI=;
-	b=Pz5Lzzlm1aLxMpSJym69nwWro5LpHakSqBlRNZITRFQ9z9Uvb21VjLl9R0gGCUZCDLFk
-	 BBa9Qah+17ho2PRDW9clmi7eB451Ocp+hYIvgcLwmjcvIqEOZ+XIGOIXeGV6KxbfLVXLt
-	 y1za3xPsoGHsTdu9WeU9UWIH2cqCg0tk6/ocigIWp7yBpFClUlC34uylDLRFFFKIhkr4V
-	 wopayIqiYxSs12bj/nXXDfOOJqXqnvLiTf+nohC5yIfw/Ik1dgVhR8HSKHMPsmtU7yjzQ
-	 juVGv+KOugbO9AuQMgvFP7NuBk/4X0Jg6q4CGw8uE/FUFUn1Mt9OMO8WsZKgQIJpeiQ==
+	bh=uC96Ue9hSAU0NzrvNQZQJvP4YYpvHvUCspmrkcloUMg=;
+	b=XGaLREQpdoq9dHs0jvutZffr1t19pNS/ib6+zgZdhlgzOSA8ebnkBwSVeq9oBvBTA9Ec
+	 hEll6ZdYOQddzWyTSXwQi8ukkd92Rr0KcjM2A9lLMALvegZW2QrYfyzlrLmg6XYqo2xM3
+	 SwS2eD5r8gySZfSXV6Hdpf1DjxOwo5/F1fUf/BzRlPnC4e5SZe5nD/QSdxZgbi4my2dnL
+	 JkNC+bO9j2sJyeVcMkCkChqLa3fMQn5xF57G227jiC9MvseRlYtYUZDeAkJkJgzGnoFxV
+	 vB2eIDjJ02x64RNDmzLQmNWrAodaQkVOK5IFpbn5OYN0bMp1LMCUlDPlNt5SIDjhQPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,28 +23,27 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2717F606A330;
-	Fri,  4 Dec 2026 08:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2717F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8F2606A32C
+	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 08:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD8F2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id B1C5568B05; Fri,  4 Dec 2026 09:33:05 +0100 (CET)
-Date: Fri, 4 Dec 2026 09:33:05 +0100
+	id 4187268B05; Fri,  4 Dec 2026 09:34:22 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:34:22 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+Cc: sashiko-reviews@lists.linux.dev,
 	linux-ext4 <linux-ext4@vger.kernel.org>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
 	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
 	Carlos Maiolino <cem@kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
-	linux-xfs <linux-xfs@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
-Subject: Re: [PATCH v20 13/23] xfs: handle fsverity I/O in write/read path
-Message-ID: <20261204083305.GC18079@lst.de>
-References: <20261202165653.767961-1-aalbersh@kernel.org> <20261202165653.767961-14-aalbersh@kernel.org>
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v20 14/23] xfs: use read ioend for fsverity data
+ verification
+Message-ID: <20261204083422.GD18079@lst.de>
+References: <20261202165653.767961-1-aalbersh@kernel.org> <20261202165653.767961-15-aalbersh@kernel.org> <sashiko-outbox-246315@kernel.org> <axFQy3cj0V7d-xS8@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -56,16 +55,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202165653.767961-14-aalbersh@kernel.org>
+In-Reply-To: <axFQy3cj0V7d-xS8@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Wed, Dec 02, 2026 at 05:56:43PM +0100, Andrey Albershteyn wrote:
-> For write path set IOMAP_F_FSVERITY flag telling iomap to not update
-> inode size and to not skip folios beyond EOF.
-> 
-> For read path let iomap know that we are reading fsverity metadata. So,
-> treat holes in the tree as request to synthesize tree blocks and hole
-> after descriptor as end of the fsverity region.
+On Thu, Dec 03, 2026 at 12:25:49PM +0100, Andrey Albershteyn wrote:
+> This is quite narrow but seems to be correct, I will move allocation
+> before bio submission and pass it in io_private down to completion.
 
-Looks good modulo the nitpick from Sashiko.
+Sounds good.  Except for that the patch looks good to me.
 
