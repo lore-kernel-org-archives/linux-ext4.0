@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391725;
-	b=2ZUfARIRqNlqf0CRD8xhCCOcCS+P+3zFVEwFm5bus12YZg9aJxSeAUMl8fDi32fryHqO
-	 elgOYByOcid8uonLe6kVLLgxpXXR/KKywY4yVrbF1FbUW0eQ7xjw+2HYLnKWidhNfLFz/
-	 6FKY58kX/2JLIbIzOg3l+wghoh3ZHBnEkufMwk1DMemnDUAIjwIKuH0Td+9FKx5n9uqKf
-	 dVihztG8nyWysdDbD8m6ldnMNtpjaMKrdwVAjwUueFZ+cHPJOvd5eY4JM0H+O6xjzPie8
-	 ZzMbm2SYzwbDKvbFVbjeXYvKsDCMCXMk0rvfO4VWogD85VttewyS9cCsVAnGAaZDtEw==
+	t=1796392892;
+	b=3bwSbXStcOKj+ZP1ctAU2MM/hV9ApGOQmhS22vPsDca04OL1rLRchVQGAg2iYd8MkcIc
+	 Pg30s+KEhhT7GT7pMQFUrfPZOnGkqKR9Xp/W5vjWBgO+CGdgzSUU2CVc8Eidy3Qd01vGw
+	 knsLzLwUVaxAyZJPsSa3e44cKZEvH1rITdS2QarWCkzqQ02zRJAOhada4BwyToYItFq2y
+	 g5ZWZ/sBgBi0rdmpZ4oJ9SUstODZG18BZ1irg3sM0XSXthxQAL+N/ND6TWRfC/teOQ1lA
+	 m7+WZ6chbHMVWYj7UoteZqMBfXA48lGWNBekEIlXuR/nPiXez1zr5GtO0kuz6dlJzdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391725;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=13vKkZaq7SUNcycbqPmsCbmVJOeLo6sdZgIEGxfGUqw=;
-	b=YdWMRdlq2jFE2ef9qWVZkCyfGdrl5nxuyLaRN+7ZIYOvjdZXIzoWAPyVVaNDjiy8erBR
-	 ixZK10BRD0khWc3PCXhxSrSK+TKjvdvoVNl6+oa+/iISZYhrEg9x9gk6coDkq7cr9zWoS
-	 m+Ewot/jlmg0837UoqdsXi9FJbnFXSFBHYlUDlVuO18nADVB4gA03zUwb8Gw+EBhEqey+
-	 Tgi8fi7ukCnu4wZOhGLBBRX5t9I6LveBaqw5H8zpTbBlLxiw6VwwXzNQ8SDpVFWgC0b9t
-	 6qlZaDSq4yV5ciFk35Bb+B+/cBOtsxtnx1uagaKsXAIvJeWh/fMF/btD4nWZ0Pc22Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392892;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6IaIoPYxS2iGE13/ngtrkXa2Nt4/4Nx8I4q/9lGqznw=;
+	b=o6FHiRa7bojZSMXi+sLSukFzMy2KbMPJuPl7x+3u06op56/F4KQnU/pA85y2s314dxGt
+	 zA2QDymPlI8S6E19gdj8Oo2S6vhAFd6AEAIjgeKW9Rsm+GR+SXeRJnQ+I3bI9uNsAcvnR
+	 cS2E6F/oufbzclsnv8RhDley8rdcwL+wPMqv1WY+zofTN3PCivRDPBfSofdP1djhnIO0i
+	 aKdY/Kh99wEX2Shfx/BRwC4OxXbei2ghq9AkU+nfxQH18/vMBzhbxxTwDYg+F1TjMeOGB
+	 kSuSsEPLACnq099UyMvCtVltJEi2WGkKG6TpOPTLSVUH11HC3O8Ab8XN6cr5Re6YrCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAKq2klu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="o/ArYzx9";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0520E606A322
-	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 13:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179D0606A339
+	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 14:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179D0606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAKq2klu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727AA1F00897;
-	Fri,  4 Dec 2026 13:42:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391724;
-	bh=13vKkZaq7SUNcycbqPmsCbmVJOeLo6sdZgIEGxfGUqw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hAKq2kluAOv/NRCHcVrtQ5nInFRVWRSlKUY15y1r1pIyw0UqDNS+GLYgXCFg5G5Qx
-	 T4z9cXmVi/nakh/GafUa3E+9dIde6xISeb/LWoVNbWMDolnsOxa3B6tk65DZHbjRMW
-	 1YSk7i105eKzPXtgbS3hOll6fbjKKacF19+vLohJ/bH+HOJb6iYn4BSXs2oQ5IIk2i
-	 PrHFW7MUbQpDRdEAeP9OqZ+5swZ8y1RlhQpKGB/ru1V7O2TE/TNo7kMfSH3sIsmxfs
-	 KM8FK+q3ZkSfRbpjSyfcWqtOqKjox9Qww0VYGxTE3+yQs+YugZbbuvUS8O0v3B//9I
-	 1SQ+hPTOYZ/sQ==
-Message-ID: <sashiko-outbox-249887@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: stop walking the whole fsmap meta_list for every
- extent
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jyun-An Chen" <jun930436@gmail.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261204132915.73095-1-jun930436@gmail.com>
-References: <20261204132915.73095-1-jun930436@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:42:04 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o/ArYzx9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6I
+	aIoPYxS2iGE13/ngtrkXa2Nt4/4Nx8I4q/9lGqznw=; b=o/ArYzx9qIH4KJZJM1
+	4DzhxDsASbOZlUwnaNbaHkZi4iYfADufqAaEVEXNNJIaypw0j7c5sXTN0rKBDC4C
+	hweg9PSj1gR027xS2VP6zOb12L9+yknq498DBHhIYff83Uv6vglWWj233TMB17FL
+	Zwx4we1S09TXg+Iwr7DrVyHJg=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBXMiqXxxJrk2_7Jw--.21252S2;
+	Fri, 04 Dec 2026 22:00:55 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: tytso@mit.edu
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org
+Subject: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+Date: Fri,  4 Dec 2026 14:00:54 +0000
+Message-Id: <20261204140055.832696-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,40 +63,62 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBXMiqXxxJrk2_7Jw--.21252S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw4rKrWxJF47Jr4UJFyxKrg_yoW8Wr45pr
+	90yr1rGFsrX347C3Z29F1IqryfW3yxKr4I9ry2gryUZFy2yrn5tFZFkFyFkF17taykXa4Y
+	qw43ur18CayfZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_hL5UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0Bh3hWsSx5ifZQAA3m
 
-> ext4_getfsmap_datadev_helper() is called once per free extent and
-> ext4_getfsmap_meta_helper() once per block group that starts with used
-> blocks.  Both walk the entire remaining gfi_meta_list on every call,
-> although the list is sorted by fmr_physical (list_sort() in
-> ext4_getfsmap_find_fixed_metadata(), and entries are only ever removed
-> afterwards).  A GETFSMAP query therefore costs
-> O(free extents * fixed metadata extents).
->=20
-> For example, a 4 TiB filesystem (default mkfs, flex_bg=3D16) has 6210
-> merged fixed metadata extents; with 200k free-space fragments near the
-> start of the device, a single GETFSMAP call returns 408k records.
-> GETFSMAP needs no privileges.
->=20
-> Stop each walk at the first extent that starts beyond both the current
-> range (fsb for the free-extent case, fs_end for the metadata case) and
-> gfi_next_fsblk.  Because the list is sorted, no later extent can satisfy
-> either branch, and since neither branch runs again, gfi_next_fsblk and
-> the local fsb cannot change for the rest of the walk.  The output is
-> therefore unchanged.
->=20
-> Time for one GETFSMAP call returning all records, measured in QEMU
-> (TCG, arm64) with and without this patch:
->=20
->   image                                   before     after
->   4 TiB, 200k free fragments near start   92.7 s     3.6 s
->   1 TiB, 200k free fragments near start    3.6 s     0.94 s
->   4 TiB, mostly allocated (meta_helper)   17.2 s    13.0 s
->=20
-> Assisted-by: Claude Code:claude-opus-5-5
-> Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
+The EXT4_IOC_MOVE_EXT ioctl manipulates file extents directly without
+running the permission hooks used by regular reads and writes. Check
+read permission on the source and write permission on the donor before
+moving extents.
 
-Sashiko has reviewed this patch and found no issues.
+Built and tested on x86-64 QEMU against the base revision.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204132915.7309=
-5-1-jun930436@gmail.com?part=3D1
+Fixes: f156524e5d72 ("fsnotify: introduce pre-content permission events")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Additional test information:
+HEAD commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+git tree: 194227446ae61b4971eea1b7bed06856fe3cc477
+source version: Linux 7.4.0-rc4
+compiler: gcc 11.4.0, GNU ld 2.38
+A reproducer and positive/control logs are available privately to maintainers.
+
+ fs/ext4/ioctl.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712c..be272853d1fa7 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include <linux/fs.h>
++#include <linux/fsnotify.h>
+ #include <linux/capability.h>
+ #include <linux/time.h>
+ #include <linux/compat.h>
+@@ -1687,6 +1688,14 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		if (file_inode(filp)->i_sb != file_inode(fd_file(donor))->i_sb)
+ 			return -EXDEV;
+ 
++		/* Extent movement reads the source and overwrites the donor. */
++		err = fsnotify_file_perm(filp, MAY_READ);
++		if (err)
++			return err;
++		err = fsnotify_file_perm(fd_file(donor), MAY_WRITE);
++		if (err)
++			return err;
++
+ 		err = mnt_want_write_file(filp);
+ 		if (err)
+ 			return err;
+-- 
+2.34.1
+
