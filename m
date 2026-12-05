@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394905;
-	b=aqgpb3gvK7DILKxtNcJci8GxfMyD9S/LJQUe7nWQ2VOHTPSh16o3p9yoSdU0xmy1N2K3
-	 cSr0FxPkgj0HOTNZ563FMErlmK+aZVla9f57qNqpPJNoCN020z/I2Uh4ujj+uQQu0MUFC
-	 y0S7oqHij67K3DfFqRkfAQrzTvzvEm5BEQcL6a40ZQGA7JXYEW6DqXxfxy1St9vq8p2xb
-	 Oo1iEZM9e4EFr0Eh/wrCX/3AalcgsxYlVP5XcCWToV0da4/22nXT3vj2Xm4r2sb74HruW
-	 lKMDbpq1Za+9DpCNa8N4d0LXFVL+Tq+xbZhicsztltDQHCb4LPpCKdf1ehw/FeCdqpg==
+	t=1796458900;
+	b=lYqIdgGGFl0YynBcdMOnD9t2ojt4Q8oxiYmbRhm/RpnJz7StcB/fvU3i/UDfvNLGdHe7
+	 NvTAOnpCTKne62O7Jjq6y9CIYLeJCFtRM2d5YUhZVubi4nLqdGty1og0itDu04RCDYvBK
+	 4kymt/YjaHopNwnQZ6vMsR/7LgTmncA3WRpvqU9fSCkPWRvWzoIs/gZ+/Ho/ZTE3mRli5
+	 JsQuhXcsawfjrk6UhutZfUIb11WoJvwwnUHmU0o7Rqd3fR9C1QZI8u9zf/u6Pm/DmGt/P
+	 VLmcEkWsmmmNriS0IGEJS1NqKaoBRmRgRQxp2StKDr85wRIMiHEPRIsLQwLf4CTdvig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394905;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fQ4xq5ibtZP60mRWbcv8teZny6qIQXFTMlb+S7csANg=;
-	b=KclF5jZoFPhjCHwVIh423QA2kfeR6phyKNoNYCUGP5o+ezwNTmBImJNLv8447BN6w5xa
-	 LlYBCjNBFuLsni1RZJkYCWPiYaI/FUXMkyy37tbP4E5+NotIijqcGwJjn7tSJFKeK1kgk
-	 w67DXpAThi6agAZRDGwmec/a2IJMIru5UaHbn2yppX2b21yDZhYoSwyHGnoPvTX2JmSdx
-	 C7TjCi5ReyCVqjjWtwzSkzlVWvzaR0Dv87/ekYIs91/C5LPKb1Wm8IQe+L4w9NG83oH6q
-	 mJkM3NgP0VoavYNQpRkrAkq+jfcqSrwHur5bMzaagHHU8B7xeYCFuJgbtxWrB5CsDNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=82TRM9zzm2RWwhcfSux7K7U+D5mqlf1Xc/cjBBfOwaI=;
+	b=BTuo+hrlPyxUWHr2GUc0sb6Er8hU/UZcB4RDLmYrEOUujqNIRy4rgIt3Uo3c6oqsf8sx
+	 mq1/D3wtvbYU/9G0yq+P9UHhmhRnGDdhcqzY4qrMsmRYVCZubDQYP4jIWhJcoZI6UyOjB
+	 uirRdl8LvlonzGqL8Vw+PoE2pmSodAaqA0HfJxINn7kUYF0q6eYGWMu35TvjkzLk0hQ59
+	 XHxvC19rOt79ZvWOxKThxd1teAUUvRqjy8pWDVfcMF9F//VPgWdh/WCVEzC1GDlLadSbv
+	 tFIcd852rK5w3MEBvofjHQNBlOz6gujwymU8MOyT4J1ONjK/wHba8J8ikm9eYzgUTCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GA1nwrM/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0jmafNt;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADE1606A322
-	for <linux-ext4@vger.kernel.org>; Fri,  4 Dec 2026 14:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FD1606A332
+	for <linux-ext4@vger.kernel.org>; Sat,  5 Dec 2026 08:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4FD1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GA1nwrM/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A0F1F000C2;
-	Fri,  4 Dec 2026 14:35:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394905;
-	bh=fQ4xq5ibtZP60mRWbcv8teZny6qIQXFTMlb+S7csANg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GA1nwrM/tfiWbpgajQoU/7QbVOF0U5HnQ8OX9l6qLnBQWcJXsvU9sPUrFgknjl8JW
-	 usoSkhXSSaVc2hZrOMmOUGhsgZ1gBW4Xw+m8MoZBUmXx6rE2J/qSSxQkk05ZZgTvDr
-	 qfnzyH23JfDO6oIeDmRHL9Y0WVQBbuX2A1timx40yzBlP8qBqPzjMrFNPQefCqSE/y
-	 pDc92OX6zmDsveq4PaW/0av3haxkjq0ZQypDdZuloPwTL3flaw/A1OFY3tWAYIEqdS
-	 sOz+QayZasq+fM7Q3kzOzp8wRn7dqn3w/Jn0UAl0rJMHZe+sztQMVrJpqP6exMVUCd
-	 29TsuPGao6k9A==
-Message-ID: <sashiko-outbox-249984@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261204140055.832696-1-shawnq1@163.com>
-References: <20261204140055.832696-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:35:05 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0jmafNt
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1964875c88.0
+        for <linux-ext4@vger.kernel.org>; Sat, 05 Dec 2026 00:21:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796458899; x=1797063699; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=82TRM9zzm2RWwhcfSux7K7U+D5mqlf1Xc/cjBBfOwaI=;
+        b=y0jmafNtMCYYklPyip8SWYFS2VpDd1EyenWucjDbKHNrQFx8bYWBQ6UAzaJ2Y+qo/2
+         uxpPkGC1TH1I5+FssF7LNlw1PWTUPxGcTma3cL3H8yTORqSGGLZIAcH+EMqwUnjwzPqW
+         Ry2uxSfIj0PvsR8y6qeCeBCe9bbrHaaF9hqes2vRRuOwRojB4yEj9qAUDjwch02yd/7j
+         syJLkefd8+R9RHdHAPgZSKvGM+VMBe1oe9eJ/WdQXaSAg12Q8h+O+lpOt21Gqy1lrqCe
+         a070au4EiniLt+ykl5k99uL3qx9eiifdEKFfD70/XBcJ9Xj4pI3J+Svr5YtKO+Fz1Dxz
+         ml8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796458899; x=1797063699;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=82TRM9zzm2RWwhcfSux7K7U+D5mqlf1Xc/cjBBfOwaI=;
+        b=2QZsn6jpm++n1gykh9r0V5bdq4xlx8qX5/TvmJ5n2Ap4EyHNnHlo+F+BHbPvQb/mLO
+         iUUrg4oklP8s4V5ZiLKz+DTd05NoNRYBLZbRXTLDY9XdNMEy7YEPdWQ2n/dQqGyx+4BE
+         E8SED1qNmf2N/FDhLnnT44NV9AtjRnWSZQP7fuLUstDHBu/gL9//uEmecgl1eZAhtJ9s
+         Xhk7SreENUc9P62RUddP71t8Ww/jujaZF1BJ6dE+y75GLaW5SUmuhn5S3ssFxowISluv
+         WecnSrbb+SsX0Py6Kfq8j7HqVqBMyphgHFJZdG0MYt2Mc3BZBpkjhOWGR+OzfJvvJQs8
+         3QRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdh3hY18h6C+AxSnGSaiWsUwddFlMG2fbQJK65UOZcCmZ44xkW140Yc7XkZmNjKoOotP9PBYIW+a3x@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZPl/79PBclgkTqHremFzzAvkHKE28U8Ca6EVbucb3UJ1WyiW2
+	FvBdyYJZCQn/TAhUE+luxhiHjnwZt9soutD4MUfH+Qv4A8GNWag2SnZCifTRZhSG
+X-Gm-Gg: AZFdTZcEPMxRsFSgQbd8ZcHzTWWjAJuycIbZmmTvho1v7cXwy5ttS0imglkn1IQ8zzg
+	Fg+9kljhYGid3mP2TzKinWPdBruQm+QdF4KqMG5Vb86A4Ju5W5BnHH41eJR+JtoHDtCm3TahqwE
+	v7lph8FZWc7W34gk/7S4PRaYaDBBQdABgbHrx0TuUL4Qv3W1CWoVwOgAqo7QLfgKeLwakSXm6g7
+	7sDKZDPRqdMRhGLoVhxQ4uMUu4KyjHx08OzumvN3VIBMJ6eE0sPs/RocvZe8MHBBPFtheI2R3wz
+	iS3FSdjp46fAcaG9v6FShRoHYTB27RBMUf5XUbDnUlqaHB7lttCI28oBc11mcS+TW/jLT/S03iG
+	sJw1mxcdyxFAA15LbL628YnoohLgfzkXUToOUk2gkR2ApkkB0aTZCkYlDIMpQtxb0KFWOnDFo43
+	3aHLYBWJDOlH6fjiFSxkkAnp3P10/IxFoKqwgAQ2Hmr79zTzRvxx4Ya0Msl3qMPNyknv1r+eRIR
+	6fH83p9x+elHT5q533t05ZOJDx5KHlOdfYduKEEysEh3HMcItaRcsVbipx7MTdLcW0b784EiZwd
+	uWzeT0qswNul+pmv+D4+s//smEAeD1H/vq08vD1l96FnUxyYT7PofqcxrcyJ6EFShz0=
+X-Received: by 2002:a05:7022:7f0e:b0:1b5:6441:a323 with SMTP id a92af1059eb24-1b5d70cea74mr4082389c88.9.1796458898851;
+        Sat, 05 Dec 2026 00:21:38 -0800 (PST)
+Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm14023990c88.7.2026.12.05.00.21.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:21:38 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ext4: validate dot entry before reading dotdot in htree readdir
+Date: Sat,  5 Dec 2026 17:21:34 +0900
+Message-ID: <179637501338.1425433.8835682775805888953@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,82 +98,69 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ext4: modular build fails on unexported fsnotify_pre_content()
-- [Medium] ext4: EXT4_IOC_MOVE_EXT calls fsnotify_file_perm() without
-  range info
-- [Low] ext4: Fixes trailer cites f156524e5d72 instead of 5121711eb8db
---
+ext4_htree_fill_tree() locates the dotdot entry by advancing over the
+dot entry according to its on-disk record length. A corrupt record length
+can make that advance land outside the dx root block before the code reads
+the resulting entry.
 
-commit 2e710f64b8de9e73123cefa3e48b3150f38ed001
-Author: Shawn Shao <shawnq1@163.com>
+Require the advance to land at the fixed dotdot position in struct
+dx_root. Do this before storing either root entry because the readdir
+rb-tree persists across calls, and an error must not leave a partial entry
+queued there. The check only runs while the root entries are emitted by
+readdir and adds no work to indexed lookups.
 
-> ext4: check fsnotify permissions before MOVE_EXT
->
-> The EXT4_IOC_MOVE_EXT ioctl manipulates file extents directly without
-> running the permission hooks used by regular reads and writes. Check
-> read permission on the source and write permission on the donor before
-> moving extents.
->
-> Built and tested on x86-64 QEMU against the base revision.
->
-> Fixes: f156524e5d72 ("fsnotify: introduce pre-content permission events")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+---
+Changes in v2:
+- Validate the '.' rec_len before inserting '.' into the rb-tree, so an
+  error cannot leave partial state for a later readdir. This addresses the
+  Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-249274@kernel.org/
 
-[Severity: Low]
-Should the Fixes tag point to 5121711eb8db ("fs: enable pre-content events
-on supported file systems") instead of f156524e5d72 ("fsnotify: introduce
-pre-content permission events")?
+v1: https://lore.kernel.org/all/179636470936.1110822.11479118660789833770@gmail.com/
 
-Commit f156524e5d72 only added the generic infrastructure, while
-5121711eb8db is what enabled SB_I_ALLOW_HSM on ext4 in __ext4_fill_super().
+While testing v7.4-rc3 with an LLM-guided test generator that we are
+developing as a research prototype, we found this issue.
 
-> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-> index 83630cd40712c..be272853d1fa7 100644
-> --- a/fs/ext4/ioctl.c
-> +++ b/fs/ext4/ioctl.c
+A reproducer is available on request.
 
-[ ... ]
+ fs/ext4/namei.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-> @@ -1687,6 +1688,14 @@ static long __ext4_ioctl(struct file *filp, unsign=
-ed int cmd, unsigned long arg)
->  		if (file_inode(filp)->i_sb !=3D file_inode(fd_file(donor))->i_sb)
->  			return -EXDEV;
-> =20
-> +		/* Extent movement reads the source and overwrites the donor. */
-> +		err =3D fsnotify_file_perm(filp, MAY_READ);
-> +		if (err)
-> +			return err;
-> +		err =3D fsnotify_file_perm(fd_file(donor), MAY_WRITE);
-> +		if (err)
-> +			return err;
-
-[Severity: High]
-Does calling fsnotify_file_perm() here break modular ext4 builds
-(CONFIG_EXT4_FS=3Dm) when CONFIG_FANOTIFY_ACCESS_PERMISSIONS=3Dy?
-
-fsnotify_file_perm() -> fsnotify_file_area_perm() is static inline and
-emits a direct call to fsnotify_pre_content(), which is not exported in
-fs/notify/fsnotify.c, causing modpost to fail on ext4.ko.
-
-Using the exported remap_verify_area() helper or exporting
-fsnotify_pre_content() would fix modular builds.
-
-[Severity: Medium]
-Should this pass the requested byte range via remap_verify_area() or
-fsnotify_file_area_perm() instead of fsnotify_file_perm()?
-
-fsnotify_file_perm() passes a NULL position to fsnotify_pre_content(),
-omitting FAN_EVENT_INFO_TYPE_RANGE from FAN_PRE_ACCESS events.  On ext4
-with HSM watchers, that forces full-file hydration on bounded moves even
-though me.orig_start, me.donor_start, and me.len are already known here.
-
-Calling the hook before validating the range also lets invalid or
-zero-length requests trigger blocking permission events before
-mext_check_adjust_range() rejects them with -EINVAL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140055.8326=
-96-1-shawnq1@163.com?part=3D1
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f..95dd2d1a76c2 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1041,9 +1041,19 @@ int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
+ 	if (IS_ERR(frame))
+ 		return PTR_ERR(frame);
+ 
++	if (start_hash < 2 || (start_hash == 2 && start_minor_hash == 0)) {
++		de = (struct ext4_dir_entry_2 *)frames[0].bh->b_data;
++		if (unlikely(ext4_rec_len_from_disk(de->rec_len,
++						    dir->i_sb->s_blocksize) !=
++			     offsetof(struct dx_root, dotdot))) {
++			EXT4_ERROR_INODE(dir, "Corrupt dir, invalid rec_len for '.'");
++			err = -EFSCORRUPTED;
++			goto errout;
++		}
++	}
++
+ 	/* Add '.' and '..' from the htree header */
+ 	if (!start_hash && !start_minor_hash) {
+-		de = (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
+ 		tmp_str.name = de->name;
+ 		tmp_str.len = de->name_len;
+ 		err = ext4_htree_store_dirent(dir_file, 0, 0,
+@@ -1053,7 +1063,6 @@ int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
+ 		count++;
+ 	}
+ 	if (start_hash < 2 || (start_hash ==2 && start_minor_hash==0)) {
+-		de = (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
+ 		de = ext4_next_entry(de, dir->i_sb->s_blocksize);
+ 		tmp_str.name = de->name;
+ 		tmp_str.len = de->name_len;
