@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460062;
-	b=fdGeyAFSk3cRtxhYHrAwLhrOec9dcH2U/8nsOnPIWjjHleqDzakJu41bZunmc2garNJX
-	 lxJognmgx3WvSIOTO668N5tjgON4mp9thbQ7JbbjtVBgU61uLb+yFjOKVlkwObhCUvrQt
-	 QEJ4KQ4b96japEVyAJkzfPydHBI4qMQiXySz1PFtMMSWO+AytmIsZZC0bd3gvaaL7kWf7
-	 hnY3SuzEHh6yefgGQyRzVHeKPEEvJXL2DbNZqWrLzc67mJeKQBMtbAUIDVNMisYjnZDnP
-	 0OtIO1xnCb1YAdsHl0evr9USEG6duSKrVPK/0wM+JPSLTy+9lKWVBG4cXxV2Xsv6aMw==
+	t=1796464623;
+	b=bbdmKsH/SEmqvKr87UmjMniNyKP3tcBeDEnEAqIBnRoncqWNx1CTgVAxvqzxfoxgjgne
+	 13zsRZBeI5A5YcmXIOBvVNsWfCnaDYa9tdRjwhtBUMEvPL4T63ofyzlfnpSopX/tw/LID
+	 q+d+j6586zdOHhBz99cYIfTmaiGylDHkcvqNGmlt53N5UdHBaj7oZpOqOpZrOCQvVMLNh
+	 k+bmNDcSs70hr+Q8r8/yov/iUsA5yLyIvYDm4d3wCIv3nMWEtoe2MDGGd+qRJPi0vSqQP
+	 O4RyxQo6LrV8MMss+DxwWWGZTqY1rf/vFckOLWeat/e71p9BiryfWmVCwZ4qOiyJL7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460062;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2z7lE5+oGPexrrfJAX247f5uLuiUIGhwhUzZI53Z3Ps=;
-	b=DknTIgPVVeF8JnBpQs1goYX2Za/Kaldj1F915V0/eNGPggoaU9L98jaRf9IpRpSw5hVu
-	 R0wXlQXWYTYKABdTNf7lIlXgbz0RHdGs66c/8fGNwsfCx2+Yvgh/ybG4iUuV6sMEv3rbV
-	 p+7zx7c2KPhk3V6bjOwzKrJ8UkUWykclErnejFyVlibfdz7AhISdilm519N7EvKjG0nRU
-	 PWjgsOf4PP1UNyCggBa8nX/S6x6qLSRn2RAfOw+pW3a/Zgr5ZQ45ElQRjuifFFsYjsEwv
-	 fP8hnEvPyqP0BLSEOh5k2zJJN0hM+hLieFdiw09zfrRrNRw/nO3oCbf84DFg4ZxDNuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464623;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CB57qEEF6DCdYqQr1jQfpbheAdz9VsgADlSgqPLIQPo=;
+	b=fFxovbAETYfOCrzVRBuqSlYg5G5SD219VgrwbzQsxBaG8gbflpgj3irFcZJRRgGqTKZ1
+	 TIJrr2UDTpQ9C+YTh+gUO3aaFYrFlxpT8KciOJ6/NTNKaloZQHiRms2Wbg+idJUbr75U+
+	 QcME0fNGawYtpYksUlTkPVvJTSm8vWyeuUm+7PzQjz6nCmAR1peG/gG+zB6f10sZpVpJk
+	 3t56O7ionKgBu4JQsTbt84Aio8cSAV4XuvS9m2USGpOPv7sIORJmajnSzBJF+rsmBSG87
+	 TRF6tD2cwQ+VoHmqYPp3FjhLM/aTexPH4JXNQsrEX7tTzONKtP+1BIN33cxXhhHNz/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccoM8enV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bxYWn9QU;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E460606A322
-	for <linux-ext4@vger.kernel.org>; Sat,  5 Dec 2026 08:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39CD606A322
+	for <linux-ext4@vger.kernel.org>; Sat,  5 Dec 2026 09:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39CD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccoM8enV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC72F1F0092B;
-	Sat,  5 Dec 2026 08:41:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796460062;
-	bh=2z7lE5+oGPexrrfJAX247f5uLuiUIGhwhUzZI53Z3Ps=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ccoM8enVmvK8FgnEw/p/879x8B2UReZWOo5z1S4dbBrYmXAP+F1JW1KW+IEfERpDJ
-	 8AExWuHUkgZI5X1dpwzA/K9tNGaRtVnSCsUudeg7STm03wU6RHX9pH/jCNU8c//1rb
-	 EVuUtrUBhpgCpLy7ZcucezKgJSY//JWUDKV50JfS63DbTZBvPDLY72XKC2ldcjGTNa
-	 5w++nT4B+e8FEU6FV/6dKrXMMbtmqfPwNNed3QJkFu7lazil3kDwfFFjg9JDSzYai+
-	 PfNJkEtgcA+2r8MS18dCYxSGL3lriDGK/TKDXxvM38zvtNl60+vxw8iBk/9gG8Ledy
-	 8IGIj0A5bgj9g==
-Message-ID: <sashiko-outbox-251288@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: validate dot entry before reading dotdot in
- htree readdir
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <179637501338.1425433.8835682775805888953@gmail.com>
-References: <179637501338.1425433.8835682775805888953@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 08:41:01 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bxYWn9QU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464623; x=1828000623;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CB57qEEF6DCdYqQr1jQfpbheAdz9VsgADlSgqPLIQPo=;
+  b=bxYWn9QUr7fA7cUhpy+9hy7fbiiwl+WDteZtjbIcntBuVUg49W0zv22T
+   UEqjfYaS1x6c6kF+Wn1Ia7wM/njnRFsjd1QfxBAmOgwVVE4aTSHpo57Kh
+   bgLW7DK47NWotLxXO06Nz3yFUfHDK29uQ2GHgtJArfcJ+7WxotU7JGIkH
+   Xeuc7Zzbt3LD60ok/2voZMLGvREzb3qmMunH1objwT6viNgioGSOiMnEm
+   EqawNCmK4+1I9Dheg+nsVC0yUbv01SJuO+RADZunWhuIFTdzpmqHtCFxf
+   /24K0ECc5c2wk4ab/LgZip69Xzk+KCrzbxxJmZWQs3vDyK/rxlSLDBhEj
+   Q==;
+X-CSE-ConnectionGUID: Y82wbVzTSVqOasQMVJ3omg==
+X-CSE-MsgGUID: nkP8R2HySfGUa0KBQVc2ew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5357635"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5357635"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:57:03 -0800
+X-CSE-ConnectionGUID: C+6qdC41SQ+hgweUMBlVjw==
+X-CSE-MsgGUID: KJ9W00AaQwSJLxvU6zkU1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14059278"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 05 Dec 2026 01:57:01 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmVl-00000001m4X-38xx;
+	Sat, 05 Dec 2026 09:56:57 +0000
+Date: Sat, 5 Dec 2026 17:55:58 +0800
+From: kernel test robot <lkp@intel.com>
+To: Shawn Shao <shawnq1@163.com>, tytso@mit.edu
+Cc: oe-kbuild-all@lists.linux.dev,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org
+Subject: Re: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+Message-ID: <20261205170004.DDiEANEH-lkp@intel.com>
+References: <20261204140055.832696-1-shawnq1@163.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,71 +85,38 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204140055.832696-1-shawnq1@163.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: duplicated root hash guard and rec_len read in
-  ext4_htree_fill_tree()
---
+Hi Shawn,
 
-commit 3e82da14fda178af29c9f8c2f58b8aac85ce06cf
-Author: Kyuwon Cho <kyuwoncho18@gmail.com>
+kernel test robot noticed the following build errors:
 
-ext4: validate dot entry before reading dotdot in htree readdir
+[auto build test ERROR on tytso-ext4/dev]
+[also build test ERROR on linus/master v7.4-rc5 next-20261204]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This commit validates the record length of the '.' entry in
-ext4_htree_fill_tree() against offsetof(struct dx_root, dotdot) before
-storing '.' or '..' into the readdir rb-tree.
+url:    https://github.com/intel-lab-lkp/linux/commits/Shawn-Shao/ext4-check-fsnotify-permissions-before-MOVE_EXT/20261204-140054
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
+patch link:    https://lore.kernel.org/r/20261204140055.832696-1-shawnq1%40163.com
+patch subject: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261205/20261205170004.DDiEANEH-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261205/20261205170004.DDiEANEH-lkp@intel.com/reproduce)
 
-> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-> index b2753daad49f4..95dd2d1a76c29 100644
-> --- a/fs/ext4/namei.c
-> +++ b/fs/ext4/namei.c
-> @@ -1041,9 +1041,19 @@ int ext4_htree_fill_tree(struct file *dir_file, __=
-u32 start_hash,
->  	if (IS_ERR(frame))
->  		return PTR_ERR(frame);
-> =20
-> +	if (start_hash < 2 || (start_hash =3D=3D 2 && start_minor_hash =3D=3D 0=
-)) {
-> +		de =3D (struct ext4_dir_entry_2 *)frames[0].bh->b_data;
-> +		if (unlikely(ext4_rec_len_from_disk(de->rec_len,
-> +						    dir->i_sb->s_blocksize) !=3D
-> +			     offsetof(struct dx_root, dotdot))) {
-> +			EXT4_ERROR_INODE(dir, "Corrupt dir, invalid rec_len for '.'");
-> +			err =3D -EFSCORRUPTED;
-> +			goto errout;
-> +		}
-> +	}
-> +
->  	/* Add '.' and '..' from the htree header */
->  	if (!start_hash && !start_minor_hash) {
-> -		de =3D (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
->  		tmp_str.name =3D de->name;
->  		tmp_str.len =3D de->name_len;
->  		err =3D ext4_htree_store_dirent(dir_file, 0, 0,
-> @@ -1053,7 +1063,6 @@ int ext4_htree_fill_tree(struct file *dir_file, __u=
-32 start_hash,
->  		count++;
->  	}
->  	if (start_hash < 2 || (start_hash =3D=3D2 && start_minor_hash=3D=3D0)) {
-> -		de =3D (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
->  		de =3D ext4_next_entry(de, dir->i_sb->s_blocksize);
->  		tmp_str.name =3D de->name;
->  		tmp_str.len =3D de->name_len;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261205170004.DDiEANEH-lkp@intel.com/
 
-[Severity: Low]
-Could both the '.' and '..' insertions be enclosed inside the new
-start_hash check instead of repeating the condition below?
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-Right now, de is initialized in the first if block and used across two
-separate blocks below, which duplicates the hash guard and can trigger
--Wmaybe-uninitialized warnings depending on the compiler.
+>> ERROR: modpost: fs/ext4/ext4.ko: symbol 'fsnotify_pre_content' undefined!
 
-Since the check already verifies de->rec_len matches offsetof(struct
-dx_root, dotdot), the '..' path also does not need to re-read and decode
-de->rec_len via ext4_next_entry().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179637501338.142543=
-3.8835682775805888953@gmail.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
