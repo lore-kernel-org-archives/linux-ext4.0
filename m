@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588855;
-	b=XfJLtV0CWPi4fQHkwkZ5E/WIqfYUWQsWfVsMMKH52AQy/UXBkOB9MtbDP5Tg0Dt4W7nT
-	 0imkF1LhK68vlT4b3w2PnXGo74LkLrHrQkJQKwf+j1w6uMqdbqvGhrTqbLydQx9vIjyIL
-	 t1W69yhaNn4SFKM8s0cxDU3MAd7uQ7rr/9THzz6Bc64xIcRJF7AZ+mp2WaE5kMGYuCxD7
-	 sM7z11LjFS50beODqnOGl9FQHFW/nS/531qgHgy9Syob5t7ka1GtEAF/qtaIkNODb3o6z
-	 cL/WMW7+xyHyL1ejGWADbWlg0/wQytpvscsiKXWvFMKUOJATdEBScQUyJGRMThICUBg==
+	t=1796596267;
+	b=2dkKIJ7hKRGfjEWeaUoPL4ez5lLgicliujQ0LgWXHazfhZhuK0CJjSLfRkU6BTMQLT0A
+	 qeIgj3oC4wjuAPJSN3GWA9zQgdjgt7HyC88vSKo3HU7r+lee5kHOlp04KIrAzWwod09Np
+	 Rvvvv2qPK/faWrdl8kysZYeRC8zGvFbzH71/924hlmg/wGpWceYWGtI5odBnJFpyxQWad
+	 g4rflzhtfeGhEi1pZekNk3i379vM/RCI+0bDpKuOVOox1dPnyrEl5QYnqXvW5TO7PCrVA
+	 XfjwgGw/HkRB2vR3sU4CSgYpX19ZQi+oRF4OfT7zEH8ae4DmhFeZ2y/2gudl9mgGl5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588855;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=M0Dle4QGic/HNASB7nfHIgDbPRDV2kiURN9sE7Emj+o=;
-	b=k7S3USvN9uhJWOx4h83qWeklSuc6hnTznGgUGO97KhgbHKcNDdNPA/qVaGzK50jh3z+7
-	 +O7LcwzvRB+y86NuAr20RV6Jec32g3EhLWXQgnp/GYrwoUWoqDAG/hCbomx0vARdkggPK
-	 PGD4xrWKzeIlJXRfIg+eafdXVKL6qklvv1zfxIO+j0qaEIhblpNbwm/P72biscBaxdfY3
-	 PmjyJC8e0j4C7Hi1MCkUhzUs1pSk9vowHvT683pOjY2uMehdgxa+7m5mFqdCydmGdaGUu
-	 3OM3K5Id6BoQxOsWfThrIw8oEOJk1Rjs5T/Zt+0+rlTK/KbM7YoLoko0DblJ1cMzMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+	b=5Sbhfh5RXsnx69lj6pIklJ89fvboDz9v95xeTqQeXWRJRgmL9zaVftLYkM8w5c+yhxuJ
+	 g1bipyY6Jb/448KfV//pJ1P9ZnhRvJ7DK+vKXr/+vz1l2VSC9NGRTVn3DaqAQfi+xsJCl
+	 Y5fjmb/eIOzQcrfjksBcE1shj+PJy3Ezgq7JZ9CdMst/GXCof3i7CscbSAUN7VttFv4OK
+	 AnKK/8ZLLx3tPNxJuCMNf1SxAZ38znOmDEhGQ2pcnV7I4YNK5SWrK+R0SlnaddoxvUNYA
+	 PFOn20XCll6B1xF/ytXuPQ1skfBck0lhsKPdg1dMQhCHGcor1Dvf6tu385vg4PUNOoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlfRQqB7;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6762F606A31F
-	for <linux-ext4@vger.kernel.org>; Sun,  6 Dec 2026 20:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6762F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-5725b4210ffso1089789b6e.1
-        for <linux-ext4@vger.kernel.org>; Sun, 06 Dec 2026 12:27:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796588854; x=1797193654;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4095F606A321
+	for <linux-ext4@vger.kernel.org>; Sun,  6 Dec 2026 22:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4095F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlfRQqB7
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so28516575e9.3
+        for <linux-ext4@vger.kernel.org>; Sun, 06 Dec 2026 14:31:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796596266; x=1797201066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M0Dle4QGic/HNASB7nfHIgDbPRDV2kiURN9sE7Emj+o=;
-        b=viZY5sAfHuBSOHVuBGIluiOHQ3isMtTgMMHH9SZxsHJW6+11iKtFKg4raWXvnLKLEf
-         zITR6YfWoMD2L1f/HnVSWFVwg03GoqTGiN5+YCFMd86GN1RGQa/3uFRG+co0XDuoeTfL
-         VcG+ZKQEQKq28daUNBr1h45WSG8tXHrIDU/hEMrHnFvyImjju6Hh1Z5GCqkWxRg8RYNx
-         bf21qDgNMzXoctBgcZ1vE6tVefDts51OKA9gk5BmW23u4gEj7EQCUPlX7EH6ieVz2Nx8
-         kuRuJ7D68o3+kaQ6uq6LZrrn+iTa42Zx7Z4oC7CJfGlrS3kqR+YscJtH80rleacgbnOP
-         /2YA==
-X-Forwarded-Encrypted: i=1; AL+hErHa3ZdPBiRjDgyh8+MKkRsI99GGOdgp4EFePNtfD/azSGyOkSdinwUUI2rd6eA/m0IafSN2CAj72dtS@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sp7myMdc5k2aGefenF+kmFkoky49XoIgrz+GBUephk0vlQWuq
-	jgKDyeWjKXM8rlS9loa4Y/EmVcG3dU1pFybEi+MA7iqivwbihRpI28EnyAMWg79832k3n+3DstE
-	WmmtO7VESGKwAnVPl1zl8512LA9wEu3W7So7889M8m7e4HzxFlKHhsaQHys4=
+        bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+        b=hlfRQqB7xruzirzsrt0E4+THBn9ylrxOhRu9UOUGfUaZmzrW7tWZqyIP4IHWmZ9ZPL
+         d1I1FMRBdfPABIky0gx4inM9VAfsCaJP3xdkjDmZnpj9rxp2m2l5ExIXuK0IAF2SNo+j
+         GwIZAeqJO2j2EcQJnY53wFeN6TmXyW2sZfmjyvg/D0o372iDBHiqWGyZqTVTDtkpwMUp
+         KUTWfI00BWSCfJNnuXzJGsUyhqO52oGiDOrH5C13jOxXtDDFDZp4IzHysnQU8mKTTNe8
+         UkVkcSbJHFpFc8+QcKV2Zqz5ZSO/0X8wbphIgjaYAcOVaME4v0j+qmcQlEP9Uzte4ETO
+         b5SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796596266; x=1797201066;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LKVWcT5I+jqjNnoZ0VGeBaMnEzhlOozO3tqjHAkNPvg=;
+        b=dzqaHikw8NesF3W0wYOQ5DEeVEYhk2HEKCzjbqId958/BgkBMod8NW37UAqOoWJMOq
+         kuAxk79nZn/c1ANyF4YsEKpt2YO8h47nRLqHzIn8d59gB7Pr78sDsAZEqeo4izxeXPeN
+         89OMoEW1VomIs/q42skOyZ6vIZCKYus40bDe9W2nu5y5TOIuk+S2ESesiRXRortFMduL
+         znq/86CVZJgKEAr885kse1JuKXipWNt6J8tIYIvEc+n8Q2jjhV85WtJHhNYkh5WbqPLk
+         dIDe2NTsNYzYaoWeit3CRdjwXmDLV4NHsDzntfpu+ZnsQzh+RvIV5d0gJ0exw+AWi5wf
+         hHEA==
+X-Gm-Message-State: APuU4Z/7T5yu/1uOF+KmosHiKryIvg8MIsc9thrIq/cLU7EhD2zKICgo
+	55rbw+E4BoXO7jLKv83iQFGPPQYUiddgN4uGijzXdLmxzrzfJL696Ev5
+X-Gm-Gg: AZFdTZfORYHV1WbMjaBAqCqvBymgHpF2ElF+w4mynHHbFdzKSGyvKdQWEmIdKKN5NRg
+	NPw98QdWojA2F9hDgS4QKyEuBHpzQt+m7CZBBMNSyCs4u25R2XGwc5sFng6NKRl+rDCOTux8hKJ
+	+Ul8oXrSSgr16IsEEZf4Wi3JptDt83B2q6MwqsJ5Vb50oCfLZim3a9Qs+iRwSKTQLfHsEr4zyaD
+	RSx8ouxHiYaTgIZLmGByxcluk6ewwgPoW07smlJI4hy9yZpefk5i5sy6Uy/ZjOsR32t9a9sKIf3
+	GeaXoP1tBdhYWMMmB78pep8MsFiKnXgYDO2IRSIM/e+Evrzy5DSIW/EuSVJd7iczPGXvMyHjaNB
+	YpcdBiOt3k09VnsQoKrZhra7gkdqbisWh9qBw8i3rveaAX6n9FQWe+MB9QP/XYnqSBy+SdDQ0Ra
+	qb+9DDv3JtBs+9KfYsZ/oHqLztPEaQa/FNx/NrEze8s1vOR/shA7l9uMIybgENW4gFqpz8OS827
+	baKBLacht7dBslolCYjW2sKvisLdHZNMzCpdpwkGPh3XfmnfXKuUzFjieBWX7HzQV6buojWOh7v
+	LYlHcdNlhwfeRtg6aODhSOfa6XwvLTVP
+X-Received: by 2002:a05:600c:1d8e:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bbeb89ba77mr177625745e9.19.1796596265509;
+        Sun, 06 Dec 2026 14:31:05 -0800 (PST)
+Received: from localhost ([2001:4bb8:19b:27fa:69d7:65fa:80bd:f7da])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf172107bsm67536215e9.1.2026.12.06.14.31.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 14:31:05 -0800 (PST)
+From: Elias Sayed Jamshedi <eliasbrrbrr@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: linux-ext4@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] docs: fix various typos and grammar issues in ext4/journal.rst
+Date: Sun, 06 Dec 2026 23:30:59 +0100
+Message-ID: <20261206233059.82791-1-eliasbrrbrr@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,272 +91,206 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe3:b0:572:a102:ad54 with SMTP id
- 5614622812f47-57f207c2100mr8675219b6e.40.1796588853815; Sun, 06 Dec 2026
- 12:27:33 -0800 (PST)
-Date: Sun, 06 Dec 2026 12:27:33 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b15c535.5bcce40b.3b9993.0091.GAE@google.com>
-Subject: [syzbot] [ext4?] WARNING in ext4_destroy_inode
-From: syzbot <syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com>
-To: adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, syzkaller-bugs@googlegroups.com, 
-	tytso@mit.edu, yi.zhang@huawei.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Fix a misspelled field name and several minor spelling, grammar, and
+reStructuredText issues in Documentation/filesystems/ext4/journal.rst:
 
-syzbot found the following issue on:
+  * "commmit_block" -> "commit_block"
+  * "is normal (but hidden) file" -> "is a normal (but hidden) file"
+  * "kept within are size of the journal" -> "are the size of the journal"
+  * "CSUM_V2 or CSUM_V3 are set" -> "CSUM_V2 or CSUM_V3 is set"
+  * "revoke_header_s``, are at least" -> "``, and are at least"
+  * "in the beginning which stores" -> "at the beginning which stores"
+  * it needs "enforce" this state -> it needs to enforce this state
+  * "Consider following sequence" -> "Consider the following sequence"
+  * "replay of last inode 11 tag" -> "replay of the last inode 11 tag"
+  * "It returns error" -> "It returns an error"
+  * lowercase "Ext4" to "ext4" for consistency
+  * drop a stray semicolon after "s_feature_compat"
+  * remove double spaces after periods and trailing whitespace
+  * fix a too-long section underline
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-kernelci
-console output: https://syzkaller.appspot.com/x/log.txt?x=173d5553580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8a2c451d0965145f
-dashboard link: https://syzkaller.appspot.com/bug?extid=dff60cf055441c35f817
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11600dd9580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=148b6fbd580000
+No functional change.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/e592b7e2107f/disk-9c9253b2.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/194ce61e5e54/vmlinux-9c9253b2.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/17c20f101264/Image-9c9253b2.gz.xz
-mounted in repro #1: https://storage.googleapis.com/syzbot-assets/4aae716f4aa6/mount_0.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=12600dd9580000)
-mounted in repro #2: https://storage.googleapis.com/syzbot-assets/6ed5410c95d0/mount_9.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=16600dd9580000)
-
-The issue was bisected by AI to:
-
-commit 8c4f6e3376348fc3162eed86a05b933921c8f9ed
-Author: Zhang Yi <yi.zhang@huawei.com>
-Date:   Fri Oct 9 10:38:31 2026 +0000
-
-    ext4: introduce a mount option for iomap buffered I/O path
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=eca24105-be0c-4982-ad26-6a0b0ceb9345
-
-AI-generated root cause summary:
-In ext4's iomap buffered I/O path, ext4_block_zero_eof() zeroes the tail of the
-EOF block before i_size is extended and unlocks the folio before calling
-ext4_iomap_mark_disksize_pending(). If writeback cleans that EOF block during
-this gap (without advancing i_disksize because i_size is still unextended) and
-another block in the same multi-block folio is dirtied (e.g. via concurrent
-ext4_page_mkwrite(), which does not take inode_lock),
-ext4_iomap_mark_disksize_pending() checks folio-wide folio_test_dirty(folio)
-instead of the sub-folio dirty state for the EOF block and erroneously sets
-EXT4_STATE_DISKSIZE_GROW_PENDING. Subsequent writeback skips the already-clean
-EOF block in iomap_folio_state and never submits an
-EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO bio to clear the flag, leaving
-EXT4_STATE_DISKSIZE_GROW_PENDING set when ext4_destroy_inode() runs during
-unmount.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=dff60cf055441c35f817
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8c4f6e337634 ("ext4: introduce a mount option for iomap buffered I/O path")
-
-------------[ cut here ]------------
-WARNING: fs/ext4/super.c:1555 at ext4_destroy_inode+0x310/0x3dc fs/ext4/super.c:1554, CPU#0: syz-executor/4866
-Modules linked in:
-CPU: 0 UID: 0 PID: 4866 Comm: syz-executor Not tainted syzkaller #0 PREEMPT 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
-pc : ext4_destroy_inode+0x310/0x3dc fs/ext4/super.c:1554
-lr : ext4_destroy_inode+0x310/0x3dc fs/ext4/super.c:1554
-sp : ffff8000969a7890
-x29: ffff8000969a7890 x28: 1ffff0001131f575 x27: 1fffe0001c0fac28
-x26: 0000000000000000 x25: 1fffe0001b722081 x24: 1fffe0001c0faba1
-x23: 1fffe0001c0fab5e x22: ffff0000e07d5af0 x21: dfff800000000000
-x20: 0000c02200080000 x19: ffff0000e07d5ce0 x18: 00000000ffffffff
-x17: ffff0001ace4d3c4 x16: ffff0000c54c1d94 x15: 0000000000000000
-x14: 0000000000001fef x13: 0000000000000001 x12: ffff80012359d000
-x11: ffff0001ace41fc0 x10: ffff8000898a4fc0 x9 : 0000000000000000
-x8 : 0000000000000000 x7 : ffff800080e4ae04 x6 : 0000000000000000
-x5 : 0000000000000000 x4 : 0000000000000001 x3 : ffff80008118fe48
-x2 : 0000800000000000 x1 : ffff0000c54c1d80 x0 : 0000000000000000
-Call trace:
- ext4_destroy_inode+0x310/0x3dc fs/ext4/super.c:1554 (P)
- destroy_inode+0xb0/0x148 fs/inode.c:387
- evict+0x610/0x7e4 fs/inode.c:853
- dispose_list+0x10c/0x16c fs/inode.c:871
- evict_inodes+0x4d4/0x528 fs/inode.c:924
- generic_shutdown_super+0xb8/0x2c0 fs/super.c:709
- kill_block_super+0x48/0xa4 fs/super.c:1852
- ext4_kill_sb+0x68/0xa8 fs/ext4/super.c:7638
- deactivate_locked_super+0xcc/0x128 fs/super.c:558
- deactivate_super+0xd4/0xf4 fs/super.c:586
- cleanup_mnt+0x190/0x220 fs/namespace.c:1396
- __cleanup_mnt+0x20/0x30 fs/namespace.c:1403
- task_work_run+0x1cc/0x25c kernel/task_work.c:233
- resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
- __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
- exit_to_user_mode_loop+0x10c/0x17c kernel/entry/common.c:101
- __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
- syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
- arm64_syscall_exit_to_user_mode arch/arm64/kernel/entry-common.c:147 [inline]
- el0_svc+0x12c/0x1d8 arch/arm64/kernel/entry-common.c:798
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-irq event stamp: 146340
-hardirqs last  enabled at (146339): [<ffff8000805021c8>] rcu_do_enqueue+0x3a4/0x60c kernel/rcu/tree.c:3203
-hardirqs last disabled at (146340): [<ffff80008698d5e0>] el1_brk64+0x20/0x54 arch/arm64/kernel/entry-common.c:484
-softirqs last  enabled at (146098): [<ffff8000801383b8>] local_bh_enable include/linux/bottom_half.h:33 [inline]
-softirqs last  enabled at (146098): [<ffff8000801383b8>] put_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:251 [inline]
-softirqs last  enabled at (146098): [<ffff8000801383b8>] do_sve_acc+0x3ac/0x56c arch/arm64/kernel/fpsimd.c:1332
-softirqs last disabled at (146096): [<ffff800080138110>] local_bh_disable include/linux/bottom_half.h:20 [inline]
-softirqs last disabled at (146096): [<ffff800080138110>] get_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:234 [inline]
-softirqs last disabled at (146096): [<ffff800080138110>] do_sve_acc+0x104/0x56c arch/arm64/kernel/fpsimd.c:1307
----[ end trace 0000000000000000 ]---
-EXT4-fs (loop0): Inode 13 (000000003e416d41): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000007b41a8e3): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000703983d0): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000eaedec55): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000006df7eb15): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000033e69312): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000e4f9e2eb): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000087878087): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000002360b61d): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000a7f6e14e): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000006f4211f1): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000be981c58): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000006d6ef2): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000f7c5d77c): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000ef74fc94): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000bda8e28f): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000002bab68a5): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000f86516cf): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000000156750b): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000270defaf): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000983f33e2): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000002156737a): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000092136ac9): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000047eb3a33): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000693ff681): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (000000004bf00305): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000022940633): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (0000000053526999): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000f6265127): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000a1380624): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000a63b16c2): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000595d994f): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): unmounting filesystem 00000000-0000-0000-0000-000000000000.
-EXT4-fs (loop0): Inode 13 (00000000d54ec7c7): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000095192e65): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000007d9ca34f): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000007e2b5841): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000006642d82d): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000077ce9902): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000001ba57376): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000528794c5): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000002b9b28d3): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000067f5b7c6): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000f79a889c): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000001d34e954): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000065a52a61): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000b3597a35): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000c06bc8dc): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000df15e426): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000003bb1b986): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000324d09e0): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000a462179b): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000016a1e20c): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000c2352b48): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000be1b6b6b): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000000bd173b1): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000617fc3ca): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000004fe40ed): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000fc7051ce): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000cc5ca4b1): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000a2655d43): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000009a45faef): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000042f09a5d): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000b713ab32): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000278b224a): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000001a80793f): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000087e28cf): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000001a73e40d): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000005ce60402): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000520ea439): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000d371205d): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000009372f566): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000f34a6993): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000eaedec55): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000c473fd87): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000f2c2b785): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000e91c38d8): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000330d76ce): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000a7f6e14e): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000bda8e28f): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000391b07cb): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000000156750b): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000009113cfff): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000031c8cc50): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000bed59107): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000025cf03c8): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000dbd51dfd): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (000000001e251630): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000561dc243): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (00000000d132beca): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-EXT4-fs (loop0): Inode 13 (0000000086746b77): EXT4_STATE_DISKSIZE_GROW_PENDING not cleared!
-
-
+Signed-off-by: Elias Sayed Jamshedi <eliasbrrbrr@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ Documentation/filesystems/ext4/journal.rst | 44 +++++++++++-----------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/Documentation/filesystems/ext4/journal.rst b/Documentation/filesystems/ext4/journal.rst
+index 6e8fb2d..b927291 100644
+--- a/Documentation/filesystems/ext4/journal.rst
++++ b/Documentation/filesystems/ext4/journal.rst
+@@ -12,7 +12,7 @@ data transaction is fully written to the disk and flushed from the disk write
+ cache, a record of the data being committed is also written to the journal. At
+ some later point in time, the journal code writes the transactions to their
+ final locations on disk (this could involve a lot of seeking or a lot of small
+-read-write-erases) before erasing the commit record. Should the system
++read-write-erase cycles) before erasing the commit record. Should the system
+ crash during the second slow write, the journal can be replayed all the
+ way to the latest commit record, guaranteeing the atomicity of whatever
+ gets written through the journal to the disk. The effect of this is to
+@@ -28,20 +28,20 @@ metadata are written to disk through the journal. This is slower but
+ safest. If ``data=writeback``, dirty data blocks are not flushed to the
+ disk before the metadata are written to disk through the journal.
+ 
+-In case of ``data=ordered`` mode, Ext4 also supports fast commits which
++In case of ``data=ordered`` mode, ext4 also supports fast commits which
+ help reduce commit latency significantly. The default ``data=ordered``
+ mode works by logging metadata blocks to the journal. In fast commit
+-mode, Ext4 only stores the minimal delta needed to recreate the
++mode, ext4 only stores the minimal delta needed to recreate the
+ affected metadata in fast commit space that is shared with JBD2.
+ Once the fast commit area fills in or if fast commit is not possible
+-or if JBD2 commit timer goes off, Ext4 performs a traditional full commit.
++or if JBD2 commit timer goes off, ext4 performs a traditional full commit.
+ A full commit invalidates all the fast commits that happened before
+ it and thus it makes the fast commit area empty for further fast
+ commits. This feature needs to be enabled at mkfs time.
+ 
+ The journal inode is typically inode 8. The first 68 bytes of the
+ journal inode are replicated in the ext4 superblock. The journal itself
+-is normal (but hidden) file within the filesystem. The file usually
++is a normal (but hidden) file within the filesystem. The file usually
+ consumes an entire block group, though mke2fs tries to put it in the
+ middle of the disk.
+ 
+@@ -64,9 +64,9 @@ Generally speaking, the journal has this format:
+ 
+    * - Superblock
+      - descriptor_block (data_blocks or revocation_block) [more data or
+-       revocations] commmit_block
++       revocations] commit_block
+      - [more transactions...]
+-   * - 
++   * -
+      - One transaction
+      -
+ 
+@@ -94,9 +94,9 @@ superblock.
+      - ext4 Superblock
+      - Journal Superblock
+      - descriptor_block (data_blocks or revocation_block) [more data or
+-       revocations] commmit_block
++       revocations] commit_block
+      - [more transactions...]
+-   * - 
++   * -
+      -
+      -
+      - One transaction
+@@ -158,7 +158,7 @@ Super Block
+ ~~~~~~~~~~~
+ 
+ The super block for the journal is much simpler as compared to ext4's.
+-The key data kept within are size of the journal, and where to find the
++The key data kept within are the size of the journal, and where to find the
+ start of the log of transactions.
+ 
+ The journal superblock is recorded as ``struct journal_superblock_s``,
+@@ -215,7 +215,7 @@ which is 1024 bytes long:
+      - The remaining fields are only valid in a v2 superblock.
+    * - 0x24
+      - __be32
+-     - s_feature_compat;
++     - s_feature_compat
+      - Compatible feature set. See the table jbd2_compat_ below.
+    * - 0x28
+      - __be32
+@@ -249,7 +249,7 @@ which is 1024 bytes long:
+    * - 0x50
+      - __u8
+      - s_checksum_type
+-     - Checksum algorithm used for the journal.  See jbd2_checksum_type_ for
++     - Checksum algorithm used for the journal. See jbd2_checksum_type_ for
+        more info.
+    * - 0x51
+      - __u8[3]
+@@ -324,7 +324,7 @@ The journal incompat features are any combination of the following:
+ 
+ .. _jbd2_checksum_type:
+ 
+-Journal checksum type codes are one of the following.  crc32 or crc32c are the
++Journal checksum type codes are one of the following. crc32 or crc32c are the
+ most likely choices.
+ 
+ .. list-table::
+@@ -489,7 +489,7 @@ following. The size is 8, 12, 24, or 28 bytes:
+        field.
+ 
+ If JBD2_FEATURE_INCOMPAT_CSUM_V2 or
+-JBD2_FEATURE_INCOMPAT_CSUM_V3 are set, the end of the block is a
++JBD2_FEATURE_INCOMPAT_CSUM_V3 is set, the end of the block is a
+ ``struct jbd2_journal_block_tail``, which looks like this:
+ 
+ .. list-table::
+@@ -531,7 +531,7 @@ mistakenly thought. Any block being added to a transaction will cause
+ the removal of all existing revocation records for that block.
+ 
+ Revocation blocks are described in
+-``struct jbd2_journal_revoke_header_s``, are at least 16 bytes in
++``struct jbd2_journal_revoke_header_s``, and are at least 16 bytes in
+ length, but use a full block:
+ 
+ .. list-table::
+@@ -561,7 +561,7 @@ the superblock advertises 64-bit block number support, or 4 bytes
+ otherwise.
+ 
+ If JBD2_FEATURE_INCOMPAT_CSUM_V2 or
+-JBD2_FEATURE_INCOMPAT_CSUM_V3 are set, the end of the revocation
++JBD2_FEATURE_INCOMPAT_CSUM_V3 is set, the end of the revocation
+ block is a ``struct jbd2_journal_revoke_tail``, which has this format:
+ 
+ .. list-table::
+@@ -635,7 +635,7 @@ Fast commits
+ ~~~~~~~~~~~~
+ 
+ Fast commit area is organized as a log of tag length values. Each TLV has
+-a ``struct ext4_fc_tl`` in the beginning which stores the tag and the length
++a ``struct ext4_fc_tl`` at the beginning which stores the tag and the length
+ of the entire field. It is followed by variable length tag specific value.
+ Here is the list of supported tags and their meanings:
+ 
+@@ -703,11 +703,11 @@ state as a "series" of outcomes:
+ - Unlink dirent a
+ - Inode 10 with valid refcount
+ 
+-Now when recovery code runs, it needs "enforce" this state on the file
++Now when recovery code runs, it needs to enforce this state on the file
+ system. This is what guarantees idempotence of fast commit replay.
+ 
+ Let's take an example of a procedure that is not idempotent and see how fast
+-commits make it idempotent. Consider following sequence of operations:
++commits make it idempotent. Consider the following sequence of operations:
+ 
+ 1) rm A
+ 2) mv B A
+@@ -733,12 +733,12 @@ If we crash after (3) we will have file A linked to inode 11. During the second
+ replay, we will remove file A (inode 11). But we will create it back and make
+ it point to inode 11. We won't find B, so we'll just skip that step. At this
+ point, the refcount for inode 11 is not reliable, but that gets fixed by the
+-replay of last inode 11 tag. Thus, by converting a non-idempotent procedure
++replay of the last inode 11 tag. Thus, by converting a non-idempotent procedure
+ into a series of idempotent outcomes, fast commits ensured idempotence during
+ the replay.
+ 
+ Journal Checkpoint
+-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++~~~~~~~~~~~~~~~~~~
+ 
+ Checkpointing the journal ensures all transactions and their associated buffers
+ are submitted to the disk. In-progress transactions are waited upon and included
+@@ -749,7 +749,7 @@ the journal_t structure.
+ A journal checkpoint can be triggered from userspace via the ioctl
+ EXT4_IOC_CHECKPOINT. This ioctl takes a single, u64 argument for flags.
+ Currently, three flags are supported. First, EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN
+-can be used to verify input to the ioctl. It returns error if there is any
++can be used to verify input to the ioctl. It returns an error if there is any
+ invalid input, otherwise it returns success without performing
+ any checkpointing. This can be used to check whether the ioctl exists on a
+ system and to verify there are no issues with arguments or flags. The
+-- 
+2.56.1
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
