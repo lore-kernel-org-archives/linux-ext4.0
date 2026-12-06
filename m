@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562022;
-	b=Wr0K3u4GRjY+KAIRwD5IcPUVQWXah2UD9AaO3eDXL2mtYHZry4lJH6WYuowSqyLGZm+s
-	 zzqS49xXpavx3i2ONEpHw/evKUMo+OU4BI6d1+PxW1kYALWEeQeMHWwVpwkuHvVJFuqEz
-	 cxf4V3GQY+c8zYujW4eltJadG3pTfwAD7lAAXCY+7wfgzrdlsxKwyWRsH1Y4hIuys3VsN
-	 a/TDnQo9nK4rekDHoRDYWSCthgCH0EsU+z0cH6gYL6dqS/hzG6a6HWQq1916XXLNm4l18
-	 kb/byrGvmNVITcpEUFdbB231SZaH4yozum8AgRi1GOe+t/l4Dc0+Up7jXchBifQnj6w==
+	t=1796562843;
+	b=pgin5H+IX+qNbos8vLQwevTsmuOFqftQDfhXoyNSoKJWRkksGBLmKOr0G+KGgs3B2dxO
+	 rxwO+NkN/F0Rfi9Xu12Sntmnth9GRkBp3Q2spxZIHi7WCPehDuP+QzSg7XMbvk8+XXB+R
+	 yRXIR4vQ2XSCEdRqAB0jMaHTnkOcOWcddH7yMfuPwTKNobPPHWgRR5zHHcMhJ1+Kxkhur
+	 EZZOQUkkAjUqIqjWK2q2jlyJNNl9DvIzq8ITysd4MsQcQ47FQpqBp88kIyDN6pIh6Gxz6
+	 VMKIRclAB5SHEPZIiz+I2qjmfA3RYjIja9zeGw7S37Onnh2iRepqi27SDDGmXHSNE4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562022;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fQsHFtn/cxeHLj7nLCyiL2YEEs3B0RR9/MZJOqvbqKk=;
-	b=F8xMGgdWCvWqnDutELhoVRMbrdkNuQIRyA/FcI01hQAa/qbcYPRkJ3gOcOTapKRQ01Ik
-	 vYq5CzomIVp1r+FjWY5n/qNlEBCYyR+GGmjw/jU3TOtKpVYRuJtrF8pSLhsdQ9XDi4dzp
-	 xVbDf7M9DBS+Nj2uvwjbPcc6tTHPuBgHSW8+7KYtsYHMu47aosVXNHeR1uYEUMH3Es0Z3
-	 d+CfQWhyp0d/1vnRF1DHYB/NRnulyEKz+njXerEmz/9EGNCQ4e/DXoD1azygT89EYpygn
-	 1gRuBjhREKpmSpJwQg2sWKMiYyzMlvl3PcPVpM6KD0jnidyQ2StdoxcaNyMo5DFRYDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796562843;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=rgyASbCfFtsHxpj6rvFKFKQmBRzABaVQVX45qwgSKEI=;
+	b=pXftwFFwLaJe7nXT/PFiucBJifcOI5CWDTeX6X7MQMH9Pe5w0M28KHLcV9XF54jE3tfN
+	 U1ng20EqAZhNzHnSdAAnHIYS+OB3Ucjr+2L6UNKlmoQGJ+FMVTVR3fM7zTaZvewWNpUXM
+	 NrVYDH/YBMLHh/4fjdgJQfQkGUwx6ZmlzFfFyEDXSCTrbR5ScaXgvUoYK8aaYLzO0bW5+
+	 LMAny+4YwS+jU9HndR8v27aBb625sXefd8qqwyvqBgDBFstq1cGLrxRKaZ5ae34cSNYoo
+	 9t14ddWrjHBZfg3BCxIm2L2ezRIVzN9nC1DSN5/8b7S1U+wUBHNDnFapF41L4Hd9QFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BTGFhBGT;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fldS3si9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9B3606A680
-	for <linux-ext4@vger.kernel.org>; Sun,  6 Dec 2026 13:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF9B3606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B22606A31F
+	for <linux-ext4@vger.kernel.org>; Sun,  6 Dec 2026 13:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BTGFhBGT
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so3661160eec.0
-        for <linux-ext4@vger.kernel.org>; Sun, 06 Dec 2026 05:00:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796562020; x=1797166820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fQsHFtn/cxeHLj7nLCyiL2YEEs3B0RR9/MZJOqvbqKk=;
-        b=BTGFhBGTfn3clxIzHhpJ6UUa5e/65q7VMwebGkFWpOCBc8ZFtXVfBfJyxFXUQ2o3hz
-         RCsyEZrBYzcjRrAECDqceHkZZ1HUKunCw09qg0zo1RCvw74UYpEVnbispAqtPcR4Kt1Y
-         le6OOQb0D5w653VBqjGL1w7IicrPFpgNKRReM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796562020; x=1797166820;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fQsHFtn/cxeHLj7nLCyiL2YEEs3B0RR9/MZJOqvbqKk=;
-        b=UJYzwvfzoPnjqsZWaI7C1/8NgiRvbFbp41nD0KtWaiaAGRENi4nr4reUEfq66aZpek
-         0bfXU8vQYqcd9MUJ8TX4ZO3z/R6G4iWmc5ph58jHgbHmk1TPVRojgGqIVJGrxtgiWwZt
-         XWYjuUxDpIt3bXhVO6vpXcT2iKRupYYWNZ2NC/9kGthwROY4wKtTKUHd+UYOWWGmXK23
-         XNdAYtXp2CT3/ZlBihxY7pNyXNMlNUr0LxtMXfRDX8AurSPCCPrqpg1KA1GDPvwmC6IP
-         ZKtt3T2HubBZCjT+zM/BlXtUpD98v1CG+qZn0OxFrU++0u5ApzbwadwmIq1mhmaHozxi
-         lzUw==
-X-Forwarded-Encrypted: i=1; AL+hErGLpy9BT9mD2VtY1/wr1HlK+rEAwbDHWq7Y8RXPwYhGNUXTjRXPkM1PxkDPlaaA6H23w6XH+fDOMH7w@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW1N/oJpyhjXCiQBGzx3xlrXwMD7eoChT1Klt6TTalXuNQu/JW
-	GMGyn57VidM3wdQuPH4i+3oNQhIgqnsvRe/J6ql3yN8abYo2sf/tk8flYE9j0YQOVgTni6AX3ec
-	zlbn0TKs1Wg==
-X-Gm-Gg: AZFdTZehrttF+uqxZZPwj6dRJcoqA4V8G44fb4qGsNQDXs828wfExRNwOr9YTqLY0cQ
-	wLa78Rwbj8GHu6sLdnYSfH8Hr3dawjEc0hcNGGaPn1ziSwKGpb+KkAt+ulwpBO8ZtycAu4JX3GQ
-	uMxAhS/A4nUPcJx3iOVi9mdG5rngGwfvgptWW2TEQdfyZoTwOEb8ccHg5Ae56qsSxFDv3mM7gzl
-	JNlK8FWiy+5HZIFrNKSnfGX1uSGgdUaV+QVu/J1mdX0UbyqPE5J+svx0F2N0vyX613gv3qhDUQW
-	J+5INIoscYkUNCqOss/XARqoA5tEK+fCHoyeOxxwGty/c/LmEiLgQWjxEF8NL+RWocYEDRUmgeE
-	oHymKsK/rpV/NMlrOpHFmMs2oCn8xioXc8iRHL++VrLxcZpOHt0qonE5DxGtSQ+IJZS7+DxWxms
-	TLNJtGDtu/oR9uRj97lI0hAZ7nZ7kG4AM0InSKcD/0/JDozRRL9iPFVjn+/T2P9scROxtXVi2V7
-	/RUO9C9cDQNAjVXbRkqE+qHnlUZ799yvJCOsMv9tODC/sB6Rf5dpJQqkFut3glrA1orPuu3/3TR
-	1IXxcBhtbGTa+nfrvSuYA/R1QSMftYxb7KRchm1tFhR0uZqs25sjRFTQjAG2JtEtm7qNzKp9X2Q
-	25rThDmHJX6VBdoCvHnqoZvQNCzG/fGBsccuMPsgSjkzbxuip1HC5ocIzS1NobeHQ
-X-Received: by 2002:a05:7301:d80e:20b0:380:f112:3cc9 with SMTP id 5a478bee46e88-387521b9163mr7472234eec.38.1796562019754;
-        Sun, 06 Dec 2026 05:00:19 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm29870493eec.15.2026.12.06.05.00.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:00:19 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: "Theodore Ts'o" <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] ext4: check dot and dotdot of the htree root before readdir uses them
-Date: Sun,  6 Dec 2026 18:30:12 +0530
-Message-Id: <20261206130012.1327058-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ext4-htree-dotdot.20261206@iiitd.ac.in>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fldS3si9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A09731F0092B;
+	Sun,  6 Dec 2026 13:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796562842;
+	bh=rgyASbCfFtsHxpj6rvFKFKQmBRzABaVQVX45qwgSKEI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fldS3si9relpYR9rEk0Yz8WXHS5lGe959zKeV7LXysw1Zu1CBwH3h3d564wp0wHFw
+	 iP1qV8vNy27WYUsSC1cpkn9y8hD/wFzBzm7nYRk9mA1nU1ecvY+o+UgD6MOEdfC0OS
+	 qlXHC10Cq91KxuNwhybGUbMBkmosUvjkI7Nw/B4wK7pAfHLgMpn/wCG36jx7TwT9HP
+	 JW5pnJbl5KcHK2uvwpnFHDNzA0tzlH4RTEPdWschUdTdxTJ0cx5jWtxS5AzjxLel+n
+	 7B/4MST61iVI0cP4Wg67LH4BoQgym0Y1KlpVKl1A97sLZf+McoH90vwm/rxWjnNjVc
+	 YpHp8cVFFEQ5w==
+Message-ID: <sashiko-outbox-252439@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: check dot and dotdot of the htree root before
+ readdir uses them
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261206130012.1327058-1-piyus@iiitd.ac.in>
 References: <ext4-htree-dotdot.20261206@iiitd.ac.in>
+ <20261206130012.1327058-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 13:14:02 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -102,104 +60,98 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ext4_htree_fill_tree() returns '.' and '..' of an indexed directory from
-its root block, and finds '..' by stepping over '.' by its rec_len:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ext4: OOB read in ext4_htree_fill_tree() when entry 0 is not
+  dot
+- [Medium] ext4: ext4_htree_fill_tree() stores unvalidated dot entry
+  before checking it
+--
 
-	de = (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
-	de = ext4_next_entry(de, dir->i_sb->s_blocksize);
-	tmp_str.name = de->name;
-	tmp_str.len = de->name_len;
-	err = ext4_htree_store_dirent(dir_file, 2, 0, de, &tmp_str);
+commit 8909302584683de8683d0cfae7c7f0e4a46d181d
+Author: Piyus Kedia <piyus@iiitd.ac.in>
 
-dx_probe(), which reads the root just before, checks the dx_root_info
-and the index entries but not the two directory entries.  Without
-metadata_csum nothing else does, and with it the root's checksum is
-found through '.'.rec_len, which may be 12 or the block size.  The
-block size puts '..' just past the block: its name_len, whatever byte
-lies there, becomes the length ext4_htree_store_dirent() copies, from
-the memory after the block, into the name getdents64() returns:
+ext4: check dot and dotdot of the htree root before readdir uses them
 
-  BUG: KASAN: slab-out-of-bounds in ext4_htree_store_dirent (fs/ext4/dir.c:509)
-  Read of size 173 at addr ffff888019ff6008 by task syz-executor/11682
-   __asan_memcpy (mm/kasan/shadow.c:105)
-   ext4_htree_store_dirent (fs/ext4/dir.c:509)
-   ext4_htree_fill_tree (fs/ext4/namei.c:1060)
-   ext4_dx_readdir (fs/ext4/dir.c:620)
-   ext4_readdir (fs/ext4/dir.c:149)
-   iterate_dir (fs/readdir.c:114)
-   __do_sys_getdents64 (fs/readdir.c:404)
+This commit validates the '.' and '..' entries in an indexed directory's
+root block with ext4_check_dir_entry() in ext4_htree_fill_tree() before
+storing '..' for readdir.
 
-KASAN reports this only when what follows the block is poisoned.  When
-it is not, or once KASAN has stopped reporting, the bytes reach user
-space: on our upstream base '..' came back as up to 255 bytes holding
-kernel heap pointers and kernel text addresses, also when the
-directory was read by an unprivileged user.
+> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+> index b2753daad49f4..5ca84f600c9b0 100644
+> --- a/fs/ext4/namei.c
+> +++ b/fs/ext4/namei.c
+> @@ -1053,8 +1053,24 @@ int ext4_htree_fill_tree(struct file *dir_file, __=
+u32 start_hash,
+>  		count++;
+>  	}
+>  	if (start_hash < 2 || (start_hash =3D=3D2 && start_minor_hash=3D=3D0)) {
+> -		de =3D (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
+> +		struct buffer_head *bh =3D frames[0].bh;
+> +
+> +		/*
+> +		 * '..' is found by stepping over '.' by its rec_len, which
+> +		 * dx_probe() does not look at: check both entries first.
+> +		 */
+> +		de =3D (struct ext4_dir_entry_2 *)bh->b_data;
+> +		if (ext4_check_dir_entry(dir, NULL, de, bh, bh->b_data,
+> +					 bh->b_size, 0)) {
+> +			err =3D -EFSCORRUPTED;
+> +			goto errout;
+> +		}
 
-Check '.' and then '..' with ext4_check_dir_entry() before using '..',
-as htree_dirblock_to_tree() does for the leaf entries, and fail the
-readdir with -EFSCORRUPTED if either is bad.  A '.' that passes ends at
-least 12 bytes before the end of the block, so '..' starts inside it,
-and a '..' that passes holds its name.  The root the kernel and e2fsck
-write ('.' of 12 bytes, '..' to the end of the block) passes.
+[Severity: Medium]
+Can this leave an unvalidated '.' entry stranded in dir_file's rbtree when
+ext4_check_dir_entry() fails?
 
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
+When start_hash and start_minor_hash are both zero, the preceding block has
+already inserted entry 0 into info->root via ext4_htree_store_dirent().  If
+either check here then returns -EFSCORRUPTED, ext4_dx_readdir() exits
+without calling free_rb_tree_fname(&info->root) and leaves next_hash at 0.
 
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Closes: https://lore.kernel.org/r/ext4-htree-dotdot.20261206@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested on ksmbd-for-next (d70570cf8003), whose fs/ext4 is identical to
-mainline master (9437ee8b6cf6) and to ext4/dev (aceadbccd428), with
-KASAN, the same config before and after.  A 4 KiB-block filesystem made
-fresh for every run, an indexed directory of 200 files, the root's
-'.'.rec_len set to 0x1000, then getdents64():
+On a subsequent getdents64() on the same fd, ext4_dx_readdir() picks up
+that node via rb_first(&info->root), emits the unvalidated entry, and loops
+at f_pos =3D=3D 0 because getdents64() returns the positive byte count inst=
+ead
+of -EFSCORRUPTED once an entry has been copied out.
 
-  before   29 readdirs in 6 boots (the fuzzer's program once): '..'
-           never came back as '..' - kernel memory, zeros or EIO;
-           KASAN reported in 4 of the 6 boots
-  after    29 readdirs in 3 boots, as root, as uid 65534 and with
-           metadata_csum: no report, EUCLEAN and "bad entry in
-           directory: '.' directory cannot be the last in data block"
-  control  '.'.rec_len as written: 202 entries on both kernels
+Validating '.' and '..' before the if (!start_hash && !start_minor_hash)
+block would prevent storing an unvalidated entry.
 
- fs/ext4/namei.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+>  		de =3D ext4_next_entry(de, dir->i_sb->s_blocksize);
+> +		if (ext4_check_dir_entry(dir, NULL, de, bh, bh->b_data,
+> +					 bh->b_size, (char *)de - bh->b_data)) {
+> +			err =3D -EFSCORRUPTED;
+> +			goto errout;
+> +		}
 
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index b2753daad49f..5ca84f600c9b 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1053,8 +1053,24 @@ int ext4_htree_fill_tree(struct file *dir_file, __u32 start_hash,
- 		count++;
- 	}
- 	if (start_hash < 2 || (start_hash ==2 && start_minor_hash==0)) {
--		de = (struct ext4_dir_entry_2 *) frames[0].bh->b_data;
-+		struct buffer_head *bh = frames[0].bh;
-+
-+		/*
-+		 * '..' is found by stepping over '.' by its rec_len, which
-+		 * dx_probe() does not look at: check both entries first.
-+		 */
-+		de = (struct ext4_dir_entry_2 *)bh->b_data;
-+		if (ext4_check_dir_entry(dir, NULL, de, bh, bh->b_data,
-+					 bh->b_size, 0)) {
-+			err = -EFSCORRUPTED;
-+			goto errout;
-+		}
- 		de = ext4_next_entry(de, dir->i_sb->s_blocksize);
-+		if (ext4_check_dir_entry(dir, NULL, de, bh, bh->b_data,
-+					 bh->b_size, (char *)de - bh->b_data)) {
-+			err = -EFSCORRUPTED;
-+			goto errout;
-+		}
- 		tmp_str.name = de->name;
- 		tmp_str.len = de->name_len;
- 		err = ext4_htree_store_dirent(dir_file, 2, 0,
--- 
-2.34.1
+[Severity: High]
+Can the second ext4_check_dir_entry() still read past the end of bh->b_data
+if entry 0 is not named '.'?
 
+__ext4_check_dir_entry() only rejects next_offset =3D=3D size when the entr=
+y is
+named '.':
+
+fs/ext4/dir.c:__ext4_check_dir_entry() {
+	...
+	else if (unlikely(next_offset =3D=3D size && de->name_len =3D=3D 1 &&
+			  de->name[0] =3D=3D '.'))
+		error_msg =3D "'.' directory cannot be the last in data block";
+	else
+		return 0;
+}
+
+If entry 0 has rec_len =3D=3D blocksize and any other name (e.g. name_len =
+=3D=3D 0),
+it passes the first check and get_dx_countlimit() even with metadata_csum.
+ext4_next_entry() then sets de to bh->b_data + bh->b_size, so the second
+ext4_check_dir_entry() reads past the buffer via de->rec_len and de->inode.
+
+Checking (char *)de >=3D bh->b_data + bh->b_size (or verifying that entry 0
+is '.') before the second ext4_check_dir_entry() call would close this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206130012.1327=
+058-1-piyus@iiitd.ac.in?part=3D1
