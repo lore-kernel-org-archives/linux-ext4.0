@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683663;
-	b=fmynGEhpHc6+xy++0jF4yVDvXePXwA1vCRMPvSgDn7bMpB4BUaI6XjbzT4IKp2Ab2uu4
-	 l748busdjGurBPfDysrXWBSy8xCfEDOOpz3CFIzmwA6g8xfchdxUIK0sS9uEIAWhVgarK
-	 d1hrFzvhyDsxu5SUjvukF6ZP5dDlQZVf+hdBKnXQoGWISNrM+DRDQ4CFqV3uByrCdne3s
-	 8Em9x8os7NjomYR1W0fXRwMyD0vgGoPfawRMgaVAmhsU3QhkF6PuY2V07A2eWHR/TEYz/
-	 3kZdfANEHukcxubn+i5hpmD0ywdoCi0fKvZ8S5K98ZXBKbxazSu6+oOsbC/8Jwefoyw==
+	t=1796685033;
+	b=WRqtU6CqeasSjnBXZm+KOvx8WN1KUGCZWdo5GV2ltgVl5YjlzR8fVGIZZKL6usLgPT8a
+	 jivXeSvY6VSwmgVmbEeTXBjU4aPoRVLWRsylr9NdfyrP9wnFNXD1549njMOBI7H9PGQOm
+	 +AmAjDzQ8X73XfsINLIH4XyA6UXbzL135a4h5hvmVzXJehpV2T6jl9XQcMcjhfJJfs2I3
+	 EH+wunrrfyYaJUynqR0vLwnh56o6x/LuqDntzOuMyoYObvLtPDO2to8HELiRB6+vwZaDU
+	 Qw4mxfEUb5qM3FTAy9+75/msZOPsZjg+ffaicGXAJ02FGfGCTQB7tFbYWE/VTYJIU2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685033;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JANOGkt8MGpcM1tsIebEt4OfE+OH3bw375wasPRcfcg=;
-	b=Wb6ZhzeYZILqEpZBHKk4sC554+1PDuYjGXYUHsb5QtToya6Eprb0fYCtMqQ78gLHtenf
-	 Wuz+dLm8hIr6mF3Bf2UmT4NJHgfP/qPDZkKv6zTY8fLWuS93lk29+LRs1p/ys+sDVXWig
-	 n+fjO2SF88plqkuYOIHIz6MCmhWak8rBOZEIKjIdzOOL8Colvo9C1SmGKvPBpi4n+PLcd
-	 ctTSHwKyAxrs3vIz3Qqm8fADBcaw6wz3djwq7egf9BZY3FB9XdbzOC4jCKrRyI4Gn7JBH
-	 doW/g884gxXZhx3d2piMTlaWk7S5KgIivQylban2yBQnmF5Iuni2M68iut/peAR4+WA==
+	bh=dbz6toG5DuHoqMyTlkcpda9UgodfWPDmePq8Uv/sgE0=;
+	b=rxsgKAYmqBeeE1dmYdEVVdUmorxz4VwlmozS1S7jh0HueZ09tT3yc6tKoLnzl0kbvNTV
+	 fZ5flRoeBzODvuWnrsmA/SZk5hbAybgdXFW012H8W+ePR4T/+Z8dVY5QNnnMBcFV+qSik
+	 8BD61A1046Hhiyp6S2vopelRzN05Qf31fP0HkVgkMFUYLBUODoAgE92Og6/Uix52+EI0x
+	 9fx814fgzdMO+qk28OBOU47NGI24PR1yJ2f1RS0MdrF6/+cdmcM+LDY7+GUZsL1h16Cjb
+	 KDoQz2eOkohIBNl7/C2aa+z6QIw+DqAnZCS9+SkJ41g0HvwxRh0xsnA4FB5EaqiAK+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpcHRhyp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhfbVtNE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F170606A693;
-	Mon,  7 Dec 2026 22:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FE0606A31D;
+	Mon,  7 Dec 2026 23:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpcHRhyp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C4591F00A06;
-	Mon,  7 Dec 2026 22:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhfbVtNE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 936421F00936;
+	Mon,  7 Dec 2026 23:10:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683662;
-	bh=JANOGkt8MGpcM1tsIebEt4OfE+OH3bw375wasPRcfcg=;
+	s=k20260515; t=1796685033;
+	bh=dbz6toG5DuHoqMyTlkcpda9UgodfWPDmePq8Uv/sgE0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CpcHRhypTvJ1KWbmHQG/bWp0lB8HpeamJP4/fs7T9s7EW5Ea3+4ankHoBIQU8eaYx
-	 5k6Jnmr25znhiy+aFEbbwtezljeNsON6SqTUT/heHEYDiKWv51yV9Ng4CQmtqfiUa7
-	 5OW/Zx8zS8PqqUOgZLmSrvxIWubs0Zi4ehvbY5kw1bfTiWr7MSPcH0/e3jh14BuvNO
-	 GFiWCtXkkaKOHvZw9zBsddCYLU7hdZgnN5zFimiXjTuswSOJnc5PXSlmdgmiRkD/BX
-	 9f0Reea4VrURUPfYsxcfN7x3AcmJzKC7GbqYl+LqSQe/GtomPCYcbxavw5nmaeNGcj
-	 lW+HCv1LGbhPA==
-Message-ID: <sashiko-outbox-255328@kernel.org>
+	b=fhfbVtNEhXTgENBEfZMxDZSh9d4zn+v9ipKliuvuFO3VKo2nIe3wD6KJT+6Hok8pp
+	 hcVLt/zmdIsBZl+GoWx8QiSGdtakE3SIi+1wE7WzJTWwfkUweYTKITV3IBH7XZ37QU
+	 aF7OYb6ROJV/MzpGuuyKTSUvUSVVYE4RRzRD0FYGb2ry0maCpXWhC6fnGE56zvRQ7V
+	 F3u1rBjkv9VAZVIricpvsS0BYUciykijdyEZTY5ErnzJRANGqQcT8jfYKL0ANcikYy
+	 WyHPSPzTsdDNVaTCER7tC+xxol2zkFlI0pr+IS7mm2qjaZ+LPMzEvDGVOnrNHFqViv
+	 nH6b8DNMOnZMA==
+Message-ID: <sashiko-outbox-255360@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 18/23] xfs: initialize fs-verity on file open
+Subject: Re: [PATCH v21 19/23] xfs: add fs-verity ioctls
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
 Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, "Darrick
  J. Wong" <djwong@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261207171031.147822-19-aalbersh@kernel.org>
+In-Reply-To: <20261207171031.147822-20-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-19-aalbersh@kernel.org>
+ <20261207171031.147822-20-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:47:41 +0000
+Date: Mon, 07 Dec 2026 23:10:32 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -65,128 +65,146 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] xfs: non-atomic S_VERITY clear in xfs_diflags_to_iflags() races
-  with open
-- [Medium] iomap: unzeroed fsverity hole marked uptodate in
-  iomap_read_folio_iter()
-- [Medium] xfs: XFS_B_TO_FSB() in xfs_fsverity_get_descriptor() allows
-  64-bit overflow
+- [High] xfs: xfs_diflags_to_iflags() transiently clears S_VERITY racing
+  with readers
+- [High] xfs: pNFS xfs_fs_map_blocks() and fsverity delete omit
+  verity/layout guards
+- [Medium] iomap: uninitialized page cache marked uptodate on fsverity
+  holes
 --
 
-commit a54033ffd7f56488bce158387a0d72166c28eb65
+commit feb8680a53ea21e1f8464eb6a39e08228cf60d12
 Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-xfs: initialize fs-verity on file open
+xfs: add fs-verity ioctls
 
-This commit calls fsverity_file_open() from xfs_file_open() to read and
-attach fs-verity metadata when opening verity-enabled inodes.
+This commit wires up FS_IOC_ENABLE_VERITY, FS_IOC_MEASURE_VERITY, and
+FS_IOC_READ_VERITY_METADATA in xfs_file_ioctl() when the filesystem has
+fs-verity enabled.
 
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index 3847a8963169d..b6b4ffbb8a47f 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
-> @@ -1850,11 +1850,18 @@ xfs_file_open(
->  	struct inode	*inode,
->  	struct file	*file)
->  {
-> +	int		error;
-> +
->  	if (xfs_is_shutdown(XFS_M(inode->i_sb)))
->  		return -EIO;
->  	file->f_mode |=3D FMODE_NOWAIT | FMODE_CAN_ODIRECT;
->  	if (xfs_get_atomic_write_min(XFS_I(inode)) > 0)
->  		file->f_mode |=3D FMODE_CAN_ATOMIC_WRITE;
-> +
-> +	error =3D fsverity_file_open(inode, file);
-> +	if (error)
-> +		return error;
+> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
+> index 516b25313ea23..d121472ddb8aa 100644
+> --- a/fs/xfs/xfs_ioctl.c
+> +++ b/fs/xfs/xfs_ioctl.c
+> @@ -1631,6 +1631,19 @@ xfs_file_ioctl(
+>  	case XFS_IOC_VERIFY_MEDIA:
+>  		return xfs_ioc_verify_media(filp, arg);
+> =20
+> +	case FS_IOC_ENABLE_VERITY:
+> +		if (!xfs_has_verity(mp))
+> +			return -EOPNOTSUPP;
+> +		return fsverity_ioctl_enable(filp, arg);
+
+[Severity: High]
+Can pNFS block layouts race with FS_IOC_ENABLE_VERITY or bypass fs-verity on
+XFS?
+
+xfs_fs_map_blocks() rejects realtime and reflink inodes with -ENXIO, but do=
+es
+not check fsverity_is_building(inode), IS_VERITY(inode), or
+XFS_DIFLAG2_VERITY.  During enable_verity(), inode_lock() is dropped after
+setting I_VERITY_BUILDING, and xfs_fsverity_write_merkle() performs buffered
+writes and delalloc reservations past EOF without XFS_IOLOCK or XFS_MMAPLOC=
+K:
+
+CPU0                                CPU1
+fsverity_ioctl_enable()
+  enable_verity()
+    set I_VERITY_BUILDING
+    inode_unlock(inode)
+    xfs_fsverity_write_merkle()
+      iomap_fsverity_write()
+                                    nfsd4_layoutget(IOMODE_READ)
+                                      xfs_fs_map_blocks()
+                                        invalidate_inode_pages2()
+                                          <-- -EBUSY / WARN_ON_ONCE
+
+If invalidate_inode_pages2() misses the dirty pages, xfs_fs_map_blocks() can
+also observe a DELAYSTARTBLOCK extent, tripping ASSERT() and WARN(1) in
+nfsd4_block_map_extent().
+
+Once verity is enabled, xfs_fs_map_blocks() also continues granting raw blo=
+ck
+layouts, allowing pNFS clients to read unverified blocks directly from
+storage.  Separately, xfs_fsverity_delete_metadata() calls
+xfs_itruncate_extents() on post-EOF extents without first recalling leased
+layouts via xfs_break_layouts(..., BREAK_UNMAP), so a client holding a layo=
+ut
+can keep reading blocks after XFS frees and reallocates them.
+
+> +	case FS_IOC_MEASURE_VERITY:
+> +		if (!xfs_has_verity(mp))
+> +			return -EOPNOTSUPP;
+> +		return fsverity_ioctl_measure(filp, arg);
+
+[Severity: High]
+Does xfs_diflags_to_iflags() transiently clear S_VERITY and race with
+lockless IS_VERITY() readers?
+
+fs/xfs/xfs_iops.c:xfs_diflags_to_iflags() {
+    ...
+	inode->i_flags &=3D
+		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
+	inode->i_flags |=3D flags;
+}
+
+Once fs-verity is enabled, updating permitted attributes such as
+FS_NOATIME_FL or projid via FS_IOC_SETFLAGS or FS_IOC_FSSETXATTR runs
+xfs_ioctl_setattr_xflags() -> xfs_diflags_to_iflags() while other threads
+check IS_VERITY(inode) without XFS_IOLOCK, XFS_MMAPLOCK, or XFS_ILOCK:
+
+CPU0                                CPU1
+xfs_ioctl_setattr_xflags()
+  xfs_diflags_to_iflags()
+    inode->i_flags &=3D ~(... | S_VERITY);
+                                    xfs_file_open(O_RDWR)
+                                      fsverity_file_open()
+                                        IS_VERITY(inode) =3D=3D 0
+                                          <-- writable open succeeds
+    inode->i_flags |=3D flags;
+
+Because xfs_file_write_iter() does not re-check IS_VERITY(), a writable open
+that slips through this window can modify a sealed fs-verity file.  Concurr=
+ent
+FS_IOC_MEASURE_VERITY and FS_IOC_READ_VERITY_METADATA calls can also
+spuriously fail with -ENODATA.  Using inode_set_flags() or omitting S_VERITY
+from the clear mask (as done for S_DAX) would avoid the transient clear.
+
+> +	case FS_IOC_READ_VERITY_METADATA:
+> +		if (!xfs_has_verity(mp))
+> +			return -EOPNOTSUPP;
+> +		return fsverity_ioctl_read_metadata(filp, arg);
 
 [Severity: Medium]
-Can opening a verity-enabled inode leave uninitialized kernel memory marked
-uptodate in the page cache?
-
-On a cold open, fsverity_file_open() -> xfs_fsverity_get_descriptor() reads
-the descriptor through the page cache before fsverity_info is attached, so
-iomap_read_folio() sets ctx->vi to NULL.  Because S_VERITY is already set,
-xfs_bmbt_to_iomap() sets IOMAP_F_FSVERITY on post-EOF metadata mappings
-including holes:
+Can FS_IOC_READ_VERITY_METADATA leak uninitialized page-cache memory from
+fs-verity holes?
 
 fs/iomap/buffered-io.c:iomap_read_folio_iter() {
-	...
+    ...
 		if ((iomap->flags & IOMAP_F_FSVERITY) &&
 		    iomap->type =3D=3D IOMAP_HOLE) {
 			if (ctx->vi)
 				fsverity_fill_zerohash(folio, poff, plen,
 						       ctx->vi);
 			iomap_set_range_uptodate(folio, poff, plen);
-		}
-	...
+    ...
 }
 
-When ctx->vi is NULL, fsverity_fill_zerohash() is skipped without zeroing
-the folio, yet the range is marked uptodate.  On a corrupted or crafted
-image with a hole in the descriptor range (or sharing a folio with a Merkle
-tree hole), uninitialized kernel memory is cached as uptodate and can later
-be copied to userspace via FS_IOC_READ_VERITY_METADATA.
+On first open, xfs_fsverity_get_descriptor() reads the descriptor through t=
+he
+page cache via fsverity_pagecache_read() before fsverity_info is cached, so
+ctx->vi is NULL.  Any IOMAP_HOLE block at or past
+xfs_fsverity_metadata_offset(ip) (such as trailing hole blocks in the
+descriptor folio on a sub-page-blocksize filesystem, or a hole inside a
+multi-block descriptor on a crafted image) is marked uptodate without being
+zeroed.
 
-Calling folio_zero_range(folio, poff, plen) in an else branch when ctx->vi
-is NULL would prevent exposing uninitialized page memory.
-
-[Severity: High]
-Can a concurrent FS_IOC_SETFLAGS or FS_IOC_FSSETXATTR call cause
-fsverity_file_open() to miss S_VERITY on a verity-enabled inode?
-
-xfs_file_open() calls fsverity_file_open() without inode locks, testing
-IS_VERITY(inode) locklessly.  Meanwhile, updating allowed flags (such as
-FS_NOATIME_FL) on a live verity inode calls xfs_ioctl_setattr_xflags() ->
-xfs_diflags_to_iflags(), which clears S_VERITY in inode->i_flags before
-setting it back:
-
-CPU0                              CPU1
-xfs_ioctl_setattr_xflags()
-  xfs_diflags_to_iflags()
-    inode->i_flags &=3D ~(... | S_VERITY);
-                                  xfs_file_open()
-                                    fsverity_file_open()
-                                      IS_VERITY(inode)  <-- false
-                                    return 0;  <-- opens O_RDWR
-    inode->i_flags |=3D flags;
-
-A racing writable open can succeed instead of returning -EPERM, allowing
-modification of a verity-sealed file.  A racing cold read-only open can
-also skip fsverity_ensure_verity_info(), leaving fsverity_get_info(inode)
-NULL so xfs_ioend_submit_read() skips read verification.
-
-Updating inode->i_flags atomically with inode_set_flags() instead of
-transiently clearing S_VERITY would close this race window.
-
-[Severity: Medium]
-Can XFS_B_TO_FSB() in xfs_fsverity_get_descriptor() allow a 64-bit signed
-overflow when opening a corrupted or crafted verity file?
-
-On 64-bit kernels, s_maxbytes is MAX_LFS_FILESIZE (LLONG_MAX).  Because
-XFS_B_TO_FSB() rounds up, XFS_B_TO_FSB(mp, inode->i_sb->s_maxbytes)
-evaluates to 1ULL << (63 - sb_blocklog), one block past LLONG_MAX:
-
-fs/xfs/xfs_fsverity.c:xfs_fsverity_get_descriptor() {
-	...
-	if (rec.br_startoff + rec.br_blockcount >
-			XFS_B_TO_FSB(mp, inode->i_sb->s_maxbytes))
-		return -EFBIG;
-
-	last_block_offset =3D
-		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
-	...
-}
-
-If the last data-fork extent ends at 1ULL << (63 - sb_blocklog), the check
-passes and XFS_FSB_TO_B() shifts into the sign bit of xfs_fsize_t, causing
-signed loff_t overflows to LLONG_MIN in fsverity_pagecache_read() and the
-iomap read path.
-
-Using XFS_B_TO_FSBT() here would match xfs_fsverity_write_descriptor() and
-reject extents extending past s_maxbytes.
+Once open() succeeds, FS_IOC_READ_VERITY_METADATA reads those uptodate foli=
+os
+and copies the uninitialized kernel memory to userspace.  Adding an else
+folio_zero_range(folio, poff, plen) branch when ctx->vi is NULL would close
+this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207171031.1478=
-22-1-aalbersh@kernel.org?part=3D18
+22-1-aalbersh@kernel.org?part=3D19
