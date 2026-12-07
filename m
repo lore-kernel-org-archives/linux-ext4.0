@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677071;
-	b=4zSzOOS6tGC0xv5WIpY9wgwjfy11ZZEnmkEu3kZ21A/FJtjSjgkLthoXjeEpbqgYLKrK
-	 RqnkY08gWCq3eNTNA+vEivwZdHz09UMkNNxvSmhNYM6hKNfZzkpoNuOc3yWi3R/sCDq/q
-	 UgZVwLu0KqcF/Mbslby07vw3og7MxowNFjANK7NqahBrI2bBgXoYvRZOlx4UuAr/1toOA
-	 lulieSTQDQoEM/4tfLx+JdFGTg2jG7Fz+6MHWJ5WWJfpTQg41ynqTW38pqr5YFNaMdntS
-	 5VPUSJkJQhR3jTm5SwHw5X5Rg7kw18Ra8X9u8Ns49kC+uV5c/afhWdlpsxKPhficetg==
+	t=1796678498;
+	b=i88q4R5LZ7rxTVxmY2DHbPX4geI6FN/+i/NUF0qNEIkbuPVWbvPhZPmR97g8nQU1pBR+
+	 xWfrPIRBLAr9mxiLL77gciViaI2Qmg+ny5q/ZD6YKJPuCgjT7PiIgF5wsttoLIjsNH+eH
+	 XhzFZ3tLtbCXfGRsfACurj5Hn7q4uUrNGebstMCwKsrrYtnJx/cX8Fizt4D5D224XJqal
+	 0TaYK5UTL8IqPcD4g7y6eBlsuOgh+5T6fGrsRFEn/OqZrAPdBJ1v9NA4nb37vCfpkXfjV
+	 i5tU4EX3z13tWcXsnGT0rgjoSUQrTS5GIA4IsPvQ9QMKqfTnZ1PB1KiIVyJ8vPfosCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678498;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ySTn9KoKs2TyaI5lEj2/A2Vp1NuyyfNtzLw4AjtaxCw=;
-	b=Bf25u7Wj0CFHt2PD6qQyvLiFGQlSEywyjMTlES9IRTgQs7P3CDAqjm3qZGBKWpJP0HUk
-	 oFsUYaNcu2sI6t70C0ZvLWa/PlS7Gs/LtrTImY0n57JcSOsGeIjiGe8CkBI984xPxCgJf
-	 nOSYMLnVvbBaapUBppZNWv3pBwGkcGuujy79AoRC/f7CqwcknX0RIvMQxYJoM9lYx3ONG
-	 QFRuOzLbKSRU+tAo2aFNfgpWFNBxy74ETxPoMqQRsuSAFdJd9prvafgziBhEuidmbn+gy
-	 dppidTu3PdNVHIlUTyBy/IHaPfS4R9yRlp1Z+pbH/PudqXtogZMaVHgsduGs4fnE2Rw==
+	bh=FNDUklxkiF4TZ4DQEcoBAbbiYrmW0bC55if6h9YIx4g=;
+	b=mg5yJ8N6UhtahFmOZwF+V7nWBAbzQfoljcH9vpI2IMlxFZjXmSXmqEHUp+Gv3wAdRp5W
+	 3K3Jn/NdnTsvCRRJHFFLsVcbtxBJ0CKeXP3WU4Dq85Q/5mlIcETZyOCxR8sO0qIHCCyta
+	 DwkDO4PLnji0cybJAjFFlMxHE3d7uMPNkVCREKGK0NvGG9MTYs3Z8ersbgUkLE7M5l1qx
+	 5q008avPiozwSlNG6Jf57efewvi9vwmEg58fS0Cfpvzbz+Bx4dOWmrNiwGAt2Qph3O4FF
+	 nStjRge7OWilZCn5TdSGfvFcMshRb0Cq0emxW0dlT4XVrPbOwKoJNPYLDOBRVkIo4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiAF51fT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GDK/EVfh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30E1606A31C;
-	Mon,  7 Dec 2026 20:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AD1606A31C;
+	Mon,  7 Dec 2026 21:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiAF51fT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD3F1F00936;
-	Mon,  7 Dec 2026 20:57:51 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDK/EVfh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79FD41F00936;
+	Mon,  7 Dec 2026 21:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677071;
-	bh=ySTn9KoKs2TyaI5lEj2/A2Vp1NuyyfNtzLw4AjtaxCw=;
+	s=k20260515; t=1796678497;
+	bh=FNDUklxkiF4TZ4DQEcoBAbbiYrmW0bC55if6h9YIx4g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HiAF51fTWOD1WckZrQEnY0IUZUHZQz32wJzWr9bT673Bqe6xAM07Dbw7KIzxvh1Rz
-	 vZIbCRAg05bWU1cIwCU9AxgVOKiwTUgbBzINLLa5kRy43XIsOraStXlSxCJIbqfE92
-	 nw6ZNkBj8m2u2ArL0ru9A49gT8OUDsR0brLa4ejIyzDypKvnmCtFXYSAAm6FqJ+yrD
-	 WZg3JRwIAamHRFEjZ7T5VvgaioxesCqwxtVL268e4hs0qKbeWsd8nTuL2YC9om5uIH
-	 GfSbAEh/cINi6PEvLTf2wJzemfbdVD4brwwJVlTYWCycg1O1mH7tafmd1ckx08IQOj
-	 5zzZV1qFoPOuQ==
-Message-ID: <sashiko-outbox-255084@kernel.org>
+	b=GDK/EVfhusuPWobdO/HhXJLc7LjIbEYahh4kAenZmQnjFbckT4PP9c6T6LwB7j9Uh
+	 xz4siOEKWrpmHciLOJH3PqlmB/vRLF8Iewz/TDSsJN5D/mwxhZBwEZlQ8KL8I6ruC3
+	 +3zl1oydHRyvAhApvoApEFiC3ce+Y3BOKYr+SDUl/xdIT/Tns+DSwsPSQgcmXBY1q1
+	 TOcAu1PSRoLMmAfjPGmDu9N+GSXxWsfXUNRPGMyvHUOrdzX2ih//9WUw2bMz0qJGnU
+	 H6rdZFaKso3P0yE2jDAoiVQF9v/GzGI4yV8Hk6ueYR75zSqgCIZCvgnhcid5gwYODC
+	 MHr7NYdSvBDrw==
+Message-ID: <sashiko-outbox-255149@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v21 12/23] xfs: handle fsverity I/O in
- write/read path
+Subject: Re: [PATCH v21 13/23] xfs: use read ioend for fsverity data
+ verification
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrey Albershteyn via Linux-f2fs-devel" <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
+To: "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4 <linux-ext4@vger.kernel.org>, "Eric
  Biggers" <ebiggers@kernel.org>, "Christoph Hellwig" <hch@lst.de>, "Carlos
  Maiolino" <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>
-Cc: david@fromorbit.com, "Christian Brauner" <brauner@kernel.org>, "Andrey
- Albershteyn" <aalbersh@kernel.org>, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261207171031.147822-13-aalbersh@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261207171031.147822-14-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-13-aalbersh@kernel.org>
+ <20261207171031.147822-14-aalbersh@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:57:50 +0000
+Date: Mon, 07 Dec 2026 21:21:37 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -66,106 +65,87 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] xfs: xfs_diflags_to_iflags() transiently clears S_VERITY
-  non-atomically
-- [Medium] iomap: iomap_read_folio_iter() skips zeroing IOMAP_F_FSVERITY
-  holes
-- [Medium] xfs: xfs_ioend_is_append() misfires on fsverity metadata
-  ioends
-- [Low] xfs: kernel-only headers and i_size_read() in
-  libxfs/xfs_verity.{c,h}
-- [Low] xfs: missing struct xfs_inode forward declaration in
-  libxfs/xfs_verity.h
+- [High] xfs: fs_bio_integrity_pool deadlock across
+  fsverity_verify_bio()
+- [High] xfs: iomap_ioend_bioset deadlock on integrity-enabled fsverity
+  reads
+- [High] xfs: xfs_diflags_to_iflags() transiently clears S_VERITY on
+  live inodes
+- [Medium] xfs: unconditional BIO_COMPLETE_IN_TASK causes double
+  workqueue hop
+- [Medium] xfs: exit_xfs_fs() module unload race with
+  xfs_end_fsverity_io_read()
 --
 
-commit b47e89bcf785a358b03c48a2a27122d85d020c78
-Author: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sou=
-rceforge.net>
+commit f29aeed88289304649de3e5e5d5e791206345342
+Author: Andrey Albershteyn <aalbersh@kernel.org>
 
-xfs: handle fsverity I/O in write/read path
+xfs: use read ioend for fsverity data verification
 
-This commit adds xfs_fsverity_metadata_offset() in libxfs and updates
-xfs_bmbt_to_iomap() to set IOMAP_F_FSVERITY when mapping offsets in the
-fs-verity metadata region of a verity-enabled or verity-building inode.
-
-[ ... ]
-
-> diff --git a/fs/xfs/libxfs/xfs_verity.c b/fs/xfs/libxfs/xfs_verity.c
-> new file mode 100644
-> index 0000000000000..c1731b89a5a12
-> --- /dev/null
-> +++ b/fs/xfs/libxfs/xfs_verity.c
-> @@ -0,0 +1,20 @@
-[ ... ]
-> +loff_t
-> +xfs_fsverity_metadata_offset(
-> +	const struct xfs_inode	*ip)
-> +{
-> +	return round_up(i_size_read(VFS_IC(ip)), XFS_FSVERITY_START_ALIGN);
-> +}
-> diff --git a/fs/xfs/libxfs/xfs_verity.h b/fs/xfs/libxfs/xfs_verity.h
-> new file mode 100644
-> index 0000000000000..da90f798faa8d
-> --- /dev/null
-> +++ b/fs/xfs/libxfs/xfs_verity.h
-> @@ -0,0 +1,13 @@
-[ ... ]
-> +#include "xfs_platform.h"
-> +#include <linux/fsverity.h>
-
-[Severity: Low]
-Should xfs_fsverity_metadata_offset() live in kernel-only fs/xfs/ rather th=
-an
-shared fs/xfs/libxfs/?
-
-Files under fs/xfs/libxfs/ are synced with userspace xfsprogs, where
-<linux/fsverity.h> and VFS i_size_read(VFS_IC(ip)) are kernel-only and
-headers do not include xfs_platform.h.  No libxfs code calls this helper, a=
-nd
-xfs_verity.h does not use anything from <linux/fsverity.h> itself (leaving
-fs/xfs/xfs_iomap.c relying on it transitively).
-
-> +
-> +loff_t xfs_fsverity_metadata_offset(const struct xfs_inode *ip);
-
-[Severity: Low]
-Should xfs_verity.h forward-declare "struct xfs_inode;" before this
-prototype?  Without it, any translation unit including xfs_verity.h before
-xfs_inode.h scopes struct xfs_inode to the parameter list.
+This commit routes buffered reads of fs-verity file data through XFS read
+ioends and offloads fsverity_verify_bio() to the fs-verity verification
+workqueue using a dedicated mempool.
 
 [ ... ]
 
-> diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-> index 50eae7ff61453..540f725e9ab4c 100644
-> --- a/fs/xfs/xfs_iomap.c
-> +++ b/fs/xfs/xfs_iomap.c
+> diff --git a/fs/xfs/xfs_aops.c b/fs/xfs/xfs_aops.c
+> index 328fbb8cbad08..9a7b14c751e0a 100644
+> --- a/fs/xfs/xfs_aops.c
+> +++ b/fs/xfs/xfs_aops.c
+
 [ ... ]
-> @@ -54,6 +55,22 @@ xfs_alert_fsblock_zero(
->  	return -EFSCORRUPTED;
->  }
+
+> @@ -598,11 +599,13 @@ static const struct iomap_read_ops xfs_iomap_read_o=
+ps =3D {
 > =20
-> +static bool
-> +xfs_iomap_is_fsverity_metadata(
-> +	struct xfs_inode	*ip,
-> +	loff_t			offset)
-> +{
-> +	struct inode		*inode =3D VFS_I(ip);
-> +
-> +	if (!(fsverity_active(inode) || fsverity_is_building(inode)))
-> +		return false;
-> +
-> +	if (offset < xfs_fsverity_metadata_offset(ip))
-> +		return false;
-> +
-> +	return true;
-> +}
+>  static inline const struct iomap_read_ops *
+>  xfs_get_iomap_read_ops(
+> -	const struct address_space	*mapping)
+> +	const struct address_space	*mapping,
+> +	loff_t				pos)
+>  {
+>  	struct xfs_inode		*ip =3D XFS_I(mapping->host);
+> =20
+> -	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev))
+> +	if (bdev_has_integrity_csum(xfs_inode_buftarg(ip)->bt_bdev) ||
+> +	    xfs_fsverity_is_file_data(ip, pos))
+>  		return &xfs_iomap_read_ops;
+>  	return &iomap_bio_read_ops;
+>  }
 
 [Severity: High]
-Can fsverity_active(inode) transiently observe S_VERITY =3D=3D 0 while
-xfs_diflags_to_iflags() updates inode->i_flags?
+Can sharing iomap_ioend_bioset between file data reads and
+integrity-protected Merkle tree reads deadlock under memory pressure?
 
-In fs/xfs/xfs_iops.c:xfs_diflags_to_iflags(), inode->i_flags is updated with
-two non-atomic operations that clear S_VERITY before restoring it:
+On a block device with bdev_has_integrity_csum(), xfs_get_iomap_read_ops()
+selects xfs_iomap_read_ops (backed by iomap_ioend_bioset, 32 reserved
+entries on 4 KiB pages) for both file data reads and Merkle tree metadata
+reads.  Completed data bios stay allocated from iomap_ioend_bioset while
+queued on fsverity_read_workqueue and throughout fsverity_verify_bio(), and
+are only freed afterward in iomap_finish_ioends().
+
+fsverity_read_workqueue (holding 32 data bios from iomap_ioend_bioset)
+  xfs_end_fsverity_io_read()
+    fsverity_verify_bio()
+      ...
+        iomap_read_alloc_bio()
+          bio_alloc_bioset(..., &iomap_ioend_bioset)  <-- blocks forever
+    iomap_finish_ioends()  (never reached to free data bio)
+
+If 32 or more data bios are queued or active under memory pressure and need
+uncached Merkle tree pages, every worker blocks waiting for bios that cannot
+be freed until verification finishes, stalling fs-verity reads and other
+iomap_ioend_bioset users indefinitely.  Using a separate bio_set for one of
+the two levels (similar to iomap_ioend_split_bioset in iomap_bounce_read())
+would break the recursive mempool dependency.
+
+[Severity: High]
+Can xfs_fsverity_is_file_data() miss S_VERITY when racing with
+xfs_diflags_to_iflags() on a live inode?
+
+Commit "xfs: introduce fsverity on-disk changes" added S_VERITY to the clear
+mask in xfs_diflags_to_iflags(), which updates inode->i_flags with two
+non-atomic stores:
 
 fs/xfs/xfs_iops.c:xfs_diflags_to_iflags() {
     ...
@@ -174,99 +154,162 @@ fs/xfs/xfs_iops.c:xfs_diflags_to_iflags() {
 	inode->i_flags |=3D flags;
 }
 
-An unprivileged file owner toggling a flag such as FS_NOATIME_FL via
-FS_IOC_SETFLAGS triggers xfs_ioctl_setattr_xflags() ->
-xfs_diflags_to_iflags(ip, false) on a live fs-verity inode, racing with
-lockless readers of S_VERITY:
+Toggling another flag such as FS_NOATIME_FL via FS_IOC_SETFLAGS or
+FS_IOC_FSSETXATTR calls xfs_diflags_to_iflags() on a live verity inode,
+briefly leaving S_VERITY clear while concurrent lockless readers check
+fsverity_active():
 
-CPU0                             CPU1
-FS_IOC_SETFLAGS
-  xfs_ioctl_setattr_xflags()
-    xfs_diflags_to_iflags()
-      i_flags &=3D ~(...|S_VERITY)
-                                 xfs_read_iomap_begin()
-                                   xfs_iunlock(ip, lockmode)
-                                   xfs_bmbt_to_iomap()
-                                     fsverity_active() =3D=3D false  <-- ra=
-ce
-                                 iomap_read_folio_iter()
-                                   iomap_block_needs_zeroing() =3D=3D true
-                                   folio_zero_range()
-      i_flags |=3D flags
+CPU0 (FS_IOC_SETFLAGS)             CPU1 (readahead)
+xfs_ioctl_setattr_xflags()
+  xfs_diflags_to_iflags()
+    inode->i_flags &=3D ~(... | S_VERITY)
+                                   xfs_vm_readahead()
+                                     xfs_get_iomap_read_ops()
+                                       fsverity_active()  <-- sees 0
+    inode->i_flags |=3D flags
 
-Because xfs_read_iomap_begin() drops XFS_ILOCK before calling
-xfs_bmbt_to_iomap(), omitting IOMAP_F_FSVERITY causes iomap_read_folio_iter=
-()
-to zero the post-EOF Merkle tree folio in the page cache and mark it
-uptodate, leading to -EIO verification failures.  During the same window,
-fsverity_file_open() can also miss S_VERITY and allow open(O_RDWR) on a
-verity-enabled file, or data reads can skip verification.
-
-Updating inode->i_flags atomically with inode_set_flags() and not masking o=
-ff
-S_VERITY on live inodes (as ext4, f2fs, and btrfs do) would avoid this race.
+Observing S_VERITY cleared in xfs_vm_readahead() selects iomap_bio_read_ops
+with ctx->vi =3D=3D NULL and populates the page cache with unverified data;=
+ a
+concurrent open(O_RDWR) can also bypass fsverity_file_open().  Keeping
+S_VERITY out of the clear mask (like S_DAX) or updating inode->i_flags
+atomically with inode_set_flags() would close this race.
 
 [ ... ]
 
-> @@ -152,6 +170,15 @@ xfs_bmbt_to_iomap(
->  			iomap->flags |=3D IOMAP_F_INTEGRITY;
+> diff --git a/fs/xfs/xfs_ioend.c b/fs/xfs/xfs_ioend.c
+> index 7f4a4a95afe50..07dc79f3294c6 100644
+> --- a/fs/xfs/xfs_ioend.c
+> +++ b/fs/xfs/xfs_ioend.c
+
+[ ... ]
+
+> @@ -117,6 +136,21 @@ xfs_end_io_read(
+>  		}
 >  	}
 > =20
 > +	/*
-> +	 * Tell iomap when this I/O covers fs-verity metadata so it handles size
-> +	 * updates and post-EOF folios correctly.  The attr fork uses a separate
-> +	 * offset space, so exclude it.
+> +	 * fsverity verification can issue metadata reads. With block device
+> +	 * integrity those reads end up here on the same workqueue. Offload
+> +	 * verification to the fsverity workqueue to not block those metadata
+> +	 * reads.
 > +	 */
-> +	if (!(iomap_flags & IOMAP_F_XATTR) &&
-> +	    xfs_iomap_is_fsverity_metadata(ip, offset))
-> +		iomap->flags |=3D IOMAP_F_FSVERITY;
+> +	if (IS_ENABLED(CONFIG_FS_VERITY) && fsv_ioend) {
+> +		ioend->io_private =3D NULL;
+> +		if (!error) {
+> +			fsverity_enqueue_verify_work(&fsv_ioend->work);
+> +			return;
+> +		}
+> +		mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
+> +	}
 > +
+>  	iomap_finish_ioends(ioend, error);
+>  }
+
+[Severity: High]
+Does enqueueing fsv_ioend->work without calling fs_bio_integrity_free(bio)
+deadlock on fs_bio_integrity_pool and integrity_buf_pool?
+
+By the time xfs_end_io_read() reaches fsverity_enqueue_verify_work(),
+iomap_ioend_integrity_verify() has finished using bio->bi_integrity, yet the
+integrity payload stays attached until iomap_finish_ioends() runs after
+fsverity_verify_bio().  On an integrity-enabled block device, reading an
+uncached Merkle tree page inside fsverity_verify_bio() calls
+xfs_ioend_submit_read() -> fs_bio_integrity_alloc(), which allocates from
+the same fs_bio_integrity_pool and integrity_buf_pool (each with a reserve
+of BIO_POOL_SIZE =3D 2).
+
+Under memory pressure, two or more completed data bios queued or active on
+fsverity_read_workqueue pin those reserve entries and permanently stall both
+fs-verity verification and integrity-enabled block I/O system-wide.  Calling
+fs_bio_integrity_free(bio) before queueing verification work (as
+xfs_read_bounce_and_resubmit() already does) avoids holding those pool
+entries across fsverity_verify_bio().
+
+[ ... ]
+
+> @@ -139,6 +175,25 @@ xfs_ioend_submit_read(
+>  		return;
+>  	}
+> =20
+> +	/*
+> +	 * Allocate the verification context before submission.  The bio
+> +	 * completion handler can run from the bio completion workqueue,
+> +	 * which must never block on the mempool: pool elements are only
+> +	 * returned by fsverity workqueue workers, and those can be waiting
+> +	 * for metadata I/O whose completion depends on the bio completion
+> +	 * workqueue.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_FS_VERITY) && vi &&
+> +	    xfs_fsverity_is_file_data(ip, ioend->io_offset)) {
+> +		struct xfs_fsverity_ioend *fsv_ioend;
+> +
+> +		fsv_ioend =3D mempool_alloc(&xfs_fsverity_ioend_pool,
+> +				GFP_NOFS);
+> +		fsv_ioend->ioend =3D ioend;
+> +		INIT_WORK(&fsv_ioend->work, xfs_end_fsverity_io_read);
+> +		ioend->io_private =3D fsv_ioend;
+> +	}
+> +
+>  	if (ioend_flags & IOMAP_IOEND_INTEGRITY)
+>  		fs_bio_integrity_alloc(bio);
+>  	bio->bi_end_io =3D xfs_end_io_read;
 
 [Severity: Medium]
-Now that xfs_bmbt_to_iomap() sets IOMAP_F_FSVERITY, can
-iomap_read_folio_iter() mark uninitialized page-cache folios uptodate on a
-hole when ctx->vi is NULL?
+Does unconditionally setting BIO_COMPLETE_IN_TASK right after this add an
+unnecessary workqueue hop for fs-verity reads on non-integrity storage?
 
-fs/iomap/buffered-io.c:iomap_read_folio_iter() {
-    ...
-		if ((iomap->flags & IOMAP_F_FSVERITY) &&
-		    iomap->type =3D=3D IOMAP_HOLE) {
-			if (ctx->vi)
-				fsverity_fill_zerohash(folio, poff, plen,
-						       ctx->vi);
-			iomap_set_range_uptodate(folio, poff, plen);
-    ...
-}
+When IOMAP_IOEND_INTEGRITY is not set, bio_endio() punts every completed
+fs-verity read bio to bio_complete_wq (which lacks WQ_HIGHPRI), where
+xfs_end_io_read() only enqueues fsv_ioend->work onto the WQ_HIGHPRI
+fsverity_read_workqueue.  That adds an extra kworker wakeup and context
+switch per read bio and exposes completions to normal-priority scheduling
+delays.  Since fsverity_enqueue_verify_work() and mempool_free() are safe in
+atomic context, setting BIO_COMPLETE_IN_TASK only when IOMAP_IOEND_INTEGRITY
+is set (and using bio_complete_in_task(bio) before iomap_finish_ioends() on
+error) would avoid the extra hop.
 
-When opening a cold S_VERITY inode, fsverity_file_open() ->
-xfs_fsverity_get_descriptor() reads the descriptor via
-fsverity_pagecache_read() while fsverity_active(inode) is true and ctx->vi =
-is
-still NULL.  On a crafted XFS image whose descriptor range spans hole blocks
-overlapping the Merkle tree offset, those unzeroed folios are cached as
-uptodate and later copied to userspace by FS_IOC_READ_VERITY_METADATA in
-fsverity_read_merkle_tree().
+[ ... ]
 
-Adding an else branch calling folio_zero_range(folio, poff, plen) when
-ctx->vi is NULL avoids caching uninitialized memory.
+> diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+> index 2f6999b6947e6..c5b0be0936057 100644
+> --- a/fs/xfs/xfs_super.c
+> +++ b/fs/xfs/xfs_super.c
+
+[ ... ]
+
+> @@ -2763,6 +2785,7 @@ exit_xfs_fs(void)
+>  	free_percpu(xfsstats.xs_stats);
+>  	xfs_mru_cache_uninit();
+>  	xfs_destroy_workqueues();
+> +	xfs_fsverity_exit();
+>  	xfs_destroy_caches();
+>  	xfs_uuid_table_free();
+>  }
 
 [Severity: Medium]
-Does keeping i_size unchanged for IOMAP_F_FSVERITY writes cause
-xfs_ioend_is_append() to misfire on every fs-verity metadata ioend?
+Can rmmod xfs unmap module text while a fsverity_read_workqueue worker is
+still returning from xfs_end_fsverity_io_read()?
 
-Because fs-verity metadata lives at offsets at or above
-round_up(i_size, XFS_FSVERITY_START_ALIGN) and i_disk_size stays at i_size,
-xfs_ioend_is_append() always evaluates to true for metadata ioends during
-FS_IOC_ENABLE_VERITY.  In xfs_end_ioend_write(), every completed metadata
-ioend then calls xfs_setfilesize(), allocating a tr_fsyncts transaction and
-taking XFS_ILOCK_EXCL only to see xfs_new_eof() return 0 and cancel the
-transaction; xfs_ioend_needs_wq_completion() also needlessly routes
-non-unwritten metadata ioends to mp->m_unwritten_workqueue.
+In xfs_end_fsverity_io_read(), iomap_finish_ioends() unlocks the read folios
+via folio_end_read() before returning to xfs.ko text.  Once the last folio
+is unlocked, unmount can evict the inode and drop the module reference, and
+exit_xfs_fs() never flushes the global fsverity_read_workqueue:
 
-Clamping the ioend end offset to i_size_read(ioend->io_inode) or excluding
-fs-verity metadata offsets in xfs_ioend_is_append() would avoid this extra
-transaction and lock churn.
+CPU0 (fsverity_read_workqueue)     CPU1 (umount / rmmod xfs)
+xfs_end_fsverity_io_read()
+  iomap_finish_ioends()
+    folio_end_read()
+    (preempted before return)
+                                   umount() -> evict()
+                                   rmmod xfs -> exit_xfs_fs()
+                                     free_module() unmaps xfs.ko
+  return to xfs_end_fsverity_io_read()  <-- page fault / oops
+
+Flushing fsverity_read_workqueue (or draining in-flight fs-verity ioends)
+during unmount or exit_xfs_fs() would prevent executing unmapped module
+text.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207171031.1478=
-22-1-aalbersh@kernel.org?part=3D12
+22-1-aalbersh@kernel.org?part=3D13
