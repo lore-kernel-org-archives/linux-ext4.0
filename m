@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663474;
-	b=Py3GQnzMtmT6aSo+3do+5pIdqSOWyBreejsgczBwmr94E9rJMgSEBT2bvsDrfHODe49Z
-	 x9QpXIT1qnV2E+Nw6kGJN9UZvSe8xePOvG36FWlqNouR2sltWgOtTT27dkpIBJQaZwyCk
-	 fsh1f3H50+OIslzYxtC7EW4PsNqHrLflNFK8nzzw2fhWjweRE1iB/NZ/M2aQluZSbDXd/
-	 Q1OweFFJoiYZeYq/BBCQYqLkGh4x5HzZNEk1aCjEDah2aE7tW39/HkNBAseEl92pi70Sr
-	 rM44h7adgi9Wjte8Gs1ObEXjVbY3pv2e5huI1roxIYtIqye4lTBUv3tKHfBRCg1VhUQ==
+	t=1796663480;
+	b=Pa2XzUMcu1PhdjeMXAaWlqvRX3boOlg8KtZz15X15vCm1aGtScjhgcZvKFvn3b+TxLh5
+	 OPAyg11vN105hgvbQaNwaSp5hguN6mTbP+QHlyyx2HG1FmGopisivaawAsH8YnM2eqN7U
+	 rf8pYVCmd6xIMlEES7CPuqtZFDpAKow3+qnWsqPXySNAMj1+QwszUA5xK7N69fWF+mzJj
+	 Fg9GJgoye/P1JlB2RyoDcIxzCRf4h76KeuiFNaltlYOpW6PUYKw4P9Fc0fglSvKiSv9Fw
+	 /qvU/pcyQOdzLA1QEb9VVbpIC5HpzxZpyaWKFAKrEcZOgQXMBO/5M8SOknSgBnv8JLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663480;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wAX5iVL3v+fn9AsSvcVRPWYGxHXwAMbqgcdhQHKIIWA=;
-	b=Oy8XVyyXm/R9cOHzV2BEzNOgq6j6+QlwXWz1Si81M+B14dk6gXh8PzKhqqbWLb76GGoT
-	 LTEr89NMYyUsM3cSH8QfIGbHAHYFywwnHp4LxhFvFJmVotbBphlYYw3zbWQjB3eS7MWlu
-	 UckqW+CDaxxy5KgX7a3GYme+c/e4VoZgIMex7IYDj6bMNSLtW26ml5hbiIk0HLgg8yTJq
-	 zc/nItECN9NV6nGWkvATao5CxEUn0LH3SPoNhffnGSAznDosS50OTjoH1MSWEtt2HtlSG
-	 eyR6QopP/Lmc9iBVPojHHMaJhj1+XF2bzej8vyPrc0wArMhG/hLYVbfapNycD5z1zeg==
+	bh=l3k2qGskJoKHyDECzKVq45L8E8xz+KSYDOwqpE5eZIg=;
+	b=KDswW49xz703ssYGclobb2ohKZxZOltTZC84lBtfZuM5ItfE/1yJtgzu5AV6OdzUgthE
+	 2f1wjhrrirJ7EIQmf40ROQ2BU/9eu8hoAwPiyaFtycJVv7jqq614N/XDXCgh7LROtOhEP
+	 SLMC+naglec4j4qL6MZEqufOHVnGesvF1p8YWzoJBh62qARysAtgJkJTP3EDRw5WuawA8
+	 LFpGwQLr9mgvT/pAsET6dcvXPNODrvDPkqBZuSy8KU8+wNxJvw0p1IO93cMin0BTcAmh5
+	 EmKQ1tvyKY64nEyBzlKLKqyg5cZHLjKvzq4bHxZ4eUAI7OfprKxWt+MJi5AX8ATXjUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGFUb7ot;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q+/EaZYA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46945606A330;
-	Mon,  7 Dec 2026 17:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1F9606A680;
+	Mon,  7 Dec 2026 17:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGFUb7ot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39F8C1F00A07;
-	Mon,  7 Dec 2026 17:11:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+/EaZYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630DC1F00A11;
+	Mon,  7 Dec 2026 17:11:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663473;
-	bh=wAX5iVL3v+fn9AsSvcVRPWYGxHXwAMbqgcdhQHKIIWA=;
+	s=k20260515; t=1796663480;
+	bh=l3k2qGskJoKHyDECzKVq45L8E8xz+KSYDOwqpE5eZIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JGFUb7ot4Tk0Ow5wurgEToBb2xEP1LqhBgqN2qHdKRzjj1AxQehyppHG9TgNV/jrn
-	 wxMZoufSK6by53YdlGeC32qTtnukhfKfHViLse3i2E66y0QdPEufkLiGpeERDW2OvT
-	 NG7Yecy1z9wcn5eyzVZrkdpmx4lQQGFW2VOtMYDTcEyWpajN9cnkBoDC4MOsFb7ac+
-	 uV9Ut4xFzGLoOMl7m9kuq95ROUkU8Quw90cJA+VO47cFSTrbOy/H06KAcp50+Q0fez
-	 EXPWqWkZu2EO6Dwi9oCyU0spGLneJ559V+BPBE6gqIkg/9UoApEB/7uZ/G+IQ1ICQh
-	 Ds9h4u17UZGVA==
+	b=Q+/EaZYABq8/ALspRuQF9LXEXT8SBv2cNk3kt4TpHAOFH2GGyZEYncb64phzgwa27
+	 XMMvZtBUUzCt+rgi0e051ZGDDKDSuK/o0emOOAfXgzxfIFn++xqkXueX3BSgjJG8t8
+	 kv64zAacr0P0xcOorikUMh2p3/3Yx+UHUjl+kMVPUBo1QTB1e7i6yIvUW7J3TAIArR
+	 qtIN1SFDF3s0idey7oF+URZZJNTinyCGTFGxjHTFSvi4Ehxu5xd3oS9nJd0WhAF6A1
+	 VEfK6TrDUHFTVOG4U5PVn/a3+gg+MUrzri3+PdhVGStLTz1G47SPm/2Rp/9lmmV/tZ
+	 eCj06z747sVig==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v21 06/23] ext4: use I_VERITY_BUILDING instead of private flags
-Date: Mon,  7 Dec 2026 18:10:13 +0100
-Message-ID: <20261207171031.147822-7-aalbersh@kernel.org>
+Subject: [PATCH v21 08/23] xfs: introduce fsverity on-disk changes
+Date: Mon,  7 Dec 2026 18:10:15 +0100
+Message-ID: <20261207171031.147822-9-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207171031.147822-1-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
@@ -69,252 +69,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that the VFS tracks an inode whose Merkle tree is under construction
-via I_VERITY_BUILDING and handles the concurrent-enable guard in the
-generic fs-verity enable path, drop the per-filesystem runtime flags that
-duplicated this state.
+Introduce XFS_DIFLAG2_VERITY for inodes with fsverity. This flag
+indicates that inode has fs-verity enabled (i.e. descriptor exist,
+tree is built and file is read-only).
 
-Replace ext4 own helper ext4_verity_in_progress() with
-fsverity_is_building(), and remove the EXT4_STATE_VERITY_IN_PROGRESS
-flags. The IS_ENABLED() guard is fine to remove now as
-fsverity_is_building() has stub for disabled fsverity.
+Introduce XFS_SB_FEAT_RO_COMPAT_VERITY for filesystems having
+fsverity inodes. As on-disk changes applies to fsverity inodes only, let
+older kernels read-only access. This will be enabled in the further
+patch after full fsverity support.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/ext4/ext4.h       |  7 -------
- fs/ext4/file.c       |  2 +-
- fs/ext4/inode.c      | 17 +++++++++--------
- fs/ext4/ioctl-test.c | 16 +++++++++++-----
- fs/ext4/ioctl.c      |  3 +--
- fs/ext4/verity.c     | 19 ++++++-------------
- 6 files changed, 28 insertions(+), 36 deletions(-)
+ fs/xfs/libxfs/xfs_format.h     | 34 +++++++++++++++++++-
+ fs/xfs/libxfs/xfs_inode_buf.c  | 58 ++++++++++++++++++++++++++++++++++
+ fs/xfs/libxfs/xfs_inode_util.c |  5 ++-
+ fs/xfs/libxfs/xfs_sb.c         |  2 ++
+ fs/xfs/xfs_iops.c              |  5 ++-
+ fs/xfs/xfs_mount.h             |  2 ++
+ 6 files changed, 103 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..5644d8a727dc 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2063,7 +2063,6 @@ enum {
- 	EXT4_STATE_MAY_INLINE_DATA,	/* may have in-inode data */
- 	EXT4_STATE_EXT_PRECACHED,	/* extents have been precached */
- 	EXT4_STATE_LUSTRE_EA_INODE,	/* Lustre-style ea_inode */
--	EXT4_STATE_VERITY_IN_PROGRESS,	/* building fs-verity Merkle tree */
- 	EXT4_STATE_FC_COMMITTING,	/* Fast commit ongoing */
- 	EXT4_STATE_FC_FLUSHING_DATA,	/* Fast commit flushing data */
- 	EXT4_STATE_ORPHAN_FILE,		/* Inode orphaned in orphan file */
-@@ -2142,12 +2141,6 @@ static inline int ext4_inode_state_wait_bit(int bit)
- #define EXT4_SB(sb)	(sb)
- #endif
+diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
+index 469e879149ac..e6711a486883 100644
+--- a/fs/xfs/libxfs/xfs_format.h
++++ b/fs/xfs/libxfs/xfs_format.h
+@@ -374,6 +374,7 @@ xfs_sb_has_compat_feature(
+ #define XFS_SB_FEAT_RO_COMPAT_RMAPBT   (1 << 1)		/* reverse map btree */
+ #define XFS_SB_FEAT_RO_COMPAT_REFLINK  (1 << 2)		/* reflinked files */
+ #define XFS_SB_FEAT_RO_COMPAT_INOBTCNT (1 << 3)		/* inobt block counts */
++#define XFS_SB_FEAT_RO_COMPAT_VERITY   (1 << 4)		/* fs-verity */
+ #define XFS_SB_FEAT_RO_COMPAT_ALL \
+ 		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
+ 		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
+@@ -1234,16 +1235,21 @@ static inline void xfs_dinode_put_rdev(struct xfs_dinode *dip, xfs_dev_t rdev)
+  */
+ #define XFS_DIFLAG2_METADATA_BIT	5
  
--static inline bool ext4_verity_in_progress(struct inode *inode)
--{
--	return IS_ENABLED(CONFIG_FS_VERITY) &&
--	       ext4_test_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
--}
--
- #define NEXT_ORPHAN(inode) EXT4_I(inode)->i_dtime
++/* inodes sealed with fs-verity */
++#define XFS_DIFLAG2_VERITY_BIT		6
++
+ #define XFS_DIFLAG2_DAX		(1ULL << XFS_DIFLAG2_DAX_BIT)
+ #define XFS_DIFLAG2_REFLINK	(1ULL << XFS_DIFLAG2_REFLINK_BIT)
+ #define XFS_DIFLAG2_COWEXTSIZE	(1ULL << XFS_DIFLAG2_COWEXTSIZE_BIT)
+ #define XFS_DIFLAG2_BIGTIME	(1ULL << XFS_DIFLAG2_BIGTIME_BIT)
+ #define XFS_DIFLAG2_NREXT64	(1ULL << XFS_DIFLAG2_NREXT64_BIT)
+ #define XFS_DIFLAG2_METADATA	(1ULL << XFS_DIFLAG2_METADATA_BIT)
++#define XFS_DIFLAG2_VERITY	(1ULL << XFS_DIFLAG2_VERITY_BIT)
  
- /*
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fbe55721f0fb..b1e0390d91ab 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -320,7 +320,7 @@ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	 * partial block that beyond the existing EOF, as it may contains
- 	 * stale data written through mmap.
- 	 */
--	if (iocb->ki_pos > old_size && !ext4_verity_in_progress(inode)) {
-+	if (iocb->ki_pos > old_size && !fsverity_is_building(inode)) {
- 		if (iocb->ki_flags & IOCB_NOWAIT)
- 			return -EAGAIN;
+ #define XFS_DIFLAG2_ANY \
+ 	(XFS_DIFLAG2_DAX | XFS_DIFLAG2_REFLINK | XFS_DIFLAG2_COWEXTSIZE | \
+-	 XFS_DIFLAG2_BIGTIME | XFS_DIFLAG2_NREXT64 | XFS_DIFLAG2_METADATA)
++	 XFS_DIFLAG2_BIGTIME | XFS_DIFLAG2_NREXT64 | XFS_DIFLAG2_METADATA | \
++	 XFS_DIFLAG2_VERITY)
  
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..5588b6cb2059 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -42,6 +42,7 @@
- #include <linux/bitops.h>
- #include <linux/iomap.h>
- #include <linux/iversion.h>
-+#include <linux/fsverity.h>
+ static inline bool xfs_dinode_has_bigtime(const struct xfs_dinode *dip)
+ {
+@@ -2031,4 +2037,30 @@ struct xfs_acl {
+ #define SGI_ACL_FILE_SIZE	(sizeof(SGI_ACL_FILE)-1)
+ #define SGI_ACL_DEFAULT_SIZE	(sizeof(SGI_ACL_DEFAULT)-1)
  
- #include "ext4_jbd2.h"
- #include "ext4_extents.h"
-@@ -522,7 +523,7 @@ void ext4_check_map_extents_env(struct inode *inode)
- 	    is_special_ino(inode->i_sb, inode->i_ino) ||
- 	    (inode_state_read_once(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) ||
- 	    ext4_test_inode_flag(inode, EXT4_INODE_EA_INODE) ||
--	    ext4_verity_in_progress(inode))
-+	    fsverity_is_building(inode))
- 		return;
- 
- 	WARN_ON_ONCE(!inode_is_locked(inode) &&
-@@ -1551,7 +1552,7 @@ static int ext4_write_begin(const struct kiocb *iocb,
- 
- 	if (ret) {
- 		bool extended = (pos + len > inode->i_size) &&
--				!ext4_verity_in_progress(inode);
-+				!fsverity_is_building(inode);
- 
- 		folio_unlock(folio);
- 		/*
-@@ -1618,7 +1619,7 @@ static int ext4_write_end(const struct kiocb *iocb,
- 	loff_t old_size = inode->i_size;
- 	int ret = 0, ret2;
- 	int i_size_changed = 0;
--	bool verity = ext4_verity_in_progress(inode);
-+	bool verity = fsverity_is_building(inode);
- 
- 	trace_ext4_write_end(inode, pos, len, copied);
- 
-@@ -1726,7 +1727,7 @@ static int ext4_journalled_write_end(const struct kiocb *iocb,
- 	int partial = 0;
- 	unsigned from, to;
- 	int size_changed = 0;
--	bool verity = ext4_verity_in_progress(inode);
-+	bool verity = fsverity_is_building(inode);
- 
- 	trace_ext4_journalled_write_end(inode, pos, len, copied);
- 	from = pos & (PAGE_SIZE - 1);
-@@ -2278,7 +2279,7 @@ static void mpage_submit_folio(struct mpage_da_data *mpd, struct folio *folio)
- 	size = i_size_read(mpd->inode);
- 	len = folio_size(folio);
- 	if (folio_pos(folio) + len > size &&
--	    !ext4_verity_in_progress(mpd->inode))
-+	    !fsverity_is_building(mpd->inode))
- 		len = size & (len - 1);
- 	ext4_bio_write_folio(&mpd->io_submit, folio, len);
++/*
++ * fs-verity stores the Merkle tree in the data fork past EOF, so the file data
++ * blocks and the tree blocks share the inode's xfs_fileoff_t address space.
++ * Cap a verity file at half of the addressable file-offset range (in filesystem
++ * blocks) so the Merkle tree always fits in the other half.
++ */
++#define XFS_FSVERITY_LARGEST_FILE_FSB(mp) \
++	(XFS_B_TO_FSBT((mp), MAX_LFS_FILESIZE) >> 1)
++
++/*
++ * Largest di_size, in bytes, that an fs-verity inode can have on disk.
++ *
++ * fs-verity stores the Merkle tree and descriptor in the data fork past EOF,
++ * so reserve half of the signed 64-bit file offset space for them.
++ */
++#define XFS_FSVERITY_MAX_DI_SIZE	(LLONG_MAX >> 1)
++
++/*
++ * Alignment of the fsverity metadata placement. This is largest supported PAGE
++ * SIZE for fsverity. This is used to space out data and metadata in page cache.
++ * The spacing is necessary for non-exposure of metadata to userspace and
++ * correct merkle tree synthesis in the iomap.
++ */
++#define XFS_FSVERITY_START_ALIGN	(65536)
++
++
+ #endif /* __XFS_FORMAT_H__ */
+diff --git a/fs/xfs/libxfs/xfs_inode_buf.c b/fs/xfs/libxfs/xfs_inode_buf.c
+index 8c9d296ebfe9..3037089299a5 100644
+--- a/fs/xfs/libxfs/xfs_inode_buf.c
++++ b/fs/xfs/libxfs/xfs_inode_buf.c
+@@ -587,6 +587,60 @@ xfs_dinode_verify_metadir(
+ 	return NULL;
  }
-@@ -2368,7 +2369,7 @@ static int mpage_process_page_bufs(struct mpage_da_data *mpd,
- 	ext4_lblk_t blocks = (i_size_read(inode) + i_blocksize(inode) - 1)
- 							>> inode->i_blkbits;
  
--	if (ext4_verity_in_progress(inode))
-+	if (fsverity_is_building(inode))
- 		blocks = EXT_MAX_BLOCKS;
- 
- 	do {
-@@ -2786,7 +2787,7 @@ static int mpage_journal_page_buffers(handle_t *handle,
- 	mpd->wbc->nr_to_write -= folio_nr_pages(folio);
- 
- 	if (folio_pos(folio) + len > size &&
--	    !ext4_verity_in_progress(inode))
-+	    !fsverity_is_building(inode))
- 		len = size & (len - 1);
- 
- 	return ext4_journal_folio_buffers(handle, folio, len);
-@@ -3352,7 +3353,7 @@ static int ext4_da_write_begin(const struct kiocb *iocb,
- 
- 	index = pos >> PAGE_SHIFT;
- 
--	if (ext4_nonda_switch(inode->i_sb) || ext4_verity_in_progress(inode)) {
-+	if (ext4_nonda_switch(inode->i_sb) || fsverity_is_building(inode)) {
- 		*fsdata = (void *)FALL_BACK_TO_NONDELALLOC;
- 		return ext4_write_begin(iocb, mapping, pos,
- 					len, foliop, fsdata);
-diff --git a/fs/ext4/ioctl-test.c b/fs/ext4/ioctl-test.c
-index 8cdb4f7dd639..276f9db895bf 100644
---- a/fs/ext4/ioctl-test.c
-+++ b/fs/ext4/ioctl-test.c
-@@ -981,11 +981,17 @@ static void test_immutable_dax_and_fileattr(struct kunit *test)
- 						   EXT4_INLINE_DATA_FL,
- 						   EXT4_INLINE_DATA_FL |
- 						   EXT4_DAX_FL));
--	/* VERITY_IN_PROGRESS blocks enabling DAX_FL */
--	ext4_set_inode_state(reg_inode, EXT4_STATE_VERITY_IN_PROGRESS);
--	KUNIT_EXPECT_FALSE(test,
--			   ext4_dax_compatible_test(reg_inode, 0, EXT4_DAX_FL));
--	ext4_clear_inode_state(reg_inode, EXT4_STATE_VERITY_IN_PROGRESS);
++static xfs_failaddr_t
++xfs_dinode_verify_verity(
++	struct xfs_mount	*mp,
++	xfs_ino_t		ino,
++	struct xfs_dinode	*dip,
++	uint16_t		mode,
++	uint16_t		flags,
++	uint64_t		flags2)
++{
++	uint64_t		di_size;
++
++	if (!(flags2 & XFS_DIFLAG2_VERITY))
++		return NULL;
++
++	if (!xfs_has_verity(mp))
++		return __this_address;
++
++	if (!S_ISREG(mode))
++		return __this_address;
++
 +	/*
-+	 * I_VERITY_BUILDING blocks enabling DAX_FL.  Without CONFIG_FS_VERITY,
-+	 * fsverity_is_building() always returns false
++	 * fsverity is only allowed on user regular files, exlude
++	 * metadata inodes
++	 *
++	 * Pre-metadir filesystems do not mark quota and rt metadata
++	 * inodes with XFS_DIFLAG2_METADATA, so reject them by inumber.
 +	 */
-+	if (IS_ENABLED(CONFIG_FS_VERITY)) {
-+		inode_state_set_raw(reg_inode, I_VERITY_BUILDING);
-+		KUNIT_EXPECT_FALSE(test,
-+				   ext4_dax_compatible_test(reg_inode, 0,
-+							    EXT4_DAX_FL));
-+		inode_state_clear_raw(reg_inode, I_VERITY_BUILDING);
-+	}
++	if (flags2 & XFS_DIFLAG2_METADATA)
++		return __this_address;
++	if (xfs_is_sb_inum(mp, ino))
++		return __this_address;
++
++	di_size = be64_to_cpu(dip->di_size);
++	if (di_size > XFS_FSVERITY_MAX_DI_SIZE)
++		return __this_address;
++
++	/*
++	 * fs-verity stores the Merkle tree past EOF, so it cannot
++	 * coexist with a realtime allocation unit larger than a single
++	 * filesystem block. This is because we remove any unwritten
++	 * extents beyond EOF for fs-verity inodes. The realtime inode
++	 * with larger extents could have EOF in the middle of the
++	 * extent. Enabling fsverity on such inode could lead to removal
++	 * of data before EOF.
++	 */
++	if ((flags & XFS_DIFLAG_REALTIME) && mp->m_sb.sb_rextsize > 1)
++		return __this_address;
++
++	if (xfs_has_zoned(mp) && (flags & XFS_DIFLAG_REALTIME))
++		return __this_address;
++
++	return NULL;
++}
++
+ xfs_failaddr_t
+ xfs_dinode_verify(
+ 	struct xfs_mount	*mp,
+@@ -758,6 +812,10 @@ xfs_dinode_verify(
+ 	    !xfs_has_rtreflink(mp))
+ 		return __this_address;
  
- 	/* ext4_fileattr_get: strips PROJINHERIT on reg file, keeps on dir */
- 	rei->i_flags = EXT4_NOATIME_FL | EXT4_PROJINHERIT_FL | EXT4_RESERVED_FL;
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712..82455416d321 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -584,8 +584,7 @@ static bool dax_compatible(struct inode *inode, unsigned int oldflags,
++	fa = xfs_dinode_verify_verity(mp, ino, dip, mode, flags, flags2);
++	if (fa)
++		return fa;
++
+ 	if (xfs_has_zoned(mp) &&
+ 	    dip->di_metatype == cpu_to_be16(XFS_METAFILE_RTRMAP)) {
+ 		if (be32_to_cpu(dip->di_used_blocks) > mp->m_sb.sb_rgextents)
+diff --git a/fs/xfs/libxfs/xfs_inode_util.c b/fs/xfs/libxfs/xfs_inode_util.c
+index f486b23a9b52..a717b19558af 100644
+--- a/fs/xfs/libxfs/xfs_inode_util.c
++++ b/fs/xfs/libxfs/xfs_inode_util.c
+@@ -73,7 +73,8 @@ xfs_flags2diflags2(
+ 	uint64_t		di_flags2 =
+ 		(ip->i_diflags2 & (XFS_DIFLAG2_REFLINK |
+ 				   XFS_DIFLAG2_BIGTIME |
+-				   XFS_DIFLAG2_NREXT64));
++				   XFS_DIFLAG2_NREXT64 |
++				   XFS_DIFLAG2_VERITY));
  
- 	if (flags & EXT4_DAX_FL) {
- 		if ((oldflags & EXT4_DAX_MUT_EXCL) ||
--		     ext4_test_inode_state(inode,
--					  EXT4_STATE_VERITY_IN_PROGRESS)) {
-+		     fsverity_is_building(inode)) {
- 			return false;
- 		}
+ 	if (xflags & FS_XFLAG_DAX)
+ 		di_flags2 |= XFS_DIFLAG2_DAX;
+@@ -125,6 +126,8 @@ xfs_ip2xflags(
+ 			flags |= FS_XFLAG_DAX;
+ 		if (ip->i_diflags2 & XFS_DIFLAG2_COWEXTSIZE)
+ 			flags |= FS_XFLAG_COWEXTSIZE;
++		if (ip->i_diflags2 & XFS_DIFLAG2_VERITY)
++			flags |= FS_XFLAG_VERITY;
  	}
-diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
-index 56fe3e5b33e0..0c8f5cc92d97 100644
---- a/fs/ext4/verity.c
-+++ b/fs/ext4/verity.c
-@@ -83,9 +83,6 @@ static int ext4_begin_enable_verity(struct file *filp)
- 	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
- 		return -EINVAL;
  
--	if (ext4_verity_in_progress(inode))
--		return -EBUSY;
--
+ 	if (xfs_inode_has_attr_fork(ip))
+diff --git a/fs/xfs/libxfs/xfs_sb.c b/fs/xfs/libxfs/xfs_sb.c
+index ce44123c98ce..7629fc3f499f 100644
+--- a/fs/xfs/libxfs/xfs_sb.c
++++ b/fs/xfs/libxfs/xfs_sb.c
+@@ -164,6 +164,8 @@ xfs_sb_version_to_features(
+ 		features |= XFS_FEAT_REFLINK;
+ 	if (sbp->sb_features_ro_compat & XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
+ 		features |= XFS_FEAT_INOBTCNT;
++	if (sbp->sb_features_ro_compat & XFS_SB_FEAT_RO_COMPAT_VERITY)
++		features |= XFS_FEAT_VERITY;
+ 	if (sbp->sb_features_incompat & XFS_SB_FEAT_INCOMPAT_FTYPE)
+ 		features |= XFS_FEAT_FTYPE;
+ 	if (sbp->sb_features_incompat & XFS_SB_FEAT_INCOMPAT_SPINODES)
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index e04b7d9d212d..8c2c06cadf70 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1419,12 +1419,15 @@ xfs_diflags_to_iflags(
+ 		flags |= S_NOATIME;
+ 	if (init && xfs_inode_should_enable_dax(ip))
+ 		flags |= S_DAX;
++	if (xflags & FS_XFLAG_VERITY)
++		flags |= S_VERITY;
+ 
  	/*
- 	 * Since the file was opened readonly, we have to initialize the jbd
- 	 * inode and quotas here and not rely on ->open() doing it.  This must
-@@ -123,8 +120,6 @@ static int ext4_begin_enable_verity(struct file *filp)
- 		return PTR_ERR(handle);
- 
- 	err = ext4_orphan_add(handle, inode);
--	if (err == 0)
--		ext4_set_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 
- 	ext4_journal_stop(handle);
- 	return err;
-@@ -185,10 +180,10 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 		goto cleanup;
- 
- 	/*
--	 * Write all pages (both data and verity metadata).  Note that this must
--	 * happen before clearing EXT4_STATE_VERITY_IN_PROGRESS; otherwise pages
--	 * beyond i_size won't be written properly.  For crash consistency, this
--	 * also must happen before the verity inode flag gets persisted.
-+	 * Write all pages (both data and verity metadata). Note that this must
-+	 * happen before I_VERITY_BUILDING is cleared; otherwise pages beyond
-+	 * i_size won't be written properly.  For crash consistency, this also
-+	 * must happen before the verity inode flag gets persisted.
+ 	 * S_DAX can only be set during inode initialization and is never set by
+ 	 * the VFS, so we cannot mask off S_DAX in i_flags.
  	 */
- 	err = filemap_write_and_wait(inode->i_mapping);
- 	if (err)
-@@ -224,7 +219,6 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 
- 	/* Now that rollback is no longer possible, set S_VERITY. */
- 	ext4_set_inode_flags(inode, false);
--	ext4_clear_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 	return 0;
- 
- stop_and_cleanup:
-@@ -234,13 +228,12 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 	/*
- 	 * Verity failed to be enabled, so clean up by truncating any verity
- 	 * metadata that was written beyond i_size (both from cache and from
--	 * disk), removing the inode from the orphan list (if it wasn't done
--	 * already), and clearing EXT4_STATE_VERITY_IN_PROGRESS.
-+	 * disk) and removing the inode from the orphan list (if it wasn't done
-+	 * already).
- 	 */
- 	truncate_inode_pages(inode->i_mapping, inode->i_size);
- 	ext4_truncate(inode);
- 	ext4_orphan_del(NULL, inode);
--	ext4_clear_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 	return err;
+-	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
++	inode->i_flags &=
++		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
+ 	inode->i_flags |= flags;
  }
  
+diff --git a/fs/xfs/xfs_mount.h b/fs/xfs/xfs_mount.h
+index cbcfb89c67a4..700964048587 100644
+--- a/fs/xfs/xfs_mount.h
++++ b/fs/xfs/xfs_mount.h
+@@ -403,6 +403,7 @@ typedef struct xfs_mount {
+ #define XFS_FEAT_EXCHANGE_RANGE	(1ULL << 27)	/* exchange range */
+ #define XFS_FEAT_METADIR	(1ULL << 28)	/* metadata directory tree */
+ #define XFS_FEAT_ZONED		(1ULL << 29)	/* zoned RT device */
++#define XFS_FEAT_VERITY		(1ULL << 30)	/* fs-verity */
+ 
+ /* Mount features */
+ #define XFS_FEAT_NOLIFETIME	(1ULL << 47)	/* disable lifetime hints */
+@@ -460,6 +461,7 @@ __XFS_HAS_FEAT(exchange_range, EXCHANGE_RANGE)
+ __XFS_HAS_FEAT(metadir, METADIR)
+ __XFS_HAS_FEAT(zoned, ZONED)
+ __XFS_HAS_FEAT(nolifetime, NOLIFETIME)
++__XFS_HAS_FEAT(verity, VERITY)
+ 
+ static inline bool xfs_has_rtgroups(const struct xfs_mount *mp)
+ {
 -- 
 2.54.0
 
