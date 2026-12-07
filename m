@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635829;
-	b=iO6D7WVirdM4cdHTmbCcighnGaIFBB7t36zpcsjpx+SgifsEKbVm8XfIicUSOhuvwEC7
-	 KKwNVqSFGsoF4pO3LfLkM/mQnyJKjecH938/qlghdGbVW7OPJ6t0UfWplw3xZ5GxXZRbQ
-	 ZMEiX8gAqZNEfxfBL34K0gskzU/g+100FjJSVDZasBkhNUT4oZE0x94rQoMDwBKwwt13L
-	 F1j37FfvyYhPeH2e4qFQLRFYVfpTb+Rn+/04VnZPIO9gdOaiU99UgSYTiHv0kjLc9PB0H
-	 aRx89W1ELSwXM/+yLuhSSHnOdImZ++peka6v1pIcC5hB4mRKnIJDwEQPxi8GB6nZyRw==
+	t=1796638196;
+	b=fFoBpSTerJ1XkvRe6/xd7XFDgHOXLKufG3jOBeJIQGRE2x+2mOIFNl27xj7cDfJya2c2
+	 SNLCoXThRfot84l4k9YrMAGToBEePzD5TIYvFEfygzPTyjqtUcussCqzY2kZVve2dHLaP
+	 F4sCPkQ4QUpxBpYVA3+YIwG7JRsu7cdoNHbpO7NCdONkoIi8ILtJ34StEHB+wqlGHW2JO
+	 yx69INeeWXWY84Oe0lpW0LqJywQfVnCJfEDFs4e8ox8aqdxHtdnv3VCXY8LyD6yg7arbE
+	 xeb9B+XorXaJusI+1O4Ms91FhSdF+XYQS4NbHTcadc2gnGHSvXqiMo407OidFxjen6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638196;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DUG1V6g4i1wnxhUpFTMO8w1mvN9iDWzdes0qs1Mib0c=;
-	b=Uy7m82i41JPuqAMSGw6EiOWN2OLzzmEwzwmxo6CuJc0W+6RDMTTmX2WZQTRsMUD/IQWC
-	 dSRaA8wbNLBdLjgZHtsh8oAa6A8bvEUsfosZyN8kUk6Qss75WeegQcipO7NmOiiZGiZYO
-	 uhJ+EHv1LGy1S9r1B9KM04LYREX67VtqEwthOWrmmzJ6Cq1eaCrLzrYk+2JJ9cqFI8bib
-	 iIfeuD66uYWSOauDPyMXMojUqV6GN0zLTyS6PRZ6nZW8FCPt5NouYsDRG1YyIKPkqWZxI
-	 acFSE6BCDyLr/4A8qZxc5C0SIGr/QBLQ4g93CwoVOiQBv/OuutqvO204sY4wAdL19UA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=z8FZzWTlNMmAbLcj/Id1IEv4xZYJtyugtKFne+1Z+eg=;
+	b=C/irYXVjcUpIU6Nb/LK9HM/zPSaJQGpJPqiird4Rael3NTPWVbZWvDg5EFTD/oW2YdW4
+	 aUyw5/UpI5sWQ+wEidB+JJ5Ua+MdLkQb4Jz/+XiZzSgR6GRYbnmKl/7mM4IifuLFLTV0D
+	 VZRsMKiT823uRbRWgQD7EK/slmpXchp5n/8yrMg73spxSimnPtyQZyy+GY6Jt+YpwFXPz
+	 ryJAEvZfL2MQPPFZOg/5HxE26lpaEDZPQnvAn0fLzMJpjj3V6wruLwYFDrJUfxYLXfcCC
+	 aA0MigNjKeD67RlxAYCC3DjbPM0eSl7jMWrStjG5EW2vN226QYXnjmdw6dr958pXA1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAaFWjRg;
-	arc=none smtp.remote-ip=91.218.175.161
-Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wFJyt6xP;
+	arc=none smtp.remote-ip=91.218.175.128
+Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C2C606A68D
-	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 09:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C2C606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B43E606A322
+	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 10:09:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B43E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EAaFWjRg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wFJyt6xP
 X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=so/DOnNx0ToX4otxrOtXMpoO0fOoSRQzhdkUcfyKsaA=;
+DKIM-Signature: a=rsa-sha256; bh=scSQrnSvczJspKeIn9Esj3gaHH5XiasndUH7qusqxA8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796635822; v=1; x=1797240622;
- b=EAaFWjRg+csS1J12HezJ91e41+wUezmJTZ2ogMDj9Nw/gbCP8X8o9e8zMMU91kZrf/ywHoax
- 94WO3gp+oYGDBHQAEDdDAnsC3vYfnT09EKeDfalJZD5I8PLNtN6KkD2EByyZjbGZK0pA6jluCpm
- KPTral6Nrw8n3F3Vf+J71Uhw=
+ t=1796638193; v=1; x=1797242993;
+ b=wFJyt6xPRqMyFsdy5PNNofGSoh2KV7aKcrIo7X463nMjwyEtxfP2XGBfsZICYt+4Ydqm6/5r
+ wzOP3jeuzgjQSjNHmeZJ3MbxunRzVZRmUQKWHld71dfQFQTjEVa2dIwGo4rg2E61zrCrtcS/LIK
+ jMUM9CA1k7mVPG+gfsvTqOVQ=
 X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 34db76eb0ebc4b43;
-	Mon, 07 Dec 2026 09:30:21 +0000
-X-Mizu-Trace-ID: 34db76eb0ebc4b43
+Received: by smtp.migadu.com with ESMTPS id 27a7b5218a4db3ce;
+	Mon, 07 Dec 2026 10:09:53 +0000
+X-Mizu-Trace-ID: 27a7b5218a4db3ce
 X-Migadu-Flow: FLOW_OUT
-From: Mengmeng Zhao <mengmeng.zhao@linux.dev>
-To: sashiko-bot@kernel.org
-Cc: dri-devel@lists.freedesktop.org,
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Tao Ma <boyu.mt@taobao.com>,
 	linux-ext4@vger.kernel.org,
-	media-ci@linuxtv.org,
-	nj.shetty@samsung.com,
-	nvdimm@lists.linux.dev,
-	sashiko-reviews@lists.linux.dev,
-	tytso@mit.edu
-Subject: [RFC PATCH v4 09/13] iomap: don't fallback to buffered io for dma-buf iterator
-Date: Mon,  7 Dec 2026 17:30:12 +0800
-Message-ID: <20261207093012.186688-1-mengmeng.zhao@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-243800@kernel.org>
-References: <sashiko-outbox-243800@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: fix fdatasync(2) after in-place overwrite of inline data
+Date: Mon,  7 Dec 2026 10:09:02 +0000
+Message-Id: <20261207100902.702076-1-lingxing.guo@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -73,84 +74,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+For a file with inline data, a buffered write stores the new contents
+in the inode's raw buffer, which is journaled metadata;
+ext4_write_inline_data_end() clears the folio dirty flag and relies on
+mark_inode_dirty() to get the new contents into the running
+transaction.
 
--ENOTBLK tells the file system to retry the write as buffered I/O.
-A dma-buf iterator has no pages, so it can't fallback. Return the
-real error instead.
+However, when the write only overwrites existing bytes and does not
+change i_size, ext4_do_update_inode() computes need_datasync = 0 and
+only advances i_sync_tid, leaving i_datasync_tid pointing at an older
+transaction that has already been committed.  fdatasync(2) then picks
+that stale tid as its commit target, jbd2_complete_transaction()
+considers the tid already committed and returns success immediately,
+while the transaction carrying the new inline data is still running.
+A crash in that window can revert the file to its old contents even
+though fdatasync(2) reported success.
 
--ENOTBLK from the file system's iomap_iter_next_fn callback becomes
--EOPNOTSUPP if nothing was transferred, while a partial transfer still
-returns its progress.
+Fix it by recording the transaction that carries the inline data in
+i_datasync_tid, mirroring what ext4_journalled_write_end() has always
+done for data=journal writes, where file contents equally live in
+journaled metadata.
 
-Only files with a dma-buf I/O tag reach these branches.
-XFS and ext4 add the tag in the last two patches.
+The issue was reproduced on ext4 with inline_data enabled and
+fast_commit disabled. After an in-place overwrite, fdatasync(2)
+returned success, but the original contents were restored after
+a simulated crash and journal replay.
 
-V2: remove mapping -EBUSY to -EAGAIN under dma-buf, which will trigger
-ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned.
-(sashiko review)
+The failure reproduced in all three trials. In comparison,
+fsync(2) preserved the new contents, and fdatasync(2) did so
+after applying this fix.
 
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
 ---
- Documentation/filesystems/iomap/operations.rst |  4 ++++
- fs/iomap/direct-io.c                           | 12 +++++++++---
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ fs/ext4/inline.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
-index a5784dee0850..8870ebfcffcb 100644
---- a/Documentation/filesystems/iomap/operations.rst
-+++ b/Documentation/filesystems/iomap/operations.rst
-@@ -519,6 +519,10 @@ Return Values
-    cache before issuing the I/O to storage.
-    The ``begin`` or ``end`` functions may also return
-    this value.
-+   A dma-buf iterator cannot fall back to buffered I/O: a page invalidation
-+   failure is returned as is, and ``-ENOTBLK`` from the filesystem's
-+   ``iomap_iter_next_fn`` callback becomes ``-EOPNOTSUPP`` when nothing was
-+   transferred, or a short I/O if some data was already transferred.
- 
-  * ``-EIOCBQUEUED``: The asynchronous direct I/O request has been
-    queued and will be completed separately.
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 1cd907204501..a8848b597081 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -717,8 +717,11 @@ static int iomap_dio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
-  * the correct total number of bytes transferred; this is essential for
-  * completing partial requests asynchronously.
-  *
-- * Returns -ENOTBLK In case of a page invalidation invalidation failure for
-- * writes.  The callers needs to fall back to buffered I/O in this case.
-+ * Returns -ENOTBLK in case of a page invalidation failure for writes, and
-+ * the caller needs to fall back to buffered I/O.  A dma-buf iterator cannot
-+ * use that fallback: the invalidation error is returned as is, and a
-+ * filesystem -ENOTBLK becomes -EOPNOTSUPP if nothing was transferred, or a
-+ * short I/O if some data was already transferred.
-  */
- struct iomap_dio *
- __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
-@@ -832,7 +835,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 					 * the caller tries again.
- 					 */
- 					ret = -EAGAIN;
--				} else {
-+				} else if (!iov_iter_is_dmabuf_map(iter)) {
- 					/* fall back to buffered write */
- 					ret = -ENOTBLK;
- 				}
-@@ -879,6 +882,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	if (ret == -ENOTBLK) {
- 		wait_for_completion = true;
- 		ret = 0;
-+		/* a partial transfer is still reported as a short I/O */
-+		if (!dio->size && iov_iter_is_dmabuf_map(iter))
-+			ret = -EOPNOTSUPP;
- 	}
- 	if (ret < 0)
- 		iomap_dio_set_error(dio, ret);
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce47960..bc7825f454eae 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -875,8 +875,16 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
+ 	 * ordering of folio lock and transaction start for journaling
+ 	 * filesystems.
+ 	 */
+-	if (likely(copied))
++	if (likely(copied)) {
++		/*
++		 * Inline data lives in the journaled inode buffer, so
++		 * fdatasync(2) has to wait for the transaction carrying
++		 * it, in the same way as for data=journal writes (see
++		 * ext4_journalled_write_end()).
++		 */
++		ext4_update_inode_fsync_trans(handle, inode, 1);
+ 		mark_inode_dirty(inode);
++	}
+ out:
+ 	/*
+ 	 * If we didn't copy as much data as expected, we need to trim back
 -- 
-2.43.0
+2.34.1
 
