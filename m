@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652035;
-	b=bcARKci8YVaWF37si3cGSeZrB5SfsWA7PrmhrzKkb0jcKf4lj4kmekadsyREzWtOZd3N
-	 c3TcpuPRXw7KhWhD/mzDisdM7TvDMZYwRMa4DPpRf2YPvW5BlrhT417CzgzBn1fotfq39
-	 A0SRFbIa1kUvKSaSac6xEqXxf0ytczq0KdS6OfsZWgo20tL9xJtxfi6QegbUieUz9Pb/f
-	 76gBQ/7X4H0ytcB2UtghysmiO6L64DfWdcFmQZvucx5DQ8nFpDQ9xk5k1dQARx64ZZmPT
-	 JJjewz/QeqJdsLyOPDCVVxqOqNeUSO7iXbpyiVT09v1O3arl4chbYh36rzAUB3SYpcQ==
+	t=1796652784;
+	b=teAGHq09EGVgFQlTulXeHNov4fAJCJVDvQFyes8x6XmqvE3WWg4G5AYr78XSpXxSvxah
+	 o6wF9dNPAsTeYEgRF73gjqTRlTZxlVxrhg9wD6MS7dZgcA6eTd9N7chlkWyfQYp6eFpeF
+	 IGftAAGV5htFlDKbrnkNWvkfsV7n8ALJKxD5QyxnCLkKkbkuvOSAEtNmBSKMwxfVkz5M7
+	 GmvYIJ7gl5YeoTn2Xe+vOCmIRlg/jiOhS8eQfM5K7clX4l3rDg83mf8aBL0pAE02LGnWX
+	 go9zn2FUm/spNMt3f6Vzx5ArVBVyPxS9UiIFqDIan4z9wHNxkJJMMtbwHqcYClF7PVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
-	b=ERsEjJ7Fo9IK3Xah5uisTtXwZ2NbqppYBKWI0yvKnhg65po8CPITVbxZNZMFzaOiN7rF
-	 /8v1O0ukHvKcLYzj/G3P42ZcThpkcsIg3ks8OBllJ8nBpxqhlc5u1H2Ddsl9eQ2FAZPGR
-	 73/WuIzRr6o735k3bbf1q4IL8jUzNUzbAOqdhtqznyJwl2+ZwZJptp01AE//GK/HUKu7G
-	 Xz1dV7ClEWeCg2GTiUQIo/LI9VeKDLaFIm88ECaxQYbTLWZt8Q+7OfMRii0JVp3HbUGwE
-	 o6baXLuys7YO8/OscbTt8hVoKyRA3Eao7QyWd17od4s3tPI0s37OD0+P4nLnGF200MA==
+	bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+	b=QvAq0aL5AZSOBeDxFWDXbMs8cOTOR0GPgMQwqcOenqf3fkqq1EyxnVYtprHE6oYV12IX
+	 41Q/zxwvmrQFKGXwHg33esyj1PaI2hPC0a53YBbBZ/7+ZsQB73ugY8YhDDITsvKCmQdoE
+	 biLMcfni+r/vxjGQlQ+33i2MVLvODIYpFh0RGKZ1/D0FOUZdWO2DhgG8Z8EYAlLcjxQlA
+	 OGqZSkW3HybWAvx/U+5LFiPZ0YN8GBBIhpFrtuyUyuZ1rRre7Yqjf+FbkHyiq6fyYuewR
+	 AyY5g2E1ymKEV9T/lidlQdwAgt2WEbkJHc5W0KD1v16iFzhMQKzidjzkKh91atYke6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YiwW3oVX;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=styh9OEL;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8AB606A321
-	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 14:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8AB606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2079606A681
+	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 14:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2079606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YiwW3oVX
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so587984b3a.2
-        for <linux-ext4@vger.kernel.org>; Mon, 07 Dec 2026 06:00:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=styh9OEL
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso22535435ad.0
+        for <linux-ext4@vger.kernel.org>; Mon, 07 Dec 2026 06:13:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796652034; x=1797256834; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796652783; x=1797257583; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
-        b=YiwW3oVXz0n8ccenG1VmpgF0WzaS9CF71If5S3VsNNuCz0juR9m+oxGqUUijJdgNOq
-         jsoxzkjZp1LLBBWGYA/kjFXl60lOlJi6ufnsz5k1vHoBC36BMLSCmnWEw1w8/ee6rXHs
-         nby5Fp5cd/Cy0SOaIxsLi4ouPNS1AQ3hLkGGM=
+        bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+        b=styh9OELOTs3zJe/Q/2+5SciXnRJ0yPhMP0dpEXyU1kZx9Ire1pvbB3ILrJcPBph1z
+         bqZoqN+Cupcmy5Fgjtd5GljOmd2qTK+YQCQCHlfNhr/3WYFo4h9y0/IVKWCOwk85my86
+         Lwft5Uz5lQwnON5OY7SfBV1jWbOh9P8WwD0jL+TQv6QdeLur7DZEDwNgQmG9RbolqTF0
+         Eo6h3fkx26MdTmCl4CAZbJC3t1n9tfgWvo5QnQOhSi0iGTqYphvLdY5u1yJel53QDOD6
+         LwDRo7Ko170zWkAfc47rtiBu7Y76C3G0GIAdiFRA/7xcV6ZhQfj2WVsB8yZ8M7M1ExNO
+         yzag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652034; x=1797256834;
+        d=1e100.net; s=20260707; t=1796652783; x=1797257583;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
-        b=JD8/0AU1U8e0jjQKlMtI7yoYI8RB8RCyxE4nxDDGQ8DpqCOe9/oJTsFIhM9m874QhZ
-         LJV1/y6GdWoONW268v/WAkf1p+Odf2qBpgd/5e5uCr4lHKQkRNkdPnmyjE1wpiPiNkQ3
-         1ghUMyYrPmhzbIF3Hrz+Q4Re5Lo1WSWt3UGozNQlQXMaF/kjwSbYS+UvDT6c4A9o4W10
-         JlwGaS7rbirp7qEZYrO2fUee5pQeOvcRLgrw1atGJmKwIFDLRwGNYwEUH/+/GOFvbbHh
-         2+76Wr6F/ZHGsqtFF+Yaz9q1h2bEGVEuwfmEvF6iJuP7sJBp0b3bgkEkbNkfcAAAK9Vw
-         HJUQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFDoWV6uBIJgTrVmRwJa+4hNJUw1BqpZIadu404pJls043grrE8x1xJWurDAlZhxgU+fwN1J++99VN@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjfB6UTsUxu0MWquE/Szs4RkvhPwlrJ5Gu140cBWs0CcUzjTkt
-	HAJ8ALnszC66tcHquTamHsLd6/J6/7g4tqWeWBNHhr2kTaDrb679CzF+jAZo+ljN4HI=
-X-Gm-Gg: AZFdTZeaFKSPgCYBdAiTGuVyw9NH7wPzK+O8a5ZIOvTOOC9wHUbV+3aZt6uq5+trbdX
-	KgWb+UK0ztGIRw2Yx1UwmDd47NhkgNk1ZuVLZmWGdKidwQBWGEgIljoExwYnYEFQ1KcUeWWTAjG
-	4BFa4LRZEKkEVoo4a7KG+pWmFMuNMft2PslDCbxncA+VlLSNYmAYm3a+MHv5wDKMqoBVBwZo1Tq
-	4/ScaoTBT4hefCQI+j8VCd+MzGq+dQgLc05080c2bvlk674STAfvtm5Rm/qRCjp1lopF2vXrJxq
-	CyKVrd5D9DgxljlkQKMtmtK7EWJLn47jgKihsZSs51eT0nzd7fxbS0lobY3DVw85bHj0uHxffWx
-	khvp1yZZ1v9nyb6ZKN9sam1/ex8V4qUhQPGmI3b0JfzaLDBPLWcJ9XNz1MKsRQsPrEpehxzwQAg
-	4Xp30UuKcZrseL6KfyI1XIVTtbzNH2wLjdUF81+gbsHNq3v2AHOD6shOVc3aZoqTgF4eUCym4+z
-	wJ2rBPyALbwG3nHk5RC9w2R0GSB+jb6MpQ77b3qr0PESy/uIWexDZoko56XKDGN1/1ASEy7zzAB
-	Okm7tUASOKq9XSSyelVBd3EkvFm7mCC797HnK8CU4BRP33xUk4o4Fl9zFNkFQuv+tWpuiAQGcjZ
-	QFsDq6NCmdVYApe9w6lVvukvNtykeTK5dawY3lAk4Y3Lim+l1aOsCxfOECo3ORczV
-X-Received: by 2002:a17:90b:17d1:b0:3b4:a7b8:7d97 with SMTP id 98e67ed59e1d1-3b5e0567a99mr9832994a91.9.1796652033841;
-        Mon, 07 Dec 2026 06:00:33 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm4958566a12.15.2026.12.07.06.00.30
+        bh=5diyrHBU5PNC60UBtaJ0WANIJOr7Hkj5aLukoTfrmf8=;
+        b=WgSAh6kJOSxmB2riVZzY3mXJcLowxTJi4henT4nmCBsoUdI9Ooy2WYKUHqrWhcgqjb
+         yyDzWM5B/WhO95dBbNoZw54NYtYUyh5GdkmaaYwE+qUoUer9f/AHImmEa/49hAxzWcj/
+         ADZ0SU5HR0UgiS2eds/ECbLsIjDiS3G47W562+ZzfGtUgg5N0SZ7OMlR8jhCcwHFNikE
+         K5I1aujwwkZwjiwRVMH0yIfVwEobjhOM5OVgY0NMJBpeejQhRtvwCvg5y0ZmxB8TB+bB
+         /EXRKKjJOxEvdU5N3+i1QQSlUx8ZzcQK18YDEXCCH+B4p+TidChWJ22/B9qtrKpBrrwT
+         ObPw==
+X-Forwarded-Encrypted: i=1; AL+hErF9WQ9krfEArKVbP6JTUBZYeWqzgYOuB0uq38Gc96RAl4GfilOwBXkM65/mcZ00WLl/QWotHRXiwFUT@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY4ORkyeC7O1h8+IGldtyLktLiEbO6hN/FbkdhjuDHqre37ZCh
+	qiEUhxBFyORe7sOlH++/NfIl2qR92jea0yZmveFMxFvR+hZijMQXiEWIS9Yn3Su3w40=
+X-Gm-Gg: AZFdTZfXVevi4HIv5yiSYiBQe6LiuEXbBG1TnPUzMDqvoLAVZGvNiFhamzlEXw+/D2A
+	rlQTwF8HlRKFhsNqUdXfb0G5i/4kf0QOgUzshsayUnMJzZgVcG32BbX2om9zI6Hj8kv9ylmsLcA
+	eHF70UxDjlARa5FCDs/a0OEKNjTSoXP+5MJR9RB7YgHEC5wM0dR/MqRWwtYQ4jOuQa0e6J3AaKG
+	FOzacyjyXJguOOsNfTicT/fDrtpTfk98s7+S/bAifQoT8ZuAXS88X6FsRZ1bICnjQ1xz8WXqfb4
+	VF/5CTK6WHWqIWR3IFrdeIfIZwqURot7YBtJMqKszYj2wm/kZPp9SMQeiOlj0AJKV/tg4rRHObE
+	LkFushXNLNMIC9zsW1YT7E3ip/ynrOY67awfuNwFA9m7rzCmMEy45FhAPzoQ7iclWNz8Sg1R+7P
+	5zgGGYyCfySuGYy+EXoyTMEtjPlSOj8yNaODM+2FRRCXL/nRRMSueSOGApIoT5B4wHGtv/VCFea
+	Y9VrbLXn3Q34FiJCHpGdh2Az9H45C6Os/sO0js9FfVbVyb/3+fDNtGhJ57Tl8MxAXi5AxuSwLaf
+	MCG+OZlypmP5gCVowmEo/zPeBMAzgpHpVRM=
+X-Received: by 2002:a17:902:d4cf:b0:2ed:4d3:6ac5 with SMTP id d9443c01a7336-2f1ba058846mr81620245ad.4.1796652782851;
+        Mon, 07 Dec 2026 06:13:02 -0800 (PST)
+Received: from tmp.CM7v50ixI5 ([110.180.128.69])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7962452sm51672565ad.60.2026.12.07.06.13.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:00:33 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: "Theodore Ts'o" <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] ext4: don't casefold a directory before the encoding is loaded
-Date: Mon,  7 Dec 2026 19:30:27 +0530
-Message-Id: <20261207140027.2577907-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        Mon, 07 Dec 2026 06:13:02 -0800 (PST)
+From: Diangang Li <diangangli@gmail.com>
+To: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	tytso@mit.edu
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	Diangang Li <lidiangang@bytedance.com>
+Subject: [PATCH 0/2] ext4: avoid synchronous writeback wait in ext4_nonda_switch()
+Date: Mon,  7 Dec 2026 22:12:48 +0800
+Message-Id: <20261207141250.120253-1-diangangli@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -101,67 +100,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-EXT4_IOC_SET_TUNE_SB_PARAM can set the casefold feature on a mounted
-filesystem.  It writes s_encoding to the on-disk superblock, but the
-unicode map, sb->s_encoding, is only loaded by ext4_encoding_init() at
-mount time and stays NULL.  ext4_ioctl_setflags() checks only the
-feature, so FS_IOC_SETFLAGS then sets the casefold flag on an empty
-directory, and the first lookup in it passes the NULL map to
-utf8_casefold():
+From: Diangang Li <lidiangang@bytedance.com>
 
-  BUG: KASAN: null-ptr-deref in utf8nlookup (fs/unicode/utf8-norm.c:306)
-  Read of size 8 at addr 0000000000000018 by task x/9441
-   utf8nlookup (fs/unicode/utf8-norm.c:306)
-   utf8byte (fs/unicode/utf8-norm.c:502)
-   utf8_casefold (fs/unicode/utf8-core.c:110)
-   ext4_fname_setup_ci_filename (fs/ext4/namei.c:1226)
-   ext4_fname_prepare_lookup (fs/ext4/crypto.c:54)
-   ext4_lookup (fs/ext4/namei.c:1547 fs/ext4/namei.c:1619)
+On nearly full ext4 filesystems, ext4_nonda_switch() calls
+try_to_writeback_inodes_sb(), which waits synchronously on a
+tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
+hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
+full disk, writers can stall for minutes and block unlink() trying to
+free space.
 
-The filesystem is a plain one from mkfs.ext4.  The tune ioctl needs
-CAP_SYS_ADMIN; after it, an unprivileged user can set the flag on an
-empty directory of their own and do the lookup.
+This series exports wakeup_flusher_threads_bdi() and switches
+ext4_nonda_switch() to use it for async writeback instead.
 
-Refuse the casefold flag with EOPNOTSUPP until the encoding is loaded
-at the next mount.  Loading it in the ioctl would not be enough: the
-casefolding dentry operations are also only set up at mount time.
+Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
+including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
+(generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
+on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
+QEMU reproducer:
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+  unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
+             ext4_nonda_switch() -> wb_wait_for_completion();
+             small write in another cgroup and unlink() both timed out
+             (>45s).
+  patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
+             in 12.1s; small write in another cgroup returned ENOSPC in
+             0.1 ms; unlink() finished in 25.4s; no hung tasks.
 
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-Tested with KASAN on d70570cf8003 (fs/ext4/ioctl.c as in master and
-ext4/dev; linux-next differs only in ext4_force_shutdown()): 7 of 7
-boots hit this before, as root and as an unprivileged owner of the
-directory; none of 7 after, where FS_IOC_SETFLAGS fails with EOPNOTSUPP
-until the next mount and casefolding then works.  Reproducer available
-on request.
+Diangang Li (2):
+  writeback: export wakeup_flusher_threads_bdi()
+  ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
 
- fs/ext4/ioctl.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/ext4/inode.c   | 2 +-
+ fs/fs-writeback.c | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712..f3870d84cd26 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -629,7 +629,12 @@ static int ext4_ioctl_setflags(struct inode *inode,
- 		migrate = 1;
- 
- 	if ((flags ^ oldflags) & EXT4_CASEFOLD_FL) {
--		if (!ext4_has_feature_casefold(sb)) {
-+		/*
-+		 * EXT4_IOC_SET_TUNE_SB_PARAM can set the casefold feature on
-+		 * a mounted filesystem, but the encoding is only loaded at
-+		 * mount time.
-+		 */
-+		if (!ext4_has_feature_casefold(sb) || !sb_has_encoding(sb)) {
- 			err = -EOPNOTSUPP;
- 			goto flags_out;
- 		}
 -- 
-2.34.1
+2.39.5
+
 
