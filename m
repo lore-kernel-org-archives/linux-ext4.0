@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796651924;
-	b=sIi8kqLYHTcihVbtCytB8yVykhqC5YsYyCtp7iB20l3ZnwA1KC4aevJOVunCEG3FPbHG
-	 er8SvDvT77dmgovC1PO/uj88pA+g7kvC6/GkBEs76wyJu83kQVBUmURKBAw5q0r19OEPx
-	 1wpNVRJ0rX2p5CJ+7slizJ/3FPBW52/9fWOzFEDsDLsEOk2yj6fRgLJdyR3WxNBZNB+fj
-	 1C/U31jJ68flMmi0sdB1vbrZXWj7wj9MZVR63HLtlQ3ow7qsss4N/GbAV4vkOfM6WVmTO
-	 yftY446n5ly5LxnxhPJRKJjZqOrWWPyKi3ypu2JfxAY98lyku+27favYGx1FXha8/2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651924;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796652035;
+	b=bcARKci8YVaWF37si3cGSeZrB5SfsWA7PrmhrzKkb0jcKf4lj4kmekadsyREzWtOZd3N
+	 c3TcpuPRXw7KhWhD/mzDisdM7TvDMZYwRMa4DPpRf2YPvW5BlrhT417CzgzBn1fotfq39
+	 A0SRFbIa1kUvKSaSac6xEqXxf0ytczq0KdS6OfsZWgo20tL9xJtxfi6QegbUieUz9Pb/f
+	 76gBQ/7X4H0ytcB2UtghysmiO6L64DfWdcFmQZvucx5DQ8nFpDQ9xk5k1dQARx64ZZmPT
+	 JJjewz/QeqJdsLyOPDCVVxqOqNeUSO7iXbpyiVT09v1O3arl4chbYh36rzAUB3SYpcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-	b=GHabDV2RaUYIxr4ery8b58TQ1mUEDundSp2g5mmfeVrCx4HfqImfcg3Zy3t7owF97QI0
-	 HCgoOaxH9Eocr4ShpozNMbrFJo8Q5cyHCXCd8H78kBbNnGX8a94GAQ843syNeEmZ4RPQt
-	 UjGK1pFpT54ll3JDVXxzxyYxuUvdcSAA23QmuHotFKRAqd1/WsXgGbCaK9UhZldnW5jvc
-	 StdsD/slOG3F1lpxZcsqD8SeLYlY9YSPXEU/3RjtYR7cOQT0JSPNoZO5MF+vJ1NpEccRm
-	 mZSgguU4XgjBcE5N+FfdJo9c34OYSwajX1jCM4FPP7kttc/i6ZPhf1qoCHsDxuAsgLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
+	b=ERsEjJ7Fo9IK3Xah5uisTtXwZ2NbqppYBKWI0yvKnhg65po8CPITVbxZNZMFzaOiN7rF
+	 /8v1O0ukHvKcLYzj/G3P42ZcThpkcsIg3ks8OBllJ8nBpxqhlc5u1H2Ddsl9eQ2FAZPGR
+	 73/WuIzRr6o735k3bbf1q4IL8jUzNUzbAOqdhtqznyJwl2+ZwZJptp01AE//GK/HUKu7G
+	 Xz1dV7ClEWeCg2GTiUQIo/LI9VeKDLaFIm88ECaxQYbTLWZt8Q+7OfMRii0JVp3HbUGwE
+	 o6baXLuys7YO8/OscbTt8hVoKyRA3Eao7QyWd17od4s3tPI0s37OD0+P4nLnGF200MA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QnCZCs36;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YiwW3oVX;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A215A606A334
-	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 13:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A215A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8AB606A321
+	for <linux-ext4@vger.kernel.org>; Mon,  7 Dec 2026 14:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8AB606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QnCZCs36
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so4831910a12.1
-        for <linux-ext4@vger.kernel.org>; Mon, 07 Dec 2026 05:58:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796651922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e5Xj1pIH+NJK2PQ6T5YNfB42zkNxeW8QR8dlmVprPFFSj2c5q2M+8tgeFp6TpFjkjp
-         SrIn5ckhUY/vDQE79mecM3gwRkqdjv0j4n4golbhHzkMrxYiNEmRa0VjMbmiLy1Qvyvj
-         ubhCTGOC9YySPVX/Y2+EbwjsXQl9TyfAeSQZ0N9jG3M+On/WwOOkRKUcgLigSce2Krw0
-         6FIwNc7vnqpd8tIhOz/9WBg9s6h6vBcwnEb/ONf+/YULUZT1Hi6rPL5SCWB1D4YtLSL1
-         HaA4r8WqIJ7t25KNQpuMNoLh9tyzXZP6z06KJahPx+mj08NEapj55MWvYhOqnEn5MWD6
-         2AoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        fh=Si6J7aZSpytN8/EYrRjJiKUNQaMN86j+Ompq0+idjHg=;
-        b=Yoi+YM0AyZMP+IYuatqyaII2gdysHUX+am9hvDOk00Xd7lnzU3IIlWnO+KghgVV9or
-         W420e+dT8HKQVEQWoCf+G9kd66sp7mBwwC8Gu3/mmszX1XaeINw51/lx+4uBuuqkL5Xq
-         G2km+nrXOT0LRIdSV+V1QcLChwlDNdDJW4G3Kf5FdlLDERvsdoOHdvZZKrZp43mL5qG1
-         rRfmxOG2TtnV6zBZAiidw5mRwF3sj5sMS4j+1OlzEC+G9o7WJGPV3kiTb6Rptkgq2vjR
-         SwgQgpF3u/29RW055eIcGvZ6Cehx6u27hW1e8l5G1oYwKx6HF1bjT9UGigzxa2xTaUg1
-         WL5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YiwW3oVX
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so587984b3a.2
+        for <linux-ext4@vger.kernel.org>; Mon, 07 Dec 2026 06:00:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796651922; x=1797256722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        b=QnCZCs36RUqffcJadmQYFXbfC7DNGO/9oPgQ8DUE90MksVIdIB5pqWbxy6id7JTaKq
-         D+IaRQWqej3zdz52cA3gu/sHStKvMmXFEW2MSj4WTRRuIGXURKk1bOQlJfpO/gLAJBcV
-         imoVImK2SQgdknKy3bZQrrAfguh1H3d4UFkTo=
+        d=iiitd.ac.in; s=google; t=1796652034; x=1797256834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
+        b=YiwW3oVXz0n8ccenG1VmpgF0WzaS9CF71If5S3VsNNuCz0juR9m+oxGqUUijJdgNOq
+         jsoxzkjZp1LLBBWGYA/kjFXl60lOlJi6ufnsz5k1vHoBC36BMLSCmnWEw1w8/ee6rXHs
+         nby5Fp5cd/Cy0SOaIxsLi4ouPNS1AQ3hLkGGM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651922; x=1797256722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        b=F0IpeNCae+TwOGp9ORfk/rGfH9Nlhc8sidc4DbB26VWyM/TKFCo9j97T2LXvd8Zl/G
-         vk9kK6c+p74J5DIjoUVhLgpcyIJNEeAfzw5eM4Q0o/D7DEuqxFoDvUglTpjruV+NjOKK
-         R39vzt+yds821X900BWLzJu2853xhFTnqt9FDCFnoFAQxgsawfwcaIlm6n3E/QoNq9iF
-         WasEhmxVYs51f0bx2a+rAdhsEK7gzQ+H09XFJzTdOrmB2dOHcUVERXOA0ldHKxKhudnj
-         g6UP2Hyg/6Xqz+McFcsy7xEudlgFl2eUhMM3hBx93t+pGg1DtWWX+z4YUDsEn0hS+xuH
-         85Nw==
-X-Gm-Message-State: AB4q+uHvtCGnlr4k643FjTNRaasb5TaHViqksPE15d3ONJol1EiEy02g
-	LiC8H8p/2Rl/YZM5RciTU8/+bNPaVU1oYrcjiOLiP0TqRQ6xkNDb40oM6Jx4N6TDrP5mOoxchBo
-	7aiyUHy5WpT5owxZSAPZ2xck4XR6QS6l0OK98hq6nUA==
-X-Gm-Gg: AZFdTZczbA0tDGOeLheWBeIPyMtSmMlOQpZps2/06DM/OQ73BE7DFnKISIYEU/IChHi
-	U3itA65CqcNkF8DNUgwkKoVUICcFjSrvhNAY2OTxHPyBcY3DR2MG/97di6PLC1Wo7HU35zDEYbK
-	VE7/Qyg2CS8Snz9TEKneFES1l1NXF+JMn8sI9/QvdjJ8w+i1Fv0fh7a/D04Kn3Uci6IaHljhhXm
-	317DwTahMxA4tpsrTJxXiJVFhgnNwqWJXCmuQOp9ldNKtlK5zKcUvygJngTN91n10ndnh+LNqVH
-	EMsBpZh54yE2Hg27vtdk5C6gZR7YhwtM9mbReRYDnUdJvEPTi4FGjepmgWUR6bhyP1AmNXwASel
-	H3FTYy5ExsdvHFgEHgiyp/ZgR6al10RhxU04teASINF6HdsaQEpEtzAEGoFNxqqqvq8UA002ETF
-	p/2dB06ncNlGyh0TWr/zsdlX8GDfB6ak+R9yZLBeFUixaAIrBqM8Mj2vAoyh2GIKDh/hq3oYCre
-	qgN
-X-Received: by 2002:a05:6402:1596:b0:6b5:8c7c:d540 with SMTP id
- 4fb4d7f45d1cf-6bcc0c63336mr5878182a12.13.1796651922072; Mon, 07 Dec 2026
- 05:58:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796652034; x=1797256834;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UUB8V0/8MwY2iJmCMpsBnBNugdjrZ8aC3pFdM0bUdeI=;
+        b=JD8/0AU1U8e0jjQKlMtI7yoYI8RB8RCyxE4nxDDGQ8DpqCOe9/oJTsFIhM9m874QhZ
+         LJV1/y6GdWoONW268v/WAkf1p+Odf2qBpgd/5e5uCr4lHKQkRNkdPnmyjE1wpiPiNkQ3
+         1ghUMyYrPmhzbIF3Hrz+Q4Re5Lo1WSWt3UGozNQlQXMaF/kjwSbYS+UvDT6c4A9o4W10
+         JlwGaS7rbirp7qEZYrO2fUee5pQeOvcRLgrw1atGJmKwIFDLRwGNYwEUH/+/GOFvbbHh
+         2+76Wr6F/ZHGsqtFF+Yaz9q1h2bEGVEuwfmEvF6iJuP7sJBp0b3bgkEkbNkfcAAAK9Vw
+         HJUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFFDoWV6uBIJgTrVmRwJa+4hNJUw1BqpZIadu404pJls043grrE8x1xJWurDAlZhxgU+fwN1J++99VN@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjfB6UTsUxu0MWquE/Szs4RkvhPwlrJ5Gu140cBWs0CcUzjTkt
+	HAJ8ALnszC66tcHquTamHsLd6/J6/7g4tqWeWBNHhr2kTaDrb679CzF+jAZo+ljN4HI=
+X-Gm-Gg: AZFdTZeaFKSPgCYBdAiTGuVyw9NH7wPzK+O8a5ZIOvTOOC9wHUbV+3aZt6uq5+trbdX
+	KgWb+UK0ztGIRw2Yx1UwmDd47NhkgNk1ZuVLZmWGdKidwQBWGEgIljoExwYnYEFQ1KcUeWWTAjG
+	4BFa4LRZEKkEVoo4a7KG+pWmFMuNMft2PslDCbxncA+VlLSNYmAYm3a+MHv5wDKMqoBVBwZo1Tq
+	4/ScaoTBT4hefCQI+j8VCd+MzGq+dQgLc05080c2bvlk674STAfvtm5Rm/qRCjp1lopF2vXrJxq
+	CyKVrd5D9DgxljlkQKMtmtK7EWJLn47jgKihsZSs51eT0nzd7fxbS0lobY3DVw85bHj0uHxffWx
+	khvp1yZZ1v9nyb6ZKN9sam1/ex8V4qUhQPGmI3b0JfzaLDBPLWcJ9XNz1MKsRQsPrEpehxzwQAg
+	4Xp30UuKcZrseL6KfyI1XIVTtbzNH2wLjdUF81+gbsHNq3v2AHOD6shOVc3aZoqTgF4eUCym4+z
+	wJ2rBPyALbwG3nHk5RC9w2R0GSB+jb6MpQ77b3qr0PESy/uIWexDZoko56XKDGN1/1ASEy7zzAB
+	Okm7tUASOKq9XSSyelVBd3EkvFm7mCC797HnK8CU4BRP33xUk4o4Fl9zFNkFQuv+tWpuiAQGcjZ
+	QFsDq6NCmdVYApe9w6lVvukvNtykeTK5dawY3lAk4Y3Lim+l1aOsCxfOECo3ORczV
+X-Received: by 2002:a17:90b:17d1:b0:3b4:a7b8:7d97 with SMTP id 98e67ed59e1d1-3b5e0567a99mr9832994a91.9.1796652033841;
+        Mon, 07 Dec 2026 06:00:33 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm4958566a12.15.2026.12.07.06.00.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:00:33 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: "Theodore Ts'o" <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] ext4: don't casefold a directory before the encoding is loaded
+Date: Mon,  7 Dec 2026 19:30:27 +0530
+Message-Id: <20261207140027.2577907-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -102,94 +99,69 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207112652.2350490-1-piyus@iiitd.ac.in> <sashiko-outbox-253946@kernel.org>
-In-Reply-To: <sashiko-outbox-253946@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Mon, 7 Dec 2026 19:28:30 +0530
-X-Gm-Features: Aa3M54rf2Cr_mP7Fn9HSGClx3riQfWDqkuKNHAwR4tAAIIhMO0SW3AuU3s-LZF0
-Message-ID: <CADq=QSytH0KmxhcVYmMK6F1g1rmx1yaRutUvNAeiFHpWEj9Caw@mail.gmail.com>
-Subject: Re: [PATCH v2] ext4: check a cached xattr block before comparing it
- for sharing
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-We submitted another patch as suggested in the review.
+EXT4_IOC_SET_TUNE_SB_PARAM can set the casefold feature on a mounted
+filesystem.  It writes s_encoding to the on-disk superblock, but the
+unicode map, sb->s_encoding, is only loaded by ext4_encoding_init() at
+mount time and stays NULL.  ext4_ioctl_setflags() checks only the
+feature, so FS_IOC_SETFLAGS then sets the casefold flag on an empty
+directory, and the first lookup in it passes the NULL map to
+utf8_casefold():
 
-https://lore.kernel.org/all/20261207135714.2574316-1-piyus@iiitd.ac.in/
+  BUG: KASAN: null-ptr-deref in utf8nlookup (fs/unicode/utf8-norm.c:306)
+  Read of size 8 at addr 0000000000000018 by task x/9441
+   utf8nlookup (fs/unicode/utf8-norm.c:306)
+   utf8byte (fs/unicode/utf8-norm.c:502)
+   utf8_casefold (fs/unicode/utf8-core.c:110)
+   ext4_fname_setup_ci_filename (fs/ext4/namei.c:1226)
+   ext4_fname_prepare_lookup (fs/ext4/crypto.c:54)
+   ext4_lookup (fs/ext4/namei.c:1547 fs/ext4/namei.c:1619)
 
-Thanks,
-Piyus
+The filesystem is a plain one from mkfs.ext4.  The tune ioctl needs
+CAP_SYS_ADMIN; after it, an unprivileged user can set the flag on an
+empty directory of their own and do the lookup.
 
-On Mon, Dec 7, 2026 at 5:23=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ext4: ext4_xattr_block_cache_find() fails setxattr on
->   corrupted cache entry
-> --
->
-> commit c57e19c1038f7f7c94c5c825cbdd28b2e08986c8
-> Author: Piyus Kedia <piyus@iiitd.ac.in>
->
-> ext4: check a cached xattr block before comparing it for sharing
->
-> This commit validates candidate xattr blocks returned by mbcache with
-> ext4_xattr_check_block() before ext4_xattr_cmp() compares them, and marks
-> newly written xattr blocks as verified.
->
-> > diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-> > index 277731c424a09..5de5fd687c4f0 100644
-> > --- a/fs/ext4/xattr.c
-> > +++ b/fs/ext4/xattr.c
->
-> [ ... ]
->
-> > @@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
-> >                                                (unsigned long)ce->e_val=
-ue);
-> >                       mb_cache_entry_put(ea_block_cache, ce);
-> >                       return bh;
-> > -             } else if (ext4_xattr_cmp(header, BHDR(bh)) =3D=3D 0) {
-> > +             }
-> > +             /*
-> > +              * The mbcache entry outlives the buffer: if the buffer w=
-as
-> > +              * dropped since the block was checked, this is a fresh r=
-ead
-> > +              * that nothing has checked, and ext4_xattr_cmp() trusts =
-the
-> > +              * value offsets.
-> > +              */
-> > +             error =3D ext4_xattr_check_block(inode, bh);
-> > +             if (error) {
-> > +                     /* Do not offer this block for sharing again. */
-> > +                     clear_bit(MBE_REUSABLE_B, &ce->e_flags);
-> > +                     brelse(bh);
-> > +                     mb_cache_entry_put(ea_block_cache, ce);
-> > +                     return ERR_PTR(error);
-> > +             }
->
-> [Severity: Medium]
-> Can returning ERR_PTR(error) here corrupt an unrelated healthy inode
-> under errors=3Dcontinue?
->
-> On an in-place update of an unshared xattr block, ext4_xattr_block_set()
-> modifies and dirties bs->bh before calling ext4_xattr_block_cache_find().
-> Returning an error here sends ext4_xattr_block_set() to cleanup: with
-> bs->bh already dirty in the live transaction.
->
-> With an ea_inode, cleanup: then drops ea_inode's refcount and frees its
-> quota while the dirtied bs->bh already records ea_inode->i_ino on disk,
-> leaving a dangling ea_inode reference.
->
-> When !ext4_emergency_state(inode->i_sb), should this clear MBE_REUSABLE_B=
-,
-> call brelse(bh), and continue scanning with mb_cache_entry_find_next()
-> (matching ext4_xattr_inode_cache_find()) instead of returning
-> ERR_PTR(error)?
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207112652.23=
-50490-1-piyus@iiitd.ac.in?part=3D1
+Refuse the casefold flag with EOPNOTSUPP until the encoding is loaded
+at the next mount.  Loading it in the ioctl would not be enough: the
+casefolding dentry operations are also only set up at mount time.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (fs/ext4/ioctl.c as in master and
+ext4/dev; linux-next differs only in ext4_force_shutdown()): 7 of 7
+boots hit this before, as root and as an unprivileged owner of the
+directory; none of 7 after, where FS_IOC_SETFLAGS fails with EOPNOTSUPP
+until the next mount and casefolding then works.  Reproducer available
+on request.
+
+ fs/ext4/ioctl.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+index 83630cd40712..f3870d84cd26 100644
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -629,7 +629,12 @@ static int ext4_ioctl_setflags(struct inode *inode,
+ 		migrate = 1;
+ 
+ 	if ((flags ^ oldflags) & EXT4_CASEFOLD_FL) {
+-		if (!ext4_has_feature_casefold(sb)) {
++		/*
++		 * EXT4_IOC_SET_TUNE_SB_PARAM can set the casefold feature on
++		 * a mounted filesystem, but the encoding is only loaded at
++		 * mount time.
++		 */
++		if (!ext4_has_feature_casefold(sb) || !sb_has_encoding(sb)) {
+ 			err = -EOPNOTSUPP;
+ 			goto flags_out;
+ 		}
+-- 
+2.34.1
+
