@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663529;
-	b=NBDiHgCewmGA7iP6vtDIqOQhxkPxy4uplaRC6t3i44759J2TmR8yf0F58BGX+Cg0r1bi
-	 kgs0NHmO6QFAp6mQ6Nyq2+h0Sa3xTpOF0OeDpJFs6jWIwjMXm2pZbqC5tJ5BSv27UYCbD
-	 E2ASjOEChNcDe8zbDTuz+XDQQ8dOpGasLocqy6dzv13X6w28cji3nbOEXx+ANt0Arbe0N
-	 Qtm56ssyWwPmat0++krVyKQ5YmaFan/UvAs4aaLV7z+QNp5KaTOtyyWYNLM/Wl8uDj49Y
-	 wfmMKy6HguO3mYCsp5HY09oN9hK4eNge0wbJ8dIIKtMwA5ych5c7ZpNS+iyDjK16TxA==
+	t=1796663525;
+	b=KJD76UKr3+OwLokv7tgppxiCpAQL2gGHC7SA3T8JcnWdPAKwJcdPOHbqEfMzqXbwag8e
+	 OlrdUmwS5822dTZW0ojRibwDZBBDvobaqqjTZiudMWWCR1nwjpKlJO2tuhMx+WIswpZyb
+	 l/+xIDLf5pt+est15V/3QDCDTxwjBi4QoAejPVV3/NKMnfQLqsK0YJqQDJwc1jptH2/aD
+	 15QNLT9q3CG5kuAbWHUQ7r4FHok672CObIdBJytHPbW2fhMDssyVdufQNTW8nnf7oqMm6
+	 2R2hTtBrkV+lZP+uL+83Rxz2e+5Ma1xg3OklV5jtzIWC6OdZY2TZTYbD2An5jQPfODw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663525;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mG9nxTkz03Ju4GTBzSH131doCFw0LTUTNPOnkmtLwjw=;
-	b=1FDJW/ny1QLTv3vIz/ypkE8Ax/aqW91BhyiS1G8CBUNoDtqXJiehY+6QjgW/Oqot+DmM
-	 qKvS4F6RBVM+1PxheHCDnYDp9ifZwUlKfmNwNPDlHsZn/+FloBSRB4HiLPrPFAGGZDLqF
-	 blz7fEuQ/ZdxXIZj+ILlTpOHjDePc9AcMOTCVEI4aZLLauJ7avvC1lFLhDpwAHgHpVNHl
-	 9gdUEpRbei0sDAMkruDibzkrikE/968LNTE5/A09SMbt2z5VPlk3RjXFvnvCGg7c8wh1v
-	 n4NleHLO/eEUzFd8zr4VYNjcM97haMvIqsCDJ2tGpf3xuHkB/zoEqKgAt8kwSrf3Ovw==
+	bh=+6brffumSilLwn32ZBZZ9XpdqKJM2G5egAbjoC8+NSs=;
+	b=kapGQzznYG1qiBZU2zd8eSfN7qR4sazAueFfzA2Je3dk1evB6J2FNod1+u7Xd/zN6YRl
+	 fYVuIDPRWsnH90DSUSF99OpwAJEEWyAdhGyjdgGk2z42unzy5aUWJUVFvYIqm7AXcqtPI
+	 MYDz9N4nBozHMro0+8IC7M4ylGOMr/EPuNRr0wCANJtAiXepPcOZr979EdYUtscEaikp1
+	 CzaUhbivVPOqvuTl3ypKNbewDVyAg0+YFaxO+KrsW3ildd0oN0ZBPSK0iM8Whkb5NDM6N
+	 udHn11umvBV9GzNVPRe94CL3mj+dD+upH691rmMx8VrnxX6D1j1chrWonFKy3smH5xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx1oxZac;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5KNAyU5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C10606A69A;
-	Mon,  7 Dec 2026 17:12:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx1oxZac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90161F00A12;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBF7606A33E;
 	Mon,  7 Dec 2026 17:12:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5KNAyU5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DB91F00A12;
+	Mon,  7 Dec 2026 17:12:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663528;
-	bh=mG9nxTkz03Ju4GTBzSH131doCFw0LTUTNPOnkmtLwjw=;
+	s=k20260515; t=1796663525;
+	bh=+6brffumSilLwn32ZBZZ9XpdqKJM2G5egAbjoC8+NSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tx1oxZacqFi4kFqBW16LizIkoytOIZEp0KEZf1Gn9+guXlCvw32rwHouPugkuxp9F
-	 c1h4Q5lDlcOA5lmbb3dABunfFx9hNKAMBVNslKp4uHnYiGjVvVUy5JF+0TjKGi8LkQ
-	 bZ7U0TzdbyOY/eaWXWD4vOk7afKyQImqP7GWRAno4xrUYWAM70gEh8+wyrXcm1LGEw
-	 2b+mmbWQsQNhRUfe4sBmN2hTFMGZ1qMHxPPkkm7VYSiB29gUASn3E8b/b7Vy8hrrwJ
-	 AxTo63PuX6XpmbI9owhUOwxSLE4N0sg51hC11Z8GYLOkdLjN49S2MXE0hkcg/f7qSw
-	 9xASYQ2C5AhZg==
+	b=W5KNAyU5UuAjJtbSNbD+eF9dQn1rlO5CRYWlo3XbupFvi8CW4SzMJ43j4gAI88aQ5
+	 lrVijHFkO2RzP2k1AIiD+Wxvl+Qz2LWd4DUUvqZsMSz+uREbNXhvFVM9MslWBm5+7V
+	 UQT9nGSnUdjlrCFIVB1klfQhWwpyoUzKuFtKAu7KkJAaAP+32dB8IxHlIdZFRjfGnK
+	 mqjpmq229v9jH8E51Upg7iolUoK5P1QV2XXMLy25WB1NlcLu1HC4bjPc7naOFCVOzN
+	 JX0PrCAAcU/5rgy1xSq5JinnDXH7oijJv0sem0cj+nQ9KmAMRFODFd77/wmiDWyKA9
+	 H8p6QWbCG4trQ==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,10 +51,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v21 23/23] xfs: enable ro-compat fs-verity flag
-Date: Mon,  7 Dec 2026 18:10:30 +0100
-Message-ID: <20261207171031.147822-24-aalbersh@kernel.org>
+	david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>
+Subject: [PATCH v21 22/23] xfs: introduce health state for corrupted fsverity metadata
+Date: Mon,  7 Dec 2026 18:10:29 +0100
+Message-ID: <20261207171031.147822-23-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261207171031.147822-1-aalbersh@kernel.org>
 References: <20261207171031.147822-1-aalbersh@kernel.org>
@@ -69,48 +70,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Finalize fs-verity integration in XFS by making kernel fs-verity
-aware with ro-compat flag.
+Report corrupted fsverity descriptor through health system.
 
-Guard addition of RO_COMPAT_VERITY with CONFIG_FS_VERITY=y. This way new
-kernels knowing about fsverity but without fsverity compiled will not be
-able to mount filesystem read-write.
-
+Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/libxfs/xfs_format.h | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ fs/xfs/libxfs/xfs_fs.h     |  1 +
+ fs/xfs/libxfs/xfs_health.h |  4 +++-
+ fs/xfs/xfs_fsverity.c      | 21 ++++++++++++++++-----
+ fs/xfs/xfs_health.c        |  1 +
+ 4 files changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/fs/xfs/libxfs/xfs_format.h b/fs/xfs/libxfs/xfs_format.h
-index e6711a486883..692c72aec986 100644
---- a/fs/xfs/libxfs/xfs_format.h
-+++ b/fs/xfs/libxfs/xfs_format.h
-@@ -375,11 +375,23 @@ xfs_sb_has_compat_feature(
- #define XFS_SB_FEAT_RO_COMPAT_REFLINK  (1 << 2)		/* reflinked files */
- #define XFS_SB_FEAT_RO_COMPAT_INOBTCNT (1 << 3)		/* inobt block counts */
- #define XFS_SB_FEAT_RO_COMPAT_VERITY   (1 << 4)		/* fs-verity */
+diff --git a/fs/xfs/libxfs/xfs_fs.h b/fs/xfs/libxfs/xfs_fs.h
+index c80133784419..84d62b7506a9 100644
+--- a/fs/xfs/libxfs/xfs_fs.h
++++ b/fs/xfs/libxfs/xfs_fs.h
+@@ -422,6 +422,7 @@ struct xfs_bulkstat {
+ #define XFS_BS_SICK_SYMLINK	(1 << 6)  /* symbolic link remote target */
+ #define XFS_BS_SICK_PARENT	(1 << 7)  /* parent pointers */
+ #define XFS_BS_SICK_DIRTREE	(1 << 8)  /* directory tree structure */
++#define XFS_BS_SICK_FSVERITY	(1 << 9)  /* fsverity metadata */
+ 
+ /*
+  * Project quota id helpers (previously projid was 16bit only
+diff --git a/fs/xfs/libxfs/xfs_health.h b/fs/xfs/libxfs/xfs_health.h
+index 1d45cf5789e8..932b447190da 100644
+--- a/fs/xfs/libxfs/xfs_health.h
++++ b/fs/xfs/libxfs/xfs_health.h
+@@ -104,6 +104,7 @@ struct xfs_rtgroup;
+ /* Don't propagate sick status to ag health summary during inactivation */
+ #define XFS_SICK_INO_FORGET	(1 << 12)
+ #define XFS_SICK_INO_DIRTREE	(1 << 13)  /* directory tree structure */
++#define XFS_SICK_INO_FSVERITY	(1 << 14)  /* fsverity metadata */
+ 
+ /* Primary evidence of health problems in a given group. */
+ #define XFS_SICK_FS_PRIMARY	(XFS_SICK_FS_COUNTERS | \
+@@ -140,7 +141,8 @@ struct xfs_rtgroup;
+ 				 XFS_SICK_INO_XATTR | \
+ 				 XFS_SICK_INO_SYMLINK | \
+ 				 XFS_SICK_INO_PARENT | \
+-				 XFS_SICK_INO_DIRTREE)
++				 XFS_SICK_INO_DIRTREE | \
++				 XFS_SICK_INO_FSVERITY)
+ 
+ #define XFS_SICK_INO_ZAPPED	(XFS_SICK_INO_BMBTD_ZAPPED | \
+ 				 XFS_SICK_INO_BMBTA_ZAPPED | \
+diff --git a/fs/xfs/xfs_fsverity.c b/fs/xfs/xfs_fsverity.c
+index 28b6656393bd..0f6f02701900 100644
+--- a/fs/xfs/xfs_fsverity.c
++++ b/fs/xfs/xfs_fsverity.c
+@@ -104,8 +104,10 @@ xfs_fsverity_get_descriptor(
+ 	if (error)
+ 		return error;
+ 
+-	if (is_empty)
++	if (is_empty) {
++		xfs_inode_mark_sick(ip, XFS_SICK_INO_FSVERITY);
+ 		return -ENODATA;
++	}
+ 
+ 	/*
+ 	 * Make sure we can open large file on a 32-bit kernel
+@@ -116,8 +118,10 @@ xfs_fsverity_get_descriptor(
+ 
+ 	last_block_offset =
+ 		XFS_FSB_TO_B(mp, rec.br_startoff + rec.br_blockcount);
+-	if (last_block_offset <= xfs_fsverity_metadata_offset(ip))
++	if (last_block_offset <= xfs_fsverity_metadata_offset(ip)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ENODATA;
++	}
+ 
+ 	desc_size_pos = last_block_offset - sizeof(__be32);
+ 	error = fsverity_pagecache_read(inode, (char *)&d_desc_size,
+@@ -126,10 +130,15 @@ xfs_fsverity_get_descriptor(
+ 		return error;
+ 
+ 	desc_size = be32_to_cpu(d_desc_size);
+-	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE))
++	if (XFS_IS_CORRUPT(mp, desc_size > FS_VERITY_MAX_DESCRIPTOR_SIZE)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
+-	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos))
++	}
 +
-+/*
-+ * Kernels built without fs-verity support don't know how to work with
-+ * fs-verity inodes, so don't claim the feature is supported.
-+ */
-+#ifdef CONFIG_FS_VERITY
-+# define XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN	XFS_SB_FEAT_RO_COMPAT_VERITY
-+#else
-+# define XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN	0
-+#endif
-+
- #define XFS_SB_FEAT_RO_COMPAT_ALL \
- 		(XFS_SB_FEAT_RO_COMPAT_FINOBT | \
- 		 XFS_SB_FEAT_RO_COMPAT_RMAPBT | \
--		 XFS_SB_FEAT_RO_COMPAT_REFLINK| \
--		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT)
-+		 XFS_SB_FEAT_RO_COMPAT_REFLINK | \
-+		 XFS_SB_FEAT_RO_COMPAT_INOBTCNT | \
-+		 XFS_SB_FEAT_RO_COMPAT_VERITY_KNOWN)
- #define XFS_SB_FEAT_RO_COMPAT_UNKNOWN	~XFS_SB_FEAT_RO_COMPAT_ALL
- static inline bool
- xfs_sb_has_ro_compat_feature(
++	if (XFS_IS_CORRUPT(mp, desc_size > desc_size_pos)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
++	}
+ 
+ 	if (!buf_size)
+ 		return desc_size;
+@@ -138,8 +147,10 @@ xfs_fsverity_get_descriptor(
+ 		return -ERANGE;
+ 
+ 	desc_pos = round_down(desc_size_pos - desc_size, blocksize);
+-	if (desc_pos < xfs_fsverity_metadata_offset(ip))
++	if (desc_pos < xfs_fsverity_metadata_offset(ip)) {
++		xfs_inode_mark_sick(XFS_I(inode), XFS_SICK_INO_FSVERITY);
+ 		return -ERANGE;
++	}
+ 
+ 	error = fsverity_pagecache_read(inode, buf, desc_size, desc_pos);
+ 	if (error)
+diff --git a/fs/xfs/xfs_health.c b/fs/xfs/xfs_health.c
+index 239b843e83d4..be66760fb120 100644
+--- a/fs/xfs/xfs_health.c
++++ b/fs/xfs/xfs_health.c
+@@ -625,6 +625,7 @@ static const struct ioctl_sick_map ino_map[] = {
+ 	{ XFS_SICK_INO_DIR_ZAPPED,	XFS_BS_SICK_DIR },
+ 	{ XFS_SICK_INO_SYMLINK_ZAPPED,	XFS_BS_SICK_SYMLINK },
+ 	{ XFS_SICK_INO_DIRTREE,	XFS_BS_SICK_DIRTREE },
++	{ XFS_SICK_INO_FSVERITY,	XFS_BS_SICK_FSVERITY },
+ };
+ 
+ /* Fill out bulkstat health info. */
 -- 
 2.54.0
 
