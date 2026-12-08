@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714542;
-	b=T0Ds2fpotHYcgZErXgNck51cCRIvz3/W+TOSCBOv9XfTwU0WGeQeU1oB1NN64WaZYGfS
-	 ON46qbcHiPkaC6vskqsRcoKGZe0mMixlMUtfH+6xoj2Qc/iWIc9fbcd8VOIO7BeTmyoQj
-	 TWEFLN0maDWns1NAJ2WMzwD7ltCqw+aOLyrnog76v5r7NlilzEsYUe/vxEED9QhUhdtc4
-	 0kH4a4OUhkLsXq/Wvw/HhD9hU2BZumjhMGZyvEj9zK0h0urUP0d6ETcgma+JtjgsgROEy
-	 KZdd8FgdDX1o549R8IiMvREkgyGN0JvUfrDeAOZXFYnbvVlnkr4mpneYN//BxZgT80g==
+	t=1796714714;
+	b=gk8WAIdh2Q9i5KiAFs/hDoJZXZHcGRRzWHCRD5+jErgvlMjOd6vw/XCfj9F9itrKuQli
+	 xRZSedLybRrkN1vHYjT2zL8cNttb2xobX7FqXd4uddl3qCibo8oqroAgrtKfZzKjh6H+q
+	 BqxND+AXOvtzxK/SV7G7M5xCt1MxWe4Tul972N19J4oJZeyAuyLufpUgte6bj9j396t+9
+	 q1S8pSgvs4HC9YsyxZ+DCK/wsjD+vWlzv3ARmX2+AQxRWHEQRPUfHV1NWm6TsbwSLQ8f/
+	 wdJ7ep/aJJKfJu9jiyVCcKxLwT+Oa24pwh4EF9tZUccZQVzU+1JoyBo/Zhtahg5Y1Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714714;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=UT0rcoMBreydFvZZLKqF2/pO9s6CjUam4LjCTpIBYlA=;
-	b=RSJ31vcFRXFnKt+tVoJhUVlvReCoZM2sTH3sIxBTco2KXCxS0faFmM+H6CpFWXbFM688
-	 m9LLIjHM+SDW/l6umof/KFeXbURcFh8FtOUUqLfFKx3RqRJhaGSLBU6QZIDUmPSn26wbL
-	 F+7gOPCTIQWsluFURz770G7nDZJxbdcjHUGxE2WdNZNAMgyYwT/ObS7+Uq9cdQ5t753CP
-	 lBDjWjkrYOfZPykP/xMs5pDOt9PsUrPqDvlPtWjlmHfSDLnyCTBsR9fbqk7A4ZaTgal1L
-	 RydxUKfXwYDM3P7rCkcCCQXjNsMwWMCBEmgfvbH5l6pPjMKO+L0beWzByLCk3KE/FEQ==
+	bh=/hmCMWWQ3UJDJs2XB6aF6jOItFxPSlYqKN1C/KgDQFI=;
+	b=cE31/SamDYZm3fcsbUMJjahSd7XLaaYlAMQ9tsQe14fjndUToQtCs7dRHX16gJez3Avh
+	 31RiNpCw56wF3LtSEJZEW0hC7GVzYMfS0uWpdyCIrZU8m5eLs30Wp+vzwDd4bMx9FdGUd
+	 M8igXK4yNTWaz07fRvSz0igrjTqvry+htZdSC58WIUd1NqaYIAgJr8tXEcprCD/QBynaH
+	 K9b8ZlImeJYVoFTE1keNQlngkmgEJSEOcitljZ/+yWAItN9JrSyYKgCe/nyjuIqF5PaF/
+	 6GehJWyiifKGywzPeVKygiS1Pz/nAj+mIKVa5HwYm86QoTdm+FtiGTRWPyF+zWX+8NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896EF606A31D
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896EF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E50606A32F
+	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E50606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 37E0568CFE; Tue,  8 Dec 2026 08:22:16 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:22:15 +0100
+	id D0F4A68CFE; Tue,  8 Dec 2026 08:25:08 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:25:08 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: sashiko-reviews@lists.linux.dev
 Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>,
@@ -39,12 +39,13 @@ Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.
 	Carlos Maiolino <cem@kernel.org>,
 	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com,
 	Christian Brauner <brauner@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>, dsterba@suse.cz,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
 	tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v21 08/23] xfs: introduce fsverity on-disk
- changes
-Message-ID: <20261208072215.GC29145@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-9-aalbersh@kernel.org> <sashiko-outbox-254906@kernel.org>
+Subject: Re: [f2fs-dev] [PATCH v21 10/23] xfs: disable direct read path for
+ fs-verity files
+Message-ID: <20261208072508.GD29145@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-11-aalbersh@kernel.org> <sashiko-outbox-254991@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -56,33 +57,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-254906@kernel.org>
+In-Reply-To: <sashiko-outbox-254991@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Mon, Dec 07, 2026 at 07:38:16PM +0000, sashiko-bot@kernel.org wrote:
-> > -	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
-> > +	inode->i_flags &=
-> > +		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
-> >  	inode->i_flags |= flags;
-> >  }
+On Mon, Dec 07, 2026 at 08:16:41PM +0000, sashiko-bot@kernel.org wrote:
 > 
-> [Severity: High]
-> Can clearing S_VERITY in inode->i_flags before re-setting it open a window
-> where concurrent readers observe IS_VERITY(inode) as false on a live verity
-> inode?
+> [Severity: Medium]
+> Should this check fsverity_is_building() as well as fsverity_active() (both
+> here and in xfs_file_read_iter())?
+
+I guess yes.
+
+> [Severity: Low]
+> Could this guard fsverity_active(inode) with (iocb->ki_flags & IOCB_DIRECT)?
 > 
-> An unprivileged file owner can invoke FS_IOC_SETFLAGS on a verity-enabled
-> file, reaching xfs_diflags_to_iflags(ip, false) while open() checks
-> IS_VERITY(inode) without holding the inode lock:
+> When CONFIG_FS_VERITY is enabled, fsverity_active() executes a full
+> smp_mb() whenever S_VERITY is set, so checking it unconditionally adds an
+> unnecessary memory barrier to every buffered read of an fs-verity file.
 
-Yeah.  This is a more of a pre-existing issue as I would not vouch for
-no unlocked checks for the other flags, but using a local variable
-instead of the read-modify on the live inode does sound like a sensible
-prep patch here.
-
-> Updating inode->i_flags via inode_set_flags() and leaving S_VERITY out of the
-> clear mask (like S_DAX) would prevent the transient clear and preserve the
-> required ordering.
-
-Or using the helpers, although I find the semantics a bit confusing.
+I don't really see the point in avoiding a memory barrier for reads
+of fsverity protected files..
 
