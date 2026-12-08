@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715965;
-	b=wGf9O4vVpwkHVPMTeZQy0wXd8HVRsv4GIm5J71XaC8rwm8iitcUhxjkDUUZav5FMKypy
-	 TssAGjpav6iHwLdmxCW3PR3WmH6BDEYpzzWFRI3XpV+RSxr1TrCWdfq6dyr0O35NTCzgl
-	 fAaFepKR3te+wShJWTLK5QFbcNvDyPsta9zhYra6mE+owXPVU9lNHCVvqsAGuE9J7dHIu
-	 R8xiATdAuieRD/B4VvvHuNKHRWd/YrdWxl/uBRAPgCopzuaJmnqSI2UTI5qcMRbk2K2J/
-	 CbT+zU0r65175lX1LJwkXZEpvf7ZYq+XSh1Q6QQucdmE3iHVPxqfR4RkXB2wBBtbcQg==
+	t=1796715990;
+	b=CUxa9UgEZx4DIJ/0beiBC0Lku2Wx1aQrbZ64uwVII9wRT+2J0kmQHXIZHVDn+xBxi04/
+	 ADxF/cxptXxfxjwduadDs8wP9OKlbUbXOa0vyFqWzdfYDzQbU07EO9JQK2DIuH2LGXude
+	 jeXJVvRNXiO7iqqWewUINunWYQ5Bdvy3KyoElmQHz7Kw5FAS9gWgsnhTtvIQS7XmRURRq
+	 SATkJv3slJQ7vdFXnNGKrSYpvjbL+oppUI/iiESXL3zcJ6+GL5FD6U+IWUpUYUKoSid5z
+	 WX5lURgXnMN92LlO7GaGPHuR42GhwNEWCp3TYMbiyS0BM7SY3lBcrKY1hWZlAePbUHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715965;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6hY9+81oTC0Ux0KbRaHt+AfvIHrsM7X/7f9/sPUZBpw=;
-	b=loiAIJHCaf5LpJtJEM5spaa5PD24Z6a/Qw+LCRXxWZr6FRI04eoIlcrGPxK8DGnUbDCN
-	 +whAx/IgICUEO5qMuSxQG4VvRtPaoqZGnbj5nEYRmR5/Lk3bNeMQq8qicjdyTg6Otiypp
-	 G4X9mX/QI8vOqWa25JJkySAHa7cgqxsAUIvMqkSFd45Hkh8b5AChnh5bif/Oc9uovGyIp
-	 yLYHf9lNmy3fstDpM1HeXUh0N2RIeoc+GaBmIFilv9fZq7OyDg6gXercaaeKPp5mWB3MC
-	 0qdhx/fEtFHQw5t8dVblVjRZQ/TC53zxiBdVcNx69ApV9unsOKoAyQ9l5CgoGbf0/Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715990;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=VFnAMEc1YIKRKZ7fxo3zZn/pnEvHB1I5all4+4OTh0o=;
+	b=eeuG5TXu3p8bgxXACw/2VCbkyDIYSoWuwfS72VSV3JCPjZbtxdyxarpv8HthKKbZme7Z
+	 ECuBoRNiZv7gB/7xOgqdwcypWyACo+J4P9jS1uXmVpBb3RbPzFBOGm3/03qNwDvmPsV0M
+	 ++8W2QlnxyQ3wo8u/be4pgLLwEuzuyOOijmRR8e17oJizj1T4tsnMs5msu8dBoSyMUSdU
+	 wAl1YVplJ85kLqFWux30nU8bL+PVAb9RpZ6dcIWJDvHGfzkPek4GR/ebkxfl4kHw/8L+d
+	 VsFWaPxRRCroHHSFXMWmzZA5S6/GjoNW0JnN82b5oDYbJK8Gjtml3Mb9Io32dXSo9Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1EvyEuz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453F9606A330
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:46:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1EvyEuz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA6D51F0092B;
-	Tue,  8 Dec 2026 07:46:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796715964;
-	bh=6hY9+81oTC0Ux0KbRaHt+AfvIHrsM7X/7f9/sPUZBpw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X1EvyEuzNkNP2uvdGuv+Jciahn5WsiMhwCkLBEmU3U/nu0P7sYeWgs2VRX6zwLq88
-	 bf5T0G0nRw70V3R9XATejoXMN+lvc1muAKvmnYQQNyQbgqPBdSDaGs4B6qqxkV/Ety
-	 3IkSL8mCtdP+CWoAW/s/yW4qiubE49MkucTbLvGkOr2IfQsLstmORCu7i+XMye21p2
-	 Sx2KD0AK8xH7k3YF+SkGiEtOu77JLpKWPA5SypTHYwO45wG/6enSIAPrVoTKtOWxT+
-	 3961z9nn9NCT11ib/EoNA/Sv0rQqhVYbEqLdr8cVXrabs73a0fMoJUiyShgkPH6CCj
-	 fnX+KIvyd1A1Q==
-Message-ID: <sashiko-outbox-255938@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: add missing REQ_META flags for metadata I/O
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julian Sun" <sunjunchao@bytedance.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261208072710.684977-1-sunjunchao@bytedance.com>
-References: <20261208072710.684977-1-sunjunchao@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A24606A32D
+	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A24606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 3324468CFE; Tue,  8 Dec 2026 08:46:26 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:46:25 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
+	tytso@mit.edu
+Subject: Re: [PATCH v21 19/23] xfs: add fs-verity ioctls
+Message-ID: <20261208074625.GG29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-20-aalbersh@kernel.org> <sashiko-outbox-255360@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,36 +53,22 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 07:46:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-255360@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-> Several ext4 metadata I/O paths still submit reads or writes without
-> REQ_META. Under a low cgroup I/O limit, blk-throttle can queue these
-> requests and stall journal commits or filesystem-wide updates:
->=20
-> - ext4_sb_breadahead_unmovable(): __ext4_get_inode_loc() locks
->   neighboring inode table buffers before submitting readahead. If
->   blk-throttle queues them, another task calling
->   ext4_reserve_inode_write() while holding a journal handle will block
->   on lock_buffer(), stalling journal commit.
->   ext4_read_block_bitmap_nowait() already uses REQ_META | REQ_RAHEAD
->   for bitmap prefetch.
-> - ext4_get_branch(): reads indirect blocks under i_data_sem, or
->   directly while holding a journal handle on write/truncate paths,
->   leaving journal commit waiting on throttled reads.
-> - ext4_get_bitmap(): reads new group bitmaps during online resize
->   while holding a journal handle from ext4_flex_group_add().
-> - ext4_commit_super(): writes the primary superblock directly without
->   REQ_META if sbh was not dirtied through ext4_handle_dirty_metadata().
->   In ext4_freeze(), this runs under jbd2_journal_lock_updates(),
->   blocking all filesystem updates.
->=20
-> Mark these I/Os with REQ_META so blk-throttle dispatches them promptly
-> while still charging them to the issuing cgroup.
->=20
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+On Mon, Dec 07, 2026 at 11:10:32PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can pNFS block layouts race with FS_IOC_ENABLE_VERITY or bypass fs-verity on
+> XFS?
+> 
+> xfs_fs_map_blocks() rejects realtime and reflink inodes with -ENXIO, but does
+> not check fsverity_is_building(inode), IS_VERITY(inode), or
+> XFS_DIFLAG2_VERITY.  During enable_verity(), inode_lock() is dropped after
+> setting I_VERITY_BUILDING, and xfs_fsverity_write_merkle() performs buffered
+> writes and delalloc reservations past EOF without XFS_IOLOCK or XFS_MMAPLOCK:
 
-Sashiko has reviewed this patch and found no issues.
+Yes, we should probably add the fsverity building check to
+xfs_fs_map_blocks.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208072710.6849=
-77-1-sunjunchao@bytedance.com?part=3D1
