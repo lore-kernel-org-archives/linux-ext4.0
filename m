@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758149;
-	b=K+WE0simsyr/RRG4XUDX94tK85iedZv+3lsuyldrVGTQIHUNBzQdeHnBpVeYwYr+ASjX
-	 pxP7v0TBElgJtNlPnEjOZXy5E46EjyUaiHL+tcCnf8lWZ+BpwOCZWtADVzUGXgVw/I6yE
-	 FApFRKNTZSZ8xXzloKMv5/u4IE0NGrLc8tw2vXuTAukqsndwNJqrffIs3B0qhzuV3CEi/
-	 ETtbX3u8903c8GTQRZ3Ui5DzJG62j9qr5SskYVwOc61TyrzWo42fK2QWse5FaJtJK7rEf
-	 G2nlmeQQUSfS3SSbPXUbC39A60a2jIFGF51tRs2kA/vkyuLawqA7xJfXQEzGNPpTJXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=FpOaZ9FHB+2fXxR16CdrVIeiFZ9P3wEnMNuO1f5F4zQ=;
-	b=4kk5coNWDMiH21qo/bI/nLrgUeNlJxtkovSSManvT2rvn9hw7P6X19/uuOE10iDCcJ9p
-	 Cz7w6q6VoVS9ZdzOAroVK1IiAW1APoNDj8C/1d2100R4KjwYAt51eCoHUqSRE13e2pOhW
-	 4Nqf+nyFku2OLBayU5PpezwOMuS6Wt0aoTHHQSRDJqBevmuIJk+ukNhY9wUEutiyuQ4c5
-	 WdcPeSH+dNTN9gJEsf1q8Hdh7b7xa46KJ2+89dfcFqWeQhRrh5Urvv6YGmNMXpFpQV3jg
-	 s+TsEZirFqS+yh7j+patzqXkMgwRDPAPdnpxdN+egfQPHjhqh7FS6RxD8WM8sLJtS3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Kk1cnwL;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796764571;
+	b=zfIxDxoyK2OHFLcoRpZde47PUQQwG2OxrHBBIWQBJRY8iWPojGvXXaixvIU7QvuuCPhB
+	 i00yTLss89BEzxrtJg5lHWiuNlYfJJ9SEHscupo7Q9rb+OJtHdQXpzkUqt3ImFFarxtUu
+	 skS5bD+7lykBum5HbgNm/W9+QwRpe1Dk+hgtE2bf1QczNM1nL3fvHpuZ6hp9Ab8AInVMj
+	 49CqI3KE1X3SYtWzM3k5UizN0vXDth3+mITM+tgf8gDCAD5f0Uj2I/yk0cX7896wX7SbG
+	 hru7k9VUA3TXY29y3P8SAL6UOvhpHHI1DMtCIF5CNKV1xvwgb7ZcSZ8UhWdyl6MU1mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764571;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
+	b=k4nbJoZ6tQHo/9qj4lXtc4vdQXpvePxffJKfYP1UMSOZ8No7MASvNb3b0BmfOd5AQNoK
+	 Y0oE16vy0fBOCjHhJwSvW95aG9X5YJykG6/kBGUHTrWLXeRm4j7ufpgt2iHm9Q/0JgUTX
+	 fxHXnVUYkj54gI9Vf77olElid8V2Iz22WBMRDMeifkWFFqx85S/Poj8zvy7KQgpnF2Bd7
+	 o1jtHuvfH+7CgA0XGp8NNEiA+cIm3AswOmr+yOHDS/owmC85I8VLBT8IvJ//Ichczeb9s
+	 1sLgrszM4XojIbYFnhdnfzdYO6nd/8X6iNAHEBK+KpTEELazw3fMfL1UXcHsS1NQ4mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgGeKBEr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A25A606A31D;
+	Tue,  8 Dec 2026 21:16:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgGeKBEr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796764570;
+	b=R5S9PiYttTbouNgJWVHGnwanSVGu9tm6CNfWUzAooIHGS4HonOndUazk3L0TdugvCa98
+	 cEpTFdrIuvHpGie0V+3Gbx+ZXjueKy974fVV93LPy2MaZPa3dwMOxiOsIrI9SxudrvATH
+	 vBWhHO5ziJ23z1WZm73vb05JQmlcR1yNZfeQgy73+qYska9OlqKd/rEOb8GCJ+Yk9Q5ZJ
+	 8PM8Aa1VBbE1o5P8U2fq90r7hpEalDuzvkyFThiqR4LMCQbNgV02/AK6/wR/iDoWCnb+9
+	 lmJ22+yrH2lXq5AP0KTZ+aO3CKfCXlJd/Mq3cZOs8ykKyasMsLgjXEzCzN5/eoA+trQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796764570;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
+	b=f/D82Dhrk0wvtc6YgDeWwwvallEFUNSvoJJkKEkVAD55Y6Oi5K8xuS5QJ1KtKIuk4Tjc
+	 Odjtf3eZim2hdOB5e9veIcWKVJkAhu1bHvy4reSLxrMdb9pqq74Y6KQuqIPdB4WIy/ZnI
+	 vee3AXKh325bQM/RN2nIhTh8yHNtZ3oPp20BWmaNaWsbIAqP09f4saBqNtDlbXodjmaf0
+	 UZSi/SpFcB/TUSnuugxtAEVwJpy8cmfswaJ5uhwVPlIJZ2Vqi8eOfCUJSvpb/frfq1BhQ
+	 SBjaFXV1b4R27YHiyEePdKTEgaB7uMKQaLHFLr1K0R0P5YkhcPZA7NvvQfgCtLfoTjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09500606A31D
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 19:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09500606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Kk1cnwL
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c336eab8so1360939eec.0
-        for <linux-ext4@vger.kernel.org>; Tue, 08 Dec 2026 11:29:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758148; x=1797362948; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FpOaZ9FHB+2fXxR16CdrVIeiFZ9P3wEnMNuO1f5F4zQ=;
-        b=0Kk1cnwLFTNP0mOMxqWro1GgcpOgDFLARnUdCVDw4xGsGaphPLg/hYPchlVpvSOFCA
-         gtKbiHep/VlrQQtZBsNaVITvIPfMg23lms/KdL6hTYebxeC3jyQ6EqPUNmmEiOHhFlTo
-         PbtFpRTF4SJuxhRhLM/c1fTHw7sh2yJEwAj/G8I3dmo61BhrIUPlT4Hwn13/22MuFKLF
-         IkvssnrKOJkekLrsXp2QaFXyXrCmKWLNUIu5Kl/hU2M+oqvZK5nyv+i27KBdienRHJXk
-         us7mEcHFWSRPinNP7BMxaNMF09n/I22uZ+qJElA4ZxyxMywSWsqObP3bRNLo3kHb+a+e
-         ZrLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758148; x=1797362948;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FpOaZ9FHB+2fXxR16CdrVIeiFZ9P3wEnMNuO1f5F4zQ=;
-        b=Ke+J1+MxUHVRi62TYCxFZB2irA73MNCTUTXga3Yw/BXCMca8vMfYMNRDnFBmhHiIbZ
-         bYBkB8FnEkTN3tDacPjef1nZJkkLYIW5PlLaPRY9JTrugiLvHsxVMFjyjf0E46NNDCOy
-         MN8H/iHyV0eHwpXOLh3W9dcqJb5iaNJBT5RahtXgSrkZuvXGl4Go7XFYPXz7znkl0gI0
-         bnL7Mh1IXXeOFyPYDopr38Wy4sNWGuLwf9Sazpoa8X9fYSuN2OZJFw0ZAm9FUNfKDi7j
-         Wfg1QnCHNyTIZeuB0P5v+vVoEiizNpKBqev4LbgiskgGCixNnX4ON9e/SQAXX7awZRcO
-         5kUw==
-X-Gm-Message-State: AB4q+uHhM9dl35iJxmLZKAd62+XG19s/2rqs2xVoGOZdkc/GJ5+fRcoW
-	mU7Y1+Cq4SOhY+zuZ1b6WM4f+8ddHyzw3e5NfljwVaBx4rzdFhumDX4hIfht015pigs=
-X-Gm-Gg: AZFdTZchX5dPSYellWpnOsN2+zGGu0S0KyPX9aHqMaUNZ0ja37Z0RTCHcmhRzJJ5gVJ
-	PjOS7Q6jWHGJ+ERCARWytBFTwrgBiVbHqD44yOI/dRfzlyUUtbRWtQ5XN/jOlWngQCwyXmOrV3l
-	gf38jbHFnj0ahUkkp8Bhy3Kl0DL3feoOecaeOBW616J7LVxOg0dbBsfeY7eTTy3A1/LyTM4C860
-	CJbCfc0se/7JK82F7rCGQ0jFdMvCnGzfzX+JtnFdkv8gHJh7+ySlC7qxTgcIz5SgPkgAVtSsWj9
-	KaQp5Tz60xh7UrzmJd/OjvCBMmJH50uudOqqmt+uqxma63XsNr4ivwuHmnM1RmsSIGlfCv0MELE
-	O1M7Fa8rpVPychdNP5GOL9erCbVNJZwHcExUFUq/wGo83pPMjWgJlNOFbfWuSrnhqk/AsvlRJJ7
-	jl854gQSbrfWce/W7sgOTnN2xorPiMaWviHElKKsmdgemv/VzMRe+LH52uTMioSJRUKAbNIKnJY
-	z8U2v7EEhUBxk8M4JgLySXqqxBJ6DyvnvYyRFFt8egJCjim5wnOmugVI3pNq+H0D7iAPSEyz08B
-	xXv8utt2LhkanRWWihO5w42dXri61+Bs0Z5ecc7oBO8s+RHJRCUStFfoHmcE7AjUDZ/cG2sMSYQ
-	Cu8a8SAqPpTl+ZGw2CGL5nf8=
-X-Received: by 2002:a05:7300:d198:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-389bc3a750fmr426589eec.12.1796758148076;
-        Tue, 08 Dec 2026 11:29:08 -0800 (PST)
-Received: from localhost.localdomain ([2601:645:8100:18e8:d8b0:a411:6a02:78e8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm11598568eec.10.2026.12.08.11.29.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 11:29:07 -0800 (PST)
-From: Aman Ganapathy <amanganapathy@gmail.com>
-To: linux-ext4@vger.kernel.org
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
-	Aman Ganapathy <amanganapathy@gmail.com>
-Subject: [PATCH] e2fsck: stop the fast commit scan at a head with an old tid
-Date: Tue,  8 Dec 2026 11:29:03 -0800
-Message-Id: <20261208192903.35658-1-amanganapathy@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	by smtp.kernel.org (Postfix) with ESMTPS id 494661F0092B;
+	Tue,  8 Dec 2026 21:16:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764570;
+	bh=8G7ELx1QBd1rLhKTir5K2+bTaeOoAPo2qNIAafC5yL4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CgGeKBErBFEIR8rTotfrbMy7ucL4/KyrApOZnTi+vAma0/0UXaoS/McZeR0ToJv3E
+	 XNvX3yc7etJNyaEin+jTn9/b/i4KhQ4k3tagZ5TICVsd/7a/Jpc7NaA1KSrwbavgnj
+	 x/EjWImpkeclYshK4SGt7TWcE/ntKSAceTygSI+HTM9m7KffsKX6Uui+GbNom7sPE9
+	 obMhqb6y0nl5v3jWF8N/MkrvwOKtsngWwmlobhcM7gcxvTlihSOgkLhYk1n2KKb7SB
+	 DlxqBgxyC6SAgcwKZLlRcH7yAebIVMQhjVrWL5X86BEGFGWgrfaz2XIvd3TJ6DlKMH
+	 vpWSFM06o0VLA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C9B77515CD;
+	Tue,  8 Dec 2026 21:16:09 +0000 (UTC)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 00:16:09 +0300
+Subject: [PATCH] ext4: don't enable verity on inodes using the buffered
+ iomap path
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -94,145 +83,80 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-ext4-verity-iomap-v1-1-63635f0b4fbd@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMzQ5FMBBA4VeRWZukrUbEq4jFYDASP2l7xY14d
+ 8XyW5xzgmcn7KFMTnC8i5d1idBpAu1Iy8AoXTQYZXJtVIF8BIt7jMIfZZ1pQ22JepU1NusIYrc
+ 57uV4n1X92f+aidvwjOC6bgpuWSp1AAAA
+X-Change-ID: 20261208-ext4-verity-iomap-14aaf03b43da
+To: Theodore Ts'o <tytso@mit.edu>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, fsverity@lists.linux.dev, 
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796764569; l=1600;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=Dp75kjidrR8YldQmpCJyZPeXMUNrGu5HefBks/cWLxs=;
+ b=83si7jf+ue434YP2t5jsJFWppp85MdPwLN8Wj6ebgM+D5oiUBvaHku2yYNMTC9nzFyuVhZQ3z
+ 9WGHSY7e0VpDwrGnITU0gsZI6tVhM3iT6ougbPheT/TBmh1Rg9i5I1S
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
+ auth_id=1408
+X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Reply-To: sariorkunemin@gmail.com
 Content-Transfer-Encoding: 8bit
 
-If there's a crash after a file is fsynced and the journal then does a
-full commit, for example after
+From: Orkun Emin Sarı <sariorkunemin@gmail.com>
 
-    echo two > f2; fsync f2; mkdir dir; echo three > dir/f3
+ext4_enable_buffered_iomap() skips inodes on file systems with the
+verity feature, but the feature can be set later with
+EXT4_IOC_SET_TUNE_SB_PARAM. Inodes already set up keep ext4_iomap_aops.
+FS_IOC_ENABLE_VERITY on such an inode then writes the Merkle tree with
+pagecache_write(), which calls ->write_begin. ext4_iomap_aops has none,
+so the kernel calls a NULL pointer.
 
-and the next periodic commit, then running e2fsck before mounting
-throws away the whole journal. e2fsck prints
+Reject these inodes in ext4_begin_enable_verity().
 
-    e2fsck: Invalid argument while recovering journal of test.img
+Found with AI-assisted code review (Claude Code).
 
-and f2, dir and dir/f3 are lost. Mounting the same image recovers them.
-
-This happens because the fast commit area isn't erased after a full
-commit, so it still starts with the head tag of a transaction that has
-since been fully committed. The scan expects the tid after the last
-full commit, so ext4_fc_replay_scan() returns -EINVAL for this head.
-jbd2_journal_recover() then fails before the replay pass, and e2fsck
-marks the journal as empty, so the full commits are lost too.
-
-The kernel's ext4_fc_replay_scan() makes the same check but returns
-JBD2_FC_REPLAY_STOP, so it replays no fast commits and goes on to
-replay the full commits. Fix this by doing the same.
-
-Fixes: 81a6b0109d44 ("e2fsck: add fast commit scan pass")
-Signed-off-by: Aman Ganapathy <amanganapathy@gmail.com>
+Fixes: bdcbb0f19e92 ("ext4: partially enable iomap for the buffered I/O path of regular files")
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-I hit this on a crash image where logdump shows full commits for tids
-2 and 3, and a fast commit area that still starts with a head for tid
-3. The test sets up the same thing with debugfs and fails without the
-fix. Happy to send the repro script if need be!
+Regression in v7.4-rc1 only. Needs the buffered_iomap mount option and
+CAP_SYS_ADMIN to set the verity feature at runtime. No reproducer was
+run; build-tested with LLVM=1 W=1 and FS_VERITY=y.
+---
+ fs/ext4/verity.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- e2fsck/journal.c               |  2 +-
- tests/j_fc_stale_head/expect.1 | 18 ++++++++++++++++++
- tests/j_fc_stale_head/expect.2 |  7 +++++++
- tests/j_fc_stale_head/name     |  1 +
- tests/j_fc_stale_head/script   | 32 ++++++++++++++++++++++++++++++++
- 5 files changed, 59 insertions(+), 1 deletion(-)
- create mode 100644 tests/j_fc_stale_head/expect.1
- create mode 100644 tests/j_fc_stale_head/expect.2
- create mode 100644 tests/j_fc_stale_head/name
- create mode 100644 tests/j_fc_stale_head/script
+diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
+index 56fe3e5b33..645ff5a6a8 100644
+--- a/fs/ext4/verity.c
++++ b/fs/ext4/verity.c
+@@ -83,6 +83,10 @@ static int ext4_begin_enable_verity(struct file *filp)
+ 	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
+ 		return -EINVAL;
+ 
++	/* pagecache_write() needs ->write_begin, which ext4_iomap_aops lacks */
++	if (ext4_inode_buffered_iomap(inode))
++		return -EOPNOTSUPP;
++
+ 	if (ext4_verity_in_progress(inode))
+ 		return -EBUSY;
+ 
 
-diff --git a/e2fsck/journal.c b/e2fsck/journal.c
-index b906b201..4478d7fb 100644
---- a/e2fsck/journal.c
-+++ b/e2fsck/journal.c
-@@ -615,7 +615,7 @@ chksum_tag:
- 				break;
- 			}
- 			if (le32_to_cpu(head.fc_tid) != expected_tid) {
--				ret = -EINVAL;
-+				ret = JBD2_FC_REPLAY_STOP;
- 				break;
- 			}
- 			state->fc_cur_tag++;
-diff --git a/tests/j_fc_stale_head/expect.1 b/tests/j_fc_stale_head/expect.1
-new file mode 100644
-index 00000000..ec4eef6a
---- /dev/null
-+++ b/tests/j_fc_stale_head/expect.1
-@@ -0,0 +1,18 @@
-+test_filesys: recovering journal
-+Pass 1: Checking inodes, blocks, and sizes
-+Pass 2: Checking directory structure
-+Pass 3: Checking directory connectivity
-+Pass 4: Checking reference counts
-+Pass 5: Checking group summary information
-+Block bitmap differences:  +(1--1147)
-+Fix? yes
-+
-+Inode bitmap differences:  +(1--11)
-+Fix? yes
-+
-+Padding at end of inode bitmap is not set. Fix? yes
-+
-+
-+test_filesys: ***** FILE SYSTEM WAS MODIFIED *****
-+test_filesys: 11/320 files (9.1% non-contiguous), 1148/2560 blocks
-+Exit status is 1
-diff --git a/tests/j_fc_stale_head/expect.2 b/tests/j_fc_stale_head/expect.2
-new file mode 100644
-index 00000000..15286553
---- /dev/null
-+++ b/tests/j_fc_stale_head/expect.2
-@@ -0,0 +1,7 @@
-+Pass 1: Checking inodes, blocks, and sizes
-+Pass 2: Checking directory structure
-+Pass 3: Checking directory connectivity
-+Pass 4: Checking reference counts
-+Pass 5: Checking group summary information
-+test_filesys: 11/320 files (9.1% non-contiguous), 1148/2560 blocks
-+Exit status is 0
-diff --git a/tests/j_fc_stale_head/name b/tests/j_fc_stale_head/name
-new file mode 100644
-index 00000000..be5dfdfb
---- /dev/null
-+++ b/tests/j_fc_stale_head/name
-@@ -0,0 +1 @@
-+fast commit area with a stale head
-diff --git a/tests/j_fc_stale_head/script b/tests/j_fc_stale_head/script
-new file mode 100644
-index 00000000..ae77cd4c
---- /dev/null
-+++ b/tests/j_fc_stale_head/script
-@@ -0,0 +1,32 @@
-+if ! test -x $DEBUGFS_EXE; then
-+	echo "$test_name: $test_description: skipped (no debugfs)"
-+	return 0
-+fi
-+
-+SKIP_GUNZIP="true"
-+
-+$MKE2FS -q -F -o Linux -t ext4 -b 1024 -O fast_commit,^metadata_csum,^64bit \
-+	-E lazy_itable_init=0,lazy_journal_init=0 $TMPFILE 2560 >/dev/null 2>&1
-+
-+bitmaps="$($DUMPE2FS $TMPFILE 2>&1 | grep 'bitmap at' |
-+	sed -e 's/^.*bitmap at \([0-9]*\).*$/\1/g' | tr '\n' ',')"
-+$DEBUGFS -w $TMPFILE << EOF > /dev/null 2>&1
-+jo
-+jw -b $bitmaps /dev/zero
-+jc
-+EOF
-+
-+# JSB: s_feature_incompat=0x20 (+40)
-+jsb=$($DEBUGFS -R "bmap <8> 0" $TMPFILE 2>/dev/null)
-+printf '\000\000\000\040' |
-+	$DD of=$TMPFILE bs=1 seek=$((jsb * 1024 + 40)) conv=notrunc \
-+	>/dev/null 2>&1
-+
-+# HEAD(tid=1) left in the fast commit area
-+fc0=$($DEBUGFS -R "bmap <8> 1025" $TMPFILE 2>/dev/null)
-+printf '\011\000\010\000\000\000\000\000\001\000\000\000' |
-+	$DD of=$TMPFILE bs=1 seek=$((fc0 * 1024)) conv=notrunc >/dev/null 2>&1
-+
-+. $cmd_dir/run_e2fsck
-+
-+unset bitmaps jsb fc0
--- 
-2.39.5 (Apple Git-154)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261208-ext4-verity-iomap-14aaf03b43da
+
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
 
