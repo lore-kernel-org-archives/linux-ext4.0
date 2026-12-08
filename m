@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745266;
-	b=n4FLN8A4b8IeIYxho7zZx3HFf4EBxMVnwtiDsodmMNCCtJDTRPYZ1AzLCbi6/11/9JRh
-	 JVNUQKAaJ4qb+85kGRJryQsLzSNJnwQFhS1qX/xuduy9ouzYGzfmH1ytz2zQWE0U+iO5I
-	 H2/BMop0YmJ1r5zu+c/4I/ZsTfp+9Oirxs7e8fow9fhtl1RU71aONoiExl9VALJWI8YYe
-	 WySJwrbfI3ca5RA76ESTN+CyEiQGB2gQJJnJarIv4xoTHOAF5x2tmfRXRdLDKpnA44GZn
-	 2MU1PgZh49wGmIXGCmf6TFUWa6GyhfF1k1mWpwMtA/2dXaoX9e337sICvldtBqGeSxg==
+	t=1796745596;
+	b=M+YLHAimXNoOefVplyu99yZH50gu7R019xeyDzQouZZw/C086lDchfkFufRuqqmydhOp
+	 07of7Ws84jUOLhzxomH47OVTJgDjFmVKEMKpjDQsM0Rv6CljcS8Kzzlp+NPKbS1XdqBQD
+	 TXTH1nhVEtcEdH2w1VuWrvSptX/abmNKX4MAUCBjI2zdG+WSooUloUnz7yZqNlCPylmwH
+	 WHqTwDLOdsB8QHUpfTBDMZ1uhM917va7UvaPrAh/QIk59f8wdBICckE04701UnAlUrXH5
+	 V8Lf/wPhlhvv6XJcbyQXQtldvFa2t9WHT+tZRZr09FgSor1moW321vCfngKuadZM84w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745266;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pGrqa4vmBHoumd9jwviFOOmZEcKVBMRsxg1/kF0mbiw=;
-	b=Jtw0ND1x6Ebg2Gtrb+eXYdSzdjE+0v96DH31X61ipXxffRp6K+wkLto2QFZb77ArsEm8
-	 FobqcQqNOmHd8I57Bu/erNWN7aVShR7UhllVcUOhIm/QwRo98H+jnKEhQenAnQ/cX2Ke4
-	 VTptRZK/Lk/d2+67hzHfZAyOkGXhQHq23C8mVCXVEXq0ZNOfx46Mpvs0plQgtm7Qy4hjc
-	 tDFOtykq1GzW/X2R325u8DONaZoVOCZNlVt1cwNeIpUNMMwd4NWOxB/9lL8Ly9Jb4jCeo
-	 60REYZQ1mwG0yiCeRhkjyhvKIp8q/velQ+yfeWocsJ0jEG5dXMkDuoM/6XIShdYN9cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745596;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R+ZpNmJxTvJU2lFc0BWfb6OkN6UQ6Zr24RprSPUUpSo=;
+	b=qlLuNb0/XnvQkLqsuB9MwBTLliz2WzWy1BNMs+7JsjCELO7FZ/8c9nJawkQkKCsc3GYR
+	 L0zeNPWK9fgkGt7MzcCcULqASMfrX2Pio2+TaH0Ox0Te1T1sdj+1yk/KlRm6bryCFp4CP
+	 /0pXLS0cxUcLJljgWvXslLmbfjNcn0kf7LSNWEC16iiBUDYmUuAOhL2rIMdBsjd3EU1RZ
+	 YSyl8Z9hgwpk5Pu+HEdSHt6AvVna41vpxH/YPtdJICuDEt96JiQf89Y9U6/S6Oe+yXSnQ
+	 UDyymaGDu6AHOp3IRc3UjXmeudrVjOU45GNoql7y0jexJ9WtjfnKFMRlr/FREjLR8dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WF9fvJae;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq7tyY2x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC607606A31D;
-	Tue,  8 Dec 2026 15:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC607606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33520606A31D;
+	Tue,  8 Dec 2026 15:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WF9fvJae
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F06TI3700643;
-	Tue, 8 Dec 2026 15:54:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=pGrqa4vmBHoumd9jwviFOOmZEcKVBM
-	Rsxg1/kF0mbiw=; b=WF9fvJaeZcyZvC4EaA22MnGZN6jhbijMMYJM57/UocjaQb
-	0aPCbcMXSxHboQtxAvJ3EhMcrSdQ++4CEeg3WFLTb/mpuYlHJ9wI+Ou1cB4ov0bH
-	FJQamlWwS1DBsb6uRKPfnFQds1OmT0weuU0TDVYAx98IIfhELRVtSJfsC56g3/Ip
-	DU8yVBDHcQU0ZLTNctqoVHQH7xIZ40WSl+mURGftsYPR7WZKt9HLyE6GAE5Miija
-	rGZP/nWEm2OZBMMr8kobWHR04ajSBhxEprePUyVHuYPqsto3LgrkIqBIv2qlJ0TH
-	gSLTwbRqhDvc7UOCFHvAKR+rPgikC1aDgSh4jT7w==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpv7e-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:54:11 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnRRs1512429;
-	Tue, 8 Dec 2026 15:54:10 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee281dkx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:54:10 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Fs8IH51970342
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 15:54:08 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 57FF52004B;
-	Tue,  8 Dec 2026 15:54:08 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8F93820040;
-	Tue,  8 Dec 2026 15:54:05 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 15:54:05 +0000 (GMT)
-Date: Tue, 8 Dec 2026 21:24:02 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 11/13] ext4: update extent status cache when zeroing
- extents
-Message-ID: <axgoGinO54eEUfeZ@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
- <27dc0f03-f986-4157-aa5f-c26b418255a7@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dq7tyY2x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7031F00A04;
+	Tue,  8 Dec 2026 15:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745595;
+	bh=R+ZpNmJxTvJU2lFc0BWfb6OkN6UQ6Zr24RprSPUUpSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dq7tyY2xwg3yN3VMcqFgNRpjQTa7Aacrwe6C24xRwvykHeRPUe/k7oFrPD/URi2hF
+	 1k9svvnM2AMTERQW6oUIv7o1C1AhManbWlo64RlEaiTYCcoY9gbn1CbcsPBxCmWxC0
+	 82Iz3Xr1gRDRiE/Yhp83h6+VUjJvAV0qxb8vJvklIZOvjWfws4F+muXgyp9fP7gtvw
+	 WEOT7jAn8oP7qOU6seicWRd/Nx2TcYLIF/dqGDzY8JskMO/Jfruj8CCxv/pvOEGLs+
+	 1asoO2jfzFts4Sm2kKvYVUkIDona9zk6VgRgdpv9TAark7ehW4bPLa01W+lHu92M/k
+	 rvxh+WQwmdZhw==
+Message-ID: <sashiko-outbox-256969@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] ext4: reject fast commits for non-extent inodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingxing Guo" <lingxing.guo@linux.dev>
+Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261208153129.2989381-1-lingxing.guo@linux.dev>
+References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+ <20261208153129.2989381-1-lingxing.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -95,144 +60,206 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <27dc0f03-f986-4157-aa5f-c26b418255a7@huaweicloud.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: _ScluzQSi8n9lapPcXARUc1J5RkESrt2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX+J3BknouSnfJ
- DQyF/yXzhoD6O6bq5oqYPvaRIZ8HxTDeYOc5+ejc6dpX5q+B4c9PWtiaLyRtkgY6T8NrjXosSTC
- qeUVioY4x3t5xJKXNBKQ4E0tr4q9Oz7RHH2BREJszq2q3SXFeP6UQMgQjIgxr2+mLwioxdA8y7c
- VF4W6eEXuDVctwph2teDfosfkLr8ox8GM4tKsKodBI0dqL2fNkADtkxXD7qX0mOqRiD+qcWbwi8
- PrEgN50sEvG4jNnKo8o+s9kTvPSrNqUV7iemk5Swhr+k0S0r98DpVI8vhIrHDTBJxmoxllUMFsf
- 3Eb+ZvA5aOzU/2GW9QLvB/OcIhcxGbbIAPm/+imy4I7kNiMhat+s/QG5WhHFuPQHcGWzWrsUndF
- 0SIXa7BvjB3jo13U/6L7cw2bLCO5pb/qBo5s97cRZNs/twlX3uKt/6nvNmBzxRkja7ewOIEHebp
- SQFjRnajh2q3OTqYm7A==
-X-Proofpoint-ORIG-GUID: d0OqKunvTEBWRzBrgVk0CqoZluE3hep3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX6Cxv6Ybtl6t3
- yazSwVOe/kGE6Joc4vS5kPb5IwuAKgPry6u2GYFG6xDhYkoVSwm8Ntk+W2DTnfuyV47yH87MlsF
- vAyE43R/D+VQN0z2y5Tp0g0XSySW+xE=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b182823 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=WU8JqQtmVHMXYk3qsmUA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080054
+Date: Tue, 08 Dec 2026 15:59:55 +0000
 
-On Thu, Dec 03, 2026 at 05:31:56PM +0800, Zhang Yi wrote:
-> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> > In case of zeroout fallback, make sure to mark the zeroed ranges as written
-> > in the extent status tree. Be careful of only doing so once we are sure the
-> > zeroout has succeeded and we have converted the extent to written.
-> > 
-> 
-> I don't think this is correct, because it violates the EXT4_EX_NOCACHE
-> rule. In the writeback context, we do not hold i_rwsem or
-> invalidate_lock, so we must not load or insert any extent cache outside
-> the range being mapped or converted. Otherwise, this would resurrect the
-> issue fixed by 402e38e6b71f. The comment in
-> ext4_convert_unwritten_extents() before calling ext4_map_blocks()
-> already explains this.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ext4: __ext4_fc_track_create() lacks non-extent check for
+  RENAME_WHITEOUT
+- [Medium] ext4: unconditional s_fc_lock contention on non-extent
+  tracking paths
+- [Low] ext4: unlocked inline/extent check race in
+  ext4_fc_is_non_extent_inode()
+--
 
-Yes makes sense, but we need to do something about the ranges we just
-converted as they might be cached as unwritten while the underlying
-extent is converted. How about we drop the extent we just converted from
-the es cache. This way it can be re cached later and should play well
-with other paths including collapse range etc.
+commit cde37f4df06bd52bb520c59795c6f8f4b536cf0a
+Author: Lingxing Guo <lingxing.guo@linux.dev>
 
-What do you think?
+ext4: reject fast commits for non-extent inodes
 
-> 
-> In the non-EXT4_EX_NOCACHE case, I think the range inserted by
-> ext4_split_convert_extents() should already cover the zeroed part. As I
-> understand it, there should be no need to insert it separately, right?
+This commit marks non-extent inodes without inline data as fast commit
+ineligible in the inode, range, and create tracking paths, adds the
+NON_EXTENT ineligibility reason, and extends the fast commit stats
+tracepoint and KUnit tests.
 
-Yes right.
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f8..c8f67e522e096 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
+>  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+>  }
+> =20
+> +/*
+> + * Fast commit replay requires extent-based block mappings, except for
+> + * inline-data inodes, which have dedicated replay handling.
+> + */
+> +static bool ext4_fc_is_non_extent_inode(struct inode *inode)
+> +{
+> +	return !ext4_has_inline_data(inode) &&
+> +		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +}
+> +
 
-Regards,
-ojaswin
-> 
-> Thanks,
-> Yi.
-> 
-> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> > ---
-> >  fs/ext4/extents.c | 26 +++++++++++++++++++++++++-
-> >  1 file changed, 25 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> > index 0f5d9f3c42a9..e8ebc518e58b 100644
-> > --- a/fs/ext4/extents.c
-> > +++ b/fs/ext4/extents.c
-> > @@ -3341,8 +3341,15 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  	ext4_lblk_t ee_block;
-> >  	uint64_t lblk, pblk, len;
-> >  	int is_unwrit;
-> > -	int err = 0;
-> > +	int err = 0, i, nr_zeroed = 0;
-> >  	loff_t map_end, ex_end;
-> > +	/*
-> > +	 * zeroed[] is used to record ranges successfully zeroed so only these
-> > +	 * can be added to the cache
-> > +	 */
-> > +	struct {
-> > +		uint64_t lblk, len, pblk;
-> > +	} zeroed[2];
-> >  
-> >  	depth = ext_depth(inode);
-> >  	ex = path[depth].p_ext;
-> > @@ -3397,6 +3404,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  			if (err)
-> >  				/* ZEROOUT failed, just return original error */
-> >  				return err;
-> > +
-> > +			zeroed[nr_zeroed].lblk = lblk;
-> > +			zeroed[nr_zeroed].len = len;
-> > +			zeroed[nr_zeroed++].pblk = pblk;
-> >  		}
-> >  
-> >  		/* zeroout right */
-> > @@ -3413,6 +3424,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  			if (err)
-> >  				/* ZEROOUT failed, just return original error */
-> >  				return err;
-> > +
-> > +			zeroed[nr_zeroed].lblk = lblk;
-> > +			zeroed[nr_zeroed].len = len;
-> > +			zeroed[nr_zeroed++].pblk = pblk;
-> >  		}
-> >  	} else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN) {
-> >  		/*
-> > @@ -3435,6 +3450,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  		if (err)
-> >  			/* ZEROOUT failed, just return original error */
-> >  			return err;
-> > +
-> > +		zeroed[nr_zeroed].lblk = lblk;
-> > +		zeroed[nr_zeroed].len = len;
-> > +		zeroed[nr_zeroed++].pblk = pblk;
-> >  	} else {
-> >  		/*
-> >  		 * We no longer perform unwritten to unwritten splits in IO paths.
-> > @@ -3450,6 +3469,11 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
-> >  
-> >  	ext4_ext_mark_initialized(ex);
-> >  
-> > +	for (i = 0; i < nr_zeroed; i++)
-> > +		ext4_es_insert_extent(inode, zeroed[i].lblk, zeroed[i].len,
-> > +				      zeroed[i].pblk, EXTENT_STATUS_WRITTEN,
-> > +				      false);
-> > +
-> >  	err = ext4_ext_dirty(handle, inode, path + depth);
-> >  	if (err)
-> >  		return err;
-> > 
-> 
+[Severity: Low]
+Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
+falsely classify an inline-data inode as non-extent?
+
+ext4_fc_track_inode() is reachable from ext4_dirty_inode() without holding
+i_rwsem or xattr_sem (for example via filemap_read() -> file_accessed() ->
+touch_atime()).  Meanwhile, ext4_create_inline_data() writes i_inline_off
+with a plain store and clears EXT4_INODE_EXTENTS before setting
+EXT4_INODE_INLINE_DATA:
+
+CPU0                                   CPU1
+ext4_create_inline_data()              filemap_read()
+  ei->i_inline_off =3D ...                 ...
+  ext4_clear_inode_flag(EXTENTS)         ext4_dirty_inode()
+                                           ext4_fc_track_inode()
+                                             ext4_fc_is_non_extent_inode()
+                                               <-- both flags clear
+  ext4_set_inode_flag(INLINE_DATA)
+
+When CPU1 hits that window (or sees EXT4_INODE_INLINE_DATA before
+i_inline_off on weakly ordered architectures), it spuriously marks the
+transaction ineligible with EXT4_FC_REASON_NON_EXTENT and forces a full
+commit.  The unlocked plain read of ei->i_inline_off in
+ext4_has_inline_data() also races with plain stores in inline.c under
+KCSAN.
+
+[ ... ]
+
+> @@ -556,6 +566,12 @@ void ext4_fc_track_create(handle_t *handle, struct d=
+entry *dentry)
+>  {
+>  	struct inode *inode =3D d_inode(dentry);
+> =20
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+>  	if (ext4_fc_eligible(inode->i_sb))
+>  		__ext4_fc_track_create(handle, inode, dentry);
+>  }
+
+[Severity: High]
+Can RENAME_WHITEOUT bypass this check by calling __ext4_fc_track_create()
+directly?
+
+ext4_rename() allocates the whiteout as S_IFCHR in
+ext4_whiteout_for_rename(), so __ext4_new_inode() never sets
+EXT4_INODE_EXTENTS on it even on extents-enabled filesystems.  Although
+ext4_mark_inode_dirty() marks the running transaction T ineligible, a
+concurrent fsync() falling back to a full commit calls
+jbd2_fc_end_commit_fallback() -> ext4_fc_cleanup(journal, 0, T), which
+clears EXT4_MF_FC_INELIGIBLE before T commits because ext4_fc_cleanup()
+does not check full:
+
+CPU0                                   CPU1
+ext4_rename(RENAME_WHITEOUT)
+  ext4_whiteout_for_rename()
+  ext4_mark_inode_dirty(whiteout)
+    ext4_fc_mark_ineligible(T)
+                                       ext4_fc_commit(T)
+                                         jbd2_fc_end_commit_fallback()
+                                           ext4_fc_cleanup(..., 0, T)
+                                             clear EXT4_MF_FC_INELIGIBLE
+  __ext4_fc_track_create(whiteout)
+    <-- enqueues non-extent whiteout
+
+The whiteout is queued on FC_Q_STAGING, spliced to FC_Q_MAIN when T
+commits, and written into the next fast commit log.  After a crash,
+ext4_fc_set_bitmaps_and_counters() scans the non-extent whiteout up to
+EXT_MAX_BLOCKS via ext4_ind_map_blocks(), which fails journal recovery
+with -EIO on filesystems with block size <=3D 4 KiB.
+
+Moving the ext4_fc_is_non_extent_inode() guard into
+__ext4_fc_track_create() (and only clearing EXT4_MF_FC_INELIGIBLE in
+ext4_fc_cleanup() when full is true) closes this gap.
+
+> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct i=
+node *inode)
+>  {
+>  	int ret;
+> =20
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (S_ISDIR(inode->i_mode)) {
+> +		if (ext4_fc_is_non_extent_inode(inode))
+> +			ext4_fc_mark_ineligible(inode->i_sb,
+> +						EXT4_FC_REASON_NON_EXTENT,
+> +						handle);
+>  		return;
+> +	}
+> =20
+>  	if (ext4_should_journal_data(inode)) {
+>  		ext4_fc_mark_ineligible(inode->i_sb,
+> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
+> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+>  	}
+> =20
+> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct i=
+node *inode, ext4_lblk_t star
+>  	struct __track_range_args args;
+>  	int ret;
+> =20
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+> +	}
+> =20
+> -	if (!ext4_fc_eligible(inode->i_sb))
+> +	if (S_ISDIR(inode->i_mode))
+>  		return;
+> =20
+>  	if (ext4_has_inline_data(inode)) {
+> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct ino=
+de *inode, ext4_lblk_t star
+>  		return;
+>  	}
+> =20
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+
+[Severity: Medium]
+Does calling ext4_fc_mark_ineligible() unconditionally before
+ext4_fc_eligible() introduce global sbi->s_fc_lock contention on
+fast_commit mounts?
+
+On filesystems mounted with fast_commit that touch non-extent inodes (such
+as -O ^extent,fast_commit mounts or special inodes like FIFOs, sockets,
+and device nodes) or inline-data regular files in ext4_fc_track_range(),
+every call to ext4_fc_track_create(), ext4_fc_track_inode(), and
+ext4_fc_track_range() now enters ext4_fc_mark_ineligible().  For example,
+__ext4_mark_inode_dirty() calls ext4_fc_track_inode() twice per dirty
+inode via ext4_reserve_inode_write() and ext4_mark_iloc_dirty(), and
+ext4_map_blocks() calls both ext4_fc_track_inode() and
+ext4_fc_track_range().
+
+Inside ext4_fc_mark_ineligible(), every invocation acquires the
+per-superblock sleeping mutex sbi->s_fc_lock and executes an atomic
+set_bit() on sbi->s_mount_flags even when EXT4_MF_FC_INELIGIBLE is already
+set for the active transaction's t_tid.  This serializes concurrent
+metadata and allocation updates across CPUs on s_fc_lock and bounces the
+cacheline that s_mount_flags shares with read-mostly fields in struct
+ext4_sb_info.
+
+Skipping the lock in ext4_fc_mark_ineligible() when EXT4_MF_FC_INELIGIBLE
+is already set and sbi->s_fc_ineligible_tid already covers tid would avoid
+repeated contention within the same transaction.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153129.2989=
+381-1-lingxing.guo@linux.dev?part=3D1
