@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718129;
-	b=I6KK/L3b8/vUEiCRXmzc6+2yH/wGr4sM6lHvVCbatRWZuWCheBlKky7yPfSSZ/jSOtDo
-	 +nxqcYuXpXYhlaFaBl6KDc5KS8AIqdgJ115bKfDNVPYkgXiRu/mEIZFjLP2TU4wmyEBDa
-	 9SY2MEBRXXOuHHnT/7vv4WyktYw/K+aWQGvMynGFpiUZp7C8hXeFQEYy9xhKkLuc67ll1
-	 990xnhPna+3wDnUl2TnK/cYomMMBW644ITXpTYaN8rQqUOXUpu/useArjXCkbMNsHlGd0
-	 TISL0iAYSdPCUUtMu7tqE0Kj4Zx5Bs0bECcYrJ/QiSZhSusSM3fVhy73909PspvWyxg==
+	t=1796718314;
+	b=BNWHW2bqrgcdInNligMZ515r3wqDbFVq4Qikxu6lz9GCvJxrd2po+oHaJnysBcv0zLRy
+	 YJQUXpoNUfwi7FC2ddV1t2LZ9l/fKJ6Op/Ra9f22tauQLxiD01NYkNF/A3UPhy8KvJqSe
+	 3DH5NaortLOdvH3VL5W61ebEitqcpaXWhqJsd1ZWb+HtPLgV+4j4muBH0VFgp5jDwi24M
+	 aLMbsEkzCYxEfLyoYstj2QvY9oQSAoqWLQdp76ptM+a/ypogUPgjQWhP4R7MchZv1s4oy
+	 ZL4mwE+k9vgx7lwv84EaoApQG//ySoT7Wa4CI/6cV/aZ0RYAjEUNlqkMEsGA170jprg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718129;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f9tyfyBaEbPUODl9FJytWOJVyM8PSjqENTJe4xyw5x8=;
-	b=rSiDgQfo/lE5Qzq2JOhvaH/pf9bnIjQJ/AzCItRvagE4OBVMZAXMT42u/NDq9b8e6wWn
-	 bivx7PlzUwEDl8WZDddOqxully1Kc0Ua8gAsyECNjEl1XET46z0XTKg+EHj/S7civHd8p
-	 ItLwEuP6WzoGrKwGUSHvtGxTGoV6ZM2Frn58diapMsu7EDopmGzQyjt6HBiwKK6SjO4HY
-	 y+e6JLnbXN5lfBaoRglMlCi/2d6LVlWm281rSBYE4uNt86JUSMOEnuDtbzSEEhpvgJXq9
-	 ziTyDojR+pBh0cOZ7ucAe/Idh5KFGMQ2YZ+dwa1f5zDvEViL9PUMoWPitvpHnl1wv6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718314;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jCFIS6pQd4lJWxHPFUc2XRnitM6sVsN0P/fzmQTDAEA=;
+	b=G+z0gvou5jtT4RY5kC0RwEsx8EvxE2iK91+w/s371fiyVZcKxguv1+5P7Lu2mi0Pp/dS
+	 u7W2du+QWSZ6vH3TrvSWOmAm2TQIhJ2zEUYoEcX1RGUgj9VFSdksTveI4fN0IuSH5FzOH
+	 JsOpKrxiaeP72uYwFQazTSJG3uU6+fq5i2RrYih8DlljdplCasIcI8gsU8KZp9dCT8QjP
+	 iOIIlvjcvQ+GZSCU7aq57ACN6vvjLac/hNQqQMIbvz/qwLWSDsMV67U/3Zkq4w+cSt+FV
+	 VGO/qHsAAK4lI5uVfrO7rQsJdgV8wx6z5GypnFOefc5mydmsF+A6AvJdJHlP6KDnoLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JSyL81/E";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFE5606A31D;
-	Tue,  8 Dec 2026 08:22:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSyL81/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8422D1F0092B;
-	Tue,  8 Dec 2026 08:22:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718128;
-	bh=f9tyfyBaEbPUODl9FJytWOJVyM8PSjqENTJe4xyw5x8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JSyL81/EYz1dagJLQ2MqRiPudeWCCn/87/hClNbogbB+zY5T19GZi3RpINxpuPkKw
-	 hlrKJEd0TIey6r7ETTpmVJS5+rv/89NBMGP/LfgHeClvLP/fQigTjJgqnJ4NQHGj0s
-	 riJ9SnxVHSaeXrH8z9GZkm6R23zL8U93/PxDzpooYQjDlsT+3AQCHKJlMnb3v/4c2I
-	 2sxxbm9E/wOJPjHIUXtRffdaGXVhc6LxKD+e5Mmwo6sME6ATl2hNW6ON/jvxKQAZoe
-	 RfZIXoJcbZY6iYgcYUZ9cG3ECNATvd7fgQO2ok7zs8hYHxYzff3AGNTo66/KEHPrY3
-	 VwZZHk3ytE6sQ==
-Message-ID: <sashiko-outbox-255971@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: reject fast commits for non-extent inodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingxing Guo" <lingxing.guo@linux.dev>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261208075528.2310678-1-lingxing.guo@linux.dev>
-References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
- <20261208075528.2310678-1-lingxing.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C8C606A32D;
+	Tue,  8 Dec 2026 08:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jkBpd5v5kz1yQT;
+	Tue,  8 Dec 2026 16:24:41 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 8B7824056D;
+	Tue,  8 Dec 2026 16:25:08 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXdvhdrkscHAQ--.45536S3;
+	Tue, 08 Dec 2026 16:25:08 +0800 (CST)
+Message-ID: <254b1a8f-dc3b-4aa7-9f64-4c53611842f1@huaweicloud.com>
+Date: Tue, 8 Dec 2026 16:25:00 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,166 +51,157 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 08:22:08 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 05/13] ext4: add support to track convert pending
+ ranges in ext4_map_blocks()
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-5-4106968e4d15@linux.ibm.com>
+ <3e5119b7-38d0-4ed7-a3d6-64fd8fccc468@huaweicloud.com>
+ <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <axe4RN8zVHrPnuYs@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgDnzpXdvhdrkscHAQ--.45536S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxJw45tw1DZr4rtry7Jr4UXFb_yoWrCr47pF
+	WvyF1ruF4jqry3urWIvF1jqr1Fqa4fKr4Duw4xW3y5Cr9Iyr1ftF1rKF1rCFy7tr48Aw4Y
+	qF15W34fCw4rG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ext4: S_ISDIR bypasses non-extent FC check after inline dir
-  conversion
-- [Medium] ext4: ext4_fc_track_create() breaks fast_commit KUnit test
-  for subdir
-- [Medium] ext4: unconditional ext4_fc_mark_ineligible() locking on
-  non-extent tracking
---
+On 12/8/2026 3:56 PM, Ojaswin Mujoo wrote:
+> On Wed, Dec 02, 2026 at 07:03:03PM +0800, Zhang Yi wrote:
+>> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+>>> Introduce a new get block flag to indicate that the caller is about to
+>>> issue IO over unwritten ranges and hence wants them to be marked as
+>>> convert pending. This allows upcoming changes to query such ranges before
+>>> trying to zero them out in endio.
+>>>
+>>> We need to be careful to always add the CONVERT_PENDING extent status entry
+>>> under i_data_sem because the upcoming changes will use that sem to
+>>> serialize with the endio zeroout path.
+>>>
+>>> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+>>> ---
+>>>  fs/ext4/ext4.h              |  9 ++++++++-
+>>>  fs/ext4/inode.c             | 23 +++++++++++++++++++++--
+>>>  include/trace/events/ext4.h |  1 +
+>>>  3 files changed, 30 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+>>> index 646c017dda1c..8cce99d68978 100644
+>>> --- a/fs/ext4/ext4.h
+>>> +++ b/fs/ext4/ext4.h
+>>> @@ -748,6 +748,12 @@ struct ext4_new_flex_group_data {
+>>>   */
+>>>  #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
+>>>  
+>>> +/*
+>>> + * This range will get converted from unwritten to written soon due to endio
+>>> + * conversion.
+>>> + */
+>>> +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
+>>> +
+>>>  /*
+>>>   * The bit position of these flags must not overlap with any of the
+>>>   * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
+>>> @@ -766,7 +772,8 @@ struct ext4_new_flex_group_data {
+>>>   */
+>>>  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
+>>>  				 EXT4_EX_NOFAIL |\
+>>> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
+>>> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
+>>> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
+>>>  
+>>>  /*
+>>>   * Flags used by ext4_free_blocks
+>>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>>> index f7fc5fb7e819..3e4c0e1396ab 100644
+>>> --- a/fs/ext4/inode.c
+>>> +++ b/fs/ext4/inode.c
+>>> @@ -750,6 +750,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+>>>  
+>>>  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
+>>>  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
+>>> +	if (status == EXTENT_STATUS_UNWRITTEN &&
+>>> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
+>>> +		status = EXTENT_STATUS_CONVERT_PENDING;
+>>>  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
+>>>  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
+>>>  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
+>>> @@ -911,8 +914,17 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>>>  	}
+>>>  
+>>>  	/* If it is only a block(s) look up */
+>>> -	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0)
+>>> +	if ((flags & EXT4_GET_BLOCKS_CREATE) == 0) {
+>>> +		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+>>> +		    flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+>>> +		    !ext4_map_mark_convert_pending(inode, map)) {
+>>> +			map->m_flags = 0;
+>>> +			map->m_len = orig_mlen;
+>>> +			goto create_retry;
+>>> +		}
+>>> +
+>>>  		return retval;
+>>> +	}
+>>>  
+>>>  	/*
+>>>  	 * Returns if the blocks have already allocated
+>>> @@ -934,8 +946,15 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+>>>  		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
+>>>  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+>>>  			ret = check_block_validity(inode, map);
+>>> -			if (!ret)
+>>> +			if (!ret) {
+>>> +				if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING &&
+>>> +				    !ext4_map_mark_convert_pending(inode, map)) {
+>>> +					map->m_flags = 0;
+>>> +					map->m_len = orig_mlen;
+>>> +					goto create_retry;
+>>> +				}
+>>>  				map->m_flags |= EXT4_MAP_MAPPED;
+>>> +			}
+>>>  			goto out;
+>>>  		}
+>>>  	} else if (retval == 0) {
+>>
+>> Hi Ojaswin,
+>>
+>> Regarding the change in ext4_map_blocks(), maybe we can clean it up a
+>> bit further. The current logic feels a little convoluted. For example,
+>> something like the following, it would also let us drop the
+>> ext4_map_mark_convert_pending() helper added in patch 4. What do you
+>> think?
+> 
+> Hey Zhang,
+> 
+> Sure this consolidates the marking of convert pending to a single site.
+> If you don't mind, I can pick this patch up with your co-developed-by in
+> the next revision. Will that be okay?
+> 
 
-commit 09fe5bd25e5ae070c0695a2b10aca64fd03de0fd
-Author: Lingxing Guo <lingxing.guo@linux.dev>
+Of course, please feel free to use these codes.
 
-ext4: reject fast commits for non-extent inodes
+Best Regards,
+Yi.
 
-This commit rejects non-extent, non-inline-data inodes during fast-commit
-create, inode, and range tracking before checking global fast-commit
-eligibility, and updates ext4_fc_stats to print all ineligibility reasons.
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..bfed18f6bc1f4 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
 
-[ ... ]
-
-> @@ -556,6 +567,12 @@ void ext4_fc_track_create(handle_t *handle, struct d=
-entry *dentry)
->  {
->  	struct inode *inode =3D d_inode(dentry);
-> =20
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
->  	if (ext4_fc_eligible(inode->i_sb))
->  		__ext4_fc_track_create(handle, inode, dentry);
->  }
-
-[Severity: Medium]
-Does this check cause a regression in the test_fc_replay_inode_and_dentries=
-()
-KUnit test?
-
-In fs/ext4/fast_commit-test.c, init_mock_inode_slot() only sets
-EXT4_INODE_EXTENTS for S_ISREG mock inodes, leaving S_IFDIR inodes such as
-TEST_SUBDIR_INO with neither EXT4_INODE_EXTENTS nor inline data.  When
-test_fc_replay_inode_and_dentries() calls ext4_fc_track_create() on d_subdi=
-r,
-this marks the mock superblock ineligible and drops both the subdir create
-record and the following ext4_fc_track_unlink() for file1.
-
-Only 5 fast-commit tags are written instead of 8, failing the test assertio=
-ns
-and leaking a buffer_head on the failed unlink check.  Setting
-EXT4_INODE_EXTENTS for S_ISDIR mock inodes in init_mock_inode_slot() would
-fix the test.
-
-[ ... ]
-
-> @@ -585,6 +602,12 @@ void ext4_fc_track_inode(handle_t *handle, struct in=
-ode *inode)
->  		return;
->  	}
-> =20
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
->  	if (!ext4_fc_eligible(inode->i_sb))
->  		return;
-
-[Severity: Medium]
-Can calling ext4_fc_mark_ineligible() before ext4_fc_eligible() introduce
-lock contention and cacheline bouncing on hot non-extent paths?
-
-On fast_commit mounts, ext4_fc_track_inode(), ext4_fc_track_create(), and
-ext4_fc_track_range() now enter ext4_fc_mark_ineligible() on every tracked
-update to a non-extent inode (such as files on ^extent mounts or named pipe=
-s,
-sockets, and device nodes on extent mounts), as well as inline-data inodes =
-in
-ext4_fc_track_range().  For example, __ext4_mark_inode_dirty() calls
-ext4_fc_track_inode() twice per dirty inode via ext4_reserve_inode_write()
-and ext4_mark_iloc_dirty().
-
-Every call acquires the global sbi->s_fc_lock mutex and unconditionally runs
-set_bit() on sbi->s_mount_flags even when EXT4_MF_FC_INELIGIBLE is already
-set and s_fc_ineligible_tid already covers the handle's tid.  Because
-s_mount_flags shares its cacheline in struct ext4_sb_info with read-mostly
-fields such as s_mount_state, s_inode_size, and s_first_ino, repeated updat=
-es
-in an already-ineligible transaction serialize on s_fc_lock and bounce that
-cacheline across CPUs.
-
-Skipping s_fc_lock when EXT4_MF_FC_INELIGIBLE is already set and
-s_fc_ineligible_tid covers the active handle's tid (and avoiding set_bit()
-when the flag is already set) would preserve transaction-boundary tracking
-without the repeated locking.
-
-[ ... ]
-
-> @@ -645,15 +668,21 @@ void ext4_fc_track_range(handle_t *handle, struct i=
-node *inode, ext4_lblk_t star
->  	if (S_ISDIR(inode->i_mode))
->  		return;
-> =20
-> -	if (!ext4_fc_eligible(inode->i_sb))
-> -		return;
-> -
->  	if (ext4_has_inline_data(inode)) {
->  		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
->  					handle);
->  		return;
->  	}
-> =20
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
-> +	if (!ext4_fc_eligible(inode->i_sb))
-> +		return;
-
-[Severity: High]
-Can an inline-data directory converted to indirect blocks bypass these
-non-extent checks because both ext4_fc_track_range() and
-ext4_fc_track_inode() return early for S_ISDIR?
-
-On a filesystem formatted with -O ^extent,inline_data,fast_commit, a newly
-created inline-data directory passes ext4_fc_track_create() because
-ext4_fc_is_non_extent_inode() exempts inline data.  When adding entries in
-the same transaction overflows the inline space,
-ext4_destroy_inline_data_nolock() clears EXT4_INODE_INLINE_DATA without
-setting EXT4_INODE_EXTENTS and allocates an indirect block via
-ext4_map_blocks(), but the S_ISDIR early returns in ext4_fc_track_inode()
-and ext4_fc_track_range() skip the non-extent check so the transaction stays
-fast-commit eligible.
-
-A subsequent fsync() on another eligible inode then writes the converted
-directory's raw inode and EXT4_FC_TAG_CREAT record to the fast-commit log.
-During crash recovery, ext4_fc_replay_create() allocates an indirect block
-in EXT4_I(inode)->i_data[0], and ext4_fc_set_bitmaps_and_counters() calls
-ext4_find_extent() on that directory inode.
-
-ext4_find_extent() treats i_data[0] as struct ext4_extent_header with
-eh_entries equal to pblk >> 16, so for sufficiently large block numbers
-ext4_cache_extents() reads out of bounds past i_data and struct
-ext4_inode_info during mount recovery (or fails recovery if a second
-directory block sets eh_depth).  Checking ext4_fc_is_non_extent_inode()
-before the S_ISDIR early return in ext4_fc_track_inode() and
-ext4_fc_track_range() would close this bypass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208075528.2310=
-678-1-lingxing.guo@linux.dev?part=3D1
