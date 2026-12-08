@@ -1,50 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716318;
-	b=YYPCwQAHSFyk9TyR9r/Fzg5peTZ27bi1Hov5XJeqx6drbIBRaaKQ2bWJzeK94BKs8zhf
-	 KPRQT2E43RKrcacur+I+0voS/bvpZvuMpj2cYsuM1seGd+84He2xGH05XG2FYqDBJwN4P
-	 rl1Ol/zhqjyXKbTana3UiDgftfgv1Srd6bPK7kxqJPD4sg8ajldyW8sRMznD+meI8QR+a
-	 M+G4v4pygWXASqPHkUVLOGAjink6WgGZD0rut7qi7ytCp+AYg/gMgilCKf7f67CWCWL7t
-	 aKh4RxauYlCnOm9uCsCvk+SiVOWLsbo6EYEiGoFyZDS+IgUYBO/Bj6MfIm/7tDyBuoA==
+	t=1796716580;
+	b=i3yWl8hl9SN+iC4056BNCe8hEwana2KzSnl2ZRDS7eyO8/ty42sj3PyUQRYH1+ep6dq/
+	 VxCaWUWNf+kQPooqSwe0pjZKmHmSpBo/7H/PvWAKgY0NsoJETcmzb7y7+tBZRa4Th+iFW
+	 8vW+fXHazafthSxZDlAaYgyy4IjGxiT9FWS7ETJt7jG4rQT/PgK0GMg9o9fjAKhYWelov
+	 fIB4updMLSYPm+4IX4AArnyBgIZGWAFDbAv35dm3+5xTp7mzVxP8aDGd6VlQ7kFx/Bdv1
+	 OpSznvvb+KkJN1HSjzctrcNldcgFulCama4MRwLnXyAhMC6QpDiiBZGkntkhWflJBMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716318;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=o3pU7pQ2FLarV6d5WU299fKW7TNaD/zYv3Gsrf/Xp20=;
-	b=oNyF0UiB8/ct6ADauX05cwXdGlAHFR0aNP6OMb0ex2UwzaBI7eEAiPwpYzm9nH4O6SZZ
-	 NUdeIWZh37TkawTjK6znp2xu6gpn8T43oyBFcV1G6Fu0NhNJHh5yNkqEErPgD5VOH1Tq3
-	 OBDgt3hYJ2kVxTNqWU3AyBV6Yzp9u6Ny7p1S77xewX/cdWJxHYX2diwJl7uURW4DqUijc
-	 W/4+jw1bgD06Wp0bHiTtdBq9KaA47HYGefJWKo5BLAchSDC1DLAcbOxsQ1LhqxEsg/Vga
-	 1vG07X6VwSTGR9awfALFLIPkQH4qi3UcxQJnSlOntfByI1KiUD9X+aLPYPNWRLalzkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716580;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dtOmJrppSQuJ0xLdqTVkpDXarUp4eo6WvD/eaz4f9OM=;
+	b=aQmHQlp+SZnsBMRC0k0X0oTEeVn9rVjAtYwpqFOvosK+lLfGa5YbzjQQrexuO2IiArNg
+	 rU9njvro5cYTn0RWHrzlAxpmMgsPOwi2KttVZB/y/olzWUZplHZ7OM7HvNNeUxxh3gYmu
+	 9ry4mv6k/ehXX89CamIoiIJBvd9417lD77FDGHZl4T36N1oEZHrRa9tqAAgKQKONKu7TZ
+	 NhyuAChm68KIKA0d+teCt0OIJQ585ZM8E57iUEuSs8LLKt2uyjsOQNg26NI0MO7xxDGuo
+	 FDyD7IAWXqf5FJVp557JEY+AMVz2wrLxQ77ddb/Znp7n6v9ZNrsAkuZOK/mrmEmjzMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kkslc+J8;
+	arc=none smtp.remote-ip=91.218.175.99
+Received: from mta0.migadu.com (out-99.mta0.migadu.com [91.218.175.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B3C606A32F
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B3C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id DA28768CFE; Tue,  8 Dec 2026 08:51:53 +0100 (CET)
-Date: Tue, 8 Dec 2026 08:51:53 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn <aalbersh@kernel.org>,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
-	tytso@mit.edu
-Subject: Re: [PATCH v21 22/23] xfs: introduce health state for corrupted
- fsverity metadata
-Message-ID: <20261208075153.GI29399@lst.de>
-References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-23-aalbersh@kernel.org> <sashiko-outbox-255415@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717F1606A330
+	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717F1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kkslc+J8
+X-Envelope-To: linux-ext4@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=K5hJw/sNTzPdSOcRgZuGvGWMLvwJd2YYQYOH7cRd0b8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796716577; v=1; x=1797321377;
+ b=kkslc+J81sXv5ZqVf40tFmn44suuh3keJN5W7RiJ01WnxikDz9fVhq9epOY2a9dBWd36XBXI
+ AzehsB8hB315PBS5svAJE0YsEc8pewDykkD2qm1AIKAjpQJvRI8Afufvr2hbGMbY0Ke8rC8rCCa
+ LEgu1PU8Xaed6/yZMJGOHczc=
+X-Envelope-To: linux-ext4@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ad762bc0b4dd24a9;
+	Tue, 08 Dec 2026 07:56:17 +0000
+X-Mizu-Trace-ID: ad762bc0b4dd24a9
+X-Migadu-Flow: FLOW_OUT
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: tytso@mit.edu
+Cc: jack@suse.cz,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	harshadshirwadkar@gmail.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ext4: reject fast commits for non-extent inodes
+Date: Tue,  8 Dec 2026 07:55:28 +0000
+Message-Id: <20261208075528.2310678-1-lingxing.guo@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,83 +79,198 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-255415@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:50:36PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] xfs: XFS_SICK_INO_FSVERITY is never cleared by online scrub
->   or repair
-> - [Medium] xfs: xfs_fsverity_get_descriptor() races with online verity
->   repair
-> - [Medium] xfs: XFS_B_TO_FSB() ceiling check in
->   xfs_fsverity_get_descriptor() overflows
-> - [Low] xfs: undersized verity descriptor skips XFS_SICK_INO_FSVERITY
->   reporting
-> --
-> 
-> commit 7de81c5ec6f38c746b84d4e1dcb1fbaa23307381
-> Author: Andrey Albershteyn <aalbersh@kernel.org>
-> 
-> xfs: introduce health state for corrupted fsverity metadata
-> 
-> This commit adds XFS_SICK_INO_FSVERITY and XFS_BS_SICK_FSVERITY health
-> flags, maps them for bulkstat reporting, and marks inodes sick when
-> xfs_fsverity_get_descriptor() encounters corrupted descriptor metadata.
-> 
-> > diff --git a/fs/xfs/libxfs/xfs_health.h b/fs/xfs/libxfs/xfs_health.h
-> > index 1d45cf5789e86..932b447190da7 100644
-> > --- a/fs/xfs/libxfs/xfs_health.h
-> > +++ b/fs/xfs/libxfs/xfs_health.h
-> > @@ -104,6 +104,7 @@ struct xfs_rtgroup;
-> >  /* Don't propagate sick status to ag health summary during inactivation */
-> >  #define XFS_SICK_INO_FORGET	(1 << 12)
-> >  #define XFS_SICK_INO_DIRTREE	(1 << 13)  /* directory tree structure */
-> > +#define XFS_SICK_INO_FSVERITY	(1 << 14)  /* fsverity metadata */
-> 
-> [Severity: Medium]
-> Does online scrub or repair ever clear XFS_SICK_INO_FSVERITY?
-> 
-> Online repair fixes broken fsverity metadata under XFS_SCRUB_TYPE_INODE,
-> where xchk_prepare_iscrub() -> xchk_inode_setup_verity() sets
-> XFS_SICK_INO_FSVERITY via xfs_fsverity_get_descriptor() and
-> xrep_inode_zap_verity() removes the broken verity state.
-> 
-> On the clean post-repair re-scrub, xchk_update_health() only clears
-> XFS_SICK_INO_CORE and XFS_SICK_INO_FORGET because type_to_health_flag[]
-> has no entry for XFS_SICK_INO_FSVERITY and nothing calls
-> xchk_mark_healthy_if_clean() for it.
-> 
-> The repaired inode then stays marked sick until unmount, preventing normal
-> reclaim in xfs_reclaim_igrab().  When it is later inactivated,
-> xfs_inactive_health() sees XFS_SICK_INO_FSVERITY without
-> XFS_SICK_INO_FORGET and falsely marks the AG sick with XFS_SICK_AG_INODES.
+Fast commit replay expects file block mappings to use extents. Applying
+ADD_RANGE or INODE records to an inode whose i_block field contains
+indirect pointers or a fast symlink is not safe.
 
-Yes, looks like this needs clearing.
+Fast commit tracking must reject unsupported inode formats before
+checking the global fast commit eligibility state. Otherwise, a
+non-extent update in a newer transaction can be skipped while an older
+ineligible transaction is being committed. When the older transaction
+is cleaned up, the ineligible flag may be cleared without advancing
+s_fc_ineligible_tid to cover the newer update.
 
-> [Severity: Medium]
-> Could XFS_FSB_TO_B() overflow signed int64_t here on a 64-bit kernel?
-> 
-> The -EFBIG check right above this uses ceiling XFS_B_TO_FSB(mp,
-> inode->i_sb->s_maxbytes).  When s_maxbytes is LLONG_MAX, XFS_B_TO_FSB()
-> rounds up to 1ULL << (63 - sb_blocklog), so a crafted on-disk extent
-> ending at that block passes the check.
-> 
-> XFS_FSB_TO_B() then shifts into the sign bit of xfs_fsize_t (signed
-> left-shift undefined behavior), setting last_block_offset to
-> 0x8000000000000000 and desc_size_pos to 0x7ffffffffffffffc, which later
-> overflows signed loff_t to LLONG_MIN in xfs_iomap_end_fsb() and
-> fsverity_pagecache_read().  Using floor XFS_B_TO_FSBT() in the -EFBIG
-> check rejects such extents.
+Check inode and range updates before the eligibility test, and also
+reject unsupported non-extent inodes during creation. The creation
+check covers newly created regular files and directories that have no
+later range or inode update. Preserve the existing handling of
+inline-data inodes, which have dedicated replay support. Other
+non-extent inode formats conservatively force a full JBD2 commit.
 
-Yes, looks like another case for XFS_B_TO_FSBT.
+Make ext4_fc_stats print all fast-commit ineligibility reasons,
+including MIGRATE, VERITY, MOVE_EXT, and the new NON_EXTENT reason.
 
-> [Severity: Low]
-> Should desc_size also be checked against sizeof(struct
-> fsverity_descriptor) before returning on a buf_size == 0 probe?
+On an ext4 filesystem created with -O ^extent,^64bit,fast_commit,
+a write followed by a successful fsync() and a forced QEMU power loss
+caused journal recovery to fail on the original kernel. With this
+change, the filesystem recovered the 8292-byte file in 3/3 trials.
+Metadata-only non-extent updates, indirect directories, extent-based
+files, no-fast-commit, and nodelalloc controls also recovered
+successfully. Fast-symlink creation recovered successfully as well;
+that test exercised the existing journal-data fallback.
 
-Sounds reasonable.
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
+---
+Changes since v1:
+- Check non-extent inode formats before the global eligibility test so
+  s_fc_ineligible_tid is updated for newer transactions.
+- Use a common helper for inode, range, and create tracking while
+  preserving the existing inline-data handling.
+- Extend the fast-commit reason trace output to cover all reason values.
+
+Testing:
+- Baseline: indirect-file write + fsync + forced QEMU power loss failed
+  journal recovery in 1/1 trial.
+- V2: the same workload recovered the 8292-byte file in 3/3 trials.
+- Metadata-only non-extent updates, indirect directories, extent files,
+  fast symlinks, no-fast-commit, and nodelalloc controls recovered
+  successfully.
+
+ fs/ext4/fast_commit.c       | 36 +++++++++++++++++++++++++++++++++---
+ fs/ext4/fast_commit.h       |  1 +
+ include/trace/events/ext4.h | 11 +++++++++--
+ 3 files changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f..bfed18f6bc1f 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -235,6 +235,17 @@ static bool ext4_fc_eligible(struct super_block *sb)
+ 		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+ }
+ 
++/*
++ * Fast commit replay only supports block mappings represented by extents.
++ * Inline data has its own fast-commit representation and is deliberately
++ * kept eligible here.
++ */
++static bool ext4_fc_is_non_extent_inode(struct inode *inode)
++{
++	return !ext4_has_inline_data(inode) &&
++		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
++}
++
+ /*
+  * Wait for an inode fast-commit state bit to clear while dropping the
+  * fast-commit lock around schedule().
+@@ -556,6 +567,12 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 
++	if (ext4_fc_is_non_extent_inode(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
+ 	if (ext4_fc_eligible(inode->i_sb))
+ 		__ext4_fc_track_create(handle, inode, dentry);
+ }
+@@ -585,6 +602,12 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+ 		return;
+ 	}
+ 
++	if (ext4_fc_is_non_extent_inode(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
+ 	if (!ext4_fc_eligible(inode->i_sb))
+ 		return;
+ 
+@@ -645,15 +668,21 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 	if (S_ISDIR(inode->i_mode))
+ 		return;
+ 
+-	if (!ext4_fc_eligible(inode->i_sb))
+-		return;
+-
+ 	if (ext4_has_inline_data(inode)) {
+ 		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
+ 					handle);
+ 		return;
+ 	}
+ 
++	if (ext4_fc_is_non_extent_inode(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
++	if (!ext4_fc_eligible(inode->i_sb))
++		return;
++
+ 	args.start = start;
+ 	args.end = end;
+ 
+@@ -2726,6 +2755,7 @@ static const char * const fc_ineligible_reasons[] = {
+ 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+ 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+ 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
++	[EXT4_FC_REASON_NON_EXTENT] = "Inode doesn't use extents",
+ };
+ 
+ int ext4_fc_info_show(struct seq_file *seq, void *v)
+diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+index 2f77a37fb101..2e13c17a4a59 100644
+--- a/fs/ext4/fast_commit.h
++++ b/fs/ext4/fast_commit.h
+@@ -100,6 +100,7 @@ enum {
+ 	EXT4_FC_REASON_MIGRATE,
+ 	EXT4_FC_REASON_VERITY,
+ 	EXT4_FC_REASON_MOVE_EXT,
++	EXT4_FC_REASON_NON_EXTENT,
+ 	EXT4_FC_REASON_MAX
+ };
+ 
+diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+index 92048da9dae4..ded6be57e5c9 100644
+--- a/include/trace/events/ext4.h
++++ b/include/trace/events/ext4.h
+@@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
++TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+ 
+ #undef EM
+@@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+ 		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+ 		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+ 		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+-		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
++		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
++		{ EXT4_FC_REASON_NON_EXTENT,		"NON_EXTENT"})
+ 
+ TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+ TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
+@@ -2911,7 +2913,8 @@ TRACE_EVENT(ext4_fc_stats,
+ 	),
+ 
+ 	TP_printk("dev %d,%d fc ineligible reasons:\n"
+-		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u"
++		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
++		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
+ 		  "num_commits:%lu, ineligible: %lu, numblks: %lu",
+ 		  MAJOR(__entry->dev), MINOR(__entry->dev),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_XATTR),
+@@ -2924,6 +2927,10 @@ TRACE_EVENT(ext4_fc_stats,
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_FALLOC_RANGE),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_INODE_JOURNAL_DATA),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_ENCRYPTED_FILENAME),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MIGRATE),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_VERITY),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MOVE_EXT),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_NON_EXTENT),
+ 		  __entry->fc_commits, __entry->fc_ineligible_commits,
+ 		  __entry->fc_numblks)
+ );
+-- 
+2.34.1
 
