@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700947;
-	b=t3wlQfJ1zziID6ssrhmbzYNZqmiPLedUjIdQ/qPU/phrW0PrnRKo4h+1BC2TRkscIQZd
-	 SL9ehF3IvPaVPcqLCQxVy3hkv069MyG5jezYrNXhZYppG69igMa/BZ8f7y27PipllUEtC
-	 YlxYFAJR+O7kdiG4GPeww8d+ceDG0PPOjEPFMkGoV7qShiiPR2S5BmWdJHZMyOKIny07O
-	 fp8f4LU4/aMwYJ1x4bCQajfMZ+u4qLYNUZj1DMN/yRbwws1BR/od1angUde/KPuL3Fwo+
-	 E+lQ/oKuO1UI4OzSCxS1b6JiNTuTNhENslIbJaPsSd9xkQLii7dPx8mWh1Py+PxkXQQ==
+	t=1796701348;
+	b=0NpP5myE4BCZq/0tsYfojRF4zNU3pqh3eMlnf6xQmqD2gnIupSm+q2ZYeQM6zg8qyKqe
+	 tGTBvq8CElnm3A08GONgV6VOoA5gD7x9HtRXSCj/JxKwG/K4P9jXqFolfHyVsWIhd+iME
+	 f+k/s5z7AbMhTDZ/hdGhhG2NGmQpyosrsR0GA0T6YnIvqexbFk5/KLsTf7KyomLIC/WOt
+	 glj8nXPAf9XtrAjPCo5hhUsEWC2vO8WgAvE+MvQnQ8FsaTcCX8jTT2pDYnNb+Px96pbwD
+	 ptV0+iKtLRSB4ZWYd7v3vEv538jLuPmB3+8/1aXPh6BClH7GgFZYK4tGsbPFDo2cybQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700947;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1ekJhIQjVNJz4PKuQ3Rgo8ZpYBV/4e3wesvFN69zTkE=;
-	b=o/NTciShJA8486Zv7T/qNRL3B5KCeVnEptyrZzgHos69aZ1M4D9RL5LgZrojB1hVXFHT
-	 L690JOKSfy5+kQeIWMnNp2AYuu3Co79kkLFVP8dHnLo4ffAw5+M8jiU358SprlSHSgCNr
-	 Vu58vMQBm16meHMRxGy3dnJf7hmuD0hJZ0zaf+VrG2WGwUFaXXAwzovavpZhd9vGaVJWR
-	 1+arWRSjtxTr+F9+dYVPZBlGS6BBGZS8gzGg0AMbzKaqnyyQsOR6SL+T7Lhi9K/IPYvMi
-	 gT0vpR1/TRfyeyjURiOIyNm/if2FS6GlcCDo4vGCo1Y+bC5pW1Wbw6XKNWlfb0fCkPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701348;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uhKvfPFLW/Hj65fTU2LD41cN620ltkUasxzoZ2mwlnQ=;
+	b=wulMO2pQdsH3uo+SWutEB8TtnrGDpbgn/zGZ5y5wDVteNm++C2m/wd+53u0PIEcCywfb
+	 041pO3wldgmw/e+mUJSs+tNKWRfLTLAr1RdZARAiy8eZa3IG4p3e/ufHK5k/jW8aAeEBy
+	 Q9C0YJyxlqtQ/ri3j74rcSOP0YNb9zVtUE0DTwnPpKxMsVojVa22xld2CeWy4na1+t8G+
+	 swovGhbzpIfpKKFykE2RLYNnE1VRONG5ax2MZl7N8yBoQ8V5XyN8/9ugtyqeSqJTRaWjU
+	 ml1eZ9l/9eQIY3VSYjLWb/GVFKR1MFSIf9nU/DQZ4LG/MJy5rh4O6s40mJxM5qiJv9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJg3biyp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383C0606A32D;
-	Tue,  8 Dec 2026 03:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jk4Nj2FQTz1rrwQ;
-	Tue,  8 Dec 2026 11:35:17 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 5FFC840561;
-	Tue,  8 Dec 2026 11:35:43 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpUHexdreWTtAA--.41114S4;
-	Tue, 08 Dec 2026 11:35:43 +0800 (CST)
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-To: linux-ext4@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	yi.zhang@huaweicloud.com,
-	yizhang089@gmail.com,
-	chengzhihao1@huawei.com,
-	yangerkun@huawei.com,
-	yukuai@fnnas.com
-Subject: [PATCH] ext4: clear DISKSIZE_GROW_PENDING on memory failure folio punch
-Date: Tue,  8 Dec 2026 11:25:31 +0800
-Message-ID: <20261208032531.923720-1-yi.zhang@huaweicloud.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0478D606A31D;
+	Tue,  8 Dec 2026 03:42:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJg3biyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F751F0092B;
+	Tue,  8 Dec 2026 03:42:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796701347;
+	bh=uhKvfPFLW/Hj65fTU2LD41cN620ltkUasxzoZ2mwlnQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eJg3biypq6igb/BxpUVUNGKAkLzN0MbTh2ZIJHmQmxJ3jHQc4se+PTakvINfVmRJQ
+	 Ma7qRW57R91Dweri+O5YTMLbEXurTr/MJ9bdIWez4uP7gF6CfOm1DsJp+G7PmGVSJ8
+	 XqK85yVWoyDdnKkxkGL/Etd1Y+3NBL7I3xGoDnjQOrhmM4Lq47KPy9zP+Rjxs3Aub3
+	 YXWvIK61GJGdbW53jelyF7hB1HyncMW77UuYh8AxgRqNCde6lAnm0sV4WQUGV0Bw9r
+	 sqxqijdCqj2R+x22ukNKyFZbM7jmL+2emkqKaNdUXMUzk0louhQx3zlsL2Cqc+OXMx
+	 M9W2BSxK3ycOw==
+Message-ID: <sashiko-outbox-255700@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: reject fast commits for non-extent inodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingxing Guo" <lingxing.guo@linux.dev>, linux-ext4@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+References: <20261208031501.1917290-1-lingxing.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -68,131 +59,188 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpUHexdreWTtAA--.41114S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF1rKF4rZr1DZr4DJr18Krg_yoWrtrWxpa
-	yDKwn8Cr4DGrnF9r4SqFW7Xw1Yk3yfXa18AFZ3G3ZxZF15uay7KFW0g3Wj9FWUJa97J3yI
-	qr4j9rWkWF1UAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9F14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
-	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
-	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
-	sGvfC2KfnxnUUI43ZEXa7VUbmsjUUUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Date: Tue, 08 Dec 2026 03:42:27 +0000
 
-From: Zhang Yi <yi.zhang@huawei.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] ext4: ext4_fc_eligible() before non-extent check skips
+  s_fc_ineligible_tid
+- [High] ext4: non-extent directories from ext4_mkdir() bypass fast
+  commit checks
+- [Medium] ext4: non-extent check breaks inline-data tracking and
+  shadows check
+- [Medium] ext4: ext4_fc_track_inode() disables fast commit on
+  special/symlink inodes
+- [Low] ext4: ext4_fc_stats tracepoint omits EXT4_FC_REASON_NON_EXTENT
+--
 
-ext4_iomap_mark_disksize_pending() sets EXT4_STATE_DISKSIZE_GROW_PENDING
-for the zeroed EOF block which straddles i_disksize. The state is
-normally cleared when an ioend covering that block completes, or when
-the block is discarded through ext4_iomap_discard_folio(), truncate or
-unlink.
+commit 19d9b75fc8b758e8be4af4aae870b6492e38c3c4
+Author: Lingxing Guo <lingxing.guo@linux.dev>
 
-A dirty folio containing the pending block can also be removed from the
-page cache without writeback by the memory failure handling
-(generic_error_remove_folio() -> truncate_inode_folio()), which does not
-go through any of these paths. The bit then stays set forever, since no
-ioend will ever cover the pending block and later writeback of data
-beyond it waits for the bit indefinitely, hanging umount in
-ext4_sync_fs().
+ext4: reject fast commits for non-extent inodes
 
-Implement ->error_remove_folio for the iomap address space operations
-and clear the state when the removed folio covers the pending range.
-Clear it before the folio is removed, while it is still attached to the
-mapping and locked, so a concurrent
-ext4_iomap_mark_disksize_pending() cannot re-arm the state for this
-folio.
+This commit adds a new EXT4_FC_REASON_NON_EXTENT ineligibility reason and
+marks transactions fast-commit ineligible in ext4_fc_track_inode() and
+ext4_fc_track_range() when an inode lacks EXT4_INODE_EXTENTS.
 
-Note that the trade-off is that once we clear the pending state,
-i_disksize may move forward without the zeroed data being written back.
-This could expose stale data on disk. However, this is consistent with
-the old buffer_head data=ordered path. Since this is a hardware-level
-error, only best-effort handling is attempted. If necessary, it can
-later be handled the same way as DATA_ERR_ABORT, because the mapping
-has already been marked with -EIO.
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f8..eaddb59b3e195 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -588,6 +588,12 @@ void ext4_fc_track_inode(handle_t *handle, struct in=
+ode *inode)
+>  	if (!ext4_fc_eligible(inode->i_sb))
+>  		return;
+> =20
+> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+>  	/*
+>  	 * Fast commit snapshots inode state at commit time, so there's no need
+>  	 * to wait for EXT4_STATE_FC_COMMITTING here. If the inode is already
 
-Reported-by: syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/linux-ext4/6b15c535.5bcce40b.3b9993.0091.GAE@google.com/
-Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
----
- fs/ext4/inode.c | 37 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 32 insertions(+), 5 deletions(-)
+[Severity: High]
+Can returning early on !ext4_fc_eligible() here (and in
+ext4_fc_track_range() below) skip advancing sbi->s_fc_ineligible_tid and
+silently drop non-extent inode updates on fsync()?
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..c477ffa6a16cb 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
- 	return 0;
- }
- 
-+/*
-+ * Clear the disksize-grow-pending state if the discarded part of @folio,
-+ * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
-+ * straddles i_disksize.  The pending block is going away without being
-+ * written back, so no ioend can cover it anymore.
-+ */
-+static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
-+		struct folio *folio, loff_t pos)
-+{
-+	loff_t pstart, plen;
-+
-+	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-+	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
-+		ext4_iomap_clear_disksize_pending(inode);
-+}
-+
- static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- {
- 	struct inode *inode = folio->mapping->host;
- 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
--	loff_t pstart, plen;
- 
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
- 
-@@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- 	 * Clear the disksize-grow-pending state if the zeroed EOF block
- 	 * fails to write back and is discarded.
- 	 */
--	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
--	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
-+	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
-+}
-+
-+static int ext4_iomap_error_remove_folio(struct address_space *mapping,
-+					 struct folio *folio)
-+{
-+	/*
-+	 * The zeroed EOF block that straddles i_disksize can also be
-+	 * removed from the page cache without writeback.  Clear the
-+	 * pending i_disksize state here, in case no ioend covering the
-+	 * pending range is ever submitted.
-+	 */
-+	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
-+						folio_pos(folio));
-+	return generic_error_remove_folio(mapping, folio);
- }
- 
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-@@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
- 	.release_folio		= iomap_release_folio,
- 	.migrate_folio		= filemap_migrate_folio,
- 	.is_partially_uptodate  = iomap_is_partially_uptodate,
--	.error_remove_folio	= generic_error_remove_folio,
-+	.error_remove_folio	= ext4_iomap_error_remove_folio,
- 	.swap_activate		= ext4_iomap_swap_activate,
- };
- 
--- 
-2.52.0
+When an earlier ineligible transaction T1 is committing,
+EXT4_MF_FC_INELIGIBLE stays set until jbd2_journal_commit_transaction()
+invokes ext4_fc_cleanup() for T1.  Meanwhile, handles in running
+transaction T2 return early on !ext4_fc_eligible() without calling
+ext4_fc_mark_ineligible(), leaving s_fc_ineligible_tid at T1:
 
+CPU0 (committing T1)              CPU1 (running T2)
+jbd2_journal_commit_transaction()
+  (EXT4_MF_FC_INELIGIBLE set,
+   s_fc_ineligible_tid =3D T1)
+                                  ext4_fc_track_inode(T2, inode)
+                                    !ext4_fc_eligible() -> return
+                                    (s_fc_ineligible_tid stays T1)
+  ext4_fc_cleanup(journal, 1, T1)
+    tid_geq(T1, T1) -> clear
+      EXT4_MF_FC_INELIGIBLE
+                                  fsync(inode)
+                                    ext4_fc_commit(journal, T2)
+                                      <-- fast commit omits inode
+
+Because EXT4_MF_FC_INELIGIBLE was cleared when T1 finished,
+ext4_fc_commit() executes a fast commit without the untracked non-extent
+inode instead of falling back to a full commit, losing committed data on a
+crash.  The same window also allows ext4_fc_track_create() to queue a newly
+created non-extent inode for fast commit if T1 completes right after
+ext4_fc_track_inode() returns early.
+
+Moving the !EXT4_INODE_EXTENTS check ahead of ext4_fc_eligible() in both
+functions matches ext4_should_journal_data() right above, which runs before
+ext4_fc_eligible() for this reason as noted in commit 0f5f14f334c8 ("ext4:
+add ext4_fc_eligible()").
+
+[Severity: High]
+Can newly created non-extent directories from ext4_mkdir() still bypass
+these checks and corrupt fast commit replay?
+
+Both ext4_fc_track_inode() and ext4_fc_track_range() return early on
+S_ISDIR(inode->i_mode) before reaching the new check, and
+ext4_fc_track_create() does not check EXT4_INODE_EXTENTS.  On a filesystem
+without extents, ext4_mkdir() still queues EXT4_FC_TAG_CREAT for the
+non-extent directory, so a subsequent fast commit writes EXT4_FC_TAG_INODE
+and EXT4_FC_TAG_CREAT for it.
+
+During crash recovery, ext4_fc_replay_create() calls ext4_init_new_dir(),
+storing a raw physical block number in i_data[0], and
+ext4_fc_set_bitmaps_and_counters() then unconditionally calls
+ext4_find_extent().  Because ext4_find_extent() does not verify
+EXT4_INODE_EXTENTS or eh_magic, ext4_cache_extents() reads i_data[0..1] as
+an extent header, causing out-of-bounds slab reads past i_data or
+-EFSCORRUPTED mount failure.
+
+Checking EXT4_INODE_EXTENTS in ext4_fc_track_create() (or before the
+S_ISDIR early returns) would cover non-extent directories as well.
+
+[Severity: Medium]
+Does marking every inode without EXT4_INODE_EXTENTS ineligible in
+ext4_fc_track_inode() disable fast commits for unrelated files on standard
+extent-enabled filesystems?
+
+__ext4_new_inode() never sets EXT4_INODE_EXTENTS on FIFOs, Unix sockets, or
+device nodes, and ext4_symlink() clears it for fast symlinks (<=3D 60 bytes=
+).
+Routine operations such as writing to a named pipe (fifo_pipe_write() ->
+file_update_time() -> ext4_dirty_inode() -> ext4_fc_track_inode()) now set
+the superblock-wide EXT4_MF_FC_INELIGIBLE flag, forcing concurrent fsync()
+calls on unrelated extent-based regular files in that transaction to fall
+back to full JBD2 commits.
+
+Note that simply restricting the check to S_ISREG is not safe on its own:
+replay currently drops i_block for device nodes and fast symlinks in
+ext4_fc_replay_inode() and fails with -EIO on FIFOs and sockets in
+ext4_fc_set_bitmaps_and_counters().  Preserving fast_commit performance on
+extent-enabled filesystems would require teaching replay to handle
+blockless special and fast-symlink inodes, as it already does for
+EXT4_INODE_INLINE_DATA.
+
+> @@ -648,6 +654,12 @@ void ext4_fc_track_range(handle_t *handle, struct in=
+ode *inode, ext4_lblk_t star
+>  	if (!ext4_fc_eligible(inode->i_sb))
+>  		return;
+> =20
+> +	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+>  	if (ext4_has_inline_data(inode)) {
+>  		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
+>  					handle);
+
+[Severity: Medium]
+Doesn't checking !EXT4_INODE_EXTENTS before ext4_has_inline_data(inode)
+make the inline-data branch dead code and regress inline-data fast commits?
+
+EXT4_INODE_INLINE_DATA and EXT4_INODE_EXTENTS are mutually exclusive
+(ext4_create_inline_data() clears EXT4_INODE_EXTENTS, and __ext4_iget()
+rejects inodes with both flags).  Every valid inline-data inode now returns
+early here with EXT4_FC_REASON_NON_EXTENT instead of reaching the
+EXT4_FC_REASON_XATTR branch.
+
+In ext4_fc_track_inode() above, rejecting all inodes lacking
+EXT4_INODE_EXTENTS also disables existing fast commit support for
+inline-data regular files, even though fast commit snapshot and replay
+already handle EXT4_INODE_INLINE_DATA.  Exempting EXT4_INODE_INLINE_DATA
+(and checking ext4_has_inline_data() before !EXT4_INODE_EXTENTS here)
+avoids both regressions.
+
+[ ... ]
+
+> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+> index 92048da9dae43..3f52f73b60bf5 100644
+> --- a/include/trace/events/ext4.h
+> +++ b/include/trace/events/ext4.h
+
+[ ... ]
+
+> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+>  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+>  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+>  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
+> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
+> +		{ EXT4_FC_REASON_NON_EXTENT,	"NON_EXTENT"})
+
+[Severity: Low]
+Should TRACE_EVENT(ext4_fc_stats) also be updated to print
+EXT4_FC_REASON_NON_EXTENT?
+
+show_fc_reason() is only consumed via FC_REASON_NAME_STAT() in
+ext4_fc_stats, whose TP_printk still hardcodes only the first ten reasons
+through EXT4_FC_REASON_ENCRYPTED_FILENAME.  As a result, the new counter is
+copied into the trace buffer but never printed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208031501.1917=
+290-1-lingxing.guo@linux.dev?part=3D1
