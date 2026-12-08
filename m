@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697157;
-	b=QBa5WtIpZsBAAS/qA7bi8GYwkzb+nzc1txPcWrD9moKtcWKUnogCVp1siY2YSaXGgVSm
-	 v96Hz7FEkLvxoixVS85zUrr0Ov19HX0YBrzMqctZlFHi3OZQCDBBMi+8cLVOJULMuUjAc
-	 vlLLUGh/j0g5QMdj8+0B2CeQHXdm7ggGKZwZ+KXwMiIP0OHddPU3Fgg4mpCPe6eN7KAlU
-	 813Q7rIq13TC7xdCingRKLHdtf7e4s+hBnAi89Bbm8dbfdTNw8rg9IojQZU1q8u+yOfRG
-	 7FPNOotuXxw5B0sjMI6kQ/xfHggckSu8Yr7DDz7EFnsXZFXPnISCh2gI38salyvKuWA==
+	t=1796697160;
+	b=weHZsACT3P0J1zycIqxnrFSRn+lG1io3m8FpENHEfBjtCiBfbD073AM3Z1jVehop7F8c
+	 2PGCQ7LmNpGL28gjC2gnntyLk+qSYLvAb9sMC2MmmLbbT1h3kfR5TYUvEhaWgjlcafZm9
+	 Y33agvdcVFJY4LQddbhc0xSwIdkv4FRkyzMKfh7LiFnX0q3b1XcqzP7iZ98fA9XVsqKjf
+	 j+zT96mu7qwaqTA9lYikyKms+Z/cgIVA72fERyeWV177Ah75JFwrwPII6xUv0GRzyAy22
+	 DIaCY2O/JpFgBaf+mPYKQPrECo9BKKEVrTrfrS1Yv8al5Ly6BwFhlfgYNjpunNV11KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697157;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=NIq4unWo2Y3W4yTmdlSA1Cy5htBIioxvTOgfwf9f3ec=;
-	b=uT5YhEKilGPtMR7iO4Ty8Oh3pmB5BNZxSafrRG0T8zHD+8QAWrz8W3qowknfP3edd5/i
-	 qFvmlWSJuuhHklt3FNQe8uN4bEnHrwfCL8G0IVUVOcMt5rwEl75R5N8vi0ZHSutrzSkkv
-	 VsA3O/a5yln7DpkEdq1WJuB3nRsbDpl12D0/D5u5cVO4sw53nd53Iu4eExUrcRMPD4d38
-	 WBnZ2CQFdiRiQ4yWC/mGXGuDPYUIyFsvJOCeebr/p38N57QaHzGMPTaYWLtnWvm500I4H
-	 A72EE9tTJjl0pNmVjlTvmWXKYJiT0vKz+CXsdjwzQcMLfMJ83W9rInEfob7IuItyRYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697160;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WJIOT0AAekqiplVhKZT2nLGzgtR7UlPg7jZ6CF9iwVk=;
+	b=tiZq9FgACEuZukAM4mK8362TnUsVGfKLhhK9NKFX6lmhvpYCZn8vNZWKkA6CX7XssYDU
+	 0LStygxLLiMCiZS+uQO/GWF9HashRSAfC6hiqVoeAZAx3odVYH+3cZGvtHc4pv9Jyyula
+	 q95I59lWW+51FM6JbX4TWlnk05LQejckQWHRzzVrHNb9HVJyYGimu0YjtXZCnMwCWG6IT
+	 KWKmtZtReifJLG2KqX2HEdT3K4BdmlAmOe0/0aoYXf/0ls2Gtt+SxjDyrjk0rXjqJiTvy
+	 xS+rHt/iAbjxaYQztqZtX+jOYYEyKdwYP+IMFIEp713/EkQXgOOEk5AwquZ27iV/XIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83949606A32D
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 02:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83949606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-6f4d828b9eeso276963eaf.1
-        for <linux-ext4@vger.kernel.org>; Mon, 07 Dec 2026 18:32:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796697156; x=1797301956;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NIq4unWo2Y3W4yTmdlSA1Cy5htBIioxvTOgfwf9f3ec=;
-        b=Zo9clarsO3cu4ldN+tNz+8kkwR93qeWFI+SEmlkYK2kHXLU2TbPPZfIkXYKkyCr0ss
-         4r5QQWJcREvyGH2MA8+u6zrd1ofn5//NAOEve1vf6pI+uJ2SFwtci0cdE2A9ohaafy0y
-         l3FTIbu+4BRg54fq/iDAgL6G6Wj5bonON3R0O0sB6p+d9xo3GJQvvHkOiA6Qep+oiIPI
-         GVW0d7Hc2aDPl8jbZpIim65nXTwmqWNMAMOeZ5Bwe+/5A+81Ve55HeXXZjQvoYELya4V
-         DwJvvUnWcE4M1ksi7NmBBzU2RWv4HwlXXkmFo0nT18h6m24ZNyi+OtUco66GeYgAIYbc
-         9s3A==
-X-Forwarded-Encrypted: i=1; AL+hErE7+E0lrzMY+AT7xINpcE98h2VjzeonJeKtu7ogBzZYA0CYjUpObz/e2UyxQ2JYJ+ejzEuEfmYy2X9y@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rzGLs0unPUvRonXczKyn5SqjYb1YyCFVF+4ad7dAq1Pe1/274
-	I1LtJbsJzGHOc7/+stpANXMvEVJkY1WWORcoZdeACqVx6fphtXT2gsKvFnChwmnwhGJsFxFIsjc
-	A0U/iJu6FOkZ6crDzJPx1fTKpxPclZsn0BRSDCiNmc2bDYcBe9I1BAl1mhEU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D833606A335;
+	Tue,  8 Dec 2026 02:32:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D833606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jk2zl5RX7z1rqgv;
+	Tue,  8 Dec 2026 10:32:03 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id B5D3140B87;
+	Tue,  8 Dec 2026 10:32:29 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npU7bBdruK_nAA--.37087S3;
+	Tue, 08 Dec 2026 10:32:29 +0800 (CST)
+Message-ID: <9876d7dd-b48d-4f6d-9655-dcb27a87d545@huaweicloud.com>
+Date: Tue, 8 Dec 2026 10:32:26 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,92 +51,103 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:83dc:10b0:71b:5db3:f1ce with SMTP id
- 006d021491bc7-71bf21c7e63mr6903275eaf.67.1796697156520; Mon, 07 Dec 2026
- 18:32:36 -0800 (PST)
-Date: Mon, 07 Dec 2026 18:32:36 -0800
-In-Reply-To: <9876d7dd-b48d-4f6d-9655-dcb27a87d545@huaweicloud.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b176c44.7375a9b9.1d867b.150d.GAE@google.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [syzbot] [ext4?] WARNING in ext4_destroy_inode
-From: syzbot <syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com>
-To: yi.zhang@huaweicloud.com
-Cc: adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, syzkaller-bugs@googlegroups.com, 
-	tytso@mit.edu, yi.zhang@huaweicloud.com
-Content-Type: text/plain; charset="UTF-8"
+To: syzbot <syzbot+dff60cf055441c35f817@syzkaller.appspotmail.com>,
+ adilger.kernel@dilger.ca, jack@suse.cz, libaokun@linux.alibaba.com,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ojaswin@linux.ibm.com, ritesh.list@gmail.com,
+ syzkaller-bugs@googlegroups.com, tytso@mit.edu
+References: <6b15c535.5bcce40b.3b9993.0091.GAE@google.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <6b15c535.5bcce40b.3b9993.0091.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgC3npU7bBdruK_nAA--.37087S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF1fAFWDZF4ktw4UAF4fZrb_yoW5GFW3pa
+	4DKwnxCr4DJr1Dur4rXFW7Zw1j93ySqF48Za93GanxXF15A3y7KFW8Ka4j9FWUJ34DAw4x
+	Xr40krW8XF4rAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x
+	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
+	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUF1
+	v3UUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-> #syz test
+#syz test
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d31..c477ffa6a16cb 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
+ 	return 0;
+ }
 
->
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..c477ffa6a16cb 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -4445,11 +4445,26 @@ static int ext4_iomap_map_writeback_range(struct iomap_writepage_ctx *wpc,
->  	return 0;
->  }
->
-> +/*
-> + * Clear the disksize-grow-pending state if the discarded part of @folio,
-> + * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
-> + * straddles i_disksize.  The pending block is going away without being
-> + * written back, so no ioend can cover it anymore.
-> + */
-> +static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
-> +		struct folio *folio, loff_t pos)
-> +{
-> +	loff_t pstart, plen;
-> +
-> +	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-> +	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
-> +		ext4_iomap_clear_disksize_pending(inode);
-> +}
-> +
->  static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
->  {
->  	struct inode *inode = folio->mapping->host;
->  	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
-> -	loff_t pstart, plen;
->
->  	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
->
-> @@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
->  	 * Clear the disksize-grow-pending state if the zeroed EOF block
->  	 * fails to write back and is discarded.
->  	 */
-> -	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
-> -	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
-> -		ext4_iomap_clear_disksize_pending(inode);
-> +	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
-> +}
-> +
-> +static int ext4_iomap_error_remove_folio(struct address_space *mapping,
-> +					 struct folio *folio)
-> +{
-> +	/*
-> +	 * The zeroed EOF block that straddles i_disksize can also be
-> +	 * removed from the page cache without writeback.  Clear the
-> +	 * pending i_disksize state here, in case no ioend covering the
-> +	 * pending range is ever submitted.
-> +	 */
-> +	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
-> +						folio_pos(folio));
-> +	return generic_error_remove_folio(mapping, folio);
->  }
->
->  static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-> @@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
->  	.release_folio		= iomap_release_folio,
->  	.migrate_folio		= filemap_migrate_folio,
->  	.is_partially_uptodate  = iomap_is_partially_uptodate,
-> -	.error_remove_folio	= generic_error_remove_folio,
-> +	.error_remove_folio	= ext4_iomap_error_remove_folio,
->  	.swap_activate		= ext4_iomap_swap_activate,
->  };
->
++/*
++ * Clear the disksize-grow-pending state if the discarded part of @folio,
++ * i.e. [@pos, folio_next_pos(folio)), covers the zeroed EOF block which
++ * straddles i_disksize.  The pending block is going away without being
++ * written back, so no ioend can cover it anymore.
++ */
++static void ext4_iomap_clear_disksize_pending_folio(struct inode *inode,
++		struct folio *folio, loff_t pos)
++{
++	loff_t pstart, plen;
++
++	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
++	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
++		ext4_iomap_clear_disksize_pending(inode);
++}
++
+ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+ {
+ 	struct inode *inode = folio->mapping->host;
+ 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
+-	loff_t pstart, plen;
+
+ 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
+
+@@ -4457,9 +4472,21 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
+ 	 * Clear the disksize-grow-pending state if the zeroed EOF block
+ 	 * fails to write back and is discarded.
+ 	 */
+-	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
+-	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
+-		ext4_iomap_clear_disksize_pending(inode);
++	ext4_iomap_clear_disksize_pending_folio(inode, folio, pos);
++}
++
++static int ext4_iomap_error_remove_folio(struct address_space *mapping,
++					 struct folio *folio)
++{
++	/*
++	 * The zeroed EOF block that straddles i_disksize can also be
++	 * removed from the page cache without writeback.  Clear the
++	 * pending i_disksize state here, in case no ioend covering the
++	 * pending range is ever submitted.
++	 */
++	ext4_iomap_clear_disksize_pending_folio(mapping->host, folio,
++						folio_pos(folio));
++	return generic_error_remove_folio(mapping, folio);
+ }
+
+ static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+@@ -4699,7 +4726,7 @@ static const struct address_space_operations ext4_iomap_aops = {
+ 	.release_folio		= iomap_release_folio,
+ 	.migrate_folio		= filemap_migrate_folio,
+ 	.is_partially_uptodate  = iomap_is_partially_uptodate,
+-	.error_remove_folio	= generic_error_remove_folio,
++	.error_remove_folio	= ext4_iomap_error_remove_folio,
+ 	.swap_activate		= ext4_iomap_swap_activate,
+ };
+
