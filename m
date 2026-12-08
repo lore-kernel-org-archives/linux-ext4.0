@@ -1,59 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727245;
-	b=y8TkNRxHy19BI2J+Wj5fT+UeOWgkAzwcjqMRTe7+xgnxEGZzWNexfiv31szV8EpXmdWF
-	 e1+uqnpLsxcfKTcqTatGv965KSnv/brqZ9kIBoYHKKLPpl3Ev7Rp1kUNS/PTKNmi21qDw
-	 1EfBUwOv9q8grng4f60UBXXUQZxPSFnqJX5cdApBD4lBiTpVzDUqmPS8jE3I7P1QRhhDq
-	 rcb+7VdykrJKfXtJYNrI7qZmPCIUQ5u7yMEtvWTLWy2bql6BcTAmjS7hKCwL9NOSOU2YU
-	 D0ZCraeEYZskJTI8vV20Cc3O2kwE4ddTwvpD2JNdqHiT18nkz3Hroby0SzW1tJo+p6g==
+	t=1796733172;
+	b=U0/a+ZLyFQPW9FoakoJN9JSdXVe8QwlraYtzNqy/5wX8z+IJz7AIwVCA57saZgE78pNE
+	 4BOuSd1nRqJV3LHXiM9qYNmz2YPJ4PSzkjvMjxZaxlrPo+6oR81usRyYerWqj8CSiJcsA
+	 d+DxRWfx9GBjDrLCLfBi2Nq37Q88ITz1FeVKM/WenEmFV46WkTNde+y2/tcePk+EJrRWR
+	 O/3BpVcJ1DIGsYKLUdJSIenN9017O82fn/P6iEPRXAL4WdPmBvWqN7BxP8PUfLnZobFn+
+	 ET/f2HnrIh6MJy47bSziPNk1VoQ6S9ezo8mXwMfztK0j4y/iHmIITsOjLKEJwUyBe7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727245;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OJ6482PG9gXUlitY2fNUrw+8T5JBXVqvXpuDCdtpQGM=;
-	b=RZjRWWs9leF2u6FO+qHuTZL3ASDcFWtISRVLKPGYC/jx8OWs+Ns3QxVUgS9DtQrn5GJC
-	 ezeP+AxXiztTr0rqwSx2G39C6TlnsKQhHmD0hMHDFfNq707NRG2RwH6lyx1f9Sl2rqAjq
-	 RLEJk7Kci2AuQPErOOqo95zaQQJGp62EWabQ86okAYidwJ5PBz9F+1RLKxZSYC9RQnVdc
-	 y7DfDW8B/3zTsy9LhxD1B9m+q520CsfBz8P2wVjr/tu8E0mulrZuu7HVYLxR+GehsoSs0
-	 HML8m+4pLBwIZi8Da6Key7yMJ7Km2MxxBnKMv0MjIboMRXuSay1IHEctdJ9LQZ44DiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733172;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=IchK4G6xqyBJjac+Sjp+susK43uQRB0EyHTm62ISZS0=;
+	b=jvRHFhiggenu28XwNDOvnsJW2tPOpYvbJ73uqp3TfgQ+v//qtfNP56kk3GXxCSWcb1a7
+	 Zu0un51qMedYTdyFo95vJxk+X3/z4Wg4v82GXBNxgVtBsi2zS/1YaSAjZ0CpKdD71+VCY
+	 evvAvO1bSin85bGpVSm2LyLV3iTmmpOZ75mKplP/O2RgHM8ojLTozCL+FL1krhYDqIItB
+	 89Lfv6u3GeVCHZVVttwPlNqJgAVco0s1jOzd86QSotJwlX8ZuBftLajIMRvtwfz5rvnBw
+	 Q3a0FUSEtPkqUbmzOB8wU1ulUpwX7UkYmKK4XpeR8INnLcjxhVNTctfDe9oLOI0YuQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fygL3msr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE65606A31D;
-	Tue,  8 Dec 2026 10:54:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fygL3msr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53DF81F0092B;
-	Tue,  8 Dec 2026 10:54:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796727244;
-	bh=OJ6482PG9gXUlitY2fNUrw+8T5JBXVqvXpuDCdtpQGM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fygL3msrpPz7Yj6emTrxHLl+1mNbdhVs13Uxb8tv9ydr56ckZ8c25vKbzONU0z4Qe
-	 ytAhDpE1y6DbQcazHrVkcTkn/7lhR0Hke7HKqtIVTYweZ2/T/yh46Z4XxAQE9/I7Z/
-	 LzImXIqYt21lPgWmuxU2hWOR9uIBOshByIyQUtiEbro72jqimjfoTeRSX70uv8HId4
-	 1rk7DxjPKCkaFaxzJzPDQdmWcdodpb4UxcRYTOEhbVwV1j0iH7CZ4nqvLvHj6j5fxA
-	 3hskfVrrhlyS6clp8pKuXcj9GRZ+hy4DJnIVYWoEy92vZlXpxizLKoigNpfcExkBzZ
-	 INcA+hEh65yiA==
-Date: Tue, 8 Dec 2026 11:53:59 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev, 
-	Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v21 12/23] xfs: handle fsverity I/O in
- write/read path
-Message-ID: <axfdeehTVQM2MvTd@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-13-aalbersh@kernel.org>
- <sashiko-outbox-255084@kernel.org>
- <20261208073514.GB29399@lst.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E257606A338;
+	Tue,  8 Dec 2026 12:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E257606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jkJJN6Yrbz1rqYH;
+	Tue,  8 Dec 2026 20:32:20 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id A24D040574;
+	Tue,  8 Dec 2026 20:32:47 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjm+BdrV24eAQ--.51777S3;
+	Tue, 08 Dec 2026 20:32:47 +0800 (CST)
+Message-ID: <71b40cbf-4e7a-4c3c-86d4-bd3d26525c46@huaweicloud.com>
+Date: Tue, 8 Dec 2026 20:32:38 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,89 +51,93 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208073514.GB29399@lst.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 2/2] ext4: don't report a truncate's -EINTR as a
+ filesystem error
+To: clusk@northecho.dev
+Cc: Christoph Hellwig <hch@infradead.org>,
+ Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Michal Hocko <mhocko@suse.com>
+References: <20261207-b4-ext4-eintr-v2-0-5131ab55a302@northecho.dev>
+ <20261207-b4-ext4-eintr-v2-2-5131ab55a302@northecho.dev>
+ <axfGB6nWH1EniIA9@infradead.org>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <axfGB6nWH1EniIA9@infradead.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgBnUZjm+BdrV24eAQ--.51777S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7ur13Ww4kJry7Cw18ZrWkZwb_yoW8trykpF
+	Z0g34xKF4kGr97uws7W397JFyFvw1Syw45CrWqgrn7K345XFnxXFy7KFW29FWagrn3Xw1j
+	qFW0va47Aa4kAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
+	0PDUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 2026-12-08 08:35:14, Christoph Hellwig wrote:
-> On Mon, Dec 07, 2026 at 08:57:50PM +0000, sashiko-bot@kernel.org wrote:
-> > [Severity: Low]
-> > Should xfs_fsverity_metadata_offset() live in kernel-only fs/xfs/ rather than
-> > shared fs/xfs/libxfs/?
-> > 
-> > Files under fs/xfs/libxfs/ are synced with userspace xfsprogs, where
-> > <linux/fsverity.h> and VFS i_size_read(VFS_IC(ip)) are kernel-only and
-> > headers do not include xfs_platform.h.  No libxfs code calls this helper, and
-> > xfs_verity.h does not use anything from <linux/fsverity.h> itself (leaving
-> > fs/xfs/xfs_iomap.c relying on it transitively).
+Hi Christopher,
+
+Thank you for this fix.
+
+On 12/8/2026 4:55 PM, Christoph Hellwig wrote:
+> On Mon, Dec 07, 2026 at 10:12:30PM -0500, Christopher Lusk via B4 Relay wrote:
+>> From: Christopher Lusk <clusk@northecho.dev>
+>>
+>> With buffered_iomap, ext4 zeroes the tail of the EOF block through
+>> iomap_zero_range(), which fails with -EINTR when a fatal signal is
+>> pending. A truncate whose zeroing finds a fatal signal pending gets that
+>> -EINTR, and ext4_setattr() reports it through ext4_std_error(), which
+>> marks the filesystem in error and, with errors=remount-ro, remounts it
+>> read-only.
 > 
-> I guess you already did an attempted userspace port?  The above does
-> sounds sensible to me, as <linux/*.h> includes are a major pain for
-> libxfs resync, though.
-
-yeah make sense
-
-*i moved it to xfs_verity.c/h because something in libxfs was using
-it (xfs_bmap maybe?). But now this user is gone so this can move back
-
+> Can you create an xfstests reproducer for this?  At least XFS would
+> probably show the same issues, maybe also some of the newer iomap
+> conversions.
 > 
-> > [Severity: Medium]
-> > Now that xfs_bmbt_to_iomap() sets IOMAP_F_FSVERITY, can
-> > iomap_read_folio_iter() mark uninitialized page-cache folios uptodate on a
-> > hole when ctx->vi is NULL?
-> > 
-> > fs/iomap/buffered-io.c:iomap_read_folio_iter() {
-> >     ...
-> > 		if ((iomap->flags & IOMAP_F_FSVERITY) &&
-> > 		    iomap->type == IOMAP_HOLE) {
-> > 			if (ctx->vi)
-> > 				fsverity_fill_zerohash(folio, poff, plen,
-> > 						       ctx->vi);
-> > 			iomap_set_range_uptodate(folio, poff, plen);
-> >     ...
-> > }
-> > 
-> > When opening a cold S_VERITY inode, fsverity_file_open() ->
-> > xfs_fsverity_get_descriptor() reads the descriptor via
-> > fsverity_pagecache_read() while fsverity_active(inode) is true and ctx->vi is
-> > still NULL.  On a crafted XFS image whose descriptor range spans hole blocks
-> > overlapping the Merkle tree offset, those unzeroed folios are cached as
-> > uptodate and later copied to userspace by FS_IOC_READ_VERITY_METADATA in
-> > fsverity_read_merkle_tree().
-> > 
-> > Adding an else branch calling folio_zero_range(folio, poff, plen) when
-> > ctx->vi is NULL avoids caching uninitialized memory.
+> The fatal signal exit was added by commit d1908f52557b ("fs: break out
+> of iomap_file_buffered_write on fatal signals") which really was
+> primarily about actual write operations, but it also ends up affecting
+> zeroing und unshare.  I think for unshare it generally is fine, unshare
+> very much is perfectly interruptable operation.
 > 
-> This does sound reasonable.
-
-I don't think it's real. Sashiko is correct that we can mark these
-pages as uptodate, but I don't think ioctl() would be able to expose
-these to userspace as we need a valid fsverity descriptor to
-complete that ioctl(). Which we would fail to get when opening the
-file for ioctl().
-
+>> A truncate-down zeroes after it has recorded the new size (and, with a
+>> journal, added the inode to the orphan list), so it can't back out
+>> there: have ext4_truncate() zero with iomap_zero_range_nosigcheck().
+>> Its other callers get the same: cleanup after a failed extending write,
+>> orphan cleanup, eviction (which sets the size to 0 first, so it has
+>> nothing to zero) and fs-verity setup and cleanup (a filesystem with the
+>> verity feature doesn't enable buffered_iomap, so nothing changes for
+>> them).
 > 
-> > [Severity: Medium]
-> > Does keeping i_size unchanged for IOMAP_F_FSVERITY writes cause
-> > xfs_ioend_is_append() to misfire on every fs-verity metadata ioend?
-> > 
-> > Because fs-verity metadata lives at offsets at or above
-> > round_up(i_size, XFS_FSVERITY_START_ALIGN) and i_disk_size stays at i_size,
-> > xfs_ioend_is_append() always evaluates to true for metadata ioends during
-> > FS_IOC_ENABLE_VERITY.  In xfs_end_ioend_write(), every completed metadata
-> > ioend then calls xfs_setfilesize(), allocating a tr_fsyncts transaction and
-> > taking XFS_ILOCK_EXCL only to see xfs_new_eof() return 0 and cancel the
-> > transaction; xfs_ioend_needs_wq_completion() also needlessly routes
-> > non-unwritten metadata ioends to mp->m_unwritten_workqueue.
-> > 
-> > Clamping the ioend end offset to i_size_read(ioend->io_inode) or excluding
-> > fs-verity metadata offsets in xfs_ioend_is_append() would avoid this extra
-> > transaction and lock churn.
-> 
-> The latter does sounds reasonable to me.
+> In general I think a lot of the zeroing operations are once where we
+> don't want to randomly back out.  So I suspect the better fix is to
+> opt into returning early on fatal signals.  Write and unshare would
+> always do that, but for iomap_zero_range I can't see a single caller
+> where allowing the fatal signal to exit would be a good idea.
 > 
 
-yeah, make sense
+Yes, I agree with Christoph's suggestion as well. For ext4, both zeroing
+paths are confined to within a single block, which is partial block
+zeroing. This is inherently a short operation, so it probably doesn't
+need to be signal-aware.
 
--- 
-- Andrey
+Thanks,
+Yi.
+
