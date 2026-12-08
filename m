@@ -1,74 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733524;
-	b=iPZKwRng1pf1B4wGOM4ltSn4e3Yu8o+8gloYwZjLrwVBc/d4O7euUItQu1rNuu9kG1Dr
-	 VbZuduyjbNpyQyayWV5aYdxrhRGtyq9RiTPGmbL8L9XNBjbJZv+IoCdnD5oNEJYQe1Ln1
-	 xWymxZJXqA088hVu79P9psen0/OMTocwySMfUeeOulVhPOyVzv1UqsOUbzPEicTvygutm
-	 6oPsAkmD9Igc58U01ugZGLkK7mHNP+Z794y/iYuzb24vwZ0l4pCpTqgflSr3GQNImJavt
-	 Qv96fzeumMW5w1sALxdWPWt1jyR2eYg4S3ggnFO/w0Qsv8LbqCBkfqA+8fVzFvjLA/g==
+	t=1796739939;
+	b=24QVlFuQ76DSilqqRo/Vq95hv1yFfPo75pu0dsPavbXsxaFjxtVdHrKL1ElOAIYDI9Yg
+	 XGWoQfdKq22AqELPRdsW+HP/aBJKmb56Obb2TLSw4nYa97PbddvDY3LC5nXKTsRidtYpL
+	 A2YvhQdlHD51a4rs3xBbwk8tDtd/Xo1Y49omQbbO7LYQ4eoYIMxfRiEJ/5alqKyd9bJen
+	 +7YPICey7z+Z9s0CRymKTFic9MMzBqVV9kPRXEkhq61aYCDXJZIf4fQM5Z8zIeHTLuIrz
+	 hh7iSu6K3iYPZlWv6Ln2sg8j95P+ztuuVK1KY+1e7mrhheoOUybzRtAXRs7NJwYj8Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733524;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=jsKwp/oTyDRN4++Z9p/9XZNthDUB7NOs9Oj1E3Wp6LE=;
-	b=DBbxfSSpLUdAMXDalB6EvpV7SN463te/+Fy3pvi6rePL6+nBrFOM3m8sMq4hoVsXkjwe
-	 wT5UDXhB0l8lXu/wiZJg0AYWRFwjolU3mO/okRDlsJXYUpjJMh0ALqG8xNTNb2RzysSL5
-	 RWcoRPzZ9zEgExaQS6rSOTdECpvcEPasKcK/etlH8eMqZnQdtqbDwWIyH3z3ZHxEvu/U8
-	 UaclBB2gmfk9SDJtCVDKZQejlF/hst21KTbJpYCvzz5qUYEt7KZB3Aml0ATa7OMUy6C6o
-	 HqwwSd77pitQiBiffGiGdX9ez51Fn1P/uyCLrKnoh8Y78ZLO+EGIyoT1OdGxyWufu9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739939;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=cQ7z0cSTp6JCRSvT76JjTGrZuEWZb1FQzv0IiqpHB+k=;
+	b=w7Fpvbxi5MvuemnSq7Vt9RIPypSQ1GSnCZTczFWp1lVuQjILnbG/Ctf5SJPgXFvGJkAD
+	 pkt2avJni+vBZMRYbzaSx3A3dVtZ/PjQtlBSSsTgDeKH9ygX+dSMI6quq1Bhxzx7Sk4A1
+	 lm8vkF14ojLUgwuoSqKdfuO7NXe204H8mXs+DKKPN167ZOEQgeitVm7ypLYYlxsQKrYyn
+	 LJ7D2RFF5BoadM+jlMZUHNKiXIgGMmXgy9dM0RTQdHYJ7QsXx6/J1U9HREsNf00UGhLrA
+	 n1Eg6CJzAoBeOeRs63XTyt651Bys8tK/mQWXivyPFw5PuIBNRTBv/eoFIz5LIZsKCWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mD18RW0N;
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=kFINxsDx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sSe8xVVM;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ScZePqVH;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wq7CVsqo;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96764606A689
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 12:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96764606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72A7606A32D
+	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 14:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A72A7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mD18RW0N
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261208123840epoutp0377990a4012a7eab0f442ac548e53e53c~vR54NnqVr0325303253epoutp03q
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 12:38:40 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261208123840epoutp0377990a4012a7eab0f442ac548e53e53c~vR54NnqVr0325303253epoutp03q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796733520;
-	bh=jsKwp/oTyDRN4++Z9p/9XZNthDUB7NOs9Oj1E3Wp6LE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=mD18RW0NDknFjDytzQ2zBu3Ln9sXvixLgHQQ3jgFj0g7rIEPtBbJ8WWol9Xo2Ts+X
-	 Ab2uPEEZ3KEuGOxUaA4KJkvjm1aFA1/UUDTNA9kpWgGRlcmh1vUfsc5+05lDztZ7wT
-	 7oufmyiEfWAcjbuKuo1hte7z5Jsl2AMOCPDnflN4=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261208123839epcas5p43ae895815cc76923564257e642b0f824~vR53THdV_3017730177epcas5p4J;
-	Tue,  8 Dec 2026 12:38:39 +0000 (GMT)
-Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jkJRf5Kf3z3hhT4; Tue,  8 Dec
-	2026 12:38:38 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec~vQ9ZKUuha0531905319epcas5p2J;
-	Tue,  8 Dec 2026 11:29:23 +0000 (GMT)
-Received: from green245.gost (unknown [107.99.41.245]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208112922epsmtip1bfbc09fc6f8ab901e7f885d8192e9f3e~vQ9XyVrI62890028900epsmtip1h;
-	Tue,  8 Dec 2026 11:29:22 +0000 (GMT)
-Date: Tue, 8 Dec 2026 16:58:28 +0530
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Mengmeng Zhao <mengmeng.zhao@linux.dev>
-Cc: sashiko-bot@kernel.org, dri-devel@lists.freedesktop.org,
-	linux-ext4@vger.kernel.org, media-ci@linuxtv.org, nvdimm@lists.linux.dev,
-	sashiko-reviews@lists.linux.dev, tytso@mit.edu
-Subject: Re: [RFC PATCH v4 09/13] iomap: don't fallback to buffered io for
- dma-buf iterator
-Message-ID: <20261208112828.b4ntg6aih75avks6@green245.gost>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=kFINxsDx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sSe8xVVM;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ScZePqVH;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wq7CVsqo
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DADB721C94;
+	Tue,  8 Dec 2026 14:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796739937; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cQ7z0cSTp6JCRSvT76JjTGrZuEWZb1FQzv0IiqpHB+k=;
+	b=kFINxsDxRnMJB43N2i+Uuex1ZeEG8k3LLFy1GNvSfyK+XqgNQVe4koSrHLzeQ8AyM4Y6FK
+	K4pMtPwH12o/WbNf3eg6Iwac252lB90DGumqI69E9W5szw6jRGAL+3b+cTsVk6zajC7Jhk
+	agJ6K833VkNG9aJaRN8Q2kqiIjlhdts=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796739937;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cQ7z0cSTp6JCRSvT76JjTGrZuEWZb1FQzv0IiqpHB+k=;
+	b=sSe8xVVMmqrGYZ2Nz5NAJTREHIfytJonPli0RaRoEuUGbF6OV0mJNbhAh65qIqwsi5T4ZC
+	h8B/VW3685ApwPCw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796739936; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cQ7z0cSTp6JCRSvT76JjTGrZuEWZb1FQzv0IiqpHB+k=;
+	b=ScZePqVHi6taqRcPqNI/LVUVNJ7305fd+2zYah+tXe24BW2MoU39EXbYC2/NdMucBpGosp
+	OUrPUmA3V2qlatgR4qor4LjKxvNHo+bFESF8kVYmclSen1zAEDmSB9CB8CzWkw7GF9ara+
+	qBogUkAOKNEhokFFwr+cCWPmuvFboRM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796739936;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cQ7z0cSTp6JCRSvT76JjTGrZuEWZb1FQzv0IiqpHB+k=;
+	b=wq7CVsqoh+OLgYVrU6XuQ8RFAbHE8M4McDO5YgtEf36r4S0m7BYG9cMzsBRYnVuDUVNrJV
+	1W0BZATZeBCFnVDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B0250134C6;
+	Tue,  8 Dec 2026 14:25:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id C6P5ImATGGtlIAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 08 Dec 2026 14:25:36 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 3DB1BC9E17; Tue, 08 Dec 2026 15:25:36 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:25:36 +0100
+From: Jan Kara <jack@suse.cz>
+To: Shawn Shao <shawnq1@163.com>
+Cc: tytso@mit.edu, Andreas Dilger <adilger.kernel@dilger.ca>, 
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	Ritesh Harjani <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, 
+	Amir Goldstein <amir73il@gmail.com>
+Subject: Re: [PATCH] ext4: check fsnotify permissions before MOVE_EXT
+Message-ID: <n5vxpaetifskamdsacgvg6kxjeo4fmpshquil4cebbdwc6ueru@5nlt7hweuo34>
+References: <20261204140055.832696-1-shawnq1@163.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -78,56 +111,101 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261207093012.186688-1-mengmeng.zhao@linux.dev>
-X-CMS-MailID: 20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec
-X-Msg-Generator: CA
-Content-Type: multipart/mixed;
-	boundary="----XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec
-References: <sashiko-outbox-243800@kernel.org>
-	<20261207093012.186688-1-mengmeng.zhao@linux.dev>
-	<CGME20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec@epcas5p2.samsung.com>
-
-------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_
-Content-Type: text/plain; charset="utf-8"; format="flowed"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261204140055.832696-1-shawnq1@163.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[163.com];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	FREEMAIL_ENVRCPT(0.00)[163.com,gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -11.30
 
-On 07/12/26 05:30PM, Mengmeng Zhao wrote:
->From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
->
->-ENOTBLK tells the file system to retry the write as buffered I/O.
->A dma-buf iterator has no pages, so it can't fallback. Return the
->real error instead.
->
->-ENOTBLK from the file system's iomap_iter_next_fn callback becomes
->-EOPNOTSUPP if nothing was transferred, while a partial transfer still
->returns its progress.
->
->Only files with a dma-buf I/O tag reach these branches.
->XFS and ext4 add the tag in the last two patches.
->
->V2: remove mapping -EBUSY to -EAGAIN under dma-buf, which will trigger
->ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned.
->(sashiko review)
->
->Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
->Reviewed-by: Li Wang <liwang@kylinos.cn>
+On Fri 04-12-26 14:00:54, Shawn Shao wrote:
+> The EXT4_IOC_MOVE_EXT ioctl manipulates file extents directly without
+> running the permission hooks used by regular reads and writes. Check
+> read permission on the source and write permission on the donor before
+> moving extents.
+> 
+> Built and tested on x86-64 QEMU against the base revision.
+> 
+> Fixes: f156524e5d72 ("fsnotify: introduce pre-content permission events")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Thanks, I will carry this in v4 of the series.
-I will drop the Reviewed-by from Li, as I dont see review on the list.
-Li Wang, feel free to send your Reviewed-by on the list. I will add it
-the next version.
-I also shortened the comments and documentation text a bit.
+I guess this is motivated by some AI analysis, not a real usecase? You are
+walking into a shady territory of filesystem specific ioctls manipulating
+files where what constitutes a change worthy fsnotify event is a bit
+unclear :). In this particular case the *content* of the file shouldn't
+change after the ioctl, only the underlying storage blocks are changing. As
+such I'd consider this a filesystem internal bussiness and *not* worth a
+notification event. Added Amir to CC just in case he has a different
+opinion.
 
---
-Nitesh
+								Honza
 
-------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_
-Content-Type: text/plain; charset="utf-8"
-
-
-------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_--
+> ---
+> Additional test information:
+> HEAD commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> git tree: 194227446ae61b4971eea1b7bed06856fe3cc477
+> source version: Linux 7.4.0-rc4
+> compiler: gcc 11.4.0, GNU ld 2.38
+> A reproducer and positive/control logs are available privately to maintainers.
+> 
+>  fs/ext4/ioctl.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+> index 83630cd40712c..be272853d1fa7 100644
+> --- a/fs/ext4/ioctl.c
+> +++ b/fs/ext4/ioctl.c
+> @@ -9,6 +9,7 @@
+>   */
+>  
+>  #include <linux/fs.h>
+> +#include <linux/fsnotify.h>
+>  #include <linux/capability.h>
+>  #include <linux/time.h>
+>  #include <linux/compat.h>
+> @@ -1687,6 +1688,14 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+>  		if (file_inode(filp)->i_sb != file_inode(fd_file(donor))->i_sb)
+>  			return -EXDEV;
+>  
+> +		/* Extent movement reads the source and overwrites the donor. */
+> +		err = fsnotify_file_perm(filp, MAY_READ);
+> +		if (err)
+> +			return err;
+> +		err = fsnotify_file_perm(fd_file(donor), MAY_WRITE);
+> +		if (err)
+> +			return err;
+> +
+>  		err = mnt_want_write_file(filp);
+>  		if (err)
+>  			return err;
+> -- 
+> 2.34.1
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
