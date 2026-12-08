@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715420;
-	b=NXB5TgZmLYrx56E8dk6SlLyIMOfcQ7VFrnsHan3MOkgB2lGvraFXkjhxrtWK20vI9++F
-	 riU+HkmvebI08sabjWRU4DToUbkTCgYNRZ/okQ3jBrk+rpS9OKcNNQKf9s3Aq43UZIlg8
-	 MYZGnuEwj/RcKx5clC+hBHRC/OShZ1wbF2Bj4aFISsSM7oLb5mQkXkRNKOxkC/ZRKdNWU
-	 DJDVKU3octy8HWqjAmChEM8elynq57HOePd8ZOeyTWxZaKm5w+sXkPhv8TRR/JP7w2IWz
-	 k5Q6D3m7oCv5o0fGW7AeSUuMO6aBAxUfB7NSDFSgipP0UWY1cFzZymmsiu1L+KaVRtA==
+	t=1796715474;
+	b=Z8gkm1SqAzlmdOQiogbSEnsMzIS93NHbJ5FCQTtV44R39s6la5ccYfk0Lm0RRlJbgVN8
+	 L/KUdcuurVzBBKyiJx3ZuDqVaJHO6wto5CPBmhIQOp2344ZrPZc5kwi3fCjYy6wo8euKa
+	 p4NW1zyxlm9b6QZeOadpBCfTKcrD1CmnAoFmkbFFu3agaW/bL0z7aBYm4I8/raqdRRvnk
+	 hsL2j20L6F8SEQQhH0l0B/l6R4kpAIT1h/MJvy4C8n842ROicCKXTvOiC6/6rUjSWuWCl
+	 KAb7pL31LzdyJoIWTjUunyPrntkYT+iEq0udlfJtEZpt+cg2rGyBxP1PqaD3prTQfMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715420;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+jmots+9mhM9X378PHqznpwdaLzlpiwE7HISjLm7+VM=;
-	b=EkBJ5ENLaBErl9AGFPD0aaUTcRtS6ShtWMZLRBKGMaMAaODMDqpdhMQRxbPW79a/N2Io
-	 dqqE2ES99kSeyhfNmlhq8FGJpuhqf2B8xSlMj2qINXFPt2+XlGIlksiHkjfTOpen0ox+2
-	 GsOHRhUlYVVjaCnaK1D3kW7rzNK+sVVh1aixF8R7Lxd6WGpMsTR9/Ndo/vtJE+KxGZs/Y
-	 mYxjFeOMo2i3RneNyp7VoNKvGx+6acBDyQqJk+EP7icPYnwm6ryNZ8RlmToD/ad4ZcUQh
-	 zdVUJrCX59I7aUcpEkmmkF56UValA9AAjRsi0rQumsTx6uusnA2VXiPl2VPm8w4jemw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715474;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=rhyl7JmJpBN2AYOfnBCNUYhfVxuzohfD5YNNEchAPMA=;
+	b=TIgZ/mbFPMjoOW2vrgorL9r3MW+jmjUVstFGwyQpwDQUHAbH4DU4jXlrcM5JjBxpi9pX
+	 +PuIT7asnQ1olzHJDSqX4NF+ZuNxQPBGrBy8a/7PqGAFMU61jbv4OwM61Eom/q+z4CVi+
+	 8fWwpJ9wKuZwk4bgOe+wVLFSXLeCF30eOv35V5yAAywuYey+0ncozfltHIGYAn/z4cV6R
+	 Z1kBsudSXLr6eJi4vFvYZ1e2I3U6Ev3NOnOIN4qY2EvvZbFow/lWNooAh58cH4aXgGLZg
+	 JnYsGXJJZFSNlwuNWKyB6vnMRoxFtKsQbPPoujiz+l6FFDqjbyvTMzWk83x50K1IxDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOPp4+9h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867A0606A31D
-	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:37:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOPp4+9h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32411F0092B;
-	Tue,  8 Dec 2026 07:36:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796715420;
-	bh=+jmots+9mhM9X378PHqznpwdaLzlpiwE7HISjLm7+VM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EOPp4+9hnIkLWdwJc3u/vLxMzNE5Uc4ZjthhHmcHzIwy3pviaocfGCJIjvNHVkFaj
-	 iADoPx05wEpH9mHhH5zmfAx64jdLftyi17JcxIwC9ZuHuDHIejaA3TJ8TuGRwITpE4
-	 fB6R6E5TablrT/jyYhkTmv93ogGKXUZPFHL6NFEfSPmMTRRkuwSg9tx+aBQ8wFyDyX
-	 o8eFNC28/2QUz3/VGRqmuB3eyV0yJB7ozSsyPxGcoK1f7O1QGUoi6CsWGMl7ibIXNt
-	 njwsj6xIRWN/l4IDkGCBo/rflQHH5wtM9GbU4tfDtqXcpFVPooXYmNdOZJPpOJ+w1R
-	 FW6RoPdLb/kOQ==
-Message-ID: <sashiko-outbox-255928@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: account buddy cache as kernel file
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julian Sun" <sunjunchao@bytedance.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261208072545.672340-1-sunjunchao@bytedance.com>
-References: <20261208072545.672340-1-sunjunchao@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59021606A32D
+	for <linux-ext4@vger.kernel.org>; Tue,  8 Dec 2026 07:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59021606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 53F7568CFE; Tue,  8 Dec 2026 08:37:50 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:37:49 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v21 13/23] xfs: use read ioend for fsverity data
+ verification
+Message-ID: <20261208073749.GC29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-14-aalbersh@kernel.org> <sashiko-outbox-255149@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,25 +53,66 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 07:36:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-255149@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-> ext4 stores its multiblock allocator's buddy bitmaps in a per-superblock
-> internal inode (sbi->s_buddy_cache). This cache is shared across the
-> filesystem, bounded by two blocks per block group, and consists of clean,
-> reclaimable folios.
->=20
-> Currently its folios are charged to whichever memcg happens to load a
-> block group first, inflating that cgroup's memory usage and risking
-> unnecessary memcg reclaim or -ENOMEM under a tight memory.max limit.
->=20
-> Mark sbi->s_buddy_cache->i_mapping with AS_KERNEL_FILE when creating it
-> in ext4_mb_init_backend() so its folios are charged to root_mem_cgroup
-> and accounted in NR_KERNEL_FILE_PAGES.
->=20
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+On Mon, Dec 07, 2026 at 09:21:37PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can sharing iomap_ioend_bioset between file data reads and
+> integrity-protected Merkle tree reads deadlock under memory pressure?
+> 
+> On a block device with bdev_has_integrity_csum(), xfs_get_iomap_read_ops()
+> selects xfs_iomap_read_ops (backed by iomap_ioend_bioset, 32 reserved
+> entries on 4 KiB pages) for both file data reads and Merkle tree metadata
+> reads.  Completed data bios stay allocated from iomap_ioend_bioset while
+> queued on fsverity_read_workqueue and throughout fsverity_verify_bio(), and
+> are only freed afterward in iomap_finish_ioends().
 
-Sashiko has reviewed this patch and found no issues.
+Yes, this sounds real.  Looks like we need a separate bio_set here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208072545.6723=
-40-1-sunjunchao@bytedance.com?part=3D1
+> > +	if (IS_ENABLED(CONFIG_FS_VERITY) && fsv_ioend) {
+> > +		ioend->io_private = NULL;
+> > +		if (!error) {
+> > +			fsverity_enqueue_verify_work(&fsv_ioend->work);
+> > +			return;
+> > +		}
+> > +		mempool_free(fsv_ioend, &xfs_fsverity_ioend_pool);
+> > +	}
+> > +
+> >  	iomap_finish_ioends(ioend, error);
+> >  }
+> 
+> [Severity: High]
+> Does enqueueing fsv_ioend->work without calling fs_bio_integrity_free(bio)
+> deadlock on fs_bio_integrity_pool and integrity_buf_pool?
+
+s/does/can under worst case conditions/, but yes.
+
+> >  	if (ioend_flags & IOMAP_IOEND_INTEGRITY)
+> >  		fs_bio_integrity_alloc(bio);
+> >  	bio->bi_end_io = xfs_end_io_read;
+> 
+> [Severity: Medium]
+> Does unconditionally setting BIO_COMPLETE_IN_TASK right after this add an
+> unnecessary workqueue hop for fs-verity reads on non-integrity storage?
+> 
+> When IOMAP_IOEND_INTEGRITY is not set, bio_endio() punts every completed
+> fs-verity read bio to bio_complete_wq (which lacks WQ_HIGHPRI), where
+> xfs_end_io_read() only enqueues fsv_ioend->work onto the WQ_HIGHPRI
+> fsverity_read_workqueue.  That adds an extra kworker wakeup and context
+> switch per read bio and exposes completions to normal-priority scheduling
+> delays.  Since fsverity_enqueue_verify_work() and mempool_free() are safe in
+> atomic context, setting BIO_COMPLETE_IN_TASK only when IOMAP_IOEND_INTEGRITY
+> is set (and using bio_complete_in_task(bio) before iomap_finish_ioends() on
+> error) would avoid the extra hop.
+
+Yes.
+
+> Flushing fsverity_read_workqueue (or draining in-flight fs-verity ioends)
+> during unmount or exit_xfs_fs() would prevent executing unmapped module
+> text.
+
+Yes, we need that.
+
