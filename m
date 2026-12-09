@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858594;
-	b=zsbWlCJtXM6Btyo8k0schOXK/MHx5dN4wAzLTUa/NwPsLiYOWXzfZ896nDLr+nUOdEwK
-	 4wiw57aBRCafaVSbcKkZsu6UAg+4kynbdLH4D0/dQojJAgBF+Kd8pD7TOn97sJexgktm5
-	 /EbFwkSGTeBCnhX2slhaMeMNK+obXh4bixepzaqNeVYoXdb8dpBsEtpA5d9UwOQVA/JRP
-	 JLmaTK79YyL6wUdYz49BP5SVS1/OmT925hIkAHVBrMC5T9+LDvbClhWBnSzvLt3np7tUy
-	 dLokWzJFpq5SXRBDBnUwsl0KfZOn6Ei9EuK0lj39I5Eh1H8vnEZGj2NW1IdzBxy+mIw==
+	t=1796859632;
+	b=w/JT/SfJ+8QwGgyWhwuB3uvPa+K/Bb5L816yVX466MOSX0OLyr5PZ5eaJnhKoZlAxuOQ
+	 PAnnUSF77WuJNJYvQvQonuPBDg6gPdgS5vdhU2JSKXlLIgYs8s8aM1GsztGSagf6K31Op
+	 zhjfJakLyTUqHpXTaRqJ+c4o9td0+vlZAKDNzKx/P5k8UOQJ1cuKF05g/GVAuF7Z7O2m3
+	 uLy0GsvWH5MZIiejMZeVfbksQ9TXIBEpnP/NK2j3nbLOi/xRHFYb8s0bWCw52mJqHpumK
+	 q/v4G8GdQobSbnscFkHGXRDYq/51dVjBDN5dgs2+h8xgVRWXHJ033KtvzUQi+2reT4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858594;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g9G3Z8E8XlYvtTqBCzRx8kFE+OwNPBB3xvqyDt78cEo=;
-	b=jU4pk8HGinuO5Y0YqEqJe2CguYd/UNwTdqyT1DlHMj66d5vKaEIOvdmvlRoc9tqsm3E2
-	 bzzYBdM5MhOzIo7TN94Ajsqkh0BoTmMpxKlEB4FrC8XGDv0qymI1MtrVJxz1Bo3q8nhFq
-	 U2iF6DI3GmZmOneqo8m9y7LY885arHXwXySrJJpBvCgFZ9E4pnF01gAl00x5tXIVPeCAg
-	 huDnLoHOcLSAVMBI4nGe0ZseWv8FhwBPLTBEiGVx5n59hflj1HWDKaNrB3/wRLilI5Pzs
-	 IRpo4LphOG7ztOj+AZSZmc3I86+U9J3209zQcq7SbVQneWDgd5KzMElWhItnrlkkQDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859632;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3rQYKvYA+ZBF+D46UyXypF5ujFggBlFmemKwBUxpe+8=;
+	b=fQla/8QVu3UQOOUxKmCckmsirnbqSzH/IcXLhNPU57SFslz44begxKgTUii/yG90o7Ni
+	 KVOSJgo5t8O2E1Gzi9GvGZZ8TmT6n08A6LY/bPiICbFgd8Lcs71jy6nLFlfWzyUV27ivs
+	 D49hQnrF/YyE3BVjLt3ALgT9S6VAkgpLf/nyATWG9Br484rMQ8NQOnT6FdPDm50WgESOz
+	 3juThwOrUG5gFJUwq+xeDyMWMKIht/vACT79kfXNq7CnJp1OOYbcqMh95uJx2X5O62Zcl
+	 S6Aw7o/UHwVBtLxjB4kipl6/ZCM2ZdERIxWzs9Z8qK+4pjQOnJz7+01MNebuyPaJMLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGNVAXtC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WB3ni3Wz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D4D606A31A;
-	Wed,  9 Dec 2026 23:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6561606A31A;
+	Wed,  9 Dec 2026 23:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGNVAXtC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956BE1F0092B;
-	Wed,  9 Dec 2026 23:23:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WB3ni3Wz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567BD1F0092B;
+	Wed,  9 Dec 2026 23:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858593;
-	bh=g9G3Z8E8XlYvtTqBCzRx8kFE+OwNPBB3xvqyDt78cEo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGNVAXtCcrVSwIU+Rj0i0t6RjtgWHhpH4lHWH2z39fSKxtY5nGZe3QoZVtyZgCSYn
-	 xUAQHMQJ/uaxh8DUgFsPDtVQfWBnTEil6tgAFGFeUQMvUI6D5I9AqHdkLu/S5mZOQb
-	 mFpcVhx5gGRLuyuHxtNZ5JCRgC3HqTHLhtZQcbDlXNXrIG7axuSbwfNT9rfj476dMa
-	 J+bYbyD7G3A0tN2aAF16H5kpDU4Nw0tFSxkGQNbsxMWpcZR0iKfhnex/PwUDiQGBVK
-	 w+zw+NtGjrvIKST97NkQfNr0NCYQD6W3xFB6zJ+rNoLk5njC/qs6vutzZKY9wd4oHT
-	 oZV3fzb08YVKA==
-Date: Wed, 9 Dec 2026 15:23:12 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Andrey Albershteyn <aalbersh@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 16/23] xfs: add fs-verity support
-Message-ID: <20261209232312.GC2029@quark>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-17-aalbersh@kernel.org>
- <sashiko-outbox-255262@kernel.org>
- <20261208074454.GE29399@lst.de>
- <20261209073318.GJ2380@sol>
- <axkb2Q1AuonhM0gQ@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
- <20261209225807.GB2029@quark>
+	s=k20260515; t=1796859632;
+	bh=3rQYKvYA+ZBF+D46UyXypF5ujFggBlFmemKwBUxpe+8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WB3ni3WzN5DPYrQhhOZCpZ/F72KEJ0cYNqfhMPrYsyq2LXCRjEtRaQbgbKK9ksBd/
+	 xstzAuDMnPrqAsTl1R0PZsz7qtzqhxO+1JkHe0Tzgpe6Z/WNdZzZX/hvs8lHNAWvC0
+	 //XB4xzCv5YGz1JXWik7kNuYbg1xJ6EV0epVdJJqjaRuRw67vuyYCcW9SmjpgQAyHe
+	 RlU0Vro8fdcRZ7/byWouB9qNPag2urdNgw5FWwSMW5KC5QCfVTtwg1dex8SMdQu30s
+	 IKYsKrOFBY0THwWstZcCDM/xCekN70zuAc+X8bbQQF2vP7UiCuN4PfI/5XP+8TbsMs
+	 JYfyUWADSUR0w==
+Message-ID: <sashiko-outbox-259867@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle
+ tree
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eric Biggers" <ebiggers@kernel.org>, fsverity@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, "Andrey Albershteyn" <aalbersh@kernel.org>, "Christoph
+ Hellwig" <hch@lst.de>, dsterba@suse.cz, tytso@mit.edu
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -66,74 +61,146 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209225807.GB2029@quark>
+Date: Wed, 09 Dec 2026 23:40:31 +0000
 
-On Wed, Dec 09, 2026 at 02:58:07PM -0800, Eric Biggers wrote:
-> On Wed, Dec 09, 2026 at 10:56:56AM +0100, Andrey Albershteyn wrote:
-> > On 2026-12-08 23:33:18, Eric Biggers wrote:
-> > > On Tue, Dec 08, 2026 at 08:44:54AM +0100, Christoph Hellwig wrote:
-> > > > > [Severity: Medium]
-> > > > > Can unlocked buffered writes here race with online BMBT repair and pNFS
-> > > > > block layout mapping?
-> > > > > 
-> > > > > enable_verity() drops inode_lock() across build_merkle_tree(), so
-> > > > > xfs_fsverity_write_merkle() creates delalloc extents and dirties folios
-> > > > > without holding XFS_IOLOCK_EXCL or XFS_MMAPLOCK_EXCL.  Neither
-> > > > > xchk_setup_inode_bmap() nor xfs_fs_map_blocks() checks
-> > > > > fsverity_is_building(), so both rely on those locks to keep writers out
-> > > > > between flushing/invalidating the page cache and taking XFS_ILOCK_EXCL:
-> > > > 
-> > > > Err, yes.  The decision to not hold the inode_lock in enable_verity
-> > > > does look quite sketchy to me.  Eric, how much of a real life concern
-> > > > are things like chown while building the merkle tree?
-> > > > 
-> > > > For now I feel like trying to fix this in XFS without an agreement
-> > > > from the core code is iffy, so I don't think we should block the
-> > > > series on it, but we need to keep it on our mind.
-> > > 
-> > > The reasoning is documented in the comment:
-> > > 
-> > >     /*
-> > >      * Build the Merkle tree.  Don't hold the inode lock during this, since
-> > >      * on huge files this may take a very long time and we don't want to
-> > >      * force unrelated syscalls like chown() to block forever.  We don't
-> > >      * need the inode lock here because deny_write_access() already prevents
-> > >      * the file from being written to or truncated, and we still serialize
-> > >      * ->begin_enable_verity() and ->end_enable_verity() using the inode
-> > >      * lock and only allow one process to be here at a time on a given file.
-> > >      */
-> > > 
-> > > It's been there since the original fsverity commit.  There's also a
-> > > message on the mailing list from me in 2019 (no replies) about it:
-> > > https://lore.kernel.org/linux-ext4/20190703201440.GB10080@gmail.com/
-> > > I don't think there's anything else.
-> > > 
-> > > If there are race conditions that were missed, and it looks like there
-> > > were (concurrent FS_IOC_SETFLAGS for instance looks to be problematic),
-> > > I guess we need to change it.  Let me know if you will send a patch,
-> > > otherwise I'll try to put one together.
-> > 
-> > I will include a patch as part of the series (then sashiko will also
-> > review this together).
-> > 
-> > For XFS, I then can drop check for tree being built in fileattr,
-> > reflink, scrub, and bmap.
-> 
-> It looks like this is problematic enough for ext4/f2fs/btrfs too that
-> this should be fixed quite soon.  So I'll just send out a patch now,
-> targeting 7.4-final.  You can rebase onto it as needed.
-> 
-> (You should also feel free to resend it in your series, if that helps
-> get Sashiko to review your series.  But I'll likely be applying it on
-> its own sooner.)
-> 
-> Thanks,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] fsverity: enable_verity() i_rwsem hold allows unprivileged VFS
+  lock DoS
+- [Medium] fsverity: enable_verity() holds i_rwsem across
+  request_module()
+--
 
-Sent at https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org
+commit 24ac2a9f6aa2241aebe26aac52e0925776fd4d0c
+Author: Eric Biggers <ebiggers@kernel.org>
 
-Note: it makes some of the verity-in-progress checks redundant.  I
-didn't attempt to drop them yet; that can be done as a follow-up.
+fsverity: Hold inode lock while building the Merkle tree
 
-- Eric
+This commit holds i_rwsem continuously from ->begin_enable_verity()
+through ->end_enable_verity() to exclude concurrent operations that
+modify inode state without a writable fd, and switches Merkle tree data
+reads from __kernel_read() to filemap_read().
+
+Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+
+> diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+> index fe8493280b77a..364a1d61bc7af 100644
+> --- a/fs/verity/enable.c
+> +++ b/fs/verity/enable.c
+
+[ ... ]
+
+> @@ -228,27 +252,25 @@ static int enable_verity(struct file *filp,
+>  	trace_fsverity_enable(inode, &params);
+> =20
+>  	/*
+> -	 * Start enabling verity on this file, serialized by the inode lock.
+> -	 * Fail if verity is already enabled or is already being enabled.
+> +	 * Hold the inode lock continuously from ->begin_enable_verity() through
+> +	 * ->end_enable_verity().  This serializes concurrent enables, and it
+> +	 * excludes operations that deny_write_access() doesn't, i.e. ones that
+> +	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
+> +	 * It's also required because ->write_merkle_tree_block() may do
+> +	 * buffered writes to the pagecache.
+>  	 */
+> -	inode_lock(inode);
+> -	if (IS_VERITY(inode))
+> -		err =3D -EEXIST;
+> -	else
+> -		err =3D vops->begin_enable_verity(filp);
+> -	inode_unlock(inode);
+> +	err =3D inode_lock_killable(inode);
+>  	if (err)
+>  		goto out;
+> +	if (IS_VERITY(inode)) {
+> +		err =3D -EEXIST;
+> +		goto out_unlock;
+> +	}
+> +	err =3D vops->begin_enable_verity(filp);
+> +	if (err)
+> +		goto out_unlock;
+> =20
+> -	/*
+> -	 * Build the Merkle tree.  Don't hold the inode lock during this, since
+> -	 * on huge files this may take a very long time and we don't want to
+> -	 * force unrelated syscalls like chown() to block forever.  We don't
+> -	 * need the inode lock here because deny_write_access() already prevents
+> -	 * the file from being written to or truncated, and we still serialize
+> -	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
+> -	 * lock and only allow one process to be here at a time on a given file.
+> -	 */
+> +	/* Build the Merkle tree. */
+>  	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+>  	err =3D build_merkle_tree(filp, &params, desc->root_hash);
+>  	if (err) {
+
+[Severity: High]
+Can an unprivileged user hold i_rwsem here long enough to pin
+sb->s_vfs_rename_mutex across the entire filesystem?
+
+build_merkle_tree() hashes every block up to inode->i_size without
+skipping holes.  With PAGE_SIZE blocks and SHA-256, a sparse file only
+writes about 1/128th of its logical size as Merkle tree blocks, so a user
+with minimal disk usage can hold inode->i_rwsem for minutes to hours.
+
+A concurrent cross-directory rename() on that file acquires
+sb->s_vfs_rename_mutex in lock_rename() and then blocks uninterruptibly
+on inode_lock() in vfs_rename() -> lock_two_nondirectories().
+
+This stalls all cross-directory renames on the filesystem for all users
+and triggers hung-task warnings (or panics with kernel.hung_task_panic=3D1).
+A concurrent unlink() similarly pins the parent directory's i_rwsem in
+vfs_unlink().
+
+[ ... ]
+
+> @@ -285,13 +307,8 @@ static int enable_verity(struct file *filp,
+>  		goto rollback;
+>  	}
+> =20
+> -	/*
+> -	 * Tell the filesystem to finish enabling verity on the file.
+> -	 * Serialized with ->begin_enable_verity() by the inode lock.
+> -	 */
+> -	inode_lock(inode);
+> +	/* Tell the filesystem to finish enabling verity on the file. */
+>  	err =3D vops->end_enable_verity(filp, desc, desc_size, params.tree_size=
+);
+> -	inode_unlock(inode);
+
+[Severity: Medium]
+Will calling fsverity_create_info() with i_rwsem held deadlock against
+request_module() when IMA is active?
+
+With builtin signatures enabled and a non-empty .fs-verity keyring,
+fsverity_create_info() -> fsverity_verify_signature() calls
+crypto_alloc_shash() in pkcs7_digest() and crypto_alloc_sig() in
+public_key_verify_signature() without CRYPTO_NOLOAD.
+
+If the algorithm is not yet loaded, crypto_larval_lookup() calls
+request_module() and waits for /sbin/modprobe to exit.  If modprobe mmaps
+the target file (such as libc.so) with PROT_EXEC, IMA's
+process_measurement() blocks on uninterruptible inode_lock():
+
+FS_IOC_ENABLE_VERITY                /sbin/modprobe
+--------------------                --------------
+enable_verity()
+  inode_lock_killable(inode)
+  fsverity_create_info()
+    fsverity_verify_signature()
+      ...
+        crypto_larval_lookup()
+          request_module()
+            call_usermodehelper_exec()
+            (waits for modprobe)
+                                    ima_file_mmap()
+                                      process_measurement()
+                                        inode_lock(inode)  <-- deadlock
+
+Both modprobe and the kworker waiting on it hang in uninterruptible sleep
+until the FS_IOC_ENABLE_VERITY caller receives SIGKILL, stalling other
+operations on that inode across the system.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209231745.5381=
+9-1-ebiggers@kernel.org?part=3D1
