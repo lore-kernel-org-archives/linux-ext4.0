@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801600;
-	b=jz1eq+beK48DI6g3h0G7Ahm28vOcVXFSKnYLYdEaoKHA3uaJB6WGWE4dIc3dqTftXsyI
-	 g6B/VduGYQkUAqeN89StUcaEbzjmILAs+pPW/v8NtU62NOaikvd64YNd24sEXr5oQ3JhV
-	 z0fpezeR8nCIJ90nnr7qQkRmTlaew9VvDBQhCdRz1BaNxIfW+Qip/GfUXv06/vGSYTEaE
-	 +m1RMFYx0SqLI1Rd3YqUagyZWPZX2APkKujQOr1c4OSA3ufPYdrEU5lWlRgtZ7ekRvbfq
-	 UIOUf7qV/OSVzCQPQgEk8iDeNzD+Vy7fYQ7FAHg/2JXclXJGkk6Dpb3FdCBtnG2a1wA==
+	t=1796801946;
+	b=AdqMF12S1tzUTJ1vo/j4Ddu3LV3T2LvCH/gzfpobhNR3moFwY9L/LjNYCZkFv9fg8LoT
+	 l2kaxALQo1k05hFihYPf+NAeNnY2oarW+KEFAG2hAgBctt5Hd1hSjjv0m4OYdwDyVGVxt
+	 trA7R0TnukDIJ3uM3SQq0vpbBfZ1h7zbES2seErbFrmfsiyJckXF/58dQI0DVe9Wdlac7
+	 p9+vZWKrvv4CWu8oPRT6fKh3Hgsm39uCSRmjTZU2u4UqLtGFLBM0E3iD63f7hTg/e6bOG
+	 Y4wHurBFaJ3FUoEFqOac9fL0O3Pw8BI7IErfTOW+GgHDdKYnZDzHS+4pMVyC6bE64hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801600;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eANRwj9OGFDte31Q8OABdiemNcosZpqINqI38XyJ+6E=;
-	b=HEpUadrY1bl7gzy+frZSID0FG1G5Nr6/XifZEtZfmRVGpedUAtsGzRcyU9DnXJFobtHx
-	 sWGKsv+7ouZmG0gSyXQNJ6j5InbYo5OKwPa3yCWQ4wkZYem2PPA1HZtncAApsC+kcxolK
-	 96/QBHbaOHf2YZcJe1hVYjJEIc6gWEeKOPIqIdkcSFO610b4R+qPw7YnYZFLf0MfPqqh/
-	 0EfZlP9G/w1yBekySeq1G8nTWSwdOlx8hNyJj2AmPGwt5MfVBVWrhgelHhKCHfttZrHFm
-	 0JQd9NvgqRI3YqkjNYSCBUUYQOfhnp97HlTKNQ3RlFcZMk6354nm11yqNPIqE9/SZDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801946;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=wFxo5E23x8Q6sb0spBiiimEOVohthlykxrgpcDaWmts=;
+	b=GGQayPx/FTkEjGYhBgOIWnE6y3pZs1+N8VDmKQ8VhkQZkoAXORe+QATfh0KgK0WJNtEL
+	 EW6yQnZ3Ad+jRSe8zc/zyimgdkScOlybMayYcL6QyaWehY9qtiAl41H5oJhWkqJ/s+W6t
+	 al95UdOxnExsBEYOkLk3S0pjvNkiTDLlAlMZIq1qlvbHI6oaY28tCcZwrUee6cw1krvYz
+	 kBx6OqoYr3zhczyv49p7mh7vVgeAmFhdq0ekgV5pW6auNwSo8LVieT14pRNC4OQFTrYZo
+	 65XVwLHRxyCb8QhxNs+67nD0dBsGfoEeKQGzA4v9fuwKFkFsS6mAGxo0XkNizZWI3ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ABAA/LOd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7997A606A31D;
-	Wed,  9 Dec 2026 07:33:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABAA/LOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7EC1F0092B;
-	Wed,  9 Dec 2026 07:33:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801600;
-	bh=eANRwj9OGFDte31Q8OABdiemNcosZpqINqI38XyJ+6E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ABAA/LOdo6ZPJcJBjWTpFC8gIz1H95o75rs4eYe4J1l1zlkT7XFIrC0a96PQVPbE2
-	 asgLtsgaozNXVA2eYE83LmiW8IYI71sC/X4/yUSkP+AUieFUTZEF0i5V095loL286S
-	 s7AdjgxKmIfFXTXbTNK4oBKf9gZmJh6XbMCJNBAovcDnFXZBeI+xCY4FeopQgZ5etr
-	 z8QvMZTNxjB9B3NB3GxTow+Jhj5xZSE9IiEUHtkEKwIcMMjP8TfgTOWC+Hshldzg0n
-	 o4vap59ueMhkg01ahDSfmNNCeFH3/8kpOn67PqJOwRRtd/xyD1ue8r2RYdYg2uhYAj
-	 X5xcw1cZRYuIA==
-Date: Tue, 8 Dec 2026 23:33:18 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev,
-	Andrey Albershteyn <aalbersh@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61250606A31D
+	for <linux-ext4@vger.kernel.org>; Wed,  9 Dec 2026 07:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61250606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id B67F268D0A; Wed,  9 Dec 2026 08:39:01 +0100 (CET)
+Date: Wed, 9 Dec 2026 08:39:01 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
 	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
 	Carlos Maiolino <cem@kernel.org>,
 	fsverity <fsverity@lists.linux.dev>,
 	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
 	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 16/23] xfs: add fs-verity support
-Message-ID: <20261209073318.GJ2380@sol>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-17-aalbersh@kernel.org>
- <sashiko-outbox-255262@kernel.org>
- <20261208074454.GE29399@lst.de>
+Subject: Re: [PATCH v21 13/23] xfs: use read ioend for fsverity data
+ verification
+Message-ID: <20261209073901.GA25300@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-14-aalbersh@kernel.org> <sashiko-outbox-255149@kernel.org> <20261208073749.GC29399@lst.de> <axg1ERXcRP5G8u_r@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -66,53 +55,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208074454.GE29399@lst.de>
+In-Reply-To: <axg1ERXcRP5G8u_r@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Tue, Dec 08, 2026 at 08:44:54AM +0100, Christoph Hellwig wrote:
-> > [Severity: Medium]
-> > Can unlocked buffered writes here race with online BMBT repair and pNFS
-> > block layout mapping?
+On Tue, Dec 08, 2026 at 05:58:26PM +0100, Andrey Albershteyn wrote:
+> > > Flushing fsverity_read_workqueue (or draining in-flight fs-verity ioends)
+> > > during unmount or exit_xfs_fs() would prevent executing unmapped module
+> > > text.
 > > 
-> > enable_verity() drops inode_lock() across build_merkle_tree(), so
-> > xfs_fsverity_write_merkle() creates delalloc extents and dirties folios
-> > without holding XFS_IOLOCK_EXCL or XFS_MMAPLOCK_EXCL.  Neither
-> > xchk_setup_inode_bmap() nor xfs_fs_map_blocks() checks
-> > fsverity_is_building(), so both rely on those locks to keep writers out
-> > between flushing/invalidating the page cache and taking XFS_ILOCK_EXCL:
+> > Yes, we need that.
+> > 
 > 
-> Err, yes.  The decision to not hold the inode_lock in enable_verity
-> does look quite sketchy to me.  Eric, how much of a real life concern
-> are things like chown while building the merkle tree?
+> I suppose this an issue for bio_complete_wq too, right?
 > 
-> For now I feel like trying to fix this in XFS without an agreement
-> from the core code is iffy, so I don't think we should block the
-> series on it, but we need to keep it on our mind.
+> BIOs in-flight
+> -> unmount xfs.ko
+> -> BIO completes
+> 	-> xfs_ioend jumps to iomap to iomap_finish_ioends()
+> 		-> unlock folios
+> 		-> xfs.ko gone
+> -> return back to xfs_end_fsverity_io_read()
 
-The reasoning is documented in the comment:
+Actually I think we don't need either.  All fsverity reads are
+issued by the page cache, and inode teardown waits for the completions.
 
-    /*
-     * Build the Merkle tree.  Don't hold the inode lock during this, since
-     * on huge files this may take a very long time and we don't want to
-     * force unrelated syscalls like chown() to block forever.  We don't
-     * need the inode lock here because deny_write_access() already prevents
-     * the file from being written to or truncated, and we still serialize
-     * ->begin_enable_verity() and ->end_enable_verity() using the inode
-     * lock and only allow one process to be here at a time on a given file.
-     */
-
-It's been there since the original fsverity commit.  There's also a
-message on the mailing list from me in 2019 (no replies) about it:
-https://lore.kernel.org/linux-ext4/20190703201440.GB10080@gmail.com/
-I don't think there's anything else.
-
-If there are race conditions that were missed, and it looks like there
-were (concurrent FS_IOC_SETFLAGS for instance looks to be problematic),
-I guess we need to change it.  Let me know if you will send a patch,
-otherwise I'll try to put one together.
-
-It will make it quite easy to create a situation where the lock is held
-for a long time.  But other syscalls like write(), truncate(), and
-fallocate() can do that too.  (And at least it checks
-fatal_signal_pending(), so it can be killed.)
-
-- Eric
