@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799146;
-	b=BkIflwW8nN87JfT5YooR3OOmwi/EtBuZIOTFfmX113UWrU9xAe4eczLPr+OO5X5B7gEG
-	 V/WZmQjbO5mYuzNsE/VUl7LLPx7fFT9gkaknZAQjJqO0Ug1yPvqa7drLD/GndVmvuoj2C
-	 mAGIxx2Oywrt1gHOoCj69/phIs3rJiHYmXRXar6m3QEzRCrqGIg8dSXVHRuwvfqJOBr+x
-	 VgRW9QCLA8TI5trg4wUMPqepkR69kDIVsRL6cxobInZ/iIhmcY/vi6Ie6xOtK+Cz6vCbL
-	 XAmf2j1bzds0KqexnsQWsQEIbPCpxdVqDT8wSzMAQEQg5YGOc7VNOyBXQOZikS19qTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799146;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=T269t9IJSp2xdk8uEATZ6lIyOQibfoFhHNIv6+D1yL4=;
-	b=hndzJHxKT7/oyUR1td8wGZgeoMHkceJ5aDbqY2FixAnVUh/hNgfjo4/LbqzMphkQx+W3
-	 33CrT19H0daccwK/ciTGLMp1K84Hcqj6LMIVn8UNf1UXa5MRJ/wIMJjNEVUJygNYdllTh
-	 rlX1u89i12pGpzyyE4zQJCOXvofxfh5PREr3wwZ+SU7wCUtjTNVQuHT3Fx05LRnddRyXD
-	 6r/rTQv5X094KNF5HHYAHdIn38KMaVq4tvqcTuC4wq1eRwDALeV9KU9ZkY7ATAQHCtnEZ
-	 6AMNVhIyHiJiBi2t1Jkk4MdKIOdIOEV9jLgMRF6dvRH/d50fonZ8TH8xs9jgVIFBd3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=varuniyer.net;
-	spf=pass smtp.mailfrom=fe-bounces.varuniyer.net;
-	dkim=pass header.d=varuniyer.net header.i=@varuniyer.net header.a=rsa-sha256 header.s=fe-a0685bee2b header.b=ngA9Q5na;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=NoXYSQsw;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796799388;
+	b=bdCm4Y0HfH7eH9980g97sGCHsFxLbbgGL1r2YqjywGAw87RK+XieJynLWNUW1/1W9Ktz
+	 mUBmCVSNsZcIIcwIcO8rh0Osm+w/iFdXkbx1SimR/xctZBpt7Og+OOwrW7CjxRHB2qeyU
+	 iaIEmHVAAIsRZRfE2UZ1VlyB9NlnQ9e9W5+mGFhVVuLjb6ZiltZfLMlAqsPcTZtGQOa33
+	 51HkQc5lrxZa1lWcP7F94rg4V3jkJ6FUKBVTfE5/AASJXok9gRkSmiIIgigkFKX9EYqMD
+	 DJkbuMIBr0SIj3tjwgs0xazp25PJHGXRM+/cmCwubcnf5wuOZyUsZSIO9Er/H9nM1iQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+	b=MWPfbNaS1eaATJ8fUVN9piq6XPXff+bWW7perHRrX/6ziHVsdwBUHyG70j4gKrS7hKI2
+	 S5GU2KzcMvzljnnb13lPMtAwSqspOCCPcMwhc4BQD4NoSUTIIljUkxswWY5iru5WYVcEe
+	 VYxtpkLr6fk/HKgzxexMS7cJDIs/6k1MuzdGdMatb7u+apanYF2ZUS2loBvFXZ8tgRMkr
+	 jQ5F9q2bbVXdSaYX3o2bbd34iF/HxyNbMQeHPbScanEqlmrEWBsk5HfJZzQS2ACDQ86Ct
+	 XlilzcoVgbJswl+hmsnhJjdBNePjDopOZ6PILt+/p1pa4CP70YdEDcWoyzUgG+rUZYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h26vB1ek;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5AC606A31D
-	for <linux-ext4@vger.kernel.org>; Wed,  9 Dec 2026 06:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=varuniyer.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.varuniyer.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6F5606A32D
+	for <linux-ext4@vger.kernel.org>; Wed,  9 Dec 2026 06:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6F5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=varuniyer.net header.i=@varuniyer.net header.a=rsa-sha256 header.s=fe-a0685bee2b header.b=ngA9Q5na;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=NoXYSQsw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=varuniyer.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-a0685bee2b;
- t=1796799140; bh=T269t9IJSp2xdk8uEATZ6lIyOQibfoFhHNIv6+D1yL4=;
- b=ngA9Q5natwigNTWMQ5fU25BWMEIa4WMTpjU8Zlay2AwTIaHvBvdnGfurbYp/jpH6nx2xSrUH1
- K4uFGZbM0i7PpGPBG2wLmJZdNopy2XDtQ8Pp0l0SBrHVCQYoMnTvXMik/mPbVfzWm+FHzPFt1Tx
- Br3ZR74K2sB0czxnz9POzI0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796799140; bh=T269t9IJSp2xdk8uEATZ6lIyOQibfoFhHNIv6+D1yL4=;
- b=NoXYSQswWugNTHRlCteMIdA8CN3/4TfgieuDPaWGV6HT0JcpJge0RSW6iMwdl/2k8cLhnsslM
- OpRLwadfhnbPQH+JM8sNzVnZhZ4H1bQbE8ejHCbyJ7jAOCTTOhSKW07jM9AmMLqodATeNoL1T/H
- Uv9tlGhQJlqru0+iJIVQGKQ=
-CFBL-Feedback-ID: 6b18faa373690db59b5317ec:737469dcee81feee49864187bf927ad4
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b18faa373690db59b5317ec
-X-Forward-Email-Sender: rfc822; varun@varuniyer.net, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.19.49
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Varun Iyer <varun@varuniyer.net>
-To: linux-ext4@vger.kernel.org
-Cc: Theodore Ts'o <tytso@mit.edu>
-Subject: [PATCH] mke2fs: label files from a file_contexts file
-Date: Wed,  9 Dec 2026 00:52:03 -0600
-Message-ID: <20261209065203.3581372-1-varun@varuniyer.net>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h26vB1ek
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so4949491fa.0
+        for <linux-ext4@vger.kernel.org>; Tue, 08 Dec 2026 22:56:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796799386; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bIX/2bKyxJUsKUdZ3eYPr2e5giYO/zADnIfW4qcJbE+2XLXx7fB5HuktsmdMiNXpLb
+         AwAypxksU4BVNYHh/gVNjCeK/oVVSGE0LVHhqrvcGp+e0k1BqgxTHhigOeQ1XALXgQ1m
+         73xEcSpFpoi7L3ZaUVEpII9PA26+tBcI5LVZ0RUBK5BDCy3BXyY57jQKCi1TPO57joKn
+         pycnXjGLUoyfq6FOiGsWV/KP+0gRxcHdV2LezfKnR+OXoC5NlLL1zw8qsY8Zbyy7yULG
+         pyjAiFpbR9/1m3lNybKyj/Wr2G9VexC3il3pF4F4CVJDo9uuYmNwfdQ4j2rhIO4WTohf
+         jNpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        fh=2uwjezdKYD4IG9SpDBRoZEISQzmsPlB6HNGNppYMrnY=;
+        b=SHNxXyjbjgRbCXwIfDk75nEwwKFeAQ8SGLeg+VD0w57gTZUVESdZeMHhRAyddpl41G
+         tDvPLdGhgfRKVjfUmKQTy62H5QbxALyxmmGJFApmzCBpTS1uGy6lOOkkx0/GgInOnXTI
+         pOZlFj0K4wCP1nyn8L23fKU9dw/cxHD25FiHWqLu+B4UfxPRrXZgG+5EENVm4eSdSnk9
+         J4kr3EpsL2kCaJcAhvD15W4owI3N1HuJkerFUw6AWmOGVxRDCd5O8ecAFyDzZMrlbN24
+         rh4n7FmguwyX7QKIvW+HSIwmfHab2saumGYu6iefZUv4duZu1MNO+fMy6jcjPmeLAp84
+         vvrA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796799386; x=1797404186; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        b=h26vB1ekhZHj5qFsOxfITkXpPndyg9/Max7gMGtb0pwEYnyLEuybb0bl3MWy9bU9S+
+         +Z1F4nfGNySDl5p0vQeIZGM61aVSL7mYmMvk3y1388C2SrT2+h7chKw7EG9Zh+NlFQ+y
+         jY1tQFou0Ty4/6VZDpnEqdOvIBnQ+Fvd+vzftFyBPyVq/qpHEmMS3JpgcGM8tbmKtGNQ
+         PH8uDiEKvU5LHA3N0RGQPuYoU8puYFCnQcW/QE+aJdcBEYZMsmsEACMOYJbShbLPSmBo
+         oKEDo8t0ogiS4Cqn/RQNuRPB1lZRLfJfRqQ/SEfKgfbUkZXRucts+Zc4O2d1TwLK1Lwi
+         imAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796799386; x=1797404186;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        b=aLWEs9kRC6ujSRt6o3BV2jUVzPH7Tkcp8viBbgb8fhIjRSKtrKcKM7ypP5IWv/kPJq
+         zrTiQcjoy5eCZpiKt4kRQdSVz1+Vu/WuwZXsqaaEcZOeQj94m1/C4WRhLanURPRyssXu
+         G9XU8KzVs6fW4Ab4rsxwc1TGceYWdHc2jxVnbVhug1EFnBHcVqh5XS6eZtZzazmWg9Da
+         8IaWzDjH95KX6/GPRk8KRPM2KvCFCqzd+Y9J79YHC1ahtN5+P3Ifw1vpWYwLMRACt5w4
+         8Noh/Jk3RaAHW2aDfpKYTxIBcXRRBNkR35daMHa9UxC2S5wfsKzzA5GbR/5DJHVaeBWp
+         sjRQ==
+X-Gm-Message-State: AB4q+uEAuhXijBORLPjPFcou3gHmvmO4LrYvY6ncyYkgwBKoN4AwCwyX
+	Zry1d0hHC8L+K9WTh5QQZ1cPJHnVJ514uOUnm6dicBvUiFwqKRzmtJPgoUwCoPzhgb6cjDSpETB
+	+YmSKVQ1xSdxHAa6NK6PPILkQvsbRUIaH2pXKzRyjiA==
+X-Gm-Gg: AZFdTZdEVnC4CUVkZrgA+rO+rp4SHnoCxCShKpsBW23ge43xwTlpKXIL7Kxi8Epzpq4
+	QxJefOyGHIZWDOdAKlwbmbF3lc9X04/W+85acEPcNVum7qcX966sd3EryDh7md/hu1vh2abVYMF
+	hj5TCjutW07y6Yp8+jMiaAomJ54pZJ4Qav3h0Kx89k4i6u+HjCZRuYkfiataC2B1lro6tMKqNrj
+	lcS5axaA95LqEwTH+n022RdeWg2Y8gChcqb0bX+7142M4psXOKdIrAqycUIXFJ/BIPPUQahLuPC
+	mMSBFqgOpDi3TIpDlk0JiNYs8HvKf1QzXMGEvMdR4ShPQVxEuG+FkUJZqxNc/9OG0D8QG68FDED
+	LPZY6O9NiiHiN1nY51nBlpp9LRS5X0MR+TojOLDEWcIv/e6+1bQ==
+X-Received: by 2002:a05:651c:a323:b0:3ac:f258:6199 with SMTP id
+ 38308e7fff4ca-3b0447e247fmr4073061fa.22.1796799386054; Tue, 08 Dec 2026
+ 22:56:26 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -77,784 +103,95 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207141250.120253-1-diangangli@gmail.com> <20261207141250.120253-3-diangangli@gmail.com>
+ <sashiko-outbox-254278@kernel.org>
+In-Reply-To: <sashiko-outbox-254278@kernel.org>
+From: Li Diangang <diangangli@gmail.com>
+Date: Wed, 9 Dec 2026 14:56:14 +0800
+X-Gm-Features: Aa3M54q0P-_B7ZEAiycvZ7Yb46GeC8oL3Tnm4-QCeIkVgVN6DxJ6N9H_YgTYh-w
+Message-ID: <CADPgJOt-CrCzoNa0O1Lfe4GVhTevK=ocuAjg=wDL=C2xFsojEg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, 
+	Diangang Li <lidiangang@bytedance.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The new extended option file_contexts=<file> labels each inode with the
-SELinux context that <file>, in the format of selabel_file(5), gives its
-path. mke2fs looks each path up below the absolute directory given with
--M, or below / without it. An inode whose path has no entry keeps the
-label that -d copied, and an inode with several hard links takes the
-first label found. root_selinux takes precedence for the root
-directory, including over the label that -d copies there.
+On Mon, 7 Dec 2026 at 22:46, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ext4: ext4_nonda_switch() widens writeback from superblock to
+>   shared bdi
+> --
+>
+> commit e5c32757866a933623c58ccc872c20024897572d
+> Author: Diangang Li <lidiangang@bytedance.com>
+>
+> ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+>
+> This commit replaces try_to_writeback_inodes_sb() with
+> wakeup_flusher_threads_bdi() in ext4_nonda_switch() so low-space
+> writeback is kicked asynchronously without blocking or taking s_umount.
+>
+> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> > index 07a62d8569d31..76822cb159b9a 100644
+> > --- a/fs/ext4/inode.c
+> > +++ b/fs/ext4/inode.c
+> > @@ -3323,7 +3323,7 @@ int ext4_nonda_switch(struct super_block *sb)
+> >        * Start pushing delalloc when 1/2 of free blocks are dirty.
+> >        */
+> >       if (dirty_clusters && (free_clusters < 2 * dirty_clusters))
+> > -             try_to_writeback_inodes_sb(sb, WB_REASON_FS_FREE_SPACE);
+> > +             wakeup_flusher_threads_bdi(sb->s_bdi, WB_REASON_FS_FREE_S=
+PACE);
+>
+> [Severity: Medium]
+> Does switching to wakeup_flusher_threads_bdi() widen writeback from this
+> superblock to every partition sharing the same physical disk?
+>
+> All partitions on a disk share one backing_dev_info via setup_bdev_super(=
+),
+> and wakeup_flusher_threads_bdi() sets WB_start_all on every dirty wb on
+> sb->s_bdi.  wb_check_start_all() then runs writeback with work.sb =3D=3D =
+NULL,
+> so writeback_sb_inodes() no longer skips inodes from other superblocks.
+>
+> On a multi-partition disk, buffered writes on a nearly full ext4 partitio=
+n
+> force immediate writeback on healthy sibling partitions across all cgroup
+> wbs, defeating delayed allocation and write coalescing while delaying
+> delalloc reclamation on the low-space partition.
+>
 
-mke2fs labels the inodes in a walk over the finished file system, as
-android_configure_fs() in contrib/android does. The callbacks of
-populate_fs3() reach only the files that -d copies, and the walk also
-labels the root directory, lost+found, and a file system made without
--d.
+Yes, on a partitioned disk this will also kick WB_SYNC_NONE writeback on
+sibling partitions sharing sb->s_bdi.
 
-mke2fs opens <file> and checks for the ext_attr feature before it writes
-the file system. It looks contexts up in raw form, as setfiles does, so
-mcstrans on the build host leaves the labels unchanged. libselinux
-checks no context against the host's policy unless asked to, so an
-unprivileged build can label an image with the policy of the system that
-will mount it. Setting such a label through a mounted file system takes
-CAP_MAC_ADMIN whenever the host's policy lacks the type.
+Since commit 3c4d716538f3 ("writeback: queue work on stack in
+writeback_inodes_sb"), fs-writeback assumes any work with work.sb !=3D
+NULL has s_umount held by a synchronous waiter. Doing async per-sb
+untagged writeback would need per-sb in-flight deduplication, passive sb
+pinning, and super_trylock_shared() handling in wb_writeback() just for
+ext4_nonda_switch(). Given this only triggers when free_clusters < 2 *
+dirty_clusters, flushing dirty pages on the same disk early doesn't seem
+worth complicating fs-writeback superblock lifetime rules.
 
-configure links mke2fs with libselinux when pkg-config finds it, and
-links mke2fs.static with the libraries that pkg-config --static names.
---without-selinux leaves libselinux out, and mke2fs built without it
-rejects the option. The m_file_contexts test labels a tree as mounted on
-/ and on /srv and with inline data directories. It checks hard links,
-root_selinux beside -d, and the rejection of a relative -M and of a file
-system without ext_attr.
+> Because wb_check_start_all() also leaves for_background and for_kupdate
+> unset, wb_writeback() does not yield to queued wb->work_list items such
+> as sync_inodes_sb(), and continued writes keep re-arming WB_start_all.
+>
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Varun Iyer <varun@varuniyer.net>
----
- MCONFIG.in                   |   2 +
- configure                    | 115 +++++++++++++++++++
- configure.ac                 |  24 ++++
- lib/config.h.in              |   3 +
- misc/Makefile.in             |   6 +-
- misc/mke2fs.8.in             |  27 +++++
- misc/mke2fs.c                | 217 +++++++++++++++++++++++++++++++++++
- tests/m_file_contexts/expect |  62 ++++++++++
- tests/m_file_contexts/script |  94 +++++++++++++++
- 9 files changed, 547 insertions(+), 3 deletions(-)
- create mode 100644 tests/m_file_contexts/expect
- create mode 100644 tests/m_file_contexts/script
+try_to_writeback_inodes_sb() -> __writeback_inodes_sb_nr() also leaves
+for_background and for_kupdate unset, and additionally sets
+tagged_writepages =3D 1 (write_chunk =3D LONG_MAX).
 
-diff --git a/MCONFIG.in b/MCONFIG.in
-index d66e2f3b..a43a49bf 100644
---- a/MCONFIG.in
-+++ b/MCONFIG.in
-@@ -142,6 +142,8 @@ LIBSUPPORT = $(LIBINTL) $(LIB)/libsupport@STATIC_LIB_EXT@
- LIBBLKID = @LIBBLKID@ @PRIVATE_LIBS_CMT@ $(LIBUUID)
- LIBINTL = @LIBINTL@
- LIBARCHIVE = @ARCHIVE_LIBS@
-+LIBSELINUX = @SELINUX_LIBS@
-+STATIC_LIBSELINUX = @STATIC_SELINUX_LIBS@
- SYSLIBS = @LIBS@ @PTHREAD_LIBS@
- DEPLIBSS = $(LIB)/libss@LIB_EXT@
- DEPLIBCOM_ERR = $(LIB)/libcom_err@LIB_EXT@
-diff --git a/configure b/configure
-index ba0eabc1..62b7aa1b 100755
---- a/configure
-+++ b/configure
-@@ -701,6 +701,9 @@ FUSE_LIB
- fuse3_LIBS
- fuse3_CFLAGS
- CLOCK_GETTIME_LIB
-+STATIC_SELINUX_LIBS
-+SELINUX_LIBS
-+SELINUX_CFLAGS
- ARCHIVE_LIBS
- ARCHIVE_CFLAGS
- MAGIC_LIB
-@@ -929,6 +932,7 @@ with_libiconv_prefix
- with_libintl_prefix
- enable_largefile
- with_libarchive
-+with_selinux
- enable_fuse2fs
- enable_fuse4fs
- enable_lto
-@@ -956,6 +960,8 @@ PKG_CONFIG_PATH
- PKG_CONFIG_LIBDIR
- ARCHIVE_CFLAGS
- ARCHIVE_LIBS
-+SELINUX_CFLAGS
-+SELINUX_LIBS
- fuse3_CFLAGS
- fuse3_LIBS
- CXX
-@@ -1652,6 +1658,7 @@ Optional Packages:
-   --with-libintl-prefix[=DIR]  search for libintl in DIR/include and DIR/lib
-   --without-libintl-prefix     don't search for libintl in includedir and libdir
-   --without-libarchive    disable use of libarchive
-+  --without-selinux       disable use of libselinux
-   --with-multiarch=ARCH   specify the multiarch triplet
-   --with-udev-rules-dir[=DIR]
-                           Install udev rules into DIR.
-@@ -1677,6 +1684,10 @@ Some influential environment variables:
-               C compiler flags for ARCHIVE, overriding pkg-config
-   ARCHIVE_LIBS
-               linker flags for ARCHIVE, overriding pkg-config
-+  SELINUX_CFLAGS
-+              C compiler flags for SELINUX, overriding pkg-config
-+  SELINUX_LIBS
-+              linker flags for SELINUX, overriding pkg-config
-   fuse3_CFLAGS
-               C compiler flags for fuse3, overriding pkg-config
-   fuse3_LIBS  linker flags for fuse3, overriding pkg-config
-@@ -14404,6 +14415,110 @@ printf "%s\n" "#define CONFIG_DLOPEN_LIBARCHIVE 1" >>confdefs.h
-     fi
- fi
- 
-+
-+# Check whether --with-selinux was given.
-+if test ${with_selinux+y}
-+then :
-+  withval=$with_selinux;
-+else case e in #(
-+  e) with_selinux=check ;;
-+esac
-+fi
-+
-+if test "$with_selinux" != "no"
-+then
-+
-+pkg_failed=no
-+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for libselinux" >&5
-+printf %s "checking for libselinux... " >&6; }
-+
-+if test -n "$SELINUX_CFLAGS"; then
-+    pkg_cv_SELINUX_CFLAGS="$SELINUX_CFLAGS"
-+ elif test -n "$PKG_CONFIG"; then
-+    if test -n "$PKG_CONFIG" && \
-+    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"libselinux\""; } >&5
-+  ($PKG_CONFIG --exists --print-errors "libselinux") 2>&5
-+  ac_status=$?
-+  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-+  test $ac_status = 0; }; then
-+  pkg_cv_SELINUX_CFLAGS=`$PKG_CONFIG --cflags "libselinux" 2>/dev/null`
-+		      test "x$?" != "x0" && pkg_failed=yes
-+else
-+  pkg_failed=yes
-+fi
-+ else
-+    pkg_failed=untried
-+fi
-+if test -n "$SELINUX_LIBS"; then
-+    pkg_cv_SELINUX_LIBS="$SELINUX_LIBS"
-+ elif test -n "$PKG_CONFIG"; then
-+    if test -n "$PKG_CONFIG" && \
-+    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"libselinux\""; } >&5
-+  ($PKG_CONFIG --exists --print-errors "libselinux") 2>&5
-+  ac_status=$?
-+  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
-+  test $ac_status = 0; }; then
-+  pkg_cv_SELINUX_LIBS=`$PKG_CONFIG --libs "libselinux" 2>/dev/null`
-+		      test "x$?" != "x0" && pkg_failed=yes
-+else
-+  pkg_failed=yes
-+fi
-+ else
-+    pkg_failed=untried
-+fi
-+
-+
-+
-+if test $pkg_failed = yes; then
-+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-+printf "%s\n" "no" >&6; }
-+
-+if $PKG_CONFIG --atleast-pkgconfig-version 0.20; then
-+        _pkg_short_errors_supported=yes
-+else
-+        _pkg_short_errors_supported=no
-+fi
-+        if test $_pkg_short_errors_supported = yes; then
-+                SELINUX_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors --cflags --libs "libselinux" 2>&1`
-+        else
-+                SELINUX_PKG_ERRORS=`$PKG_CONFIG --print-errors --cflags --libs "libselinux" 2>&1`
-+        fi
-+        # Put the nasty error message in config.log where it belongs
-+        echo "$SELINUX_PKG_ERRORS" >&5
-+
-+
-+	if test "$with_selinux" = "yes"
-+	then
-+	    as_fn_error $? "libselinux not found" "$LINENO" 5
-+	fi
-+	SELINUX_LIBS=
-+
-+elif test $pkg_failed = untried; then
-+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-+printf "%s\n" "no" >&6; }
-+
-+	if test "$with_selinux" = "yes"
-+	then
-+	    as_fn_error $? "libselinux not found" "$LINENO" 5
-+	fi
-+	SELINUX_LIBS=
-+
-+else
-+        SELINUX_CFLAGS=$pkg_cv_SELINUX_CFLAGS
-+        SELINUX_LIBS=$pkg_cv_SELINUX_LIBS
-+        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-+printf "%s\n" "yes" >&6; }
-+
-+
-+printf "%s\n" "#define HAVE_LIBSELINUX 1" >>confdefs.h
-+
-+	CFLAGS="$SELINUX_CFLAGS $CFLAGS"
-+	STATIC_SELINUX_LIBS=`$PKG_CONFIG --static --libs libselinux`
-+
-+fi
-+fi
-+
-+
- { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for clock_gettime in -lrt" >&5
- printf %s "checking for clock_gettime in -lrt... " >&6; }
- if test ${ac_cv_lib_rt_clock_gettime+y}
-diff --git a/configure.ac b/configure.ac
-index d8bd558b..1aee04b8 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1370,6 +1370,30 @@ then
- fi
- AC_SUBST(ARCHIVE_LIBS)
- dnl
-+dnl libselinux, for labeling files with mke2fs -E file_contexts
-+dnl
-+AC_ARG_WITH([selinux],
-+AS_HELP_STRING([--without-selinux],[disable use of libselinux]),,
-+[with_selinux=check])
-+if test "$with_selinux" != "no"
-+then
-+    PKG_CHECK_MODULES([SELINUX],[libselinux],
-+    [
-+	AC_DEFINE(HAVE_LIBSELINUX, 1,
-+		[Define to 1 if libselinux is available])
-+	CFLAGS="$SELINUX_CFLAGS $CFLAGS"
-+	STATIC_SELINUX_LIBS=`$PKG_CONFIG --static --libs libselinux`
-+    ],[
-+	if test "$with_selinux" = "yes"
-+	then
-+	    AC_MSG_ERROR([libselinux not found])
-+	fi
-+	SELINUX_LIBS=
-+    ])
-+fi
-+AC_SUBST(SELINUX_LIBS)
-+AC_SUBST(STATIC_SELINUX_LIBS)
-+dnl
- dnl Check to see if librt is required for clock_gettime() (glibc < 2.17)
- dnl
- AC_CHECK_LIB(rt, clock_gettime, [CLOCK_GETTIME_LIB=-lrt])
-diff --git a/lib/config.h.in b/lib/config.h.in
-index 6a4ec6ce..36494ed6 100644
---- a/lib/config.h.in
-+++ b/lib/config.h.in
-@@ -211,6 +211,9 @@
- /* Define to 1 if you have the 'keyctl' function. */
- #undef HAVE_KEYCTL
- 
-+/* Define to 1 if libselinux is available */
-+#undef HAVE_LIBSELINUX
-+
- /* Define to 1 if you have the <linux/falloc.h> header file. */
- #undef HAVE_LINUX_FALLOC_H
- 
-diff --git a/misc/Makefile.in b/misc/Makefile.in
-index 68454146..a2068ba1 100644
---- a/misc/Makefile.in
-+++ b/misc/Makefile.in
-@@ -284,7 +284,7 @@ mke2fs: $(MKE2FS_OBJS) $(DEPLIBS) $(LIBE2P) $(DEPLIBBLKID) $(DEPLIBUUID) \
- 	$(E) "	LD $@"
- 	$(Q) $(CC) $(ALL_LDFLAGS) -o mke2fs $(MKE2FS_OBJS) $(LIBS) $(LIBBLKID) \
- 		$(LIBUUID) $(LIBEXT2FS) $(LIBE2P) $(LIBINTL) \
--		$(SYSLIBS) $(LIBMAGIC) $(LIBARCHIVE)
-+		$(SYSLIBS) $(LIBMAGIC) $(LIBARCHIVE) $(LIBSELINUX)
- 
- mke2fs.static: $(MKE2FS_OBJS) $(STATIC_DEPLIBS) $(STATIC_LIBE2P) $(DEPSTATIC_LIBUUID) \
- 		$(DEPSTATIC_LIBBLKID)
-@@ -292,7 +292,7 @@ mke2fs.static: $(MKE2FS_OBJS) $(STATIC_DEPLIBS) $(STATIC_LIBE2P) $(DEPSTATIC_LIB
- 	$(Q) $(CC) $(LDFLAGS_STATIC) -o mke2fs.static $(MKE2FS_OBJS) \
- 		$(STATIC_LIBS) $(STATIC_LIBE2P) \
- 		$(STATIC_LIBBLKID) $(STATIC_LIBUUID) $(LIBINTL) $(SYSLIBS) \
--		$(LIBMAGIC) $(LIBARCHIVE)
-+		$(LIBMAGIC) $(LIBARCHIVE) $(STATIC_LIBSELINUX)
- 
- mke2fs.profiled: $(MKE2FS_OBJS) $(PROFILED_DEPLIBS) \
- 	$(PROFILED_LIBE2P) $(PROFILED_DEPLIBBLKID) $(PROFILED_DEPLIBUUID)
-@@ -300,7 +300,7 @@ mke2fs.profiled: $(MKE2FS_OBJS) $(PROFILED_DEPLIBS) \
- 	$(Q) $(CC) $(ALL_LDFLAGS) -g -pg -o mke2fs.profiled \
- 		$(PROFILED_MKE2FS_OBJS) $(PROFILED_LIBBLKID) \
- 		$(PROFILED_LIBUUID) $(PROFILED_LIBE2P) \
--		$(LIBINTL) $(PROFILED_LIBS) $(SYSLIBS) $(LIBMAGIC)
-+		$(LIBINTL) $(PROFILED_LIBS) $(SYSLIBS) $(LIBMAGIC) $(LIBSELINUX)
- 
- chattr: $(CHATTR_OBJS) $(DEPLIBS_E2P)
- 	$(E) "	LD $@"
-diff --git a/misc/mke2fs.8.in b/misc/mke2fs.8.in
-index 7e328875..3ba7564a 100644
---- a/misc/mke2fs.8.in
-+++ b/misc/mke2fs.8.in
-@@ -246,6 +246,33 @@ The only flag that can be set right now is \fIstrict\fR
- which means that invalid strings should be rejected by the file system.
- In the default configuration, the \fIstrict\fR flag is disabled.
- .TP
-+.BI file_contexts= file
-+Label each inode with the SELinux security context that
-+\fIfile\fR, in the format of
-+.BR selabel_file (5),
-+gives its path, as
-+.BR setfiles (8)
-+labels a mounted file system.
-+Paths are looked up below the directory given with
-+.BR \-M ,
-+which must then be an absolute path, or below
-+.B /
-+without it.
-+The contexts are not checked against the policy loaded on the host, so
-+\fIfile\fR can come from the policy of the system that will mount the
-+file system.
-+An inode whose path has no entry keeps any label that
-+.B \-d
-+copied, an inode reached through several hard links takes the first label
-+found, and
-+.B root_selinux
-+takes precedence for the root directory.
-+This option requires the
-+.B ext_attr
-+feature and an
-+.B mke2fs
-+built with libselinux.
-+.TP
- .BI hash_seed= UUID
- Use the specified UUID as the seed for hashing, rather than generating a
- random seed each time. Intended for use with reproducible builds.
-diff --git a/misc/mke2fs.c b/misc/mke2fs.c
-index d96cd648..90889d12 100644
---- a/misc/mke2fs.c
-+++ b/misc/mke2fs.c
-@@ -65,6 +65,10 @@ extern int optind;
- #include "support/quotaio.h"
- #include "mke2fs.h"
- #include "create_inode.h"
-+#ifdef HAVE_LIBSELINUX
-+#include <selinux/selinux.h>
-+#include <selinux/label.h>
-+#endif
- 
- #define STRIDE_LENGTH 8
- 
-@@ -96,6 +100,10 @@ static uid_t	root_uid;
- static mode_t 	root_perms = (mode_t)-1;
- static gid_t	root_gid;
- static char	*root_selinux = NULL;
-+#ifdef HAVE_LIBSELINUX
-+static char	*file_contexts = NULL;
-+static struct selabel_handle *file_contexts_handle;
-+#endif
- int	journal_size;
- int	journal_flags;
- int	journal_fc_size;
-@@ -547,6 +555,109 @@ static void create_root_dir(ext2_filsys fs)
- 	}
- }
- 
-+#ifdef HAVE_LIBSELINUX
-+struct label_walk {
-+	ext2_filsys		fs;
-+	ext2fs_inode_bitmap	labeled;
-+	const char		*dir_path;
-+	errcode_t		retval;
-+};
-+
-+static errcode_t set_label(ext2_filsys fs, ext2_ino_t ino,
-+			   const char *context, size_t size)
-+{
-+	struct ext2_xattr_handle *handle;
-+	errcode_t retval, close_retval;
-+
-+	retval = ext2fs_xattrs_open(fs, ino, &handle);
-+	if (retval)
-+		return retval;
-+	retval = ext2fs_xattrs_read(handle);
-+	if (!retval)
-+		retval = ext2fs_xattr_set(handle, "security.selinux", context,
-+					  size);
-+	close_retval = ext2fs_xattrs_close(&handle);
-+	return retval ? retval : close_retval;
-+}
-+
-+/* Label an inode with the context that file_contexts gives its path.  Of
-+ * an inode's hard links, the first whose path has an entry labels it. */
-+static errcode_t label_inode(struct label_walk *walk, ext2_ino_t ino,
-+			     const char *path, __u16 *mode)
-+{
-+	struct ext2_inode inode;
-+	errcode_t retval;
-+	char *context;
-+
-+	retval = ext2fs_read_inode(walk->fs, ino, &inode);
-+	if (retval)
-+		return retval;
-+	*mode = inode.i_mode;
-+	if (ext2fs_test_inode_bitmap2(walk->labeled, ino))
-+		return 0;
-+
-+	if (selabel_lookup_raw(file_contexts_handle, &context, path,
-+			       inode.i_mode) < 0) {
-+		/* No entry, or <<none>>: keep the label the copy made. */
-+		if (errno == ENOENT)
-+			return 0;
-+		return errno;
-+	}
-+	/* The kernel stores the context with its terminating NUL. */
-+	retval = set_label(walk->fs, ino, context, strlen(context) + 1);
-+	freecon(context);
-+	if (!retval)
-+		ext2fs_mark_inode_bitmap2(walk->labeled, ino);
-+	return retval;
-+}
-+
-+static int label_dir_entry(ext2_ino_t dir EXT2FS_ATTR((unused)),
-+			   int entry EXT2FS_ATTR((unused)),
-+			   struct ext2_dir_entry *dirent,
-+			   int offset EXT2FS_ATTR((unused)),
-+			   int blocksize EXT2FS_ATTR((unused)),
-+			   char *buf EXT2FS_ATTR((unused)),
-+			   void *priv_data)
-+{
-+	struct label_walk *walk = priv_data;
-+	const char *dir_path = walk->dir_path;
-+	errcode_t retval;
-+	char *path;
-+	size_t len;
-+	int name_len;
-+	__u16 mode;
-+
-+	name_len = ext2fs_dirent_name_len(dirent);
-+	/* Inline data directories pass ".." as an ordinary entry. */
-+	if ((name_len == 1 && dirent->name[0] == '.') ||
-+	    (name_len == 2 && dirent->name[0] == '.' && dirent->name[1] == '.'))
-+		return 0;
-+	len = strlen(dir_path) + name_len + 2;
-+	path = malloc(len);
-+	if (!path) {
-+		walk->retval = EXT2_ET_NO_MEMORY;
-+		return DIRENT_ABORT;
-+	}
-+	snprintf(path, len, "%s/%.*s", dir_path, name_len, dirent->name);
-+	retval = label_inode(walk, dirent->inode, path, &mode);
-+	if (!retval && LINUX_S_ISDIR(mode)) {
-+		walk->dir_path = path;
-+		retval = ext2fs_dir_iterate2(walk->fs, dirent->inode, 0, NULL,
-+					     label_dir_entry, walk);
-+		walk->dir_path = dir_path;
-+	}
-+	/* An entry below this one has already reported its own error. */
-+	if (retval && !walk->retval) {
-+		com_err(program_name, retval, _("while labeling \"%s\""),
-+			path);
-+		walk->retval = retval;
-+	}
-+	free(path);
-+	return walk->retval ? DIRENT_ABORT : 0;
-+}
-+
-+#endif
-+
- static void create_lost_and_found(ext2_filsys fs)
- {
- 	unsigned int		lpf_size = 0;
-@@ -1160,6 +1271,25 @@ static void parse_extended_opts(struct ext2_super_block *param,
- 				badopt = token;
- 				continue;
- 			}
-+		} else if (!strcmp(token, "file_contexts")) {
-+#ifdef HAVE_LIBSELINUX
-+			if (!arg) {
-+				r_usage++;
-+				badopt = token;
-+				continue;
-+			}
-+			free(file_contexts);
-+			file_contexts = strdup(arg);
-+			if (!file_contexts) {
-+				com_err(program_name, ENOMEM, "%s",
-+					_("in malloc for file_contexts"));
-+				exit(1);
-+			}
-+#else
-+			fprintf(stderr, "%s", _("file_contexts requires "
-+				"mke2fs to be built with libselinux\n"));
-+			exit(1);
-+#endif
- 		} else if (!strcmp(token, "android_sparse")) {
- 			android_sparse_file = 1;
- 		} else if (!strcmp(token, "encoding")) {
-@@ -1220,6 +1350,7 @@ static void parse_extended_opts(struct ext2_super_block *param,
- 			"\troot_owner=<uid of root dir>:<gid of root dir>\n"
- 			"\troot_perms=<octal root directory permissions>\n"
- 			"\troot_selinux=<selinux root directory label>\n"
-+			"\tfile_contexts=<selinux file_contexts to label files>\n"
- 			"\ttest_fs\n"
- 			"\tdiscard\n"
- 			"\tnodiscard\n"
-@@ -2839,6 +2970,32 @@ profile_error:
- 		exit(1);
- 	}
- 
-+#ifdef HAVE_LIBSELINUX
-+	if (file_contexts) {
-+		struct selinux_opt opt = { SELABEL_OPT_PATH, file_contexts };
-+
-+		if (!ext2fs_has_feature_xattr(&fs_param)) {
-+			com_err(program_name, 0, "%s",
-+				_("file_contexts requires the ext_attr "
-+				  "feature"));
-+			exit(1);
-+		}
-+		if (mount_dir && mount_dir[0] != '/') {
-+			com_err(program_name, 0, "%s",
-+				_("file_contexts requires an absolute "
-+				  "path for -M"));
-+			exit(1);
-+		}
-+		file_contexts_handle = selabel_open(SELABEL_CTX_FILE, &opt, 1);
-+		if (!file_contexts_handle) {
-+			com_err(program_name, errno,
-+				_("while opening file contexts \"%s\""),
-+				file_contexts);
-+			exit(1);
-+		}
-+	}
-+#endif
-+
- 	/*
- 	 * Warn the user that filesystems with 128-byte inodes will
- 	 * not work properly beyond 2038.  This can be suppressed via
-@@ -3755,6 +3912,66 @@ no_journal:
- 			printf("%s", _("done\n"));
- 	}
- 
-+#ifdef HAVE_LIBSELINUX
-+	/* Label every inode as though the file system were mounted on -M. */
-+	if (file_contexts) {
-+		struct label_walk walk;
-+		char *root_path;
-+		size_t len;
-+		__u16 mode;
-+
-+		memset(&walk, 0, sizeof(walk));
-+		walk.fs = fs;
-+		if (!quiet)
-+			printf("%s", _("Labeling files: "));
-+		retval = ext2fs_allocate_inode_bitmap(fs, _("labeled inodes"),
-+						      &walk.labeled);
-+		if (retval) {
-+			com_err(program_name, retval, "%s",
-+				_("while allocating inode bitmap"));
-+			exit(1);
-+		}
-+		root_path = strdup(mount_dir ? mount_dir : "/");
-+		if (!root_path) {
-+			com_err(program_name, EXT2_ET_NO_MEMORY, "%s",
-+				_("while labeling the file system"));
-+			exit(1);
-+		}
-+		/* Entries are joined with "/", so / starts the walk from "". */
-+		len = strlen(root_path);
-+		while (len > 0 && root_path[len - 1] == '/')
-+			root_path[--len] = 0;
-+		walk.dir_path = root_path;
-+
-+		/* -d copied the source's label over root_selinux's. */
-+		if (root_selinux) {
-+			retval = set_label(fs, EXT2_ROOT_INO, root_selinux,
-+					   strlen(root_selinux));
-+			if (!retval)
-+				ext2fs_mark_inode_bitmap2(walk.labeled,
-+							  EXT2_ROOT_INO);
-+		}
-+		if (!retval)
-+			retval = label_inode(&walk, EXT2_ROOT_INO,
-+					     len ? root_path : "/", &mode);
-+		if (!retval)
-+			retval = ext2fs_dir_iterate2(fs, EXT2_ROOT_INO, 0, NULL,
-+						     label_dir_entry, &walk);
-+		if (retval) {
-+			com_err(program_name, retval, "%s",
-+				_("while labeling the root directory"));
-+			exit(1);
-+		}
-+		if (walk.retval)
-+			exit(1);
-+		free(root_path);
-+		ext2fs_free_inode_bitmap(walk.labeled);
-+		selabel_close(file_contexts_handle);
-+		if (!quiet)
-+			printf("%s", _("done\n"));
-+	}
-+#endif
-+
- 	if (!quiet)
- 		printf("%s", _("Writing superblocks and "
- 		       "filesystem accounting information: "));
-diff --git a/tests/m_file_contexts/expect b/tests/m_file_contexts/expect
-new file mode 100644
-index 00000000..0b70fd60
---- /dev/null
-+++ b/tests/m_file_contexts/expect
-@@ -0,0 +1,62 @@
-+mke2fs
-+/: system_u:object_r:test_root_t:s0
-+/lost+found: system_u:object_r:test_lost_found_t:s0
-+/etc: system_u:object_r:test_etc_t:s0
-+/etc/passwd: system_u:object_r:test_etc_t:s0
-+/etc/hl: system_u:object_r:test_etc_t:s0
-+/etc/app: system_u:object_r:test_app_t:s0
-+/etc/app/app.conf: system_u:object_r:test_app_t:s0
-+/etc/app/conf.d/a.conf: system_u:object_r:test_app_t:s0
-+/etc/app/link: system_u:object_r:test_link_t:s0
-+/var: ea_get: Extended attribute key not found while getting extended attribute
-+/var/lib/db: system_u:object_r:test_db_t:s0
-+/bin/tool: ea_get: Extended attribute key not found while getting extended attribute
-+/bin/hl: system_u:object_r:test_etc_t:s0
-+Pass 1: Checking inodes, blocks, and sizes
-+Pass 2: Checking directory structure
-+Pass 3: Checking directory connectivity
-+Pass 4: Checking reference counts
-+Pass 5: Checking group summary information
-+test.img: 24/1024 files (4.2% non-contiguous), 1110/4096 blocks
-+mke2fs -M /srv
-+/: system_u:object_r:test_srv_t:s0
-+/lost+found: system_u:object_r:test_srv_t:s0
-+/etc: system_u:object_r:test_srv_t:s0
-+/etc/passwd: system_u:object_r:test_srv_t:s0
-+/etc/hl: system_u:object_r:test_srv_t:s0
-+/etc/app: system_u:object_r:test_srv_t:s0
-+/etc/app/app.conf: system_u:object_r:test_srv_t:s0
-+/etc/app/conf.d/a.conf: system_u:object_r:test_srv_t:s0
-+/etc/app/link: system_u:object_r:test_srv_t:s0
-+/var: system_u:object_r:test_srv_t:s0
-+/var/lib/db: system_u:object_r:test_srv_t:s0
-+/bin/tool: system_u:object_r:test_srv_t:s0
-+/bin/hl: system_u:object_r:test_srv_t:s0
-+Pass 1: Checking inodes, blocks, and sizes
-+Pass 2: Checking directory structure
-+Pass 3: Checking directory connectivity
-+Pass 4: Checking reference counts
-+Pass 5: Checking group summary information
-+test.img: 24/1024 files (4.2% non-contiguous), 1110/4096 blocks
-+mke2fs -O inline_data -E root_selinux
-+/: system_u:object_r:test_root_selinux_t:s0
-+/lost+found: system_u:object_r:test_lost_found_t:s0
-+/etc: system_u:object_r:test_etc_t:s0
-+/etc/hl: system_u:object_r:test_etc_t:s0
-+/etc/app: system_u:object_r:test_app_t:s0
-+/etc/app/conf.d/a.conf: system_u:object_r:test_app_t:s0
-+/etc/app/link: system_u:object_r:test_link_t:s0
-+/var/lib/db: system_u:object_r:test_db_t:s0
-+/bin/hl: system_u:object_r:test_etc_t:s0
-+Pass 1: Checking inodes, blocks, and sizes
-+Pass 2: Checking directory structure
-+Pass 3: Checking directory connectivity
-+Pass 4: Checking reference counts
-+Pass 5: Checking group summary information
-+test.img: 24/1024 files (4.2% non-contiguous), 1097/4096 blocks
-+mke2fs -M srv
-+mke2fs: file_contexts requires an absolute path for -M
-+exit status 1
-+mke2fs -O ^ext_attr
-+mke2fs: file_contexts requires the ext_attr feature
-+exit status 1
-diff --git a/tests/m_file_contexts/script b/tests/m_file_contexts/script
-new file mode 100644
-index 00000000..896ba050
---- /dev/null
-+++ b/tests/m_file_contexts/script
-@@ -0,0 +1,94 @@
-+test_description="label files from a file_contexts file"
-+if ! test -x $DEBUGFS_EXE; then
-+	echo "$test_name: $test_description: skipped (no debugfs)"
-+	return 0
-+fi
-+if [ "$(grep -c 'define HAVE_LIBSELINUX' ../lib/config.h)" -eq 0 ]; then
-+	echo "$test_name: $test_description: skipped (no libselinux)"
-+	return 0
-+fi
-+
-+MKFS_DIR=$TMPFILE.dir
-+FC=$TMPFILE.fc
-+OUT=$test_name.log
-+EXP=$test_dir/expect
-+
-+rm -rf $MKFS_DIR
-+mkdir -p $MKFS_DIR/etc/app/conf.d $MKFS_DIR/var/lib/db $MKFS_DIR/bin
-+echo conf > $MKFS_DIR/etc/app/app.conf
-+echo conf > $MKFS_DIR/etc/app/conf.d/a.conf
-+ln -s app.conf $MKFS_DIR/etc/app/link
-+echo passwd > $MKFS_DIR/etc/passwd
-+echo tool > $MKFS_DIR/bin/tool
-+# /bin/hl comes first and has no entry, so the link in /etc labels the inode.
-+echo hl > $MKFS_DIR/bin/hl
-+ln $MKFS_DIR/bin/hl $MKFS_DIR/etc/hl
-+
-+# The types need not exist in the policy loaded on the host.
-+cat > $FC << ENDL
-+/			system_u:object_r:test_root_t:s0
-+/lost\+found(/.*)?	system_u:object_r:test_lost_found_t:s0
-+/etc(/.*)?		system_u:object_r:test_etc_t:s0
-+/etc/app(/.*)?		system_u:object_r:test_app_t:s0
-+/etc/app/link	-l	system_u:object_r:test_link_t:s0
-+/var/lib/db	-d	system_u:object_r:test_db_t:s0
-+/bin/tool		<<none>>
-+/srv(/.*)?		system_u:object_r:test_srv_t:s0
-+ENDL
-+
-+# filter.sed drops lines naming security.selinux, so print values alone.
-+print_labels() {
-+	for path in "$@"; do
-+		echo "$path: $($DEBUGFS -R "ea_get -V $path security.selinux" \
-+			$TMPFILE 2>&1 | sed -e 1d | tr -d '\0')" >> $OUT
-+	done
-+}
-+
-+# no_copy_xattrs keeps the source's own labels out of the image.
-+for mount_dir in "" "-M /srv"; do
-+	echo "mke2fs${mount_dir:+ $mount_dir}" >> $OUT
-+	$MKE2FS -q -F -o Linux -T ext4 -I 256 $mount_dir \
-+		-E no_copy_xattrs,file_contexts=$FC -d $MKFS_DIR \
-+		$TMPFILE 16384 >> $OUT 2>&1
-+	print_labels / /lost+found /etc /etc/passwd /etc/hl /etc/app \
-+		/etc/app/app.conf /etc/app/conf.d/a.conf /etc/app/link /var \
-+		/var/lib/db /bin/tool /bin/hl
-+	$FSCK -f -n $TMPFILE >> $OUT 2>&1
-+done
-+
-+# This run stores directories inline and lets -d copy the host's labels, so
-+# it prints only the paths with an entry, whose labels replace the host's.
-+echo "mke2fs -O inline_data -E root_selinux" >> $OUT
-+$MKE2FS -q -F -o Linux -T ext4 -I 256 -O inline_data \
-+	-E root_selinux=system_u:object_r:test_root_selinux_t:s0,file_contexts=$FC \
-+	-d $MKFS_DIR $TMPFILE 16384 >> $OUT 2>&1
-+print_labels / /lost+found /etc /etc/hl /etc/app /etc/app/conf.d/a.conf \
-+	/etc/app/link /var/lib/db /bin/hl
-+$FSCK -f -n $TMPFILE >> $OUT 2>&1
-+
-+echo "mke2fs -M srv" >> $OUT
-+$MKE2FS -q -F -o Linux -T ext4 -M srv -E file_contexts=$FC \
-+	$TMPFILE 16384 >> $OUT 2>&1
-+echo "exit status $?" >> $OUT
-+
-+echo "mke2fs -O ^ext_attr" >> $OUT
-+$MKE2FS -q -F -o Linux -T ext4 -O ^ext_attr -E file_contexts=$FC \
-+	$TMPFILE 16384 >> $OUT 2>&1
-+echo "exit status $?" >> $OUT
-+
-+sed -f $cmd_dir/filter.sed -e "s;$TMPFILE;test.img;" < $OUT > $OUT.tmp
-+mv $OUT.tmp $OUT
-+
-+cmp -s $OUT $EXP
-+status=$?
-+
-+if [ "$status" = 0 ] ; then
-+	echo "$test_name: $test_description: ok"
-+	touch $test_name.ok
-+else
-+	echo "$test_name: $test_description: failed"
-+	diff $DIFF_OPTS $EXP $OUT > $test_name.failed
-+fi
-+
-+rm -rf $FC $MKFS_DIR
-+unset MKFS_DIR FC OUT EXP
--- 
-2.56.0
+Re-arming WB_start_all cannot starve wb->work_list either: WB_start_all
+is only cleared after wb_writeback() returns, and wb_workfn() ->
+wb_do_writeback() always drains wb->work_list before checking
+wb_check_start_all() again.
 
+So I'd prefer to keep this simple.
+
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207141250.12=
+0253-1-diangangli@gmail.com?part=3D2
