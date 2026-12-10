@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877868;
-	b=vUrIflUo2udLdRuznPUsZAbAuug8sqJh2KriXyxTFeFqtnfP3dAlocvnIJGkYZfa3t1O
-	 DiqrrDUb7ad9IfRa/osgE4IgN31OHL5iyOYoL2UNvz3/Vhi7V3aIEKAByim9dK3uoXdR9
-	 d+fp1YhAVaiV4ZoMd4Eg22fw7UFSwJUBzhVoesgkJjMtDvzatnZCvg3iEvDr1lH6wG2IA
-	 yoZf0mOcM0Mn9uHwuIQ/7sF+Dyg5JGX9iyiHrked/9sSudZ4XCJ7G+hB+y19wq3nS6JuO
-	 V2P0oxPTcw/93K1w36+A1bMyCK+SBlFC79pLrmcwqWDyPatOYnpxqZTVZQmXdpQiV7A==
+	t=1796890115;
+	b=T2feGdb3phbYhtZcheVX/reHyzBP9vM/GzVa9JhsafYhpxYyiA/vzhwRdFEinpoiV/r6
+	 5Em75Ru/b3ody5W2uAZfg6H7JD/KjZXLoOvAu412NAEI+6cNa7j/MMECgv3MkY/r9ZYpq
+	 EjBLpqWyekdsdBgpDGmR+NPbxwP3YwyZmRraMo7D1g4dyguiqY15Ns9Z2ixg+8otjM2DK
+	 X+wCpVjX66Nw5NZk4RsixlXorgNxgYoY0oack2S3gFwyUUu2oCM9QGPyDnyECw3ox1Jes
+	 Yoj8njHL4Mx0cR0/tyHovVlRS/PtKyWJ2Zy8WUOggTrUQFgFUPfOtn6y3P2ECBKzGNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877868;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
-	b=Vgmtfv3Yg5+f+e9+X+W6qIcvkauV/6XyUk+B7G5As/VJWy7n3RGlxpnh4sRDRTUH8LFX
-	 HyyCFZVOeagByrYZ38z3UWr8o55WVA3H4FwrdxL04qJyr7WWfCeIInoX/XqPV6reZEaxG
-	 0Xwzry5jrboP3j1tER9WpGxFA6FSp/+GvxINWB4Krmdzf7ULT3NpF/mNPfpZiFdLFpcKX
-	 JTH8X+ZaAWT4XgabwJDeQvpSNyvKfvWcklq9BAVTxBTKkm0ON5hYsdTs9QWQ6c4g5wMzL
-	 10LHoQ6PXATg6LkczErcMhDnZWIXn4uURuSbMYtMoqfRFkZtguvBFjIN9MunGse1ZVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Vp2oovwkD+v1VLmazRoFJOQEylGfLD6na/UKxJWn2Tk=;
+	b=n6jxp7Hg4kkmtM6K5qmWFKXbtKXrsb5UD9iOBAtqpx1/tWHdzCG22xUCqwTR6zdqPDse
+	 6udfJrxdP6sgpwlNvzDvUlqH5CgCcpxSuD/dahFFh0iyp5mVaJvrnBG6iy00iGeVQ1P0H
+	 QEM7ahMgDL2OgszEgiWT3R4b9ZZk7XidI50QLXXahDjN0jMfPV5J8vNR08JHAWe7d0fpO
+	 u2F6958hugWFLiQOYyf+0tD2QykXLOP17acM7Bl3jdskAdPS2BTeJxPJsNQUQDYJ7c3AJ
+	 6gcd8lvVpbWCLB+mSo+n2poJW1t8OUr7xFKjv3sNmulqHIPfbJUMug1YR55dGisSrpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/WbFceF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVK6UpEB;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90030606A31A;
-	Thu, 10 Dec 2026 04:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E6E606A31D
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 08:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E6E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/WbFceF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70611F0092B;
-	Thu, 10 Dec 2026 04:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796877868;
-	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i/WbFceFSEDcDfKMf+VQO8nZPC7nEFijxFyRt7o9tXJ+rrGsqUHhOzXGb1M7OO90C
-	 wWtqrw7brFhqoEpsfuiWgNXYExjo2xQ/D6J01lI5bzMsf3cjh0ZZenakY4ATCj8hPt
-	 mBkBm+pv1dhwY7AuPGp5j1cgm45KRhI6X/nnr9xaXk5PUF1OI1nbPp+JTiC313jK9E
-	 KoN8B1hhzvRg19pJK/nf+2aX74jn1HR4tXG6DrQNTgV23dq56Anj+C1eNV5ryjcDRi
-	 MxiohnperUGkVKKIJH1fDn90iZGX6jaRcXB4v9cM8rV6EP8gadmMKWZ/Abb5whi4zE
-	 V1OVk0HMUMtkQ==
-Date: Wed, 9 Dec 2026 20:44:26 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <20261210044426.GA2228@sol>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
- <sashiko-outbox-259867@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVK6UpEB
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce17beaecd3so338570a12.1
+        for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 00:08:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796890115; x=1797494915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vp2oovwkD+v1VLmazRoFJOQEylGfLD6na/UKxJWn2Tk=;
+        b=gVK6UpEB5dk1wCTFRFDO/e1QA7GQBzPUN/49SDGAS2Posew6cz1UyhQvTjXrgK0aWw
+         nprioFbgqs4GCy60NT4Jx+YnHzfTiq5bDbq+xBtlRCilirMIfFm3Zkw/EBXG9Hjhjpgw
+         C5BXujV1/d4Ed5xfFiXqFjXujaS1l7EHsOFDEcEFA8goDwxHkr5cg28xRvjavGjdKBnk
+         YsnxEGfNH5849XlYN/6vM0AbZ0rlOwiC3vQH1DNtDGbiWbF/5xBtWZ2SsDM+XiF76cCg
+         GdhvSS3OxaX4QFDykE7ooqxWWMQznnELghrxRff+8LleFzWn9PnEiS+iE0DdFqYBTxdB
+         7cQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890115; x=1797494915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vp2oovwkD+v1VLmazRoFJOQEylGfLD6na/UKxJWn2Tk=;
+        b=jg/1exwgv9x39njj4vc00rcF1ZH7sI0tGdUH24RaZcx9gmwVlcC/XMmw7KWryYfht6
+         Q/Qmum7xufPH1CyoAP3hgwKrV3IaQpW0FsDFog71ayB1fbH86qnwmOLXcUI+nnASDX7O
+         cp5cVY9A4okW3VZaM5dbhf2/TLdZ4mqWMm+Uct0w/1St2vjfE0U3oGwafmZRGPc4eU5k
+         bwJao/HN6RFuyiKbHqEyJhqIgNu4LXnosdbGQJ3cafrhF3ggGDh83ER2g9E7SYYzTY2C
+         uctSmk/D6YSUyxI1xd1SjwsZCOneucmoEK3Pw4G7Aw1ClOKcG1/pNCuMtTQtSrzUV8Ew
+         K4IQ==
+X-Gm-Message-State: APuU4Z9C0KAWTewzEtqSgENd7+Vybxw+GJpXGJ9o8S3gmHh5EmbeOHkg
+	1TebrhmOd+gxB/J2Ab6B67O1bv/R2TrDMzjKEk1TKIzwzByAyVZwL8cYtJRgwkvDrsmjdA==
+X-Gm-Gg: AZFdTZfKU+FUQ9fj6flP4AYmSV8xTJgtVgxPSnFfhhKEGQSitSzzTPtJHqkYA9Yvm6u
+	ImASmeIqD/eBkcEr6oFVzw5ZMBDKyCvrlyxtZqvTNx3FL1TlIAQEqz0m00ttiU2lHRAtsBVYFkD
+	U4OG3oR/ACTRSqsZB4E05hKTklOQPokslUWGD20UQBAsuhtnLbN0CebLc32XW9E4aWghfKHrQlc
+	OXXUDtpLOItfGDRtc2GvsL+RSSud9lpO9n3+iGzBFw8EMele88z5VMnta/MEUJplumbwIv4nxtO
+	YIzUUjSrAoHoXneYPAfY6dfYGGhmEWIbef9Wt44IgqMQIzgAjEsFBhpDN7Ur6R51ASm+cHUSE2v
+	fpsP+Poutwjj/xi9Qzc/xIjc+g5RWgCoshYxzd3p4QHhe8LV5H91H1k8qgoxxdqfVfoJuFA+mwA
+	YJUlDet3DTPejGg1bSvGYS+yelKy9+yOc5UJFGoWeuSHBHjtzs3039g2Kj33kblSgYC4IVsIQ8x
+	LNASZZF3gwGuaV68CQAR0ZE+bdXvlDDEaY8gF1ZlLC5wftEb3koSKZFtyOWItTKmK2an+0wnCD2
+	E0QZ4WdbaC/7tZ3ONhSfY51y2uO30DrjC/Sk60NgHA==
+X-Received: by 2002:a05:6a21:4910:b0:3fb:1bfb:ff24 with SMTP id adf61e73a8af0-41c5c4b2057mr5922872637.46.1796890114578;
+        Thu, 10 Dec 2026 00:08:34 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17474f4casm2984963a12.25.2026.12.10.00.08.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:08:34 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-ext4@vger.kernel.org
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Baokun Li <libaokun1@huawei.com>,
+	hongao <hongao@uniontech.com>,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH 0/2] ext4: keep the split failure and cover it with kunit
+Date: Thu, 10 Dec 2026 08:08:28 +0000
+Message-Id: <20261210080830.538569-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,89 +97,35 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259867@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 11:40:31PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can an unprivileged user hold i_rwsem here long enough to pin
-> sb->s_vfs_rename_mutex across the entire filesystem?
-> 
-> build_merkle_tree() hashes every block up to inode->i_size without
-> skipping holes.  With PAGE_SIZE blocks and SHA-256, a sparse file only
-> writes about 1/128th of its logical size as Merkle tree blocks, so a user
-> with minimal disk usage can hold inode->i_rwsem for minutes to hours.
-> 
-> A concurrent cross-directory rename() on that file acquires
-> sb->s_vfs_rename_mutex in lock_rename() and then blocks uninterruptibly
-> on inode_lock() in vfs_rename() -> lock_two_nondirectories().
-> 
-> This stalls all cross-directory renames on the filesystem for all users
-> and triggers hung-task warnings (or panics with kernel.hung_task_panic=1).
-> A concurrent unlink() similarly pins the parent directory's i_rwsem in
-> vfs_unlink().
+This series stops ext4_split_extent_at() from reporting success when the
+extent was not split, and pins the behaviour with a kunit test.
 
-I think we just have to accept this for now.  Being able to hold i_rwsem
-for a long time is still better than the status quo.  And other
-unprivileged operations like truncate(), fallocate(), and write() can
-hold i_rwsem for long periods, so this isn't unique to fsverity.
+The test drives the failure through the kunit stub: __ext4_ext_dirty()
+fails on its first call and succeeds on the second one.  With 1/2 removed
+and 2/2 applied it fails (excerpt, path shortened):
 
-FS_IOC_ENABLE_VERITY is also killable, of course.
+  # test_split_dirty_failure: EXPECTATION FAILED at extents-test.c:1065
+  Expected -5 == err, but err == 0 (0x0)
+  not ok 1 split fails because the first ext4_ext_dirty() fails
 
-The fact that sparse contents are not treated any differently does make
-it quite a bit easier to issue a super long operation, though, which
-isn't great.
+With both patches applied the whole suite passes (verbatim):
 
-I think that ideally the Merkle tree building would have an optimization
-for sparse files.  And in addition to that, the Merkle tree should be
-able to be sparse itself like what XFS is doing.  (For ext4, f2fs, and
-btrfs it would be a non-forward-compatible on-disk format change.)
+  # Totals: pass:31 fail:0 skip:0 total:31
+  ok 3 ext4_extents_test
 
-> [Severity: Medium]
-> Will calling fsverity_create_info() with i_rwsem held deadlock against
-> request_module() when IMA is active?
-> 
-> With builtin signatures enabled and a non-empty .fs-verity keyring,
-> fsverity_create_info() -> fsverity_verify_signature() calls
-> crypto_alloc_shash() in pkcs7_digest() and crypto_alloc_sig() in
-> public_key_verify_signature() without CRYPTO_NOLOAD.
-> 
-> If the algorithm is not yet loaded, crypto_larval_lookup() calls
-> request_module() and waits for /sbin/modprobe to exit.  If modprobe mmaps
-> the target file (such as libc.so) with PROT_EXEC, IMA's
-> process_measurement() blocks on uninterruptible inode_lock():
-> 
-> FS_IOC_ENABLE_VERITY                /sbin/modprobe
-> --------------------                --------------
-> enable_verity()
->   inode_lock_killable(inode)
->   fsverity_create_info()
->     fsverity_verify_signature()
->       ...
->         crypto_larval_lookup()
->           request_module()
->             call_usermodehelper_exec()
->             (waits for modprobe)
->                                     ima_file_mmap()
->                                       process_measurement()
->                                         inode_lock(inode)  <-- deadlock
-> 
-> Both modprobe and the kworker waiting on it hang in uninterruptible sleep
-> until the FS_IOC_ENABLE_VERITY caller receives SIGKILL, stalling other
-> operations on that inode across the system.
+The extra conversion this allows has not been measured on a real
+filesystem here, so the claim is limited to what the test checks: the call
+must report the error, and it must not shorten the extent.
 
-Well, this is just yet another example of how the dynamic algorithm
-loading that the traditional crypto API does is so problematic (and why
-lib/crypto/ does not support it and just uses direct linking).  The
-policy cannot be that no crypto algorithms can be executed while holding
-the inode lock.
+base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
 
-In this case, I don't think this is blocking, as the scenario is quite
-contrived.  For the deadlock to actually occur you'd need to be enabling
-fsverity on /sbin/modprobe or one of its shared libraries.  And it would
-require actually using the fsverity PKCS#7 misfeature (which the
-documentation discourages using), not having the needed crypto algorithm
-built-in, *and* also using IMA to measure the same file on mmap.
+Yifei Chu (2):
+  ext4: don't lose the split error when restoring the extent length
+  ext4: kunit: test a failed ext4_ext_dirty() while splitting
 
-- Eric
+ fs/ext4/extents-test.c | 82 ++++++++++++++++++++++++++++++++++++++++++
+ fs/ext4/extents.c      | 13 +++++--
+ 2 files changed, 93 insertions(+), 2 deletions(-)
+
