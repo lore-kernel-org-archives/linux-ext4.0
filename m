@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874737;
-	b=VhBLDqNs8IEz+t/qQGoCjF85J3MV75DVd39W6zLHSg8bh9Gjcpjh3xtROm/R1cWfzskn
-	 60l5J9X8kj7gQLwnzd5R0QzWRk5CJQuAbJrZzMharuxLMkuVG7cgpMK3LAOhzWykh3dU6
-	 QLsH4JpP92ZyGMvdfIyZImkFRoAoKkF81Xi98ugRJiXKhi9sEP8gmvTP9pEG/0cmIs12T
-	 lqxC/KDhSFXV2lB4Pkib9/BB9nsE9IiAToOGPPuFjpM40Hqa0gWnNuVCwY7K2OadFKw2u
-	 vmY0ggajixNRvJkrTotiRVE1oUL5jL3su/lGUQQ0/hNed/kjgezGPPX+FnP/CnrvxwQ==
+	t=1796877868;
+	b=vUrIflUo2udLdRuznPUsZAbAuug8sqJh2KriXyxTFeFqtnfP3dAlocvnIJGkYZfa3t1O
+	 DiqrrDUb7ad9IfRa/osgE4IgN31OHL5iyOYoL2UNvz3/Vhi7V3aIEKAByim9dK3uoXdR9
+	 d+fp1YhAVaiV4ZoMd4Eg22fw7UFSwJUBzhVoesgkJjMtDvzatnZCvg3iEvDr1lH6wG2IA
+	 yoZf0mOcM0Mn9uHwuIQ/7sF+Dyg5JGX9iyiHrked/9sSudZ4XCJ7G+hB+y19wq3nS6JuO
+	 V2P0oxPTcw/93K1w36+A1bMyCK+SBlFC79pLrmcwqWDyPatOYnpxqZTVZQmXdpQiV7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874737;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:
-	 References:CC:From:Message-ID:Date:User-Agent:MIME-Version:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=EziHOOWWuP4UQB9Mw/ghzF9AniMjNEYhaGLrAJFhTiM=;
-	b=YWuuJLFLr3SY0WFpQ2wzcuy3Je4E7jT5HhkVR64Jn5sQ7xD0Qn2ZwZCblKiPsAQXvjJV
-	 SvAxAJtJFK94dPOoBzFEQMLl0nRqPVMLeKtEGcDjIB3sSKkqZ3sNPdihGUr/Sq0ruVsn9
-	 05EEiMr3l9Wto4/8NCHP6LC63Aa4C42K5Xm+8ZtLXRDpJfYFJZeRxLLNt6iyc3j0tR9hR
-	 e+wxYLP1t8X2rm73r5fUIMdKuNKYnJBF8y2JefIroIs7vUW/n4zKTkUpoVUDFcjKhve5I
-	 KTxu4gHGSibKouJiXuhuWN9UyfAoXtdSDlNKC09T9hEXqbPidZ1g/I2fA6JuQDw7Gmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877868;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
+	b=Vgmtfv3Yg5+f+e9+X+W6qIcvkauV/6XyUk+B7G5As/VJWy7n3RGlxpnh4sRDRTUH8LFX
+	 HyyCFZVOeagByrYZ38z3UWr8o55WVA3H4FwrdxL04qJyr7WWfCeIInoX/XqPV6reZEaxG
+	 0Xwzry5jrboP3j1tER9WpGxFA6FSp/+GvxINWB4Krmdzf7ULT3NpF/mNPfpZiFdLFpcKX
+	 JTH8X+ZaAWT4XgabwJDeQvpSNyvKfvWcklq9BAVTxBTKkm0ON5hYsdTs9QWQ6c4g5wMzL
+	 10LHoQ6PXATg6LkczErcMhDnZWIXn4uURuSbMYtMoqfRFkZtguvBFjIN9MunGse1ZVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZCTUgNOF;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/WbFceF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC93606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 03:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90030606A31A;
+	Thu, 10 Dec 2026 04:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZCTUgNOF
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=EziHOOWWuP4UQB9Mw/ghzF9AniMjNEYhaGLrAJFhTiM=;
-	b=ZCTUgNOFnlM2+njzSZ+poMrqIJJPzvJkFw4O8WOSr0TaByXWsXdNRHmbDpnHb0Zx2Tbq86DCy
-	ofsojGF7RZqwNtlNxuAfK3UXLZzScXptDxy5StK/bQd8uRO2boUOX2R+R8kecIaCbQXcWONjozC
-	vNAcqWi5p/34G2i4re+avbo=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jlJds2PZfz1T4G8;
-	Thu, 10 Dec 2026 11:50:57 +0800 (CST)
-Received: from kwepemk300010.china.huawei.com (unknown [7.202.195.128])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3F3DC20333;
-	Thu, 10 Dec 2026 11:52:08 +0800 (CST)
-Received: from [10.174.178.185] (10.174.178.185) by
- kwepemk300010.china.huawei.com (7.202.195.128) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 10 Dec 2026 11:52:07 +0800
-Subject: Re: [PATCH v3 2/2] ext4: protect ext4_acquire_dquot against freezing
-To: Jan Kara <jack@suse.cz>
-References: <20261126123611.2517017-1-yebin@huaweicloud.com>
- <20261126123611.2517017-3-yebin@huaweicloud.com>
- <sashiko-outbox-235531@kernel.org>
-CC: <linux-ext4@vger.kernel.org>, <tytso@mit.edu>
-From: "yebin (H)" <yebin10@huawei.com>
-Message-ID: <6B1A21E7.8030701@huawei.com>
-Date: Thu, 10 Dec 2026 11:52:07 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
- Thunderbird/38.1.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/WbFceF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70611F0092B;
+	Thu, 10 Dec 2026 04:44:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796877868;
+	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i/WbFceFSEDcDfKMf+VQO8nZPC7nEFijxFyRt7o9tXJ+rrGsqUHhOzXGb1M7OO90C
+	 wWtqrw7brFhqoEpsfuiWgNXYExjo2xQ/D6J01lI5bzMsf3cjh0ZZenakY4ATCj8hPt
+	 mBkBm+pv1dhwY7AuPGp5j1cgm45KRhI6X/nnr9xaXk5PUF1OI1nbPp+JTiC313jK9E
+	 KoN8B1hhzvRg19pJK/nf+2aX74jn1HR4tXG6DrQNTgV23dq56Anj+C1eNV5ryjcDRi
+	 MxiohnperUGkVKKIJH1fDn90iZGX6jaRcXB4v9cM8rV6EP8gadmMKWZ/Abb5whi4zE
+	 V1OVk0HMUMtkQ==
+Date: Wed, 9 Dec 2026 20:44:26 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <20261210044426.GA2228@sol>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
+ <sashiko-outbox-259867@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -71,107 +58,89 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-235531@kernel.org>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk300010.china.huawei.com (7.202.195.128)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-259867@kernel.org>
 
-Hi Jan
-After thinking about the ustat system call deadlock issue, it seems there isn't
-a good solution other than handling it at the VFS layer. However, this would
-affect other file systems. As you mentioned earlier, providing a dqget_readonly()
-interface, which is called for the query paths Q_GETQUOTA/Q_GETNEXTQUOTA/Q_XGETQUOTA/
-Q_XGETNEXTQUOTA and the ext4_statfs_project()/f2fs_statfs_project() paths. I
-wonder if there are any better solutions or suggestions?
-
-Thanks.
-Ye Bin
-
-On 2026/11/26 20:50, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ext4: s_umount vs SB_FREEZE_FS deadlock in ext4_acquire_dquot()
->    via vfs_ustat()
-> --
->
-> commit 5d68ea2752fdd861a0ff07e25a26ec6f31917f7a
-> Author: Ye Bin <yebin10@huawei.com>
->
-> ext4: protect ext4_acquire_dquot against freezing
->
-> This commit takes sb_start_intwrite() in ext4_acquire_dquot() when no
-> transaction is running so that quota acquisition during file open does not
-> start a transaction on a frozen filesystem.
->
->> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
->> index 880f664d6c04b..af965cab32e7f 100644
->> --- a/fs/ext4/super.c
->> +++ b/fs/ext4/super.c
->> @@ -7168,11 +7168,25 @@ static int ext4_acquire_dquot(struct dquot *dquot)
->>   {
->>   	int ret, err;
->>   	handle_t *handle;
->> +	bool freeze_protected = false;
->> +
->> +	/*
->> +	 * Trying to sb_start_intwrite() in a running transaction
->> +	 * can result in a deadlock. Further, running transactions
->> +	 * are already protected from freezing.
->> +	 */
->> +	if (!ext4_journal_current_handle()) {
->> +		sb_start_intwrite(dquot->dq_sb);
->> +		freeze_protected = true;
->> +	}
->
+On Wed, Dec 09, 2026 at 11:40:31PM +0000, sashiko-bot@kernel.org wrote:
 > [Severity: High]
-> Can this cause an ABBA deadlock between sb->s_umount and SB_FREEZE_FS when
-> ustat(2) runs on a frozen filesystem?
->
-> Commit "quota: Forbid Q_XGETQUOTA and Q_XGETNEXTQUOTA for frozen filesystem"
-> blocks quotactl from reaching ext4_acquire_dquot() on a frozen superblock,
-> but vfs_ustat() also acquires s_umount for reading via user_get_super()
-> without checking whether the filesystem is frozen:
->
-> fs/statfs.c:vfs_ustat() {
-> 	struct super_block *s = user_get_super(dev, false);
-> 	int err;
-> 	if (!s)
-> 		return -EINVAL;
->
-> 	err = statfs_by_dentry(s->s_root, sbuf);
-> 	drop_super(s);
-> 	return err;
-> }
->
-> When project quota limits are enabled and the root directory inode has
-> EXT4_INODE_PROJINHERIT set, ext4_statfs() calls ext4_statfs_project() ->
-> dqget().  Because the root inode is a directory, its project dquot is not
-> kept attached in i_dquot[PRJQUOTA], so if no other inode holds an active
-> reference to that project dquot when the filesystem is frozen, dqget()
-> invokes ext4_acquire_dquot() with no running transaction:
->
-> CPU0                              CPU1
-> ----                              ----
->                                    freeze_super()
->                                      /* freezes at SB_FREEZE_COMPLETE */
-> vfs_ustat()
->    user_get_super()
->      down_read(&sb->s_umount)
->    ...
->    ext4_acquire_dquot()
->      sb_start_intwrite(sb)
->                                    thaw_super()
->                                      super_lock_excl(sb)
->                                        down_write(&sb->s_umount)
->
->   *** DEADLOCK ***
->
-> CPU0: vfs_ustat() -> statfs_by_dentry() -> ext4_statfs() ->
->        ext4_statfs_project() -> dqget() -> ext4_acquire_dquot()
-> CPU1: thaw_super() -> super_lock_excl()
->
-> CPU0 blocks in sb_start_intwrite() waiting for SB_FREEZE_FS while holding
-> s_umount for reading, and thaw_super() cannot unlock SB_FREEZE_FS until it
-> acquires s_umount exclusively, leaving the filesystem permanently frozen.
->
+> Can an unprivileged user hold i_rwsem here long enough to pin
+> sb->s_vfs_rename_mutex across the entire filesystem?
+> 
+> build_merkle_tree() hashes every block up to inode->i_size without
+> skipping holes.  With PAGE_SIZE blocks and SHA-256, a sparse file only
+> writes about 1/128th of its logical size as Merkle tree blocks, so a user
+> with minimal disk usage can hold inode->i_rwsem for minutes to hours.
+> 
+> A concurrent cross-directory rename() on that file acquires
+> sb->s_vfs_rename_mutex in lock_rename() and then blocks uninterruptibly
+> on inode_lock() in vfs_rename() -> lock_two_nondirectories().
+> 
+> This stalls all cross-directory renames on the filesystem for all users
+> and triggers hung-task warnings (or panics with kernel.hung_task_panic=1).
+> A concurrent unlink() similarly pins the parent directory's i_rwsem in
+> vfs_unlink().
+
+I think we just have to accept this for now.  Being able to hold i_rwsem
+for a long time is still better than the status quo.  And other
+unprivileged operations like truncate(), fallocate(), and write() can
+hold i_rwsem for long periods, so this isn't unique to fsverity.
+
+FS_IOC_ENABLE_VERITY is also killable, of course.
+
+The fact that sparse contents are not treated any differently does make
+it quite a bit easier to issue a super long operation, though, which
+isn't great.
+
+I think that ideally the Merkle tree building would have an optimization
+for sparse files.  And in addition to that, the Merkle tree should be
+able to be sparse itself like what XFS is doing.  (For ext4, f2fs, and
+btrfs it would be a non-forward-compatible on-disk format change.)
+
+> [Severity: Medium]
+> Will calling fsverity_create_info() with i_rwsem held deadlock against
+> request_module() when IMA is active?
+> 
+> With builtin signatures enabled and a non-empty .fs-verity keyring,
+> fsverity_create_info() -> fsverity_verify_signature() calls
+> crypto_alloc_shash() in pkcs7_digest() and crypto_alloc_sig() in
+> public_key_verify_signature() without CRYPTO_NOLOAD.
+> 
+> If the algorithm is not yet loaded, crypto_larval_lookup() calls
+> request_module() and waits for /sbin/modprobe to exit.  If modprobe mmaps
+> the target file (such as libc.so) with PROT_EXEC, IMA's
+> process_measurement() blocks on uninterruptible inode_lock():
+> 
+> FS_IOC_ENABLE_VERITY                /sbin/modprobe
+> --------------------                --------------
+> enable_verity()
+>   inode_lock_killable(inode)
+>   fsverity_create_info()
+>     fsverity_verify_signature()
+>       ...
+>         crypto_larval_lookup()
+>           request_module()
+>             call_usermodehelper_exec()
+>             (waits for modprobe)
+>                                     ima_file_mmap()
+>                                       process_measurement()
+>                                         inode_lock(inode)  <-- deadlock
+> 
+> Both modprobe and the kworker waiting on it hang in uninterruptible sleep
+> until the FS_IOC_ENABLE_VERITY caller receives SIGKILL, stalling other
+> operations on that inode across the system.
+
+Well, this is just yet another example of how the dynamic algorithm
+loading that the traditional crypto API does is so problematic (and why
+lib/crypto/ does not support it and just uses direct linking).  The
+policy cannot be that no crypto algorithms can be executed while holding
+the inode lock.
+
+In this case, I don't think this is blocking, as the scenario is quite
+contrived.  For the deadlock to actually occur you'd need to be enabling
+fsverity on /sbin/modprobe or one of its shared libraries.  And it would
+require actually using the fsverity PKCS#7 misfeature (which the
+documentation discourages using), not having the needed crypto algorithm
+built-in, *and* also using IMA to measure the same file on mmap.
+
+- Eric
