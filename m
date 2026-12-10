@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894107;
-	b=JOcjSTCGtwDKrM/K9MuA6y4hdT2r4MUUxK1pJc8aGBcMGMX5tK6rl4CfyLO3n+mi7+h1
-	 KOwmXoB8VQpVLHaB8hNHQO2cTcBlmddGCEFgEJLniEJsGrCfOuro4pr/VRsCpUOvg+C8m
-	 Ddx5K92YMc+Odpj/GcJ2BeUISlRenC4X8X4nMfSnjkn9smZdyefBpUkUfZxyFO33lTuts
-	 qdesbFD2yHD+U8ce92nSsyO9jr2/gdOdztLHDoxANe1kZhArf1zZJpu1lBTBOlzO1G5Qv
-	 yWmSaNkcTlKaEmlpcljxEmEYfTQyxwz8VppmahyuwU7F3ggatxAUjcvqPqZWiwOg9qw==
+	t=1796894146;
+	b=yGkT9wiOrbiSrwzcEuGpp5kVMxTLKyC+qIJEnFrN+L9GzXo3mTZNwrrEQiswzreQ92zD
+	 bPkKfgr2x6wCk6GdWxPsWrighUACVja0fiJRbyXMxIE3SzW4zh62hWm/tdJRBu1WeoN1H
+	 rulxinAKkynmgR0dj4oJyqllmW2KuZDqt2L3+wOFJ/gEFS2xF3lefjlQa+hB5mdZtEIgO
+	 zYciUZ+uXyyAqUqDn0QcA/FWKV2yH3B31xvn9i2lYYXegwU2C6gmZLuUrjxbs/ELcxsuw
+	 m9WoipdR88OYiH3JdbGnfI9MXMXmEMvGK9QJ536PZ8ACE5HDl2M6hAjDIn1qHibnJpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894107;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dK8ItfVBeiDPAiazWZhgj4Ors0APEK1o4lXcfebDevU=;
-	b=gI31QL992we46vkQ/oYp5i8425x12dxnUmpKORYuIllyk1t+Rzj5SggRjvEMZQHe5LQQ
-	 lyfv2y6hPxety2ZsogASjru2VLLSK2TyyCErZ6oJVNOs3jZBXawoOFgQKEVXWBa/foL+L
-	 W8jaM88FvmoFTa9loTTtTg4M8WR/jR6HjKwJNBA7AU+bC38K9FndoPnfZI2ogX3Xkfdrv
-	 09S6qXLhFHo/BZtomPQLc6KgCGAJHV5kCzjddDVIw7l+CU0p3vnEroYfLG2kqtBJQYtS7
-	 +A+qS2cU3HxzBVlQuonD5zMRHZmbb5yiZE+Fz0XByzZTwY6XGFq9eL2NKAIomojdWNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
+	b=EIBC5/NWV2YH5b8blM9U9QqMd4qfMTKppRhCl04SVy9fl2XrMkFfbIPV9LGCCu5keAnH
+	 sjd2d4hksC5BMKZZe/WR30u/W5BTOvAkwThi7DxVGZ473W27w7JVnkrL9p75XptGC0U5g
+	 pIzkSve8fctBtbfRNy/h8Da2QAKgGkd6P24WzPFHbxY/4oh5fOqIJjap7//bEvg9hb4Fz
+	 oAXJBqF8W6mgo8EOQ8PByVckLTKdZzZkQ+/+VAZL9EiVKEmJ6Iknrz46csoXkU9BmEFUa
+	 5mkKBmW0uHdm+DA8YyXh7vnZPADr5PhhvAdUAq72yVA/poT1yaCPFoS4S9fFbm4Alxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/QWFBiu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA31C606A334;
-	Thu, 10 Dec 2026 09:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A17606A327;
+	Thu, 10 Dec 2026 09:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/QWFBiu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E2B1F00936;
-	Thu, 10 Dec 2026 09:15:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB441F0092B;
+	Thu, 10 Dec 2026 09:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894107;
-	bh=dK8ItfVBeiDPAiazWZhgj4Ors0APEK1o4lXcfebDevU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c/QWFBiuykzNDW9y8P6CFsOS0tCa3VZtKhIzipmCNatA2ZMpzfPdLQbw0oa807Y3U
-	 aOo/g8xX+8R2t598oCZ/Kar0MFUeXUaw5F/xlDXH2dA4yUL98Rxhxx2WW+OvPxAjM6
-	 /jZZzxj9oqHdEyfr96rQx/4T+TmaBn8eSv/M7vkt0AtzYpevwzm7SU2YFFTYi6RnlY
-	 OFsZuzcCPPWQBqh41kDNfiTG2k0RCK1PoZWgPtBQumJT3M2AdjnRmv5U+mGSP8GbM8
-	 lHeBVmc2pzOoQzOmwrrfy2nCnn6HvPebkCZmZxascFIEwBo9FfiAAPTR5pVb2p9JY1
-	 EhEPdjNxV/fZA==
-Message-ID: <sashiko-outbox-260645@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingxing Guo" <lingxing.guo@linux.dev>
-Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261210085302.1836366-1-lingxing.guo@linux.dev>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796894146;
+	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mBJfA2uvV62qcsgHsHXziAuEYLOqRvE+0qveDd0teQ3hlAcuyvVQflg6DThnzh4hU
+	 6sfagH2qp1H4gpx4VS7z6Bc1V3TcZ9j8ue2CKb8gTNqcichKRpw2G2ysTNOJV1JtSL
+	 V0LGFbjfIvBH05gMc301VtkEdoYEkEttGdpI0hmxT+I9hhv06RjpBVVlNB9Jx8vx/8
+	 Kvq9hLsunCFerzXv9nI3rIXHBaH5yJOCA+gxbFKD/6DJudAMNAEQRM008lMiRy76pQ
+	 NVZ1uy+CCcRMyjvymTSHMJIGidNV5b/SfX20OCvALZdItD1yS5PebTuE0Sb5Vevm8x
+	 hop9dHH3IkO9g==
+Date: Thu, 10 Dec 2026 10:15:41 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: sashiko-reviews@lists.linux.dev, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, "Darrick J. Wong" <djwong@kernel.org>, 
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v21 21/23] xfs: check and repair the verity inode flag
+ state
+Message-ID: <axmoLy21S_nwGk1F@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261207171031.147822-1-aalbersh@kernel.org>
+ <20261207171031.147822-22-aalbersh@kernel.org>
+ <sashiko-outbox-255396@kernel.org>
+ <20261208075041.GH29399@lst.de>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,168 +63,78 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:15:07 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208075041.GH29399@lst.de>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ext4: unconditional s_fc_lock contention on non-extent
-  tracking paths
-- [Low] ext4: unlocked inline/extent flag race in
-  ext4_fc_is_non_extent_inode()
---
+On 2026-12-08 08:50:41, Christoph Hellwig wrote:
+> On Mon, Dec 07, 2026 at 11:36:45PM +0000, sashiko-bot@kernel.org wrote:
+> > [Severity: Medium]
+> > Can swallowing -EFBIG here cause online repair to permanently strip fs-verity
+> > from valid large files?
+> > 
+> > On a 64K-page host mounting a 4K-block filesystem with a valid >4.4 TB
+> > fs-verity file, fsverity_init_merkle_tree_params() returns -EFBIG due to the
+> > sub-page verified-block bitmap limit (and 32-bit kernels return -EFBIG in
+> > xfs_fsverity_get_descriptor() past s_maxbytes, whereas xchk_dinode() only
+> > warns on isize > s_maxbytes).  Returning 0 with fsverity_get_info() still
+> > NULL makes xchk_inode_verity_broken() return true, so repair clears
+> > XFS_DIFLAG2_VERITY and S_VERITY and unmaps the Merkle tree and descriptor.
+> 
+> Should we just prevent the mount in this case?
 
-commit 1e322520fbf0217a2e59982410c235ac374676e8
-Author: Lingxing Guo <lingxing.guo@linux.dev>
+The EFBIG and EINVAL both could mean corruption or runtime error. I
+looked into making fsverity more consistent with returning
+corruption vs runtime error codes but it doesn't seem to be that
+easily distinguishable. I decided to treat these as corruption and
+clear fsverity here as userspace won't be able to use this inode
+anyway if getting descriptor fails.
 
-ext4: reject fast commits for non-extent inodes
+I don't think there's clear condition in what case we should not
+mount (or I don't get it what case you're suggesting). Same for
+these key errors below/signing.
 
-This commit marks fast commit ineligible when tracking non-extent inodes in
-the create, inode, and range tracking paths, and updates the iomap datasync
-check to fall back to the JBD2 commit sequence for non-extent inodes or when
-fast commit is ineligible.  It also adds EXT4_FC_REASON_NON_EXTENT, updates
-the ext4_fc_stats tracepoint, and extends KUnit coverage.
+> 
+> > [Severity: Medium]
+> > Does this default branch abort inode scrub and repair on valid runtime
+> > conditions and on -EFSBADCRC?
+> > 
+> > xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
+> > PAGE_SIZE and propagates -EFSBADCRC from xfs_bmap_last_extent().  With
+> > CONFIG_FS_VERITY_BUILTIN_SIGNATURES, fsverity_verify_signature() can also
+> > return -EPERM, -ENOKEY, -EKEYREJECTED, -ENOPKG, -EKEYEXPIRED, or
+> > -EKEYREVOKED.  Any of these aborts xchk_prepare_iscrub() and aborts
+> > xrep_dinode_core() right after xrep_trans_commit() has committed raw dinode
+> > updates, skipping xrep_inode_problems(), xrep_inode_unlinked(), and
+> > xrep_inode_reset_dquots().
+> 
+> Same.
+> 
+> > [Severity: Medium]
+> > Can a concurrent open() repopulate post-EOF folios after
+> > truncate_inode_pages() and before xrep_inode_zap_verity() clears S_VERITY?
+> > 
+> > xfs_file_open() -> fsverity_ensure_verity_info() ->
+> > xfs_fsverity_get_descriptor() does not acquire XFS_IOLOCK or
+> > XFS_MMAPLOCK_SHARED (mapping->invalidate_lock), and drops XFS_ILOCK_EXCL
+> > before calling fsverity_pagecache_read() -> read_cache_folio().  Both
+> > xchk_prepare_iscrub() and xrep_dinode_core() sleep in xchk_trans_alloc() and
+> > dqattach before taking XFS_ILOCK_EXCL:
+> 
+> Looks like this needs a re-check once the ilock has been taken?
 
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index 9beb423b208f8..1f1a2f0a365f1 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
->  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->  }
-> =20
-> +/*
-> + * Fast commit replay requires extent-based block mappings, except for
-> + * inline-data inodes, which have dedicated replay handling.
-> + */
-> +static bool ext4_fc_is_non_extent_inode(struct inode *inode)
-> +{
-> +	return !ext4_has_inline_data(inode) &&
-> +		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
-> +}
+Not sure what to re-check here. The truncation happens in the
+beginning of scrub while it holds the XFS_IOLOCK, by the time we get
+to the xrep_inode_zap_verity() we now hold XFS_ILOCK. In zap_verity
+repair removes fsverity flag and extents. So, we can not truncate
+here, that's why it's done in xchk_prepare_iscrub()
 
-[Severity: Low]
-Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
-misclassify an inline-data inode as non-extent?
+I left it like this for now as even if concurrent open re-reads
+the pages and then inode grows, the pages would contain fsverity
+metadata (which is fine??).
 
-On a filesystem with inline_data and fast_commit enabled, a first small
-buffered write converts a new 0-byte file in ext4_create_inline_data() under
-i_rwsem and xattr_sem, while a concurrent read() can reach
-ext4_fc_track_inode() via touch_atime() -> ext4_dirty_inode() without
-holding either lock:
+hmm but this will probably expose the issue reported for iomap
+zeroing (so maybe it worth zero out the region in else branch)
 
-CPU0                                    CPU1
-ext4_create_inline_data()
-  ei->i_inline_off =3D ...
-  ext4_clear_inode_flag(..., EXTENTS)
-                                        ext4_dirty_inode()
-                                          ... -> ext4_fc_track_inode()
-                                            ext4_fc_is_non_extent_inode()
-                                              <-- sees both flags clear
-  ext4_set_inode_flag(..., INLINE_DATA)
-
-Between clearing EXT4_INODE_EXTENTS and setting EXT4_INODE_INLINE_DATA (or
-on weakly ordered CPUs where the plain store to i_inline_off is not yet
-visible), ext4_fc_is_non_extent_inode() returns true and spuriously marks
-the transaction EXT4_MF_FC_INELIGIBLE with EXT4_FC_REASON_NON_EXTENT,
-forcing an unnecessary full JBD2 commit and skewing the reason counter.
-
-The unlocked plain read of i_inline_off in ext4_has_inline_data() also races
-with plain stores to i_inline_off in fs/ext4/inline.c under KCSAN.
-
-[ ... ]
-
-> @@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct=
- inode *inode,
->  	struct __track_dentry_update_args args;
->  	int ret;
-> =20
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
-> +		return;
-> +	}
-> +
-> +	if (!ext4_fc_eligible(inode->i_sb))
-> +		return;
-
-[ ... ]
-
-> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct i=
-node *inode)
->  {
->  	int ret;
-> =20
-> -	if (S_ISDIR(inode->i_mode))
-> +	if (S_ISDIR(inode->i_mode)) {
-> +		if (ext4_fc_is_non_extent_inode(inode))
-> +			ext4_fc_mark_ineligible(inode->i_sb,
-> +						EXT4_FC_REASON_NON_EXTENT,
-> +						handle);
->  		return;
-> +	}
-> =20
->  	if (ext4_should_journal_data(inode)) {
->  		ext4_fc_mark_ineligible(inode->i_sb,
-> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
-> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
-> +					handle);
-> +		return;
-> +	}
-> +
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
->  		return;
->  	}
-
-[ ... ]
-
-> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct i=
-node *inode, ext4_lblk_t star
->  	struct __track_range_args args;
->  	int ret;
-> =20
-> -	if (S_ISDIR(inode->i_mode))
-> +	if (ext4_fc_is_non_extent_inode(inode)) {
-> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-> +					handle);
->  		return;
-> +	}
-> =20
-> -	if (!ext4_fc_eligible(inode->i_sb))
-> +	if (S_ISDIR(inode->i_mode))
->  		return;
-> =20
->  	if (ext4_has_inline_data(inode)) {
-> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct ino=
-de *inode, ext4_lblk_t star
->  		return;
->  	}
-> =20
-> +	if (!ext4_fc_eligible(inode->i_sb))
-> +		return;
-
-[Severity: Medium]
-Does calling ext4_fc_mark_ineligible() before ext4_fc_eligible() introduce
-global s_fc_lock contention on every non-extent metadata update?
-
-ext4_fc_mark_ineligible() has no lockless fast path: it always takes the
-per-superblock mutex sbi->s_fc_lock and executes an atomic set_bit() on
-sbi->s_mount_flags, even when EXT4_MF_FC_INELIGIBLE is already set and
-s_fc_ineligible_tid already covers the handle's transaction.
-
-On a fast_commit mount with non-extent inodes (such as a ^extent filesystem
-or special inodes like FIFOs, sockets, and device nodes), every
-__ext4_mark_inode_dirty() calls ext4_fc_track_inode() twice through
-ext4_reserve_inode_write() and ext4_mark_iloc_dirty().  This serializes
-unrelated updates on sbi->s_fc_lock and bounces the cacheline containing
-s_mount_flags along with hot read-mostly fields in struct ext4_sb_info.
-
-Adding a lockless fast path in ext4_fc_mark_ineligible() when
-EXT4_MF_FC_INELIGIBLE is already set and s_fc_ineligible_tid covers tid
-(and skipping ext4_set_mount_flag() when already set) would still advance
-s_fc_ineligible_tid without per-operation contention.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210085302.1836=
-366-1-lingxing.guo@linux.dev?part=3D1
+-- 
+- Andrey
