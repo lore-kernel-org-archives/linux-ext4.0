@@ -1,53 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892509;
-	b=DS131YIRtJjQeColM+agHM43m3Ti6sSmpYgGNVc1+ZKYgAsjDesKHLgylJ7ZNng9XHYt
-	 9z/CuQkNSzrXZ/Q4BwVCSL+iBfOlJtXUIKjxIq2JNUG/YU+wgEn5W3pJ3njXWZYE4/RWM
-	 wSeqy5xRcH2CcJoZg66j6KGqbA1Q/ZhirD2LnQY+x4jmGWYElpa89MpkQtLz4WJlhhavl
-	 hrQTP7kliCnkBBn6vmkuZutdy+Ew3Tli2jCap26nh3YW6+p9RjfOfW8pVL5VLPHhv/ybz
-	 j5aGabhidEoCXmz+CGssY3za+VZJDWwB98tA8xYvjHm/J1VHMdaVn59kagOsyZucPmA==
+	t=1796892771;
+	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
+	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
+	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
+	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
+	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
-	b=UTXObwp+zzVr06naCh+Q0cvAfmumIfHiTH5NrSUgjWzzzHHuxNG0VhwhqAufp6hpw0+n
-	 9hFeNwh+N2wc0YRcNHWeEAwTJZAwiY2WX80zuO96YbTrvOjDIqpniAxij7it4WU2PK1K1
-	 XpJgn7y2Nacj2ZDYmEYTdJ5hh2JS2J2HwjfpJNKS8ZbnwvHpUbKFRXTlya1u1KhZiLjcr
-	 vgzoppAeQXyNlDjTebiDbtV4/iKqtOT2xWdtbiiEqDbKKARD/5gSAxRYv5F1GIr0aUc1s
-	 ES9Ipbxyz9rwkbsFDMFLaJCSOr591+N0fGHAt5pmSON6ZYVPzG8UL82THvqQxXK2V+g==
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
+	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
+	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
+	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
+	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cxXXA/4C";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92869606A31A;
-	Thu, 10 Dec 2026 08:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxXXA/4C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C2D1F00A04;
-	Thu, 10 Dec 2026 08:48:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892509;
-	bh=Zi4L8EdL+P96PS2X/vbzz0au6JR6GmrnYr1HnaJVGJE=;
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cxXXA/4Cva31O+Sv6Buusm8xB1ayiSpzHpk8MfT/PhiMthajWrnGebqyTEYgrshj1
-	 2mVJMR5UF4IZPM1AYQNK1+JzUP7jorOB9JI7Ws6yVt2KWRdRaWRvHeKzKMA970N+YS
-	 mmR9EfjrKkk+2SP9HkWDAx+UQ3iSF9wCz0IDKFGrn4p7CPl8xCQseIYxyDkevPOdbS
-	 5E5hOv2qIlCUTgHkuA1eY1t6/p7W7RQsk7rbK7eJ4PQa391EDPeSwsCYctPa4Oq/C3
-	 nF5yZkm0KcphPqpvGoNf+C+bkoMxOslpTONbY7sajhwkI7xPWm+OdNdvHEfQpYU1ZU
-	 ev4MxctRijZAg==
-Date: Thu, 10 Dec 2026 09:48:24 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <axpkaHudiurPq2SM@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -57,69 +104,25 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 
-On 2026-12-09 15:17:45, Eric Biggers wrote:
-> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-> relying on deny_write_access() to keep the file from changing.
-> 
-> However, that doesn't exclude operations that take i_rwsem without
-> needing a writable fd.  Some of these are available to the file owner
-> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-> file) and interfere with enabling verity:
-> 
-> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
->   indirect block mapping.  Yet, enabling verity still completes.  The
->   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
->   remount the filesystem read-only or panic.
-> 
-> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
->   that has no blocks allocated yet.  That flips its compression or
->   pinning state while the Merkle tree is being written.
-> 
-> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-> 
-> Fix this by holding i_rwsem from ->begin_enable_verity() through
-> ->end_enable_verity().
-> 
-> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-> btrfs, read the file data using filemap_read() instead of
-> __kernel_read().  Note: a side effect is that these internal reads no
-> longer generate fsnotify access events or count towards I/O stats.
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
-I solved this by using fsverity_is_building() (from my series) guard
-in direct IO read path (fall back to buffered IO in
-ext4_dio_read_iter(), similar for other fs).
+That is an insane Cc/To list...
 
-> This reverses the original decision not to hold i_rwsem during the
-> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-> wait -- possibly long enough to trigger hung task warnings on very large
-> files.  That risk is accepted: correctness requires the lock, and
-> enabling verity is rare and normally done on files not otherwise in use.
-> 
-> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-> (or continues on, if the first call failed).  This breaks xfstest
-> generic/572, which tests the EBUSY case and will need to be updated; it
-> isn't known to break any real users.  The now-unreachable EBUSY checks
-> in the filesystems will be removed by later commits.
-
-The EBUSY could be done by fsverity_is_building() before taking the
-lock. This way only very unlucky concurrent enable will block and
-after obtaining the lock returns with EEXISTS.
-
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-
-Looks good to me
-Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
-
--- 
-- Andrey
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
