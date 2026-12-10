@@ -1,99 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796870195;
-	b=tCT0+ckZWL9H6ldwXctRWaVzI4zEGWY8Fvd6wH0aqTpfxL8u9h7/H+ImEysuZ9b0zluc
-	 mnPFVxZ7aaHFQn63/yVXHM1V+pX1bVi2EVCkOmuTofas+QLMBJiYVzPhAKHSqfEWVrUoB
-	 cLK27jrPBTWxyPNacw0tuwhRC45lC4VfJNaq54EAU3xiB5bKcHAfDf49C86UKYr9nJU3F
-	 mny6yQwocrP2vW0pfZyKsFJF+w4+LJQVoO/7gkge3zQSQ6qRlSCkUaBYFi2GWvL0nL2dL
-	 g0EQsPrSkegiBgCfuLAJky0HMiEpwsZf4UrN4kr+TD9Zd01GGghz5Vq2r9wolcZkYfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
-	b=WumUln0Q2xeBI6awz+S0TgKTKPK3k7SZqaMVibYzqpCn79n6zghXmm73cwHw066k0RNe
-	 SXNgFf+2Y7xOaWGZhT0HahkEAf826XWwNoRmdC/YjoY0yx/wsNGBwYILf5REaiDjTQEPX
-	 XfiL/9bxMoWkmgVuHA75ymYqSxAPIsXtvlGHKGVnAu/Co4wIgyboZ0cmcY+UhBfX+SqlX
-	 3XMvZlsOpNpaHUQCF/KL6OEn9nkGM/FlHx+BL+8ErwcAHWcoGjFnG1MXcB6Ns8QWHkKep
-	 vFdIkPSeJsYtm6eeL2UbWW1zX0E8f1FAJqO+HZwPHlxR6fzElluv03fTIwv2JjbSv3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3EBUaWV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796874737;
+	b=VhBLDqNs8IEz+t/qQGoCjF85J3MV75DVd39W6zLHSg8bh9Gjcpjh3xtROm/R1cWfzskn
+	 60l5J9X8kj7gQLwnzd5R0QzWRk5CJQuAbJrZzMharuxLMkuVG7cgpMK3LAOhzWykh3dU6
+	 QLsH4JpP92ZyGMvdfIyZImkFRoAoKkF81Xi98ugRJiXKhi9sEP8gmvTP9pEG/0cmIs12T
+	 lqxC/KDhSFXV2lB4Pkib9/BB9nsE9IiAToOGPPuFjpM40Hqa0gWnNuVCwY7K2OadFKw2u
+	 vmY0ggajixNRvJkrTotiRVE1oUL5jL3su/lGUQQ0/hNed/kjgezGPPX+FnP/CnrvxwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874737;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:
+	 References:CC:From:Message-ID:Date:User-Agent:MIME-Version:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=EziHOOWWuP4UQB9Mw/ghzF9AniMjNEYhaGLrAJFhTiM=;
+	b=YWuuJLFLr3SY0WFpQ2wzcuy3Je4E7jT5HhkVR64Jn5sQ7xD0Qn2ZwZCblKiPsAQXvjJV
+	 SvAxAJtJFK94dPOoBzFEQMLl0nRqPVMLeKtEGcDjIB3sSKkqZ3sNPdihGUr/Sq0ruVsn9
+	 05EEiMr3l9Wto4/8NCHP6LC63Aa4C42K5Xm+8ZtLXRDpJfYFJZeRxLLNt6iyc3j0tR9hR
+	 e+wxYLP1t8X2rm73r5fUIMdKuNKYnJBF8y2JefIroIs7vUW/n4zKTkUpoVUDFcjKhve5I
+	 KTxu4gHGSibKouJiXuhuWN9UyfAoXtdSDlNKC09T9hEXqbPidZ1g/I2fA6JuQDw7Gmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZCTUgNOF;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA806606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 02:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA806606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC93606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 03:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3EBUaWV
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da7d18f2fso649222d50.0
-        for <linux-ext4@vger.kernel.org>; Wed, 09 Dec 2026 18:36:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796870194; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hPsQ7xhFmI7ya7r2maM1nnpQp0IsMnWqG0Gz+T2g2EAy5FP6qH/SWmB3N82M+4aQ2l
-         qs3rUQBAOAP2xMcKEQHnaVBUn3/sNei9lT/E62z83GR9Q/BAzzNVa/xjcggVaG/UAvPe
-         +2sX33rVpz9Upw9J92bf75sx+kssk7KZqWQ4qjhxkLuvl5rNINs2J1ErRBIKkzmGmjJQ
-         QXbxeOKf/exEOlJwjIs3XEOmxhG8EwuBF/SfL5L2oMTY6NyeQE8S8gh56yFpmHriduBF
-         DZeVEFhCga2+nFSEl1U0Gxdc/jMePNIr/mJQD7aL5a1jEqesXoOxZJI5v8N2rO4Nit7X
-         zxBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
-        fh=Mx6o+Vt+FyynjXecgpc52WftQRqAk5UxeGdN2ovcC9U=;
-        b=XwUTZ91P6saVTAYmBX4/eP8jJ3cxZFd371mnjucAK0rl0pjiiCO6wMH19gKf7q2277
-         xlozeMlzOZFeadCyG1XCso76WHz0qI+pZnGlktU+/MQp3bxYphu7U/ksxNXzYf/+btdO
-         S0AR6BEFzLt/gErHu7bemSS8Axigwnbvm0AvrBcCUs5FcBlxQ/4Hkdm6gXz1ljp3MB39
-         A5pJIuGFwZ9mYZX49ZvRVgEGzMCMTuDkDl2olhGJP+ZfXc7JCpXdCskzHkGIrDzBBJHH
-         FWBBU0Y8SFIARw/n2Cs0yAQUu63iTsRP1yXCtOzBzcuKCy1s8cAc4sSEYxzVH5ES4iR7
-         Mjkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796870194; x=1797474994; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
-        b=d3EBUaWVDx3OgNJEc7O0eRiL3FkaFa5dBZurfJ4XGhspJAbMM6sTDJfEmImsRLOJM4
-         jRwObZJLoR/D/0w2cJcuDSptBM8MtCxJc8bvWNgr+rGTWyPQsMSKp1A8ojTfOy1obL4G
-         fxfmsgD6/rMSq+miRF2eagk3OMwQUV6pWdItApI7fE/D045cKUGdXc+uv+Z/iOJe3PbS
-         JYshxNqYgeSiQzCUVLrv2XZjE4TTqv1VEmV1vS9cBMKeAXnEnKnAlLpcukvjo7wS5UtY
-         6EFCXrdXOsd4MqfJHOXjMyXOayYA4cWjey7sPYdLcqnRRprUANLBjq4oweBji8P1jYGk
-         dS3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796870194; x=1797474994;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
-        b=gEPZwfrq3d0Ae0jDbw2KPW9y41x+Ccs9R2/u68pebzvI9mvXX+dIeiKEMAvyTs5gsV
-         SxoPc7fXl/mpI5HnnFkiaQ33k0AJzI0+ov1dO96E64Yaoq/856qJnZjoqLfrsvLSm1r4
-         gqPUA86W+FJfHvf/QU2jy3mdnNG1tKkRnlJ2CF+RLryPiWAqgznWMEWC0uWxG60Tmrew
-         KHiR9sYx+8UCZftE3+w0RXGX0rLei/SbhEIuPxpJYm9Z618xZ3Zn6wpFyF9i3S7kR67b
-         zyIZOK2Ae/I/VelN2p/5S/e7CYHi83V/FIyASuo4EN8viVoltLX86jQzxx6U2lHmgDSz
-         XL0w==
-X-Forwarded-Encrypted: i=1; AL+hErGLoi97Oh9CtAnuiL6CSFL8b75rN8TQx8H6nNH5r8CF8hWrEEPUkBTq3tOQtneeKZXN1GCO1PzmqxHw@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TqntlfG8puNf+ykid4T07ntF+pQEPdv4ZR4wlL5KITvP4eh2x
-	Vcy/zQwUW7hvAN8s572ieVRKHNzqaTp0jnPHc77M7VrVkQ7AtZ6/wFDvzf+ZWzG6FYM1BuaDE8e
-	Sasy/cp/fXQ0lyq/PMNJFyErvQW5bjtw=
-X-Gm-Gg: AZFdTZfUNCdCoKYVI/KWdDfwfABMt/FuodwX0QXtsej1VnuQnFuzdn7UhXUSUvFDqig
-	ZzkD8t9cruGztPKObj/FXjHEBAeHM0y59XHVB8FNHOkFxsLKZ9CFGLbdHNyh67ef0DRUkQUs2d0
-	0rjrr8R8o92dvcz6EW9vBa91zNNy1Mxko6AYlTOyLT9//bE0XdAPVr3B9zFQHsaH324mzbUmTj9
-	cCbmhOORk/eEqjtxXKeUayP5aGcDxpJaaPFFqW5+8URiGVJDmtmFqDVXGfbUMz4ZUIE9rat822V
-	1VWHOjxzV5ODwDzdq+4U9LboV3jD0S/J5j/SkKrqpChFLuhgcFEEFlAjM3CL/GCpUeczngMwQb1
-	DT1gQ9mp/C526/7pUysXCfeB754yedRaOHxrmyg==
-X-Received: by 2002:a05:690e:1c08:b0:67d:bcde:a161 with SMTP id
- 956f58d0204a3-6803ca9ab5cmr693774d50.16.1796870192580; Wed, 09 Dec 2026
- 18:36:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ZCTUgNOF
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=EziHOOWWuP4UQB9Mw/ghzF9AniMjNEYhaGLrAJFhTiM=;
+	b=ZCTUgNOFnlM2+njzSZ+poMrqIJJPzvJkFw4O8WOSr0TaByXWsXdNRHmbDpnHb0Zx2Tbq86DCy
+	ofsojGF7RZqwNtlNxuAfK3UXLZzScXptDxy5StK/bQd8uRO2boUOX2R+R8kecIaCbQXcWONjozC
+	vNAcqWi5p/34G2i4re+avbo=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jlJds2PZfz1T4G8;
+	Thu, 10 Dec 2026 11:50:57 +0800 (CST)
+Received: from kwepemk300010.china.huawei.com (unknown [7.202.195.128])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3F3DC20333;
+	Thu, 10 Dec 2026 11:52:08 +0800 (CST)
+Received: from [10.174.178.185] (10.174.178.185) by
+ kwepemk300010.china.huawei.com (7.202.195.128) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 11:52:07 +0800
+Subject: Re: [PATCH v3 2/2] ext4: protect ext4_acquire_dquot against freezing
+To: Jan Kara <jack@suse.cz>
+References: <20261126123611.2517017-1-yebin@huaweicloud.com>
+ <20261126123611.2517017-3-yebin@huaweicloud.com>
+ <sashiko-outbox-235531@kernel.org>
+CC: <linux-ext4@vger.kernel.org>, <tytso@mit.edu>
+From: "yebin (H)" <yebin10@huawei.com>
+Message-ID: <6B1A21E7.8030701@huawei.com>
+Date: Thu, 10 Dec 2026 11:52:07 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
+ Thunderbird/38.1.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -103,77 +71,107 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ext4-htree-dotdot.20261206@iiitd.ac.in> <20261206130012.1327058-1-piyus@iiitd.ac.in>
- <axW2tY-HL3xuDjPB@mit.edu>
-In-Reply-To: <axW2tY-HL3xuDjPB@mit.edu>
-From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
-Date: Thu, 10 Dec 2026 02:36:21 +0000
-X-Gm-Features: Aa3M54oQTDodsbuMEnYOmlANpZS-ZVrbsAMtSeGyu9fzqeFLa4mYwlAcNbuS-4k
-Message-ID: <CA+rD4x-oPocn9Qr4wiKtddkrKrhHdRemmFyHe_r8-32DgSreVA@mail.gmail.com>
-Subject: Re: [PATCH] ext4: check dot and dotdot of the htree root before
- readdir uses them
-To: tytso@mit.edu
-Cc: piyus@iiitd.ac.in, linux-ext4@vger.kernel.org, adilger.kernel@dilger.ca, 
-	jack@suse.cz, libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, yi.zhang@huawei.com, linux-kernel@vger.kernel.org, 
-	kapil@presceralabs.ai
-Content-Type: text/plain; charset="UTF-8"
+In-Reply-To: <sashiko-outbox-235531@kernel.org>
+Content-Type: text/plain; charset="utf-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk300010.china.huawei.com (7.202.195.128)
 
-On Sat, Dec 06, 2026, Theodore Ts'o wrote:
-> 1. We require that '.' and '..' must be the first two directory
-> entries in the directory (in that order). and they must fit in the
-> first directory block.
-> 2. If there are any other '.' or '..' directory anywhere else in the
-> directory, which because of (1) means they are duplicate entries.
-> we also declare the file system corrupted.
-[...]
-> What do folks think?
+Hi Jan
+After thinking about the ustat system call deadlock issue, it seems there isn't
+a good solution other than handling it at the VFS layer. However, this would
+affect other file systems. As you mentioned earlier, providing a dqget_readonly()
+interface, which is called for the query paths Q_GETQUOTA/Q_GETNEXTQUOTA/Q_XGETQUOTA/
+Q_XGETNEXTQUOTA and the ext4_statfs_project()/f2fs_statfs_project() paths. I
+wonder if there are any better solutions or suggestions?
 
-Hi Ted,
+Thanks.
+Ye Bin
 
-I agree with both rules. Lustre FS already works this way.
-
-One request: please keep the dirdata format in mind when the checks
-are written. With the dirdata feature, '.' and '..' can carry a LUFID
-record after the name, so they are longer than 12 bytes. Current
-Lustre FS writes a LUFID only on '..', but filesystems formatted by
-Lustre FS 2.0 to 2.3 can still have one on '.'. Both entries stay in
-the first block, so rule 1 does not change for dirdata. But the checks
-should take the entry length from the name and the dirdata records,
-and not assume a fixed size for '.' or for '..'.
-
-The dirdata series (v15, patch 06) already changes ext4_check_dx_root()
-to find '..' and the next entry from the real rec_len of '.' and '..',
-not from a fixed-size struct, and to keep them before the checksum
-tail. This function is used when a directory becomes an htree root,
-not in readdir, but the same length rules apply. If it helps, I can
-rebase these checks on top of your rules, or send them as a separate
-patch.
-
-Patches 01-08 of the dirdata series do not add the feature flag and
-do not change what ext4 writes to disk (patch 05 adds only the
-definitions). They are useful for ext4 without dirdata too:
-
-- 01 fixes an out-of-bounds read in ext4_dx_csum_verify/_set(): a
-corrupted dx count made the checksum read past the block.
-- 02 fixes a mismatch with e2fsck in the index node limit for
-casefolded+encrypted directories, where e2fsck and the kernel
-reject each other's index nodes.
-- 03 and 04 make namei.c use only struct ext4_dir_entry_2, and
-replace the open-coded checks of the dirent tail with a helper.
-- 06 and 07 remove struct dx_root with its fixed offsets of '.' and
-'..'. The htree root is read through the rec_len of '.' and '..',
-as the other users of this block already do, and is checked to
-have room for dx_root_info, two dx_entry slots and the dx_tail
-before it is used. This is close to what your rules need.
-- 08 renames ext4_dir_rec_len() to ext4_dirent_rec_len() and
-documents when the length comes from the name and when from the
-entry itself.
-
-So 01 and 02 are fixes, and the others make the directory code
-easier to read and to change later. Could you consider
-taking them before the rest of the series? The dirdata series would
-then be shorter and easier to review.
-
-Thank you,
-Artem
+On 2026/11/26 20:50, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] ext4: s_umount vs SB_FREEZE_FS deadlock in ext4_acquire_dquot()
+>    via vfs_ustat()
+> --
+>
+> commit 5d68ea2752fdd861a0ff07e25a26ec6f31917f7a
+> Author: Ye Bin <yebin10@huawei.com>
+>
+> ext4: protect ext4_acquire_dquot against freezing
+>
+> This commit takes sb_start_intwrite() in ext4_acquire_dquot() when no
+> transaction is running so that quota acquisition during file open does not
+> start a transaction on a frozen filesystem.
+>
+>> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+>> index 880f664d6c04b..af965cab32e7f 100644
+>> --- a/fs/ext4/super.c
+>> +++ b/fs/ext4/super.c
+>> @@ -7168,11 +7168,25 @@ static int ext4_acquire_dquot(struct dquot *dquot)
+>>   {
+>>   	int ret, err;
+>>   	handle_t *handle;
+>> +	bool freeze_protected = false;
+>> +
+>> +	/*
+>> +	 * Trying to sb_start_intwrite() in a running transaction
+>> +	 * can result in a deadlock. Further, running transactions
+>> +	 * are already protected from freezing.
+>> +	 */
+>> +	if (!ext4_journal_current_handle()) {
+>> +		sb_start_intwrite(dquot->dq_sb);
+>> +		freeze_protected = true;
+>> +	}
+>
+> [Severity: High]
+> Can this cause an ABBA deadlock between sb->s_umount and SB_FREEZE_FS when
+> ustat(2) runs on a frozen filesystem?
+>
+> Commit "quota: Forbid Q_XGETQUOTA and Q_XGETNEXTQUOTA for frozen filesystem"
+> blocks quotactl from reaching ext4_acquire_dquot() on a frozen superblock,
+> but vfs_ustat() also acquires s_umount for reading via user_get_super()
+> without checking whether the filesystem is frozen:
+>
+> fs/statfs.c:vfs_ustat() {
+> 	struct super_block *s = user_get_super(dev, false);
+> 	int err;
+> 	if (!s)
+> 		return -EINVAL;
+>
+> 	err = statfs_by_dentry(s->s_root, sbuf);
+> 	drop_super(s);
+> 	return err;
+> }
+>
+> When project quota limits are enabled and the root directory inode has
+> EXT4_INODE_PROJINHERIT set, ext4_statfs() calls ext4_statfs_project() ->
+> dqget().  Because the root inode is a directory, its project dquot is not
+> kept attached in i_dquot[PRJQUOTA], so if no other inode holds an active
+> reference to that project dquot when the filesystem is frozen, dqget()
+> invokes ext4_acquire_dquot() with no running transaction:
+>
+> CPU0                              CPU1
+> ----                              ----
+>                                    freeze_super()
+>                                      /* freezes at SB_FREEZE_COMPLETE */
+> vfs_ustat()
+>    user_get_super()
+>      down_read(&sb->s_umount)
+>    ...
+>    ext4_acquire_dquot()
+>      sb_start_intwrite(sb)
+>                                    thaw_super()
+>                                      super_lock_excl(sb)
+>                                        down_write(&sb->s_umount)
+>
+>   *** DEADLOCK ***
+>
+> CPU0: vfs_ustat() -> statfs_by_dentry() -> ext4_statfs() ->
+>        ext4_statfs_project() -> dqget() -> ext4_acquire_dquot()
+> CPU1: thaw_super() -> super_lock_excl()
+>
+> CPU0 blocks in sb_start_intwrite() waiting for SB_FREEZE_FS while holding
+> s_umount for reading, and thaw_super() cannot unlock SB_FREEZE_FS until it
+> acquires s_umount exclusively, leaving the filesystem permanently frozen.
+>
