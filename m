@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869117;
-	b=OnOWBMuH+sG+DxHdtHDQ8OvZo7cP6wCJkHkXy3y7xYmjRg1AB3rx/ozu9JGY5X+k5j/r
-	 /nI5rsAlDJn6mgV8KvdnUvkCMHp1PpjXbLsDifQ5giXxD2/ercpGyd0qlJ5vbQk3Z+ZQ3
-	 5zYlIKCvhGjROMbzkWjFU1pCHhebSrWOwWz65ck4O6ctsa54cTAZ+mPewgLF6GVWUm0rb
-	 ApW+kVNXG2xs7kIHzDG/7KmBkZfpLo+AFOfqG5a74+TqkhOdkg2m1T2POsl+/DlO/Usn4
-	 js0mQnKMn/Nu3849h0WZjwqxCEgWHSgi1ykHJwlZaQZE8tvPlRzRRuvkHOjgS42aBNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869117;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=UXzeNME9gIWdVbkUjXef7jz0yFlppMA4O8FNxpkVWmI=;
-	b=C1qi8BLANDdKvlMF0FYx641trrZ5aqlXqSzGiYhxkkO6Z/mSnIod/DcnfLFsW3VoUcsr
-	 8fJdop/ipl3MUKRjl+gVZ4tZfWFZ5WFhqqNPGtyKoEQ20YTR6plLWzuVClcWtqAeh3zcr
-	 hMmlkWTnwhlyBrD8YOacUCYDC0sx3M2WD7WLVAmUOK39o4kRb67fB6lmuYLK87w/7gNQQ
-	 GsdAG27NPMw3aexkFZj/ygR6UiZkOp6igMkqK33Ew51XM+8rR7dgZjwDyUyAM59VelM0c
-	 /2GW6V5l3djjKrRXwmOiEC6yH9jPZVM6oi5PQF9gVboJKEytXfCf4v9NEcdAChD8aNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796870195;
+	b=tCT0+ckZWL9H6ldwXctRWaVzI4zEGWY8Fvd6wH0aqTpfxL8u9h7/H+ImEysuZ9b0zluc
+	 mnPFVxZ7aaHFQn63/yVXHM1V+pX1bVi2EVCkOmuTofas+QLMBJiYVzPhAKHSqfEWVrUoB
+	 cLK27jrPBTWxyPNacw0tuwhRC45lC4VfJNaq54EAU3xiB5bKcHAfDf49C86UKYr9nJU3F
+	 mny6yQwocrP2vW0pfZyKsFJF+w4+LJQVoO/7gkge3zQSQ6qRlSCkUaBYFi2GWvL0nL2dL
+	 g0EQsPrSkegiBgCfuLAJky0HMiEpwsZf4UrN4kr+TD9Zd01GGghz5Vq2r9wolcZkYfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870195;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
+	b=WumUln0Q2xeBI6awz+S0TgKTKPK3k7SZqaMVibYzqpCn79n6zghXmm73cwHw066k0RNe
+	 SXNgFf+2Y7xOaWGZhT0HahkEAf826XWwNoRmdC/YjoY0yx/wsNGBwYILf5REaiDjTQEPX
+	 XfiL/9bxMoWkmgVuHA75ymYqSxAPIsXtvlGHKGVnAu/Co4wIgyboZ0cmcY+UhBfX+SqlX
+	 3XMvZlsOpNpaHUQCF/KL6OEn9nkGM/FlHx+BL+8ErwcAHWcoGjFnG1MXcB6Ns8QWHkKep
+	 vFdIkPSeJsYtm6eeL2UbWW1zX0E8f1FAJqO+HZwPHlxR6fzElluv03fTIwv2JjbSv3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3EBUaWV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEF6606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 02:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEF6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jlGZW1BbDz1yhM
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 10:17:55 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 1118B40574
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 10:18:25 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgCXzZTaCxprScLsAQ--.6839S3;
-	Thu, 10 Dec 2026 10:18:24 +0800 (CST)
-Message-ID: <d8263c1e-ef72-49ac-8f2f-32d0e61a806d@huaweicloud.com>
-Date: Thu, 10 Dec 2026 10:18:02 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA806606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 02:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA806606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3EBUaWV
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da7d18f2fso649222d50.0
+        for <linux-ext4@vger.kernel.org>; Wed, 09 Dec 2026 18:36:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796870194; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hPsQ7xhFmI7ya7r2maM1nnpQp0IsMnWqG0Gz+T2g2EAy5FP6qH/SWmB3N82M+4aQ2l
+         qs3rUQBAOAP2xMcKEQHnaVBUn3/sNei9lT/E62z83GR9Q/BAzzNVa/xjcggVaG/UAvPe
+         +2sX33rVpz9Upw9J92bf75sx+kssk7KZqWQ4qjhxkLuvl5rNINs2J1ErRBIKkzmGmjJQ
+         QXbxeOKf/exEOlJwjIs3XEOmxhG8EwuBF/SfL5L2oMTY6NyeQE8S8gh56yFpmHriduBF
+         DZeVEFhCga2+nFSEl1U0Gxdc/jMePNIr/mJQD7aL5a1jEqesXoOxZJI5v8N2rO4Nit7X
+         zxBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
+        fh=Mx6o+Vt+FyynjXecgpc52WftQRqAk5UxeGdN2ovcC9U=;
+        b=XwUTZ91P6saVTAYmBX4/eP8jJ3cxZFd371mnjucAK0rl0pjiiCO6wMH19gKf7q2277
+         xlozeMlzOZFeadCyG1XCso76WHz0qI+pZnGlktU+/MQp3bxYphu7U/ksxNXzYf/+btdO
+         S0AR6BEFzLt/gErHu7bemSS8Axigwnbvm0AvrBcCUs5FcBlxQ/4Hkdm6gXz1ljp3MB39
+         A5pJIuGFwZ9mYZX49ZvRVgEGzMCMTuDkDl2olhGJP+ZfXc7JCpXdCskzHkGIrDzBBJHH
+         FWBBU0Y8SFIARw/n2Cs0yAQUu63iTsRP1yXCtOzBzcuKCy1s8cAc4sSEYxzVH5ES4iR7
+         Mjkw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796870194; x=1797474994; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
+        b=d3EBUaWVDx3OgNJEc7O0eRiL3FkaFa5dBZurfJ4XGhspJAbMM6sTDJfEmImsRLOJM4
+         jRwObZJLoR/D/0w2cJcuDSptBM8MtCxJc8bvWNgr+rGTWyPQsMSKp1A8ojTfOy1obL4G
+         fxfmsgD6/rMSq+miRF2eagk3OMwQUV6pWdItApI7fE/D045cKUGdXc+uv+Z/iOJe3PbS
+         JYshxNqYgeSiQzCUVLrv2XZjE4TTqv1VEmV1vS9cBMKeAXnEnKnAlLpcukvjo7wS5UtY
+         6EFCXrdXOsd4MqfJHOXjMyXOayYA4cWjey7sPYdLcqnRRprUANLBjq4oweBji8P1jYGk
+         dS3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796870194; x=1797474994;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/2uxkDsRWpOy8GppKUdSBrXgExDHOC1GGZKvvTeNuuc=;
+        b=gEPZwfrq3d0Ae0jDbw2KPW9y41x+Ccs9R2/u68pebzvI9mvXX+dIeiKEMAvyTs5gsV
+         SxoPc7fXl/mpI5HnnFkiaQ33k0AJzI0+ov1dO96E64Yaoq/856qJnZjoqLfrsvLSm1r4
+         gqPUA86W+FJfHvf/QU2jy3mdnNG1tKkRnlJ2CF+RLryPiWAqgznWMEWC0uWxG60Tmrew
+         KHiR9sYx+8UCZftE3+w0RXGX0rLei/SbhEIuPxpJYm9Z618xZ3Zn6wpFyF9i3S7kR67b
+         zyIZOK2Ae/I/VelN2p/5S/e7CYHi83V/FIyASuo4EN8viVoltLX86jQzxx6U2lHmgDSz
+         XL0w==
+X-Forwarded-Encrypted: i=1; AL+hErGLoi97Oh9CtAnuiL6CSFL8b75rN8TQx8H6nNH5r8CF8hWrEEPUkBTq3tOQtneeKZXN1GCO1PzmqxHw@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TqntlfG8puNf+ykid4T07ntF+pQEPdv4ZR4wlL5KITvP4eh2x
+	Vcy/zQwUW7hvAN8s572ieVRKHNzqaTp0jnPHc77M7VrVkQ7AtZ6/wFDvzf+ZWzG6FYM1BuaDE8e
+	Sasy/cp/fXQ0lyq/PMNJFyErvQW5bjtw=
+X-Gm-Gg: AZFdTZfUNCdCoKYVI/KWdDfwfABMt/FuodwX0QXtsej1VnuQnFuzdn7UhXUSUvFDqig
+	ZzkD8t9cruGztPKObj/FXjHEBAeHM0y59XHVB8FNHOkFxsLKZ9CFGLbdHNyh67ef0DRUkQUs2d0
+	0rjrr8R8o92dvcz6EW9vBa91zNNy1Mxko6AYlTOyLT9//bE0XdAPVr3B9zFQHsaH324mzbUmTj9
+	cCbmhOORk/eEqjtxXKeUayP5aGcDxpJaaPFFqW5+8URiGVJDmtmFqDVXGfbUMz4ZUIE9rat822V
+	1VWHOjxzV5ODwDzdq+4U9LboV3jD0S/J5j/SkKrqpChFLuhgcFEEFlAjM3CL/GCpUeczngMwQb1
+	DT1gQ9mp/C526/7pUysXCfeB754yedRaOHxrmyg==
+X-Received: by 2002:a05:690e:1c08:b0:67d:bcde:a161 with SMTP id
+ 956f58d0204a3-6803ca9ab5cmr693774d50.16.1796870192580; Wed, 09 Dec 2026
+ 18:36:32 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -51,121 +103,77 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ext4: add missing REQ_META flags for metadata I/O
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca,
- libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
- ritesh.list@gmail.com, harshadshirwadkar@gmail.com, yinxin.x@bytedance.com
-References: <20261208072710.684977-1-sunjunchao@bytedance.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261208072710.684977-1-sunjunchao@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgCXzZTaCxprScLsAQ--.6839S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF4xZFWxCr47Wryktw13urg_yoW5tr15pF
-	Z0kasYyrykZF1q9Fs3uF1UXr1xWw43Ka1DWFs3G345urWYqFnagF13Ka4xCF4UXr4fWF4a
-	qF4Ut34xCw48WrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkEb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07UAwI
-	DUUUUU=
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+References: <ext4-htree-dotdot.20261206@iiitd.ac.in> <20261206130012.1327058-1-piyus@iiitd.ac.in>
+ <axW2tY-HL3xuDjPB@mit.edu>
+In-Reply-To: <axW2tY-HL3xuDjPB@mit.edu>
+From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
+Date: Thu, 10 Dec 2026 02:36:21 +0000
+X-Gm-Features: Aa3M54oQTDodsbuMEnYOmlANpZS-ZVrbsAMtSeGyu9fzqeFLa4mYwlAcNbuS-4k
+Message-ID: <CA+rD4x-oPocn9Qr4wiKtddkrKrhHdRemmFyHe_r8-32DgSreVA@mail.gmail.com>
+Subject: Re: [PATCH] ext4: check dot and dotdot of the htree root before
+ readdir uses them
+To: tytso@mit.edu
+Cc: piyus@iiitd.ac.in, linux-ext4@vger.kernel.org, adilger.kernel@dilger.ca, 
+	jack@suse.cz, libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, 
+	ritesh.list@gmail.com, yi.zhang@huawei.com, linux-kernel@vger.kernel.org, 
+	kapil@presceralabs.ai
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/8/2026 3:27 PM, Julian Sun wrote:
-> Several ext4 metadata I/O paths still submit reads or writes without
-> REQ_META. Under a low cgroup I/O limit, blk-throttle can queue these
-> requests and stall journal commits or filesystem-wide updates:
-> 
-> - ext4_sb_breadahead_unmovable(): __ext4_get_inode_loc() locks
->   neighboring inode table buffers before submitting readahead. If
->   blk-throttle queues them, another task calling
->   ext4_reserve_inode_write() while holding a journal handle will block
->   on lock_buffer(), stalling journal commit.
->   ext4_read_block_bitmap_nowait() already uses REQ_META | REQ_RAHEAD
->   for bitmap prefetch.
-> - ext4_get_branch(): reads indirect blocks under i_data_sem, or
->   directly while holding a journal handle on write/truncate paths,
->   leaving journal commit waiting on throttled reads.
-> - ext4_get_bitmap(): reads new group bitmaps during online resize
->   while holding a journal handle from ext4_flex_group_add().
-> - ext4_commit_super(): writes the primary superblock directly without
->   REQ_META if sbh was not dirtied through ext4_handle_dirty_metadata().
->   In ext4_freeze(), this runs under jbd2_journal_lock_updates(),
->   blocking all filesystem updates.
-> 
-> Mark these I/Os with REQ_META so blk-throttle dispatches them promptly
-> while still charging them to the issuing cgroup.
-> 
-> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+On Sat, Dec 06, 2026, Theodore Ts'o wrote:
+> 1. We require that '.' and '..' must be the first two directory
+> entries in the directory (in that order). and they must fit in the
+> first directory block.
+> 2. If there are any other '.' or '..' directory anywhere else in the
+> directory, which because of (1) means they are duplicate entries.
+> we also declare the file system corrupted.
+[...]
+> What do folks think?
 
-Looks good to me.
+Hi Ted,
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+I agree with both rules. Lustre FS already works this way.
 
-> ---
->  fs/ext4/indirect.c | 2 +-
->  fs/ext4/resize.c   | 2 +-
->  fs/ext4/super.c    | 5 +++--
->  3 files changed, 5 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ext4/indirect.c b/fs/ext4/indirect.c
-> index fd6d60f0323d..7865cacc1968 100644
-> --- a/fs/ext4/indirect.c
-> +++ b/fs/ext4/indirect.c
-> @@ -170,7 +170,7 @@ static Indirect *ext4_get_branch(struct inode *inode, int depth,
->  		}
->  
->  		if (!bh_uptodate_or_lock(bh)) {
-> -			if (ext4_read_bh(bh, 0, NULL, false) < 0) {
-> +			if (ext4_read_bh(bh, REQ_META, NULL, false) < 0) {
->  				put_bh(bh);
->  				goto failure;
->  			}
-> diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-> index 8bc79819ef16..41f7f3bcd6c3 100644
-> --- a/fs/ext4/resize.c
-> +++ b/fs/ext4/resize.c
-> @@ -1297,7 +1297,7 @@ static struct buffer_head *ext4_get_bitmap(struct super_block *sb, __u64 block)
->  	if (unlikely(!bh))
->  		return NULL;
->  	if (!bh_uptodate_or_lock(bh)) {
-> -		if (ext4_read_bh(bh, 0, NULL, false) < 0) {
-> +		if (ext4_read_bh(bh, REQ_META, NULL, false) < 0) {
->  			brelse(bh);
->  			return NULL;
->  		}
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04..c5036ae57d56 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -317,7 +317,8 @@ void ext4_sb_breadahead_unmovable(struct super_block *sb, sector_t block)
->  
->  	if (likely(bh)) {
->  		if (trylock_buffer(bh))
-> -			ext4_read_bh_nowait(bh, REQ_RAHEAD, NULL, false);
-> +			ext4_read_bh_nowait(bh, REQ_META | REQ_RAHEAD, NULL,
-> +					    false);
->  		brelse(bh);
->  	}
->  }
-> @@ -6472,7 +6473,7 @@ static int ext4_commit_super(struct super_block *sb)
->  	}
->  	/* Clear potential dirty bit if it was journalled update */
->  	clear_buffer_dirty(sbh);
-> -	bh_submit(sbh, REQ_OP_WRITE | REQ_SYNC |
-> +	bh_submit(sbh, REQ_OP_WRITE | REQ_SYNC | REQ_META |
->  		  (test_opt(sb, BARRIER) ? REQ_FUA : 0), bh_end_write);
->  	wait_on_buffer(sbh);
->  	if (buffer_write_io_error(sbh)) {
+One request: please keep the dirdata format in mind when the checks
+are written. With the dirdata feature, '.' and '..' can carry a LUFID
+record after the name, so they are longer than 12 bytes. Current
+Lustre FS writes a LUFID only on '..', but filesystems formatted by
+Lustre FS 2.0 to 2.3 can still have one on '.'. Both entries stay in
+the first block, so rule 1 does not change for dirdata. But the checks
+should take the entry length from the name and the dirdata records,
+and not assume a fixed size for '.' or for '..'.
 
+The dirdata series (v15, patch 06) already changes ext4_check_dx_root()
+to find '..' and the next entry from the real rec_len of '.' and '..',
+not from a fixed-size struct, and to keep them before the checksum
+tail. This function is used when a directory becomes an htree root,
+not in readdir, but the same length rules apply. If it helps, I can
+rebase these checks on top of your rules, or send them as a separate
+patch.
+
+Patches 01-08 of the dirdata series do not add the feature flag and
+do not change what ext4 writes to disk (patch 05 adds only the
+definitions). They are useful for ext4 without dirdata too:
+
+- 01 fixes an out-of-bounds read in ext4_dx_csum_verify/_set(): a
+corrupted dx count made the checksum read past the block.
+- 02 fixes a mismatch with e2fsck in the index node limit for
+casefolded+encrypted directories, where e2fsck and the kernel
+reject each other's index nodes.
+- 03 and 04 make namei.c use only struct ext4_dir_entry_2, and
+replace the open-coded checks of the dirent tail with a helper.
+- 06 and 07 remove struct dx_root with its fixed offsets of '.' and
+'..'. The htree root is read through the rec_len of '.' and '..',
+as the other users of this block already do, and is checked to
+have room for dx_root_info, two dx_entry slots and the dx_tail
+before it is used. This is close to what your rules need.
+- 08 renames ext4_dir_rec_len() to ext4_dirent_rec_len() and
+documents when the length comes from the name and when from the
+entry itself.
+
+So 01 and 02 are fixes, and the others make the directory code
+easier to read and to change later. Could you consider
+taking them before the rest of the series? The dirdata series would
+then be shorter and easier to review.
+
+Thank you,
+Artem
