@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905567;
-	b=X2Hz5OGmk5WBORu444Zem1HkqF458CesvlELc46HPYfE+pxqBq87C9R0KgCglGazHdA+
-	 RnSKdRDbyOhToFpyA5T3/1/IMCcv2MpvG6/aYNBfeNqnldtSUnGM8IVB/vZ8C/7hnMJu5
-	 pHT3ibdBFLIR9bn7vGRxdqBTRXr9c9bakI4nmrdDZgn6tkwD7ALwb2uafESYy2o5boXHO
-	 EJwiU3AZIsNU9265M+kdAAku0F+I3AAqxa722gt7C5fd2/XYk0nRvJcPDvNP4B87nLG9C
-	 i5co2JgfJNibkdkP6mLidIkEIZV6HURiNlwfir3qaT9y5VarPLEXPxdYaG8w81CCtlA==
+	t=1796905707;
+	b=wGI/XwvFbmfiWqgLYhrtGMqjqi+iMJx/p34//QhOcZNFR+h3ZFZ6GV6mdXcX4C7lF18G
+	 y5bNM8Ll55PRSHJ6WVKYRqyReGowpvL+tVVfaZpHrCLEZEHcO0AYEjOhS5kiL4Q2i2m3h
+	 TDbLhgQDu3v8KjOoyk4GVqJ7dHkZqEKo2aHKo+/G8y/1Pdi8InlYwltisYxIZLaZVshBc
+	 +rRlx0wm6+azwUZ1wNXPBemOmZCiIwpEdeXfkChc4T9ScyRL3n5Aew1oDJw1K2n3sQ9go
+	 lqV8TvNP7XXh+OkpYScuYHlfnrj2blYm8xc1FY947CZCDm+lojLN+t0untBwPIfayvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905707;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CDVx02CqrHluCfICnxTKLEpNvk7XAeRRqXlkAiuduWI=;
-	b=Ej5MQ74hJIGmJpsitE3mxnERX2C5REm1rMg5oqQyo5wNUFURIicYq3pjkPSWzEjJP165
-	 nJHLdXzHx+sxFA9zsf4cT+cyTl0lq/Qv010qk/hQuPNGP1mjmld4W/wkY90tfF5xrHaFe
-	 n9EzLDTmhU3BNFFs/z/BQoADgQ0YEKUfOx3noLI2AFMEF1PciqEt2TAFrr0y4NWQ5xBX1
-	 mSOldp3RttOFDv8j6zvzUBzzlTNDbYROZDYCBLc6jU5RQY6eBpwWVDNWqGf4X0+aod9NP
-	 Gs65RGm5T38lELd6eD5lwrPBKcvEcVDrRyRWmUopu7FkBxVxQeaRvuzUeYgFqSPylmg==
+	bh=5RjPy3gqOxfi6LVjcEh/kZ/rgyBolOmseUokSv6j/So=;
+	b=XnNdGWsZQi3TLicadUiB/6ktaNM95vWXDfYJ0EKfgJn/mLhlR9C+Rf37RMPEKLeeY/bf
+	 jfisadRTDMzNDD9QNJOctq4dgH9sdwwYzymtefcav0bVvecgTF0bFhDY31PmQrRs1iTD5
+	 hz3uNE9oOcwDmHQprst8NdRghxYkChGISVVYZXNBMMEJxksS9Ziy6sn4zkd18spswbGvN
+	 PWkc412gyx4ocHj/P31kZKxol8MYkvYAbdCKuwGFA25w2dSkBwHJirOkHr8RqIPCf0wOr
+	 PP01NCDDVkN7TLYafin/9hzxdiNVfcLlWCnQYZGSTpbadm4KGRdVFU8SVAlZiyD4Yzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q92fZUxD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ioemeyv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4E2606A6B5
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 12:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352F6606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 12:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q92fZUxD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFFC41F00A1D;
-	Thu, 10 Dec 2026 12:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ioemeyv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B9C1F0092B;
+	Thu, 10 Dec 2026 12:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905567;
-	bh=CDVx02CqrHluCfICnxTKLEpNvk7XAeRRqXlkAiuduWI=;
+	s=k20260515; t=1796905707;
+	bh=5RjPy3gqOxfi6LVjcEh/kZ/rgyBolOmseUokSv6j/So=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q92fZUxD0Y2vggWhuOgC8crK1bQhB1S78ZLeV+B440leyaRFtl3AztFQ+3WcVbnsq
-	 Cj4MZVetK5eqi3WcL8NpfD60BlAxkFO9msqTeMBwLdbkRL73BmMrQsoP5X7zSY2Ml/
-	 UzSgig050bIUzcka+EQeAvS63EKWa/9JvPb1kXM7wu0hUe+TG9LhN6O42YtPpHK8Bq
-	 Cuy/ULupaDYlQaMb5wOtc9TVJ77iS/X/CXbteSMVKxbDmW4+r/G6dHRHrQPeLUWUI6
-	 2K3dqo9g0/JUBc8EkxeHoUQCShRqGdOvzedSTdWKjxfdI0epgykQW79kvAmE2xshYG
-	 snzVinxgZq3bQ==
-Message-ID: <sashiko-outbox-261031@kernel.org>
+	b=Ioemeyv2xWNCpMxhcZsj+3pFeGe4HLQGAeiLkEIlFcLU9ywA6zH9NlNuRbIMGJ/Pg
+	 A0DtVfjTIEkXIjBla4AAiF8DayxD5zJWug4uMQI+ZGqXSY8IYuogQRH2Wa3pSdYPKa
+	 2fRW0wDf2Q3Z9cbTqj4lIGE82k06N+BqyCXxBFcrvgf/lv6VVKGPA1xp83P/FAhVqm
+	 IhFi/ioSkUZU/dfDqFJYYqjMkjGnbxWMV9TsLgf4ATOXsbQCjUwhLgFroSFn/YZYCt
+	 C+fOyPFYjKHLNlT0ru3FlUXhUCrADeeaY+39txxugW80aXU1p6uj6oEFhq3otmoJFN
+	 X6sYkC8jJAHOg==
+Message-ID: <sashiko-outbox-261034@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: reject page_mkwrite() in emergency state
+Subject: Re: [PATCH v2 1/2] ext4: don't lose the split error when restoring
+ the extent length
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julian Sun" <sunjunchao@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261210121559.1589248-1-sunjunchao@bytedance.com>
-References: <20261210121559.1589248-1-sunjunchao@bytedance.com>
+To: "Yifei Chu" <yifeichu24@gmail.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261210121228.584946-2-yifeichu24@gmail.com>
+References: <20261210121228.584946-1-yifeichu24@gmail.com>
+ <20261210121228.584946-2-yifeichu24@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -59,71 +61,67 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:26:06 +0000
+Date: Thu, 10 Dec 2026 12:28:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ext4: pre-freeze ext4_emergency_state() check TOCTOU in
-  ext4_page_mkwrite()
+- [Medium] ext4: ext4_split_extent_at() drops fatal restore_err when err
+  is transient
 --
 
-commit 9f7738e2881c080f4fc22f9d3ce44e63d382f16e
-Author: Julian Sun <sunjunchao@bytedance.com>
+commit ef6e59f018f0c348264d75cdffa798a10e756ea5
+Author: Yifei Chu <yifeichu24@gmail.com>
 
-ext4: reject page_mkwrite() in emergency state
+ext4: don't lose the split error when restoring the extent length
 
-This commit adds an ext4_emergency_state() check at the start of
-ext4_page_mkwrite() so write page faults on existing writable mappings
-return VM_FAULT_SIGBUS when the filesystem is in an emergency state.
+This commit stores the return value of the length-restoring ext4_ext_dirty()
+call in ext4_split_extent_at() in a separate variable so a successful resto=
+re
+does not overwrite the error from the failed split.
 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..0069592f75c4d 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -7985,7 +7985,7 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
->  	get_block_t *get_block =3D ext4_get_block;
->  	int retries =3D 0;
+> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> index 125f628e738ab..3ac3a296d08c5 100644
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+
+[ ... ]
+
+> @@ -3289,7 +3289,16 @@ static struct ext4_ext_path *ext4_split_extent_at(=
+handle_t *handle,
 > =20
-> -	if (unlikely(IS_IMMUTABLE(inode)))
-> +	if (unlikely(IS_IMMUTABLE(inode) || ext4_emergency_state(inode->i_sb)))
->  		return VM_FAULT_SIGBUS;
-> =20
->  	sb_start_pagefault(inode->i_sb);
+>  fix_extent_len:
+>  	ex->ee_len =3D orig_ex.ee_len;
+> -	err =3D ext4_ext_dirty(handle, inode, path + path->p_depth);
+> +	/*
+> +	 * Restoring the length is best effort, but the failure that made us
+> +	 * restore it must not be lost: if this write-back succeeds while a
+> +	 * previous error is pending, a valid path would be returned although
+> +	 * the extent is back at its original length, and the caller would go
+> +	 * on and convert or zeroout a range it never prepared.
+> +	 */
+> +	restore_err =3D ext4_ext_dirty(handle, inode, path + path->p_depth);
+> +	if (!err)
+> +		err =3D restore_err;
 
 [Severity: Medium]
-Can a write fault blocked in sb_start_pagefault() bypass this
-ext4_emergency_state() check?
+Can this drop a fatal restore_err such as -EROFS or -EIO when the first
+ext4_ext_dirty() failed with -ENOSPC or -ENOMEM?
 
-ext4_force_shutdown() with EXT4_GOING_FLAGS_DEFAULT freezes
-SB_FREEZE_PAGEFAULT across sync_filesystem() before setting
-EXT4_FLAGS_SHUTDOWN and thawing:
+If the first ext4_ext_dirty() fails with -ENOSPC on handle credit exhaustio=
+n,
+__ext4_handle_dirty_metadata() aborts the journal and sets
+EXT4_FLAGS_EMERGENCY_RO while returning -ENOSPC.  The restore
+ext4_ext_dirty() then returns -EROFS, which is dropped because err is set.
 
-CPU0                                CPU1
-ext4_force_shutdown()
-  bdev_freeze()
-    freeze_super()
-      frozen =3D SB_FREEZE_PAGEFAULT
-      sync_filesystem()
-                                    ext4_page_mkwrite()
-                                      ext4_emergency_state() =3D=3D 0
-                                      sb_start_pagefault()  <-- sleeps
-  set_bit(EXT4_FLAGS_SHUTDOWN, ...)
-  bdev_thaw()
-    thaw_super_locked()
-      sb_freeze_unlock()
-                                      /* wakes up after shutdown */
-                                      block_page_mkwrite()  <-- dirties fol=
-io
+Returning -ENOSPC instead of -EROFS lets ext4_split_extent() enter the
+zeroout fallback path, where ext4_split_extent_zeroout() ->
+ext4_issue_zeroout() issues blkdev_issue_zeroout() directly to sb->s_bdev
+on an emergency read-only filesystem.
 
-Because the delalloc path via block_page_mkwrite() with
-ext4_da_get_block_prep() neither rechecks ext4_emergency_state() nor
-starts a journal handle, the awakened fault still reserves delayed blocks
-and dirties the folio after the filesystem is shut down.
-
-Checking ext4_emergency_state() after sb_start_pagefault() (and calling
-sb_end_pagefault() before returning VM_FAULT_SIGBUS) would close this
-window.
+Checking if (restore_err) instead of if (!err) would preserve the initial
+split error when the restore succeeds while still propagating a fatal
+restore_err, matching the insert_err path.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210121559.1589=
-248-1-sunjunchao@bytedance.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210121228.5849=
+46-1-yifeichu24@gmail.com?part=3D1
