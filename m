@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894146;
-	b=yGkT9wiOrbiSrwzcEuGpp5kVMxTLKyC+qIJEnFrN+L9GzXo3mTZNwrrEQiswzreQ92zD
-	 bPkKfgr2x6wCk6GdWxPsWrighUACVja0fiJRbyXMxIE3SzW4zh62hWm/tdJRBu1WeoN1H
-	 rulxinAKkynmgR0dj4oJyqllmW2KuZDqt2L3+wOFJ/gEFS2xF3lefjlQa+hB5mdZtEIgO
-	 zYciUZ+uXyyAqUqDn0QcA/FWKV2yH3B31xvn9i2lYYXegwU2C6gmZLuUrjxbs/ELcxsuw
-	 m9WoipdR88OYiH3JdbGnfI9MXMXmEMvGK9QJ536PZ8ACE5HDl2M6hAjDIn1qHibnJpQ==
+	t=1796904760;
+	b=W46wNGnKQDgYLKQgobfNc0BrgMAcFzw1GX/rcTSeuHWJtpVvJCD+kxKfgI5TJIIcqKIb
+	 vFN8GWJ2aYn1OX9TJbwuu0kWwR6O4uNRNAdKjbmCBCVF8RHbeM1l9Bagz5kC+Fhq+6GUI
+	 fWKgu7Ea5ZSalUOs85MjEQLF6EnuCF/oOUNDvI8eCZHuHiN+FnVbo4lX6fi8XQYxlfIEY
+	 9kKMV4rrxSElDmS8bIEwzzF6KVtlG6Uav6srQxZIgYjV/NwtnoaZq/hEOZc1EcxPgv0DT
+	 csXRGJ+AnUQSLap15SLIW0SdlcSYJ4QP+Q5uyy09A40gSf1A4JBh+mHylE45xymnrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894146;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
-	b=EIBC5/NWV2YH5b8blM9U9QqMd4qfMTKppRhCl04SVy9fl2XrMkFfbIPV9LGCCu5keAnH
-	 sjd2d4hksC5BMKZZe/WR30u/W5BTOvAkwThi7DxVGZ473W27w7JVnkrL9p75XptGC0U5g
-	 pIzkSve8fctBtbfRNy/h8Da2QAKgGkd6P24WzPFHbxY/4oh5fOqIJjap7//bEvg9hb4Fz
-	 oAXJBqF8W6mgo8EOQ8PByVckLTKdZzZkQ+/+VAZL9EiVKEmJ6Iknrz46csoXkU9BmEFUa
-	 5mkKBmW0uHdm+DA8YyXh7vnZPADr5PhhvAdUAq72yVA/poT1yaCPFoS4S9fFbm4Alxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904760;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=I7uMoxJ3J6V+bfXY8IKs1imU2pGQkCXDwdpM38zWgEA=;
+	b=a0riNHtz+Aw48kXcAOGnPwSCz3+vm3j0oYgUPFCS4Nn1ZiHrxs6NjXVoWUHT7srQ/PAn
+	 KGY6vpf2aM5Lnt26u/y15iIRsge6/WN57CKUyMffR0Ef/KsPgdrlEkbZ+sJnYE8xrXWS1
+	 G2hZoI38LFiCbNJAnyCBOtxOMxcPvDPuO5BM9hjAQZuMWuj8SYsy1LCRIUSOqEMreXc56
+	 zY06lOTPAmnp1HYV1BnOGjxsGtujrQGmefY7l/8cCmiF9BmDDEXVQ5Pf1E0YGWN2JoihG
+	 gDMw4bDaiPOtQuxk3ma8S09E9KT8XQrtxWuC8+mu3VHOr27bbKN/YW5qZmy2zfUBDTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBksPIeh;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A17606A327;
-	Thu, 10 Dec 2026 09:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93412606A31D
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 12:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93412606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB441F0092B;
-	Thu, 10 Dec 2026 09:15:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894146;
-	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mBJfA2uvV62qcsgHsHXziAuEYLOqRvE+0qveDd0teQ3hlAcuyvVQflg6DThnzh4hU
-	 6sfagH2qp1H4gpx4VS7z6Bc1V3TcZ9j8ue2CKb8gTNqcichKRpw2G2ysTNOJV1JtSL
-	 V0LGFbjfIvBH05gMc301VtkEdoYEkEttGdpI0hmxT+I9hhv06RjpBVVlNB9Jx8vx/8
-	 Kvq9hLsunCFerzXv9nI3rIXHBaH5yJOCA+gxbFKD/6DJudAMNAEQRM008lMiRy76pQ
-	 NVZ1uy+CCcRMyjvymTSHMJIGidNV5b/SfX20OCvALZdItD1yS5PebTuE0Sb5Vevm8x
-	 hop9dHH3IkO9g==
-Date: Thu, 10 Dec 2026 10:15:41 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, "Darrick J. Wong" <djwong@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 21/23] xfs: check and repair the verity inode flag
- state
-Message-ID: <axmoLy21S_nwGk1F@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-22-aalbersh@kernel.org>
- <sashiko-outbox-255396@kernel.org>
- <20261208075041.GH29399@lst.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBksPIeh
+Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f45440bab6so3368935ad.0
+        for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 04:12:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796904759; x=1797509559; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I7uMoxJ3J6V+bfXY8IKs1imU2pGQkCXDwdpM38zWgEA=;
+        b=bBksPIehak3Nv7X2bIn1RP6+bqAkkniuFLySlx03aw2y3xqrmCqCZqPLdLBGXMtNgg
+         gN1IvlAuGOvZ28zo01b8OpY0kBr6fc7lNXprzz99uC3XqT+nDcuYcGZqtWjraYTv3EU1
+         KRfpvKmMIS8cv7LWgZcaDEI6KsLlfTB+WqZzwCzIPl9ms9MsL2ocX6hvNu37rn9b06lr
+         p98MrLPuOVBlNisNZVCTmosIwislzEhRVi+ifVROBNWoDqL3rsfwzsEayw4seo3uX1ix
+         MOtrr9ICIJNDr5wYBnPoJzdFqErFOnb4248QswOtkZoynKsDnf555IHYmQrUff2rC2Du
+         WbXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904759; x=1797509559;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I7uMoxJ3J6V+bfXY8IKs1imU2pGQkCXDwdpM38zWgEA=;
+        b=pcHBSJwaoAjSBwy6CJ0vPmki/MsWZfzvUdP7eACWys/YWUgIz4SWcf2mSHeHDkXlxP
+         FxavRxGG/whHGBKqHs5KK4Ez3jENSkAUAN4M6nG/eRkpw5mlaiwPgNX8VUXbixgHunV1
+         VsppLndVqMJpg+7YUrQF/c+4HuivhhxtbT1xz5ViKrDVLr+itbHjx0NP5x0PVCwxBc+L
+         o4piz/BHDMFvk+Ly5PbgLinm1z+bq6oPG9S0yG5617LYtJb+7WmdPuYJwLo5RukUYZhp
+         akYf5HGIolX4GaFScSUbjGoaYmQ2RjeDSWKxQYezLkuH03d5JtcIDv7FnzCL8PlndZmm
+         mCEg==
+X-Gm-Message-State: APuU4Z9L6iZxWpSY1GkoEGOdcE60P9hm6hZnIkoe65K09ZKKJ8hQAiUT
+	tbJtzA4/8sO1g+O5+uaGLYdDEG/h5ZKI0M149SSfSKI4F8QU2QGGOctKqE4jAsikSWQ=
+X-Gm-Gg: AZFdTZctVlq4JoSqR1y2B/yXrFgbQELXGWpU6gC4UMYZ1liAb6ihvI8XwYN1C/FReb5
+	B09jaWWciHcgNU33ZC6Dte1zA6D421MRV2oqs8+mssSIaF6hCtUixmKFCLDmqx9xEvfyeXIlGzp
+	74OuS9oN0N2/VAtmWs0zsvknsQisIVX6lm7U2jEvcWraXqJOK8DlNTIYUlocz0QOuDfEBcfRwl4
+	NL0t5M0nD86OiIDtxWyzEtUAJInFmfBv0KtGwN3RywYmSFODvijfTW2PdDrI80Rn5kYAmLXughx
+	/oXiFb0RZvuw8zzLcXvPZU/jz001SksGrzWu5fmktuYxN3oUOo8P9nfMfiGMqK7WuVDNoY+Kvum
+	gUwzB6KiWhwJtY5dDWK00w3Is9avrLFMY4Y/0UOXAtppTECWhsi4swA0JqQIXnDtgDYjhPg7fbb
+	bGqktQlUdnDVgQWah8CumeXZv5Cxpyk8Yi9o99zXCw5yt6nck2M3IhVJ8rdcD7L7K7qj3KFFh2K
+	ufa/3DLflkJRDjLkpSLVchCT9qokT5GE/ZUU1zGUlKwGd9mNrMZEdg3F8s5ltCg9vjwUKXJCsMm
+	Xv1r/b+RTW9ttoZ5I7wY8gqZSKqTfw9q8lVKzwBATg==
+X-Received: by 2002:a05:6a21:60c3:b0:3e1:c805:45c7 with SMTP id adf61e73a8af0-41c5a708ac9mr5927253637.29.1796904758830;
+        Thu, 10 Dec 2026 04:12:38 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475a365sm3375564a12.28.2026.12.10.04.12.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:12:38 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-ext4@vger.kernel.org
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Baokun Li <libaokun1@huawei.com>,
+	hongao <hongao@uniontech.com>,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH v2 0/2] ext4: keep the split failure and cover it with kunit
+Date: Thu, 10 Dec 2026 12:12:26 +0000
+Message-Id: <20261210121228.584946-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,78 +97,47 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208075041.GH29399@lst.de>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-08 08:50:41, Christoph Hellwig wrote:
-> On Mon, Dec 07, 2026 at 11:36:45PM +0000, sashiko-bot@kernel.org wrote:
-> > [Severity: Medium]
-> > Can swallowing -EFBIG here cause online repair to permanently strip fs-verity
-> > from valid large files?
-> > 
-> > On a 64K-page host mounting a 4K-block filesystem with a valid >4.4 TB
-> > fs-verity file, fsverity_init_merkle_tree_params() returns -EFBIG due to the
-> > sub-page verified-block bitmap limit (and 32-bit kernels return -EFBIG in
-> > xfs_fsverity_get_descriptor() past s_maxbytes, whereas xchk_dinode() only
-> > warns on isize > s_maxbytes).  Returning 0 with fsverity_get_info() still
-> > NULL makes xchk_inode_verity_broken() return true, so repair clears
-> > XFS_DIFLAG2_VERITY and S_VERITY and unmaps the Merkle tree and descriptor.
-> 
-> Should we just prevent the mount in this case?
+This series stops ext4_split_extent_at() from reporting success when the
+extent was not split, and pins the behaviour with a kunit test.
 
-The EFBIG and EINVAL both could mean corruption or runtime error. I
-looked into making fsverity more consistent with returning
-corruption vs runtime error codes but it doesn't seem to be that
-easily distinguishable. I decided to treat these as corruption and
-clear fsverity here as userspace won't be able to use this inode
-anyway if getting descriptor fails.
+The test drives the failure through the kunit stub: __ext4_ext_dirty()
+fails on its first call and succeeds on the second one.  With 1/2 removed
+and 2/2 applied it fails (excerpt, path shortened):
 
-I don't think there's clear condition in what case we should not
-mount (or I don't get it what case you're suggesting). Same for
-these key errors below/signing.
+  # test_split_dirty_failure: EXPECTATION FAILED at extents-test.c:1063
+  Expected -5 == err, but err == 0 (0x0)
+  not ok 1 split fails because the first ext4_ext_dirty() fails
 
-> 
-> > [Severity: Medium]
-> > Does this default branch abort inode scrub and repair on valid runtime
-> > conditions and on -EFSBADCRC?
-> > 
-> > xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
-> > PAGE_SIZE and propagates -EFSBADCRC from xfs_bmap_last_extent().  With
-> > CONFIG_FS_VERITY_BUILTIN_SIGNATURES, fsverity_verify_signature() can also
-> > return -EPERM, -ENOKEY, -EKEYREJECTED, -ENOPKG, -EKEYEXPIRED, or
-> > -EKEYREVOKED.  Any of these aborts xchk_prepare_iscrub() and aborts
-> > xrep_dinode_core() right after xrep_trans_commit() has committed raw dinode
-> > updates, skipping xrep_inode_problems(), xrep_inode_unlinked(), and
-> > xrep_inode_reset_dquots().
-> 
-> Same.
-> 
-> > [Severity: Medium]
-> > Can a concurrent open() repopulate post-EOF folios after
-> > truncate_inode_pages() and before xrep_inode_zap_verity() clears S_VERITY?
-> > 
-> > xfs_file_open() -> fsverity_ensure_verity_info() ->
-> > xfs_fsverity_get_descriptor() does not acquire XFS_IOLOCK or
-> > XFS_MMAPLOCK_SHARED (mapping->invalidate_lock), and drops XFS_ILOCK_EXCL
-> > before calling fsverity_pagecache_read() -> read_cache_folio().  Both
-> > xchk_prepare_iscrub() and xrep_dinode_core() sleep in xchk_trans_alloc() and
-> > dqattach before taking XFS_ILOCK_EXCL:
-> 
-> Looks like this needs a re-check once the ilock has been taken?
+With both patches applied the whole suite passes (verbatim):
 
-Not sure what to re-check here. The truncation happens in the
-beginning of scrub while it holds the XFS_IOLOCK, by the time we get
-to the xrep_inode_zap_verity() we now hold XFS_ILOCK. In zap_verity
-repair removes fsverity flag and extents. So, we can not truncate
-here, that's why it's done in xchk_prepare_iscrub()
+  # Totals: pass:31 fail:0 skip:0 total:31
+  ok 3 ext4_extents_test
 
-I left it like this for now as even if concurrent open re-reads
-the pages and then inode grows, the pages would contain fsverity
-metadata (which is fine??).
+The extra conversion this allows has not been measured on a real
+filesystem here, so the claim is limited to what the test checks: the call
+must report the error, and it must not shorten the extent.
 
-hmm but this will probably expose the issue reported for iomap
-zeroing (so maybe it worth zero out the region in else branch)
+Changes in v2:
 
--- 
-- Andrey
+ - Fix the Fixes: tag.  The err assignment at fix_extent_len came with
+   commit a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
+   rather than with the 2008 ENOSPC commit, which only added the label and
+   an unassigned ext4_ext_dirty() call.  Noted by the sashiko review.
+
+ - Drop the ext4_free_ext_path() calls from the test.  That symbol is not
+   exported for the kunit test module, so calling it would break
+   CONFIG_EXT4_KUNIT_TESTS=m; like the other tests in the file, the new
+   test leaves the path allocated.  Noted by the sashiko review.
+
+base-commit: 6779b50faa562e6cca1aa6a4649a4d764c6c7e28
+
+Yifei Chu (2):
+  ext4: don't lose the split error when restoring the extent length
+  ext4: kunit: test a failed ext4_ext_dirty() while splitting
+
+ fs/ext4/extents-test.c | 79 ++++++++++++++++++++++++++++++++++++++++++
+ fs/ext4/extents.c      | 13 +++++--
+ 2 files changed, 90 insertions(+), 2 deletions(-)
+
