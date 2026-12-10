@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918752;
-	b=rh992O4aLB5yU72/PqD/JovOQfDLT2uEYrG3A9X8e/sF4BKNR7cup+fzBNanW8m29CDc
-	 0f+SaSzya1LMepKwPfvVfWH4E6RjG4AZMzXRbi5SzLhZUyEDiraNTOVJdSHnlgEts4xvR
-	 nNa8SMyLNKncEjl+9AR3i258E//BTp9NWGkidEsvd58p52IhW7zioIomE/wh/ddsLx+Wt
-	 R+QMbNR3OoqeY6ssX1nVa/jbNe7TBSTUD2ZpELTgNR/qG7o6wiP5vTnJAM/5jVmh2gzdI
-	 aLjttqTkOvvbz/uuzMBG/5pR83vYhrSQagL27w2gXkMGi0tPTemtl8o1oiCQbuxw05g==
+	t=1796921477;
+	b=QHAZSUYhZyvgsHktK0duXkrD0MsaXyu+e/bKWGI1STYIt9pIIqeC8FUmcCwizS7g2dPr
+	 byh2aBux4tAoPTU4xv+pStGMGFu3lz/inzC06f1kEN6LAhea71n1SWuIKNmTVcznkJF+Z
+	 0c6Fg1nCrAtVQ8qyX2sx2vNL85KgJBYdXgwAqQ4niocZa2PF6X5gHXVOKqcmMuoiNcMOW
+	 YDsnSjHpa6hrNYEhZxjGQmTEwWPCvsu/ieGrfGmi1agrI6gDQwVB+W2Z+sGbbZnKPgL+e
+	 o1ERbelUs/MrWUG7PVD90OGukVO/lY7puN/cSBK+Jz5WFN1rm+ggi67pwUy3kG9s47A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918752;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AJiKOZin7Yt2nMtrTdim4Ydt+EzGpaqfLy4a07taqjg=;
-	b=YiVtEvI4BYCsPLNtpu3mXNROJrbsgvfbI0qM5nQO1cRL7ciy3a69ZhCkWlKWi1sNkZ5S
-	 eR2K+ck2t8SRPF5L6DYjMmzf/Lqn4OJDJVFrQJcmyd8YQAMCDj8uKc2hnCY+Qf0jCZ69G
-	 PgFL47Lpy9ODQ0L4YfTHltePEnepi6VosmosSfovJ6UwQLFjMgg0Rl3agsakXXt+YJuS3
-	 9ttBI21Ob3xrMVZtT3BgDGbGFFx6w8roQqqe9KV0OyP1HZdDRRXKLTT/F/PmRdq687baO
-	 AMcavTYyNUtZ2ejhXa0UqeKHzUFrshG1QhtBI5Xt0vGAEgOX68U0T6STLpPMDlT/QMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921477;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MrL9KWTJpRE26FuASjoQ4EMKo5AV4RvtZIApqQJ0mEI=;
+	b=k6tEqnygG8XGDSiVak7ukyEqEF8KBgTS3udF9vYAKWEJ+2V8iK2A7e4jVM6WfI9E5I7v
+	 A0t1w4tnuJFgtI8MA5vC/c0XLNIUNgOGvLfSMJkgofs2komHCNl452Appas64KVSKgS8B
+	 bTDesQiBR9bYJFGrju855So5ODmti7FjAAQ8Liu9kI5ndgR7VX4kRELGB3HnzTIB37U9x
+	 7r6BEr3pUBtDB8cLIL5pfFUTtWNJQYigLban1bUBq5PpHpGNSXkARTrm24fHD2sbwmn4B
+	 utgE+aQ4RHZ4Nu3//WU9IsTvwrD5so0HUWYZny64UC52TA3GT7zNPXSSlUmRbYJ617w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SScHeOhn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVT7qUKT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD8C606A33C
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 16:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3079A606A31A;
+	Thu, 10 Dec 2026 16:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SScHeOhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9BFF1F0092B;
-	Thu, 10 Dec 2026 16:05:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVT7qUKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075841F00A07;
+	Thu, 10 Dec 2026 16:51:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918751;
-	bh=AJiKOZin7Yt2nMtrTdim4Ydt+EzGpaqfLy4a07taqjg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SScHeOhnToFiSym8TTxZunzZvKDhNZvtCrD4WMfHaNbzC/gu5bT1ZjoDrD2e1ZyP9
-	 S5vtthGKVdK/aG/95CB27XBK9eeXmdUUMpYdXL7j6tZLDGpqIKT/pDBVd9bDB1mjnx
-	 waqXuF91MzT+4DSFCADa86gC1T3yf1utUSYkmjCjCJs1MJ3vGtDxIdV4Isal64VJ9+
-	 iPwKKv0pCxADRrOhqCLhWgrka+fmo3WI9HnGCqTcc4KZv0yI3G7m6Wi6xQ+8Ir/CfY
-	 /JBjlNl+uRURaGzvFholf3tbEJXN03wVgiumnxJu/eJmTfxVSaVDdaMC1/A1enYuhx
-	 Kb3fGQ/UDxKkw==
-Message-ID: <sashiko-outbox-261540@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] iomap: don't call sb_init_dio_done_wq from the
- simple dio read path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261210154924.3831950-2-hch@lst.de>
-References: <20261210154924.3831950-1-hch@lst.de>
- <20261210154924.3831950-2-hch@lst.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796921476;
+	bh=MrL9KWTJpRE26FuASjoQ4EMKo5AV4RvtZIApqQJ0mEI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IVT7qUKT1I9Tnj8JZW3caTAA0LljSlOs8WWdxxm6ZVr+zC01JH2oBYVRFx3WEHqyR
+	 7O4ioZXCVpC7p8JAM7jKHNRfiumpXMWu+/V6CD/WbORjK/vBQyhYYPywkWppRXxawq
+	 8kYCaPhg/uhU+opz7ypbFdtQQB/IeF85tM7geadDGL/6zPtPHNlS0KYk+zAMIzJQWu
+	 gjQ/gqgoYw7P5/AQ5AqXzqlAbK/XHXVg4IIc2eJkA5v/f3vmjWT/H7HrHbjSBfEBcJ
+	 maZae2658Lx57hZgwEZ7emrEO0C658nX2R7Q4QRQv4YAFDmcuNvKvpsdoPwrA+DSND
+	 p06XSE1l1cd/A==
+Date: Thu, 10 Dec 2026 17:51:12 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Theodore Ts'o <tytso@mit.edu>, Carlos Maiolino <cem@kernel.org>, 
+	Fengnan Chang <changfengnan@bytedance.com>, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: optimize iomap simple dio reads v2
+Message-ID: <20261210-bandmitglieder-ersatzlos-luftmassen-64cb7dcaed3f@brauner>
+References: <20261204091101.2533591-1-hch@lst.de>
+ <20261208080641.GA30525@lst.de>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,16 +58,12 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:05:51 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208080641.GA30525@lst.de>
 
-Sashiko has finished reviewing this 2-patch series:
+On Tue, Dec 08, 2026 at 09:06:41AM +0100, Christoph Hellwig wrote:
+> Christian, any chance you could either pull mainline into the iomap 7.5
+> branch, or rebase the few small patches on it to current mainline?
 
-- Patch 1: no issues found.
-- Patch 2 ("iomap: don't use struct iomap_iter for simple dio reads"): 1
-  potential issue (1 Low)
-
-A detailed review has been sent as a separate reply to patch 2.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210154924.3831=
-950-2-hch@lst.de
+Done, vfs-7.5.iomap is rebased onto v7.4-rc5 now.
