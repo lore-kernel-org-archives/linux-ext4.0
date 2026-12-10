@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904965;
-	b=KKGuBs+4J9NCIxLkYEWkrYpC8lQAfIoTqhyAiinUAvgZPJjX9hkST4/3d3xi/Bne05EG
-	 tWui5TXsS7112L7jQx36/6YeV7+YHnyqgQy9kRN5VVxuwBCAerR3uUiigAKp8Ue7eWyO0
-	 F6nrmUVJV7O4JIweDaSPb+os6VbfjEP5gA1ykN6Qlj7BA0VteW3d43unDn4WMqWn8zC0w
-	 +e4bAs28CYPLHpBX4SPbMhp+dGimXoZqvuUrmzij8BZnyKWCqlgkIAQpMb2D74PTclRKG
-	 bHKk1qRwHqcnDOdg1bOahgOExoJM4CvGq5E6RpnMDjX6nohzJDLHPREFxzip5Xh8OPA==
+	t=1796905414;
+	b=JqyaBYEJFtuXfBxv/11lM5OlhVYkecGx+nlR2/ju8dSqolIscBXZe1GpyL7yRql0qKug
+	 BQn6BTLEwSG/D6ANglkBdq7WnwSxNTFeZodHvxQHNubSmKWjRGHjdGj23e6bypSvtwG2i
+	 WPU2zx8SE8Blk95QZm0A2rIAALCnOBy/8Wf/lP4mhAjHWsE3h6lCiWYl2Nygx2W5czeta
+	 pOaOy2Z5/oZbYtZy+gLRX+MRPvKjEi3GHZfv4k6Z5PpqKTUKX3Ki0/cuWff7RWBEF5yYJ
+	 eBj1/aFpbTaodj34zhurhBNhj3pubQuaBLmxGRnDzVaQTTAWWHvk20DVxQtpYi7X/mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gvyjh5M/wa2MJmT0Bq6eBF83s1j0Vlzttx/Im1slQgc=;
-	b=OLPi2/KSB2bqUNfX23wtzj61fcWUXXPhZDJdk8GcEWuU7MZoJYLlLgySvUC2vvQrlwaJ
-	 bgR2SpRu7oXI8UDNhRb+xuQKToS7RxFNOZtcGMaZpoGemCadINrDKqqtKDJQZ1x1qXHtz
-	 3zpC2NIQ8BC+5fXrOylrG4yhsqbodQdGcM46ZbkNBi6jwi1SDucrNniMrm9x7Mk0f/Jt/
-	 eRma3sbKLv5sHBwNc9g860i7IfCfyw+4l7qf1WSiTnnvRzffYGU9E2nuUfU3Aodg/Tup5
-	 vL5fV+kU3cgZgk4j5xH553sdIo7/JexXrYg3jPk4Nq0qdIO3cpylOAGcJf2o/VPGOtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905414;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7TkZp9wj3kRjhMAtF4tyYZ8GKfBG0gDnXJcqktyxW0Y=;
+	b=1v3f8yfU65af6fT00xY1+JEzGfbJ8i+A6NkBESix3iQbiJ3AviBR/nGvxw5JKOyOyYTr
+	 O20TumDQKWOYal2FQSwd7DXxL1fnG+VXSSpD5SFv4M1KmF8EgescNgeN1MkgZ42aryl2z
+	 FonC3q8RyTAiPuH5glbZOqVA0kx8nmv0uKtonmP5i7Xz+r/X+eWAfOZPO2ndwCkGiO5+J
+	 7mkplrAJDd14X2Q5pOCGmto7BfkjxrmXd2DDRt/3iJ1plWgMF2TK3caAEvsVgOTO3tlBP
+	 gyVoIxWirrKilZOGRuxrhqTVV0+Yjs5ht9CgMvBhf5D8yNAfIfUulISVM2MB/Gh7nGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LaZhj9g5;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3gsY9Ph;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EA6606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 12:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68EA6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA0C606A32D
+	for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 12:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LaZhj9g5
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04ad2c46dso13979525ad.2
-        for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 04:16:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796904965; x=1797509765; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gvyjh5M/wa2MJmT0Bq6eBF83s1j0Vlzttx/Im1slQgc=;
-        b=LaZhj9g59NkMKZ5MDy3YigwfcXvUvhjBY1tCtvmGcjYRc2Uako8X/IYL9p88CAliCx
-         cW/gtvUoWE3pt7mq8fs0OlILxbA7DEodCB7L/Vgmzez5UJslhM4+VYlMqL9QQjlNW6qf
-         /No9nQU0CtETNuIny2vNQ47rJYdey0xNlwqiHxCPc46IyCo77zYiyvN35hs+zjh9sKet
-         0nCe3TopSBgTxtImvN3LESSG8sC41qAjoru6FPn9wTcF2TD6X5kSLs2+Ow/7m+NWIOnN
-         kxpowWw/nN0l465V2Dv5krwd+BRJe6K1Homero4V1OYng+EsvHlq+blFY1Txv0eZslIR
-         dufg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904965; x=1797509765;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gvyjh5M/wa2MJmT0Bq6eBF83s1j0Vlzttx/Im1slQgc=;
-        b=eiVVv1zG48rHKqBhlRkRn6B6m2/936gCFOWXO2a11Wk63dKjYwSBoulq6OBxoyXuxh
-         3T2OlNXYpt9jHfG0h2XW3Zih8z9TzDYOyFkwD8aPSP3+m1f8Phv4d69UZcPMEN97E0J1
-         Bdp2esWpD47loN91WDQS6GY/xna6wLfnBE+zGRIaK5L442EgHpHjlfWxatrW83RK4PPS
-         M/QdkNqWeGoKFWd7RZP0ff+hbMEdTU2kiJHoCZzmJhieTWyzAWaax82U8YVXfju4n3xv
-         mpP8a58G/VT6Zcw8jg0UHDvuNOGrggYx9GJX7WEbFhbTCrhtkEz382/DgxUcKb/iO6DX
-         YFNg==
-X-Forwarded-Encrypted: i=1; AL+hErG1U+gBD+AEEdtojV+sYsLRo6f/vbRX3WvnqXREFQ+CUleMQSQnuDQA8Da6kco7egDPwS/drOxLw6db@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnCOuagjPOl2RVPip+G154nbo3z7TraizSyISoM7Zr49OqGyW0
-	4KEBsKbYOedF6OPBqk7+87mJQWMJRB/ZYQtktP9AQh3Onqz65/8WVWbuVazJuIuBwXrDy59syu/
-	JnfgPGsE=
-X-Gm-Gg: AZFdTZcmvtjQTwDHQljdhATeKpzLwhziJt/vEFORQDLzo15Zx4Z0bhV9RWzOjsIgpm/
-	McDmy1eVK3WqAlkd2WWBtB1iXtUlZaimzMO7LZfi7bsVSeD7XgBazludNrHZ4+aGUDe1vcYaCQ1
-	dCoEdE7MSPLsBHkhfacriO0JQfGicC27tpLsroNuXhKLz1OS2h86jbepWeRyzTZE7mdT8o+Q9s+
-	Y19TUaKmgMD9TCe6Hk6pKMlRs5Xy+mUk4BHLfZOJHQk/ISPoGf3oxSJMsh74fw1j11BagQTEMDu
-	nPGfn8otaxKdi1PWmD3EVTjZ8OBjT+lCnAwSlQVVt5HlckKWHR/kRT/kEOeZHWfk5Gi0ZsrMZJc
-	+48codlPqDgnhm7cncNmxR79i7D5tvhcz3XgTSptTmt8MD39Dqx38i8SbKGOt3muu6iCXmFrhel
-	xKqlwVtfluwE09JTO3GfR12FXawDlOkeHTaFoi7HEWG73SU2zqXcvn4D29PuQNq2DbvHniUipCj
-	JadEC92MnVy94OcGlrFkFnPDklhdpDYMo7paec9I5vludT3fi5epmQEWQxURwEDynNtsD+DNKdP
-	MqFJY5wN2lmFskKNBwuqrnsl3UnYe1Bv8g==
-X-Received: by 2002:a17:903:41cc:b0:2ed:b7bc:d2a4 with SMTP id d9443c01a7336-2f42c5835e4mr66923085ad.62.1796904964683;
-        Thu, 10 Dec 2026 04:16:04 -0800 (PST)
-Received: from localhost ([116.132.239.83])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c33859bsm39945595ad.9.2026.12.10.04.16.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:16:03 -0800 (PST)
-From: Julian Sun <sunjunchao@bytedance.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Jan Kara <jack@suse.cz>
-Cc: Baokun Li <libaokun@linux.alibaba.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	linux-ext4@vger.kernel.org
-Subject: [PATCH] ext4: reject page_mkwrite() in emergency state
-Date: Thu, 10 Dec 2026 20:15:59 +0800
-Message-Id: <20261210121559.1589248-1-sunjunchao@bytedance.com>
-X-Mailer: git-send-email 2.39.5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3gsY9Ph
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B17F1F00A07;
+	Thu, 10 Dec 2026 12:23:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796905413;
+	bh=7TkZp9wj3kRjhMAtF4tyYZ8GKfBG0gDnXJcqktyxW0Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=G3gsY9Ph8Aca0I6bBUZL62UZ1AsxtxWsDTCwopaLF0ajvnMLKpeeqWOVlkpRkl6Fe
+	 HUXQx1E8DrTKKolZBow+kiHGIwMrEDp3qLD43Y+RyEpOtNZp9VhTnjv7VyqA8P5nht
+	 mZGiTXDt4aadIvtzm9OI98JEapO2LPXMdT5WEYyOoV/Kf/NELn6/IqGFTGpK9tJR7Z
+	 3a90ysmCr4Bahs/pr3J9EPWfhZGABNVGKXRJq2wAGk28RdXCuWowki+pn2NH1bSCCm
+	 oktyNS6bn0PAqddGTnJZ4cI+/v5nWndPn1eFisOOP/3DBpbWmMEm4JpcH+WUYFPlYe
+	 Aaxso2LWP2MHg==
+Message-ID: <sashiko-outbox-261028@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] ext4: kunit: test a failed ext4_ext_dirty()
+ while splitting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yifei Chu" <yifeichu24@gmail.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261210121228.584946-3-yifeichu24@gmail.com>
+References: <20261210121228.584946-1-yifeichu24@gmail.com>
+ <20261210121228.584946-3-yifeichu24@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -100,41 +61,112 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 12:23:33 +0000
 
-ext4_file_mmap_prepare() already rejects new writable mappings once the
-filesystem enters an emergency state (EXT4_FLAGS_SHUTDOWN or
-EXT4_FLAGS_EMERGENCY_RO), but ext4_page_mkwrite() does not check
-ext4_emergency_state().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ext4: kunit: memory leak of ext4_ext_path in
+  test_split_dirty_failure()
+- [Low] ext4: test_split_dirty_failure() duplicates logic and ignores
+  param fields
+--
 
-If a process already holds a writable MAP_SHARED mapping before the
-filesystem enters an emergency state, subsequent write faults can still
-dirty folios: under delalloc, block_page_mkwrite() with
-ext4_da_get_block_prep() neither checks ext4_emergency_state() nor
-starts a journal handle; under nodelalloc, the fast path for already
-mapped buffers returns VM_FAULT_LOCKED directly without starting a
-journal handle.
+commit 52635e57ccdb22fee45ad6490e19bb809ef69197
+Author: Yifei Chu <yifeichu24@gmail.com>
 
-Check ext4_emergency_state() at the start of ext4_page_mkwrite() and
-return VM_FAULT_SIGBUS.
+ext4: kunit: test a failed ext4_ext_dirty() while splitting
 
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
- fs/ext4/inode.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit adds a KUnit test case to verify that
+ext4_split_convert_extents() returns -EIO and leaves the extent unchanged
+when the first __ext4_ext_dirty() call fails.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..0069592f75c4 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -7985,7 +7985,7 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
- 	get_block_t *get_block = ext4_get_block;
- 	int retries = 0;
- 
--	if (unlikely(IS_IMMUTABLE(inode)))
-+	if (unlikely(IS_IMMUTABLE(inode) || ext4_emergency_state(inode->i_sb)))
- 		return VM_FAULT_SIGBUS;
- 
- 	sb_start_pagefault(inode->i_sb);
--- 
-2.39.5
+> diff --git a/fs/ext4/extents-test.c b/fs/ext4/extents-test.c
+> index 6b53a3f39fcd6..b0db6e4550dac 100644
+> --- a/fs/ext4/extents-test.c
+> +++ b/fs/ext4/extents-test.c
+
+[ ... ]
+
+> @@ -990,6 +1007,56 @@ static const struct kunit_ext_test_param test_handl=
+e_unwritten_params[] =3D {
+>  				.len_blk =3D 1 } } },
+>  };
+> =20
+> +static const struct kunit_ext_test_param test_split_dirty_fail_params[] =
+=3D {
+> +	{ .desc =3D "split fails because the first ext4_ext_dirty() fails",
+> +	  .type =3D TEST_SPLIT_CONVERT,
+> +	  .is_unwrit_at_start =3D 1,
+> +	  .split_flags =3D EXT4_GET_BLOCKS_CONVERT,
+> +	  .split_map =3D { .m_lblk =3D EXT_DATA_LBLK + 1, .m_len =3D 1 },
+> +	  .dirty_fail_at =3D 1,
+> +	  .nr_exp_ext =3D 1,
+> +	  .exp_ext_state =3D { { .ex_lblk =3D EXT_DATA_LBLK,
+> +			       .ex_len =3D EXT_DATA_LEN,
+> +			       .is_unwrit =3D 1 } },
+> +	  .is_zeroout_test =3D 0 },
+> +};
+
+[Severity: Low]
+Could this reuse test_split_convert() instead of adding
+test_split_dirty_failure()?  This table populates split_flags, nr_exp_ext,
+exp_ext_state, and is_zeroout_test, which test_split_dirty_failure()
+ignores in favor of hardcoded values.
+
+Any new entry with different flags or expected extents would silently not
+be checked.  Adding an expected error field to struct kunit_ext_test_param
+and checking the return status in test_split_convert() would avoid
+duplicating the test runner and keep these fields in use.
+
+> +
+> +static void test_split_dirty_failure(struct kunit *test)
+> +{
+> +	const struct kunit_ext_test_param *param =3D
+> +		(const struct kunit_ext_test_param *)(test->param_value);
+> +	struct inode *inode =3D &k_ctx.k_ei->vfs_inode;
+> +	struct ext4_ext_path *path;
+> +	struct ext4_extent *ex;
+> +	struct ext4_map_blocks map;
+> +	int err;
+> +
+> +	path =3D ext4_find_extent(inode, EXT_DATA_LBLK, NULL, EXT4_EX_NOCACHE);
+> +	KUNIT_ASSERT_FALSE(test, IS_ERR(path));
+> +
+> +	map.m_lblk =3D param->split_map.m_lblk;
+> +	map.m_len =3D param->split_map.m_len;
+> +
+> +	/*
+> +	 * The first ext4_ext_dirty() fails, the second one (which restores
+> +	 * ee_len) succeeds.  The extent was not split, so the failure has
+> +	 * to be reported instead of a path to the untouched extent.
+> +	 */
+> +	path =3D ext4_split_convert_extents_test(NULL, inode, &map, path,
+> +					       EXT4_GET_BLOCKS_CONVERT, NULL);
+> +	err =3D IS_ERR(path) ? PTR_ERR(path) : 0;
+> +
+> +	KUNIT_EXPECT_EQ_MSG(test, -EIO, err,
+> +			    "split reported success although it failed");
+> +
+> +	path =3D ext4_find_extent(inode, EXT_DATA_LBLK, NULL, EXT4_EX_NOCACHE);
+> +	KUNIT_ASSERT_FALSE(test, IS_ERR(path));
+> +	ex =3D path->p_ext;
+> +	KUNIT_EXPECT_EQ(test, EXT_DATA_LBLK, le32_to_cpu(ex->ee_block));
+> +	KUNIT_EXPECT_EQ(test, EXT_DATA_LEN, ext4_ext_get_actual_len(ex));
+> +	KUNIT_EXPECT_EQ(test, 1, ext4_ext_is_unwritten(ex));
+> +}
+
+[Severity: Low]
+Does this leak the struct ext4_ext_path returned by ext4_find_extent()?
+
+ext4_find_extent() allocates path from slab memory when passed NULL, and
+test_split_dirty_failure() returns without freeing it, triggering kmemleak
+under CONFIG_DEBUG_KMEMLEAK.  If ext4_split_convert_extents_test()
+unexpectedly succeeds, overwriting path leaks that first allocation too.
+
+Exporting ext4_free_ext_path() via EXPORT_SYMBOL_FOR_EXT4_TEST() and
+calling it before overwriting path and before returning would avoid both
+leaks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210121228.5849=
+46-1-yifeichu24@gmail.com?part=3D2
