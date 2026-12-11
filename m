@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032262;
-	b=QkDYiNIzfQgEY76DdWMgta1pJ31uOAaFPyP3nClw+81HG1bBQmEsUfsbaT9d3ZZrYqrC
-	 hLDubXYFctOIaucykKX2f7QjnNUG9CxPSdedxMahnTrGWKWVVgxCzM7Pv3cGLP+ckPIcw
-	 j1dd0OgHRnZEaWffavOPvPTsdwzzH5PKnX2YOHI229Pw5LHFffr48wMlpfj7uqGC+a6In
-	 eTF7OCRqUaRsLqwPQaZd6raKTwW02nLyjzhS0HIHdSnaaVGpvX1P8uhDosejL+U9yV2pm
-	 7i1EbUxIejgNsJtc9Kr12Fx558yzHEQoKtWji5XnWt3Pdd6rg+zRGGaYvrH/AkjPZgg==
+	t=1797032253;
+	b=qUYfrGN/6M1Zl6x/iRH7XdrDNWokFS1TeSlHiFhjifZknTuPQQ422Ax87bva3P8uZ2mY
+	 j3TPNvSqfKcnGP3nETDNn+s2oLFvKNOUawDOeE0/eV+c7drTf4MVD5Y6gCWvdX9jfZljo
+	 z4GGm8SIUHFRGx9tZnmF6qJmhpM9UjAFeaXPI6IOUneDhTWx+ySBG02GZhpxI1Y7EoGgY
+	 LvfblNLbfvnPucPhjNY90CXuJMjDy26IgIOxRUvr+7bGfLUJtmiCY23zHmvttonV0kql+
+	 PvemN954ohOiViUEcYKnvHGMXGtfSijvqV2EhuAQ9vx0DWtp9J10Esr97yg5FB6hSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032253;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wAX5iVL3v+fn9AsSvcVRPWYGxHXwAMbqgcdhQHKIIWA=;
-	b=DdO2Y8Qi5ZuUtm0VmaE+0dpJYgbzUItGHk1vreQXApBljnWt4OG+FSIdxdSErpuGcPSp
-	 fvUpvmxMCGKw6BSy1yZNBIceGSeYgkNJreLTRN6hVzZ626aFsMjaVMH3FXQny9tPowIwM
-	 QKZMTHjgOOyYeRSJgKHjncKu8J5wbwh1/o5qvLDoLO3/bNW8a9yodRPopcMnfymilra8N
-	 j/ZU0vS6RgBXxN1wye/9Vecky9yP1DC1Po3PbfbOTaR2gIsc6H//Oh3kCDPLcg6O1sxs9
-	 QVTCLxweXQm53EnMLgYTzIM25sQJ9Ngs/XNwpiL0pHqHHn38lBlChowD6qXqPjIHF1A==
+	bh=hOzCGgJh9azGxfkzgnFmZ9YzFUFtFq8RVw8LVzWciFc=;
+	b=bvd280zItX1LAkWdFuoFxxl9GgRYEerVhRQVETVEJOVaqw0uUbU1P4J8PHgGNQId2H4Y
+	 0v7mniLzyb0mAcFsJmt+uOcJQEGpuiLJ6CK9oqpY8c01wJ12U0t3s5VB3qSfDC1bwNVAw
+	 eowBjGJNr/tzg45S3MUAXYCmV/FEduzeLnqdKBVudKaWobXqdhMaaQyY/S/0khtQG1ul7
+	 vdWKqqB0CN0EuV+0BolSLNCePv+n74pw7LknOAVBPPeYfINp908Jv+XJMcCs4OO6Y8IwY
+	 j5EFctBXk0gGiOu7bdudRZ5dI/pPsEKbHyYn7H8AKlhf7q4qaC7ZS55xUQZ/zyUjfWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9v4QQnJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L43pqaOX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBA1606A32E;
-	Fri, 11 Dec 2026 23:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4964606A31A;
+	Fri, 11 Dec 2026 23:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9v4QQnJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64D791F01566;
-	Fri, 11 Dec 2026 23:37:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L43pqaOX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D791F01562;
+	Fri, 11 Dec 2026 23:37:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032262;
-	bh=wAX5iVL3v+fn9AsSvcVRPWYGxHXwAMbqgcdhQHKIIWA=;
+	s=k20260515; t=1797032252;
+	bh=hOzCGgJh9azGxfkzgnFmZ9YzFUFtFq8RVw8LVzWciFc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e9v4QQnJxApm6+DYkSQqRKNkcns7ErDmJCCyUrCgb0rOvtrJtmNccXugZYfqd1KDK
-	 JrlHjhgSCycNxAjcV8Hnakbh1IeK3GiiWnqnwt52+ctZ50bscp9QPtbbDGvK9FVFuc
-	 vc/81YRwKblKuo9iVUdTk2kuUW/h/zi4EuWi0pmiarymUNZIMMJQgC1w1fo0Hlqy6G
-	 5i1D6gt32N40YMO3bOSQUvNcOCv+3fwb0nWUZBIK8tgykquWjtLejMoUFUBf6LR0Q2
-	 Hs6Vw6VUHdJ7bBhzXnGpdildZkKSiroE5OR+tBJzqcx7ZPHQbFmLLdUHuqltUMkeZi
-	 bK5uaf6jduEnw==
+	b=L43pqaOXCuIcXBe0clnrZRIP6tAIQZ4P5pJhCpXl9Zh+xx8rEDTxEmyj5Uyuy+AA+
+	 fjM0i15dZH1TS1UrkUFedXZyyCO7cywtuu4x0Rh/skZThz9d8StHhOtFgQDmcN4CDq
+	 TdXAKKAokCaAR3q2iH1vvdDaQyTOD+P9IsMvq1N7TdtAo6IqYvxF7J1YWkcDuoGUEv
+	 Doutz8citvkX9s1TqLELZ6y/dBOeyD7Bb24c4QcKgYYnmn0nQwjX6pextbUND/La2Q
+	 2w3XkdxpT7d8FxrVkxIuy2DcWoBnTQQoc23dDkbz61/mF3fcjAw8D2bwhZbRNPLL+v
+	 taZTwya7n7kAA==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v22 07/26] ext4: use I_VERITY_BUILDING instead of private flags
-Date: Sat, 12 Dec 2026 00:32:13 +0100
-Message-ID: <20261211233232.76047-8-aalbersh@kernel.org>
+Subject: [PATCH v22 04/26] fs,fsverity: add I_VERITY_BUILDING inode state flag
+Date: Sat, 12 Dec 2026 00:32:10 +0100
+Message-ID: <20261211233232.76047-5-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -69,252 +69,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that the VFS tracks an inode whose Merkle tree is under construction
-via I_VERITY_BUILDING and handles the concurrent-enable guard in the
-generic fs-verity enable path, drop the per-filesystem runtime flags that
-duplicated this state.
+Every filesystem that supports fs-verity keeps a private runtime inode
+flag meaning Merkle tree is currently being built *_VERITY_IN_PROGRESS.
+They all serve the same two purposes: reject a concurrent enable with
+-EBUSY and let the write paths recognize the special writes done while
+the tree is under construction. Except in BTRFS, which use only the
+former.
 
-Replace ext4 own helper ext4_verity_in_progress() with
-fsverity_is_building(), and remove the EXT4_STATE_VERITY_IN_PROGRESS
-flags. The IS_ENABLED() guard is fine to remove now as
-fsverity_is_building() has stub for disabled fsverity.
+Hoist this flag into the VFS as a new inode state flag,
+I_VERITY_BUILDING, and manage its lifetime in the generic fs-verity
+enable path. The flag is set after ->begin_enable_verity() succeeds and
+cleared after ->end_enable_verity() returns (both on the success and the
+rollback paths). Add the concurrent-enable guard.
+
+A new helper, fsverity_is_building(), is provided for filesystems to
+query the flag. No filesystem uses it yet; the per-fs flags are
+converted in following patches.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/ext4/ext4.h       |  7 -------
- fs/ext4/file.c       |  2 +-
- fs/ext4/inode.c      | 17 +++++++++--------
- fs/ext4/ioctl-test.c | 16 +++++++++++-----
- fs/ext4/ioctl.c      |  3 +--
- fs/ext4/verity.c     | 19 ++++++-------------
- 6 files changed, 28 insertions(+), 36 deletions(-)
+ Documentation/filesystems/fsverity.rst |  1 +
+ fs/verity/enable.c                     | 21 +++++++++++++++++++--
+ include/linux/fs.h                     |  7 +++++++
+ include/linux/fsverity.h               | 26 ++++++++++++++++++++++++++
+ include/trace/events/writeback.h       |  3 ++-
+ 5 files changed, 55 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a1..5644d8a727dc 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2063,7 +2063,6 @@ enum {
- 	EXT4_STATE_MAY_INLINE_DATA,	/* may have in-inode data */
- 	EXT4_STATE_EXT_PRECACHED,	/* extents have been precached */
- 	EXT4_STATE_LUSTRE_EA_INODE,	/* Lustre-style ea_inode */
--	EXT4_STATE_VERITY_IN_PROGRESS,	/* building fs-verity Merkle tree */
- 	EXT4_STATE_FC_COMMITTING,	/* Fast commit ongoing */
- 	EXT4_STATE_FC_FLUSHING_DATA,	/* Fast commit flushing data */
- 	EXT4_STATE_ORPHAN_FILE,		/* Inode orphaned in orphan file */
-@@ -2142,12 +2141,6 @@ static inline int ext4_inode_state_wait_bit(int bit)
- #define EXT4_SB(sb)	(sb)
- #endif
+diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
+index 0c6b58f66f38..05dd7b5da14b 100644
+--- a/Documentation/filesystems/fsverity.rst
++++ b/Documentation/filesystems/fsverity.rst
+@@ -177,6 +177,7 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
+ - ``EACCES``: the process does not have write access to the file
+ - ``EBADF``: the file descriptor is not open for reading
+ - ``EBADMSG``: the builtin signature is malformed
++- ``EBUSY``: this ioctl is already running on the file
+ - ``EEXIST``: the file already has verity enabled
+ - ``EFAULT``: the caller provided inaccessible memory
+ - ``EFBIG``: the file is too large to enable verity on
+diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+index 364a1d61bc7a..c30a5e14db8c 100644
+--- a/fs/verity/enable.c
++++ b/fs/verity/enable.c
+@@ -251,13 +251,19 @@ static int enable_verity(struct file *filp,
  
--static inline bool ext4_verity_in_progress(struct inode *inode)
--{
--	return IS_ENABLED(CONFIG_FS_VERITY) &&
--	       ext4_test_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
--}
--
- #define NEXT_ORPHAN(inode) EXT4_I(inode)->i_dtime
+ 	trace_fsverity_enable(inode, &params);
  
- /*
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fbe55721f0fb..b1e0390d91ab 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -320,7 +320,7 @@ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	 * partial block that beyond the existing EOF, as it may contains
- 	 * stale data written through mmap.
++	if (fsverity_is_building(inode)) {
++		err = -EBUSY;
++		goto out;
++	}
++
+ 	/*
+ 	 * Hold the inode lock continuously from ->begin_enable_verity() through
+ 	 * ->end_enable_verity().  This serializes concurrent enables, and it
+ 	 * excludes operations that deny_write_access() doesn't, i.e. ones that
+ 	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
+ 	 * It's also required because ->write_merkle_tree_block() may do
+-	 * buffered writes to the pagecache.
++	 * buffered writes to the pagecache. Set I_VERITY_BUILDING inode runtime
++	 * flag which will be cleared when enablement succeeded or rolled back.
  	 */
--	if (iocb->ki_pos > old_size && !ext4_verity_in_progress(inode)) {
-+	if (iocb->ki_pos > old_size && !fsverity_is_building(inode)) {
- 		if (iocb->ki_flags & IOCB_NOWAIT)
- 			return -EAGAIN;
- 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..5588b6cb2059 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -42,6 +42,7 @@
- #include <linux/bitops.h>
- #include <linux/iomap.h>
- #include <linux/iversion.h>
-+#include <linux/fsverity.h>
- 
- #include "ext4_jbd2.h"
- #include "ext4_extents.h"
-@@ -522,7 +523,7 @@ void ext4_check_map_extents_env(struct inode *inode)
- 	    is_special_ino(inode->i_sb, inode->i_ino) ||
- 	    (inode_state_read_once(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) ||
- 	    ext4_test_inode_flag(inode, EXT4_INODE_EA_INODE) ||
--	    ext4_verity_in_progress(inode))
-+	    fsverity_is_building(inode))
- 		return;
- 
- 	WARN_ON_ONCE(!inode_is_locked(inode) &&
-@@ -1551,7 +1552,7 @@ static int ext4_write_begin(const struct kiocb *iocb,
- 
- 	if (ret) {
- 		bool extended = (pos + len > inode->i_size) &&
--				!ext4_verity_in_progress(inode);
-+				!fsverity_is_building(inode);
- 
- 		folio_unlock(folio);
- 		/*
-@@ -1618,7 +1619,7 @@ static int ext4_write_end(const struct kiocb *iocb,
- 	loff_t old_size = inode->i_size;
- 	int ret = 0, ret2;
- 	int i_size_changed = 0;
--	bool verity = ext4_verity_in_progress(inode);
-+	bool verity = fsverity_is_building(inode);
- 
- 	trace_ext4_write_end(inode, pos, len, copied);
- 
-@@ -1726,7 +1727,7 @@ static int ext4_journalled_write_end(const struct kiocb *iocb,
- 	int partial = 0;
- 	unsigned from, to;
- 	int size_changed = 0;
--	bool verity = ext4_verity_in_progress(inode);
-+	bool verity = fsverity_is_building(inode);
- 
- 	trace_ext4_journalled_write_end(inode, pos, len, copied);
- 	from = pos & (PAGE_SIZE - 1);
-@@ -2278,7 +2279,7 @@ static void mpage_submit_folio(struct mpage_da_data *mpd, struct folio *folio)
- 	size = i_size_read(mpd->inode);
- 	len = folio_size(folio);
- 	if (folio_pos(folio) + len > size &&
--	    !ext4_verity_in_progress(mpd->inode))
-+	    !fsverity_is_building(mpd->inode))
- 		len = size & (len - 1);
- 	ext4_bio_write_folio(&mpd->io_submit, folio, len);
- }
-@@ -2368,7 +2369,7 @@ static int mpage_process_page_bufs(struct mpage_da_data *mpd,
- 	ext4_lblk_t blocks = (i_size_read(inode) + i_blocksize(inode) - 1)
- 							>> inode->i_blkbits;
- 
--	if (ext4_verity_in_progress(inode))
-+	if (fsverity_is_building(inode))
- 		blocks = EXT_MAX_BLOCKS;
- 
- 	do {
-@@ -2786,7 +2787,7 @@ static int mpage_journal_page_buffers(handle_t *handle,
- 	mpd->wbc->nr_to_write -= folio_nr_pages(folio);
- 
- 	if (folio_pos(folio) + len > size &&
--	    !ext4_verity_in_progress(inode))
-+	    !fsverity_is_building(inode))
- 		len = size & (len - 1);
- 
- 	return ext4_journal_folio_buffers(handle, folio, len);
-@@ -3352,7 +3353,7 @@ static int ext4_da_write_begin(const struct kiocb *iocb,
- 
- 	index = pos >> PAGE_SHIFT;
- 
--	if (ext4_nonda_switch(inode->i_sb) || ext4_verity_in_progress(inode)) {
-+	if (ext4_nonda_switch(inode->i_sb) || fsverity_is_building(inode)) {
- 		*fsdata = (void *)FALL_BACK_TO_NONDELALLOC;
- 		return ext4_write_begin(iocb, mapping, pos,
- 					len, foliop, fsdata);
-diff --git a/fs/ext4/ioctl-test.c b/fs/ext4/ioctl-test.c
-index 8cdb4f7dd639..276f9db895bf 100644
---- a/fs/ext4/ioctl-test.c
-+++ b/fs/ext4/ioctl-test.c
-@@ -981,11 +981,17 @@ static void test_immutable_dax_and_fileattr(struct kunit *test)
- 						   EXT4_INLINE_DATA_FL,
- 						   EXT4_INLINE_DATA_FL |
- 						   EXT4_DAX_FL));
--	/* VERITY_IN_PROGRESS blocks enabling DAX_FL */
--	ext4_set_inode_state(reg_inode, EXT4_STATE_VERITY_IN_PROGRESS);
--	KUNIT_EXPECT_FALSE(test,
--			   ext4_dax_compatible_test(reg_inode, 0, EXT4_DAX_FL));
--	ext4_clear_inode_state(reg_inode, EXT4_STATE_VERITY_IN_PROGRESS);
-+	/*
-+	 * I_VERITY_BUILDING blocks enabling DAX_FL.  Without CONFIG_FS_VERITY,
-+	 * fsverity_is_building() always returns false
-+	 */
-+	if (IS_ENABLED(CONFIG_FS_VERITY)) {
-+		inode_state_set_raw(reg_inode, I_VERITY_BUILDING);
-+		KUNIT_EXPECT_FALSE(test,
-+				   ext4_dax_compatible_test(reg_inode, 0,
-+							    EXT4_DAX_FL));
-+		inode_state_clear_raw(reg_inode, I_VERITY_BUILDING);
+ 	err = inode_lock_killable(inode);
+ 	if (err)
+@@ -267,8 +273,13 @@ static int enable_verity(struct file *filp,
+ 		goto out_unlock;
+ 	}
+ 	err = vops->begin_enable_verity(filp);
+-	if (err)
++	if (!err) {
++		spin_lock(&inode->i_lock);
++		inode_state_set(inode, I_VERITY_BUILDING);
++		spin_unlock(&inode->i_lock);
++	} else {
+ 		goto out_unlock;
 +	}
  
- 	/* ext4_fileattr_get: strips PROJINHERIT on reg file, keeps on dir */
- 	rei->i_flags = EXT4_NOATIME_FL | EXT4_PROJINHERIT_FL | EXT4_RESERVED_FL;
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712..82455416d321 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -584,8 +584,7 @@ static bool dax_compatible(struct inode *inode, unsigned int oldflags,
+ 	/* Build the Merkle tree. */
+ 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+@@ -309,6 +320,9 @@ static int enable_verity(struct file *filp,
  
- 	if (flags & EXT4_DAX_FL) {
- 		if ((oldflags & EXT4_DAX_MUT_EXCL) ||
--		     ext4_test_inode_state(inode,
--					  EXT4_STATE_VERITY_IN_PROGRESS)) {
-+		     fsverity_is_building(inode)) {
- 			return false;
- 		}
- 	}
-diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
-index 56fe3e5b33e0..0c8f5cc92d97 100644
---- a/fs/ext4/verity.c
-+++ b/fs/ext4/verity.c
-@@ -83,9 +83,6 @@ static int ext4_begin_enable_verity(struct file *filp)
- 	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
- 		return -EINVAL;
+ 	/* Tell the filesystem to finish enabling verity on the file. */
+ 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
++	spin_lock(&inode->i_lock);
++	inode_state_clear(inode, I_VERITY_BUILDING);
++	spin_unlock(&inode->i_lock);
+ 	if (err) {
+ 		fsverity_err(inode, "%ps() failed with err %d",
+ 			     vops->end_enable_verity, err);
+@@ -336,6 +350,9 @@ static int enable_verity(struct file *filp,
+ rollback:
+ 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
+ out_unlock:
++	spin_lock(&inode->i_lock);
++	inode_state_clear(inode, I_VERITY_BUILDING);
++	spin_unlock(&inode->i_lock);
+ 	inode_unlock(inode);
+ 	goto out;
+ }
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 75626802bae9..b867804de541 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -710,6 +710,12 @@ is_uncached_acl(struct posix_acl *acl)
+  * I_LRU_ISOLATING	Inode is pinned being isolated from LRU without holding
+  *			i_count.
+  *
++ * I_VERITY_BUILDING	fs-verity is being enabled on the inode: the Merkle
++ *			tree is under construction.  The file is effectively
++ *			read-only to userspace. Most of the writes are merkle
++ *			tree blocks but inode still can have data writeback
++ *			in-flight.
++ *
+  * Q: What is the difference between I_WILL_FREE and I_FREEING?
+  *
+  * __I_{SYNC,NEW,LRU_ISOLATING} are used to derive unique addresses to wait
+@@ -744,6 +750,7 @@ enum inode_state_flags_enum {
+ 	I_SYNC_QUEUED		= (1U << 17),
+ 	I_PINNING_NETFS_WB	= (1U << 18),
+ 	I_METADATA_WRITEBACK	= (1U << 19),
++	I_VERITY_BUILDING	= (1U << 20),
+ };
  
--	if (ext4_verity_in_progress(inode))
--		return -EBUSY;
--
- 	/*
- 	 * Since the file was opened readonly, we have to initialize the jbd
- 	 * inode and quotas here and not rely on ->open() doing it.  This must
-@@ -123,8 +120,6 @@ static int ext4_begin_enable_verity(struct file *filp)
- 		return PTR_ERR(handle);
- 
- 	err = ext4_orphan_add(handle, inode);
--	if (err == 0)
--		ext4_set_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 
- 	ext4_journal_stop(handle);
- 	return err;
-@@ -185,10 +180,10 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 		goto cleanup;
- 
- 	/*
--	 * Write all pages (both data and verity metadata).  Note that this must
--	 * happen before clearing EXT4_STATE_VERITY_IN_PROGRESS; otherwise pages
--	 * beyond i_size won't be written properly.  For crash consistency, this
--	 * also must happen before the verity inode flag gets persisted.
-+	 * Write all pages (both data and verity metadata). Note that this must
-+	 * happen before I_VERITY_BUILDING is cleared; otherwise pages beyond
-+	 * i_size won't be written properly.  For crash consistency, this also
-+	 * must happen before the verity inode flag gets persisted.
+ #define I_DIRTY_INODE (I_DIRTY_SYNC | I_DIRTY_DATASYNC)
+diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
+index 087a9855a64a..6854ec5b1310 100644
+--- a/include/linux/fsverity.h
++++ b/include/linux/fsverity.h
+@@ -64,6 +64,10 @@ struct fsverity_operations {
+ 	 * i_rwsem is held for write continuously from ->begin_enable_verity()
+ 	 * through ->end_enable_verity().
+ 	 *
++	 * I_VERITY_BUILDING flag is set for the duration of the enablement. The
++	 * flag is set right after ->begin_enable_verity() is done and cleared
++	 * after ->end_enable_verity().
++	 *
+ 	 * Return: 0 on success, -errno on failure
  	 */
- 	err = filemap_write_and_wait(inode->i_mapping);
- 	if (err)
-@@ -224,7 +219,6 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 
- 	/* Now that rollback is no longer possible, set S_VERITY. */
- 	ext4_set_inode_flags(inode, false);
--	ext4_clear_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 	return 0;
- 
- stop_and_cleanup:
-@@ -234,13 +228,12 @@ static int ext4_end_enable_verity(struct file *filp, const void *desc,
- 	/*
- 	 * Verity failed to be enabled, so clean up by truncating any verity
- 	 * metadata that was written beyond i_size (both from cache and from
--	 * disk), removing the inode from the orphan list (if it wasn't done
--	 * already), and clearing EXT4_STATE_VERITY_IN_PROGRESS.
-+	 * disk) and removing the inode from the orphan list (if it wasn't done
-+	 * already).
- 	 */
- 	truncate_inode_pages(inode->i_mapping, inode->i_size);
- 	ext4_truncate(inode);
- 	ext4_orphan_del(NULL, inode);
--	ext4_clear_inode_state(inode, EXT4_STATE_VERITY_IN_PROGRESS);
- 	return err;
+ 	int (*end_enable_verity)(struct file *filp, const void *desc,
+@@ -163,6 +167,23 @@ static inline bool fsverity_active(const struct inode *inode)
+ 	return false;
  }
  
++/**
++ * fsverity_is_building() - is fs-verity being enabled on the inode
++ * @inode: inode to check
++ *
++ * This checks whether the inode's Merkle tree is currently being built.
++ * While this is the case the file is read-only to userspace and the only writes
++ * allowed are for the fs-verity metadata, although, inode can still have
++ * in-flight data writeback. This becomes false after ->end_enable_verity() has
++ * completed.
++ *
++ * Return: true if fs-verity is being enabled on the inode
++ */
++static inline bool fsverity_is_building(const struct inode *inode)
++{
++	return inode_state_read_once(inode) & I_VERITY_BUILDING;
++}
++
+ struct fsverity_info *__fsverity_get_info(const struct inode *inode);
+ /**
+  * fsverity_get_info - get fsverity information for an inode
+@@ -216,6 +237,11 @@ static inline bool fsverity_active(const struct inode *inode)
+ 	return false;
+ }
+ 
++static inline bool fsverity_is_building(const struct inode *inode)
++{
++	return false;
++}
++
+ static inline struct fsverity_info *fsverity_get_info(const struct inode *inode)
+ {
+ 	return NULL;
+diff --git a/include/trace/events/writeback.h b/include/trace/events/writeback.h
+index 13ee076ccd16..6d0473d0f270 100644
+--- a/include/trace/events/writeback.h
++++ b/include/trace/events/writeback.h
+@@ -28,7 +28,8 @@
+ 		{I_DONTCACHE,		"I_DONTCACHE"},		\
+ 		{I_SYNC_QUEUED,		"I_SYNC_QUEUED"},	\
+ 		{I_PINNING_NETFS_WB,	"I_PINNING_NETFS_WB"},	\
+-		{I_LRU_ISOLATING,	"I_LRU_ISOLATING"}	\
++		{I_LRU_ISOLATING,	"I_LRU_ISOLATING"},	\
++		{I_VERITY_BUILDING,	"I_VERITY_BUILDING"}	\
+ 	)
+ 
+ /* enums need to be exported to user space */
 -- 
 2.54.0
 
