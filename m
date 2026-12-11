@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032265;
-	b=QS7ek8Iw/XyV4JNjo+M4JDmnJdSjYd+w7ODIC0Juy4RwNr52/+y2wwOaVoHwFnDwedEq
-	 unCTSdavibmtthxbUmIbuRIn2ivKlY7dhFqhZ/MQKD+JJ/DVc05BDAOQgL1E98KsbMJKx
-	 JTiZNS9ppoBk7EdeoG/5hpHCvW0VlIsUNTsRk57q+jfIvTc/lWeG8nyYlOrpAB8JWKyU3
-	 WxSuOQ2bKywJ7UvDoPyhKnyb3jYUlR1zT+VJ+Jmf8b1a3JRBszWYSJLY+tN6XCMChX2Q/
-	 FaGgi12KEQTPCpwSl6yIpCiacdv/SdB57B2FvgA6ovoN+Gx+i6UtupZVF3x46c1ASzw==
+	t=1797032275;
+	b=XwZIYFPJNVwz2vI1dFQwdp9Pl7unAzUxUmDslT0fOJV8z45VqDEKRugUNqSO3BvuIs0g
+	 tEvGfvADqJMiewaVx68dJzXgtYcP6I4JgHSDwx0jogvSFRgT3t7R8Iow1GZafKDpVYhIt
+	 DitdgApPFUercFi3vr1kq8WaX2cWKrimRue+InO4Brcoa1vxuopEZdSaSH1VL2A93Tr0m
+	 2VvvJeRjwBhVGtaw7bkV+a9NdnZ2LGbiXI1akRCLtMtyxIbUqOjwrbU+KLHiTsrIHYZt8
+	 vnG7J5mPIJu4rPtsY54JHjoaRqOaup/MTNw2/BYi10mEAouYuJ3BqmyaJilXpGzNLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OLgQdXFZ8OBS+f1me9Gc1FsSvuGnC6jwp1m43Tmc7vg=;
-	b=mLg+al/l9/rdLHctFmJnHVaGSW+H4V9UhchhfRqOqDLaj8b/FVyk0ACiAeK0EuTrj/TY
-	 dOnyGWwrTgX8c59frThly8kWMjbIBx5RIc7o+9tGGD67LHnmi9ZjRvaPqWu0jyukNy9ha
-	 mSucWLz9UAQf58Mnm+ahADCrJBZ+xnMtOhfY1lndjajA6SzXprWd8U1lx4tMBiFLdm+e+
-	 MG+CiafDkBWIQhIBp88zHTDbNYeYf4uRM37tg7eci7IfncH4dTTkOu4pQrI0qPxMipnGW
-	 U4qqRFJkOKXlndRW+vAPYNvWr68frXgY/wnDdIo+P6o4hO4U+c22sMFGhdcwgNplZXA==
+	bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=;
+	b=Cmj+birLxZ3ky71weIGGXeoF9eFcmKHySV9nnQFg3I9NYDO3mLd21PRyAj/CgyBiVObm
+	 UXGfn03Bvxz7Ep3wuWnTk14b7Urvpfb5fBJFVrAtNVB06YBNtAUCzRZOPN7WT+4+LdJW7
+	 23joxkeCHUu6W99G0PbUbowp3nGYktaQzXn18qVB8e8XHEokuGeqFDEhBRQel5Syu85MN
+	 5sW6qdhbjmKCjIkIzhI3gpXbMrPANovPRBmUoKXWb4lAE4XfTg7asMXWP1/37idDbcRws
+	 VANGITcPAuxCwgBT5SG3B3hieuVbfR/IHzHs/xm+iqZT6nskwzLDEw+5nobQbl5++Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi48v4fD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF3CbX9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77004606A33B;
-	Fri, 11 Dec 2026 23:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA24606A327;
+	Fri, 11 Dec 2026 23:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi48v4fD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8511F01562;
-	Fri, 11 Dec 2026 23:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF3CbX9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D6A1F01563;
+	Fri, 11 Dec 2026 23:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797032265;
-	bh=OLgQdXFZ8OBS+f1me9Gc1FsSvuGnC6jwp1m43Tmc7vg=;
+	s=k20260515; t=1797032274;
+	bh=BEnDNVMpGkWqKFUcOvEjwn5kMfVphSmGysv52yrwjDg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gi48v4fDsdEvg7kOMZ9r6+krY0g7hFBxDDUT30/yPt3/X79RLPpZkWXiC36KAX2Ss
-	 XkMotHhesdjzB42klATCePcMNuZyj4+xbnYoNOP1WND5KPCJV5RXpoyL5RRb3i8NCx
-	 O5NeBoh3i44M+8seWX2FSZ/Zn1XqwJFlaHEewxEXOy5ySCyKK8XcCVVEqXw0KLL5HT
-	 VYoYsinrbXY9u1q45bqi+8zqNsDUbYgjQE8fLgITRvnLnpnAqljEOIJNBQDGLZFG4A
-	 X3mu3s5iIWL92dzxmTwEuAoeZlHrgvIJlqGNfWZGEobgOjpX63x0mNm/N/QXbBpEGh
-	 ZXBsppTziSGLw==
+	b=aF3CbX9t5wCGdms83lCQ7fFl2OgTX4NuVdl8Udi3QPnaOPEyPrB2Hb/ZrgN6U7ijj
+	 i/Cr8nmo6UCu9wjYuOXEL2bpChSM4V7XRHzZwRA7QYcn5444iFuc4h+V5oMQzI8Crr
+	 ryWn1W/wEP41gQG5RZBU6ZmyTLV2JTahnIrNJ3dYxy0tYmme/yXIDorkWNLfBShCM+
+	 xID5NAei0URBVEj3667xriK9FarvTniOlFpFdaTsl4K2O93NPR/MkAsk5/YmBaEQKE
+	 q16d47phJOmg9z6qcjI7xb8QK+2zxQYA3nmKnUW/krym5NFT946OPmK7DQ6N3dkqnA
+	 ZavEBUg24QB0Q==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v22 08/26] f2fs: use I_VERITY_BUILDING instead of private flags
-Date: Sat, 12 Dec 2026 00:32:14 +0100
-Message-ID: <20261211233232.76047-9-aalbersh@kernel.org>
+Subject: [PATCH v22 11/26] xfs: don't read-modify inode flags
+Date: Sat, 12 Dec 2026 00:32:17 +0100
+Message-ID: <20261211233232.76047-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261211233232.76047-1-aalbersh@kernel.org>
 References: <20261211233232.76047-1-aalbersh@kernel.org>
@@ -69,155 +69,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that the VFS tracks an inode whose Merkle tree is under construction
-via I_VERITY_BUILDING and handles the concurrent-enable guard in the
-generic fs-verity enable path, drop the inode runtime flags that
-duplicated this state.
-
-Replace f2fs own helper f2fs_verity_in_progress() with
-fsverity_is_building(), and remove the FI_VERITY_IN_PROGRESS flag.
-It's fine to remove IS_ENABLED() guard as fsverity_is_building() has
-stub.
+The read-modify without lock and inode_set_flags() is racy. Other
+threads can modify flags in between.
 
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/f2fs/data.c   | 10 +++++-----
- fs/f2fs/f2fs.h   |  7 -------
- fs/f2fs/verity.c | 12 +++---------
- 3 files changed, 8 insertions(+), 21 deletions(-)
+ fs/xfs/xfs_iops.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 7c5aa95b7da8..c75e61af21f7 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -3356,7 +3356,7 @@ int f2fs_write_single_data_page(struct folio *folio, int *submitted,
- 		goto redirty_out;
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index e04b7d9d212d..8e387b748fdb 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
+ 	struct inode            *inode = VFS_I(ip);
+ 	unsigned int            xflags = xfs_ip2xflags(ip);
+ 	unsigned int            flags = 0;
++	unsigned int            mask =
++		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
  
- 	if (folio->index < end_index ||
--			f2fs_verity_in_progress(inode) ||
-+			fsverity_is_building(inode) ||
- 			compr_blocks)
- 		goto write;
+ 	ASSERT(!(IS_DAX(inode) && init));
  
-@@ -3889,7 +3889,7 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
- 		return;
- 
- 	/* In the fs-verity case, f2fs_end_enable_verity() does the truncate */
--	if (to > i_size && !f2fs_verity_in_progress(inode)) {
-+	if (to > i_size && !fsverity_is_building(inode)) {
- 		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
- 		filemap_invalidate_lock(inode->i_mapping);
- 
-@@ -4205,7 +4205,7 @@ static int f2fs_write_begin(const struct kiocb *iocb,
- 		return 0;
- 
- 	if (!(pos & (PAGE_SIZE - 1)) && (pos + len) >= i_size_read(inode) &&
--	    !f2fs_verity_in_progress(inode)) {
-+	    !fsverity_is_building(inode)) {
- 		folio_zero_segment(folio, len, folio_size(folio));
- 		return 0;
- 	}
-@@ -4279,7 +4279,7 @@ static int f2fs_write_end(const struct kiocb *iocb,
- 		f2fs_update_time(F2FS_I_SB(inode), REQ_TIME);
- 
- 		if (pos + copied > i_size_read(inode) &&
--				!f2fs_verity_in_progress(inode))
-+				!fsverity_is_building(inode))
- 			f2fs_i_size_write(inode, pos + copied);
- 		return copied;
- 	}
-@@ -4294,7 +4294,7 @@ static int f2fs_write_end(const struct kiocb *iocb,
- 		folio_set_f2fs_atomic(folio);
- 
- 	if (pos + copied > i_size_read(inode) &&
--	    !f2fs_verity_in_progress(inode)) {
-+	    !fsverity_is_building(inode)) {
- 		f2fs_i_size_write(inode, pos + copied);
- 		if (f2fs_is_atomic_file(inode))
- 			f2fs_i_size_write(F2FS_I(inode)->cow_inode,
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 6941891d7cae..c0fca6229170 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -926,7 +926,6 @@ enum {
- 	FI_EXTRA_ATTR,		/* indicate file has extra attribute */
- 	FI_PROJ_INHERIT,	/* indicate file inherits projectid */
- 	FI_PIN_FILE,		/* indicate file should not be gced */
--	FI_VERITY_IN_PROGRESS,	/* building fs-verity Merkle tree */
- 	FI_COMPRESSED_FILE,	/* indicate file's data can be compressed */
- 	FI_COMPRESS_CORRUPT,	/* indicate compressed cluster is corrupted */
- 	FI_MMAP_FILE,		/* indicate file was mmapped */
-@@ -3536,12 +3535,6 @@ static inline void clear_inode_flag(struct inode *inode, int flag)
- 	__mark_inode_dirty_flag(inode, flag, false);
- }
- 
--static inline bool f2fs_verity_in_progress(struct inode *inode)
--{
--	return IS_ENABLED(CONFIG_FS_VERITY) &&
--	       is_inode_flag_set(inode, FI_VERITY_IN_PROGRESS);
--}
--
- static inline void set_acl_inode(struct inode *inode, umode_t mode)
- {
- 	F2FS_I(inode)->i_acl_mode = mode;
-diff --git a/fs/f2fs/verity.c b/fs/f2fs/verity.c
-index 4a2cea4288f9..f31a71295e47 100644
---- a/fs/f2fs/verity.c
-+++ b/fs/f2fs/verity.c
-@@ -94,9 +94,6 @@ static int f2fs_begin_enable_verity(struct file *filp)
- 	struct inode *inode = file_inode(filp);
- 	int err;
- 
--	if (f2fs_verity_in_progress(inode))
--		return -EBUSY;
--
- 	if (f2fs_is_atomic_file(inode))
- 		return -EOPNOTSUPP;
- 
-@@ -113,7 +110,6 @@ static int f2fs_begin_enable_verity(struct file *filp)
- 	if (err)
- 		return err;
- 
--	set_inode_flag(inode, FI_VERITY_IN_PROGRESS);
- 	return 0;
- }
- 
-@@ -143,8 +139,8 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
- 		goto cleanup;
+@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
+ 		flags |= S_SYNC;
+ 	if (xflags & FS_XFLAG_NOATIME)
+ 		flags |= S_NOATIME;
+-	if (init && xfs_inode_should_enable_dax(ip))
+-		flags |= S_DAX;
++	if (init) {
++		mask |= S_DAX;
++		if (xfs_inode_should_enable_dax(ip))
++			flags |= S_DAX;
++	}
  
  	/*
--	 * Write all pages (both data and verity metadata).  Note that this must
--	 * happen before clearing FI_VERITY_IN_PROGRESS; otherwise pages beyond
-+	 * Write all pages (both data and verity metadata). Note that this must
-+	 * happen before I_VERITY_BUILDING is cleared; otherwise pages beyond
- 	 * i_size won't be written properly.  For crash consistency, this also
- 	 * must happen before the verity inode flag gets persisted.
+ 	 * S_DAX can only be set during inode initialization and is never set by
+ 	 * the VFS, so we cannot mask off S_DAX in i_flags.
  	 */
-@@ -164,14 +160,13 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
- 	f2fs_set_inode_flags(inode);
- 	f2fs_mark_inode_dirty_sync(inode, true);
- 
--	clear_inode_flag(inode, FI_VERITY_IN_PROGRESS);
- 	return 0;
- 
- cleanup:
- 	/*
- 	 * Verity failed to be enabled, so clean up by truncating any verity
- 	 * metadata that was written beyond i_size (both from cache and from
--	 * disk) and clearing FI_VERITY_IN_PROGRESS.
-+	 * disk).
- 	 *
- 	 * Taking i_gc_rwsem[WRITE] is needed to stop f2fs garbage collection
- 	 * from re-instantiating cached pages we are truncating (since unlike
-@@ -186,7 +181,6 @@ static int f2fs_end_enable_verity(struct file *filp, const void *desc,
- 		set_sbi_flag(sbi, SBI_NEED_FSCK);
- 	}
- 	f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
--	clear_inode_flag(inode, FI_VERITY_IN_PROGRESS);
- 	return err ?: err2;
+-	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
+-	inode->i_flags |= flags;
++	inode_set_flags(inode, flags, mask);
  }
  
+ /*
 -- 
 2.54.0
 
