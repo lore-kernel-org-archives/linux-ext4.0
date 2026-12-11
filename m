@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966797;
-	b=cWlmbNXjVmll2F/zyl/nUBZNn4LqTB0tpwQCFCoXM3J2ixn+jzhzwvWMOr8DSel5ZeTw
-	 y9n3HfnV6HlCq0CbOLFc6j14eOfNcMSsZk3Ee4Ur6mCl/LF/3ZAg2W5EQ6Bqxg28R/r19
-	 fPMPdVgPQJ8/kuB67eejbCAOwYmg8+3tJWUL8I0mO6mJw+t+Twz3qz1OOS03NIdbvPBJI
-	 WC1e/gIgfImybY5SW3cEkB+bOJcPSXFPOxVoGgMgzD+auSeouyhbGR+qqndoMmqPFS5XQ
-	 Pf9uSVQ2Z9TKu0zkSNN6XCx7I/r1Fi6h8O+lkvwv3mkrOpvGpKU+u4R2AFV1cZXkfkw==
+	t=1796969473;
+	b=cuBK8HsC2jOWisGFnpuNY/TFrjrGldAc5ygGCH2Jih00FY/rb8n23WpqhRAnWQc0D/Au
+	 AcGxVwVPbLGibLAx0FsTMbnV0uCAu94o3FDYjWzxJfIPzBWiJ+nSA/fehkCEJhpJM2fD+
+	 R2cTpkwjI6HFOAjygyH0rpLGoy2lQL7fIFoK/A4zb9WKNzHyVpgWD3BqMHfKFEmqSsKfT
+	 Nsdv3FQC0EdQ2S867iL99e9ra+nkGjAKmc6XIOAvNnZ/2rwfOiNVSSGteeLlgqwq2JdXZ
+	 fHvDrZ/dwJjl30qNYIf7kbOeLZSHRyJQLzrQFowlhQ93xHPqpybMyo2jLKFYZP3xZiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966797;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
-	b=343vx7dMJzZR6fLOoVK7He8NjL22PAkIshpAAmGqcBz59MTPBHDLbQK+VMyXAU+WtTSV
-	 bnL8Yka7n26R1sqxzRU5gGw0pTt2b/Q29975F4C5laxrlU+l8gGp3i8vebioxMSobVSY/
-	 nwdSu8vq34PSnresMCuMexVrj2hC/pxRcYOwfqM9073Bl5JnUOomLU3alCJz8GOtEHyKp
-	 GVLb4AfKBQQT4a5j+mCYVe+r8DXfSs7IkOt/QouvCsOC/QwjJDk0zEOJFgKiL9FLPbZ+r
-	 F1PvuvVPc4duDf20Nd7i+mTKPu/v9O0AN4FaTjg8QxsffB6SiYOrpKVAo8oeby8HVhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969473;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-SRS-Rewrite;
+	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=;
+	b=BoX6sEQEt7A29LBD0RDbTTGmYK9hiP1sKSGE0nk+AFad45LZNKzqngSV7dI2lSFCcN7e
+	 caSLknImmQXpfd9P0TKAeGyE8kW4WBGs++BaUe6BgP33YJR2nWrj21ydbUFYs3Eae/G5n
+	 cOwfdoohnWwYAyFJ1tt0udlpW7CHjp1j0SsNkKnumVRika51dQCVSGmxQjeMnCAkAr546
+	 gTZKDZtXKU/sGXFVEYUgd+Ry1l51pPM1y/26UF5FrJUcgK/cDUbpCIei0DNnn2AkfVf0q
+	 abAtvUf3HGvD9RXmdAD9kyYX/5K2NlMPSLTPZAkDLkQ9lFHDKVKK7WKh8jPVvRExsrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB;
-	arc=none smtp.remote-ip=91.218.175.117
-Received: from mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8706606A325
-	for <linux-ext4@vger.kernel.org>; Fri, 11 Dec 2026 05:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8706606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FC5606A68E;
+	Fri, 11 Dec 2026 06:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9FC5606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB
-X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796966794; v=1; x=1797571594;
- b=flpeL7sBKgGiUZxIvNhEyIMtxHj7v6RWqskqqeqqvHHorcObQGnGPdJjowfsP+DwLNSYCrSI
- wx68tn4ogVLUhcH9d80Lh9YHSD9afXlST/OHg1bpb78/n1DE41Z8vwUDb0Sy8I6HVANevy5PYR9
- T/ofrlJM/RXSvnpKAf0mqJGA=
-X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b473e0835e94c091;
-	Fri, 11 Dec 2026 05:26:34 +0000
-X-Mizu-Trace-ID: b473e0835e94c091
-X-Migadu-Flow: FLOW_OUT
-From: Lingxing Guo <lingxing.guo@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: 
- linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-In-Reply-To: <sashiko-outbox-260645@kernel.org>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <sashiko-outbox-260645@kernel.org>
-Date: Fri, 11 Dec 2026 05:25:44 +0000
-Message-ID: <179696674423.3242124.11253238720207286699@linux.dev>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:To:From:Date:Sender:Reply-To:Cc:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=; b=fD+0VKxQjNJSBWz3lyYRAsWe4Q
+	bQRA/mHc4JtJJ2Z7FMxD9H7ZKMSRwEtVuhQEVaiUX4i8hoZtvpPLqD8/vixdT3r94eXANgT3+k2we
+	0MFjqvQvjK2xZ/4KMHb4nzghb7bdFAeYifc63U8jU11W9XU/7WSDPzdj+GyOX+3tKl28Sy159aVyh
+	mGMn/rV9MsLFwu3GfeSrgt5Ia2PG5cCjq+qT1Gd7RXFMs/IKnXnyLLO+Vsroy6GipjO+Css+tnlkr
+	B9e+/TEgevls6McYCNZQLa5hyI9HuvPJlyou6m4kPemNAMxniGcOapgxtvRM1NG8UIpAsDectAY/g
+	zBGcJqIQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbtqa-0000000HOS0-10LV;
+	Fri, 11 Dec 2026 06:11:12 +0000
+Date: Thu, 10 Dec 2026 22:11:12 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: fstests@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH 0/4] check: add --loop* family options for repeating
+ tests
+Message-ID: <axuUAJCU3w3puMox@infradead.org>
+References: <20261110170920.3302511-1-zlang@kernel.org>
+ <axb8X6xo7IPmBN2y@zlang-mailbox>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,42 +64,15 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axb8X6xo7IPmBN2y@zlang-mailbox>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Thanks for the review.
+On Tue, Dec 08, 2026 at 02:48:26AM +0800, Zorro Lang wrote:
+> Friendly ping here! Any thoughts or review comments?
 
-> Does calling ext4_fc_mark_ineligible() before ext4_fc_eligible() introduce
-> global s_fc_lock contention on every non-extent metadata update?
+Looks fine to me:
 
-Repeated updates to an indirect inode can take s_fc_lock more than once
-in the same transaction. The lock is per filesystem. I haven't measured
-the contention. For FIFOs and device nodes, track_inode() already takes
-the journal-data fallback on a journaled filesystem.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-The ordering matters when two transactions overlap. If T1 is already
-ineligible and an indirect inode is dirtied in T2, tracking must advance
-s_fc_ineligible_tid to T2. Returning early on the mount flag would let
-cleanup for T1 clear the flag while T2 still needs a full commit.
-
-I'd keep the locked update in this patch. A fast path in the common
-helper would also have to account for callers that pass a NULL handle:
-sampling the running TID under j_state_lock doesn't pin the transaction
-after the lock is dropped. I'd consider a separate optimization if
-measurements show this lock is a bottleneck.
-
-> Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
-> misclassify an inline-data inode as non-extent?
-
-Yes. A reader can see EXTENTS clear before INLINE_DATA is set. At that
-point the flags also describe a real indirect inode, so tracking has to
-allow for that case. In the interleaving you describe, this can count a
-NON_EXTENT event and force a full commit during inline creation. I'd
-keep that conservative fallback.
-
-The plain access to i_inline_off is a separate point. READ_ONCE() and
-WRITE_ONCE() could document the lockless access, but they would still
-leave the window between the two flag updates.
-
-Thanks,
-Lingxing
