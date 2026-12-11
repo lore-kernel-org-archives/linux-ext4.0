@@ -1,87 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947380;
-	b=wPRfJw8hpR5n3eq5uNzpzlwQPoxaV+Duw7gGLSh3J+kLhMXcenwMk4rA0kdmLlXEvwbU
-	 osox6O4S3p1j2niOd+ZCppgWxnmGUH1BUkDFR5+tHdRgL/b7VAYyCJLQE/WE0mEV2yK3v
-	 pe3vh+x0yt7qxTCdqbUZgu814NRZkVGCBtlNRfIcnAYltauJzLZof+l6JPEUQnIDj6p3W
-	 Wc4ewnNPxifdYfxDLtJ+vmFjJlh7ZIJEuEr+B+fb6eVDIpC3XHZIb6Rk4ilZ6J+mxNaPH
-	 w9DFtGYEGA2boE/tNeaVCSGsdmzhDVrH9l1/no1ikdfgc/JMX9hLJ6eJtBD23qB79Fw==
+	t=1796951525;
+	b=ltvz30syKYFA5fa4u4nIi9ZQcD/4ZiZ8sQc2I1EC89CSBbVcfiZWzOzIImYQdj2xv2dQ
+	 OyKscdPm1+/NF6wIrQwofyq7LCl3vzPul1fUrTzkRnCKsANLVL/9QKjWY3WH+ahdNLJe/
+	 DUbabajshM8htJGvBL1DPv0AOuUsPLET4s/90XJjwkUhUMAg6NLkEijsfpfZI1Fpy/wpG
+	 i2TVUnC5qk/NWNC4uubZfx+GI6s1rawjkOLuN65f74wt8RW0D5LgYBMw9P9wkjUGb0Hj2
+	 rgu/zC893GW7583o1AU+oN1Gj4N6CBn0B6JFstys7oggBocefgUWEd9/BgE9sOKla7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951525;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=HFqkwM30E3hWQwP6/xB0BRSiaVkFumf7TH9+j0MmfWE=;
-	b=jwew4aIijm8lc1UYGWPUkGbVWQhS1FoYUWW6bZcp+3ntsIwC5zCGtGAKNqFqFJ4FTJ2I
-	 mgl0gHj9iehM3umgRGMFTIy49J81DOVBnPnR1Ow6dK4UC4bW99z39o7qJ9uA96bn+Bjm5
-	 6XLs0DUHBOP0t3EF831vWtqz5c5rg9kbPBhGzyrdjrGBQ1MBIC6+VzoPD4TiR7Eoy+E5i
-	 8VF36SrHzbjaTePcFsbd57uZeJYi0iFdUlktWl3CYAXCPkmBOH7a5Rlag5W0996Jop7j4
-	 Ib41rfHscapOZiPcMwiPmMwnvXq6koBl65iXAADEj01TQwyp066kaFKQEdagJEwQ7ZA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g3DvDDloruzQyosAY158KvW/AQoo2ZsolvWYcm0b+WA=;
+	b=UWTzGesb5BxEBtBEU+GWnIFkcSQWDajX33BfGDzA4BfPNYJxt7u8lyRQMQTS42z9JZ7p
+	 D0TlHuglIFXJTZnCwZGM7uBxD6Dan8CuyWD5h0ga52Epu9qFbQS/qierv3yJYeHdkqeof
+	 YYJrVyZVs9aZb3kiZced6IW4Kv7chn9dUW3tJgWtZiR0cSFnLg5CzWvF34uf1OZ8uhWus
+	 ORHzdmPloFRrafhBlonMvBp2AdHPlncmrLaKbUwZm00onhtveSEYdHGtDzUSVYqEnyQxc
+	 HB/r8wq4m7ZHtwzVn/oYrNzFo+gqG5wTqpmPgGlITfQDkH7a2z86A5dkP5gkk2+jLyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FOapMXsd;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuzOQFnl;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CC5606A31A
-	for <linux-ext4@vger.kernel.org>; Fri, 11 Dec 2026 00:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBED606A31A
+	for <linux-ext4@vger.kernel.org>; Fri, 11 Dec 2026 01:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FOapMXsd
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so304357a12.1
-        for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 16:02:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuzOQFnl
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so210046f8f.0
+        for <linux-ext4@vger.kernel.org>; Thu, 10 Dec 2026 17:12:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1796947378; x=1797552178; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HFqkwM30E3hWQwP6/xB0BRSiaVkFumf7TH9+j0MmfWE=;
-        b=FOapMXsdTbmqy9WuNhHMFXIQXJUwoBLJ0pt0UuEhhO63J0RGzgqwNGy/4dXMxsBOyD
-         Gp4vWeu2h3xlzlar6mBfWLVvcc94vN06FN/vJUYK18bmve2kCCNa9cEgwApz5dP3UzZI
-         9Bli/bE6cy241ci+D0s+hoZ4/lunWA8G+A7CnHIGW8xwOFslib2XLFQEzLoE2+MiDudv
-         aYOweyGEYj45a++iuBri7lrplGxzUgZjO5K+vw9dZWPobZHmWD0GXgvzr8T9Ka9g4YZh
-         CgNutDwwAWgeYU0cJohfb4I5kB9xs6uBh5H6rXinOJaAZvHQ5d4I0cboilvfpPvz2emZ
-         mQbw==
+        d=gmail.com; s=20260707; t=1796951523; x=1797556323; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g3DvDDloruzQyosAY158KvW/AQoo2ZsolvWYcm0b+WA=;
+        b=QuzOQFnl2L1OwQVka1Z0fHBNxwQBlHDrcHB+N68AoVjPCPeDRgF8KDrb17YIxTS2Zm
+         iWFB4C9CqRaLazn6RJ9jcPs/2kaDfjTNAv0ZSjEDhZBaG4byVhAyFEzTQ1n0zFtUpi4f
+         /3lKX3xKZQyszMd3ruij2EkuCo3lu/NbyM2Wws5Tt6O3efxuz3+0HDNVpXKJop3Yedbb
+         jYyItERoOwLXJQ6jaLKut4gxx56LFoOR/4b9iyJhYvOlhjYHO5+cRYscvZ1KxRCHWtp7
+         pnXKpVkdVXDcGePHu6OJINLccYYRkiZ1uiqLcyGOT/S3r+LL2/GAlOVIA/G2TL13EaIQ
+         KGuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947378; x=1797552178;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HFqkwM30E3hWQwP6/xB0BRSiaVkFumf7TH9+j0MmfWE=;
-        b=sc3Fy7tEFsvfuoh2jTVQkSjMoEjn/nsYWjJOkKYc9LZzANGAXC1879T2r/wpXkW32w
-         isbTJkSUDuGMGUCZ51yCi59QcVr/3BjmqrAEAtq7XiqwcSuowTTIRgOdUQKTuHalDjVq
-         m3driat4WHFDEa1D6f9xB/9572mhKPDLHSxLZJwvLPYvl100DgX9o9GOIYEHiAHKyUg+
-         CYS/Oz8/2FFjJzo8XJOPUqPTgiwHO6kRuMbRMVOEaK+WGbR+xPLrGLdY107jWARkI82C
-         VMe/oNKNZyEQxnGKyrg4QBzSQu7iiE4HdM5fcXfNmxvCsfmMowROB8xMEIzwynXacHu5
-         Y5oQ==
-X-Gm-Message-State: APuU4Z/Emwjfhy5RQZIv/etsaE4O4A+ivH8DhpuZxxz9v0ngzDyjFevc
-	2rWnnrODHYMuO3n+fk6vNKNbkMpxmTtm6v2cuYZwhTX9zh4u2y44ZxZiTVNMLe1ufu4DMBmmyXx
-	lxZed0qs=
-X-Gm-Gg: AZFdTZcuf1YbJncQBVb8qqVa6mRKGyREYsbmjKKm61piauLaqayYlbtXlkexjNckIhf
-	O8EVCqtZrg2sUtHYworBbWRYUAgTOlSQI+iYpNMKafFGSbXVqzcQJ+rMfdVpFDg4TUZ5hevLp60
-	unhoEnk2AGVduywmO15fE3Y9qCJRgXu+fJTRLcRPs6ZUspiAkCxZ3c9ssY045opbDHgGXkgksQ7
-	oOj3aXrH70VW1cNGUF78SacLp03aQzNcG9dcKNpFriJwhn5+uhyfdBxYZ5iZGdHXvQKmEl7uYwE
-	XkpedArUttBxTHjfvsFoooTdRva+xfYtXm4IxG8JTUFfdimhd/+NpLK3Po3kxN6aRcum1PAYFTc
-	1FgUlVtxn1vCJdabJVqg2j/eyhZfaO/y5tALadd3pi4whDs8rzIgVRWZAOmEzl0KzhBl6zWLIiH
-	i/P8m7Cg07aYUBwQnklZY9NrCAiTPuXEI+4MEg7uLJqCA4H9l6bb8ZIkyJZOoQ3WZEfSUd3ajyd
-	TVt4ptKkr4bvqCOh1vCffUuOOhVcWNKowmMFZzi0oh/v/n7F3I7GSRRVI0K2LCUYKSgRQLCIvRU
-	r3eu6ArNRJndQCjCcdo/kCuYHd8/0JYX4HAvVwazKlbrb56AAZCdPymnHEYnLwzVMlhNBpHOjjo
-	a1udG3O8D
-X-Received: by 2002:a05:6a20:c899:b0:41e:d33a:1c15 with SMTP id adf61e73a8af0-41f32c8e2femr830597637.65.1796947378024;
-        Thu, 10 Dec 2026 16:02:58 -0800 (PST)
-Received: from smtpclient.apple (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca9578sm266119a12.23.2026.12.10.16.02.57
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:02:57 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+        d=1e100.net; s=20260707; t=1796951523; x=1797556323;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g3DvDDloruzQyosAY158KvW/AQoo2ZsolvWYcm0b+WA=;
+        b=eoZNUXQ9iljZv0GUahYezuQqyfl+QpMo4viA32tEo73V1d5MceaaN7Vy1tPLruwIJ5
+         oc9tpP1uRa1BRWeMU65gpUzEaCPw7ee/ohH3c76ssL6lF+y0R7Z8wMKQo13+d3eEf39I
+         X2JWQ9r35QDyCzhPjcyBWotfFV+oeeb2QbK2nYyZMJ/gd1G0e5pJkSB5wvaNOaF8/wek
+         EQL9v/0fXwKOEYYr3cuK/f+FiZ1VymbRwdqZfBKQfI6WMxIjeU/2bcJby/bsmYOgdyvq
+         1EV/6Qq4YBdAEdrTOfJWncWJzFuWPRAsFXOIKkJgUXhWkPi3F+7Ss+cfQm/nxKaipYgv
+         zksw==
+X-Forwarded-Encrypted: i=1; AL+hErGjeNVEKKwBeiEO9NtfUMr7LHOnHLKYMXlrRfl15u4TGdEzo2Wq44IyMGvFqZTCjLKi4WXlYbyAW7b1@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4zXCohbnCbN5JiGEM5fP6rhzxakWOKKD3MyZwa661J93n4Y21
+	Kh08SPgjIpAEj5NtK+5BO+l4AsxGUJHZoUvTnljXI/MaP+4fhU0wu7tc
+X-Gm-Gg: AZFdTZckU7widr/8BrByhXq0gnVSXBVk3+xbqjywpJHgwxSIQNw6hhLvHXdMdOncBBt
+	4THFeFFby+piutGkwkE1Z4v4//vaPfwO2JrgUiNKQJRncg8+RMnJhWlFFDsj3LELmdbskrbDUJb
+	NDw27fOB9h/29yNmkalaURJM02I4HEwr7yvvoney2uL7Rl95fQ+zltvRPpmoW1rs69UQo8tn+RV
+	65nRJw1a1fiSLtMVjzkOvL9Li8tfqQiIgXWVVOS/NtdAsiUMuoHrkVVtbojdRQrwQ8Pdy9K3Ygm
+	JUz/I1XCGjugurl+n+nBzKmtBqMHuApRoX/4ZE5bjK+ljj4bl/oudbRF6wTUi6lpGAEMu0OOrlF
+	x9s1iSfH5krN6c7oSWKgjNno1XeYJ+5NRhCWR3RQdFUFtXmKFMHSm3PSppZ0h+tEjSjHJDHTIcD
+	mIWwx9dWnJXcwhKKlE/fHUqqYiqMw1eRUD5hrYSdTzt/MuoeaXfRZJ08JFXdsBr9eHo2mr3oHiM
+	Xp9hF/5nlmKzR0JcJbDUV6cgFGPnYdBoIwJFPiIyjvuaLqqjjSMj6W2qGAjK0nAh6z/R/5Dbakt
+	f3fXxmPWA4Q3Es+XnhFKssayefRS2PbrDfLUYW8SZEk0eWA=
+X-Received: by 2002:a5d:5958:0:b0:4e0:876e:fa18 with SMTP id ffacd0b85a97d-4e33f314ba3mr979343f8f.19.1796951523347;
+        Thu, 10 Dec 2026 17:12:03 -0800 (PST)
+Received: from Cluster2.powerhub ([2a0a:ef40:979:8501:225:90ff:fefc:9ffe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cabasm2017623f8f.37.2026.12.10.17.12.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 17:12:02 -0800 (PST)
+From: Artem Blagodarenko <artem.blagodarenko@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Cc: Artem Blagodarenko <artem.blagodarenko@gmail.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Jan Kara <jack@suse.cz>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH] ext4: reserve EXT4_BG_IOPS block group flag
+Date: Fri, 11 Dec 2026 01:10:40 +0000
+Message-ID: <20261211011048.223247-1-artem.blagodarenko@gmail.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -90,116 +96,52 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
-Subject: Re: RESEND: Implementation plan for a dedicated block cache for ext4
-From: Andreas Dilger <adilger@dilger.ca>
-In-Reply-To: <axq8kK3EtMiOcS8o@mit.edu>
-Date: Thu, 10 Dec 2026 18:02:50 -0600
-Cc: linux-ext4@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E9DF069C-1729-4943-B709-0F3C1A7430A7@dilger.ca>
-References: <axq8kK3EtMiOcS8o@mit.edu>
-To: Theodore Tso <tytso@mit.edu>
-X-Mailer: Apple Mail (2.3864.700.51.1.3)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Dec 10, 2026, at 08:56, Theodore Tso <tytso@mit.edu> wrote:
->=20
-> Hi all,
->=20
-> I sent this out right before Thanksgiving in the US.  I suspect that
-> between the upcoming and the flood of AI slop security vulnerability
-> and syzbot fixes, this got lost in the noise.
->=20
-> I would really appreciate on the question of whether supporting legacy
-> tune2fs which write directly to the superblock is worth adding to the
-> plan in section 7.
+Lustre ldiskfs supports hybrid devices, where part of the block device
+is fast storage (flash) and the rest is HDD. Lustre e2fsprogs marks the
+block groups in the fast region with bg_flags 0x0010 (mke2fs -E iops=),
+and the ldiskfs block allocator places metadata (directory, xattr and
+extent index blocks) in these groups. Filesystems with this flag have
+been in use since 2023.
 
-Hi Ted,
-I saw the original document posting and read it, but don't have a ton of
-feedback on the implementation details.  My preference would be to keep
-the journal data mode, because I think it will be useful for =
-implementing
-small file journaling on SMR devices (which I'm planning to investigate
-in the new year) and with hybrid NVMe/IOPS filesystems that we are using
-in earnest now.*  However, I also recognize that I'm not working on that
-code. so my opinion doesn't carry much weight in the matter.
+Reserve the value as EXT4_BG_IOPS, so that it is not used for another
+purpose, and add it to the block group flags documentation. ext4 does
+not set or check this flag, so there is no change in behaviour.
 
-In terms of tune2fs, we generally recommend users upgrade to the latest
-version of e2fsprogs when they are recovering from any serious =
-corruption
-(after a read-only e2fsck) since it is generally true that newer =
-versions
-will handle more corner cases better than older versions (and rarely =
-have
-regressions, thanks to the solid test suite).  So removing the "legacy"
-interface should be done with care.  That said, we also follow the =
-distro
-kernels, so it is unlikely that users would be running anything older =
-than
-el8.10 (4.18.0+many patches) so that would give an outside 7-8 year =
-window
-for the new superblock APIs to come into effect.
+Link: https://review.whamcloud.com/69716
+Signed-off-by: Artem Blagodarenko <artem.blagodarenko@gmail.com>
+---
+ Documentation/filesystems/ext4/group_descr.rst | 3 +++
+ fs/ext4/ext4.h                                 | 1 +
+ 2 files changed, 4 insertions(+)
 
-Definitely it makes sense to try the new APIs first, and only fall back =
-to
-the old ones if needed, and newer kernels can block the direct access =
-sooner
-than the tools can, on the assumption that anyone running brand new =
-kernels
-will also be running newer userspace, but I don't think the reverse is =
-true.
+diff --git a/Documentation/filesystems/ext4/group_descr.rst b/Documentation/filesystems/ext4/group_descr.rst
+index 9a0c2d92c2ef..87ab5a7e2a5e 100644
+--- a/Documentation/filesystems/ext4/group_descr.rst
++++ b/Documentation/filesystems/ext4/group_descr.rst
+@@ -170,3 +170,6 @@ Block group flags can be any combination of the following:
+      - block bitmap is not initialized (EXT4_BG_BLOCK_UNINIT).
+    * - 0x4
+      - inode table is zeroed (EXT4_BG_INODE_ZEROED).
++   * - 0x10
++     - block group is on fast (IOPS) storage, for example flash in a hybrid
++       device (EXT4_BG_IOPS). Reserved, ext4 does not use it.
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a1..bd0e8fa2129d 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -447,6 +447,7 @@ struct flex_groups {
+ #define EXT4_BG_INODE_UNINIT	0x0001 /* Inode table/bitmap not in use */
+ #define EXT4_BG_BLOCK_UNINIT	0x0002 /* Block bitmap not in use */
+ #define EXT4_BG_INODE_ZEROED	0x0004 /* On-disk itable initialized to zero */
++#define EXT4_BG_IOPS		0x0010 /* Group is on fast (IOPS) storage */
+ 
+ /*
+  * Macro-instructions used to manage group descriptors
 
-Cheers, Andreas
-
-[*] I'll send updated patches to the list for the IOPS groups if anyone =
-has
-an interest, we are into the 1.5-2PB hybrid HDD single ldiskfs =
-filesystem=20
-range, and it is also proving useful for large QLC flash filesystems as =
-well.
-Patches for new-ish kernels at https://review.whamcloud.com/69716
-
-
-> From: "Theodore Tso" <tytso@mit.edu>
-> Subject: Implementation plan for a dedicated block cache for ext4
-> Date: November 20, 2026 at 09:21:11 MDT
-> To: Ext4 Developers List <linux-ext4@vger.kernel.org>
->=20
->=20
-> As I had discussed on the ext4 conference call, I've been toying with
-> the idea of creating a dedicated block cache for ext4.  With the help
-> of AI --- I won't say AI Overlords; I'm conficed the AI Intern, or
-> perhaps AI PFY is more appropriate :-) --- I've come up with a
-> high-level design and implementation doc:
->=20
->   =
-https://github.com/tytso/ext4-artifacts/blob/main/jbuf/implementation-plan=
-.md
->=20
-> I'd appreciate comments.  I'd suggest reading sections 1 (Goals), 3
-> (Architectural Decisions and Hazards), and 7 (Block-Device Superblock
-> Coherency) first.
->=20
-> Nothing here is locked down.  One of the things that I am still unsure
-> about is how nasty including support for data=3Djournal mode is going =
-to
-> be, and whether we will want to drop support before proceeding.
->=20
-> I expect we'll be doing several rounds of design reviews before I ask
-> the AI to create the patch series.  For people who prefer to look at
-> code first, feel free to wait until later.  But I do think this is one
-> place where debating things at the detail level of the implementation
-> plan is more efficient than having reading throguh 37 iterations of a
-> 20 patch series.  :-)
->=20
-> - Ted
->=20
->=20
-
-
-Cheers, Andreas
-
-
-
-
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+2.52.0
 
