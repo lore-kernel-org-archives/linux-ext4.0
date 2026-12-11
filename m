@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969473;
-	b=cuBK8HsC2jOWisGFnpuNY/TFrjrGldAc5ygGCH2Jih00FY/rb8n23WpqhRAnWQc0D/Au
-	 AcGxVwVPbLGibLAx0FsTMbnV0uCAu94o3FDYjWzxJfIPzBWiJ+nSA/fehkCEJhpJM2fD+
-	 R2cTpkwjI6HFOAjygyH0rpLGoy2lQL7fIFoK/A4zb9WKNzHyVpgWD3BqMHfKFEmqSsKfT
-	 Nsdv3FQC0EdQ2S867iL99e9ra+nkGjAKmc6XIOAvNnZ/2rwfOiNVSSGteeLlgqwq2JdXZ
-	 fHvDrZ/dwJjl30qNYIf7kbOeLZSHRyJQLzrQFowlhQ93xHPqpybMyo2jLKFYZP3xZiQ==
+	t=1796969627;
+	b=DIlDesy4jh7/3V5nzQ6J4yj3eg6ylmtI7k0WsYs+Gcs1RCC8AH1HRUJi9+YJrm1VYrau
+	 lJYf2eXvFNlMa9xKiIkEUew9fVsA23w7yqYQt+wloiucdIB6ELMIVuwJdlNxyCRkjyEH7
+	 BO1mNAiJa5PBJyM1erIH8nPUvejwzJrHLuciYWvqGS8G6xfI8dV2tfSIp9mZxxmrwy/2g
+	 MSSfyIbQ1ZSuY8Z6zk9hkINTMRLzrUjSRZfJ+WWwmAwnT3M2hpEuDlwMzEEN6/qmmbjXk
+	 WJbQANZqgt1h6oY0t6q5CJDF8u6ZS1IHYRQNI3ea5t8aMIz4CNUNDApe0mQhk/Q4Nag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969473;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-SRS-Rewrite;
-	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=;
-	b=BoX6sEQEt7A29LBD0RDbTTGmYK9hiP1sKSGE0nk+AFad45LZNKzqngSV7dI2lSFCcN7e
-	 caSLknImmQXpfd9P0TKAeGyE8kW4WBGs++BaUe6BgP33YJR2nWrj21ydbUFYs3Eae/G5n
-	 cOwfdoohnWwYAyFJ1tt0udlpW7CHjp1j0SsNkKnumVRika51dQCVSGmxQjeMnCAkAr546
-	 gTZKDZtXKU/sGXFVEYUgd+Ry1l51pPM1y/26UF5FrJUcgK/cDUbpCIei0DNnn2AkfVf0q
-	 abAtvUf3HGvD9RXmdAD9kyYX/5K2NlMPSLTPZAkDLkQ9lFHDKVKK7WKh8jPVvRExsrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969627;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=OdS56LkwX8UHkyaj3sTSZkELiFodyIZ9lM1yIEQrx9O84xpRMUicaZxpg13YzDfc6YB5
+	 H2GwU+AXdd49vck7bf8VqKI+oBnTVWoNSv5FgxuIeP5Dq9wHlISHKGcVNZANU2+DM3B3Y
+	 CWPL4F0BYFxMxHwoZqNnU1b5TN5ru8bBBe0bSKJ/QqaMsCBC3miWTJHRqndDRdHEpAcfr
+	 0n2UWrq4rGStP01OvRVwIq+qGhWOFjsb9LmLFFQ+ZPcvqLgH9a+HviaijHkpbHqHgB1Kw
+	 iZhRWxvCZqQwMoh0zcrVoV7gRO+d0JN9y2CZUggQur7gJRhKG7pg2N2VnDUF9RO20tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qgF5unnD;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FC5606A68E;
-	Fri, 11 Dec 2026 06:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9FC5606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F3B606A6A3;
+	Fri, 11 Dec 2026 06:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F3B606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fD+0VKxQ
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qgF5unnD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:To:From:Date:Sender:Reply-To:Cc:
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=DGKjageS2Ltztd5zhOwFFUPKHpM4hXRnyfRR44MrpzE=; b=fD+0VKxQjNJSBWz3lyYRAsWe4Q
-	bQRA/mHc4JtJJ2Z7FMxD9H7ZKMSRwEtVuhQEVaiUX4i8hoZtvpPLqD8/vixdT3r94eXANgT3+k2we
-	0MFjqvQvjK2xZ/4KMHb4nzghb7bdFAeYifc63U8jU11W9XU/7WSDPzdj+GyOX+3tKl28Sy159aVyh
-	mGMn/rV9MsLFwu3GfeSrgt5Ia2PG5cCjq+qT1Gd7RXFMs/IKnXnyLLO+Vsroy6GipjO+Css+tnlkr
-	B9e+/TEgevls6McYCNZQLa5hyI9HuvPJlyou6m4kPemNAMxniGcOapgxtvRM1NG8UIpAsDectAY/g
-	zBGcJqIQ==;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=qgF5unnDb89snlqFkaXnGGJ0UO
+	mHcCRV2LbL62xleFQH6JkqOQ66vMPih5vg1tyKZ3VyILdd5f8jxP+ajCKfRd1NH/e3XDJjCLZoZdh
+	v87W+C4A9Dk31yH+s8l2yoWO3l04bYHTRznrccH7z0kdY7QAQOyg321XaAxf4IikhVsp3sSTJkf1t
+	gJzpLx0BWLmw+yf46GOUNl1zotopj1rfnjIvAhNaws68ss1vogMGRKpcS0Ehl6SrEc//kIf7B/NIj
+	af9UwXyrJ89t7G+Nhs+urZcpiy4LuQLYCwkK5OJ8iuz/LpWU3J7L0+34eYyEdkPMw3DCpj7oIXg+J
+	kDGniJPg==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbtqa-0000000HOS0-10LV;
-	Fri, 11 Dec 2026 06:11:12 +0000
-Date: Thu, 10 Dec 2026 22:11:12 -0800
+	id 1xbtt3-0000000HOny-3Bqw;
+	Fri, 11 Dec 2026 06:13:45 +0000
+Date: Thu, 10 Dec 2026 22:13:45 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: fstests@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Subject: Re: [RFC PATCH 0/4] check: add --loop* family options for repeating
- tests
-Message-ID: <axuUAJCU3w3puMox@infradead.org>
-References: <20261110170920.3302511-1-zlang@kernel.org>
- <axb8X6xo7IPmBN2y@zlang-mailbox>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: zlang@kernel.org, fstests@vger.kernel.org, linux-ext4@vger.kernel.org
+Subject: Re: [PATCH v2] generic: punch a hole past EOF over preallocated
+ blocks
+Message-ID: <axuUmRX4wMVbJOAK@infradead.org>
+References: <20261203115229.50163-1-dingf3ng@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -66,13 +65,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axb8X6xo7IPmBN2y@zlang-mailbox>
+In-Reply-To: <20261203115229.50163-1-dingf3ng@gmail.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 08, 2026 at 02:48:26AM +0800, Zorro Lang wrote:
-> Friendly ping here! Any thoughts or review comments?
-
-Looks fine to me:
+Looks good:
 
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 
