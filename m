@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990395;
-	b=PChbpuuBFIBvXjfQeEm6aWkPGjaM2jbcZOXeWo1QOe2RF5YifPDp0AbWDJied34BplUs
-	 B3XXBqJLTH9f7cPPjFsDrxePaazsU0KrW7K2PL0ujKMAU3bcdBqBwCIAzsIdzDpZUrjwK
-	 MPk9+fnPaFAEbzugz7pl+GDIVg3GuyQhZQwWLDNiKFy/wHiSer4Y/Y8drjAas/NbjnGnI
-	 S9Bd4r3AMUyz4+8oeL3LrBe+Amo4sb+VfIdNKi048qurswgVCMNIyWv38s8UFZmE8TAWf
-	 mF0bsPZGc/7uGFusFz5My2BMglZm4lAmSud/43EkunrgmImGyAQ1RuKAitjJSBNcZ7A==
+	t=1796992952;
+	b=klCkv8QBWO5fiVgfksT2UGkCbkZ52Vi3zEnE8DpILmkYQRrq0kxtJgZixNZvaWD6cBfu
+	 B5z/ipyVs6d5eAtAl7FhflQiFz74QVaiP+GRI4uVF4OvVeTjrn+ze1iRMZp/Vx8RPORQ7
+	 awxjcEaIS0bN83GddR2B1VOc1pVV6IwkouoeOy21wbqRMqhBn6ee4vz3PhfdvhBBum196
+	 6oOCXNK3FZ1Mn4oVgpLFEmujZUHIs6GVOcooZfLlydGHoXm5zQOf7lpPFKYV9Y9sLKw6c
+	 z9E4NMY0IF2PGNQ3uWBM1O7EIihMKKUHzardSlcAD0mW8YfbvwIkX2ZgT5ke8nBo5LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992952;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=JxgCxq52XgaHpgIOODZxqJJoj+SuBG7eQIIG15nabGY=;
-	b=08c61oOkWDCmsnhms9EUvxC7O0wD9TZ63cXIN0dT2eWDYkcS8VNpfAVGeUcweNi2NBJv
-	 ZeHDywSZIctc9KSXSuBDUs8Mwe/sp268lUrMnHIrLR0xZi5E48/4EOZaipIEpw3UlUey1
-	 aqqwAvmDwb/AgwGFaCVmMK5WUFy1F7QAaoAGxGwcAW4jlMh9x7BIK01cEUEcTenJH3Mtk
-	 4Y2S6a8jZ4fisRKhXq2syAKhVmCD+zUO5eYF8sHDUK14nO3z0XhlaF1PqH+0awwiFQ7+4
-	 MddNOF2p79PWQqmho7ob7IfqUIErlIBjEwl3sSj8jsL+BlmCJyF35nPIkxSpnmJspmw==
+	 Content-Disposition:In-Reply-To;
+	bh=V0lo0z3SZvmXe74xA89U3qmaglI5+Mvir4bTFOykaCY=;
+	b=IfJoiBJG1XAzOL5SB4U5z2sFcB1vs384blqwO4ryrCnx0zZYvVPLQ5E+aV1rjSuvgku2
+	 JzHhDpgnUQ+WYP9qrO3xi0GWF4mnlKPN26yZsG+K3F9R6ovqhyATpSCaP05B0BIbtu9ED
+	 5unT0tuPt9a2A6xf/pRDP5W8ct4lt2cbaq+EYPh3FxLYn6WhYuFkTn8wJ4289Jh79KtJi
+	 jdRA2JKK8j61BycVyPytsVeKRCL1kPAM671oCfjJagFngeMFc1bqO4n5hHvjLtvU/hHHY
+	 OEX3S05YEjy51Z7wEUMi1KUSB22OgPsy/TLbV0iwpHqdyHR1l4K+gW2nlshJoW0qO6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0pvc3bK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E83stdp4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FCF606A31A;
-	Fri, 11 Dec 2026 11:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5997606A31A;
+	Fri, 11 Dec 2026 12:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0pvc3bK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EF8E1F0092B;
-	Fri, 11 Dec 2026 11:59:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E83stdp4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067771F00A06;
+	Fri, 11 Dec 2026 12:42:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990394;
-	bh=JxgCxq52XgaHpgIOODZxqJJoj+SuBG7eQIIG15nabGY=;
+	s=k20260515; t=1796992952;
+	bh=V0lo0z3SZvmXe74xA89U3qmaglI5+Mvir4bTFOykaCY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j0pvc3bKXj6icRL+DJcpUQRXXdTugnqNPrP8W2cp80cKE3/WkqVzkfNJUgqfSGVyk
-	 0Fy1YYZeSJcE3NaOHm6DMFjlQ8Ht8kpIVA+G/M1wJ38NVqKoqJNYpYOcbbnjsvvP0/
-	 OB4+Gy7DX/LkpTCWWyyTljmeI1el4YJ0/kuWot8vbSDcptZK015cE1576jOFgMok43
-	 YvZ0ujnW/rj32yapxQVLsgxpPBP9mIqh412yTvODkY32tgKNMnBLP4itObCRpGJ5Y/
-	 BVqf8oZSAItRmkvG8EBcFxR6tHw8WJsaT06zcLdqBsEk1uzhz/HVpSEBEyxdKWkHDI
-	 pdnjX6sY+f+cQ==
-Date: Fri, 11 Dec 2026 19:59:42 +0800
+	b=E83stdp4sF86uWlCqDmVoCZKy4XmHMVv5muE5A1XC0VN2o9ySUxkk3JEuK6axZrmx
+	 uq+3rv4YWCZBKKmDsl+bAFJSRZXrMcW1+CLhd9CoPQfdby9Fjsf4NLwDyw5Uqj7Zib
+	 yMee3Y5fxnzMniuTI5vmzd+4Kk/CEQYncAVdHAZ96jcu17BsVpMgeEBLgqkHtXPl5R
+	 94oedjQbnsYd7lKIEhfigQP+SmJCnedHCiCJgpLDkb9LA2dCVLA1nVdcLjhdVd4kAv
+	 wadmcF0Nkrwpk1VPny33mrPxxUZAMMMyhiJeUrO8HbjkevMu4UG222UQTe/6+joVnJ
+	 foiXuHcU4Srsw==
+Date: Fri, 11 Dec 2026 20:42:20 +0800
 From: Zorro Lang <zlang@kernel.org>
-To: Murphy Zhou <jencce2002@qq.com>
-Cc: fstests@vger.kernel.org, Andrey Albershteyn <aalbersh@redhat.com>, 
-	cem@kernel.org, Dave Chinner <david@fromorbit.com>, linux-xfs@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH 6/6] doc: document the test hooks
-Message-ID: <axvjgZaYuPONkYiD@zlang-mailbox>
-Mail-Followup-To: Murphy Zhou <jencce2002@qq.com>, fstests@vger.kernel.org, 
-	Andrey Albershteyn <aalbersh@redhat.com>, cem@kernel.org, Dave Chinner <david@fromorbit.com>, 
-	linux-xfs@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org
-References: <20261125212823.3389430-1-zlang@kernel.org>
- <20261125212823.3389430-7-zlang@kernel.org>
- <tencent_5EF87CA884AF2BB725DACAE63652B70EDE09@qq.com>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: fstests@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>, 
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH 0/4] check: add --loop* family options for repeating
+ tests
+Message-ID: <axvtJ3SKxtFw24xo@zlang-mailbox>
+Mail-Followup-To: Christoph Hellwig <hch@infradead.org>, 
+	fstests@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org
+References: <20261110170920.3302511-1-zlang@kernel.org>
+ <axb8X6xo7IPmBN2y@zlang-mailbox>
+ <axuUAJCU3w3puMox@infradead.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,205 +62,26 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <tencent_5EF87CA884AF2BB725DACAE63652B70EDE09@qq.com>
+In-Reply-To: <axuUAJCU3w3puMox@infradead.org>
 
-On Fri, Dec 11, 2026 at 10:40:19AM +0800, Murphy Zhou wrote:
+On Thu, Dec 10, 2026 at 10:11:12PM -0800, Christoph Hellwig wrote:
+> On Tue, Dec 08, 2026 at 02:48:26AM +0800, Zorro Lang wrote:
+> > Friendly ping here! Any thoughts or review comments?
 > 
+> Looks fine to me:
 > 
-> > On Nov 26, 2026, at 05:28, Zorro Lang <zlang@kernel.org> wrote:
-> > 
-> > Add README.hooks describing the hook events, modes, the context hooks
-> > receive and the limitations, with examples for both modes.
-> > 
-> > Signed-off-by: Zorro Lang <zlang@kernel.org>
-> > ---
-> > README.hooks | 156 +++++++++++++++++++++++++++++++++++++++++++++++++++
-> > 1 file changed, 156 insertions(+)
-> > create mode 100644 README.hooks
-> > 
-> > diff --git a/README.hooks b/README.hooks
-> > new file mode 100644
-> > index 00000000..66cd4ddd
-> > --- /dev/null
-> > +++ b/README.hooks
-> > @@ -0,0 +1,156 @@
-> > +Hooks
-> > +=====
-> > +
-> > +Test hooks let you customize a test run without modifying fstests.  Each
-> > +hook is a script or executable that 'check' runs at specific points during
-> > +a test.  Register hooks with the --hook-pre-test, --hook-post-test, and
-> > +--hook-post-result options:
-> > +
-> > +        --hook-pre-test path=/path/to/script[,mode=in|out][,match=<glob>]...
-> > +
-> > +Each option can be repeated; hooks run in the order given.  Without a
-> > +match pattern, a hook runs for every test; otherwise, it runs only when
-> > +the test name (e.g. generic/482) matches at least one of the glob patterns.
-> > +Match patterns cannot contain whitespace or commas.
-> > +
-> > +Note: Relative paths are resolved from the fstests root directory ($here).
-> > +      Tilde (~) expansion is not supported; use $HOME or an absolute path.
-> > +
-> > +
-> > +Events
-> > +------
-> > +
-> > +pre-test
-> > +        Runs right before each test starts (once per iteration when using
-> > +        -i or -L).
-> > +
-> > +post-test
-> > +        Runs right after each test finishes, before golden output
-> > +        comparison, passing the test's exit code.
-> > +
-> > +post-result
-> > +        Runs once each test's final result (pass/fail/notrun/expunge) is
-> > +        determined, passing the result and runtime.  It runs even when no
-> > +        report format (-R) is requested.
-> > +
-> > +
-> > +Modes
-> > +-----
-> > +
-> > +mode=in (default)
-> > +        The script is sourced in a subshell and has full access to the
-> > +        test environment (devices, mount points, options, and fstests
-> > +        helpers).  It should define hook_execute(); scripts without it
-> > +        are silently skipped.
-> > +
-> > +mode=out
-> > +        The hook runs as a standalone executable (written in any
-> > +        language).  It has no access to the test shell environment or
-> > +        fstests helpers; instead, 'check' passes the hook context via
-> > +        arguments and environment variables.  Requires env(1), and the
-> > +        hook file must be executable.
-> > +
-> > +
-> > +Hook context
-> > +------------
-> > +
-> > +Both modes run hooks with the same basic context:
-> > +
-> > +        $1              test name (e.g. generic/482)
-> > +        $2              status: test exit code (post-test), final result
-> > +                        such as pass/fail/notrun/expunge (post-result),
-> > +                        or invalid (pre-test)
-> > +        HOOK_EVENT      the event name (pre-test, post-test, post-result)
-> > +        runtime         test runtime in seconds (post-result only; invalid
-> > +                        for pre-test and post-test)
-> > +        cwd             $here (the fstests root directory)
-> > +        stdin           /dev/null
-> > +        stdout/stderr   appended to $seqres.hooks
-> > +
-> > +In addition, mode=out hooks receive the following 'check' variables in
-> > +their environment (mode=in hooks already inherit them).  Unconfigured
-> > +variables may be empty:
-> > +
-> > +        FSTYP section iters
-> > +        TEST_DEV TEST_DIR SCRATCH_DEV SCRATCH_MNT
-> > +        MKFS_OPTIONS MOUNT_OPTIONS
-> > +        RESULT_BASE REPORT_DIR seqres seqnum
-> > +
-> > +Hook failures are logged to $seqres.hooks and never affect the test result.
-> > +
-> > +
-> > +Examples
-> > +--------
-> > +
-> > +Trace a single test across multiple iterations with trace-cmd (mode=in):
-> > +
-> > +        $ mkdir -p $HOME/wrapper
-> > +        $ cat > $HOME/wrapper/trace-start <<'EOF'
-> > +        hook_execute()
-> > +        {
-> > +                trace-cmd start -b 8192 -e xfs\* -e xlog\*
-> > +        }
-> > +        EOF
-> > +
-> > +        $ cd /path/to/xfstests/
-> > +        $ mkdir -p hooks
-> > +        $ cat > hooks/trace-stop <<'EOF'
-> > +        hook_execute()
-> > +        {
-> > +                trace-cmd extract -o $seqres.trace.dat
-> > +                trace-cmd reset
-> > +                trace-cmd report -i $seqres.trace.dat > $seqres.trace
-> > +        }
-> > +        EOF
-> > +
-> > +        $ ./check --hook-pre-test path=$HOME/wrapper/trace-start,match=generic/482 \
-> > +                  --hook-post-test path=hooks/trace-stop,match=generic/482 \
-> > +                  -i 100 generic/482
-> > +
-> > +Report each test result to an external framework (mode=out):
-> > +
-> > +        $ mkdir -p /opt/fstests-hooks
-> > +        $ cat > /opt/fstests-hooks/report.sh <<'EOF'
-> > +        #!/bin/bash
-> > +        case "$2" in
-> > +        pass)    outcome=pass ;;
-> > +        fail)    outcome=fail ;;
-> > +        notrun)  outcome=skip ;;
-> > +        *)       outcome=error ;;
-> > +        esac
-> > +        my-reporter --name "/$section/$1" --result "$outcome" --runtime "$runtime"
-> > +        EOF
-> > +        $ chmod +x /opt/fstests-hooks/report.sh
-> > +        $ ./check --hook-post-result path=/opt/fstests-hooks/report.sh,mode=out \
-> > +                  -g quick
-> > +
-> > +Keep a hook inside the fstests tree and use a relative path (resolved
-> > +from the fstests root directory):
-> > +
-> > +        $ cd /path/to/xfstests/
-> > +        $ mkdir -p hooks
-> > +        $ cat > myhooks/pre-greet.sh <<'EOF'
-> > +        hook_execute()
-> > +        {
-> > +                echo "running $1"
-> > +        }
-> > +        EOF
-> > +        $ chmod +x hooks/pre-greet.sh
-> > +        $ ./check --hook-pre-test path=hooks/pre-greet.sh generic/001
-> > +
-> > +Run a pair of out-of-process hooks on every xfs test with a glob match,
-> > +repeating the same option (hooks run in the order given):
-> > +
-> > +        $ cd /path/to/xfstests/
-> > +        $ cat > hooks1/notify.sh <<'EOF'
-> > +        #!/bin/bash
-> > +        echo "$1 finished with status $2" | logger -t fstests
-> > +        EOF
-> > +        $ cat > hooks2/save-log.sh <<'EOF'
-> > +        #!/bin/bash
-> > +        cp "$seqres.full" /var/log/fstests/"$seqnum”.full
-> Since mode=out, can this script access $seqres etc?
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
 
-Sure, please refer to [PATCH 2/6], where I exported several necessary
-variables for 'mode=out' hooks (which can be further extended if needed).
-
-One more thing, I don't think mapping each hook point to a dedicated option
-(e.g., --hook-post-result) scales well. I've recently run into some
-requirements that will likely need more hook extensions in the future, so
-I'm planning to consolidate them into a single option (--hook) that takes
-the hook point name as an argument. That should make it much easier to extend.
+Thanks for the review! While I'd love to hear if Ted (who originally requested
+this) has any further feedback, but this patchset has been out as an RFC for
+quite a while now. Since there haven't been any other comments and I now have
+your Reviewed-by, I'll rebase the series onto the latest for-next and resend it
+(dropping the RFC tag and adding your RVB) to get it ready for merging.
 
 Thanks,
 Zorro
 
 > 
-> Thanks for the examples!
-> > +        EOF
-> > +        $ chmod +x hooks1/notify.sh hooks2/save-log.sh
-> > +        $ ./check --hook-post-test path=hooks1/notify.sh,mode=out,match=xfs/0* \
-> > +                  --hook-post-test path=hooks2/save-log.sh,mode=out \
-> > +                  -g auto
-> > -- 
-> > 2.56.0
-> > 
-> > 
 > 
