@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000954;
-	b=k4SHIbF5RZQ8NURoFPyYBbfYkM3ouslSN5mSlgri0bx/dnx8FhqAa5CtYB77tc+O0uW+
-	 ot+qbpB32tp5OxcPdGFkEACcMA6xLjMLFT/GK+nvlJfqppzHwxCItVBpsUk2+0qL/7FoO
-	 HX2QNy3nxrf1PVTcClL8mFRKrvG+3uIt+bv6WbL9+ixU51QJ0koVVAJ9umo7D2oZnx5Er
-	 1UB0HV/fQ5cCcESGa5QbDmaZ5vtmkZZRbJTpVyK2O2hBDAT53nShIUlrvan9oWV9OMdO4
-	 weJ0N0fbZXV6IrykHdLxxSy6OZfV+e5zaEwrQT8IhCCpYx90K7m+UDZOZDkkJrqEeOg==
+	t=1797000995;
+	b=Utu9ydG4pmhgRorofys2lZIxWYpuc9MbC0VfTorSaC52kAu+ZCNU08ZxATDi+rkzbkFo
+	 soeTona1E/pYjMjuocc0MtXKfoN8gUsuP0zKAYkqw3ph5UVX4EP5MMTOoskwcgCt1/nov
+	 T0dpgtOrY60ig6khVe7pri2fVxMdM9rl/RS5/P/2Z0h/shpbj1Co6BoZKj11FmoB1PdAU
+	 ZYflYF/rhIOycGzetPVZvcth++C5ae8Y6XjOtQIKOip/CUQBFFVHR7CFDkXQBgLhbH7cd
+	 Kj26iJR7bohGoqKcW+d1OJz76aCdf/Nb3Gq4G9gWxmRrW6Gy4dqP2Mrn0ywAtRkhQBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000954;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JsRvBhZFJ6geJNwWaP835t6p44a0oNU46dwFk/etS/s=;
-	b=dGkONHZ2EfVtUJAh1xJxh1b6Ph/5GxiRgyMSBKeEy8brv7tjFRMqUwUwOUDJC1EXsoGr
-	 M93a143w3nKK6a6Dy8OJdXr2xe+iywhmvzOSkqLcN5TAxBKy/vFGxbrCyDoPtUZVyBlmM
-	 p8AmtW6ZK+vF8EMK4gTyZIZkxXn0etbghx2pHabdb30KFOXCVshYcbaw7uhXdqrWyUZT3
-	 RNgTgzZvJcgyqsX8zUFY0g2Ow8FrGNtC4zHgXcogPfau5xNhdqJFnF1N7JcyPo6xV6gux
-	 lfIaC/0mt7TgiwONcxRvZpK+EhqhrxEOf/2c7665xZDpW8SCWdSNvbyKop1aYje1MHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000995;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qKWQ3bC77UsxMeMZIdUMSdFJgVv1PVI0eG42NiicNAU=;
+	b=B6imSly/JipJoxfU3+kzl541cKcBd/hXicHIuAzEi7Z24mu/lBrXMT6S8j9Kay90aKIC
+	 xEZht5+NlDdpzC+fK1pd+A6RBXPhbblWgdpS3v82EBvV08hfBcsibl22sOJkm4ZWQb+wt
+	 1m+wIiqO4kdFs0qQI9leWDjY6ezyXyS7pE+LZTIoE9I+2DC6slKLoxbuh214wqR/96jcj
+	 lU0qN5KSaUdYRZ6gKiliGfrQqufztwtQwDjJYjpDlgbQEe3FZxbJkWreJST7EURXd4L+H
+	 pmzuINUrva2pTZ3Sd/htt1uAo760uYv3T5L0t2YwiMfylnrbCsJj9Wc2Nar8o6bCkqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dlns2q9G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/cMwEgg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCBE60A2629;
-	Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B82606A335
+	for <linux-ext4@vger.kernel.org>; Fri, 11 Dec 2026 14:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dlns2q9G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B3C1F01805;
-	Fri, 11 Dec 2026 14:55:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/cMwEgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C6E1F01562;
+	Fri, 11 Dec 2026 14:56:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000954;
-	bh=JsRvBhZFJ6geJNwWaP835t6p44a0oNU46dwFk/etS/s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dlns2q9GDi6Fzh+dTz47IJak1EQduZ2a3yi5WKoHtPBX7CzMx2dhLsOTyS0D6Qtk7
-	 RI0Cr6t+xVPFXSUfNXsoZhxq3CAgEZDppsD9oOY9Z4UVmJMGT4hz53YABAOOvWfwUH
-	 lDcdb2w0LOA0vZWwckWQeAMXvADkgqjM8gNkhHQGZWAWorkbnRpUNgZ/f8TI/hFI+o
-	 qbXR4EJQiQX2oFZAcIA1VrGHIxQkCk4luFWMpWMhr2P38uZijHvY8gckNmcE/KONsJ
-	 oEKY1CXbgAvlniPzasDD5gKbHxnwaL5lJaCZ9HMIHs4Oxi6u8gx6E4gJFWlq3RfQjv
-	 OPIC9uB8pMPVA==
-From: Zorro Lang <zlang@kernel.org>
-To: fstests@vger.kernel.org
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Christoph Hellwig <hch@infradead.org>,
-	linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org
-Subject: [PATCH 3/4] check: add --loop-on-fail long alias for -L
-Date: Fri, 11 Dec 2026 22:55:33 +0800
-Message-ID: <20261211145534.3138580-4-zlang@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261211145534.3138580-1-zlang@kernel.org>
-References: <20261211145534.3138580-1-zlang@kernel.org>
+	s=k20260515; t=1797000995;
+	bh=qKWQ3bC77UsxMeMZIdUMSdFJgVv1PVI0eG42NiicNAU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I/cMwEgglKl24YjqUPRD80DLCDPQIv2LrhKkMapDfvwGP965nmsISNFYHiYs9ofHk
+	 5ewV3ji01IsKh5jmHlzGgTw19ftTkzTPox+IrdHHu4W8zv9QbAa2AtLatmC5T1V4N6
+	 tfjBsWeJRc/DlhYaLITmqSj8asjnVKP6Q4mTBvf7ncbv8bjPP0XAxWzHND7P997Vcq
+	 6AYPCoWBE5k4Mo3HWMgRBHlKR8ZaPmnqhLNf0wfAaOyg7SdQBZDMKnCFPK81yWzr6D
+	 xImA+1WpOYCIaLa7NnPUeIi5ulXMEk61AHsIcghM4YtHq3jAb5qI4EVQMPm81CIltg
+	 5iFWt6g+RCbxw==
+Message-ID: <sashiko-outbox-263748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] ext4: kunit: test a failed ext4_ext_dirty()
+ while splitting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yifei Chu" <yifeichu24@gmail.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261211142010.720179-4-yifeichu24@gmail.com>
+References: <20261211142010.720179-1-yifeichu24@gmail.com>
+ <20261211142010.720179-4-yifeichu24@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,81 +61,55 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 14:56:34 +0000
 
-The -L option reruns a test <n> times after its first failure.  Give
-it the long alias --loop-on-fail so that all the per-test looping
-options can be described consistently as a --loop family.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ext4: test_split_convert() skips error check when exp_err is 0
+--
 
-Signed-off-by: Zorro Lang <zlang@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- check | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+commit 5814954818ce3c3a86d1a8897a24312e67e5c4f4
+Author: Yifei Chu <yifeichu24@gmail.com>
 
-diff --git a/check b/check
-index 360ce39d..0015b24b 100755
---- a/check
-+++ b/check
-@@ -26,7 +26,7 @@ do_report=false
- DUMP_OUTPUT=false
- iterations=1
- istop=false
--# Selected by -L / --loop: "", "always" or "on-fail"
-+# Selected by -L / --loop and its siblings: "", "always" or "on-fail"
- loop_mode=""
- # Total number of runs for the current loop mode
- loop_total=0
-@@ -70,7 +70,7 @@ General options:
-                             iterate the test list <n> times, but stops
-                               iterating further in case of any test failure
-     -l                      line mode diff
--    -L <n>                  loop tests <n> times following a failure, measuring
-+    -L, --loop-on-fail <n>  loop tests <n> times following a failure, measuring
-                               aggregate pass/fail metrics
-     --loop <n>              run each test <n> times, measuring aggregate
-                               pass/fail metrics (test fails if any run fails)
-@@ -391,10 +391,10 @@ process_remain_tests()
- 	done
- }
- 
--# Record the loop mode selected by -L / --loop and normalize its count into
--# the total number of runs (including the first one).  The loop modes are
--# mutually exclusive, while repeating the same mode just overrides its
--# count.
-+# Record the loop mode selected by -L / --loop / --loop-on-fail and
-+# normalize its count into the total number of runs (including the first
-+# one).  The loop modes are mutually exclusive, while repeating the same
-+# mode just overrides its count.
- _set_loop_mode()
- {
- 	local mode="$1"
-@@ -402,7 +402,7 @@ _set_loop_mode()
- 
- 	[[ $count =~ ^[0-9]+$ ]] || usage
- 	if [ -n "$loop_mode" ] && [ "$loop_mode" != "$mode" ]; then
--		echo "check: conflicting loop modes: -L and --loop are mutually exclusive" >&2
-+		echo "check: conflicting loop modes: -L/--loop-on-fail and --loop are mutually exclusive" >&2
- 		usage
- 	fi
- 	loop_mode="$mode"
-@@ -421,6 +421,7 @@ parse_check_args()
- 	local long_opts="fs:,exact-order,large-fs,extra-space:,udiff,help"
- 	long_opts+=",iterate:,iterate-while-successful:"
- 	long_opts+=",loop:"
-+	long_opts+=",loop-on-fail:"
- 
- 	compat_old_option "$@"
- 
-@@ -528,7 +529,7 @@ parse_check_args()
- 			export SCRATCH_DEV_EMPTY_SPACE="$2"
- 			shift
- 			;;
--		-L)
-+		-L|--loop-on-fail)
- 			_set_loop_mode on-fail "$2"
- 			shift
- 			;;
--- 
-2.56.0
+ext4: kunit: test a failed ext4_ext_dirty() while splitting
 
+This commit adds a KUnit test case verifying how ext4_split_convert_extents=
+()
+handles a failed ext4_ext_dirty() call during an extent split, using new
+exp_err and dirty_fail_at fields in struct kunit_ext_test_param.
+
+> diff --git a/fs/ext4/extents-test.c b/fs/ext4/extents-test.c
+> index 6b53a3f39fcd6..4b65e95b78eec 100644
+> --- a/fs/ext4/extents-test.c
+> +++ b/fs/ext4/extents-test.c
+
+[ ... ]
+
+> @@ -414,6 +434,12 @@ static void test_split_convert(struct kunit *test)
+>  	case TEST_SPLIT_CONVERT:
+>  		path =3D ext4_split_convert_extents_test(NULL, inode, &map,
+>  					path, param->split_flags, NULL);
+> +		if (param->exp_err) {
+> +			KUNIT_EXPECT_TRUE_MSG(test, IS_ERR(path),
+> +					      "split should have failed");
+> +			if (IS_ERR(path))
+> +				KUNIT_EXPECT_EQ(test, param->exp_err, PTR_ERR(path));
+> +		}
+>  		break;
+>  	case TEST_CREATE_BLOCKS:
+>  		ext4_map_create_blocks_helper(test, inode, &map, param->split_flags);
+
+[Severity: Low]
+Should test_split_convert() also check path when param->exp_err is 0?
+
+exp_err is documented as "0: expect success", yet the return value is
+ignored when it is 0 and immediately overwritten by ext4_find_extent().
+If ext4_split_convert_extents() fails after updating the in-memory extent
+(such as on a late ext4_ext_dirty() error), the test would silently pass.
+
+Checking KUNIT_EXPECT_EQ(test, param->exp_err, PTR_ERR_OR_ZERO(path))
+unconditionally would cover both the error and success cases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211142010.7201=
+79-1-yifeichu24@gmail.com?part=3D3
