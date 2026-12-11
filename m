@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998932;
-	b=qhuZ2kIhF4V2Sld5rBmGm/0s+hQAoPaXMMEbXnz/DKSTxNss8oR9wQDLsRUJe6GR8fNw
-	 xis99p0Y2UBKkj9L5zqwNcXfBV8nJc5uY3rVa1I9CYfkP17QsmhM68hb+Ip90UXNnjlnm
-	 DTGwUzqmgDRzh8JhziiOGyu80o1LCVGL17MCjAKaTFFttQRNf+cU2eHjTlwhS1miDwZPe
-	 97athJ63Vmlj4Zu3Dw1UrbyE9D8m29S56KpmBawsrizzJcyFy4wWyEvxKYWJMFMQBmaF1
-	 ZGJbGm4lzZ2FiDbFHoH4mHih3PRw4254yFXpc5kELhfQH77UJ0SQVlH8exMTLkoNNdQ==
+	t=1796999154;
+	b=igzI+GpYR3PaKMq1okGUhfqJkPUiPXenMtBnKDvnmsUhUJyYX4HX8otmnyWZBAq+d7AE
+	 KXZa+zaGe6kyRkztqkLMX+G0uUQqSqVKpIBr15RhYawjYb2BuM9vP0dfYJHVnEozOyXLj
+	 lFywfgcsBVQPx5gC9CGpxXzxPS0HaJzgVT39dFxsBNdQRKeQrdW144N63z74tPAayatSy
+	 iUXl4kyGRXPiXGEsXoegEWliv/bzbvjsGFr5dU7Ar/5x/4NV3GaXGHLnARZ98fqGLiiMF
+	 3IQl2t+Uk0XhAhlf+BeKNyq5pOy6VLRHBXncWINn7vpm36oy2JpJAfXyJcxJdDzdTYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999154;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=zsZzf8th4KzjDfpvi96W8Omw1TPKANtxvD729/uME/DQ0SSMkgw4ucQYqP6vH2+WY+VR
-	 bPnxUfKOPn0DzcpCL8jluTQeOK57K0FASJm5cKxWRNKnLPI50qsVJj7DDnUHxIFu0tVVB
-	 oLQFVqL34hax0Y8WuWfqFeL4mwBVdlLTkfHq1zCqouQUo0j0bZTK5vGmNJ0DyzUzVM7pI
-	 pglJ44PlSd6C1IfOxk/pQ5jWC9QYKaIqfvzOfAsXwqTJ1hFFyTUKBHu6UCRM9YsQOdHPF
-	 o/0eigQjyhb26JjJSSNP1H9rJyUPRPP/CLHjdqBH6cMSOosNBcO9T8mPG7p4q7gMw5w==
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=ZZnsZx6H/3cVDwtM954/VNc6rv/6NoiWoPpdTPH5SN3yI2tQWvMbl7QLpVfuZ6rMqYhu
+	 WRhD0lxarbMhH+ZlBO6uy1Th/ZbVX3u5ESvbFgL/put22EMH+ZiP+mtzBoAEbHNdTvQGM
+	 7qtTtIVI7hFYKg3vAmZ9mPQ1q4YLgm/WIE/E3jUfHWozIV4eT8Uey+5oTpAM8Xr/6rkJO
+	 guzhR4dWHR9Y0HI9z40xobRejGiKcpCwjFrc+9pxvZy51s3CR5rwre1BsGhS4Xc+quE+w
+	 Xz9Hx8TogurCDtzQhMm83z9jsEsmtVaROg8cSHFRx7XqzKYAFP3pJhXziaAHGVAa9mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PHmtCRMI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6jlSctp7;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="XmF/1ywQ";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xn1ggj6e;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ED4606A31D;
-	Fri, 11 Dec 2026 14:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15ED4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C63606A31D;
+	Fri, 11 Dec 2026 14:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C63606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PHmtCRMI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6jlSctp7;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XmF/1ywQ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xn1ggj6e
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=O6F3+eQf
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7F84622484;
-	Fri, 11 Dec 2026 14:22:07 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id BF7761F7C3;
+	Fri, 11 Dec 2026 14:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796998930; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796999151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=PHmtCRMIwaa9z4JeORA6ZPoU1qSU/02M2JPaaXrqMKtxI27OxznCTWVQ/HyjpXkL4ri1np
-	ppqy1VwcR3vSWUq9F2z3/krUn5sTe5NGbvCL7Blx6a54eqjyAIhC/asd/UndC7qCZz5SO3
-	ODlhUnkJE9VCxH7JOvxXBw5crD0556A=
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=iOcRZ6HKqRUpl9gmzU85z3uJ07stkOSl+rE8/zNuNxEtBllfumMfxdGkk4Rk/mGSvP9tp0
+	IgVXMSfrpXWlv4BmbEZ8Ieu9lj0dq2eLtQeUyBD5Jl21zykyr0GmXqWEguM35ao/5MRSss
+	IlNdRaQEOpRdo3j526osv/k7whZAk/M=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796998930;
+	s=susede2_ed25519; t=1796999151;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=6jlSctp7ycmLsEOJI0aDBaqwQRC8ywwTcPHH0+yOST90baPd+Mnjkk5U0xGxeyLvZ0iAko
-	qjQ8HCNaa1IwRfDA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="XmF/1ywQ";
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=xn1ggj6e
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=O6F3+eQfkgbsvyY9jQIBBCtnnJHECTUFR1p0P+/OD1kVm8bQ7WD1UG/2nP2IZqBIdLO1BU
+	MnwSbCWi4TLlx6AA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=iOcRZ6HK;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=O6F3+eQf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796998927; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796999151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=XmF/1ywQd/ZCdT3Hk6uheIYUPmUlHt+yH4lnFK/InuU/T1O6zjN997A57XkRBvUPdHp2fu
-	gyBoMzkA9w/97hUzGw919gzDSbwfbeWJttwlf1ETTmSZXVQPcmpOSl7DsZThRWCXtE6uJZ
-	7pb+BY108ezAzT90wVMVPVPzZGPhREk=
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=iOcRZ6HKqRUpl9gmzU85z3uJ07stkOSl+rE8/zNuNxEtBllfumMfxdGkk4Rk/mGSvP9tp0
+	IgVXMSfrpXWlv4BmbEZ8Ieu9lj0dq2eLtQeUyBD5Jl21zykyr0GmXqWEguM35ao/5MRSss
+	IlNdRaQEOpRdo3j526osv/k7whZAk/M=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796998927;
+	s=susede2_ed25519; t=1796999151;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ofOceW6BsDoQpRH49J/VI5SgLVXoevlJTi/Ygk9xoVg=;
-	b=xn1ggj6ehGi/riejLVyevCUi1om2qOOtean2433KglsSTvFtiDRxQL08+X0G54V79jgFAK
-	hU2uNd7A3eBOhoCQ==
+	bh=8JHYiwTBquzbcVJyJ6UI9nVQWyoNRm6g4etafJt1TAM=;
+	b=O6F3+eQfkgbsvyY9jQIBBCtnnJHECTUFR1p0P+/OD1kVm8bQ7WD1UG/2nP2IZqBIdLO1BU
+	MnwSbCWi4TLlx6AA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42723134B2;
-	Fri, 11 Dec 2026 14:22:07 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8ABAC134B2;
+	Fri, 11 Dec 2026 14:25:51 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 93BPCQ8HHGu9fgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 14:22:07 +0000
+	id I/aBGO8HHGtyBQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 11 Dec 2026 14:25:51 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id DE920CA205; Fri, 11 Dec 2026 15:22:06 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:22:06 +0100
+	id 07AEDCA207; Fri, 11 Dec 2026 15:25:51 +0100 (CET)
+Date: Fri, 11 Dec 2026 15:25:50 +0100
 From: Jan Kara <jack@suse.cz>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
-	Carlos Maiolino <cem@kernel.org>, Fengnan Chang <changfengnan@bytedance.com>, 
-	Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Carlos Maiolino <cmaiolino@redhat.com>
-Subject: Re: [PATCH 2/2] iomap: don't use struct iomap_iter for simple dio
- reads
-Message-ID: <dxwmi2t7jltpudacl4am6spklf523hoj5inzxoclmxe3wwf7dw@aq3ewplplwbc>
-References: <20261211075044.4000714-1-hch@lst.de>
- <20261211075044.4000714-3-hch@lst.de>
+To: Julian Sun <sunjunchao@bytedance.com>
+Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
+	Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, 
+	Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [RFC/Question] ext4: should writeback clear pre-existing dirty
+ folios in emergency state?
+Message-ID: <mahuzcnbhwemfi2ulajerjfsebmo7ktc57gojsaycxtcvbwsir@adwt4l4ygpji>
+References: <20261210121541.1588704-1-sunjunchao@bytedance.com>
+ <6a2ec228-4da0-4f46-aec9-b1205753e5d5@huaweicloud.com>
+ <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -117,406 +118,243 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211075044.4000714-3-hch@lst.de>
-X-Spamd-Result: default: False [-9.21 / 50.00];
+In-Reply-To: <5eb52846-5a3a-495e-9080-299db585e74b@bytedance.com>
+X-Rspamd-Queue-Id: BF7761F7C3
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-8.21 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	SEM_URIBL(3.50)[bytedance.com:email];
 	BAYES_HAM(-3.00)[100.00%];
+	SUBJECT_ENDS_QUESTION(1.00)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	BAD_REP_POLICIES(0.10)[];
 	MIME_GOOD(-0.10)[text/plain];
+	BAD_REP_POLICIES(0.10)[];
 	MX_GOOD(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
 	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
 	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	FROM_HAS_DN(0.00)[];
 	DKIM_TRACE(0.00)[suse.cz:+];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
+	RCPT_COUNT_SEVEN(0.00)[8];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,suse.cz:dkim,suse.cz:email,lst.de:email,bytedance.com:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -9.21
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,bytedance.com:email]
 X-Spam-Level: 
-X-Rspamd-Queue-Id: 7F84622484
-X-Spam-Flag: NO
+X-Spam-Score: -8.21
 
-On Fri 11-12-26 08:50:35, Christoph Hellwig wrote:
-> Simple dio reads do not use the iter model, but instead always map
-> kust a single extent without calling back into the file system at
-> completion time.
+On Fri 11-12-26 11:40:38, Julian Sun wrote:
+> On 12/11/26 11:28 AM, Zhang Yi wrote:
+> > On 12/10/2026 8:15 PM, Julian Sun wrote:
+> >> Hi all,
+> >>
+> >> We recently ran into an issue in production where ext4 still allowed new
+> >> dirty pages to be created after turning read-only on error, which has
+> >> already been fixed upstream by Baokun Li's series [1].
+> >>
+> >> That led me to wonder about a related question: what should happen to
+> >> *pre-existing* dirty folios that are already in the page cache when ext4
+> >> enters an emergency state (EXT4_FLAGS_SHUTDOWN or EXT4_FLAGS_EMERGENCY_RO)?
+> >>
+> > 
+> > Hi Julian,
+> > 
+> > IIRC, this topic was discussed before, ext4 does this intentionally,
+> > because we wants users to be able to recover as much data as possible
+> > when the filesystem goes into emergency state. That is, users can read
+> > and back up data from the dirty pagecache, reducing the possibility of
+> > data loss. Then there was a hope to have an independent switch to let
+> > users choose to give up this part of the data, but it seems this has
+> > never been implemented. Maybe Ted and Jan can provide more details and
+> > thoughts. :)
 > 
-> Given that cacheline usage and zeroing costs where one of the main
-> motivations behind the simple dio read code, try to optimize it by
-> not using the relativly large struct iomap_iter, but only a plain
-> undecored iomap and a hand-crafted callback.
+> Hi Yi,
 > 
-> The downside of this is a bit of code duplication for the file system
-> callbacks, although even that has the upside of only inlining the
-> smaller special-purpose version compared to the generic one.
+> Thanks for the explanation. That makes sense: if we cleared PG_dirty
+> and only kept PG_uptodate (as XFS/iomap currently does), kswapd could
+> reclaim those clean folios under mild memory pressure and subsequent
+> reads would silently fall back to stale on-disk data (or zeroes for
+> punched delalloc). Keeping them pinned under EXT4_FLAGS_EMERGENCY_RO
+> unless explicitly opted out is reasonable.
 > 
-> Fengnan Chang tested this with the workloads that originally motived
-> the simple dio read code, and the results are encouraging:
+> However, what about EXT4_FLAGS_SHUTDOWN? Once the filesystem enters
+> shutdown (e.g. via EXT4_IOC_SHUTDOWN or surprise device removal),
+> ext4_file_open(), ext4_file_read_iter(), ext4_file_splice_read(), and
+> ext4_file_mmap_prepare() all return -EIO directly, so users can no
+> longer read and back up those dirty folios anyway.
 > 
-> Single-core performance improves significantly:
-> 
->   ext4 / IOPOLL:	+4.77% to +6.86%
->   ext4 / IRQ:		+3.51% to +7.73%
->   XFS / IOPOLL:		+4.77% to +12.03%
->   XFS / IRQ:		+8.74% to +9.30%
-> 
-> perf stat reports a reduction by ~201 insns/IO on ext4 (5155.6 -> 4954.2)
-> and by ~365 +insns/IO on XFS (5501.7 -> 5136.7).
-> 
-> Signed-off-by: Christoph Hellwig <hch@lst.de>
-> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
-> Tested-by: Fengnan Chang <changfengnan@bytedance.com>
+> In that case, would it make sense to distinguish the two states
+> (similar to how F2FS drops dirty pages on shutdown but keeps them under
+> errors=remount-ro): clear dirty folios on EXT4_FLAGS_SHUTDOWN, while
+> keeping them pinned on EXT4_FLAGS_EMERGENCY_RO (unless an explicit
+> switch is added)?
 
-Looks good. For iomap & ext4 bits feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
+Yeah, so I have no problem with dropping dirty flags from folios when the
+fs is shutdown. In fact doing that from ext4_writepages() before returning
+the error would be probably the most logical and easy to implement.
 
 								Honza
 
-> ---
->  fs/ext4/file.c        | 35 +++++++++++++++++++++++++++++++-
->  fs/ext4/inode.c       |  1 -
->  fs/iomap/direct-io.c  | 26 +++++++++++++-----------
->  fs/xfs/xfs_file.c     | 47 ++++++++++++++++++++++++++++++++++++++++++-
->  fs/xfs/xfs_iomap.c    |  2 +-
->  fs/xfs/xfs_iomap.h    |  4 ----
->  include/linux/iomap.h | 41 +++++++++++++++++--------------------
->  7 files changed, 113 insertions(+), 43 deletions(-)
+
 > 
-> diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-> index cfb22d0d5728..ea2f23d5c679 100644
-> --- a/fs/ext4/file.c
-> +++ b/fs/ext4/file.c
-> @@ -66,6 +66,39 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
->  	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
->  }
->  
-> +static int ext4_simple_begin(struct kiocb *iocb, loff_t length,
-> +		struct iomap *iomap)
-> +{
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	loff_t end = iocb->ki_pos + length - 1;
-> +	u8 blkbits = inode->i_blkbits;
-> +	struct ext4_map_blocks map;
-> +	int ret;
-> +
-> +	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
-> +		return -ERANGE;
-> +
-> +	if ((iocb->ki_pos >> blkbits) > EXT4_MAX_LOGICAL_BLOCK)
-> +		return -EINVAL;
-> +	map.m_lblk = iocb->ki_pos >> blkbits;
-> +	map.m_len = min_t(loff_t, end >> blkbits, EXT4_MAX_LOGICAL_BLOCK) -
-> +			  map.m_lblk + 1;
-> +	ret = ext4_map_blocks(NULL, inode, &map, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	if ((map.m_flags & EXT4_MAP_UNWRITTEN) ||
-> +	    !(map.m_flags & EXT4_MAP_MAPPED))
-> +		return -ENOTBLK;
-> +	iomap->flags = 0;
-> +	iomap->type = IOMAP_MAPPED;
-> +	iomap->bdev = inode->i_sb->s_bdev;
-> +	iomap->addr = (u64)map.m_pblk << blkbits;
-> +	iomap->offset = EXT4_LBLK_TO_B(inode, map.m_lblk);
-> +	iomap->length = EXT4_LBLK_TO_B(inode, map.m_len);
-> +	return 0;
-> +}
-> +
->  static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  {
->  	ssize_t ret;
-> @@ -91,7 +124,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  		return generic_file_read_iter(iocb, to);
->  	}
->  
-> -	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
-> +	ret = iomap_dio_read_simple(iocb, to, ext4_simple_begin);
->  	if (ret == -ENOTBLK)
->  		ret = iomap_dio_rw(iocb, to, ext4_iomap_next, NULL, 0, NULL, 0);
->  	inode_unlock_shared(inode);
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d3..e15b4b001e57 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -4012,7 +4012,6 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
->  	return ret;
->  }
->  
-> -
->  int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->  		unsigned flags, struct iomap *iomap, struct iomap *srcmap)
->  {
-> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-> index 0d6ce1a30b2c..65f2928ef217 100644
-> --- a/fs/iomap/direct-io.c
-> +++ b/fs/iomap/direct-io.c
-> @@ -980,30 +980,32 @@ static void iomap_dio_simple_end_io(struct bio *bio)
->  }
->  
->  ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
-> -		struct iomap_iter *iomi)
-> +		struct iomap *iomap)
->  {
-> -	gfp_t gfp = (iomi->flags & IOMAP_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
-> +	gfp_t gfp = (iocb->ki_flags & IOCB_NOWAIT) ? GFP_NOWAIT : GFP_KERNEL;
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	size_t count = iov_iter_count(iter);
->  	struct iomap_dio_simple *sr;
->  	unsigned int alignment;
->  	struct bio *bio;
->  	ssize_t ret;
->  
-> -	if (iomi->iomap.type != IOMAP_MAPPED ||
-> -	    iomi->iomap.offset + iomi->iomap.length < iomi->pos + iomi->len ||
-> -	    (iomi->iomap.flags & IOMAP_F_INTEGRITY)) {
-> +	if (iomap->type != IOMAP_MAPPED ||
-> +	    iomap->offset + iomap->length < iocb->ki_pos + count ||
-> +	    (iomap->flags & IOMAP_F_INTEGRITY)) {
->  		ret = -ENOTBLK;
->  		goto out_dio_end;
->  	}
->  
-> -	alignment = iomap_dio_alignment(iomi->inode, iomi->iomap.bdev, 0);
-> -	if ((iomi->pos | iomi->len) & (alignment - 1)) {
-> +	alignment = iomap_dio_alignment(inode, iomap->bdev, 0);
-> +	if ((iocb->ki_pos | count) & (alignment - 1)) {
->  		ret = -EINVAL;
->  		goto out_dio_end;
->  	}
->  
->  	trace_iomap_dio_rw_begin(iocb, iter, 0, 0);
->  
-> -	bio = bio_alloc_bioset(iomi->iomap.bdev,
-> +	bio = bio_alloc_bioset(iomap->bdev,
->  			       bio_iov_vecs_to_alloc(iter, BIO_MAX_VECS),
->  			       REQ_OP_READ, gfp, &iomap_dio_simple_pool);
->  	if (!bio) {
-> @@ -1014,7 +1016,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	sr->iocb = iocb;
->  	sr->dio_flags = 0;
->  
-> -	bio->bi_iter.bi_sector = iomap_sector(&iomi->iomap, iomi->pos);
-> +	bio->bi_iter.bi_sector = iomap_sector(iomap, iocb->ki_pos);
->  	bio->bi_ioprio = iocb->ki_ioprio;
->  
->  	ret = bio_iov_iter_get_pages(bio, iter, BIO_MAX_SIZE,
-> @@ -1023,7 +1025,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	if (unlikely(ret))
->  		goto out_bio_put;
->  
-> -	if (bio->bi_iter.bi_size != iomi->len) {
-> +	if (bio->bi_iter.bi_size != count) {
->  		iov_iter_revert(iter, bio->bi_iter.bi_size);
->  		ret = -ENOTBLK;
->  		goto out_bio_release_pages;
-> @@ -1049,7 +1051,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  	}
->  	bio->bi_end_io = iomap_dio_simple_end_io;
->  	submit_bio(bio);
-> -	trace_iomap_dio_rw_queued(iomi->inode, iocb->ki_pos, iomi->len);
-> +	trace_iomap_dio_rw_queued(inode, iocb->ki_pos, count);
->  	return -EIOCBQUEUED;
->  
->  out_bio_release_pages:
-> @@ -1057,7 +1059,7 @@ ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
->  out_bio_put:
->  	bio_put(bio);
->  out_dio_end:
-> -	inode_dio_end(iomi->inode);
-> +	inode_dio_end(inode);
->  	return ret;
->  }
->  EXPORT_SYMBOL_GPL(__iomap_dio_read_simple);
-> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> index ad1ce4f99ad8..80408663b990 100644
-> --- a/fs/xfs/xfs_file.c
-> +++ b/fs/xfs/xfs_file.c
-> @@ -189,6 +189,51 @@ static const struct iomap_dio_ops xfs_dio_read_bounce_ops = {
->  	.bio_set	= &iomap_ioend_bioset,
->  };
->  
-> +static int
-> +xfs_read_simple_begin(
-> +	struct kiocb		*iocb,
-> +	loff_t			length,
-> +	struct iomap		*iomap)
-> +{
-> +	struct xfs_inode	*ip = XFS_I(file_inode(iocb->ki_filp));
-> +	struct xfs_mount	*mp = ip->i_mount;
-> +	xfs_fileoff_t		offset_fsb = XFS_B_TO_FSBT(mp, iocb->ki_pos);
-> +	struct xfs_bmbt_irec	imap;
-> +	struct xfs_iext_cursor	icur;
-> +
-> +	if (xfs_is_shutdown(mp))
-> +		return -EIO;
-> +
-> +	if (iocb->ki_flags & IOCB_NOWAIT) {
-> +		if (xfs_need_iread_extents(&ip->i_df))
-> +			return -EAGAIN;
-> +		if (!xfs_ilock_nowait(ip, XFS_ILOCK_SHARED))
-> +			return -EAGAIN;
-> +	} else {
-> +		if (xfs_need_iread_extents(&ip->i_df))
-> +			return -ENOTBLK;
-> +		xfs_ilock(ip, XFS_ILOCK_SHARED);
-> +	}
-> +
-> +	/* Hole, unwritten or dealloc? Pass. */
-> +	if (!xfs_iext_lookup_extent(ip, &ip->i_df, offset_fsb, &icur, &imap) ||
-> +	    imap.br_startoff > offset_fsb ||
-> +	    imap.br_state == XFS_EXT_UNWRITTEN ||
-> +	    isnullstartblock(imap.br_startblock)) {
-> +		xfs_iunlock(ip, XFS_ILOCK_SHARED);
-> +		return -ENOTBLK;
-> +	}
-> +	xfs_iunlock(ip, XFS_ILOCK_SHARED);
-> +
-> +	iomap->flags = 0;
-> +	iomap->type = IOMAP_MAPPED;
-> +	iomap->addr = BBTOB(xfs_fsb_to_db(ip, imap.br_startblock));
-> +	iomap->offset = XFS_FSB_TO_B(mp, imap.br_startoff);
-> +	iomap->length = XFS_FSB_TO_B(mp, imap.br_blockcount);
-> +	iomap->bdev = xfs_inode_buftarg(ip)->bt_bdev;
-> +	return 0;
-> +}
-> +
->  STATIC ssize_t
->  xfs_file_dio_read(
->  	struct kiocb		*iocb,
-> @@ -211,7 +256,7 @@ xfs_file_dio_read(
->  		ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next,
->  				&xfs_dio_read_bounce_ops, 0, NULL, 0);
->  	} else {
-> -		ret = iomap_dio_read_simple(iocb, to, xfs_read_iomap_begin);
-> +		ret = iomap_dio_read_simple(iocb, to, xfs_read_simple_begin);
->  		if (ret == -ENOTBLK)
->  			ret = iomap_dio_rw(iocb, to, xfs_read_iomap_next, NULL,
->  					0, NULL, 0);
-> diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-> index 50eae7ff6145..08bd39294ebf 100644
-> --- a/fs/xfs/xfs_iomap.c
-> +++ b/fs/xfs/xfs_iomap.c
-> @@ -2201,7 +2201,7 @@ xfs_buffered_write_iomap_end(
->  DEFINE_IOMAP_ITER_NEXT_END(xfs_buffered_write_iomap_next,
->  		xfs_buffered_write_iomap_begin, xfs_buffered_write_iomap_end);
->  
-> -int
-> +static int
->  xfs_read_iomap_begin(
->  	struct inode		*inode,
->  	loff_t			offset,
-> diff --git a/fs/xfs/xfs_iomap.h b/fs/xfs/xfs_iomap.h
-> index 071fff666507..975201b7aad0 100644
-> --- a/fs/xfs/xfs_iomap.h
-> +++ b/fs/xfs/xfs_iomap.h
-> @@ -66,10 +66,6 @@ xfs_aligned_fsb_count(
->  	return count_fsb;
->  }
->  
-> -int xfs_read_iomap_begin(struct inode *inode, loff_t offset,
-> -		loff_t length, unsigned flags, struct iomap *iomap,
-> -		struct iomap *srcmap);
-> -
->  DECLARE_IOMAP_ITER_NEXT(xfs_buffered_write_iomap_next);
->  DECLARE_IOMAP_ITER_NEXT(xfs_direct_write_iomap_next);
->  DECLARE_IOMAP_ITER_NEXT(xfs_zoned_direct_write_iomap_next);
-> diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-> index f23e0a4eef73..6c2172249bcd 100644
-> --- a/include/linux/iomap.h
-> +++ b/include/linux/iomap.h
-> @@ -750,23 +750,22 @@ void iomap_dio_bio_end_io(struct bio *bio);
->   * Any other errno is a real result and is propagated as-is, in particular
->   * -EAGAIN for IOCB_NOWAIT must reach the caller.
->   *
-> - * The caller can only provide an iomap begin handler, and the iterator
-> - * is never advanced.
-> + * There is no iomap_iter that can be advanced - the begin callback must map the
-> + * entire I/O and fully initialize @iomap which is not pre-zeroed.
->   */
-> +typedef int (*iomap_simple_begin_fn)(struct kiocb *iocb, loff_t length,
-> +		struct iomap *iomap);
->  ssize_t __iomap_dio_read_simple(struct kiocb *iocb, struct iov_iter *iter,
-> -		struct iomap_iter *iomi);
-> +		struct iomap *iomap);
->  static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
-> -		struct iov_iter *iter, iomap_iter_begin_fn begin)
-> +		struct iov_iter *iter, iomap_simple_begin_fn begin)
->  {
-> -	struct iomap_iter iomi = {
-> -		.inode		= file_inode(iocb->ki_filp),
-> -		.pos		= iocb->ki_pos,
-> -		.len		= iov_iter_count(iter),
-> -		.flags		= IOMAP_DIRECT,
-> -	};
-> +	struct inode *inode = file_inode(iocb->ki_filp);
-> +	size_t count = iov_iter_count(iter);
-> +	struct iomap iomap;
->  	ssize_t ret;
->  
-> -	if (!iomi.len)
-> +	if (!count)
->  		return 0;
->  
->  	/*
-> @@ -774,29 +773,25 @@ static __always_inline ssize_t iomap_dio_read_simple(struct kiocb *iocb,
->  	 * early as it's the most common case to fail for typical direct IO
->  	 * workloads.
->  	 */
-> -	if (iomi.len > iomi.inode->i_sb->s_blocksize)
-> +	if (count > inode->i_sb->s_blocksize)
->  		return -ENOTBLK;
-> -	if (iocb->ki_pos + iomi.len > i_size_read(iomi.inode))
-> +	if (iocb->ki_pos + count > i_size_read(inode))
->  		return -ENOTBLK;
-> -	if (IS_ENCRYPTED(iomi.inode))
-> +	if (IS_ENCRYPTED(inode))
->  		return -ENOTBLK;
->  
-> -	ret = kiocb_write_and_wait(iocb, iomi.len);
-> +	ret = kiocb_write_and_wait(iocb, count);
->  	if (ret)
->  		return ret;
->  
-> -	if (iocb->ki_flags & IOCB_NOWAIT)
-> -		iomi.flags |= IOMAP_NOWAIT;
-> -
-> -	inode_dio_begin(iomi.inode);
-> -	ret = begin(iomi.inode, iomi.pos, iomi.len, iomi.flags, &iomi.iomap,
-> -			&iomi.srcmap);
-> +	inode_dio_begin(inode);
-> +	ret = begin(iocb, count, &iomap);
->  	if (ret) {
-> -		inode_dio_end(iomi.inode);
-> +		inode_dio_end(inode);
->  		return ret;
->  	}
->  
-> -	return __iomap_dio_read_simple(iocb, iter, &iomi);
-> +	return __iomap_dio_read_simple(iocb, iter, &iomap);
->  }
->  
->  #ifdef CONFIG_SWAP
+> Looking forward to Ted's and Jan's thoughts as well.
+> 
+> > 
+> > Regards,
+> > Yi.
+> > 
+> >> Currently, both ext4_writepages() and ext4_iomap_writepages() return
+> >> -EIO/-EROFS immediately when ext4_emergency_state(sb) is set, without
+> >> clearing PG_dirty. As a result, pre-existing dirty folios cannot be
+> >> reclaimed and remain pinned in memory until all open file descriptors
+> >> are closed and the inodes are evicted. I reproduced this locally after
+> >> forced shutdown / emergency RO: large amounts of pre-existing dirty
+> >> pages stay pinned across background writeback and sync, and can trigger
+> >> memcg or system OOM under memory pressure.
+> >>
+> >> Looking at how other filesystems handle this, XFS (iomap), F2FS,
+> >> NILFS2, and Btrfs all clear dirty state rather than leaving dirty
+> >> folios pinned indefinitely:
+> >>
+> >> - XFS / iomap: xfs_vm_writepages() does not short-circuit at entry. It
+> >>   calls iomap_writepages() -> writeback_iter(), which clears PG_dirty
+> >>   before mapping; xfs_map_blocks() then returns -EIO on
+> >>   xfs_is_shutdown(), and iomap clears per-block dirty bits and calls
+> >>   mapping_set_error() while keeping PG_uptodate intact (see commits
+> >>   e9c3a8e820ed "iomap: don't invalidate folios after writeback errors"
+> >>   and 7ea1d9b4a840 "iomap: clear the per-folio dirty bits on all
+> >>   writeback failures").
+> >>
+> >> - F2FS: commit db198ae0f823 ("f2fs: drop page cache after fs shutdown")
+> >>   clears dirty data pages on f2fs_cp_error() to "mitigate memory
+> >>   pressure of whole system, in order to keep other modules working
+> >>   properly", while deliberately keeping dirty data pages in
+> >>   errors=remount-ro mode (commit b62e71be2110).
+> >>
+> >> - NILFS2: commit 8c26c4e2694a clears all dirty pages in the mapping at
+> >>   nilfs_writepages() entry when sb_rdonly(), originally because leaving
+> >>   dirty pages in RO mode led to the flusher spinning indefinitely
+> >>   ("flush kernel thread occupies 50% - 99% of CPU time; system can't be
+> >>   shutdowned without manual power switch off").
+> >>
+> >> - Btrfs: commit 9b2839451dfc ("btrfs: introduce a new shutdown state")
+> >>   deliberately checks btrfs_is_shutdown() inside cow_file_range(),
+> >>   run_delalloc_nocow(), and compress_file_range() rather than returning
+> >>   early at btrfs_writepages(), "so that dirty ranges will still be
+> >>   properly cleaned without being submitted". For metadata,
+> >>   write_one_eb() likewise clears dirty state and fails the bio
+> >>   immediately when BTRFS_FS_ERROR() is set (commit 2618849f31e7).
+> >>
+> >> By contrast, ext4 (similar to exfat and ntfs3) returns early at
+> >> writepages() entry and leaves dirty folios pinned. Notably, on ext4's
+> >> iomap writeback path, the early return in ext4_iomap_writepages() also
+> >> bypasses iomap's standard writeback-failure cleanup.
+> >>
+> >> Before writing a formal patch series, I'd like to get your thoughts on
+> >> two questions:
+> >>
+> >> 1. Policy:
+> >>    Should ext4 clear PG_dirty (while preserving PG_uptodate and
+> >>    recording the error via mapping_set_error()) for pre-existing dirty
+> >>    folios in emergency state so they become reclaimable?
+> >>
+> >>    And should EXT4_FLAGS_EMERGENCY_RO be treated the same as
+> >>    EXT4_FLAGS_SHUTDOWN, or kept distinct like F2FS? Since
+> >>    EXT4_FLAGS_EMERGENCY_RO is irreversible until unmount, pre-existing
+> >>    dirty pages can never be written back anyway; keeping PG_uptodate
+> >>    still lets users read/salvage cached data as long as memory is not
+> >>    under pressure.
+> >>
+> >> 2. Mechanism (legacy ext4_writepages() vs. ext4_iomap_writepages()):
+> >>
+> >>    a) On the iomap path, ext4_iomap_map_writeback_range() already checks
+> >>       ext4_emergency_state(sb), and ext4_iomap_writeback_range() calls
+> >>       ext4_iomap_discard_folio() on error (punching delalloc and
+> >>       clearing DISKSIZE_GROW_PENDING). So simply letting
+> >>       ext4_iomap_writepages() enter iomap_writepages() when the mapping
+> >>       still has dirty folios reuses iomap's standard error path:
+> >>
+> >>         ret = ext4_emergency_state(sb);
+> >>         if (unlikely(ret)) {
+> >>                 if (!mapping->nrpages ||
+> >>                     !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
+> >>                         return ret;
+> >>         } else {
+> >>                 ext4_iomap_wb_submit_zeroed_eof(inode, wbc);
+> >>         }
+> >>         /* ... proceed to iomap_writepages(&wpc) ... */
+> >>
+> >>       One caveat with writeback_iter() here is that while WB_SYNC_ALL
+> >>       clears all tagged folios in one pass, WB_SYNC_NONE breaks on the
+> >>       first error and only clears one folio per writepages() call
+> >>       (which XFS also hits when folios are small or below bg_thresh).
+> >>
+> >>    b) On the legacy ext4_writepages() path, we cannot easily fall
+> >>       through into journal handle / mpage allocation, so we would need
+> >>       an explicit cleanup helper at entry, roughly:
+> >>
+> >>         while (filemap_get_folios_tag(mapping, &index, end, tag, &fbatch)) {
+> >>                 for_each_folio(folio, &fbatch) {
+> >>                         folio_lock(folio);
+> >>                         if (folio->mapping != mapping ||
+> >>                             !folio_test_dirty(folio)) {
+> >>                                 folio_unlock(folio);
+> >>                                 continue;
+> >>                         }
+> >>                         if (folio_test_writeback(folio)) {
+> >>                                 if (wbc->sync_mode == WB_SYNC_NONE) {
+> >>                                         folio_unlock(folio);
+> >>                                         continue;
+> >>                                 }
+> >>                                 folio_wait_writeback(folio);
+> >>                         }
+> >>                         if (!folio_clear_dirty_for_io(folio)) {
+> >>                                 folio_unlock(folio);
+> >>                                 continue;
+> >>                         }
+> >>                         /*
+> >>                          * Clear BH_Dirty / BH_Delay on folio buffers
+> >>                          * and release any delalloc reservations
+> >>                          * (extent status tree / s_dirtyclusters_counter).
+> >>                          */
+> >>                         mapping_set_error(mapping, err);
+> >>                         wbc->nr_to_write -= folio_nr_pages(folio);
+> >>                         folio_unlock(folio);
+> >>                 }
+> >>                 ...
+> >>         }
+> >>
+> >>       Here, would you prefer bounding the cleanup by wbc->nr_to_write
+> >>       under WB_SYNC_NONE, clearing the whole mapping in one go (like
+> >>       nilfs_clear_dirty_pages()), or something else? And should the
+> >>       legacy and iomap paths behave consistently?
+> >>
+> >> (As a side note, while investigating this I noticed that
+> >> ext4_page_mkwrite() is missing an ext4_emergency_state() check and can
+> >> still dirty folios through pre-existing writable MAP_SHARED mappings;
+> >> I will send a small standalone patch for that separately.)
+> >>
+> >> [1] https://lore.kernel.org/all/20250122114130.229709-1-libaokun@huaweicloud.com/
+> >>
+> >> Thanks,
+> >> Julian
+> >>
+> >>
+> > 
+> 
+> Thanks,
 > -- 
-> 2.53.0
-> 
+> Julian Sun <sunjunchao@bytedance.com>
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
