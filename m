@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054177;
-	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
-	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
-	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
-	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
-	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
+	t=1797061895;
+	b=AdJxfMP56iSArhPbeB2tNN3vHcpiSz0lZRKUb4SFY3b7/GwPn/nRloeIzJgwP3VICaI8
+	 iNnySHpOwO0UEuosLMMyV81Qq7wqOUcyRWCc4evFBioZrAx3luhFmq5OR2aOKk/Y4Jpp8
+	 wgfVRuHcoAGb74Df59XbZNdHZ1xDhfkWlMXnZzSWAsnKR83m1reVahg3vkD1DbVGCyNER
+	 ymiSWEf9i5wsNWDZ/HX+tKbhUpTSRZ73BaQjREF/8G1yc2DaePvhyLvmtBRt4Lz/HaItn
+	 +Ry8thbZPGdLYV6BwxOAhKpCZwIxjBFGgST86gwiTZf8cf1Hdo8hWcgRruOjtjbu45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
-	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
-	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
-	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
-	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fP3gNyfU4Kr5hnIE0j9MNIAPPI3oqaGUelVcQzT/h/I=;
+	b=Kab669j/TdRdUIDEBSnBSRDUQ6qaoAzs7xDSIASuP6bMpd6kijDxsOlwvZ58EgX5kMvn
+	 PHzUD09wYrEKPwAOy36n1askpIpwD/KXopmc/Acx/gJpN/mg05JZ5XPqQbS/JQozUhmvK
+	 hjfeXzhwY1hXwAERWQDuNKMN8TWVBe2FLZOMl+iPi4imu514aWistNOwJqA/FgOZhEc5x
+	 F3e9N8cZZB6j7SG3XQGeL7zyAtMo47r7eC8uFjZ6oDpKPcqGfmUHUn8LdMhf+2pFH8tSg
+	 e+xjdEwFNKamyXpRW+GoBMO6B+NlrEaf3pS6o8es2hvy0qBgWHmpu6gGFDMpy4UrG0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztFsfBEq;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
-	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FAE4606A31D
+	for <linux-ext4@vger.kernel.org>; Sat, 12 Dec 2026 07:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FAE4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
-	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797054176;
-	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
-	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
-	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
-	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
-	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
-	 t1LRM0j6Y57xQ==
-Date: Fri, 11 Dec 2026 21:42:55 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: fsverity@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <20261212054255.GA15794@sol>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztFsfBEq
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso1531275ad.2
+        for <linux-ext4@vger.kernel.org>; Fri, 11 Dec 2026 23:51:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797061894; x=1797666694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fP3gNyfU4Kr5hnIE0j9MNIAPPI3oqaGUelVcQzT/h/I=;
+        b=ztFsfBEq1X3pK07kM00t/O7sZ+uZWLvaHphSYYnrUaGRCQeOT/WUj+XCzpRJxt2B93
+         dAaBiEPhxSlL3akhRuCZ4leLBOyEbXlyqz2k1sWFlOTx+zmQPfDceV5JdM5YhkgHa95b
+         eB6jeHo5tpO1CDfNYXX059F076/ZubfepKcMt9ADccLkLeAC+BrqLBcdzmLR1cK32nu3
+         mH0yswwI72wBO1h0RXwri7BdcuGnLiCCTecZLjLle/eGGSXaZ3zb24KgsblCdyZbUeur
+         Cd5LPV/09gtDexlYca1lvi7T2ya6aLZo1tR9C8fjBtQ9W82EtoKMkc/Z/9+bfpg7UwV/
+         HuPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797061894; x=1797666694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fP3gNyfU4Kr5hnIE0j9MNIAPPI3oqaGUelVcQzT/h/I=;
+        b=rGvuj1O6kkbsqquKYQ7BD6DKJQnaZnSnIPwHEiBLr+NBOeyKYi4DueEakI2Umtqpvq
+         S3xCIdkLIKOOWENJL95X43xhfbZEURbyF8wmX+PzljRc26GY1PA2lOQW7bmGw2k0e//6
+         LK8j6T71kdj3w1eY7amaaMH9KnUgW4jGSFJaf4hzq0USdqrUjqVZ/N5akQ1466cfKoUY
+         f1O9ahnjzVPewXWSpQd4QpcV2vLz1xkDbwfsjJurxIAKwsL+fRg8RAQHwTogWeZAr7N7
+         Na0QpzY/hUHQQu4Cv6lH0xA5KV3j0Tz9rFlPw/Z3PsA7KG8E2KAtX0PZVRgJKGAJ1zyN
+         bQXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnhF3u1Wq765gm1BA4jKQ6Vr/6eTooNOkMLC7OrKK5gjKaR8hPkxkhSoLQqqZAXr7d4H+BSqZ5bMa5@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vQSbiumozutQklxs2iKdiRHINujGYP9wG1b3tmxePPcQRIF9U
+	8ih3gsTe4wm/S/+1QnGD/kfqaHKrk6xKXD/HIPGMTAhtCz4fXcU47lW8
+X-Gm-Gg: AZFdTZdYNoT2JBjmBmWch1X19zadA1GRI3R9wNCov8e45PqGTeIjiBtKhNIdZEf7ING
+	Rlpqlw+GkXVteAHvfZvt5UtopDi+o2Mcir09x8DCoPlNCSVWp9dJTOiYvMB7hESn2mlWNoan0nc
+	WGUOcUJuxUtKlQtgF+26+RYmFp8ehy72lnVzxEyDkGhda5RX+r3TCckk+KAxyueQhjYwr1qC2Bt
+	6SJANjIeNtcyNBfCvYkUzYFFGiWkCzpBTkSDbXNx1pn86BAwdITSkM50wQTWuXggumkx5E2Vma6
+	KYGivu0iujCrZf2GpCAZUnV8Sq837sQCKZ84qrxOoZsnQz9Ex8/JaucCKjaobFCzCy9ZoobSyDE
+	XrcYP4f0QBK017ICm5/aMIzIXxEXtH6PMzRXkcaZGOjaIh2CeI5KWo676OFylz5H8HAxORmLXlU
+	X2Jt2/YS6FpYWGKoCZvBiHp65xIucxa/8bTlbqJeiSQ7Sj7COCIrqRngFVBbIlb0NXssd/p6Qov
+	ei4oD9B+Y0amkI3lanuo799GWhxnc2bpvLKQdhqUKAjpdzp/TtwfMxj0XXyjdBJAzswFXw4LLnO
+	Nm9GWimlgUyH4xuHlXnFHmAg7wf564lx3FjTmBA2q5Plw2w0
+X-Received: by 2002:a17:902:f54b:b0:2f0:2361:6da1 with SMTP id d9443c01a7336-2f49f27ead8mr8896525ad.0.1797061894079;
+        Fri, 11 Dec 2026 23:51:34 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ade415absm640085ad.36.2026.12.11.23.51.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 23:51:33 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: zlang@kernel.org
+Cc: Ding Feng <dingf3ng@gmail.com>,
+	fstests@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	hch@lst.de
+Subject: [PATCH v3] generic: punch a hole past EOF over preallocated blocks
+Date: Sat, 12 Dec 2026 15:51:11 +0800
+Message-ID: <20261212075112.90119-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,61 +96,117 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
-> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-> relying on deny_write_access() to keep the file from changing.
-> 
-> However, that doesn't exclude operations that take i_rwsem without
-> needing a writable fd.  Some of these are available to the file owner
-> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-> file) and interfere with enabling verity:
-> 
-> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
->   indirect block mapping.  Yet, enabling verity still completes.  The
->   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
->   remount the filesystem read-only or panic.
-> 
-> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
->   that has no blocks allocated yet.  That flips its compression or
->   pinning state while the Merkle tree is being written.
-> 
-> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-> 
-> Fix this by holding i_rwsem from ->begin_enable_verity() through
-> ->end_enable_verity().
-> 
-> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-> btrfs, read the file data using filemap_read() instead of
-> __kernel_read().  Note: a side effect is that these internal reads no
-> longer generate fsnotify access events or count towards I/O stats.
-> 
-> This reverses the original decision not to hold i_rwsem during the
-> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-> wait -- possibly long enough to trigger hung task warnings on very large
-> files.  That risk is accepted: correctness requires the lock, and
-> enabling verity is rare and normally done on files not otherwise in use.
-> 
-> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-> (or continues on, if the first call failed).  This breaks xfstest
-> generic/572, which tests the EBUSY case and will need to be updated; it
-> isn't known to break any real users.  The now-unreachable EBUSY checks
-> in the filesystems will be removed by later commits.
-> 
-> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> ---
-> 
-> This applies to v7.4-rc6.  It is targeting fsverity#for-current
+Blocks that fallocate(FALLOC_FL_KEEP_SIZE) allocates past EOF should be
+freed by a later FALLOC_FL_PUNCH_HOLE over them; fallocate(2) says whole
+blocks in the range are removed. XFS and tmpfs do so. ext4 returns
+early for a hole that starts at or past i_size and leaves them allocated.
 
-Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
+Write one block, preallocate 16 blocks with KEEP_SIZE, punch the 15
+blocks past EOF, and check with fiemap that no extent is left there, and
+that the size and the data below EOF are unchanged.
 
-- Eric
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Zorro Lang <zlang@kernel.org>
+---
+v3, at Zorro Lang's suggestion:
+- Use _md5_checksum before and after the punch. Read the size once
+  and print both checksums if the data changed.
+- Use _exit 0.
+
+v2, from the Sashiko review [1]:
+- Look for extents past EOF with fiemap instead of reading st_blocks,
+  which also counts xattr and extent tree blocks.
+- Size the write, the preallocation and the punch in file blocks, and
+  skip the test when falloc -k allocates nothing past EOF.
+- Remove the test file on exit.
+- Renumbered to 811: 810 is "generic: test that insert range respects
+  RLIMIT_FSIZE".
+
+On v7.4-rc5 under x86_64 QEMU, v3 fails on ext4 (an unwritten extent
+remains past EOF) and passes with v2 of "ext4: punch hole beyond i_size".
+It passes on XFS with and without the fix.
+
+v2: https://lore.kernel.org/all/20261203115229.50163-1-dingf3ng@gmail.com/
+v1: https://lore.kernel.org/all/20261203091452.74081-1-dingf3ng@gmail.com/
+[1] https://lore.kernel.org/all/sashiko-outbox-247464@kernel.org/
+
+ tests/generic/811     | 54 +++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/811.out |  2 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100755 tests/generic/811
+ create mode 100644 tests/generic/811.out
+
+diff --git a/tests/generic/811 b/tests/generic/811
+new file mode 100755
+index 00000000..86736358
+--- /dev/null
++++ b/tests/generic/811
+@@ -0,0 +1,54 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Ding Feng.  All Rights Reserved.
++#
++# FS QA Test No. 811
++#
++# Punch a hole past EOF over blocks preallocated with FALLOC_FL_KEEP_SIZE
++# and check that the blocks are freed while the size and the data below
++# EOF stay unchanged.
++#
++. ./common/preamble
++_begin_fstest auto quick punch prealloc
++
++# Override the default cleanup function.
++_cleanup()
++{
++	cd /
++	rm -f $tmp.* $file
++}
++
++_fixed_by_fs_commit ext4 xxxxxxxxxxxx \
++	"ext4: punch hole beyond i_size"
++
++_require_test
++_require_xfs_io_command "falloc" "-k"
++_require_xfs_io_command "fpunch"
++_require_xfs_io_command "fiemap" "ranged"
++
++file=$TEST_DIR/$seq.file
++bs=$(_get_file_block_size $TEST_DIR)
++
++# Print the extents of $file in [$bs, 16 * $bs), holes left out.
++extents_past_eof()
++{
++	$XFS_IO_PROG -c "fiemap $bs $((15 * bs))" $file | tail -n +2 | grep -v hole
++}
++
++rm -f $file
++$XFS_IO_PROG -f -c "pwrite -S 0x61 0 $bs" -c "falloc -k 0 $((16 * bs))" \
++	-c fsync $file >> $seqres.full
++[ -n "$(extents_past_eof)" ] || _notrun "falloc -k allocated nothing past EOF"
++before=$(_md5_checksum $file)
++
++$XFS_IO_PROG -c "fpunch $bs $((15 * bs))" -c fsync $file >> $seqres.full
++extents_past_eof
++
++after=$(_md5_checksum $file)
++fsize=$(stat -c %s $file)
++
++[ "$fsize" -eq "$bs" ] || echo "size changed to $fsize"
++[ "$after" = "$before" ] || echo "data below EOF changed: $before -> $after"
++
++echo "Silence is golden"
++_exit 0
+diff --git a/tests/generic/811.out b/tests/generic/811.out
+new file mode 100644
+index 00000000..cf30f69b
+--- /dev/null
++++ b/tests/generic/811.out
+@@ -0,0 +1,2 @@
++QA output created by 811
++Silence is golden
+-- 
+2.56.1
+
