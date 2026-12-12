@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797084142;
-	b=tD+ISApAHTu6fes72lxaj+TUMoH8y6nz2IUFLfHTDtjKzrxLEQCnydg7PaArF4FVkUNA
-	 nN3JT1MX4L/NNsqN4w+HoVkI/EeZatOdjU3iM62y+SMONGHsfZOCSF7GzO6BQzXkLp7s7
-	 i6L2Bo4ppaJ/KLQhxF7Rw5208Oku2eHi33TSpuAGj/A3EoYWR8jOJvdTPUWtGyLLAITlM
-	 9i9cf6k/JIBOMA9mtilj1KcQexIExkZlx3M0QSYMwpLb4BEPps1Lew/iVG7kLiWareWiO
-	 H9KGyiaoH48sH8NgI9NcQ1mkdhIE67YkkgCOzHcoSNAk4z/62xuJBhFcjMMOmLy9sIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084142;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ro6adzMaNmOPuBf7QRhfj5+V/3ZPbPlY5/4CBy8I4c=;
-	b=gRRmwjTNZthHSloGmbPUKhBhKl5YUd/7MROhsr/EvBPdCm8lqVdRD9IyHzQ9Rfhx0SX3
-	 cMKKVosLRlYw/+L7y3qNdEVM82q/8zuBVUY0i9fUqGUX3FOfENnz99MvNV29fo9FeFrko
-	 wRDZvk8PDEGphBm91p5ncWDnJwAJdpRJhZhPVZM0wUjMNKTYVXIvx630xzij8AQIwdZe+
-	 LDjSJj9vuV4LiqxF2kraBfVW/WdaKpdZKw3tUSsv6c0sSbCDRmELXncmv3b4gajGZyXEl
-	 xjk3tQLf0pKb23Vdd6DRXKu+5Vd6UxB5C0QYK0ZdRc3K/Ct5/uHe/FH9M519rUySU4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te6X4U3e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797084945;
+	b=itBLb6gPqYxrrMjoJJ7ztK3fbuPS99Scx/s8+0OlHmBQ1tdq+ZbEyUk4KjN/qFi961Jo
+	 FQT462x5dzbA4rgf2hrsa8tJ5cFWzhap28FKJcBODuKHa+TC1MPNPto6e3lve6zy0NGob
+	 Uq7uz2ugQjM11mAuYctP3O38OwAAw/zma6fEpGoYVPUqLIR/Zm33Cvu1Str5CaVbQOcsl
+	 JGXJZ9ZM4Synza0lYq7rTV7svvnENtO0VqUBZ7Bx/N1zQ1zFhCBst6lTjzXMOFJbiVwGo
+	 coJ1x42svHBY6MYj/bUCGLsbnS8AZvuG5M7wCSfZ31RwBR49E33VyUffGr9rLvJ6M1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084945;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eNgpo98OCqmKMiF5CkPPDwaZTwCVlrKt0fNlM8NRx3Y=;
+	b=KSwL81modp39iY7vTS/nW9o68a+qHq0FjJ+qnqDMLul/qA8vL5Rj8TnpjUYT35otQ+Ly
+	 WeATvK52/xYPNThVAEH6Gpi5Yith+xpoltkjsJWFQvexewxQbe8n9FSprrKdsRyMNmo5I
+	 0CgehhKtFTzomWR+a4ZeNmSK7wdJLYGqzp6X6z1kG8O+fpMG6YLosXzQtwKFcyLjvl5KH
+	 9S4N4T6EdExvtcUUmrxg/BO4QJeqdTLlQWwrWit0/JjCZmkZWSFp2f7JBCPY2lceyWL1D
+	 ndA9Apg67nRYVPKcUzZZmHwm7i9h29pdwhMobcw70r7ok9k0t3krd5NCBf1EGjGxoZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7kjjshc;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF396606A31D;
-	Sat, 12 Dec 2026 14:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0EC606A31A
+	for <linux-ext4@vger.kernel.org>; Sat, 12 Dec 2026 14:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Te6X4U3e
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797084142;
-	b=alSXtKOM7k7kRrMhTcBwGFxRKQTuZIxKwgerlzQwZzhY1Beh4ez6BVKp02P/oayr34Ax
-	 AYJXQKElPR8tJmZ6S0ZT82oRBX2x4Wyo45mAb4HNCsgeOE7HBPOfaXm3BzBgESZWxP+i9
-	 rON2kFjiokve5VwtBoBSKvD/f/B01/f09ohQIBWiG3nbYQbm1wkASZ5KVDpMwpHqIhXMF
-	 w1DuqsN/pYQhyzyjmpvIPjTI0Mku3EPxecyYO1vWYvll+cjv11Q8cK/26CO5tDfSXWhqs
-	 NfKwhTbhLMTO7YW2IrlSDZVVbJUOZktgYJjHR2lKkO8dA5gF+L6K7K6ABQBejohC15Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797084142;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1ro6adzMaNmOPuBf7QRhfj5+V/3ZPbPlY5/4CBy8I4c=;
-	b=iQpORK2+1BD6ZScisNA0Jos8F2ZkueZ//sF7eGKWyo1rgduh+GgJv/DAL4rkPvseUfq+
-	 f/WXyQQ/2SAdBHSKbBAq94hXac6KHcuR+sYnuYAdUY4/2q+cmWon4vkUrYXbFMBaN9+Qz
-	 YrMIeZroeGpD3TvHz/h0gu6Z5M7eU+hOXN8/C+8OW54BixQ2AZzP8l4fm3T+j/cjXlJDg
-	 VOoyvsPLgy1c+AGUMkP+0AP8uTIAl9TBWwIleixXuYjsshWZlzXPHXy9qfYrcj5Ek396+
-	 7qWcjXUsy9yuYdJmuB077PKSZWDSHWuvxTosq1m0WyO1n5I9i6fhozxhBxGdXe7tsjA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87FA31F01569;
-	Sat, 12 Dec 2026 14:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7kjjshc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595EA1F00936;
+	Sat, 12 Dec 2026 14:15:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797084142;
-	bh=1ro6adzMaNmOPuBf7QRhfj5+V/3ZPbPlY5/4CBy8I4c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Te6X4U3e+cEuQWwhFJbwfvvLw1Yn7Nb0vRNloiSFxVAxWduN6NjdEL8RzB68xBKJC
-	 RJPszrwDefR+gbrQixAOvVjM3F4U7nF/WnL+VBQR21ikvexChYeh2SCWJOA91Q24G7
-	 8t7EdJLMaXhAQStTWhzGNdiKesG1BBqR1naOGLFglsJW9jovr4hBWQuR+C7EabOzdE
-	 1nqDEU6/43gKQmVQTtvGLPnuVYmS33OyKT1DQFRtGXuWjwMsq/bcyCppBtWMQuzOCc
-	 dk9KyL+DqMMjxNk0Z5g1Crcok0/EjZhPbySRXbwpgCygeung7j+We6LEI1L6jhSHx0
-	 7F1l2eLmIzg8g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0192652E96;
-	Sat, 12 Dec 2026 14:02:20 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Sat, 12 Dec 2026 09:02:19 -0500
-Subject: [PATCH] generic: kill a truncate just before it zeroes the EOF
+	s=k20260515; t=1797084945;
+	bh=eNgpo98OCqmKMiF5CkPPDwaZTwCVlrKt0fNlM8NRx3Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=M7kjjshc7FshsSfRRnHTGdgPdazKB4zBPI9EICbdyw4UPaG8KCvg+C3f5twfe8nEM
+	 2+g9GSZvX8wSblE1CmvjMWC6VSXniHErW3rK+oD65sVnyM4w/VOCuIzDvoNH3C8McX
+	 kZrM1r2uT3zM/eBFyziuldYYlrPG1Q3j5TQc1oONHF9llvw1cgWCT9hu+Oc3QS5e8r
+	 q/rADGIVQBuV4hV0BMPStDybotP/JDol/K/7Qb2+GnN9rcHfxuXJJjoMsZLrcClG68
+	 HmQ3B6EIvK0nMBvndS3DTQdf40aZ5GPv1uY5Q4R3r2AydkPaOsXstuBKfJgCANfm4w
+	 bZsplnDZDCU5w==
+Message-ID: <sashiko-outbox-265644@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] generic: kill a truncate just before it zeroes the EOF
  block
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christopher Lusk" <clusk@northecho.dev>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev>
+References: <20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -83,180 +60,122 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+2ACZImuUrpQnQaByWWCRRRv
- Huh7wDvQhNTach0weSrTfeKTK4jTMtYi7DOyATf++B8n7hIFdOJV902PsV2rYVDjDEN6SEuBnS
- Ej8lbj3/7fN33Dx3EZeFmAAAA
-X-Change-ID: 20261209-generic-kill-zeroing-68889497e186
-To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- Christoph Hellwig <hch@infradead.org>, Zhang Yi <yi.zhang@huawei.com>, 
- Christopher Lusk <clusk@northecho.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797084140; l=4917;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=tVWIOVA+q7Iejp/TDaATvW/+LBtwiyYL4PYnEexA8jg=;
- b=2yhD0iJbxC0Yx7QndahZcGEXbSzx6cLo+Wcaew1f18+VZWg/RH7Ec9iTpkIZxfskTm5MPoP6Z
- 66eaTUYyWRDD9exLR29TJdSa4ivCw22zV1zR8cx8H+XwqnCfJbzN8w2
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 14:15:44 +0000
 
-From: Christopher Lusk <clusk@northecho.dev>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] fstests: generic/816 fails on ext4 data=3Djournal as sync_range
+  skips writeback
+- [Medium] generic/816: post-remount data check passes on empty or short
+  file
+- [Medium] generic/816: hardcoded 8192-byte file inlined by Btrfs on
+  16K/64K pages
+- [Low] generic/816: poll loop ignores child exit and leaves stale PID
+  in _cleanup()
+--
 
-With -o buffered_iomap, ext4 zeroes the tail of the EOF block through
-iomap_zero_range(), which fails with -EINTR when a fatal signal is
-pending, and ext4_setattr() reports that as a filesystem error.
+commit 23ec2087c6f88570d073daa5111f3f69c2a9985e
+Author: Christopher Lusk <clusk@northecho.dev>
 
-Suspend the dm-delay device so the EOF block's writeback stays in
-flight, start a truncate into that block, and SIGKILL it while ext4
-waits for the writeback in truncate_pagecache(), just before it zeroes.
-The filesystem must stay writable, the data below the new size must be
-intact, and fsck must pass.
+generic: kill a truncate just before it zeroes the EOF block
 
-Without the fix, ext4 with buffered_iomap fails every run ("EXT4-fs
-error ... in ext4_setattr: error 4"); with it, it passes. ext4 without
-buffered_iomap and xfs pass either way.
+This commit adds a new fstest, generic/816, that suspends a dm-delay
+device to keep EOF block writeback in flight, kills a shrinking truncate
+while it waits on that writeback, and checks that the filesystem remains
+writable and data below the new EOF stays intact.
 
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
----
-Reproducer for "iomap: don't stop zeroing for a fatal signal" (v4):
-https://lore.kernel.org/r/20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev
+> diff --git a/tests/generic/816 b/tests/generic/816
+> new file mode 100755
+> index 0000000000000..4f8a1d16888ed
+> --- /dev/null
+> +++ b/tests/generic/816
+> @@ -0,0 +1,101 @@
 
-The test and this message were drafted with LLM assistance; I reviewed,
-tested and edited them.
----
- tests/generic/816     | 101 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/generic/816.out |   2 +
- 2 files changed, 103 insertions(+)
+[ ... ]
 
-diff --git a/tests/generic/816 b/tests/generic/816
-new file mode 100755
-index 0000000..4f8a1d1
---- /dev/null
-+++ b/tests/generic/816
-@@ -0,0 +1,101 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Christopher Lusk.  All Rights Reserved.
-+#
-+# FS QA Test 816
-+#
-+# Kill a shrinking truncate while it waits for the writeback of the EOF
-+# block. ext4 waits there (in truncate_pagecache()) before it zeroes the
-+# tail of that block, so the fatal signal is pending when it zeroes. The
-+# truncate may fail or complete, but the filesystem must stay writable, the
-+# data below the new size must be intact, and fsck must pass.
-+#
-+# ext4 mounted with -o buffered_iomap reported the -EINTR that
-+# iomap_zero_range() returned for a pending fatal signal as a filesystem
-+# error; other configurations are controls.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick rw
-+
-+_fixed_by_kernel_commit xxxxxxxxxxxx \
-+	"iomap: don't stop zeroing for a fatal signal"
-+
-+_cleanup()
-+{
-+	# Only wait for the truncate if its writeback can complete.
-+	if $DMSETUP_PROG resume $DELAY_NAME > /dev/null 2>&1 &&
-+	   [ -n "$pid" ]; then
-+		kill -KILL $pid > /dev/null 2>&1
-+		wait > /dev/null 2>&1
-+	fi
-+	cd /
-+	rm -f $tmp.*
-+	_cleanup_delay > /dev/null 2>&1
-+}
-+
-+. ./common/dmdelay
-+
-+_require_scratch
-+_require_dm_target delay
-+_require_xfs_io_command "sync_range"
-+
-+echo "Silence is golden"
-+
-+_scratch_mkfs >> $seqres.full 2>&1
-+_init_delay
-+_mount_delay
-+
-+file=$SCRATCH_MNT/file
-+$XFS_IO_PROG -f -c "pwrite -S 0x58 0 8192" -c fsync $file >> $seqres.full
-+
-+# Dirty the file again and start its writeback with the device suspended, so
-+# that the writeback stays in flight until the device is resumed.
-+$XFS_IO_PROG -c "pwrite -S 0x59 0 8192" $file >> $seqres.full
-+$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
-+$XFS_IO_PROG -c "sync_range -w 0 8192" $file || _fail "sync_range failed"
-+
-+# Shrink the file to a size inside the first block. The truncate waits for
-+# that block's writeback; kill it while it waits.
-+$XFS_IO_PROG -c "truncate 100" $file &
-+pid=$!
-+for ((i = 0; i < 100; i++)); do
-+	state=$($AWK_PROG '{ print $3 }' /proc/$pid/stat 2> /dev/null)
-+	[ "$state" = D ] && break
-+	sleep 0.1
-+done
-+echo "truncate state after $i polls: $state" >> $seqres.full
-+[ "$state" = D ] || _fail "the truncate did not block on the writeback"
-+# bash reports the killed job when it reaps it, so keep that in $seqres.full.
-+{
-+	kill -KILL $pid
-+	killed=$?
-+	$DMSETUP_PROG resume $DELAY_NAME
-+	resumed=$?
-+	[ $resumed = 0 ] && wait $pid
-+} >> $seqres.full 2>&1
-+[ $resumed = 0 ] || _fail "resume failed"
-+pid=
-+[ $killed = 0 ] || _fail "kill failed"
-+
-+size=$(stat -c %s $file)
-+echo "size after the killed truncate: $size" >> $seqres.full
-+case $size in
-+100|8192) ;;
-+*) echo "unexpected size $size" ;;
-+esac
-+
-+# The filesystem must still take writes.
-+$XFS_IO_PROG -f -c "pwrite -S 0x5a 0 4096" -c fsync $SCRATCH_MNT/after \
-+	>> $seqres.full || echo "write after the killed truncate failed"
-+
-+# The data below the new size must be intact.
-+_unmount_delay
-+_mount_delay
-+[ "$(head -c 100 $file | tr -d Y | wc -c)" = 0 ] || \
-+	echo "data below EOF changed"
-+
-+_unmount_delay
-+_cleanup_delay
-+
-+status=0
-+exit
-diff --git a/tests/generic/816.out b/tests/generic/816.out
-new file mode 100644
-index 0000000..a9d8f94
---- /dev/null
-+++ b/tests/generic/816.out
-@@ -0,0 +1,2 @@
-+QA output created by 816
-+Silence is golden
+> +file=3D$SCRATCH_MNT/file
+> +$XFS_IO_PROG -f -c "pwrite -S 0x58 0 8192" -c fsync $file >> $seqres.full
+> +
+> +# Dirty the file again and start its writeback with the device suspended=
+, so
+> +# that the writeback stays in flight until the device is resumed.
+> +$XFS_IO_PROG -c "pwrite -S 0x59 0 8192" $file >> $seqres.full
 
----
-base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
-change-id: 20261209-generic-kill-zeroing-68889497e186
+[Severity: Medium]
+Can this hardcoded 8192-byte file cause spurious failures on Btrfs with
+16K or 64K page and sector sizes?
 
-Best regards,
--- 
-Christopher Lusk <clusk@northecho.dev>
+With -o compress, the 8192 repeated 0x59 bytes fit in one sector, so
+btrfs_run_delalloc_range() -> run_delalloc_inline() inlines the extent
+into metadata and immediately ends writeback without submitting a bio
+to dm-delay.
 
+The truncate then never enters D state and the test fails.  Sizing the
+file to at least twice the larger of block size and page size avoids
+single-sector inlining.
 
+> +$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
+> +$XFS_IO_PROG -c "sync_range -w 0 8192" $file || _fail "sync_range failed"
+
+[Severity: Medium]
+Will sync_range -w fail this test on ext4 mounted with -o data=3Djournal?
+
+SYNC_FILE_RANGE_WRITE uses WB_SYNC_NONE, so ext4_do_writepages() skips
+committing the running jbd2 transaction.  Uncommitted journalled buffers
+only have BH_JBDDirty set, so ext4_bio_write_folio() submits no bio and
+immediately ends writeback.
+
+The truncate then finishes without entering D state, and the test spins
+for 10 seconds before failing instead of passing as a control.
+Excluding data=3Djournal with _exclude_scratch_mount_option would avoid
+the false failure.
+
+[ ... ]
+
+> +$XFS_IO_PROG -c "truncate 100" $file &
+> +pid=3D$!
+> +for ((i =3D 0; i < 100; i++)); do
+> +	state=3D$($AWK_PROG '{ print $3 }' /proc/$pid/stat 2> /dev/null)
+> +	[ "$state" =3D D ] && break
+> +	sleep 0.1
+> +done
+> +echo "truncate state after $i polls: $state" >> $seqres.full
+> +[ "$state" =3D D ] || _fail "the truncate did not block on the writeback"
+
+[Severity: Low]
+What happens if the backgrounded xfs_io exits early without blocking in
+D state?
+
+Running awk and sleep in the loop lets bash reap the exited child,
+removing /proc/$pid/stat and releasing the pid.  Because the loop
+ignores an empty or Z state, it stalls for 10 seconds, and _fail leaves
+pid set so _cleanup() runs kill -KILL $pid on a stale pid as root.
+
+Breaking when state is empty or Z, reaping the child if needed, and
+clearing pid before calling _fail avoids both the stall and signaling a
+recycled pid.
+
+[ ... ]
+
+> +# The data below the new size must be intact.
+> +_unmount_delay
+> +_mount_delay
+> +[ "$(head -c 100 $file | tr -d Y | wc -c)" =3D 0 ] || \
+> +	echo "data below EOF changed"
+
+[Severity: Medium]
+Does this check silently pass if $file is empty or shorter than 100
+bytes after remounting?
+
+The file size is only checked before _unmount_delay, and tr -d Y only
+counts non-Y bytes.  If on-disk recovery leaves fewer than 100 bytes,
+head -c 100 outputs those bytes, tr -d Y outputs nothing, and wc -c
+prints 0.
+
+Checking [ "$(head -c 100 $file | tr -cd Y | wc -c)" =3D 100 ] (or
+re-checking stat -c %s $file after remount) verifies both the length
+and contents.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-generic-ki=
+ll-zeroing-v1-1-8d0a02d26aba@northecho.dev?part=3D1
