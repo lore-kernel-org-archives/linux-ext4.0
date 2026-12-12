@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069496;
-	b=IhZwYHWuKSD9clMny7pHVixZwSXIP/e3VO/emya1rt0FmqJ1cpLtTEw+bklmemClyMa9
-	 DPlt6JBa0SXA/iUoaKVxE6VjO4yA7mGquZGLolPyC0VP2D7GWSNMV2QXnpdLjvee5adqz
-	 3NuTLDaCaqJfRusN83UFZARcOuyYJ8UJmUeXh7PxpX1Qx0g8HWCk7TlL8yl/xd/2hXRtZ
-	 BUFEXBxv/nN7eSmAVJk5Qy3BMuesBCkIJ4A413s9q0Xb1mCPZVOH9ZxNdm2EqXL0AFTAR
-	 gnMTgiKCinevdED/Ktnx5wSu5fRYUexiovCj75kJGuJ6DDcboIZw68CSoWd+MGfP+8w==
+	t=1797080701;
+	b=TG94Rzf4U9nqwY42wCXMG8V+70wRKWl12EO/VdAJe39YIobETRnqoo8n49ke1u7dsEgu
+	 m/8O3lluJR4b+cSpeMp55gqxbdOeKbNWsw46Qgmae+cmmHAf1rc6D1B16SQXXjWfbD7qq
+	 qkW6Capx1o60Dj8evmdze/ua9q0PJ0hLApNSKW2dJzlUqATUpteU7bY01zmpdz0jpgQcF
+	 9ub2S8P0pyEasA1aGgANPj2jzzDfgAkjELWqEWtt+2+ltImtpjlKFMxv/8teykY5LNxcF
+	 5c9G4iukIskYwM9W36BVPSo0drszAW+7ALcFWT9HnNAVEiS+ziYgvkTfCU46k7WD9Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069496;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TqRZZOORzg74oGmb84pTr1pLtlqxtPePH6eu4K3jPvQ=;
-	b=iL89co4IW2v17Euo4N9AwZdl06DDeLFQ/zvCkzfF7sevQBu+X20Vxs5t9k0REGkYqvKp
-	 zh+J+gmbmvRxVjtapLemHLpmP9UyE15VtqWn7Zg8A0uO0oXOpicdSuNEeGHmmRkQ7debG
-	 JKaP1bQKC9ynHWSrIalkm9zizAouMnR6ec3va71WDSSG4FLs/pjW8raaqgEAmE0L7729i
-	 5+jwGO8uyzGQAM2BAOGS/3upVcKSQXhWVkxxmxwYpzbrzycMx+IH05TbWQ1S05my6waiC
-	 jYNIilyiDqdLsyzDW3WPYi9ob/Z0NgEFduZQ4Hw7cnQILBQlE6WmxicN6Fap7Bc/sEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080701;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=w+MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=;
+	b=lRASdrdTvzVftE47W21flORWNVoL3l7L5HpuyuOHYPwB+kxdAse10ahXW5HU5tlt+/3W
+	 jIePXmVoL3IAAdJRKtG1hBYkZ8AXLsZ1uJlN2xSk8pJMFOTATDPAX78v/1ib0KG8Cg5r6
+	 SAuHLxMIrxz5yCCSj/YR56GzJ6W7sajunz4C+C1nyOVKDC2rb1hr3si6Ym4ERcNL7ZXHs
+	 jZBOj5WD7iNFVxItVhLDNDhSCEGo71OiXkWoVrVS+NuO4Z/P7qBiGSkaZ58/AgHFiARgk
+	 YqivnRj0g+41zR5TZzhkwj+YXs4LJBf2t1pZeYZB82Xnv2Px6tZNk5ZbzIrBsuWM+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRhKlQkH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="UTP+R/QB";
+	arc=none smtp.remote-ip=117.135.210.7
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23314606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 12 Dec 2026 09:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6031606A31A;
+	Sat, 12 Dec 2026 13:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6031606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRhKlQkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C131F00936;
-	Sat, 12 Dec 2026 09:58:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069495;
-	bh=TqRZZOORzg74oGmb84pTr1pLtlqxtPePH6eu4K3jPvQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NRhKlQkHyAZDEZjSGb7tyV5/OUJFvvMfVu000hvhmY5c2jilT/dLw5/LV/g5NJfP4
-	 xzyveFNQWxXrecIwRGLcNiQac3iHPsap5/Vs2l3jF9Ig+fh+1MTrAoY/Fa1URp+Y56
-	 eXY8fRxllUryeTp+8zkdLLozz21Z/TyRs3bYAKcY4yMID+X0aQFiYlQHgNwX26GSlM
-	 29Jc3aevjZhLnJlnFMZK3tEHseFm9IcV95P29PgwQcpAvoMrQPo5ITOWCmFC2EczSi
-	 jrKm6R5IIGxAB7CgOOsjr1JZxQKkUzQ1Yd15h/rm1DrtOUPEmGRY+X1CLLrkcGZXD4
-	 SEs02dvdcAOKg==
-Message-ID: <sashiko-outbox-265342@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.12.y] ext4: use fsdata to track inline data write
- state and fix race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
-References: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UTP+R/QB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=w+
+	MOzOr9oNJn5Q+YSzg011aXKt014ix+89S7HODpCzA=; b=UTP+R/QBw1n5h4MD2L
+	dNgImyvam0cX+9QU06zClKLH7C2DmVTt7zuAqayUDTT3u4gSDtArXKQHTGfRXse4
+	rNOKDKg5QhvplGC/hRJzWek/FEvi1m6w2d88tbM9u24s1tVpKF+bwSwU1yt18x5i
+	W7mpwfUANgsly6iz1oq330oSM=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3Nw5rRh1ry_CyFA--.30354S2;
+	Sat, 12 Dec 2026 21:04:44 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jan Kara <jack@suse.cz>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH] ext2: don't trace the kiocb after direct I/O was queued
+Date: Sat, 12 Dec 2026 21:04:42 +0800
+Message-Id: <20261212130442.1494142-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,33 +62,66 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:58:15 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Nw5rRh1ry_CyFA--.30354S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4Duw47WryrCF45uFyUWrg_yoW8uFykpr
+	98CF9rWr4kJrWS9FyDGa1UG342ya4kA3y5Xr10vw4YvFWUAwn8G3WxtF1Yyw45ZrZrZ3yY
+	vF4vkr98Ar10vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziYL9UUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwzOVmsdRmwdeAAA3G
 
-> From: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
->=20
-> commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
->=20
-> Instead of checking the live inode state (ext4_has_inline_data(inode)
-> and ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) in the
-> write_end handlers, use the fsdata parameter of the address space
-> operations to explicitly pass down the state in which write_begin
-> prepared the write.
->=20
-> A concurrent thread (such as ext4_page_mkwrite()) can convert the
-> inline data to an extent between write_begin and write_end. If this
-> happens, the write_end handlers would previously miss the inline
-> write_end path and fall through to extent-based write_end logic.
-> However, since block buffers were never allocated in write_begin,
-> [ ... ]
-> Signed-off-by: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> Link: https://patch.msgid.link/20260703045414.1768-1-aditya.ansh182@gmail=
-.com
-> Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+ext2_dio_read_iter() and ext2_dio_write_iter() should not dereference iocb
+after iomap_dio_rw() has queued asynchronous direct I/O and returned
+-EIOCBQUEUED.
 
-Sashiko has reviewed this patch and found no issues.
+Currently, ext2_dio_read_iter() and ext2_dio_write_iter() unconditionally
+call trace_ext2_dio_read_end(iocb, ...) and
+trace_ext2_dio_write_end(iocb, ...) even when ret == -EIOCBQUEUED. Once
+iomap_dio_rw() queues asynchronous I/O, the completion handler owns iocb
+and callers such as the LIO fileio backend may free the object embedding
+iocb inside ->ki_complete() before iomap_dio_rw() returns. When either end
+tracepoint is enabled, ext2_dio_class TP_fast_assign dereferences
+iocb->ki_filp, iocb->ki_pos, and iocb->ki_flags on freed slab memory,
+matching the bug class fixed in commit a63f17c4caca ("ext4: don't use
+the kiocb after a direct read was queued").
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-ext4inl-61=
-2-v1-1-c55d228e6886@certik.com?part=3D1
+Skip trace_ext2_dio_read_end() and trace_ext2_dio_write_end() when
+iomap_dio_rw() returns -EIOCBQUEUED.
+
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
+
+Fixes: 6e335cd789be ("ext2: Add direct-io trace points")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ fs/ext2/file.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ext2/file.c b/fs/ext2/file.c
+index f4607a039b0b..39a5ebe17f25 100644
+--- a/fs/ext2/file.c
++++ b/fs/ext2/file.c
+@@ -57,7 +57,8 @@ static ssize_t ext2_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	inode_lock_shared(inode);
+ 	ret = iomap_dio_rw(iocb, to, ext2_iomap_next, NULL, 0, NULL, 0);
+ 	inode_unlock_shared(inode);
+-	trace_ext2_dio_read_end(iocb, to, ret);
++	if (ret != -EIOCBQUEUED)
++		trace_ext2_dio_read_end(iocb, to, ret);
+ 
+ 	return ret;
+ }
+@@ -169,7 +170,8 @@ out_unlock:
+ 	inode_unlock(inode);
+ 	if (status)
+ 		trace_ext2_dio_write_buff_end(iocb, from, status);
+-	trace_ext2_dio_write_end(iocb, from, ret);
++	if (ret != -EIOCBQUEUED)
++		trace_ext2_dio_write_end(iocb, from, ret);
+ 	return ret;
+ }
+ 
+-- 
+2.43.0
+
