@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093858;
-	b=hHYFTiQAgZO2puA3Qh43uHjeuP3VOLPgYW4oiSkwYc0/EtnC/K12xVyiIiolX4FrNcBk
-	 LLrwM6T68LKIYJyMbHCFIB4mk8XkM2a4t+nVQmCAsllLb87NZbp0nLRJRvxTfvlKQFiZ8
-	 aoWuranZ0mTmdYPz5U5s+MJM//2+TNw8B6yvCntF8roznLYsgkpNlPFM6xe7cKiVvPr4x
-	 kYAlXQSgGeIEQBK0N38AdSmOgmFE/runkhpwe0BnHWzS7BvU7QG0yp3a/fCPTuGqJOiva
-	 4Wv2Ng3mBTF9aMha03M4NeMN6OAXMpNSi+Vpo12ZdfgkJ1PQFXm6NPnQ63bhhzxSceQ==
+	t=1797105740;
+	b=WoUKNbAb+/EdxmyU2xOwYpCU5vDAA1buF+b4J1/v6HPOvYpi/1QXfVmeJGYvOv2y6vvk
+	 aJMAXt7Awq2J+Srn+RUElps9roTNy5eEWIquLtfpO2TKo3jNlO5KWIdYnPviyeSoXdJRy
+	 xFyEU78VwegKNEiPavczrmvdbTV0BxD6Mi7qtKR8UlTMm6gVdaxLPA0Ugp3M0sUpA5VPI
+	 Ccx0cgq7K/N0mkfTD/EJze1QIEr2JU6RAou2QMw1vJkzkwzeTEDt0BNUXRTqSeXHm0Ulg
+	 e0voP5ew6ngTm0D0bthI7R7+yUpPxvz6gUPDVDEQbVNGtl5naateOAlbCklJTx7z9pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093858;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qt+F+NRwOEYSKyaBb1PaL/+8uxxHlv+CUQFabx/a88E=;
-	b=k3G8z5iXariv4ItDVcjKumU5ZInopKsuiQHX3oYAwR7IJSEuyrF+KY+ExMsMl9Cx2J1u
-	 I3Ud/sMHIjm174c58YeLqMI3tPo9YcXP4OdsS4e+fQTZdnpMxxVR5xlF3QkIMDjAgKDn5
-	 gSXXpBCmoP5tMxlitXB2VlW0STZhVFJLktGX4LgRbha25KzmwR5R0WF7XS3SYAlrGg6Zq
-	 Up9b+WRd5qB6w/6OpPzyTyYTaUxlYqE4yV+FpUdS+YZ64MXzj5UVnlxQAmPQ5t4K1soaR
-	 Mi5KIdMNnX93eMg6qHWmL0sLzB/I09lHSS40ppubFMOeVZt7d9/yhYIiDWR87ugqJDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105740;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=j92x94tSb8n6e3cw3D3MaDiiWRxxHjs/xOD8C2h6pH4=;
+	b=cceYnCt3NNK8DAloylLLWt4Huyqeda0ELSOCePnlqiCSV+aRiCuU6bkZCgMjiv/J0X2c
+	 NBIDZu34goOn8A0np4PEYdc/hBeynSLQKkN3T3/npqqiPgzNJMm7rvThGEmoFqrVdCgKP
+	 Nt+X765oxaA3Sz4zDT3CeVThgBb84fTeaoPqMk774PV5uOQkgOxSnSkjNhRoRhWAuSk0v
+	 LlC4Ii6Ok17uDpLpWfAOKiBTKWdF263WXtMVUVhFkZA86q4nJpDqzVHDtOBZjIH4IZ4Y9
+	 BKm2XC5iDLjBlWFObArp/6XAiFRRuYkWXYF0u1RYw2HJ1MNIkWFQIlog/a7oYT+zeqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JE99HmXa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+MDO09D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D40606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 12 Dec 2026 16:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E78B606A331;
+	Sat, 12 Dec 2026 20:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JE99HmXa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52511F00936;
-	Sat, 12 Dec 2026 16:44:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+MDO09D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1801F01568;
+	Sat, 12 Dec 2026 20:02:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093857;
-	bh=qt+F+NRwOEYSKyaBb1PaL/+8uxxHlv+CUQFabx/a88E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JE99HmXaIHlCAjYibaoj6Ac8wAwqjo7zvxOCQIMuErFAKzUBRkEq0pxlAPFaa0iH4
-	 rKGel8rrqQIP748JIVg1oiZR4Fg53XY/s5xmPMBNA0cvi654eqdh/CTy1U+ead1Wm8
-	 hs4qGiqzCpJGpJv89dH3hjGxwkxEBIJ8nKoZ9WgJXKDByvMYJMmTUDQqX6QYIi1yl6
-	 3jo0ALR4B3fdB4vGlP7U2aJLD3kKKVoJC3aApDcG7bTAAoVoD9jR4251qhKk+bgdG9
-	 LAJCt5ypvvO1QAEOdUWJU32J1P2iaSHX/a+Q7pC041Cwg7Pamm88mue9YkqWMcBk++
-	 0frlf7H9ezwbQ==
-Message-ID: <sashiko-outbox-265807@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/3] ext4: keep the split failure and cover it with
- kunit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifei Chu" <yifeichu24@gmail.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261212162122.916869-1-yifeichu24@gmail.com>
-References: <20261212162122.916869-1-yifeichu24@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797105740;
+	bh=j92x94tSb8n6e3cw3D3MaDiiWRxxHjs/xOD8C2h6pH4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=e+MDO09DHD5fUhbvXcJQT9xG36wdrE6P/wrYlKlr2kFpuOsPmrsh+YnnXoNgLL8a1
+	 dYwf0pJSEU9+KsBKsIaRKKEfrkX0EvTb8pRY25T4NkVs8f6xJpDE/OmfmrYtoHIf3f
+	 bto+MxeTMkdEQZQSYDIW8I0fbCWGtu95Rw/0a3wpjsnTQD+TBEdZFKDa2zWmztxkYo
+	 gaY/YY8ayvRffNbiW9ibp1eYbCWWy9NemqFKJ1fQ3VS6hnG5lfdBnMDSyemcQYVoWW
+	 xOxEI4GBfhYNYxj+a5p2AcX5Pef4+IblUUF7IfQ6PU5bxXXN4LDPQe51T1hQ7s+5ZF
+	 pP3aT2pZF3WJQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Aditya Prakash Srivastava <aditya.ansh182@gmail.com>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	linux-ext4@vger.kernel.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.12.y] ext4: use fsdata to track inline data write state and fix race
+Date: Sat, 12 Dec 2026 15:01:53 -0500
+Message-ID: <2026-12-12-1-daily-reply-0009@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
+References: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,10 +63,14 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 16:44:17 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has reviewed this 3-patch series and found no issues.
+> [PATCH 6.12.y] ext4: use fsdata to track inline data write state and fix race
+>
+> commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212162122.9168=
-69-1-yifeichu24@gmail.com
+Queued for 6.12, thanks.
+
+-- 
+Thanks,
+Sasha
