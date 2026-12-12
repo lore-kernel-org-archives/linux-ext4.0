@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083206;
-	b=LRWpPhzGekbteENjQrqjamZ9mF9NutxNg3/EKi7w5UNUj9nFpq5D6UAxOrVwzNyyfpWU
-	 2FFUn6EJT2hUWJ62x7GsdiywX2/22YYNRyL+65WBgm2uSB/alxr4CnVdEUtDTcThPbugN
-	 64zoPjQyNFDfG/0EkDede7XZcXyGojSChYtHdnDi07RkdAAqKcq3X098JEHbFWWuGT5Cc
-	 +A90nyZZBILrSrSRGhJk0/KbKd4b1jrnLF8qCIi3IlqWWNVHw2466/613PpRnVBOIUX4k
-	 qBPjeWzGcY3zxft3em14HBrkjCykYgfyWSM9/nnkFunqMx60PsM1oIW8Ckoe8KpMaSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083206;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7xjTatYqPXqEWNj9qKxfmyNpfWXa7Z5XAQbSMQrCfls=;
-	b=BciDhBwbuAcwlBSq5q5Hn4MR8NRjUb85BLJH1LY0wMcSe8a5NnmQ7X8DoVbMfaLTaYzJ
-	 mSWsLIBUSUlGT+q2uwCvOsjpuCiuzDptTHotJ7vIM/pyJi4uG2Jmuik+RYn2Lvh/8Thzw
-	 K9XaFksMqopcgBlgoNlleOE41Ip4VIyilKmV80I3NxkhV8XBRvYWy2ViKkyTYy/VE2BYf
-	 X3WD+542tK1kB3teQdVBNhjT4HIu4OBw0c8sMKsuzXMP07PrrgxexbFnW+UOjUd0P6wGz
-	 ri5QqZQfqY5qD5Kj2/80ZCDpTW04Jo5eSLD/Ee+pkUJgB1P7y85A9/qyi3YipvQpDzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpgsGq6V;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797083894;
+	b=ZbykS2xWDew/WN9DXPp0aA/B53ioRO2VGGgtWGwb3rgNV0LV+kNvDc9w7mtlB/wsZ5dV
+	 U6bsyKdu8ANHzeeCPoGMcwp9o120klcbBpgW4fyFDffKB9AsAw8XHa4cQ5xIZM4lFIwnG
+	 1O7DwnazNHCaa7iXrKj/RU4EObU0QW4PcZO5g9kD4Ubq7AN8SFO0IyiEoeI8RXMPdGWhc
+	 C4SEMwJ+Ch4JXnxDJtkUn8Cwzg0zgiBFNM1CvPrjroJbbFC6FH0yAYd6uSaqddSNeled4
+	 Yc2AEnDN9CLBXpc1n/BI1OCSBbrER3gQF0Q5kSI54bKNvyzWrcjA1WWoyZzPHLPl4Gw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083894;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=QhW3eartGp6qLuE3BnYgWyh5/6d6PLjkEOlTJl04Spm5FJKN5QRs4Ev5/2Ofl/zstqRt
+	 iulNGH1zPChLIkXetlVOhNzsrI5+h/cWGUUkLen1h+Ou8Pr6+l7HDnS/9TAGoUJOHa0YX
+	 vNgAU80ONqO8vW6kL3+aRLIv0TOR73OTL61AKjtvqssT6SZlVOZc4wpsJoxCBLYefn30E
+	 SAc5CMnkjGkKgcW0Jh3Wj8oy/1+lOgPxs9jgOi6YdzfudQH3AkE+LM99cUg0WC7N8bIBK
+	 X+kkbvdJJpECPDlGgdWGJBXvJdj4oRD+aCsMzxpVEFX7mjlEjIAJWPaMpXBpV0326lQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB462606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 12 Dec 2026 13:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8F0606A32F;
+	Sat, 12 Dec 2026 13:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpgsGq6V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70ED01F00936;
-	Sat, 12 Dec 2026 13:46:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797083894;
+	b=tstroRS1yWW7USYAeDpCwkp+3Ll1g7s9KnMkSK/2SBhhTI+Uwjxa2FAW5xvLKl0rrDqs
+	 hR2YaIHdgPIFTbIlFYD8z9dgrruQY6s3d0Q/cO3GWawzTmRgQE1+nSS5HkJHoJcwln6gB
+	 e7iyt9LxzBuJBFOUNXi1xCoe/BVNP30NA4q2wIvh1rpTLTTMWoJTKWmFI2o7fI/fgLRzY
+	 UWM0aT+pq0qxYjmHPc7FOog9sS8ZELEs3dLf3J/192bkIZRSCcoeRqgm0tY+ZnjU2uxzE
+	 PWRKT5IpAnOwUWK/VAcEYkxsBW3DRl1F93kr+vEUsq1hIvubuor72+GCYI97V2Kc44w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797083894;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=w2WbVz7jJox0kH0d2hSggyQaUaJJHUPxRJVe7WUzu3hfVTFvKmTwAwLfK2lZmKIUOeBl
+	 Brm/jlmSIRQlHJshNixxdhLLZMjk9Ywui4BRRZH+eR5HHmZUSi9fyny28731Qz944glhA
+	 Jsc8zksGm/D/gSW/XhEbzeEVbKLGkQCwjjh5CEdKZBBzfPm+D+jJPOTEaFBnH3lPg9o6o
+	 pgkdRoVaXgSFgoufmImv82aPmR/UcxTmtLYMTXbP7nMsO9UE0QsW30h1CGgN5/YsH1pRQ
+	 up+KhDo8xz48SPIzVfnS7korQida24e3ECGXFPxE3tXP7yCyomnp7mX35PVUGP6lW9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 670B71F01562;
+	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083205;
-	bh=7xjTatYqPXqEWNj9qKxfmyNpfWXa7Z5XAQbSMQrCfls=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hpgsGq6VU8QFwSqvh7sNaJxsZ/KDj3QO4e8bBvd/6zLEZiZeIQ3ncCjk7rdYwcny+
-	 VomE5u+ZtJVwf5yYVfxCWoEalZAV/trdpwy6wBzfa/3uYvi0xu9ZjHIg4Xxz/OBPxd
-	 xZEIFqKxwucfyAmjQqqJGYEO+DJapCsYoVGEl6hdrnjrm0LMI9nGsHGXMdH5knvbWj
-	 2DQVPtspFGaCNYd9bJMA/8ZqCRkg6gnnd7M+hfaio+Xty4HamBOUijV7TOFvNBScKg
-	 6N9/jMTfr7irE0x2U23DFB+UB3DpJEcyK0ROsxTjDINR36twzxtKIUhmJbD27yLaP5
-	 iqm5VzSlae6Yw==
-Message-ID: <sashiko-outbox-265607@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: reject removal of a missing xattr entry in
- ext4_xattr_set_entry
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zizhen Liu" <pointerliu@126.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261212133057.1514128-1-pointerliu@126.com>
-References: <20261212133057.1514128-1-pointerliu@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797083894;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HFaAdpCkbRD6B4inK6GOxZgrKbq59sz63tdSF7pZ/jrGgWU78FJyKo5h76+RN68bc
+	 5qbQJtoLoiYdGaLb7/FzI3NHh74xlP2ONxr7GMPoTm6vNhiw80QhGhyh1aVnWJy3xk
+	 jWxtc+vUnkTofoNx6JmUlVESUT/uEua5j9wdGVW77QVEk+MZHABicuo2ofOsKG9caQ
+	 LdoIel4kLXVgr4DdmBB9aj6qnavGdsg9rnabb759j6sTHHgBKjrld7+fjx5WG5zGet
+	 VVbe63L/SCHSAFjhr0anm1cbM9EL6BPce+0hFUmtVE1hZEO26hIWl8JtuR62B8//My
+	 GBmeWiQ4qm+KA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E526452EE5;
+	Sat, 12 Dec 2026 13:58:12 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Sat, 12 Dec 2026 08:58:03 -0500
+Subject: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,68 +82,155 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:46:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+In-Reply-To: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083892; l=4148;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=HpxsiFQnLfUnj/JFlvqWVy5Ol/U4QP4yIYaBAZ8cQbM=;
+ b=k3HbQPkcAnDO8M5Xhkf0U485LpjOelyCcGi7GlAiAkOIZKRK6n+bxMrqNWeWHjt2b+SWvvzKH
+ YLHxnupsarlCcbm3ldl5cke4R40EJ7X0sthxQlW/N2DzAVDC7VY8slB
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: Fixes trailer cites refactoring commit dec214d00e0d
---
+From: Christopher Lusk <clusk@northecho.dev>
 
-commit c560434541440373f10daf778b66c295818dde0e
-Author: Zizhen Liu <pointerliu@126.com>
+Add a variant of iomap_zero_range() whose zeroing stops with -EINTR
+when a fatal signal is pending. It sets a new iter flag,
+IOMAP_KILLABLE.
 
-> ext4: reject removal of a missing xattr entry in ext4_xattr_set_entry
->
-> When removing an extended attribute (!i->value), ext4_xattr_set_entry()
-> should only shift the entry list when s->here points to a valid found
-> entry that ends at or before the list terminator.
->
-> Commit e290c77088e6 ("ext4: fix OOB memmove in ext4_xattr_set_entry")
-> currently validates the value offset before the value-removal memmove()
-> when !s->not_found && here->e_value_size && !here->e_value_inum, but
-> leaves the subsequent name-removal memmove() unguarded. When
-> ext4_xattr_ibody_find() skips searching the in-inode xattr space because
-> EXT4_STATE_XATTR is clear, it returns 0 and leaves is->s.not_found at
-> the caller's initializer (0 in ext4_destroy_inline_data_nolock()), so
-> ext4_xattr_set_entry() treats the insertion point s->here =3D=3D last as a
-> found entry. If the bytes at s->here carry e_value_size =3D=3D 0 or a
-> non-zero e_value_inum, the value-removal guard is bypassed and execution
-> reaches the name-removal memmove().
->
-> Subtracting EXT4_XATTR_LEN(name_len) from last then underflows the
-> (void *)last - (void *)here + sizeof(__u32) length calculation in
-> size_t, causing memmove() to overrun the buffer and crash the kernel on
-> a crafted or corrupted inline-data ext4 filesystem image.
->
-> Require every removal to be backed by a found entry (!s->not_found) that
-> ends at or before last before executing either removal memmove(), and
-> otherwise report EXT4_ERROR_INODE() and return -EFSCORRUPTED.
->
-> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-> developed for academic research, and verified in QEMU on mainline v7.4-rc=
-6.
->
-> Fixes: dec214d00e0d ("ext4: xattr inode deduplication")
-> Fixes: e290c77088e6 ("ext4: fix OOB memmove in ext4_xattr_set_entry")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zizhen Liu <pointerliu@126.com>
+No change yet: iomap_write_begin() already stops zeroing for a fatal
+signal.
 
-[Severity: Low]
-Should the first Fixes tag cite 67cf5b09a46f ("ext4: add the basic function
-for inline data support") instead of dec214d00e0d ("ext4: xattr inode
-deduplication")?
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+ fs/iomap/buffered-io.c | 34 +++++++++++++++++++++++++++++-----
+ fs/iomap/trace.h       |  3 ++-
+ include/linux/iomap.h  |  4 ++++
+ 3 files changed, 35 insertions(+), 6 deletions(-)
 
-Commit dec214d00e0d ("ext4: xattr inode deduplication") only refactored
-ext4_xattr_set_entry(); the unguarded name-removal memmove() dates back to
-ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3").
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..9bf7eed9b2b8 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1767,17 +1767,17 @@ iomap_fill_dirty_folios(
+ }
+ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
+ 
+-int
+-iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+-		iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private)
++static int
++__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
++		void *private, unsigned int flags)
+ {
+ 	struct folio_batch fbatch;
+ 	struct iomap_iter iter = {
+ 		.inode		= inode,
+ 		.pos		= pos,
+ 		.len		= len,
+-		.flags		= IOMAP_ZERO,
++		.flags		= IOMAP_ZERO | flags,
+ 		.private	= private,
+ 		.fbatch		= &fbatch,
+ 	};
+@@ -1816,8 +1816,32 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 	}
+ 	return ret;
+ }
++
++int
++iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, 0);
++}
+ EXPORT_SYMBOL_GPL(iomap_zero_range);
+ 
++/*
++ * Like iomap_zero_range(), but a fatal signal stops the zeroing with -EINTR.
++ * For callers that zero a range as large as the user makes it, such as up to
++ * an initialized size, and that can back out when the zeroing fails.
++ */
++int
++iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, IOMAP_KILLABLE);
++}
++EXPORT_SYMBOL_GPL(iomap_zero_range_killable);
++
+ int
+ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+diff --git a/fs/iomap/trace.h b/fs/iomap/trace.h
+index d36a77b854aa..9b7f8a8255bb 100644
+--- a/fs/iomap/trace.h
++++ b/fs/iomap/trace.h
+@@ -104,7 +104,8 @@ DEFINE_RANGE_EVENT(iomap_zero_iter);
+ 	{ IOMAP_UNSHARE,	"UNSHARE" }, \
+ 	{ IOMAP_DAX,		"DAX" }, \
+ 	{ IOMAP_ATOMIC,		"ATOMIC" }, \
+-	{ IOMAP_DONTCACHE,	"DONTCACHE" }
++	{ IOMAP_DONTCACHE,	"DONTCACHE" }, \
++	{ IOMAP_KILLABLE,	"KILLABLE" }
+ 
+ #define IOMAP_F_FLAGS_STRINGS \
+ 	{ IOMAP_F_NEW,		"NEW" }, \
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4f..59b76b3a5481 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -212,6 +212,7 @@ struct iomap_write_ops {
+ #endif /* CONFIG_FS_DAX */
+ #define IOMAP_ATOMIC		(1 << 9) /* torn-write protection */
+ #define IOMAP_DONTCACHE		(1 << 10)
++#define IOMAP_KILLABLE		(1 << 11) /* zeroing stops for a fatal signal */
+ 
+ /*
+  * Return the existing mapping at pos, or reserve space starting at pos for up
+@@ -454,6 +455,9 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
+ int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
+ 		bool *did_zero, iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
++int iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private);
+ int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
 
-The .not_found =3D 0 initializer in ext4_destroy_inline_data_nolock() was
-added by 67cf5b09a46f ("ext4: add the basic function for inline data
-support"), which e290c77088e6 ("ext4: fix OOB memmove in
-ext4_xattr_set_entry") already cites.
+-- 
+2.56.1
 
-Citing the refactoring commit can misguide stable backport selection.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212133057.1514=
-128-1-pointerliu@126.com?part=3D1
