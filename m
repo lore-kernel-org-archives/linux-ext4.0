@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797139579;
-	b=oS165VY4kjOhfkbdNQlAAMu5neqS4Ooo282F4P9bxSI2Tg39o1ueWgv5VQoo2gGiPK5e
-	 Jk/i0ynBQFNRfdwAXDHqFFGtwrPTJF0NiejGJQPqNo0u/i48nCLFCjkOmHLr5N/W+/yDP
-	 ZgNkjNcCc4HU7viUxneq1eMFbHO/JiHTAJNzhQiBiAryTe8zPqh0YFIJe3HRXnUy6n8mo
-	 ks1iCvxiHAt9X/hz2cRNKU4gMUX8jqeNCEocGMs5fcf1cpa9Gw1wBXXa27IKISHjMwOwQ
-	 RpCrHffHXod0amnrYAfL0bVadsPUbTKr+ozxO4b6QDUdyDlb/BX0IldYDjRw4ypJagw==
+	b=2PqEzUR6YWcjLGxd8Mk7TR+SjM1L1Z2udct/UHOUUr+UlJri6oxmoIYUSU7CftP9WrD6
+	 f1SguiLM58SAwNjDkSzRbI1BZtsacVgV5kBP0XZCcRLUBxARPTfeSodAED9kWZ1BGaerw
+	 +4Yry+cNloZpsCZZhkmZGSM1nt/Q4t0jWTuKGnzA/q7zmQ1gd4ul9goMy4y93UVoGoPOn
+	 cIE4ciY9l2Cx1XjcZTrm4T4mtrDFXMqJ7dtmRatnKYL0wO/wUQ2vOm9RGbC7m/TUdwMKK
+	 CtpxxUTWnxQ5/XujG84HJlPWbF+62OcaDxCbDrZzpLLX2uWjuVxhTYxeN4BufcmTtSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797139579;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NyZ5IveXndpJb5EglRpsDu2p9Oi89Arjj5PHL/pjl5k=;
-	b=mnkP9SAPsZ73DqlU+ycgBjIzesFP7FNuRXrSLdMTwQ5vvKWxuH6nWZEgFs7iqMggViZp
-	 9yusLT6904B/EO+yA4XDPYTUTIGKELFN0U7BfgJ2ISHvwxXxqWtyR7i0n6riVREjqPtpd
-	 kxX07Q1cBetl1CEGi3/FUk755keO/XxZ7i/RP4/7/RohM7tw48p2Msx0I8+hJA0oFjUsC
-	 zit1yzxdM3MYx/uVOoEzyM4CF1CHBPg1SZgXnnfEDv9wl2OvLg0TNaTG4Xrq5O01NSHDr
-	 PwtFZ7mic8o/o00kHW4os4u6ESCxNVxDpGDgkcv4MMWr65MzauerqAkWvzFgW5qGlUQ==
+	 Content-Transfer-Encoding;
+	bh=ArZ+N5iBvPPQBbxpdCwblboADQh1RW7yVKoQ5XGwKss=;
+	b=43wYgzreWpOl8bMMITEvJoAeB28ywrZoFIVJb6cCf5Ekr5vWnV1fJeuRKjowCl6wa5g0
+	 O995GAXXs+CxihnltzNK96aNSQmAbaLf2pJ9aVXyXXA7SaN92f4ULEeTq7hB7JN8mH2RN
+	 +TFh+3Bmp6WNZBmn0L4ZIYQ4ggTc5QWMyiFu9qCxxYnLRetQ6djOWrgvrjn09JbREqsVj
+	 mkJvlqu2S/QWeh1i7tAhEutQ2rRi0jFUSznfYn9aZ4qeK1zNdmRELXCRO5yrHVIO8DrpH
+	 wLP7O9bRBw5EK4RMYMO0KfxB0ynU3GGQDRDLn4uYPssmu88FYekG9dKGtgT2bkzJBxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mit.edu;
 	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=WxWadcX2;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=TltciUPz;
 	arc=none smtp.remote-ip=18.9.28.11
 Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FF8606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9800C606A338
 	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96FF8606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9800C606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=WxWadcX2
+	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=TltciUPz
 Received: from trampoline.thunk.org (pool-173-48-102-67.bstnma.fios.verizon.net [173.48.102.67])
 	(authenticated bits=0)
         (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6BD5Q7um032386
+	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6BD5Q794032404
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
 	Sun, 13 Dec 2026 00:26:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1797139568; bh=NyZ5IveXndpJb5EglRpsDu2p9Oi89Arjj5PHL/pjl5k=;
-	h=From:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	b=WxWadcX2WehiIkYaYZYFEzw9eLJ2aLTDxxrxBYOIdmaC5XHXYU5eochNGkFGSlOdv
-	 PO2kHJH+XHAX9SdULlAb0Xsrr4s7TWqnu9dgMrWF2V9unNrS0MyW0Nlub8MhnQdQs6
-	 9A/E9sGy6ZI/G8+192LqUxQcIyiUkus7fyIgWuK5ch7OvRAh+CbQBzxdM+fAZLD/s2
-	 MKKTxxtI890l6KMjuxDLR0DnseamsZijLD83/+F5pC8qfAJ/EjdOlJVY521nBgOuWb
-	 XC2C932hXBsPqBKlhx2eno9Dq9Y56lzvJpiaFJ2laNxNqWL/d8lsC7ueV53R3B0ape
-	 VZYM+Oc6dL10g==
+	t=1797139568; bh=ArZ+N5iBvPPQBbxpdCwblboADQh1RW7yVKoQ5XGwKss=;
+	h=From:Subject:Date:Message-ID:MIME-Version;
+	b=TltciUPzB1HT5lcZRe7HODywKDeGN+/ApQWMP3BBH0nySeRzQZtM05Gf2iErNKsna
+	 JRgec3jThwab7LhjHXKQBqORYRWGTGVlW0wsJyr7XIxqK1RlFFEdAwUgiPDw/DhRL4
+	 1eldX+admwHk+gD+1Z35qZFCJWFPzMKloTcqqvIuEKkG0tFc0+ZdDs0TzmBY7qrscO
+	 L5TgOvP1/CGOp/eAOuOoTVWPk+4EtsKqXle9mP/rAyC5B00Isayfqms/wiZFr2vGhn
+	 amKfSzafx0HuFe0rlJSZSmcjTXh45fX3vTR52BKQEaIRHI0F85nec+KuF84FkGruck
+	 7229fqxUZyGcQ==
 Received: by trampoline.thunk.org (Postfix, from userid 15806)
-	id 7B1482E0135; Sun, 13 Dec 2026 00:26:05 -0500 (EST)
+	id 934892E013C; Sun, 13 Dec 2026 00:26:05 -0500 (EST)
 From: "Theodore Ts'o" <tytso@mit.edu>
 To: Ext4 Developers List <linux-ext4@vger.kernel.org>
 Cc: "Theodore Ts'o" <tytso@mit.edu>
-Subject: [PATCH 05/15] jbd2: add KUnit test infrastructure and smoke tests
-Date: Sun, 13 Dec 2026 00:25:51 -0500
-Message-ID: <20261213052604.3026989-6-tytso@mit.edu>
+Subject: [PATCH 11/15] jbd2: add KUnit tests for fs/jbd2/transaction.c
+Date: Sun, 13 Dec 2026 00:25:57 -0500
+Message-ID: <20261213052604.3026989-12-tytso@mit.edu>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213052604.3026989-1-tytso@mit.edu>
 References: <20261213052604.3026989-1-tytso@mit.edu>
@@ -67,3247 +67,2783 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add KUnit build integration and a shared in-memory block-device testn
-fixture for fs/jbd2, following the fs/ext4 KUnit conventions.
-
-Also add support for reporting code coverage using gcov for only the
-production source files.
+Add fs/jbd2/transaction-test.c (suite jbd2_transaction_test) covering
+single-thread handle lifecycle, credit and revoke accounting, restart
+and barrier primitives, buffer access/triggers/dirtying, and forget and
+buffer filing primitives in fs/jbd2/transaction.c, exporting the needed
+internal helpers for jbd2-test via EXPORT_SYMBOL_FOR_JBD2_TEST().
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 ---
- fs/jbd2/.kunitconfig    |    5 +
- fs/jbd2/Kconfig         |   26 +
- fs/jbd2/Makefile        |   42 +
- fs/jbd2/jbd2-test-lib.c | 2178 +++++++++++++++++++++++++++++++++++++++
- fs/jbd2/jbd2-test-lib.h |  400 +++++++
- fs/jbd2/jbd2-test.h     |   14 +
- fs/jbd2/journal-test.c  |  505 +++++++++
- 7 files changed, 3170 insertions(+)
- create mode 100644 fs/jbd2/.kunitconfig
- create mode 100644 fs/jbd2/jbd2-test-lib.c
- create mode 100644 fs/jbd2/jbd2-test-lib.h
- create mode 100644 fs/jbd2/jbd2-test.h
- create mode 100644 fs/jbd2/journal-test.c
+ fs/jbd2/Makefile           |    2 +-
+ fs/jbd2/journal.c          |    1 +
+ fs/jbd2/transaction-test.c | 2652 ++++++++++++++++++++++++++++++++++++
+ fs/jbd2/transaction.c      |   10 +
+ 4 files changed, 2664 insertions(+), 1 deletion(-)
+ create mode 100644 fs/jbd2/transaction-test.c
 
-diff --git a/fs/jbd2/.kunitconfig b/fs/jbd2/.kunitconfig
-new file mode 100644
-index 000000000000..e1ca40fd286e
---- /dev/null
-+++ b/fs/jbd2/.kunitconfig
-@@ -0,0 +1,5 @@
-+CONFIG_KUNIT=y
-+CONFIG_EXT4_FS=y
-+CONFIG_PROC_FS=y
-+CONFIG_JBD2_DEBUG=y
-+CONFIG_JBD2_KUNIT_TESTS=y
-diff --git a/fs/jbd2/Kconfig b/fs/jbd2/Kconfig
-index 9c19e1512101..d326062d1a29 100644
---- a/fs/jbd2/Kconfig
-+++ b/fs/jbd2/Kconfig
-@@ -32,3 +32,29 @@ config JBD2_DEBUG
- 	  number between 1 and 5. The higher the number, the more debugging
- 	  output is generated.  To turn debugging off again, do
- 	  "echo 0 > /sys/module/jbd2/parameters/jbd2_debug".
-+
-+config JBD2_KUNIT_TESTS
-+	tristate "KUnit tests for jbd2" if !KUNIT_ALL_TESTS
-+	depends on JBD2 && KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds the jbd2 KUnit tests.
-+
-+	  KUnit tests run during boot and output the results to the debug log
-+	  in TAP format (https://testanything.org/). Only useful for kernel devs
-+	  running KUnit test harness and are not for inclusion into a production
-+	  build.
-+
-+	  For more information on KUnit and unit tests in general please refer
-+	  to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
-+
-+config GCOV_PROFILE_JBD2
-+	bool "Enable GCOV profiling on jbd2"
-+	depends on JBD2 && GCOV_KERNEL
-+	help
-+	  Enable GCOV profiling on the jbd2 production object files for checking
-+	  which functions, lines, and branches are covered during testing.
-+
-+	  If unsure, say N.
 diff --git a/fs/jbd2/Makefile b/fs/jbd2/Makefile
-index 126b4da6c7de..c8892eec66e2 100644
+index 3d676309b473..ff88f348a0fa 100644
 --- a/fs/jbd2/Makefile
 +++ b/fs/jbd2/Makefile
-@@ -6,3 +6,45 @@
- obj-$(CONFIG_JBD2) += jbd2.o
- 
+@@ -8,7 +8,7 @@ obj-$(CONFIG_JBD2) += jbd2.o
  jbd2-objs := transaction.o commit.o recovery.o checkpoint.o revoke.o journal.o
-+
-+jbd2-test-objs := jbd2-test-lib.o journal-test.o
-+obj-$(CONFIG_JBD2_KUNIT_TESTS) += jbd2-test.o
-+
-+ifdef CONFIG_GCOV_PROFILE_JBD2
-+GCOV_PROFILE_transaction.o := y
-+GCOV_PROFILE_commit.o      := y
-+GCOV_PROFILE_recovery.o    := y
-+GCOV_PROFILE_checkpoint.o  := y
-+GCOV_PROFILE_revoke.o      := y
-+GCOV_PROFILE_journal.o     := y
-+endif
-+
-+# Standalone convenience target for UML KUnit GCOV coverage reports.
-+# Usage: make -C fs/jbd2 kunit-gcov [JBD2_GCOV_BUILD_DIR=/tmp/kunit-jbd2-gcov]
-+KSRC ?= $(abspath ../..)
-+JBD2_GCOV_BUILD_DIR ?= $(KSRC)/.kunit-jbd2-gcov
-+JBD2_GCOV_BUILD_ABSPATH := $(abspath $(JBD2_GCOV_BUILD_DIR))
-+JBD2_GCOV_MAKE_OPTS ?=
-+JBD2_LCOV_OPTS ?= --branch-coverage --ignore-errors inconsistent,inconsistent
-+JBD2_GENHTML_OPTS ?= --branch-coverage --ignore-errors inconsistent,inconsistent,missing
-+
-+.PHONY: kunit-gcov
-+kunit-gcov:
-+	rm -f $(JBD2_GCOV_BUILD_ABSPATH)/fs/jbd2/*.gcda
-+	$(KSRC)/tools/testing/kunit/kunit.py run \
-+		--kunitconfig=$(KSRC)/fs/jbd2/.kunitconfig \
-+		--kunitconfig=$(KSRC)/tools/testing/kunit/configs/coverage_uml.config \
-+		--build_dir=$(JBD2_GCOV_BUILD_ABSPATH) \
-+		$(addprefix --make_options=,$(JBD2_GCOV_MAKE_OPTS)) \
-+		--jobs=$$(nproc)
-+	lcov $(JBD2_LCOV_OPTS) --capture --directory $(JBD2_GCOV_BUILD_ABSPATH)/fs/jbd2 \
-+		--base-directory $(KSRC) \
-+		--output-file $(JBD2_GCOV_BUILD_ABSPATH)/jbd2-raw.info
-+	lcov $(JBD2_LCOV_OPTS) --extract $(JBD2_GCOV_BUILD_ABSPATH)/jbd2-raw.info \
-+		'*/fs/jbd2/journal.c' '*/fs/jbd2/transaction.c' \
-+		'*/fs/jbd2/commit.c' '*/fs/jbd2/checkpoint.c' \
-+		'*/fs/jbd2/revoke.c' '*/fs/jbd2/recovery.c' \
-+		--output-file $(JBD2_GCOV_BUILD_ABSPATH)/jbd2.info
-+	lcov $(JBD2_LCOV_OPTS) --summary $(JBD2_GCOV_BUILD_ABSPATH)/jbd2.info
-+	genhtml $(JBD2_GENHTML_OPTS) --output-directory $(JBD2_GCOV_BUILD_ABSPATH)/html \
-+		$(JBD2_GCOV_BUILD_ABSPATH)/ext4.info $(JBD2_GCOV_BUILD_ABSPATH)/jbd2.info
-diff --git a/fs/jbd2/jbd2-test-lib.c b/fs/jbd2/jbd2-test-lib.c
+ 
+ jbd2-test-objs := jbd2-test-lib.o journal-test.o revoke-test.o \
+-		  recovery-test.o checkpoint-test.o
++		  recovery-test.o checkpoint-test.o transaction-test.o
+ obj-$(CONFIG_JBD2_KUNIT_TESTS) += jbd2-test.o
+ 
+ ifdef CONFIG_GCOV_PROFILE_JBD2
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 8280424ad54a..ad0f3f5fcd4f 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -2899,6 +2899,7 @@ struct journal_head *jbd2_journal_add_journal_head(struct buffer_head *bh)
+ 		journal_free_journal_head(new_jh);
+ 	return bh->b_private;
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_journal_add_journal_head);
+ 
+ /*
+  * Grab a ref against this buffer_head's journal_head.  If it ended up not
+diff --git a/fs/jbd2/transaction-test.c b/fs/jbd2/transaction-test.c
 new file mode 100644
-index 000000000000..88ce14a16e55
+index 000000000000..8863ebef6fa2
 --- /dev/null
-+++ b/fs/jbd2/jbd2-test-lib.c
-@@ -0,0 +1,2178 @@
++++ b/fs/jbd2/transaction-test.c
+@@ -0,0 +1,2652 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Shared KUnit test fixture for fs/jbd2.
-+ *
-+ * Provides a memory-backed bio-based gendisk (dense and sparse rbtree modes),
-+ * I/O logging, fault injection, deterministic pause points, an independent
-+ * journal image builder, crash snapshot/restore, a second-thread worker
-+ * helper, an anonymous VFS superblock for inode journals and file-mapping
-+ * folios, and a private procfs reader.
++ * KUnit tests for fs/jbd2/transaction.c (single-thread coverage).
 + */
 +
-+#include <kunit/resource.h>
 +#include <kunit/test.h>
-+#include <linux/backing-dev.h>
-+#include <linux/bio.h>
-+#include <linux/blkdev.h>
 +#include <linux/buffer_head.h>
-+#include <linux/crc32.h>
-+#include <linux/crc32c.h>
-+#include <linux/file.h>
-+#include <linux/fs.h>
-+#include <linux/fs_context.h>
-+#include <linux/highmem.h>
-+#include <linux/idr.h>
++#include <linux/completion.h>
 +#include <linux/jbd2.h>
-+#include <linux/kthread.h>
-+#include <linux/math64.h>
-+#include <linux/mm.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
 +#include <linux/module.h>
-+#include <linux/mount.h>
++#include <linux/mutex.h>
 +#include <linux/pagemap.h>
-+#include <linux/rbtree.h>
-+#include <linux/rcupdate.h>
-+#include <linux/seq_file.h>
++#include <linux/sched.h>
++#include <linux/sched/mm.h>
 +#include <linux/slab.h>
-+#include <linux/uio.h>
-+#include <linux/vmalloc.h>
-+#include <linux/wait.h>
-+#include <linux/writeback.h>
++#include <linux/spinlock.h>
++#include <linux/string.h>
++#include <linux/timer.h>
 +
 +#include "jbd2-test-lib.h"
 +
-+bool jbd2_test_run_known_bugs;
-+module_param_named(run_known_bugs, jbd2_test_run_known_bugs, bool, 0644);
-+MODULE_PARM_DESC(run_known_bugs,
-+		 "Run KUnit cases for known unfixed jbd2 bugs (default false)");
-+
-+static DEFINE_IDA(jbd2_test_disk_ida);
-+
-+/* -------------------------------------------------------------------------
-+ * Sparse rbtree backing store
++/*
++ * Helper to create, format, open, and load a default 1 KiB CSUM_V3 single-disk
++ * journal fixture with an explicit initial s_sequence.
 + */
-+
-+struct jbd2_sparse_blk {
-+	struct rb_node node;
-+	u64 blk;
-+	u8 *data;
-+};
-+
-+static struct jbd2_sparse_blk *sparse_find_locked(struct jbd2_test_disk *d,
-+						  u64 blk)
-+{
-+	struct rb_node *n = d->sparse_root.rb_node;
-+
-+	while (n) {
-+		struct jbd2_sparse_blk *entry;
-+
-+		entry = rb_entry(n, struct jbd2_sparse_blk, node);
-+		if (blk < entry->blk)
-+			n = n->rb_left;
-+		else if (blk > entry->blk)
-+			n = n->rb_right;
-+		else
-+			return entry;
-+	}
-+	return NULL;
-+}
-+
-+static struct jbd2_sparse_blk *sparse_insert_locked(struct jbd2_test_disk *d,
-+						    struct jbd2_sparse_blk *ins)
-+{
-+	struct rb_node **link = &d->sparse_root.rb_node;
-+	struct rb_node *parent = NULL;
-+
-+	while (*link) {
-+		struct jbd2_sparse_blk *entry;
-+
-+		parent = *link;
-+		entry = rb_entry(parent, struct jbd2_sparse_blk, node);
-+		if (ins->blk < entry->blk)
-+			link = &parent->rb_left;
-+		else if (ins->blk > entry->blk)
-+			link = &parent->rb_right;
-+		else
-+			return entry;
-+	}
-+
-+	rb_link_node(&ins->node, parent, link);
-+	rb_insert_color(&ins->node, &d->sparse_root);
-+	return NULL;
-+}
-+
-+static void sparse_free_all(struct jbd2_test_disk *d)
-+{
-+	struct jbd2_sparse_blk *pos, *tmp;
-+
-+	rbtree_postorder_for_each_entry_safe(pos, tmp, &d->sparse_root, node) {
-+		kfree(pos->data);
-+		kfree(pos);
-+	}
-+	d->sparse_root = RB_ROOT;
-+}
-+
-+static struct jbd2_sparse_blk *sparse_alloc_blk(u32 blocksize, u64 blk)
-+{
-+	struct jbd2_sparse_blk *sb;
-+
-+	sb = kzalloc_obj(*sb, GFP_ATOMIC);
-+	if (!sb)
-+		return NULL;
-+	sb->data = kzalloc(blocksize, GFP_ATOMIC);
-+	if (!sb->data) {
-+		kfree(sb);
-+		return NULL;
-+	}
-+	sb->blk = blk;
-+	return sb;
-+}
-+
-+static void sparse_read_bytes(struct jbd2_test_disk *d, u64 pos, void *dst,
-+			      size_t len)
-+{
-+	u8 *out = dst;
-+	u32 bsz = d->blocksize;
-+	u32 mask = bsz - 1;
-+	unsigned long flags;
-+
-+	while (len) {
-+		u64 blk = pos >> d->blkbits;
-+		u32 off = pos & mask;
-+		size_t chunk = min_t(size_t, len, bsz - off);
-+		struct jbd2_sparse_blk *sb;
-+
-+		spin_lock_irqsave(&d->sparse_lock, flags);
-+		sb = sparse_find_locked(d, blk);
-+		if (sb)
-+			memcpy(out, sb->data + off, chunk);
-+		else
-+			memset(out, 0, chunk);
-+		spin_unlock_irqrestore(&d->sparse_lock, flags);
-+
-+		pos += chunk;
-+		out += chunk;
-+		len -= chunk;
-+	}
-+}
-+
-+static int sparse_write_bytes(struct jbd2_test_disk *d, u64 pos,
-+			      const void *src, size_t len, bool fill_mode,
-+			      u8 fill_byte)
-+{
-+	const u8 *in = src;
-+	u32 bsz = d->blocksize;
-+	u32 mask = bsz - 1;
-+	unsigned long flags;
-+
-+	while (len) {
-+		u64 blk = pos >> d->blkbits;
-+		u32 off = pos & mask;
-+		size_t chunk = min_t(size_t, len, bsz - off);
-+		struct jbd2_sparse_blk *sb, *fresh = NULL;
-+
-+		spin_lock_irqsave(&d->sparse_lock, flags);
-+		sb = sparse_find_locked(d, blk);
-+		if (!sb) {
-+			if (fill_mode && fill_byte == 0) {
-+				spin_unlock_irqrestore(&d->sparse_lock, flags);
-+				goto next;
-+			}
-+			spin_unlock_irqrestore(&d->sparse_lock, flags);
-+
-+			fresh = sparse_alloc_blk(bsz, blk);
-+			if (!fresh)
-+				return -ENOMEM;
-+
-+			spin_lock_irqsave(&d->sparse_lock, flags);
-+			sb = sparse_insert_locked(d, fresh);
-+			if (sb) {
-+				/* Lost concurrent insert race. */
-+				kfree(fresh->data);
-+				kfree(fresh);
-+			} else {
-+				sb = fresh;
-+			}
-+		}
-+
-+		if (fill_mode)
-+			memset(sb->data + off, fill_byte, chunk);
-+		else
-+			memcpy(sb->data + off, in, chunk);
-+		spin_unlock_irqrestore(&d->sparse_lock, flags);
-+
-+next:
-+		pos += chunk;
-+		if (!fill_mode)
-+			in += chunk;
-+		len -= chunk;
-+	}
-+	return 0;
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Task tracking, I/O logging, fault matching, and bio pause gate
-+ */
-+
-+static bool disk_is_tracked_task_locked(struct jbd2_test_disk *d,
-+					struct task_struct *task)
-+{
-+	unsigned int i;
-+
-+	if (task == d->owner)
-+		return true;
-+	if (d->journal_task && d->journal_task == task)
-+		return true;
-+	for (i = 0; i < d->nr_tracked_tasks; i++) {
-+		if (d->tracked_tasks[i] == task)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void disk_set_journal_task(struct jbd2_test_disk *d,
-+				  struct task_struct *task)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	d->journal_task = task;
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+static void disk_clear_journal_task(struct jbd2_test_disk *d,
-+				    struct task_struct *expected)
-+{
-+	unsigned long flags;
-+
-+	if (!expected)
-+		return;
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	if (d->journal_task == expected)
-+		d->journal_task = NULL;
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+void jbd2_test_disk_track_task(struct jbd2_test_disk *d,
-+			       struct task_struct *task)
-+{
-+	unsigned long flags;
-+	unsigned int i;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	for (i = 0; i < d->nr_tracked_tasks; i++) {
-+		if (d->tracked_tasks[i] == task)
-+			goto out;
-+	}
-+	if (d->nr_tracked_tasks < JBD2_TEST_MAX_TRACKED_TASKS)
-+		d->tracked_tasks[d->nr_tracked_tasks++] = task;
-+out:
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+static enum jbd2_io_op classify_bio(struct bio *bio)
-+{
-+	switch (bio_op(bio)) {
-+	case REQ_OP_READ:
-+		return JBD2_IO_READ;
-+	case REQ_OP_WRITE:
-+		if (bio_sectors(bio) == 0 && (bio->bi_opf & REQ_PREFLUSH))
-+			return JBD2_IO_FLUSH;
-+		return JBD2_IO_WRITE;
-+	case REQ_OP_DISCARD:
-+		return JBD2_IO_DISCARD;
-+	case REQ_OP_WRITE_ZEROES:
-+		return JBD2_IO_WRITE_ZEROES;
-+	default:
-+		return JBD2_IO_NONE;
-+	}
-+}
-+
-+static bool blk_range_overlaps(u64 a_start, u64 a_end, u64 b_start, u64 b_end)
-+{
-+	return a_start <= b_end && b_start <= a_end;
-+}
-+
-+static blk_status_t check_faults_locked(struct jbd2_test_disk *d,
-+					enum jbd2_io_op op, u64 blk,
-+					u32 nr_blks, bool is_tracked)
-+{
-+	u64 last_blk = nr_blks ? (blk + nr_blks - 1) : blk;
-+	unsigned int i;
-+
-+	for (i = 0; i < JBD2_TEST_MAX_FAULTS; i++) {
-+		struct jbd2_fault_rule *r = &d->faults[i];
-+
-+		if (!r->active || r->op != op)
-+			continue;
-+		if (!r->match_any_task && !is_tracked)
-+			continue;
-+		if (r->match_range &&
-+		    !blk_range_overlaps(blk, last_blk, r->start_blk,
-+					r->end_blk))
-+			continue;
-+
-+		r->hits++;
-+		if (r->countdown == 0)
-+			return r->status;
-+		if (r->hits == r->countdown) {
-+			r->active = false;
-+			return r->status;
-+		}
-+	}
-+	return BLK_STS_OK;
-+}
-+
-+static bool check_gate_locked(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			      u64 blk, u32 nr_blks, blk_opf_t opf,
-+			      bool is_tracked)
-+{
-+	struct jbd2_pause_gate *g = &d->gate;
-+	u64 last_blk = nr_blks ? (blk + nr_blks - 1) : blk;
-+
-+	if (!g->armed || g->op != op)
-+		return false;
-+	if (!g->match_any_task && !is_tracked)
-+		return false;
-+	if (g->match_blk && !blk_range_overlaps(blk, last_blk, g->blocknr,
-+						g->blocknr))
-+		return false;
-+	if (g->req_flags_mask && (opf & g->req_flags_mask) != g->req_flags_mask)
-+		return false;
-+
-+	g->armed = false;
-+	g->triggered = true;
-+	return true;
-+}
-+
-+static void jbd2_test_submit_bio(struct bio *bio)
-+{
-+	struct jbd2_test_disk *d = bio->bi_bdev->bd_disk->private_data;
-+	enum jbd2_io_op op = classify_bio(bio);
-+	u64 pos = (u64)bio->bi_iter.bi_sector << SECTOR_SHIFT;
-+	u64 len_bytes = (u64)bio_sectors(bio) << SECTOR_SHIFT;
-+	u64 blk = pos >> d->blkbits;
-+	u32 nr_blks = len_bytes >> d->blkbits;
-+	u64 disk_bytes = d->nr_blocks << d->blkbits;
-+	blk_status_t status = BLK_STS_OK;
-+	unsigned long flags;
-+	bool is_tracked;
-+	bool hit_gate;
-+
-+	if (len_bytes && (pos > disk_bytes || len_bytes > disk_bytes - pos)) {
-+		bio->bi_status = BLK_STS_IOERR;
-+		bio_endio(bio);
-+		return;
-+	}
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	is_tracked = disk_is_tracked_task_locked(d, current);
-+	hit_gate = check_gate_locked(d, op, blk, nr_blks, bio->bi_opf,
-+				     is_tracked);
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+
-+	if (hit_gate) {
-+		complete(&d->gate.hit);
-+		if (!wait_for_completion_timeout(&d->gate.release, 5 * HZ)) {
-+			spin_lock_irqsave(&d->io_lock, flags);
-+			d->gate.timed_out = true;
-+			spin_unlock_irqrestore(&d->io_lock, flags);
-+		}
-+	}
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	status = check_faults_locked(d, op, blk, nr_blks, is_tracked);
-+	if (d->io_log) {
-+		if (d->io_log_count < JBD2_TEST_IO_LOG_CAP) {
-+			struct jbd2_io_event *ev = &d->io_log[d->io_log_count++];
-+
-+			ev->op = op;
-+			ev->blocknr = blk;
-+			ev->nr_blocks = nr_blks;
-+			ev->opf = bio->bi_opf;
-+			ev->task = current;
-+			ev->status = status;
-+		} else {
-+			d->io_log_overflow++;
-+		}
-+	}
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+
-+	if (status != BLK_STS_OK) {
-+		bio->bi_status = status;
-+		bio_endio(bio);
-+		return;
-+	}
-+
-+	switch (op) {
-+	case JBD2_IO_FLUSH:
-+		break;
-+	case JBD2_IO_DISCARD: {
-+		u8 fill = (d->flags & JBD2_TEST_DISK_DISCARD_POISON) ?
-+			  JBD2_TEST_DISCARD_POISON_BYTE : 0;
-+
-+		if (d->flags & JBD2_TEST_DISK_SPARSE) {
-+			if (sparse_write_bytes(d, pos, NULL, len_bytes, true,
-+					       fill))
-+				status = BLK_STS_RESOURCE;
-+		} else {
-+			memset(d->data + pos, fill, len_bytes);
-+		}
-+		break;
-+	}
-+	case JBD2_IO_WRITE_ZEROES:
-+		if (d->flags & JBD2_TEST_DISK_SPARSE) {
-+			if (sparse_write_bytes(d, pos, NULL, len_bytes, true, 0))
-+				status = BLK_STS_RESOURCE;
-+		} else {
-+			memset(d->data + pos, 0, len_bytes);
-+		}
-+		break;
-+	case JBD2_IO_READ:
-+	case JBD2_IO_WRITE: {
-+		struct bio_vec bvec;
-+		struct bvec_iter iter;
-+		u64 cur = pos;
-+
-+		bio_for_each_segment(bvec, bio, iter) {
-+			void *addr = bvec_kmap_local(&bvec);
-+
-+			if (op == JBD2_IO_READ) {
-+				if (d->flags & JBD2_TEST_DISK_SPARSE)
-+					sparse_read_bytes(d, cur, addr,
-+							  bvec.bv_len);
-+				else
-+					memcpy(addr, d->data + cur,
-+					       bvec.bv_len);
-+			} else {
-+				if (d->flags & JBD2_TEST_DISK_SPARSE) {
-+					if (sparse_write_bytes(d, cur, addr,
-+							       bvec.bv_len,
-+							       false, 0))
-+						status = BLK_STS_RESOURCE;
-+				} else {
-+					memcpy(d->data + cur, addr,
-+					       bvec.bv_len);
-+				}
-+			}
-+			kunmap_local(addr);
-+			if (status != BLK_STS_OK)
-+				break;
-+			cur += bvec.bv_len;
-+		}
-+		break;
-+	}
-+	default:
-+		status = BLK_STS_NOTSUPP;
-+		break;
-+	}
-+
-+	bio->bi_status = status;
-+	bio_endio(bio);
-+}
-+
-+static int jbd2_test_bdev_open(struct gendisk *disk, blk_mode_t mode)
-+{
-+	struct jbd2_test_disk *d = disk->private_data;
-+
-+	/*
-+	 * Allow only the owning test thread's fixture open; reject udev/blkid
-+	 * probes with -EBUSY.
-+	 */
-+	if (current != READ_ONCE(d->owner))
-+		return -EBUSY;
-+	return 0;
-+}
-+
-+static const struct block_device_operations jbd2_test_bdev_ops = {
-+	.owner		= THIS_MODULE,
-+	.open		= jbd2_test_bdev_open,
-+	.submit_bio	= jbd2_test_submit_bio,
-+};
-+
-+static void jbd2_test_disk_destroy(struct jbd2_test_disk *d)
-+{
-+	if (!d)
-+		return;
-+
-+	complete_all(&d->gate.release);
-+
-+	/*
-+	 * If a test left a live journal thread or worker referencing this
-+	 * disk, intentionally leak it rather than causing a UAF.
-+	 */
-+	if (d->pinned)
-+		return;
-+
-+	if (!IS_ERR_OR_NULL(d->bdev_file)) {
-+		bdev_fput(d->bdev_file);
-+		flush_delayed_fput();
-+		d->bdev_file = NULL;
-+		d->bdev = NULL;
-+	}
-+	if (d->disk) {
-+		del_gendisk(d->disk);
-+		put_disk(d->disk);
-+		d->disk = NULL;
-+	}
-+	if (d->ida_id >= 0) {
-+		ida_free(&jbd2_test_disk_ida, d->ida_id);
-+		d->ida_id = -1;
-+	}
-+	if (d->flags & JBD2_TEST_DISK_SPARSE)
-+		sparse_free_all(d);
-+	else
-+		vfree(d->data);
-+	vfree(d->io_log);
-+	kfree(d);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(jbd2_test_disk_destroy_action,
-+			    jbd2_test_disk_destroy, struct jbd2_test_disk *);
-+
-+struct jbd2_test_disk *jbd2_test_disk_create(struct kunit *test, u32 blocksize,
-+					     u64 nr_blocks, unsigned int flags)
-+{
-+	struct queue_limits lim = {
-+		.logical_block_size	= 512,
-+		.physical_block_size	= blocksize,
-+		.features		= BLK_FEAT_SYNCHRONOUS |
-+					  BLK_FEAT_WRITE_CACHE |
-+					  BLK_FEAT_FUA,
-+	};
-+	struct jbd2_test_disk *d;
-+	struct gendisk *disk;
-+	struct file *bdev_file;
-+	sector_t sectors;
-+	int ret;
-+
-+	KUNIT_ASSERT_TRUE(test, is_power_of_2(blocksize) &&
-+			  blocksize >= 1024 && blocksize <= 4096);
-+	if (flags & JBD2_TEST_DISK_SPARSE)
-+		KUNIT_ASSERT_EQ_MSG(test, blocksize, 1024U,
-+				    "sparse 64-bit disk requires 1 KiB blocks");
-+
-+	if (flags & JBD2_TEST_DISK_DISCARD) {
-+		lim.max_hw_discard_sectors = UINT_MAX;
-+		lim.discard_granularity = blocksize;
-+		lim.max_write_zeroes_sectors = UINT_MAX;
-+	}
-+
-+	/*
-+	 * Allocate with raw kzalloc (not kunit_kzalloc) so leak-safe disk
-+	 * pinning keeps this struct alive if teardown skips del_gendisk().
-+	 */
-+	d = kzalloc_obj(*d);
-+	KUNIT_ASSERT_NOT_NULL(test, d);
-+	d->ida_id = -1;
-+	d->blocksize = blocksize;
-+	d->blkbits = ilog2(blocksize);
-+	d->flags = flags;
-+	d->owner = current;
-+	d->sparse_root = RB_ROOT;
-+	spin_lock_init(&d->sparse_lock);
-+	spin_lock_init(&d->io_lock);
-+	init_completion(&d->gate.hit);
-+	init_completion(&d->gate.release);
-+
-+	d->io_log = vzalloc(sizeof(*d->io_log) * JBD2_TEST_IO_LOG_CAP);
-+	if (!d->io_log) {
-+		kfree(d);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate io_log");
-+	}
-+
-+	if (flags & JBD2_TEST_DISK_SPARSE) {
-+		sectors = JBD2_TEST_SPARSE_SECTORS;
-+		d->nr_blocks = (u64)sectors >> (d->blkbits - SECTOR_SHIFT);
-+	} else {
-+		d->nr_blocks = nr_blocks;
-+		sectors = (sector_t)(nr_blocks << (d->blkbits - SECTOR_SHIFT));
-+		d->data = vzalloc(nr_blocks * blocksize);
-+		if (!d->data) {
-+			vfree(d->io_log);
-+			kfree(d);
-+			KUNIT_FAIL_AND_ABORT(test,
-+					     "failed to allocate dense disk");
-+		}
-+	}
-+
-+	d->ida_id = ida_alloc(&jbd2_test_disk_ida, GFP_KERNEL);
-+	if (d->ida_id < 0) {
-+		jbd2_test_disk_destroy(d);
-+		KUNIT_FAIL_AND_ABORT(test, "ida_alloc failed");
-+	}
-+	snprintf(d->name, sizeof(d->name),
-+		 (flags & JBD2_TEST_DISK_SLASH_NAME) ? "jbd2/kunit%d" :
-+		 "jbd2kunit%d", d->ida_id);
-+
-+	disk = blk_alloc_disk(&lim, NUMA_NO_NODE);
-+	if (IS_ERR(disk)) {
-+		jbd2_test_disk_destroy(d);
-+		KUNIT_FAIL_AND_ABORT(test, "blk_alloc_disk failed: %ld",
-+				     PTR_ERR(disk));
-+	}
-+	strscpy(disk->disk_name, d->name, sizeof(disk->disk_name));
-+	disk->flags |= GENHD_FL_NO_PART;
-+	disk->fops = &jbd2_test_bdev_ops;
-+	disk->private_data = d;
-+	set_capacity(disk, sectors);
-+
-+	ret = add_disk(disk);
-+	if (ret) {
-+		put_disk(disk);
-+		jbd2_test_disk_destroy(d);
-+		KUNIT_FAIL_AND_ABORT(test, "add_disk failed: %d", ret);
-+	}
-+	d->disk = disk;
-+
-+	/* Register cleanup immediately once disk is live. */
-+	ret = kunit_add_action_or_reset(test, jbd2_test_disk_destroy_action, d);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	bdev_file = bdev_file_open_by_dev(disk_devt(disk),
-+					  BLK_OPEN_READ | BLK_OPEN_WRITE |
-+					  BLK_OPEN_EXCL, d, NULL);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(bdev_file));
-+	d->bdev_file = bdev_file;
-+	d->bdev = file_bdev(bdev_file);
-+
-+	ret = set_blocksize(d->bdev_file, blocksize);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	return d;
-+}
-+
-+u8 *jbd2_test_block(struct jbd2_test_disk *d, u64 blk)
-+{
-+	if (WARN_ON_ONCE(d->flags & JBD2_TEST_DISK_SPARSE))
-+		return NULL;
-+	if (WARN_ON_ONCE(blk >= d->nr_blocks))
-+		return NULL;
-+	return d->data + (blk << d->blkbits);
-+}
-+
-+void jbd2_test_block_read(struct jbd2_test_disk *d, u64 blk, void *buf)
-+{
-+	if (d->flags & JBD2_TEST_DISK_SPARSE)
-+		sparse_read_bytes(d, blk << d->blkbits, buf, d->blocksize);
-+	else
-+		memcpy(buf, jbd2_test_block(d, blk), d->blocksize);
-+}
-+
-+void jbd2_test_block_write(struct jbd2_test_disk *d, u64 blk, const void *buf)
-+{
-+	if (d->flags & JBD2_TEST_DISK_SPARSE)
-+		WARN_ON_ONCE(sparse_write_bytes(d, blk << d->blkbits, buf,
-+						d->blocksize, false, 0));
-+	else
-+		memcpy(jbd2_test_block(d, blk), buf, d->blocksize);
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * I/O log & fault injection helpers
-+ */
-+
-+void jbd2_test_io_log_reset(struct jbd2_test_disk *d)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	d->io_log_count = 0;
-+	d->io_log_overflow = 0;
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+unsigned int jbd2_test_io_log_count(struct jbd2_test_disk *d,
-+				    enum jbd2_io_op op, bool tracked_only)
-+{
-+	unsigned long flags;
-+	unsigned int i, count = 0;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	for (i = 0; i < d->io_log_count; i++) {
-+		const struct jbd2_io_event *ev = &d->io_log[i];
-+
-+		if (op != JBD2_IO_NONE && ev->op != op)
-+			continue;
-+		if (tracked_only && !disk_is_tracked_task_locked(d, ev->task))
-+			continue;
-+		count++;
-+	}
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+	return count;
-+}
-+
-+bool jbd2_test_io_log_has(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			  bool match_blk, u64 blk, blk_opf_t req_flags_mask,
-+			  bool tracked_only)
-+{
-+	unsigned long flags;
-+	unsigned int i;
-+	bool found = false;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	for (i = 0; i < d->io_log_count; i++) {
-+		const struct jbd2_io_event *ev = &d->io_log[i];
-+		u64 last_blk;
-+
-+		if (op != JBD2_IO_NONE && ev->op != op)
-+			continue;
-+		if (tracked_only && !disk_is_tracked_task_locked(d, ev->task))
-+			continue;
-+		last_blk = ev->nr_blocks ? (ev->blocknr + ev->nr_blocks - 1) :
-+			   ev->blocknr;
-+		if (match_blk && !blk_range_overlaps(ev->blocknr, last_blk, blk,
-+						     blk))
-+			continue;
-+		if (req_flags_mask &&
-+		    (ev->opf & req_flags_mask) != req_flags_mask)
-+			continue;
-+		found = true;
-+		break;
-+	}
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+	return found;
-+}
-+
-+void jbd2_test_fault_clear(struct jbd2_test_disk *d)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	memset(d->faults, 0, sizeof(d->faults));
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+static int fault_add(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+		     bool match_range, u64 start_blk, u64 end_blk,
-+		     int countdown, blk_status_t status)
-+{
-+	unsigned long flags;
-+	unsigned int i;
-+	int slot = -ENOSPC;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	for (i = 0; i < JBD2_TEST_MAX_FAULTS; i++) {
-+		if (!d->faults[i].active) {
-+			struct jbd2_fault_rule *r = &d->faults[i];
-+
-+			r->active = true;
-+			r->op = op;
-+			r->match_range = match_range;
-+			r->start_blk = start_blk;
-+			r->end_blk = end_blk;
-+			r->match_any_task = (op == JBD2_IO_READ);
-+			r->countdown = countdown;
-+			r->hits = 0;
-+			r->status = status;
-+			slot = i;
-+			break;
-+		}
-+	}
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+	return slot;
-+}
-+
-+int jbd2_test_fault_add_read(struct jbd2_test_disk *d, u64 start_blk,
-+			     u64 end_blk, blk_status_t status)
-+{
-+	/* READ rules are always sticky and keyed by block range (§3 item 11). */
-+	return fault_add(d, JBD2_IO_READ, true, start_blk, end_blk, 0, status);
-+}
-+
-+int jbd2_test_fault_add_write(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			      bool match_range, u64 start_blk, u64 end_blk,
-+			      int countdown, blk_status_t status)
-+{
-+	if (WARN_ON_ONCE(op == JBD2_IO_READ))
-+		return -EINVAL;
-+	return fault_add(d, op, match_range, start_blk, end_blk, countdown,
-+			 status);
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Pause points: bio gate & callback gate
-+ */
-+
-+void jbd2_test_gate_arm(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			bool match_blk, u64 blk, blk_opf_t req_flags_mask)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	reinit_completion(&d->gate.hit);
-+	reinit_completion(&d->gate.release);
-+	d->gate.op = op;
-+	d->gate.match_blk = match_blk;
-+	d->gate.blocknr = blk;
-+	d->gate.req_flags_mask = req_flags_mask;
-+	d->gate.match_any_task = false;
-+	d->gate.triggered = false;
-+	d->gate.timed_out = false;
-+	d->gate.armed = true;
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+}
-+
-+bool jbd2_test_gate_wait_hit(struct jbd2_test_disk *d, unsigned long timeout)
-+{
-+	return wait_for_completion_timeout(&d->gate.hit, timeout) != 0;
-+}
-+
-+void jbd2_test_gate_release(struct jbd2_test_disk *d)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&d->io_lock, flags);
-+	d->gate.armed = false;
-+	spin_unlock_irqrestore(&d->io_lock, flags);
-+	complete_all(&d->gate.release);
-+}
-+
-+void jbd2_test_cb_gate_init(struct jbd2_callback_gate *g)
-+{
-+	spin_lock_init(&g->lock);
-+	init_completion(&g->hit);
-+	init_completion(&g->release);
-+	g->armed = false;
-+	g->triggered = false;
-+	g->timed_out = false;
-+}
-+
-+void jbd2_test_cb_gate_arm(struct jbd2_callback_gate *g)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&g->lock, flags);
-+	reinit_completion(&g->hit);
-+	reinit_completion(&g->release);
-+	g->triggered = false;
-+	g->timed_out = false;
-+	g->armed = true;
-+	spin_unlock_irqrestore(&g->lock, flags);
-+}
-+
-+bool jbd2_test_cb_gate_wait_hit(struct jbd2_callback_gate *g,
-+				unsigned long timeout)
-+{
-+	return wait_for_completion_timeout(&g->hit, timeout) != 0;
-+}
-+
-+void jbd2_test_cb_gate_release(struct jbd2_callback_gate *g)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&g->lock, flags);
-+	g->armed = false;
-+	spin_unlock_irqrestore(&g->lock, flags);
-+	complete_all(&g->release);
-+}
-+
-+static void cb_gate_maybe_pause(struct jbd2_callback_gate *g)
-+{
-+	unsigned long flags;
-+	bool hit = false;
-+
-+	spin_lock_irqsave(&g->lock, flags);
-+	if (g->armed) {
-+		g->armed = false;
-+		g->triggered = true;
-+		hit = true;
-+	}
-+	spin_unlock_irqrestore(&g->lock, flags);
-+
-+	if (hit) {
-+		complete(&g->hit);
-+		if (!wait_for_completion_timeout(&g->release, 5 * HZ)) {
-+			spin_lock_irqsave(&g->lock, flags);
-+			g->timed_out = true;
-+			spin_unlock_irqrestore(&g->lock, flags);
-+		}
-+	}
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Independent on-disk checksum helpers & journal superblock formatting
-+ */
-+
-+size_t jbd2_test_tag_bytes(u32 incompat_features)
-+{
-+	size_t sz;
-+
-+	if (incompat_features & JBD2_FEATURE_INCOMPAT_CSUM_V3)
-+		return sizeof(journal_block_tag3_t);
-+
-+	sz = sizeof(journal_block_tag_t);
-+	if (incompat_features & JBD2_FEATURE_INCOMPAT_CSUM_V2)
-+		sz += sizeof(__u16);
-+	if (!(incompat_features & JBD2_FEATURE_INCOMPAT_64BIT))
-+		sz -= sizeof(__u32);
-+	return sz;
-+}
-+
-+u32 jbd2_test_csum_seed(const u8 uuid[16])
-+{
-+	return crc32c(~0U, uuid, 16);
-+}
-+
-+__be32 jbd2_test_sb_csum(const journal_superblock_t *sb)
-+{
-+	journal_superblock_t *tmp;
-+	u32 csum;
-+
-+	tmp = kmemdup(sb, sizeof(*tmp), GFP_KERNEL);
-+	if (!tmp)
-+		return 0;
-+	tmp->s_checksum = 0;
-+	csum = crc32c(~0U, tmp, sizeof(*tmp));
-+	kfree(tmp);
-+	return cpu_to_be32(csum);
-+}
-+
-+__be32 jbd2_test_block_tail_csum(const u8 uuid[16], const void *blk,
-+				 u32 blocksize)
-+{
-+	u32 seed = jbd2_test_csum_seed(uuid);
-+	u8 *tmp;
-+	struct jbd2_journal_block_tail *tail;
-+	u32 csum;
-+
-+	tmp = kmemdup(blk, blocksize, GFP_KERNEL);
-+	if (!tmp)
-+		return 0;
-+	tail = (struct jbd2_journal_block_tail *)(tmp + blocksize -
-+						  sizeof(*tail));
-+	tail->t_checksum = 0;
-+	csum = crc32c(seed, tmp, blocksize);
-+	kfree(tmp);
-+	return cpu_to_be32(csum);
-+}
-+
-+u32 jbd2_test_tag_csum(const u8 uuid[16], u32 tid, const void *data,
-+		       u32 blocksize)
-+{
-+	u32 seed = jbd2_test_csum_seed(uuid);
-+	__be32 seq = cpu_to_be32(tid);
-+	u32 csum;
-+
-+	csum = crc32c(seed, &seq, sizeof(seq));
-+	return crc32c(csum, data, blocksize);
-+}
-+
-+__be32 jbd2_test_commit_csum(const u8 uuid[16], const void *blk, u32 blocksize)
-+{
-+	u32 seed = jbd2_test_csum_seed(uuid);
-+	u8 *tmp;
-+	struct commit_header *h;
-+	u32 csum;
-+
-+	tmp = kmemdup(blk, blocksize, GFP_KERNEL);
-+	if (!tmp)
-+		return 0;
-+	h = (struct commit_header *)tmp;
-+	h->h_chksum_type = 0;
-+	h->h_chksum_size = 0;
-+	h->h_chksum[0] = 0;
-+	csum = crc32c(seed, tmp, blocksize);
-+	kfree(tmp);
-+	return cpu_to_be32(csum);
-+}
-+
-+static const u8 jbd2_test_default_uuid[16] = {
-+	0x10, 0x21, 0x32, 0x43, 0x54, 0x65, 0x76, 0x87,
-+	0x98, 0xa9, 0xba, 0xcb, 0xdc, 0xed, 0xfe, 0x0f,
-+};
-+
-+void jbd2_test_sb_params_default(struct jbd2_test_sb_params *p,
-+				 u32 blocksize, bool separate_disk)
-+{
-+	memset(p, 0, sizeof(*p));
-+	p->blocksize = blocksize;
-+	p->sb_blk = separate_disk ? JBD2_TEST_SEP_SB_BLK :
-+				    JBD2_TEST_SINGLE_SB_BLK;
-+	p->s_first = separate_disk ? JBD2_TEST_SEP_JFIRST :
-+				     JBD2_TEST_SINGLE_JFIRST;
-+	p->s_maxlen = separate_disk ? JBD2_TEST_SEP_JMAXLEN :
-+				      JBD2_TEST_SINGLE_JMAXLEN;
-+	p->s_sequence = 1;
-+	p->s_start = 0;
-+	p->s_head = p->s_first;
-+	p->h_blocktype = JBD2_SUPERBLOCK_V2;
-+	p->s_feature_incompat = JBD2_FEATURE_INCOMPAT_CSUM_V3;
-+	memcpy(p->uuid, jbd2_test_default_uuid, sizeof(p->uuid));
-+}
-+
-+void jbd2_test_format(struct jbd2_test_disk *d,
-+		      const struct jbd2_test_sb_params *p)
-+{
-+	u8 *blk;
-+	journal_superblock_t *sb;
-+	u32 blocktype = p->h_blocktype ? p->h_blocktype : JBD2_SUPERBLOCK_V2;
-+	bool has_v2v3 = (blocktype == JBD2_SUPERBLOCK_V2) &&
-+			(p->s_feature_incompat &
-+			 (JBD2_FEATURE_INCOMPAT_CSUM_V2 |
-+			  JBD2_FEATURE_INCOMPAT_CSUM_V3));
-+
-+	blk = kzalloc(d->blocksize, GFP_KERNEL);
-+	if (WARN_ON_ONCE(!blk))
-+		return;
-+
-+	sb = (journal_superblock_t *)blk;
-+	sb->s_header.h_magic = cpu_to_be32(JBD2_MAGIC_NUMBER);
-+	sb->s_header.h_blocktype = cpu_to_be32(blocktype);
-+	sb->s_header.h_sequence = 0;
-+
-+	sb->s_blocksize = cpu_to_be32(p->blocksize);
-+	sb->s_maxlen = cpu_to_be32(p->s_maxlen);
-+	sb->s_first = cpu_to_be32(p->s_first);
-+	sb->s_sequence = cpu_to_be32(p->s_sequence);
-+	sb->s_start = cpu_to_be32(p->s_start);
-+	sb->s_errno = cpu_to_be32(p->s_errno);
-+
-+	if (blocktype == JBD2_SUPERBLOCK_V2) {
-+		sb->s_feature_compat = cpu_to_be32(p->s_feature_compat);
-+		sb->s_feature_incompat = cpu_to_be32(p->s_feature_incompat);
-+		sb->s_feature_ro_compat = cpu_to_be32(p->s_feature_ro_compat);
-+		memcpy(sb->s_uuid, p->uuid, sizeof(sb->s_uuid));
-+		sb->s_nr_users = cpu_to_be32(1);
-+		sb->s_num_fc_blks = cpu_to_be32(p->s_num_fc_blks);
-+		sb->s_head = cpu_to_be32(p->s_head);
-+		if (p->s_checksum_type)
-+			sb->s_checksum_type = p->s_checksum_type;
-+		else if (has_v2v3)
-+			sb->s_checksum_type = JBD2_CRC32C_CHKSUM;
-+
-+		if (has_v2v3) {
-+			sb->s_checksum = jbd2_test_sb_csum(sb);
-+			if (p->corrupt_csum)
-+				sb->s_checksum ^= cpu_to_be32(0x1);
-+		}
-+	}
-+
-+	jbd2_test_block_write(d, p->sb_blk, blk);
-+	kfree(blk);
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Journal fixture lifecycle & leak-safe teardown (§4.4)
-+ */
-+
-+int jbd2_test_default_submit_inode_data(struct jbd2_inode *jinode)
-+{
-+	loff_t start, end;
-+
-+	if (jinode->i_transaction && jinode->i_transaction->t_journal &&
-+	    jinode->i_transaction->t_journal->j_private) {
-+		struct jbd2_test_fx *fx =
-+			jinode->i_transaction->t_journal->j_private;
-+
-+		cb_gate_maybe_pause(&fx->submit_data_gate);
-+	}
-+
-+	if (!jinode->i_vfs_inode || !jinode->i_vfs_inode->i_mapping)
-+		return 0;
-+	if (!jbd2_jinode_get_dirty_range(jinode, &start, &end))
-+		return 0;
-+	return filemap_fdatawrite_range(jinode->i_vfs_inode->i_mapping,
-+					start, end);
-+}
-+
-+static void jbd2_test_default_commit_cb(journal_t *journal,
-+					transaction_t *txn)
-+{
-+	struct jbd2_test_fx *fx = journal->j_private;
-+
-+	if (fx)
-+		cb_gate_maybe_pause(&fx->commit_cb_gate);
-+}
-+
-+static bool fx_any_worker_running(struct jbd2_test_fx *fx)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < fx->nr_workers; i++) {
-+		if (fx->workers[i] && fx->workers[i]->active &&
-+		    !fx->workers[i]->joined)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void fx_try_join_workers(struct jbd2_test_fx *fx, unsigned long timeout)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < fx->nr_workers; i++) {
-+		struct jbd2_test_worker *w = fx->workers[i];
-+
-+		if (w && w->active && !w->joined)
-+			jbd2_test_worker_join(w, timeout);
-+	}
-+}
-+
-+static bool fx_check_pin_conditions(struct jbd2_test_fx *fx,
-+				    const char **reason)
-+{
-+	journal_t *j = fx->journal;
-+	unsigned long flags;
-+	bool timed_out = false;
-+
-+	if (fx_any_worker_running(fx)) {
-+		*reason = "worker thread did not exit";
-+		return true;
-+	}
-+
-+	spin_lock_irqsave(&fx->j_disk->io_lock, flags);
-+	timed_out |= fx->j_disk->gate.timed_out;
-+	spin_unlock_irqrestore(&fx->j_disk->io_lock, flags);
-+	if (fx->fs_disk != fx->j_disk) {
-+		spin_lock_irqsave(&fx->fs_disk->io_lock, flags);
-+		timed_out |= fx->fs_disk->gate.timed_out;
-+		spin_unlock_irqrestore(&fx->fs_disk->io_lock, flags);
-+	}
-+	spin_lock_irqsave(&fx->submit_data_gate.lock, flags);
-+	timed_out |= fx->submit_data_gate.timed_out;
-+	spin_unlock_irqrestore(&fx->submit_data_gate.lock, flags);
-+	spin_lock_irqsave(&fx->commit_cb_gate.lock, flags);
-+	timed_out |= fx->commit_cb_gate.timed_out;
-+	spin_unlock_irqrestore(&fx->commit_cb_gate.lock, flags);
-+
-+	if (timed_out) {
-+		*reason = "pause gate timed out";
-+		return true;
-+	}
-+
-+	if (!fx->journal_alive || !j)
-+		return false;
-+
-+	read_lock(&j->j_state_lock);
-+	if (j->j_running_transaction &&
-+	    atomic_read(&j->j_running_transaction->t_updates) != 0) {
-+		read_unlock(&j->j_state_lock);
-+		*reason = "running transaction has open handles (t_updates != 0)";
-+		return true;
-+	}
-+	if (j->j_barrier_count != 0) {
-+		read_unlock(&j->j_state_lock);
-+		*reason = "journal updates still locked (j_barrier_count != 0)";
-+		return true;
-+	}
-+	read_unlock(&j->j_state_lock);
-+
-+	if (mutex_is_locked(&j->j_checkpoint_mutex)) {
-+		*reason = "j_checkpoint_mutex still locked";
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static void fx_verify_no_leaks(struct jbd2_test_fx *fx)
-+{
-+	struct jbd2_test_disk *disks[2] = { fx->j_disk, fx->fs_disk };
-+	int i, n = (fx->fs_disk == fx->j_disk) ? 1 : 2;
-+
-+	for (i = 0; i < n; i++) {
-+		struct jbd2_test_disk *d = disks[i];
-+
-+		jbd2_test_fault_clear(d);
-+		sync_blockdev(d->bdev);
-+		invalidate_bdev(d->bdev);
-+		KUNIT_EXPECT_EQ_MSG(fx->test, d->bdev->bd_mapping->nrpages, 0UL,
-+				    "leaked cached pages/buffers on %s",
-+				    d->name);
-+	}
-+}
-+
-+static void jbd2_test_fx_cleanup(struct jbd2_test_fx *fx)
-+{
-+	const char *pin_reason = NULL;
-+	unsigned int i;
-+
-+	if (!fx)
-+		return;
-+
-+	/* Step 1: release all pause points before touching the journal. */
-+	jbd2_test_gate_release(fx->j_disk);
-+	if (fx->fs_disk != fx->j_disk)
-+		jbd2_test_gate_release(fx->fs_disk);
-+	jbd2_test_cb_gate_release(&fx->submit_data_gate);
-+	jbd2_test_cb_gate_release(&fx->commit_cb_gate);
-+
-+	/* Step 2: join workers with a bounded wait. */
-+	fx_try_join_workers(fx, 2 * HZ);
-+
-+	/* Step 3 & 4: check pin conditions; abort (if safe) and retry once. */
-+	if (fx_check_pin_conditions(fx, &pin_reason)) {
-+		KUNIT_FAIL(fx->test, "jbd2 teardown pin condition: %s",
-+			   pin_reason);
-+		if (fx->journal_alive && fx->journal &&
-+		    fx->journal->j_sb_buffer)
-+			jbd2_journal_abort(fx->journal, -EIO);
-+		fx_try_join_workers(fx, 2 * HZ);
-+		if (fx_check_pin_conditions(fx, &pin_reason)) {
-+			fx->pinned = true;
-+			fx->j_disk->pinned = true;
-+			fx->fs_disk->pinned = true;
-+			if (fx->anon_sb)
-+				fx->anon_sb->pinned = true;
-+			__module_get(THIS_MODULE);
-+			return;
-+		}
-+	}
-+
-+	/* Free joined worker structs (workers have already exited). */
-+	for (i = 0; i < fx->nr_workers; i++) {
-+		kfree(fx->workers[i]);
-+		fx->workers[i] = NULL;
-+	}
-+	fx->nr_workers = 0;
-+
-+	/* Step 5: destroy live journal cleanly. */
-+	if (fx->journal_alive && fx->journal) {
-+		jbd2_journal_destroy(fx->journal);
-+		fx->journal_alive = false;
-+		fx->journal = NULL;
-+	}
-+	disk_clear_journal_task(fx->j_disk, fx->journal_task);
-+	if (fx->fs_disk != fx->j_disk)
-+		disk_clear_journal_task(fx->fs_disk, fx->journal_task);
-+	fx->journal_task = NULL;
-+
-+	/*
-+	 * Free fixture-owned allocations (worker args, jbd2_inode, triggers,
-+	 * callback state) only after jbd2_journal_destroy() finishes committing
-+	 * and stops kjournald2.
-+	 */
-+	for (i = 0; i < fx->nr_allocs; i++) {
-+		kfree(fx->allocs[i]);
-+		fx->allocs[i] = NULL;
-+	}
-+	fx->nr_allocs = 0;
-+
-+	/* Leak post-condition on clean teardown (§4.4). */
-+	if (!fx->skip_leak_check)
-+		fx_verify_no_leaks(fx);
-+
-+	kfree(fx);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(jbd2_test_fx_cleanup_action,
-+			    jbd2_test_fx_cleanup, struct jbd2_test_fx *);
-+
-+struct jbd2_test_fx *jbd2_test_fx_create_with_disks(struct kunit *test,
-+						    struct jbd2_test_disk *j_disk,
-+						    struct jbd2_test_disk *fs_disk,
-+						    u64 j_start, u64 j_len)
++static struct jbd2_test_fx *tx_fx_open_load(struct kunit *test, u32 s_sequence)
 +{
 +	struct jbd2_test_fx *fx;
-+	int ret;
++	struct jbd2_test_sb_params p;
 +
-+	/* Raw kzalloc so leak-safe pinning preserves fx if teardown skips. */
-+	fx = kzalloc_obj(*fx);
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	fx->test = test;
-+	fx->j_disk = j_disk;
-+	fx->fs_disk = fs_disk;
-+	fx->blocksize = j_disk->blocksize;
-+	fx->j_start = j_start;
-+	fx->j_len = j_len;
-+	jbd2_test_cb_gate_init(&fx->submit_data_gate);
-+	jbd2_test_cb_gate_init(&fx->commit_cb_gate);
++	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
++	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
++	p.s_sequence = s_sequence;
++	jbd2_test_format(fx->j_disk, &p);
 +
-+	ret = kunit_add_action_or_reset(test, jbd2_test_fx_cleanup_action, fx);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
++	fx->journal->j_flags |= JBD2_BARRIER;
++	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
 +	return fx;
 +}
 +
-+struct jbd2_test_fx *jbd2_test_fx_create(struct kunit *test, u32 blocksize,
-+					 bool separate_disk,
-+					 unsigned int j_disk_flags,
-+					 unsigned int fs_disk_flags)
++/* -------------------------------------------------------------------------
++ * 1. Handle start, nesting, credits, reserved handles & stop
++ */
++
++static void test_tx_start_null_journal(struct kunit *test)
 +{
-+	struct jbd2_test_disk *j_disk, *fs_disk;
-+	u64 j_start, j_len;
++	handle_t *h;
 +
-+	if (separate_disk) {
-+		fs_disk = jbd2_test_disk_create(test, blocksize,
-+						JBD2_TEST_DEFAULT_DISK_BLOCKS,
-+						fs_disk_flags);
-+		j_disk = jbd2_test_disk_create(test, blocksize,
-+					       JBD2_TEST_DEFAULT_DISK_BLOCKS,
-+					       j_disk_flags);
-+		j_start = JBD2_TEST_SEP_SB_BLK;
-+		j_len = JBD2_TEST_SEP_JMAXLEN;
-+	} else {
-+		j_disk = jbd2_test_disk_create(test, blocksize,
-+					       JBD2_TEST_DEFAULT_DISK_BLOCKS,
-+					       j_disk_flags | fs_disk_flags);
-+		fs_disk = j_disk;
-+		j_start = JBD2_TEST_SINGLE_SB_BLK;
-+		j_len = JBD2_TEST_SINGLE_JMAXLEN;
-+	}
++	h = jbd2_journal_start(NULL, 1);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -EROFS);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
 +
-+	return jbd2_test_fx_create_with_disks(test, j_disk, fs_disk,
-+					      j_start, j_len);
++	h = jbd2__journal_start(NULL, 1, 0, 0, GFP_NOFS, 0, 0);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -EROFS);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
 +}
 +
-+static void fx_attach_journal(struct jbd2_test_fx *fx, journal_t *j)
++static void test_tx_start_fresh_handle_and_tid_wrap(struct kunit *test)
 +{
-+	fx->journal = j;
-+	fx->journal_alive = true;
-+	j->j_private = fx;
-+	j->j_commit_interval = 3600 * HZ;
-+	j->j_submit_inode_data_buffers = jbd2_test_default_submit_inode_data;
-+	j->j_finish_inode_data_buffers = jbd2_journal_finish_inode_data_buffers;
-+	j->j_commit_callback = jbd2_test_default_commit_cb;
-+}
-+
-+int jbd2_test_open(struct jbd2_test_fx *fx)
-+{
++	struct jbd2_test_fx *fx;
 +	journal_t *j;
-+
-+	j = jbd2_journal_init_dev(fx->j_disk->bdev, fx->fs_disk->bdev,
-+				  fx->j_start, fx->j_len, fx->blocksize);
-+	if (IS_ERR(j))
-+		return PTR_ERR(j);
-+
-+	fx_attach_journal(fx, j);
-+	return 0;
-+}
-+
-+int jbd2_test_open_inode(struct jbd2_test_fx *fx, struct inode *inode)
-+{
-+	journal_t *j;
-+
-+	j = jbd2_journal_init_inode(inode);
-+	if (IS_ERR(j))
-+		return PTR_ERR(j);
-+
-+	/* Balance jbd2_journal_destroy()'s iput(journal->j_inode). */
-+	ihold(inode);
-+	fx_attach_journal(fx, j);
-+	return 0;
-+}
-+
-+int jbd2_test_load(struct jbd2_test_fx *fx)
-+{
-+	int err = jbd2_journal_load(fx->journal);
-+
-+	if (!err) {
-+		struct task_struct *t = READ_ONCE(fx->journal->j_task);
-+
-+		fx->journal_task = t;
-+		disk_set_journal_task(fx->j_disk, t);
-+		if (fx->fs_disk != fx->j_disk)
-+			disk_set_journal_task(fx->fs_disk, t);
-+	}
-+	return err;
-+}
-+
-+int jbd2_test_close(struct jbd2_test_fx *fx)
-+{
-+	int err;
-+
-+	if (!fx->journal_alive || !fx->journal)
-+		return 0;
-+
-+	err = jbd2_journal_destroy(fx->journal);
-+	fx->journal_alive = false;
-+	fx->journal = NULL;
-+	disk_clear_journal_task(fx->j_disk, fx->journal_task);
-+	if (fx->fs_disk != fx->j_disk)
-+		disk_clear_journal_task(fx->fs_disk, fx->journal_task);
-+	fx->journal_task = NULL;
-+	return err;
-+}
-+
-+static bool journal_commit_idle(journal_t *j)
-+{
-+	bool idle;
-+
-+	read_lock(&j->j_state_lock);
-+	idle = !(j->j_flags & JBD2_FULL_COMMIT_ONGOING);
-+	read_unlock(&j->j_state_lock);
-+	return idle;
-+}
-+
-+bool jbd2_test_wait_commit_idle(journal_t *j, unsigned long timeout)
-+{
-+	return wait_event_timeout(j->j_fc_wait, journal_commit_idle(j),
-+				  timeout) > 0;
-+}
-+
-+void *jbd2_test_fx_zalloc(struct jbd2_test_fx *fx, size_t size)
-+{
-+	void *p;
-+
-+	KUNIT_ASSERT_LT(fx->test, fx->nr_allocs, JBD2_TEST_MAX_ALLOCS);
-+	/* Raw kzalloc: freed by fx cleanup on clean path only (leak-safe on pin). */
-+	p = kzalloc(size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(fx->test, p);
-+	fx->allocs[fx->nr_allocs++] = p;
-+	return p;
-+}
-+
-+int jbd2_test_journal_block(struct jbd2_test_fx *fx, u64 blk, u8 fill)
-+{
-+	handle_t *handle;
-+	struct buffer_head *bh;
-+	int err, stop_err;
-+
-+	handle = jbd2_journal_start(fx->journal, 1);
-+	if (IS_ERR(handle))
-+		return PTR_ERR(handle);
-+
-+	bh = __getblk(fx->fs_disk->bdev, blk, fx->blocksize);
-+	if (!bh) {
-+		jbd2_journal_stop(handle);
-+		return -ENOMEM;
-+	}
-+
-+	err = jbd2_journal_get_write_access(handle, bh);
-+	if (err) {
-+		brelse(bh);
-+		jbd2_journal_stop(handle);
-+		return err;
-+	}
-+
-+	memset(bh->b_data, fill, fx->blocksize);
-+	set_buffer_uptodate(bh);
-+	err = jbd2_journal_dirty_metadata(handle, bh);
-+	brelse(bh);
-+	stop_err = jbd2_journal_stop(handle);
-+	return err ? err : stop_err;
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Crash simulation: snapshot/restore (dense disks only, §4.5)
-+ */
-+
-+static void jbd2_test_vfree(void *ptr)
-+{
-+	vfree(ptr);
-+}
-+
-+u8 *jbd2_test_snapshot(struct kunit *test, struct jbd2_test_disk *d)
-+{
-+	size_t sz = d->nr_blocks << d->blkbits;
-+	u8 *snap;
-+	int ret;
-+
-+	KUNIT_ASSERT_FALSE_MSG(test, !!(d->flags & JBD2_TEST_DISK_SPARSE),
-+			       "snapshot is supported for dense disks only");
-+	snap = vmalloc(sz);
-+	KUNIT_ASSERT_NOT_NULL(test, snap);
-+	ret = kunit_add_action_or_reset(test, jbd2_test_vfree, snap);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	memcpy(snap, d->data, sz);
-+	return snap;
-+}
-+
-+void jbd2_test_restore(struct kunit *test, struct jbd2_test_disk *d,
-+		       const u8 *snap)
-+{
-+	size_t sz = d->nr_blocks << d->blkbits;
-+
-+	KUNIT_ASSERT_FALSE_MSG(test, !!(d->flags & JBD2_TEST_DISK_SPARSE),
-+			       "restore is supported for dense disks only");
-+	sync_blockdev(d->bdev);
-+	invalidate_bdev(d->bdev);
-+	KUNIT_ASSERT_EQ_MSG(test, d->bdev->bd_mapping->nrpages, 0UL,
-+			    "page cache not empty before restoring %s",
-+			    d->name);
-+	memcpy(d->data, snap, sz);
-+}
-+
-+int jbd2_test_crash_and_reopen(struct jbd2_test_fx *fx,
-+			       const u8 *j_snap, const u8 *fs_snap)
-+{
-+	int err;
-+
-+	err = jbd2_test_close(fx);
-+	if (err)
-+		return err;
-+
-+	jbd2_test_fault_clear(fx->j_disk);
-+	jbd2_test_restore(fx->test, fx->j_disk, j_snap);
-+	if (fx->fs_disk != fx->j_disk && fs_snap) {
-+		jbd2_test_fault_clear(fx->fs_disk);
-+		jbd2_test_restore(fx->test, fx->fs_disk, fs_snap);
-+	}
-+
-+	err = jbd2_test_open(fx);
-+	if (err)
-+		return err;
-+	return jbd2_test_load(fx);
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Journal Image Builder (§4.3)
-+ */
-+
-+void jbd2_img_write_descriptor(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			       u32 incompat_features, const u8 uuid[16],
-+			       const struct jbd2_img_tag *tags,
-+			       unsigned int nr_tags, bool corrupt_csum)
-+{
-+	u8 *buf;
-+	journal_header_t *hdr;
-+	size_t tag_bytes = jbd2_test_tag_bytes(incompat_features);
-+	bool csum_v3 = !!(incompat_features & JBD2_FEATURE_INCOMPAT_CSUM_V3);
-+	bool csum_v2 = !!(incompat_features & JBD2_FEATURE_INCOMPAT_CSUM_V2);
-+	bool is_64bit = !!(incompat_features & JBD2_FEATURE_INCOMPAT_64BIT);
-+	u8 *p;
-+	unsigned int i;
-+
-+	buf = kzalloc(d->blocksize, GFP_KERNEL);
-+	if (WARN_ON_ONCE(!buf))
-+		return;
-+
-+	hdr = (journal_header_t *)buf;
-+	hdr->h_magic = cpu_to_be32(JBD2_MAGIC_NUMBER);
-+	hdr->h_blocktype = cpu_to_be32(JBD2_DESCRIPTOR_BLOCK);
-+	hdr->h_sequence = cpu_to_be32(tid);
-+
-+	p = buf + sizeof(*hdr);
-+	for (i = 0; i < nr_tags; i++) {
-+		u32 tflags = tags[i].flags;
-+		u32 tcsum = 0;
-+
-+		if (i > 0 && !(tflags & JBD2_FLAG_SAME_UUID))
-+			tflags |= JBD2_FLAG_SAME_UUID;
-+		if (i == nr_tags - 1)
-+			tflags |= JBD2_FLAG_LAST_TAG;
-+
-+		if ((csum_v2 || csum_v3) && tags[i].data)
-+			tcsum = jbd2_test_tag_csum(uuid, tid, tags[i].data,
-+						   d->blocksize);
-+
-+		if (csum_v3) {
-+			journal_block_tag3_t *t3 = (journal_block_tag3_t *)p;
-+
-+			t3->t_blocknr = cpu_to_be32(lower_32_bits(tags[i].blocknr));
-+			t3->t_flags = cpu_to_be32(tflags);
-+			t3->t_blocknr_high = cpu_to_be32(upper_32_bits(tags[i].blocknr));
-+			t3->t_checksum = cpu_to_be32(tcsum);
-+		} else {
-+			journal_block_tag_t *t = (journal_block_tag_t *)p;
-+
-+			t->t_blocknr = cpu_to_be32(lower_32_bits(tags[i].blocknr));
-+			t->t_checksum = cpu_to_be16((u16)tcsum);
-+			t->t_flags = cpu_to_be16((u16)tflags);
-+			if (is_64bit)
-+				t->t_blocknr_high =
-+					cpu_to_be32(upper_32_bits(tags[i].blocknr));
-+		}
-+
-+		p += tag_bytes;
-+		if (!(tflags & JBD2_FLAG_SAME_UUID)) {
-+			memcpy(p, uuid, 16);
-+			p += 16;
-+		}
-+	}
-+
-+	if (csum_v2 || csum_v3) {
-+		struct jbd2_journal_block_tail *tail;
-+
-+		tail = (struct jbd2_journal_block_tail *)(buf + d->blocksize -
-+							  sizeof(*tail));
-+		tail->t_checksum = jbd2_test_block_tail_csum(uuid, buf,
-+							     d->blocksize);
-+		if (corrupt_csum)
-+			tail->t_checksum ^= cpu_to_be32(0x1);
-+	}
-+
-+	jbd2_test_block_write(d, blk, buf);
-+	kfree(buf);
-+}
-+
-+void jbd2_img_write_data(struct jbd2_test_disk *d, u64 blk, const void *data,
-+			 size_t len)
-+{
-+	u8 *buf;
-+
-+	buf = kzalloc(d->blocksize, GFP_KERNEL);
-+	if (WARN_ON_ONCE(!buf))
-+		return;
-+	memcpy(buf, data, min_t(size_t, len, d->blocksize));
-+	jbd2_test_block_write(d, blk, buf);
-+	kfree(buf);
-+}
-+
-+void jbd2_img_write_revoke(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			   u32 incompat_features, const u8 uuid[16],
-+			   const u64 *blks, unsigned int nr_blks,
-+			   int rcount_override, bool corrupt_csum)
-+{
-+	u8 *buf;
-+	jbd2_journal_revoke_header_t *rh;
-+	bool is_64bit = !!(incompat_features & JBD2_FEATURE_INCOMPAT_64BIT);
-+	bool has_csum = !!(incompat_features &
-+			   (JBD2_FEATURE_INCOMPAT_CSUM_V2 |
-+			    JBD2_FEATURE_INCOMPAT_CSUM_V3));
-+	size_t rec_sz = is_64bit ? 8 : 4;
-+	size_t off = sizeof(*rh);
-+	unsigned int i;
-+
-+	buf = kzalloc(d->blocksize, GFP_KERNEL);
-+	if (WARN_ON_ONCE(!buf))
-+		return;
-+
-+	rh = (jbd2_journal_revoke_header_t *)buf;
-+	rh->r_header.h_magic = cpu_to_be32(JBD2_MAGIC_NUMBER);
-+	rh->r_header.h_blocktype = cpu_to_be32(JBD2_REVOKE_BLOCK);
-+	rh->r_header.h_sequence = cpu_to_be32(tid);
-+
-+	for (i = 0; i < nr_blks && off + rec_sz <= d->blocksize; i++) {
-+		if (is_64bit) {
-+			__be64 val = cpu_to_be64(blks[i]);
-+
-+			memcpy(buf + off, &val, sizeof(val));
-+		} else {
-+			__be32 val = cpu_to_be32(lower_32_bits(blks[i]));
-+
-+			memcpy(buf + off, &val, sizeof(val));
-+		}
-+		off += rec_sz;
-+	}
-+
-+	rh->r_count = cpu_to_be32(rcount_override >= 0 ? (u32)rcount_override :
-+				  (u32)off);
-+
-+	if (has_csum) {
-+		struct jbd2_journal_block_tail *tail;
-+
-+		tail = (struct jbd2_journal_block_tail *)(buf + d->blocksize -
-+							  sizeof(*tail));
-+		tail->t_checksum = jbd2_test_block_tail_csum(uuid, buf,
-+							     d->blocksize);
-+		if (corrupt_csum)
-+			tail->t_checksum ^= cpu_to_be32(0x1);
-+	}
-+
-+	jbd2_test_block_write(d, blk, buf);
-+	kfree(buf);
-+}
-+
-+void jbd2_img_write_commit(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			   u32 compat_features, u32 incompat_features,
-+			   const u8 uuid[16], u64 sec, u32 nsec, u32 v1_crc32,
-+			   bool partial_tail_garbage, bool corrupt_csum)
-+{
-+	u8 *buf;
-+	struct commit_header *h;
-+	bool has_v2v3 = !!(incompat_features &
-+			   (JBD2_FEATURE_INCOMPAT_CSUM_V2 |
-+			    JBD2_FEATURE_INCOMPAT_CSUM_V3));
-+	bool has_v1 = !!(compat_features & JBD2_FEATURE_COMPAT_CHECKSUM);
-+
-+	buf = kzalloc(d->blocksize, GFP_KERNEL);
-+	if (WARN_ON_ONCE(!buf))
-+		return;
-+
-+	h = (struct commit_header *)buf;
-+	h->h_magic = cpu_to_be32(JBD2_MAGIC_NUMBER);
-+	h->h_blocktype = cpu_to_be32(JBD2_COMMIT_BLOCK);
-+	h->h_sequence = cpu_to_be32(tid);
-+	h->h_commit_sec = cpu_to_be64(sec);
-+	h->h_commit_nsec = cpu_to_be32(nsec);
-+
-+	if (has_v2v3) {
-+		h->h_chksum[0] = jbd2_test_commit_csum(uuid, buf, d->blocksize);
-+		if (corrupt_csum)
-+			h->h_chksum[0] ^= cpu_to_be32(0x1);
-+		if (partial_tail_garbage && d->blocksize > sizeof(*h))
-+			memset(buf + sizeof(*h), 0xa5,
-+			       d->blocksize - sizeof(*h));
-+	} else if (has_v1) {
-+		h->h_chksum_type = JBD2_CRC32_CHKSUM;
-+		h->h_chksum_size = JBD2_CRC32_CHKSUM_SIZE;
-+		h->h_chksum[0] = cpu_to_be32(corrupt_csum ?
-+					     (v1_crc32 ^ 0x1) : v1_crc32);
-+	}
-+
-+	jbd2_test_block_write(d, blk, buf);
-+	kfree(buf);
-+}
-+
-+void jbd2_img_write_fc_block(struct jbd2_test_disk *d, u64 blk,
-+			     const void *data, size_t len)
-+{
-+	jbd2_img_write_data(d, blk, data, len);
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Per-pass recovery j_bmap remap/counting hook (§4.3)
-+ */
-+
-+static int jbd2_test_bmap_remap_cb(journal_t *journal, sector_t *block)
-+{
-+	struct jbd2_test_fx *fx = journal->j_private;
-+	struct jbd2_test_bmap_remap *r;
-+	unsigned long flags;
-+	u64 logical = *block;
-+	unsigned int occ = 0;
-+	unsigned int i;
-+	int err = 0;
-+
-+	if (!fx || !fx->bmap_remap)
-+		return 0;
-+	r = fx->bmap_remap;
-+
-+	spin_lock_irqsave(&r->lock, flags);
-+	r->total_calls++;
-+	if (r->max_calls && r->total_calls > r->max_calls) {
-+		spin_unlock_irqrestore(&r->lock, flags);
-+		return -EIO;
-+	}
-+	for (i = 0; i < r->log_count; i++) {
-+		if (r->log[i] == logical)
-+			occ++;
-+	}
-+	occ++;
-+	if (r->log_count < JBD2_TEST_MAX_BMAP_LOG)
-+		r->log[r->log_count++] = logical;
-+
-+	for (i = 0; i < r->nr_rules; i++) {
-+		struct jbd2_test_bmap_rule *rule = &r->rules[i];
-+
-+		if (rule->active && rule->logical_blk == logical &&
-+		    rule->occurrence == occ) {
-+			if (rule->err)
-+				err = rule->err;
-+			else
-+				*block = rule->target_blk;
-+			break;
-+		}
-+	}
-+	spin_unlock_irqrestore(&r->lock, flags);
-+	return err;
-+}
-+
-+void jbd2_test_bmap_remap_init(struct jbd2_test_bmap_remap *r,
-+			       unsigned int max_calls)
-+{
-+	memset(r, 0, sizeof(*r));
-+	spin_lock_init(&r->lock);
-+	r->max_calls = max_calls;
-+}
-+
-+void jbd2_test_bmap_remap_add(struct jbd2_test_bmap_remap *r, u64 logical_blk,
-+			      unsigned int occurrence, u64 target_blk, int err)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&r->lock, flags);
-+	if (r->nr_rules < JBD2_TEST_MAX_BMAP_REMAPS) {
-+		struct jbd2_test_bmap_rule *rule = &r->rules[r->nr_rules++];
-+
-+		rule->active = true;
-+		rule->logical_blk = logical_blk;
-+		rule->occurrence = occurrence;
-+		rule->target_blk = target_blk;
-+		rule->err = err;
-+	}
-+	spin_unlock_irqrestore(&r->lock, flags);
-+}
-+
-+void jbd2_test_bmap_remap_install(struct jbd2_test_fx *fx,
-+				  struct jbd2_test_bmap_remap *r)
-+{
-+	fx->bmap_remap = r;
-+	fx->journal->j_bmap = jbd2_test_bmap_remap_cb;
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Second-thread worker helper (§4.6)
-+ */
-+
-+static int jbd2_test_worker_main(void *data)
-+{
-+	struct jbd2_test_worker *w = data;
-+
-+	complete(&w->started);
-+	w->ret = w->fn(w->arg);
-+	kthread_complete_and_exit(&w->done, 0);
-+}
-+
-+struct jbd2_test_worker *jbd2_test_worker_start(struct kunit *test,
-+						struct jbd2_test_fx *fx,
-+						int (*fn)(void *arg),
-+						void *arg)
-+{
-+	struct jbd2_test_worker *w;
-+	struct task_struct *t;
-+
-+	KUNIT_ASSERT_LT(test, fx->nr_workers, JBD2_TEST_MAX_WORKERS);
-+
-+	/* Raw kzalloc: freed by fx cleanup only once joined (leak-safe). */
-+	w = kzalloc_obj(*w);
-+	KUNIT_ASSERT_NOT_NULL(test, w);
-+	w->test = test;
-+	w->fx = fx;
-+	w->fn = fn;
-+	w->arg = arg;
-+	init_completion(&w->started);
-+	init_completion(&w->done);
-+
-+	t = kthread_create(jbd2_test_worker_main, w, "jbd2_kunit_w%u",
-+			   fx->nr_workers);
-+	if (IS_ERR(t)) {
-+		kfree(w);
-+		KUNIT_FAIL_AND_ABORT(test, "kthread_create failed: %ld",
-+				     PTR_ERR(t));
-+	}
-+	w->task = t;
-+	w->active = true;
-+	fx->workers[fx->nr_workers++] = w;
-+
-+	jbd2_test_disk_track_task(fx->j_disk, t);
-+	if (fx->fs_disk != fx->j_disk)
-+		jbd2_test_disk_track_task(fx->fs_disk, t);
-+
-+	wake_up_process(t);
-+	KUNIT_ASSERT_NE_MSG(test,
-+			    wait_for_completion_timeout(&w->started, 2 * HZ),
-+			    0UL, "worker thread did not start");
-+	return w;
-+}
-+
-+bool jbd2_test_worker_wait_wq(struct jbd2_test_worker *w,
-+			      wait_queue_head_t *wq, unsigned long timeout)
-+{
-+	unsigned long deadline = jiffies + timeout;
-+
-+	while (time_before(jiffies, deadline)) {
-+		if (wq_has_sleeper(wq))
-+			return !completion_done(&w->done);
-+		if (completion_done(&w->done))
-+			return false;
-+		cond_resched();
-+		schedule_timeout_uninterruptible(1);
-+	}
-+	return wq_has_sleeper(wq) && !completion_done(&w->done);
-+}
-+
-+bool jbd2_test_worker_join(struct jbd2_test_worker *w, unsigned long timeout)
-+{
-+	if (!w || !w->active)
-+		return true;
-+	if (w->joined)
-+		return true;
-+	if (!wait_for_completion_timeout(&w->done, timeout))
-+		return false;
-+	complete_all(&w->done);
-+	w->joined = true;
-+	return true;
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Anonymous superblock fixture for inode journals & file-mapping folios (§4.7)
-+ */
-+
-+static void jbd2_test_evict_inode(struct inode *inode)
-+{
-+	truncate_inode_pages_final(&inode->i_data);
-+	clear_inode(inode);
-+}
-+
-+static const struct super_operations jbd2_test_sops = {
-+	.evict_inode	= jbd2_test_evict_inode,
-+};
-+
-+struct jbd2_test_sb_init {
-+	struct jbd2_test_anon_sb *asb;
-+	struct jbd2_test_disk *disk;
-+};
-+
-+static int jbd2_test_fill_super(struct super_block *sb, struct fs_context *fc)
-+{
-+	struct jbd2_test_sb_init *init = fc->fs_private;
-+	struct inode *root;
-+
-+	sb->s_maxbytes = MAX_LFS_FILESIZE;
-+	sb->s_bdi = &noop_backing_dev_info;
-+	sb->s_bdev = init->disk->bdev;
-+	sb->s_blocksize = init->disk->blocksize;
-+	sb->s_blocksize_bits = init->disk->blkbits;
-+	sb->s_op = &jbd2_test_sops;
-+	sb->s_fs_info = init->asb;
-+
-+	root = new_inode(sb);
-+	if (!root)
-+		return -ENOMEM;
-+	root->i_ino = 1;
-+	root->i_mode = S_IFDIR | 0755;
-+	simple_inode_init_ts(root);
-+	sb->s_root = d_make_root(root);
-+	if (!sb->s_root)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static int jbd2_test_get_tree(struct fs_context *fc)
-+{
-+	return get_tree_nodev(fc, jbd2_test_fill_super);
-+}
-+
-+static const struct fs_context_operations jbd2_test_fc_ops = {
-+	.get_tree	= jbd2_test_get_tree,
-+};
-+
-+static int jbd2_test_init_fs_context(struct fs_context *fc)
-+{
-+	fc->ops = &jbd2_test_fc_ops;
-+	fc->sb_flags |= SB_NOUSER;
-+	fc->s_iflags |= SB_I_NOEXEC | SB_I_NODEV;
-+	return 0;
-+}
-+
-+static struct file_system_type jbd2_test_fs_type = {
-+	.owner			= THIS_MODULE,
-+	.name			= "jbd2_kunit_test",
-+	.init_fs_context	= jbd2_test_init_fs_context,
-+	.kill_sb		= kill_anon_super,
-+};
-+
-+static sector_t jbd2_test_inode_bmap(struct address_space *mapping,
-+				     sector_t block)
-+{
-+	struct jbd2_test_anon_sb *asb = mapping->host->i_sb->s_fs_info;
-+	const struct jbd2_test_inode_map *m = &asb->bmap_cfg;
-+
-+	if (block == m->hole_lblk)
-+		return 0;
-+	if (m->split_extents && block >= m->split_at)
-+		return m->second_phys_base + (block - m->split_at);
-+	return m->phys_base + block;
-+}
-+
-+static const struct address_space_operations jbd2_test_journal_aops = {
-+	.bmap	= jbd2_test_inode_bmap,
-+};
-+
-+static const struct address_space_operations jbd2_test_nobmap_aops = {
-+};
-+
-+static int jbd2_test_data_writepages(struct address_space *mapping,
-+				     struct writeback_control *wbc)
-+{
-+	struct jbd2_test_anon_sb *asb = mapping->host->i_sb->s_fs_info;
-+	unsigned long flags;
-+	int err;
-+
-+	spin_lock_irqsave(&asb->wp_rec.lock, flags);
-+	asb->wp_rec.calls++;
-+	asb->wp_rec.last_start = wbc->range_start;
-+	asb->wp_rec.last_end = wbc->range_end;
-+	err = asb->wp_rec.inject_err;
-+	spin_unlock_irqrestore(&asb->wp_rec.lock, flags);
-+
-+	if (err)
-+		mapping_set_error(mapping, err);
-+	return err;
-+}
-+
-+static const struct address_space_operations jbd2_test_data_aops = {
-+	.dirty_folio	= block_dirty_folio,
-+	.writepages	= jbd2_test_data_writepages,
-+};
-+
-+static void jbd2_test_anon_sb_destroy(struct jbd2_test_anon_sb *asb)
-+{
-+	unsigned int i;
-+
-+	if (!asb || asb->pinned)
-+		return;
-+
-+	for (i = 0; i < asb->nr_inodes; i++) {
-+		if (asb->inodes[i]) {
-+			iput(asb->inodes[i]);
-+			asb->inodes[i] = NULL;
-+		}
-+	}
-+	if (asb->mnt) {
-+		kern_unmount(asb->mnt);
-+		asb->mnt = NULL;
-+		asb->sb = NULL;
-+	}
-+	rcu_barrier();
-+	kfree(asb);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(jbd2_test_anon_sb_destroy_action,
-+			    jbd2_test_anon_sb_destroy,
-+			    struct jbd2_test_anon_sb *);
-+
-+struct jbd2_test_anon_sb *jbd2_test_anon_sb_create(struct kunit *test,
-+						   struct jbd2_test_disk *d)
-+{
-+	struct jbd2_test_anon_sb *asb;
-+	struct jbd2_test_sb_init init;
-+	struct fs_context *fc;
-+	struct vfsmount *mnt;
-+	int ret;
-+
-+	asb = kzalloc_obj(*asb);
-+	KUNIT_ASSERT_NOT_NULL(test, asb);
-+	asb->bmap_cfg.phys_base = JBD2_TEST_SINGLE_SB_BLK;
-+	asb->bmap_cfg.hole_lblk = ~0ULL;
-+	spin_lock_init(&asb->wp_rec.lock);
-+
-+	init.asb = asb;
-+	init.disk = d;
++	transaction_t *txn;
++	handle_t *h;
++	unsigned int saved_nofs;
++	int overhead;
 +
 +	/*
-+	 * SB_KERNMOUNT sets MNT_INTERNAL so kern_unmount() from KUnit's
-+	 * kthread tears the superblock down synchronously.
++	 * Clean load sets j_transaction_sequence = s_sequence + 1, so
++	 * s_sequence = 0xfffffffe gives a first transaction with
++	 * t_tid == 0xffffffff and wraps j_transaction_sequence to 0.
 +	 */
-+	fc = fs_context_for_mount(&jbd2_test_fs_type, SB_KERNMOUNT);
-+	if (IS_ERR(fc)) {
-+		kfree(asb);
-+		KUNIT_FAIL_AND_ABORT(test, "fs_context_for_mount failed: %ld",
-+				     PTR_ERR(fc));
++	fx = tx_fx_open_load(test, 0xfffffffeU);
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++
++	KUNIT_ASSERT_NULL(test, j->j_running_transaction);
++	KUNIT_ASSERT_FALSE(test, timer_pending(&j->j_commit_timer));
++	KUNIT_ASSERT_NULL(test, current->journal_info);
++	KUNIT_ASSERT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++	KUNIT_EXPECT_EQ(test, j->j_transaction_sequence, 0xffffffffU);
++
++	h = jbd2__journal_start(j, 4, 0, 0, GFP_NOFS, 7, 42);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++
++	txn = j->j_running_transaction;
++	KUNIT_EXPECT_NOT_NULL(test, txn);
++	KUNIT_EXPECT_PTR_EQ(test, h->h_transaction, txn);
++	if (txn) {
++		KUNIT_EXPECT_PTR_EQ(test, txn->t_journal, j);
++		KUNIT_EXPECT_EQ(test, (int)txn->t_state, (int)T_RUNNING);
++		KUNIT_EXPECT_EQ(test, txn->t_tid, 0xffffffffU);
++		KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_updates), 1);
++		KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_handle_count), 1);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&txn->t_outstanding_credits),
++				overhead + 4);
 +	}
-+	fc->fs_private = &init;
-+	mnt = fc_mount_longterm(fc);
-+	fc->fs_private = NULL;
-+	put_fs_context(fc);
-+	if (IS_ERR(mnt)) {
-+		kfree(asb);
-+		KUNIT_FAIL_AND_ABORT(test, "fc_mount_longterm failed: %ld",
-+				     PTR_ERR(mnt));
-+	}
++	KUNIT_EXPECT_EQ(test, j->j_transaction_sequence, 0U);
++	KUNIT_EXPECT_TRUE(test, timer_pending(&j->j_commit_timer));
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 4);
++	KUNIT_EXPECT_EQ(test, h->h_requested_credits, 4U);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits, 0);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested, 0);
++	KUNIT_EXPECT_EQ(test, h->h_ref, 1);
++	KUNIT_EXPECT_EQ(test, (unsigned int)h->h_type, 7U);
++	KUNIT_EXPECT_EQ(test, (unsigned int)h->h_line_no, 42U);
++	KUNIT_EXPECT_PTR_EQ(test, current->journal_info, h);
++	KUNIT_EXPECT_NE(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++	KUNIT_EXPECT_EQ(test, h->saved_alloc_context,
++			(unsigned int)PF_MEMALLOC_NOFS);
 +
-+	asb->mnt = mnt;
-+	asb->sb = mnt->mnt_sb;
-+
-+	ret = kunit_add_action_or_reset(test, jbd2_test_anon_sb_destroy_action,
-+					asb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	return asb;
-+}
-+
-+static struct inode *anon_sb_new_inode(struct kunit *test,
-+				       struct jbd2_test_anon_sb *asb,
-+				       loff_t size,
-+				       const struct address_space_operations *aops)
-+{
-+	struct inode *inode;
-+
-+	KUNIT_ASSERT_LT(test, asb->nr_inodes, JBD2_TEST_MAX_INODES);
-+	inode = new_inode(asb->sb);
-+	KUNIT_ASSERT_NOT_NULL(test, inode);
-+	inode->i_ino = 100 + asb->nr_inodes;
-+	inode->i_mode = S_IFREG | 0600;
-+	inode->i_size = size;
-+	inode->i_mapping->a_ops = aops;
-+	asb->inodes[asb->nr_inodes++] = inode;
-+	return inode;
-+}
-+
-+struct inode *jbd2_test_create_journal_inode(struct kunit *test,
-+					     struct jbd2_test_anon_sb *asb,
-+					     u64 nr_blocks, bool has_bmap)
-+{
-+	loff_t size = (loff_t)nr_blocks << asb->sb->s_blocksize_bits;
-+
-+	return anon_sb_new_inode(test, asb, size,
-+				 has_bmap ? &jbd2_test_journal_aops :
-+					    &jbd2_test_nobmap_aops);
-+}
-+
-+struct inode *jbd2_test_create_data_inode(struct kunit *test,
-+					  struct jbd2_test_anon_sb *asb,
-+					  loff_t size)
-+{
-+	return anon_sb_new_inode(test, asb, size, &jbd2_test_data_aops);
-+}
-+
-+struct folio *jbd2_test_folio_create(struct kunit *test, struct inode *inode,
-+				     pgoff_t index, u64 base_blk, u32 blocksize,
-+				     struct block_device *bdev)
-+{
-+	struct folio *folio;
-+	struct buffer_head *head, *bh;
-+	u64 blk = base_blk;
-+
-+	folio = __filemap_get_folio(inode->i_mapping, index,
-+				    FGP_CREAT | FGP_LOCK, GFP_KERNEL);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(folio));
-+
-+	head = folio_buffers(folio);
-+	if (!head) {
-+		create_empty_buffers(folio, blocksize, 0);
-+		head = folio_buffers(folio);
-+	}
-+	if (!head) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		KUNIT_FAIL_AND_ABORT(test, "create_empty_buffers failed");
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++	KUNIT_EXPECT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++	if (txn) {
++		KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_updates), 0);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&txn->t_outstanding_credits),
++				overhead);
 +	}
 +
-+	bh = head;
-+	do {
-+		bh->b_bdev = bdev;
-+		bh->b_blocknr = blk++;
-+		set_buffer_mapped(bh);
-+		set_buffer_uptodate(bh);
-+		bh = bh->b_this_page;
-+	} while (bh != head);
-+
-+	folio_mark_uptodate(folio);
-+	return folio;
-+}
-+
-+/* -------------------------------------------------------------------------
-+ * Private procfs reader (§5)
-+ */
-+
-+ssize_t jbd2_test_read_proc_info(struct kunit *test, const char *devname,
-+				 char *buf, size_t len)
-+{
-+#if IS_ENABLED(CONFIG_PROC_FS)
-+	struct file_system_type *fs_type;
-+	struct vfsmount *mnt;
-+	struct file *filp;
-+	struct kiocb kiocb;
-+	struct kvec kvec;
-+	struct iov_iter iter;
-+	char relpath[128];
-+	ssize_t n;
-+
-+	fs_type = get_fs_type("proc");
-+	KUNIT_ASSERT_NOT_NULL(test, fs_type);
-+
-+	mnt = kern_mount(fs_type);
-+	module_put(fs_type->owner);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(mnt));
-+
-+	snprintf(relpath, sizeof(relpath), "fs/jbd2/%s/info", devname);
-+	filp = file_open_root_mnt(mnt, relpath, O_RDONLY, 0);
-+	if (IS_ERR(filp)) {
-+		kern_unmount(mnt);
-+		return PTR_ERR(filp);
-+	}
-+
-+	/*
-+	 * jbd2_info_proc_ops uses .proc_read = seq_read (no .proc_read_iter),
-+	 * so kernel_read() returns -EINVAL. Drive seq_read_iter() directly on
-+	 * the opened proc seq_file instead.
-+	 */
-+	init_sync_kiocb(&kiocb, filp);
-+	kvec.iov_base = buf;
-+	kvec.iov_len = len - 1;
-+	iov_iter_kvec(&iter, ITER_DEST, &kvec, 1, len - 1);
-+	n = seq_read_iter(&kiocb, &iter);
-+	if (n >= 0)
-+		buf[n] = '\0';
-+
-+	fput(filp);
-+	flush_delayed_fput();
-+	kern_unmount(mnt);
-+	return n;
-+#else
-+	kunit_skip(test, "CONFIG_PROC_FS is disabled");
-+	return 0;
-+#endif
-+}
-diff --git a/fs/jbd2/jbd2-test-lib.h b/fs/jbd2/jbd2-test-lib.h
-new file mode 100644
-index 000000000000..47a7c707c8cd
---- /dev/null
-+++ b/fs/jbd2/jbd2-test-lib.h
-@@ -0,0 +1,400 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Shared KUnit test fixture API for fs/jbd2.
-+ *
-+ * Included only by jbd2-test-lib.c and the jbd2 test source files; production
-+ * fs/jbd2 files must include jbd2-test.h instead.
-+ */
-+#ifndef _JBD2_TEST_LIB_H
-+#define _JBD2_TEST_LIB_H
-+
-+#include <kunit/test.h>
-+#include <linux/blkdev.h>
-+#include <linux/buffer_head.h>
-+#include <linux/completion.h>
-+#include <linux/fs.h>
-+#include <linux/jbd2.h>
-+#include <linux/rbtree.h>
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+
-+/* Default single-disk layout: FS area [0, 64), SB at 64, log [65, 2048). */
-+#define JBD2_TEST_DEFAULT_BLKSIZE	1024U
-+#define JBD2_TEST_DEFAULT_DISK_BLOCKS	2048ULL
-+#define JBD2_TEST_SINGLE_FS_BLOCKS	64ULL
-+#define JBD2_TEST_SINGLE_SB_BLK		64ULL
-+#define JBD2_TEST_SINGLE_JFIRST		65U
-+#define JBD2_TEST_SINGLE_JMAXLEN	2048U
-+
-+/* Default separate-journal disk layout: SB at 0, log [1, 2048). */
-+#define JBD2_TEST_SEP_SB_BLK		0ULL
-+#define JBD2_TEST_SEP_JFIRST		1U
-+#define JBD2_TEST_SEP_JMAXLEN		2048U
-+
-+/* Sparse disk virtual capacity: 16 TiB (1ULL << 35 sectors = 1ULL << 34 1K blks). */
-+#define JBD2_TEST_SPARSE_SECTORS	(1ULL << 35)
-+#define JBD2_TEST_SPARSE_HIGH_BLK	0x10000002aULL
-+
-+/* Disk creation flags. */
-+#define JBD2_TEST_DISK_SPARSE		BIT(0)
-+#define JBD2_TEST_DISK_DISCARD		BIT(1)
-+#define JBD2_TEST_DISK_DISCARD_POISON	BIT(2)
-+#define JBD2_TEST_DISK_SLASH_NAME	BIT(3)
-+
-+#define JBD2_TEST_IO_LOG_CAP		2048U
-+#define JBD2_TEST_MAX_FAULTS		16U
-+#define JBD2_TEST_MAX_TRACKED_TASKS	16U
-+#define JBD2_TEST_MAX_WORKERS		8U
-+#define JBD2_TEST_MAX_ALLOCS		16U
-+#define JBD2_TEST_MAX_INODES		16U
-+#define JBD2_TEST_MAX_BMAP_LOG		256U
-+#define JBD2_TEST_MAX_BMAP_REMAPS	8U
-+#define JBD2_TEST_DISCARD_POISON_BYTE	0xdd
-+
-+/*
-+ * Known-bug gating (§4.9): test cases for unfixed defects compile cleanly and
-+ * skip unless jbd2_test.run_known_bugs=1 is passed.
-+ */
-+extern bool jbd2_test_run_known_bugs;
-+
-+#define jbd2_test_known_bug(test, desc) do {				\
-+	if (!jbd2_test_run_known_bugs)					\
-+		kunit_skip((test), "known unfixed jbd2 bug: %s", desc);	\
-+} while (0)
-+
-+/*
-+ * Fixture-level I/O event categories.
-+ *
-+ * A bio-based driver never sees REQ_OP_FLUSH: blkdev_issue_flush() submits a
-+ * zero-length REQ_OP_WRITE | REQ_PREFLUSH bio, which is recorded as
-+ * JBD2_IO_FLUSH. Data-bearing writes carrying REQ_PREFLUSH/REQ_FUA are
-+ * recorded as JBD2_IO_WRITE with their flags in opf.
-+ */
-+enum jbd2_io_op {
-+	JBD2_IO_NONE = 0,
-+	JBD2_IO_READ,
-+	JBD2_IO_WRITE,
-+	JBD2_IO_FLUSH,
-+	JBD2_IO_DISCARD,
-+	JBD2_IO_WRITE_ZEROES,
-+};
-+
-+struct jbd2_io_event {
-+	enum jbd2_io_op op;
-+	u64 blocknr;
-+	u32 nr_blocks;
-+	blk_opf_t opf;
-+	struct task_struct *task;
-+	blk_status_t status;
-+};
-+
-+struct jbd2_fault_rule {
-+	bool active;
-+	enum jbd2_io_op op;
-+	bool match_range;
-+	u64 start_blk;
-+	u64 end_blk;		/* inclusive */
-+	bool match_any_task;
-+	int countdown;		/* write-side only: 0 = sticky, >0 = fail Nth */
-+	int hits;
-+	blk_status_t status;
-+};
-+
-+struct jbd2_pause_gate {
-+	bool armed;
-+	bool triggered;
-+	bool timed_out;
-+	enum jbd2_io_op op;
-+	bool match_blk;
-+	u64 blocknr;
-+	blk_opf_t req_flags_mask;
-+	bool match_any_task;
-+	struct completion hit;
-+	struct completion release;
-+};
-+
-+struct jbd2_callback_gate {
-+	spinlock_t lock;
-+	bool armed;
-+	bool triggered;
-+	bool timed_out;
-+	struct completion hit;
-+	struct completion release;
-+};
-+
-+struct jbd2_test_disk {
-+	struct gendisk *disk;
-+	struct file *bdev_file;
-+	struct block_device *bdev;
-+	int ida_id;
-+	char name[DISK_NAME_LEN];
-+	struct task_struct *owner;
-+
-+	u32 blocksize;
-+	u32 blkbits;
-+	u64 nr_blocks;
-+	unsigned int flags;
-+
-+	/* Dense backing store (flags & JBD2_TEST_DISK_SPARSE == 0). */
-+	u8 *data;
-+
-+	/* Sparse backing store (flags & JBD2_TEST_DISK_SPARSE != 0). */
-+	struct rb_root sparse_root;
-+	spinlock_t sparse_lock;
-+
-+	/* I/O log, fault rules, task filter, and bio pause gate. */
-+	spinlock_t io_lock;
-+	struct jbd2_io_event *io_log;
-+	unsigned int io_log_count;
-+	unsigned int io_log_overflow;
-+	struct jbd2_fault_rule faults[JBD2_TEST_MAX_FAULTS];
-+	struct jbd2_pause_gate gate;
-+
-+	struct task_struct *journal_task;
-+	struct task_struct *tracked_tasks[JBD2_TEST_MAX_TRACKED_TASKS];
-+	unsigned int nr_tracked_tasks;
-+
-+	/*
-+	 * Set by journal teardown if cleanup must skip destroy to avoid a UAF.
-+	 * Disk teardown then skips releasing the gendisk and backing memory.
-+	 */
-+	bool pinned;
-+};
-+
-+struct jbd2_test_sb_params {
-+	u32 blocksize;
-+	u64 sb_blk;
-+	u32 s_first;
-+	u32 s_maxlen;
-+	u32 s_sequence;
-+	u32 s_start;
-+	u32 s_head;
-+	u32 s_errno;
-+	u32 s_feature_compat;
-+	u32 s_feature_incompat;
-+	u32 s_feature_ro_compat;
-+	u32 s_num_fc_blks;
-+	u32 h_blocktype;	/* JBD2_SUPERBLOCK_V1 or V2 (0 -> V2) */
-+	u8 s_checksum_type;	/* 0 -> auto (JBD2_CRC32C_CHKSUM if v2/v3) */
-+	u8 uuid[16];
-+	bool corrupt_csum;
-+};
-+
-+struct jbd2_test_worker {
-+	struct kunit *test;
-+	struct jbd2_test_fx *fx;
-+	struct task_struct *task;
-+	int (*fn)(void *arg);
-+	void *arg;
-+	int ret;
-+	struct completion started;
-+	struct completion done;
-+	bool joined;
-+	bool active;
-+};
-+
-+struct jbd2_test_anon_sb;
-+struct jbd2_test_bmap_remap;
-+struct vfsmount;
-+
-+struct jbd2_test_fx {
-+	struct kunit *test;
-+	struct jbd2_test_disk *j_disk;
-+	struct jbd2_test_disk *fs_disk;
-+	journal_t *journal;
-+	struct task_struct *journal_task;
-+	bool journal_alive;
-+	bool pinned;
-+	bool skip_leak_check;
-+
-+	u32 blocksize;
-+	u64 j_start;
-+	u64 j_len;
-+
-+	struct jbd2_callback_gate submit_data_gate;
-+	struct jbd2_callback_gate commit_cb_gate;
-+	struct jbd2_test_bmap_remap *bmap_remap;
-+	struct jbd2_test_worker *workers[JBD2_TEST_MAX_WORKERS];
-+	unsigned int nr_workers;
-+	void *allocs[JBD2_TEST_MAX_ALLOCS];
-+	unsigned int nr_allocs;
-+	struct jbd2_test_anon_sb *anon_sb;
-+};
-+
-+/* Disk lifecycle & direct backing-store access. */
-+struct jbd2_test_disk *jbd2_test_disk_create(struct kunit *test, u32 blocksize,
-+					     u64 nr_blocks, unsigned int flags);
-+u8 *jbd2_test_block(struct jbd2_test_disk *d, u64 blk);
-+void jbd2_test_block_read(struct jbd2_test_disk *d, u64 blk, void *buf);
-+void jbd2_test_block_write(struct jbd2_test_disk *d, u64 blk, const void *buf);
-+void jbd2_test_disk_track_task(struct jbd2_test_disk *d,
-+			       struct task_struct *task);
-+
-+/* I/O log & fault injection. */
-+void jbd2_test_io_log_reset(struct jbd2_test_disk *d);
-+unsigned int jbd2_test_io_log_count(struct jbd2_test_disk *d,
-+				    enum jbd2_io_op op, bool tracked_only);
-+bool jbd2_test_io_log_has(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			  bool match_blk, u64 blk, blk_opf_t req_flags_mask,
-+			  bool tracked_only);
-+void jbd2_test_fault_clear(struct jbd2_test_disk *d);
-+int jbd2_test_fault_add_read(struct jbd2_test_disk *d, u64 start_blk,
-+			     u64 end_blk, blk_status_t status);
-+int jbd2_test_fault_add_write(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			      bool match_range, u64 start_blk, u64 end_blk,
-+			      int countdown, blk_status_t status);
-+
-+/* Pause points: bio gate and native callbacks. */
-+void jbd2_test_gate_arm(struct jbd2_test_disk *d, enum jbd2_io_op op,
-+			bool match_blk, u64 blk, blk_opf_t req_flags_mask);
-+bool jbd2_test_gate_wait_hit(struct jbd2_test_disk *d, unsigned long timeout);
-+void jbd2_test_gate_release(struct jbd2_test_disk *d);
-+
-+void jbd2_test_cb_gate_init(struct jbd2_callback_gate *g);
-+void jbd2_test_cb_gate_arm(struct jbd2_callback_gate *g);
-+bool jbd2_test_cb_gate_wait_hit(struct jbd2_callback_gate *g,
-+				unsigned long timeout);
-+void jbd2_test_cb_gate_release(struct jbd2_callback_gate *g);
-+
-+/* Superblock formatting & journal fixture lifecycle. */
-+void jbd2_test_sb_params_default(struct jbd2_test_sb_params *p,
-+				 u32 blocksize, bool separate_disk);
-+void jbd2_test_format(struct jbd2_test_disk *d,
-+		      const struct jbd2_test_sb_params *p);
-+
-+struct jbd2_test_fx *jbd2_test_fx_create(struct kunit *test, u32 blocksize,
-+					 bool separate_disk,
-+					 unsigned int j_disk_flags,
-+					 unsigned int fs_disk_flags);
-+struct jbd2_test_fx *jbd2_test_fx_create_with_disks(struct kunit *test,
-+						    struct jbd2_test_disk *j_disk,
-+						    struct jbd2_test_disk *fs_disk,
-+						    u64 j_start, u64 j_len);
-+int jbd2_test_open(struct jbd2_test_fx *fx);
-+int jbd2_test_open_inode(struct jbd2_test_fx *fx, struct inode *inode);
-+int jbd2_test_load(struct jbd2_test_fx *fx);
-+int jbd2_test_close(struct jbd2_test_fx *fx);
-+int jbd2_test_default_submit_inode_data(struct jbd2_inode *jinode);
-+bool jbd2_test_wait_commit_idle(journal_t *j, unsigned long timeout);
-+void *jbd2_test_fx_zalloc(struct jbd2_test_fx *fx, size_t size);
-+
-+/* High-level handle helper & crash snapshot/restore (dense disks only). */
-+int jbd2_test_journal_block(struct jbd2_test_fx *fx, u64 blk, u8 fill);
-+u8 *jbd2_test_snapshot(struct kunit *test, struct jbd2_test_disk *d);
-+void jbd2_test_restore(struct kunit *test, struct jbd2_test_disk *d,
-+		       const u8 *snap);
-+int jbd2_test_crash_and_reopen(struct jbd2_test_fx *fx,
-+			       const u8 *j_snap, const u8 *fs_snap);
-+
-+/* Independent on-disk checksum & journal image builder (§4.3). */
-+size_t jbd2_test_tag_bytes(u32 incompat_features);
-+u32 jbd2_test_csum_seed(const u8 uuid[16]);
-+__be32 jbd2_test_sb_csum(const journal_superblock_t *sb);
-+__be32 jbd2_test_block_tail_csum(const u8 uuid[16], const void *blk,
-+				 u32 blocksize);
-+u32 jbd2_test_tag_csum(const u8 uuid[16], u32 tid, const void *data,
-+		       u32 blocksize);
-+__be32 jbd2_test_commit_csum(const u8 uuid[16], const void *blk, u32 blocksize);
-+
-+struct jbd2_img_tag {
-+	u64 blocknr;
-+	u32 flags;
-+	const void *data;	/* blocksize bytes (after escape if ESCAPE set) */
-+};
-+
-+void jbd2_img_write_descriptor(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			       u32 incompat_features, const u8 uuid[16],
-+			       const struct jbd2_img_tag *tags,
-+			       unsigned int nr_tags, bool corrupt_csum);
-+void jbd2_img_write_data(struct jbd2_test_disk *d, u64 blk, const void *data,
-+			 size_t len);
-+void jbd2_img_write_revoke(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			   u32 incompat_features, const u8 uuid[16],
-+			   const u64 *blks, unsigned int nr_blks,
-+			   int rcount_override, bool corrupt_csum);
-+void jbd2_img_write_commit(struct jbd2_test_disk *d, u64 blk, u32 tid,
-+			   u32 compat_features, u32 incompat_features,
-+			   const u8 uuid[16], u64 sec, u32 nsec, u32 v1_crc32,
-+			   bool partial_tail_garbage, bool corrupt_csum);
-+void jbd2_img_write_fc_block(struct jbd2_test_disk *d, u64 blk,
-+			     const void *data, size_t len);
-+
-+/* Per-pass recovery j_bmap remap/counting hook (§4.3). */
-+struct jbd2_test_bmap_rule {
-+	bool active;
-+	u64 logical_blk;
-+	unsigned int occurrence;	/* 1-based lookup count for logical_blk */
-+	u64 target_blk;			/* mapped physical block if err == 0 */
-+	int err;			/* negative errno to return instead */
-+};
-+
-+struct jbd2_test_bmap_remap {
-+	spinlock_t lock;
-+	unsigned int total_calls;
-+	unsigned int max_calls;		/* 0 = unlimited; fail with -EIO past */
-+	u64 log[JBD2_TEST_MAX_BMAP_LOG];
-+	unsigned int log_count;
-+	struct jbd2_test_bmap_rule rules[JBD2_TEST_MAX_BMAP_REMAPS];
-+	unsigned int nr_rules;
-+};
-+
-+void jbd2_test_bmap_remap_init(struct jbd2_test_bmap_remap *r,
-+			       unsigned int max_calls);
-+void jbd2_test_bmap_remap_add(struct jbd2_test_bmap_remap *r, u64 logical_blk,
-+			      unsigned int occurrence, u64 target_blk, int err);
-+void jbd2_test_bmap_remap_install(struct jbd2_test_fx *fx,
-+				  struct jbd2_test_bmap_remap *r);
-+
-+/* Second-thread worker helper (§4.6). */
-+struct jbd2_test_worker *jbd2_test_worker_start(struct kunit *test,
-+						struct jbd2_test_fx *fx,
-+						int (*fn)(void *arg),
-+						void *arg);
-+bool jbd2_test_worker_wait_wq(struct jbd2_test_worker *w,
-+			      wait_queue_head_t *wq, unsigned long timeout);
-+bool jbd2_test_worker_join(struct jbd2_test_worker *w, unsigned long timeout);
-+
-+/* Anonymous superblock fixture for inode journals & file-mapping folios (§4.7). */
-+struct jbd2_test_inode_map {
-+	u64 phys_base;
-+	u64 hole_lblk;		/* ~0ULL = no hole */
-+	bool split_extents;
-+	u64 split_at;
-+	u64 second_phys_base;
-+};
-+
-+struct jbd2_test_writepages_rec {
-+	spinlock_t lock;
-+	unsigned int calls;
-+	loff_t last_start;
-+	loff_t last_end;
-+	int inject_err;
-+};
-+
-+struct jbd2_test_anon_sb {
-+	struct vfsmount *mnt;
-+	struct super_block *sb;
-+	struct inode *inodes[JBD2_TEST_MAX_INODES];
-+	unsigned int nr_inodes;
-+	struct jbd2_test_inode_map bmap_cfg;
-+	struct jbd2_test_writepages_rec wp_rec;
-+	bool pinned;
-+};
-+
-+struct jbd2_test_anon_sb *jbd2_test_anon_sb_create(struct kunit *test,
-+						   struct jbd2_test_disk *d);
-+struct inode *jbd2_test_create_journal_inode(struct kunit *test,
-+					     struct jbd2_test_anon_sb *asb,
-+					     u64 nr_blocks, bool has_bmap);
-+struct inode *jbd2_test_create_data_inode(struct kunit *test,
-+					  struct jbd2_test_anon_sb *asb,
-+					  loff_t size);
-+struct folio *jbd2_test_folio_create(struct kunit *test, struct inode *inode,
-+				     pgoff_t index, u64 base_blk, u32 blocksize,
-+				     struct block_device *bdev);
-+
-+/* Private procfs reader (§5). */
-+ssize_t jbd2_test_read_proc_info(struct kunit *test, const char *devname,
-+				 char *buf, size_t len);
-+
-+#endif /* _JBD2_TEST_LIB_H */
-diff --git a/fs/jbd2/jbd2-test.h b/fs/jbd2/jbd2-test.h
-new file mode 100644
-index 000000000000..dd448b29570e
---- /dev/null
-+++ b/fs/jbd2/jbd2-test.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _JBD2_TEST_H
-+#define _JBD2_TEST_H
-+
-+#include <linux/export.h>
-+
-+#if IS_ENABLED(CONFIG_JBD2_KUNIT_TESTS)
-+#define EXPORT_SYMBOL_FOR_JBD2_TEST(sym) \
-+	EXPORT_SYMBOL_FOR_MODULES(sym, "jbd2-test")
-+#else
-+#define EXPORT_SYMBOL_FOR_JBD2_TEST(sym)
-+#endif
-+
-+#endif /* _JBD2_TEST_H */
-diff --git a/fs/jbd2/journal-test.c b/fs/jbd2/journal-test.c
-new file mode 100644
-index 000000000000..fdfc08774a3e
---- /dev/null
-+++ b/fs/jbd2/journal-test.c
-@@ -0,0 +1,505 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for fs/jbd2/journal.c and include/linux/jbd2.h.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/blkdev.h>
-+#include <linux/buffer_head.h>
-+#include <linux/jbd2.h>
-+#include <linux/mm.h>
-+#include <linux/module.h>
-+#include <linux/pagemap.h>
-+#include <linux/string.h>
-+
-+#include "jbd2-test-lib.h"
-+
-+struct blksize_case {
-+	const char *name;
-+	u32 blocksize;
-+};
-+
-+static const struct blksize_case blksize_cases[] = {
-+	{ .name = "1k", .blocksize = 1024 },
-+	{ .name = "2k", .blocksize = 2048 },
-+	{ .name = "4k", .blocksize = 4096 },
-+};
-+
-+static void blksize_case_desc(const struct blksize_case *c, char *desc)
-+{
-+	strscpy(desc, c->name, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(jbd2_blksize, blksize_cases, blksize_case_desc);
-+
-+static void test_smoke_load_commit_destroy(struct kunit *test)
-+{
-+	const struct blksize_case *c = test->param_value;
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	u8 *blk;
-+	int err;
-+
-+	fx = jbd2_test_fx_create(test, c->blocksize, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, c->blocksize, false);
-+	jbd2_test_format(fx->j_disk, &p);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	err = jbd2_test_journal_block(fx, 10, 0x5a);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_close(fx), 0);
-+
-+	blk = jbd2_test_block(fx->fs_disk, 10);
-+	KUNIT_EXPECT_EQ(test, blk[0], (u8)0x5a);
-+	KUNIT_EXPECT_EQ(test, blk[c->blocksize - 1], (u8)0x5a);
-+}
-+
-+static void test_smoke_crash_snapshot_and_recover(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	u8 *snap;
-+	u8 *blk;
-+	tid_t seq_before;
-+
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	p.s_sequence = 7;
-+	jbd2_test_format(fx->j_disk, &p);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+	seq_before = fx->journal->j_transaction_sequence;
-+	KUNIT_EXPECT_EQ(test, seq_before, 8U);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 12, 0xc3), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-+
-+	/*
-+	 * Snapshot before checkpointing: block 12 is still zero in the FS
-+	 * home location, while the committed transaction is in the log.
-+	 */
-+	KUNIT_EXPECT_EQ(test, jbd2_test_block(fx->fs_disk, 12)[0], (u8)0x00);
-+	snap = jbd2_test_snapshot(test, fx->j_disk);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_crash_and_reopen(fx, snap, NULL), 0);
-+
-+	blk = jbd2_test_block(fx->fs_disk, 12);
-+	KUNIT_EXPECT_EQ(test, blk[0], (u8)0xc3);
-+	KUNIT_EXPECT_EQ(test, blk[JBD2_TEST_DEFAULT_BLKSIZE - 1], (u8)0xc3);
-+	/* Recovery skips one TID beyond end_transaction (8 -> end 9 -> 10). */
-+	KUNIT_EXPECT_EQ(test, fx->journal->j_transaction_sequence, 10U);
-+}
-+
-+static void test_smoke_write_fault_aborts_commit(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	int err;
-+
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	jbd2_test_format(fx->j_disk, &p);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 14, 0x33), 0);
-+
-+	KUNIT_ASSERT_GE(test,
-+			jbd2_test_fault_add_write(fx->j_disk, JBD2_IO_WRITE,
-+						  true, JBD2_TEST_SINGLE_JFIRST,
-+						  JBD2_TEST_SINGLE_JMAXLEN - 1,
-+						  0, BLK_STS_IOERR),
-+			0);
-+
-+	err = jbd2_journal_force_commit(fx->journal);
-+	KUNIT_EXPECT_EQ(test, err, -EIO);
-+	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx->journal));
-+	KUNIT_EXPECT_EQ(test, fx->journal->j_errno, -EIO);
-+	KUNIT_EXPECT_EQ(test, jbd2_journal_errno(fx->journal), -EROFS);
-+}
-+
-+static void test_smoke_sparse_64bit_block(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	u8 *buf;
-+
-+	/*
-+	 * Separate dense journal disk + sparse 64-bit FS disk on 1 KiB blocks
-+	 * (§4.1, §3 item 12).
-+	 */
-+	fx = jbd2_test_fx_create(test, 1024, true, 0, JBD2_TEST_DISK_SPARSE);
-+	jbd2_test_sb_params_default(&p, 1024, true);
-+	p.s_feature_incompat = JBD2_FEATURE_INCOMPAT_64BIT |
-+			       JBD2_FEATURE_INCOMPAT_CSUM_V3;
-+	jbd2_test_format(fx->j_disk, &p);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	KUNIT_ASSERT_EQ(test,
-+			jbd2_test_journal_block(fx, JBD2_TEST_SPARSE_HIGH_BLK,
-+						0x7b),
-+			0);
-+	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_journal_flush(fx->journal, 0), 0);
-+
-+	buf = kunit_kzalloc(test, 1024, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	jbd2_test_block_read(fx->fs_disk, JBD2_TEST_SPARSE_HIGH_BLK, buf);
-+	KUNIT_EXPECT_EQ(test, buf[0], (u8)0x7b);
-+	KUNIT_EXPECT_EQ(test, buf[1023], (u8)0x7b);
-+}
-+
-+static void test_smoke_discard_and_zeroout(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx, *fx_nodisc;
-+	struct jbd2_test_sb_params p;
-+
-+	/* Disk with discard + poison support. */
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false,
-+				 JBD2_TEST_DISK_DISCARD |
-+				 JBD2_TEST_DISK_DISCARD_POISON, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	jbd2_test_format(fx->j_disk, &p);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 8, 0x11), 0);
-+
-+	jbd2_test_io_log_reset(fx->j_disk);
-+	KUNIT_EXPECT_EQ(test,
-+			jbd2_journal_flush(fx->journal,
-+					   JBD2_JOURNAL_FLUSH_DISCARD),
-+			0);
-+	KUNIT_EXPECT_GT(test,
-+			jbd2_test_io_log_count(fx->j_disk, JBD2_IO_DISCARD,
-+					       true),
-+			0U);
-+	KUNIT_EXPECT_GT(test,
-+			jbd2_test_io_log_count(fx->j_disk, JBD2_IO_FLUSH, true),
-+			0U);
-+	KUNIT_EXPECT_EQ(test,
-+			jbd2_test_block(fx->j_disk, JBD2_TEST_SINGLE_JFIRST)[0],
-+			(u8)JBD2_TEST_DISCARD_POISON_BYTE);
-+
-+	jbd2_test_io_log_reset(fx->j_disk);
-+	KUNIT_EXPECT_EQ(test,
-+			jbd2_journal_flush(fx->journal,
-+					   JBD2_JOURNAL_FLUSH_ZEROOUT),
-+			0);
-+	KUNIT_EXPECT_GT(test,
-+			jbd2_test_io_log_count(fx->j_disk,
-+					       JBD2_IO_WRITE_ZEROES, true),
-+			0U);
-+	KUNIT_EXPECT_GT(test,
-+			jbd2_test_io_log_count(fx->j_disk, JBD2_IO_FLUSH, true),
-+			0U);
-+	KUNIT_EXPECT_EQ(test,
-+			jbd2_test_block(fx->j_disk, JBD2_TEST_SINGLE_JFIRST)[0],
-+			(u8)0x00);
-+
-+	/* Disk without discard returns -EOPNOTSUPP. */
-+	fx_nodisc = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false,
-+					0, 0);
-+	jbd2_test_format(fx_nodisc->j_disk, &p);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx_nodisc), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx_nodisc), 0);
-+	KUNIT_EXPECT_EQ(test,
-+			jbd2_journal_flush(fx_nodisc->journal,
-+					   JBD2_JOURNAL_FLUSH_DISCARD),
-+			-EOPNOTSUPP);
-+}
-+
-+static void test_smoke_image_builder_recovery(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	struct jbd2_img_tag tag;
-+	u8 *payload;
-+
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	p.s_sequence = 10;
-+	p.s_start = JBD2_TEST_SINGLE_JFIRST;
-+	jbd2_test_format(fx->j_disk, &p);
-+
-+	payload = kunit_kzalloc(test, JBD2_TEST_DEFAULT_BLKSIZE, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, payload);
-+	memset(payload, 0x9e, JBD2_TEST_DEFAULT_BLKSIZE);
-+
-+	tag.blocknr = 20;
-+	tag.flags = 0;
-+	tag.data = payload;
-+
-+	jbd2_img_write_descriptor(fx->j_disk, JBD2_TEST_SINGLE_JFIRST, 10,
-+				  p.s_feature_incompat, p.uuid, &tag, 1, false);
-+	jbd2_img_write_data(fx->j_disk, JBD2_TEST_SINGLE_JFIRST + 1, payload,
-+			    JBD2_TEST_DEFAULT_BLKSIZE);
-+	jbd2_img_write_commit(fx->j_disk, JBD2_TEST_SINGLE_JFIRST + 2, 10,
-+			      p.s_feature_compat, p.s_feature_incompat,
-+			      p.uuid, 100, 0, 0, false, false);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	KUNIT_EXPECT_EQ(test, jbd2_test_block(fx->fs_disk, 20)[0], (u8)0x9e);
-+	/* Recovery skips one TID beyond end_transaction (10 -> end 11 -> 12). */
-+	KUNIT_EXPECT_EQ(test, fx->journal->j_transaction_sequence, 12U);
-+}
-+
-+static void test_smoke_inode_journal_lifecycle(struct kunit *test)
-+{
-+	struct jbd2_test_disk *disk;
-+	struct jbd2_test_anon_sb *asb;
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	struct inode *j_inode;
-+
-+	/*
-+	 * Register disk -> anon_sb -> fx so LIFO cleanup destroys the journal
-+	 * (calling iput on j_inode) before anon_sb evicts inodes and
-+	 * deactivates the superblock.
-+	 */
-+	disk = jbd2_test_disk_create(test, JBD2_TEST_DEFAULT_BLKSIZE,
-+				     JBD2_TEST_DEFAULT_DISK_BLOCKS, 0);
-+	asb = jbd2_test_anon_sb_create(test, disk);
-+	asb->bmap_cfg.phys_base = 64;
-+	j_inode = jbd2_test_create_journal_inode(test, asb, 1536, true);
-+
-+	fx = jbd2_test_fx_create_with_disks(test, disk, disk, 64, 1536);
-+	fx->anon_sb = asb;
-+
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, true);
-+	p.sb_blk = 64;		/* physical block for inode logical block 0 */
-+	p.s_first = 1;		/* logical block 1 inside journal inode */
-+	p.s_maxlen = 1536;
-+	p.s_head = 1;
-+	jbd2_test_format(disk, &p);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open_inode(fx, j_inode), 0);
-+	KUNIT_EXPECT_PTR_EQ(test, fx->journal->j_inode, j_inode);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 5, 0x42), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_close(fx), 0);
-+
-+	KUNIT_EXPECT_EQ(test, jbd2_test_block(disk, 5)[0], (u8)0x42);
-+}
-+
-+static void test_smoke_anon_sb_folio_invalidate(struct kunit *test)
-+{
-+	struct jbd2_test_disk *disk;
-+	struct jbd2_test_anon_sb *asb;
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	struct inode *inode;
-+	struct folio *folio;
-+	struct buffer_head *head, *bh;
-+	handle_t *handle;
-+	size_t fsz;
-+	unsigned int nbufs;
-+	int err;
-+
-+	disk = jbd2_test_disk_create(test, 1024, JBD2_TEST_DEFAULT_DISK_BLOCKS,
-+				     0);
-+	asb = jbd2_test_anon_sb_create(test, disk);
-+	inode = jbd2_test_create_data_inode(test, asb, PAGE_SIZE);
-+	fx = jbd2_test_fx_create_with_disks(test, disk, disk,
-+					    JBD2_TEST_SINGLE_SB_BLK,
-+					    JBD2_TEST_SINGLE_JMAXLEN);
-+	fx->anon_sb = asb;
-+
-+	jbd2_test_sb_params_default(&p, 1024, false);
-+	jbd2_test_format(disk, &p);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	folio = jbd2_test_folio_create(test, inode, 0, 16, 1024, disk->bdev);
-+	fsz = folio_size(folio);
-+	nbufs = fsz / 1024;
-+	KUNIT_EXPECT_GE(test, nbufs, 4U);
-+
-+	handle = jbd2_journal_start(fx->journal, nbufs);
-+	if (IS_ERR(handle)) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
-+				     PTR_ERR(handle));
-+	}
-+
-+	head = folio_buffers(folio);
-+	bh = head;
-+	do {
-+		err = jbd2_journal_get_write_access(handle, bh);
-+		KUNIT_EXPECT_EQ(test, err, 0);
-+		if (!err)
++	/* Pre-existing PF_MEMALLOC_NOFS must be preserved across start/stop. */
++	saved_nofs = memalloc_nofs_save();
++	h = jbd2_journal_start(j, 2);
++	if (!IS_ERR(h)) {
++		KUNIT_EXPECT_EQ(test, h->saved_alloc_context, 0U);
++		KUNIT_EXPECT_NE(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++		if (txn)
 +			KUNIT_EXPECT_EQ(test,
-+					jbd2_journal_dirty_metadata(handle, bh),
-+					0);
-+		bh = bh->b_this_page;
-+	} while (bh != head);
++					atomic_read(&txn->t_handle_count), 2);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++		KUNIT_EXPECT_NE(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++	} else {
++		KUNIT_FAIL(test, "jbd2_journal_start failed: %ld", PTR_ERR(h));
++	}
++	memalloc_nofs_restore(saved_nofs);
++	KUNIT_EXPECT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
 +
-+	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(handle), 0);
++	/* Commit 0xffffffff and verify the next transaction wraps to TID 0. */
++	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(j), 0);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
 +
-+	jbd2_journal_invalidate_folio(fx->journal, folio, 0, fsz);
-+	KUNIT_EXPECT_NULL(test, folio_buffers(folio));
-+
-+	folio_unlock(folio);
-+	folio_put(folio);
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, h->h_transaction->t_tid, 0U);
++	KUNIT_EXPECT_EQ(test, j->j_transaction_sequence, 1U);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
 +}
 +
-+static int worker_lock_updates_fn(void *arg)
++static void test_tx_start_revoke_credit_boundaries(struct kunit *test)
 +{
-+	journal_t *journal = arg;
++	/*
++	 * On a 1024-byte CSUM_V3 32-bit journal:
++	 * (1024 - 16 header - 4 tail) / 4 = 251 revoke records per block.
++	 */
++	static const struct {
++		int revokes;
++		int expected_total;
++	} cases[] = {
++		{ .revokes = 0,   .expected_total = 2 },
++		{ .revokes = 1,   .expected_total = 3 },
++		{ .revokes = 251, .expected_total = 3 },
++		{ .revokes = 252, .expected_total = 4 },
++	};
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	int overhead;
++	size_t i;
 +
-+	jbd2_journal_lock_updates(journal);
-+	jbd2_journal_unlock_updates(journal);
-+	return 0;
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++	KUNIT_ASSERT_EQ(test, j->j_revoke_records_per_block, 251);
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		handle_t *h;
++
++		h = jbd2__journal_start(j, 2, 0, cases[i].revokes,
++					GFP_NOFS, 0, 0);
++		KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++		KUNIT_EXPECT_EQ(test, h->h_total_credits,
++				cases[i].expected_total);
++		KUNIT_EXPECT_EQ(test, h->h_requested_credits,
++				(unsigned int)cases[i].expected_total);
++		KUNIT_EXPECT_EQ(test, h->h_revoke_credits, cases[i].revokes);
++		KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested,
++				cases[i].revokes);
++		KUNIT_EXPECT_EQ(test, jbd2_handle_buffer_credits(h), 2);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&h->h_transaction->t_outstanding_credits),
++				overhead + cases[i].expected_total);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&j->j_running_transaction->t_outstanding_credits),
++				overhead);
++	}
 +}
 +
-+static void test_smoke_worker_blocked_and_released(struct kunit *test)
++static void test_tx_start_nested_and_cross_journal(struct kunit *test)
++{
++	struct jbd2_test_fx *fx1, *fx2;
++	journal_t *j1, *j2;
++	handle_t *h1, *h2, *h_other;
++
++	fx1 = tx_fx_open_load(test, 1);
++	fx2 = tx_fx_open_load(test, 1);
++	j1 = fx1->journal;
++	j2 = fx2->journal;
++
++	h1 = jbd2_journal_start(j1, 3);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h1));
++
++	/* Nested start on the same journal returns the same handle. */
++	h2 = jbd2_journal_start(j1, 5);
++	KUNIT_EXPECT_PTR_EQ(test, h2, h1);
++	KUNIT_EXPECT_EQ(test, h1->h_ref, 2);
++	KUNIT_EXPECT_EQ(test, h1->h_total_credits, 3);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j1->j_running_transaction->t_updates),
++			1);
++
++	/* Nested start on a different journal warns once and fails -EINVAL. */
++	kunit_warning_suppress(test) {
++		h_other = jbd2_journal_start(j2, 1);
++	}
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h_other));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h_other), -EINVAL);
++	KUNIT_EXPECT_EQ(test, h1->h_ref, 2);
++	KUNIT_EXPECT_NULL(test, j2->j_running_transaction);
++
++	/* First stop only decrements h_ref; final stop releases handle. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h2), 0);
++	KUNIT_EXPECT_EQ(test, h1->h_ref, 1);
++	KUNIT_EXPECT_PTR_EQ(test, current->journal_info, h1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j1->j_running_transaction->t_updates),
++			1);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h1), 0);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j1->j_running_transaction->t_updates),
++			0);
++
++	/* Nested stop on an aborted handle returns -EIO on every level. */
++	h1 = jbd2_journal_start(j1, 2);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h1));
++	h2 = jbd2_journal_start(j1, 1);
++	KUNIT_EXPECT_PTR_EQ(test, h2, h1);
++	jbd2_journal_abort_handle(h1);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h2), -EIO);
++	KUNIT_EXPECT_EQ(test, h1->h_ref, 1);
++	KUNIT_EXPECT_PTR_EQ(test, current->journal_info, h1);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h1), -EIO);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++}
++
++static void test_tx_start_credit_limits(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++	int max_user, max_rsv, overhead;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++	max_user = j->j_max_transaction_buffers - overhead;
++	max_rsv = max_user / 2;
++	KUNIT_ASSERT_GT(test, max_user, 16);
++
++	/* 1. nblocks > max_user hits WARN_ON(1) and returns -ENOSPC. */
++	kunit_warning_suppress(test) {
++		h = jbd2_journal_start(j, max_user + 1);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -ENOSPC);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++
++	/* 2. rsv_blocks > max_user / 2 hits WARN_ON(1) and returns -ENOSPC. */
++	kunit_warning_suppress(test) {
++		h = jbd2__journal_start(j, 1, max_rsv + 1, 0, GFP_NOFS, 0, 0);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -ENOSPC);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++
++	/* 3. blocks + rsv_blocks > max_user hits WARN_ON(1) and -ENOSPC. */
++	kunit_warning_suppress(test) {
++		h = jbd2__journal_start(j, max_user - max_rsv + 1, max_rsv, 0,
++					GFP_NOFS, 0, 0);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -ENOSPC);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++
++	/* 4. Exact nblocks == max_user succeeds. */
++	h = jbd2_journal_start(j, max_user);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, max_user);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&h->h_transaction->t_outstanding_credits),
++			j->j_max_transaction_buffers);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/* 5. Exact rsv_blocks == max_user / 2 and sum == max_user succeeds. */
++	h = jbd2__journal_start(j, max_user - max_rsv, max_rsv, 0,
++				GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_NOT_NULL(test, h->h_rsv_handle);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), max_rsv);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&h->h_transaction->t_outstanding_credits),
++			j->j_max_transaction_buffers);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead);
++}
++
++static void test_tx_start_aborted_and_errno_ack(struct kunit *test)
 +{
 +	struct jbd2_test_fx *fx;
 +	struct jbd2_test_sb_params p;
-+	struct jbd2_test_worker *w;
-+	handle_t *handle;
++	journal_t *j;
++	handle_t *h;
 +
++	/* Load a clean journal that carries a recorded s_errno = -EIO. */
 +	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
 +	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
++	p.s_errno = (u32)-EIO;
++	jbd2_test_format(fx->j_disk, &p);
++
++	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
++	fx->journal->j_flags |= JBD2_BARRIER;
++	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
++	j = fx->journal;
++
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++	KUNIT_EXPECT_EQ(test, j->j_errno, -EIO);
++	KUNIT_EXPECT_EQ(test, j->j_flags & JBD2_ACK_ERR, 0UL);
++
++	/* Unacknowledged j_errno rejects handle start with -EROFS. */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -EROFS);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++
++	/* Acknowledging j_errno allows handle start while not aborted. */
++	jbd2_journal_ack_err(j);
++	KUNIT_EXPECT_NE(test, j->j_flags & JBD2_ACK_ERR, 0UL);
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/* Aborting the journal rejects handle start even with JBD2_ACK_ERR. */
++	jbd2_journal_abort(j, -EIO);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(j));
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_EXPECT_TRUE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, PTR_ERR(h), -EROFS);
++}
++
++static void test_tx_reserved_handle_lifecycle(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h, *rsv;
++	int overhead, err;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++
++	/* 1. Leaving h_rsv_handle attached auto-unreserves and frees on stop. */
++	h = jbd2__journal_start(j, 4, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	KUNIT_EXPECT_NOT_NULL(test, rsv);
++	if (rsv) {
++		KUNIT_EXPECT_TRUE(test, rsv->h_reserved);
++		KUNIT_EXPECT_EQ(test, rsv->h_total_credits, 3);
++		KUNIT_EXPECT_PTR_EQ(test, rsv->h_journal, j);
++	}
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 3);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead + 7);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead);
++
++	/* 2. Detaching retains reserved credits; start_reserved activates it. */
++	h = jbd2__journal_start(j, 4, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 3);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead + 3);
++
++	err = jbd2_journal_start_reserved(rsv, 9, 77);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	if (!err) {
++		KUNIT_EXPECT_FALSE(test, rsv->h_reserved);
++		KUNIT_EXPECT_PTR_EQ(test, rsv->h_transaction,
++				    j->j_running_transaction);
++		KUNIT_EXPECT_PTR_EQ(test, current->journal_info, rsv);
++		KUNIT_EXPECT_EQ(test, (unsigned int)rsv->h_type, 9U);
++		KUNIT_EXPECT_EQ(test, (unsigned int)rsv->h_line_no, 77U);
++		KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&j->j_running_transaction->t_outstanding_credits),
++				overhead + 3);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(rsv), 0);
++		KUNIT_EXPECT_EQ(test,
++				atomic_read(&j->j_running_transaction->t_outstanding_credits),
++				overhead);
++	}
++
++	/*
++	 * 3. Reserved handle succeeds against T_LOCKED and j_barrier_count > 0
++	 *    while kjournald2 is idle.
++	 */
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++
++	write_lock(&j->j_state_lock);
++	j->j_running_transaction->t_state = T_LOCKED;
++	j->j_barrier_count = 1;
++	write_unlock(&j->j_state_lock);
++
++	err = jbd2_journal_start_reserved(rsv, 0, 0);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	if (!err) {
++		KUNIT_EXPECT_PTR_EQ(test, rsv->h_transaction,
++				    j->j_running_transaction);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(rsv), 0);
++	}
++
++	write_lock(&j->j_state_lock);
++	j->j_running_transaction->t_state = T_RUNNING;
++	j->j_barrier_count = 0;
++	write_unlock(&j->j_state_lock);
++
++	/* 4. jbd2_journal_free_reserved() with an active running txn. */
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 3);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead + 3);
++
++	jbd2_journal_free_reserved(rsv);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_EQ(test,
++			atomic_read(&j->j_running_transaction->t_outstanding_credits),
++			overhead);
++
++	/* 5. jbd2_journal_free_reserved() with no running transaction. */
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 3);
++
++	jbd2_journal_free_reserved(rsv);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++
++	/*
++	 * 6. start_reserved with no running txn and j_barrier_count > 0
++	 *    creates a fresh transaction and succeeds.
++	 */
++	h = jbd2__journal_start(j, 2, 2, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++
++	write_lock(&j->j_state_lock);
++	j->j_barrier_count = 1;
++	write_unlock(&j->j_state_lock);
++
++	err = jbd2_journal_start_reserved(rsv, 0, 0);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_EXPECT_NOT_NULL(test, j->j_running_transaction);
++	if (!err)
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(rsv), 0);
++
++	write_lock(&j->j_state_lock);
++	j->j_barrier_count = 0;
++	write_unlock(&j->j_state_lock);
++}
++
++static void test_tx_start_reserved_errors(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h, *rsv;
++	int err;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* 1. Passing a normal (non-reserved) handle warns, stops it, -> -EIO. */
++	h = jbd2_journal_start(j, 2);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_start_reserved(h, 0, 0);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_EQ(test, err, -EIO);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_running_transaction->t_updates),
++			0);
++
++	/* 2. Starting reserved handle while current->journal_info is active. */
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_NOT_NULL(test, rsv);
++	if (rsv) {
++		kunit_warning_suppress(test) {
++			err = jbd2_journal_start_reserved(rsv, 0, 0);
++			KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++		}
++		KUNIT_EXPECT_EQ(test, err, -EIO);
++		KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++		KUNIT_EXPECT_PTR_EQ(test, current->journal_info, h);
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/* 3. Starting reserved handle on an aborted journal -> -EROFS. */
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	rsv = h->h_rsv_handle;
++	h->h_rsv_handle = NULL;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_ASSERT_NOT_NULL(test, rsv);
++
++	jbd2_journal_abort(j, -EIO);
++	err = jbd2_journal_start_reserved(rsv, 0, 0);
++	KUNIT_EXPECT_EQ(test, err, -EROFS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++}
++
++static void test_tx_stop_incremental_revoke_accounting(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	struct jbd2_test_sb_params p;
++	journal_t *j;
++	transaction_t *txn;
++	handle_t *h;
++	int overhead, i;
++
++	/* Separate disks give a clean 2048-block fs_disk for revoke records. */
++	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, true, 0, 0);
++	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, true);
 +	jbd2_test_format(fx->j_disk, &p);
 +	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
 +	fx->journal->j_flags |= JBD2_BARRIER;
 +	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
 +
-+	handle = jbd2_journal_start(fx->journal, 1);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(handle));
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++	KUNIT_ASSERT_EQ(test, j->j_revoke_records_per_block, 251);
 +
-+	w = jbd2_test_worker_start(test, fx, worker_lock_updates_fn,
-+				   fx->journal);
-+	KUNIT_EXPECT_TRUE(test,
-+			  jbd2_test_worker_wait_wq(w,
-+						   &fx->journal->j_wait_updates,
-+						   2 * HZ));
-+	KUNIT_EXPECT_FALSE(test, completion_done(&w->done));
++	/* Handle 1: 1 revoke consumes 1 revoke descriptor block (0 -> 1). */
++	h = jbd2__journal_start(j, 1, 0, 1, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	txn = h->h_transaction;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 10, NULL), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_revokes), 1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 1);
 +
-+	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(handle), 0);
-+	KUNIT_EXPECT_TRUE(test, jbd2_test_worker_join(w, 2 * HZ));
++	/* Handle 2: +250 revokes -> 251 total, still 1 descriptor block. */
++	h = jbd2__journal_start(j, 0, 0, 250, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	for (i = 0; i < 250; i++)
++		KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 11 + i, NULL), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_revokes), 251);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 1);
++
++	/* Handle 3: +1 revoke -> 252 total, crosses into 2nd descriptor blk. */
++	h = jbd2__journal_start(j, 0, 0, 1, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 261, NULL), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_revokes), 252);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 2);
++
++	/* Handle 4: 0 revokes used returns all credits. */
++	h = jbd2__journal_start(j, 1, 0, 5, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_revokes), 252);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 2);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
 +}
 +
-+static void test_smoke_procfs_info_read(struct kunit *test)
++struct tx_sync_cb_state {
++	struct completion done;
++	tid_t tid;
++	bool sync_commit;
++};
++
++static void tx_sync_commit_cb(journal_t *journal, transaction_t *txn)
++{
++	struct tx_sync_cb_state *st = journal->j_private;
++
++	st->tid = txn->t_tid;
++	st->sync_commit = txn->t_synchronous_commit;
++	complete(&st->done);
++}
++
++static void test_tx_stop_sync_pf_memalloc_and_expired(struct kunit *test)
 +{
 +	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	char *buf;
-+	ssize_t n;
++	struct tx_sync_cb_state *st;
++	void *old_priv;
++	void (*old_cb)(journal_t *journal, transaction_t *txn);
++	journal_t *j;
++	handle_t *h;
++	tid_t tid;
++	unsigned int pflags;
++	bool hit;
++	int sync_flag;
 +
-+	if (!IS_ENABLED(CONFIG_PROC_FS))
-+		kunit_skip(test, "CONFIG_PROC_FS is disabled");
++	fx = tx_fx_open_load(test, 10);
++	j = fx->journal;
++	j->j_max_batch_time = 0;
 +
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	jbd2_test_format(fx->j_disk, &p);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
++	/* 1. Normal h_sync = 1 sets t_synchronous_commit and waits. */
++	st = jbd2_test_fx_zalloc(fx, sizeof(*st));
++	init_completion(&st->done);
++	old_priv = j->j_private;
++	old_cb = j->j_commit_callback;
++	j->j_private = st;
++	j->j_commit_callback = tx_sync_commit_cb;
 +
-+	buf = kunit_kzalloc(test, 1024, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
++	h = jbd2_journal_start(j, 1);
++	if (IS_ERR(h)) {
++		j->j_commit_callback = old_cb;
++		j->j_private = old_priv;
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	tid = h->h_transaction->t_tid;
++	h->h_sync = 1;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_NE(test, wait_for_completion_timeout(&st->done, 2 * HZ),
++			0UL);
++	KUNIT_ASSERT_TRUE(test, jbd2_test_wait_commit_idle(j, 2 * HZ));
++	j->j_commit_callback = old_cb;
++	j->j_private = old_priv;
 +
-+	n = jbd2_test_read_proc_info(test, fx->journal->j_devname, buf, 1024);
-+	KUNIT_EXPECT_GT(test, n, (ssize_t)0);
-+	KUNIT_EXPECT_NOT_NULL(test, strstr(buf, "transaction"));
-+}
++	KUNIT_EXPECT_EQ(test, st->tid, tid);
++	KUNIT_EXPECT_TRUE(test, st->sync_commit);
++	KUNIT_EXPECT_NE(test, jbd2_transaction_committed(j, tid), 0);
 +
-+static int worker_force_commit_fn(void *arg)
-+{
-+	return jbd2_journal_force_commit(arg);
-+}
-+
-+static void test_smoke_pause_gates_bio_and_callback(struct kunit *test)
-+{
-+	struct jbd2_test_fx *fx;
-+	struct jbd2_test_sb_params p;
-+	struct jbd2_test_worker *w;
-+	int state = -1;
-+
-+	fx = jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, false, 0, 0);
-+	jbd2_test_sb_params_default(&p, JBD2_TEST_DEFAULT_BLKSIZE, false);
-+	jbd2_test_format(fx->j_disk, &p);
-+	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-+	fx->journal->j_flags |= JBD2_BARRIER;
-+	KUNIT_ASSERT_EQ(test, jbd2_test_load(fx), 0);
-+
-+	/* 1. Bio gate on sync commit record (REQ_PREFLUSH | REQ_FUA). */
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 18, 0x61), 0);
++	/*
++	 * 2. h_sync = 1 under PF_MEMALLOC sets t_synchronous_commit and starts
++	 *    the commit without waiting for completion.
++	 */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	tid = h->h_transaction->t_tid;
++	h->h_sync = 1;
 +	jbd2_test_gate_arm(fx->j_disk, JBD2_IO_WRITE, false, 0,
 +			   REQ_PREFLUSH | REQ_FUA);
-+	w = jbd2_test_worker_start(test, fx, worker_force_commit_fn,
-+				   fx->journal);
-+	KUNIT_EXPECT_TRUE(test, jbd2_test_gate_wait_hit(fx->j_disk, 2 * HZ));
 +
-+	read_lock(&fx->journal->j_state_lock);
-+	if (fx->journal->j_committing_transaction)
-+		state = fx->journal->j_committing_transaction->t_state;
-+	read_unlock(&fx->journal->j_state_lock);
-+	KUNIT_EXPECT_EQ(test, state, T_COMMIT_JFLUSH);
++	pflags = memalloc_noreclaim_save();
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	memalloc_noreclaim_restore(pflags);
 +
++	hit = jbd2_test_gate_wait_hit(fx->j_disk, 2 * HZ);
++	KUNIT_EXPECT_TRUE(test, hit);
++	sync_flag = -1;
++	if (hit) {
++		read_lock(&j->j_state_lock);
++		if (j->j_committing_transaction)
++			sync_flag = j->j_committing_transaction->t_synchronous_commit;
++		read_unlock(&j->j_state_lock);
++		KUNIT_EXPECT_EQ(test, sync_flag, 1);
++		KUNIT_EXPECT_EQ(test, jbd2_transaction_committed(j, tid), 0);
++	}
 +	jbd2_test_gate_release(fx->j_disk);
-+	KUNIT_EXPECT_TRUE(test, jbd2_test_worker_join(w, 2 * HZ));
-+	KUNIT_EXPECT_EQ(test, w->ret, 0);
++	if (hit)
++		KUNIT_EXPECT_EQ(test, jbd2_log_wait_commit(j, tid), 0);
 +
-+	/* 2. Native callback gate on j_commit_callback (T_COMMIT_CALLBACK). */
-+	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 19, 0x62), 0);
-+	jbd2_test_cb_gate_arm(&fx->commit_cb_gate);
-+	w = jbd2_test_worker_start(test, fx, worker_force_commit_fn,
-+				   fx->journal);
-+	KUNIT_EXPECT_TRUE(test,
-+			  jbd2_test_cb_gate_wait_hit(&fx->commit_cb_gate,
-+						     2 * HZ));
++	/*
++	 * 3. Non-sync handle with expired t_expires <= jiffies starts commit
++	 *    without waiting and leaves t_synchronous_commit == 0.
++	 */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	tid = h->h_transaction->t_tid;
++	h->h_transaction->t_expires = jiffies - 1;
++	jbd2_test_gate_arm(fx->j_disk, JBD2_IO_WRITE, false, 0,
++			   REQ_PREFLUSH | REQ_FUA);
 +
-+	read_lock(&fx->journal->j_state_lock);
-+	KUNIT_EXPECT_NULL(test, fx->journal->j_committing_transaction);
-+	read_unlock(&fx->journal->j_state_lock);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
 +
-+	jbd2_test_cb_gate_release(&fx->commit_cb_gate);
-+	KUNIT_EXPECT_TRUE(test, jbd2_test_worker_join(w, 2 * HZ));
-+	KUNIT_EXPECT_EQ(test, w->ret, 0);
++	hit = jbd2_test_gate_wait_hit(fx->j_disk, 2 * HZ);
++	KUNIT_EXPECT_TRUE(test, hit);
++	sync_flag = -1;
++	if (hit) {
++		read_lock(&j->j_state_lock);
++		if (j->j_committing_transaction)
++			sync_flag = j->j_committing_transaction->t_synchronous_commit;
++		read_unlock(&j->j_state_lock);
++		KUNIT_EXPECT_EQ(test, sync_flag, 0);
++		KUNIT_EXPECT_EQ(test, jbd2_transaction_committed(j, tid), 0);
++	}
++	jbd2_test_gate_release(fx->j_disk);
++	if (hit)
++		KUNIT_EXPECT_EQ(test, jbd2_log_wait_commit(j, tid), 0);
 +}
 +
-+static struct kunit_case jbd2_journal_test_cases[] = {
-+	KUNIT_CASE_PARAM(test_smoke_load_commit_destroy,
-+			 jbd2_blksize_gen_params),
-+	KUNIT_CASE(test_smoke_crash_snapshot_and_recover),
-+	KUNIT_CASE(test_smoke_write_fault_aborts_commit),
-+	KUNIT_CASE(test_smoke_sparse_64bit_block),
-+	KUNIT_CASE(test_smoke_discard_and_zeroout),
-+	KUNIT_CASE(test_smoke_image_builder_recovery),
-+	KUNIT_CASE(test_smoke_inode_journal_lifecycle),
-+	KUNIT_CASE(test_smoke_anon_sb_folio_invalidate),
-+	KUNIT_CASE(test_smoke_worker_blocked_and_released),
-+	KUNIT_CASE(test_smoke_procfs_info_read),
-+	KUNIT_CASE(test_smoke_pause_gates_bio_and_callback),
++static void test_tx_stop_aborted_handle(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* Handle-only abort returns -EIO on stop without aborting journal. */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	/* Journal-level abort while handle is open also returns -EIO. */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	jbd2_journal_abort(j, -EIO);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++}
++
++static void test_tx_stop_aborted_sync_handle(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++
++	jbd2_test_known_bug(test,
++			    "jbd2_journal_stop() overwrites aborted-handle -EIO for h_sync handles");
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	j->j_max_batch_time = 0;
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	h->h_sync = 1;
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++}
++
++static void test_tx_stop_batching_disabled_and_same_pid(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++	ktime_t t0;
++	s64 elapsed_ns;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* 1. j_max_batch_time == 0 disables batching completely. */
++	j->j_last_sync_writer = 0;
++	j->j_min_batch_time = 1000000;
++	j->j_max_batch_time = 0;
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	h->h_sync = 1;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, j->j_last_sync_writer, (pid_t)0);
++
++	/*
++	 * 2. With j_max_batch_time > 0, j_min_batch_time == 0, and
++	 *    j_average_commit_time == 0, the batching block runs with
++	 *    commit_time == 0 (no sleep) and records j_last_sync_writer = pid.
++	 */
++	write_lock(&j->j_state_lock);
++	j->j_average_commit_time = 0;
++	write_unlock(&j->j_state_lock);
++	j->j_min_batch_time = 0;
++	j->j_max_batch_time = 500000;
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	h->h_sync = 1;
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, j->j_last_sync_writer, current->pid);
++
++	/*
++	 * 3. A second sync handle from the same pid skips batching entirely
++	 *    even with a 2-second minimum batch time configured.
++	 */
++	j->j_min_batch_time = 2000000;
++	j->j_max_batch_time = 2000000;
++
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	h->h_sync = 1;
++	t0 = ktime_get();
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	elapsed_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
++	KUNIT_EXPECT_LT(test, elapsed_ns, 500000000LL);
++	KUNIT_EXPECT_EQ(test, j->j_last_sync_writer, current->pid);
++}
++
++/* -------------------------------------------------------------------------
++ * 2. Extend, restart & transaction barrier (single-thread)
++ */
++
++static void test_tx_extend_credits_and_revoke_rounding(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *txn;
++	handle_t *h;
++	int overhead, rem;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	overhead = j->j_transaction_overhead_buffers;
++	KUNIT_ASSERT_EQ(test, j->j_revoke_records_per_block, 251);
++
++	/* Start with 2 buffer credits + 1 revoke -> 3 total credits. */
++	h = jbd2__journal_start(j, 2, 0, 1, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	txn = h->h_transaction;
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 3);
++
++	/* Extend revokes 1 -> 251 (stays in 1st revoke block, +0 revoke blk). */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_extend(h, 2, 250), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 5);
++	KUNIT_EXPECT_EQ(test, h->h_requested_credits, 5U);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits, 251);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested, 251);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 5);
++
++	/* Extend revokes 251 -> 252 (crosses into 2nd block, +1 revoke blk). */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_extend(h, 1, 1), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 7);
++	KUNIT_EXPECT_EQ(test, h->h_requested_credits, 7U);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits, 252);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested, 252);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 7);
++
++	/* Exceeding j_max_transaction_buffers returns 1 and rolls back. */
++	rem = j->j_max_transaction_buffers -
++	      atomic_read(&txn->t_outstanding_credits);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_extend(h, rem + 1, 0), 1);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			overhead + 7);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 7);
++	KUNIT_EXPECT_EQ(test, h->h_requested_credits, 7U);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits, 252);
++	KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested, 252);
++
++	/* Exact boundary succeeds. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_extend(h, rem, 0), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits),
++			j->j_max_transaction_buffers);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++}
++
++static void test_tx_extend_not_running_and_aborted(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *txn;
++	handle_t *h;
++	int before, ret;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	h = jbd2_journal_start(j, 2);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	txn = h->h_transaction;
++	before = atomic_read(&txn->t_outstanding_credits);
++
++	/* Non-T_RUNNING transaction rejects extend with 1. */
++	write_lock(&j->j_state_lock);
++	txn->t_state = T_LOCKED;
++	write_unlock(&j->j_state_lock);
++
++	ret = jbd2_journal_extend(h, 1, 0);
++
++	write_lock(&j->j_state_lock);
++	txn->t_state = T_RUNNING;
++	write_unlock(&j->j_state_lock);
++
++	KUNIT_EXPECT_EQ(test, ret, 1);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 2);
++	KUNIT_EXPECT_EQ(test, atomic_read(&txn->t_outstanding_credits), before);
++
++	/* Aborted handle rejects extend with -EROFS. */
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_extend(h, 1, 0), -EROFS);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 2);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++}
++
++static void test_tx_restart_basic_and_aborted(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	struct buffer_head *bh;
++	handle_t *h, *rsv;
++	int max_user, err;
++
++	fx = tx_fx_open_load(test, 10);
++	j = fx->journal;
++	max_user = j->j_max_transaction_buffers -
++		   j->j_transaction_overhead_buffers;
++	KUNIT_ASSERT_EQ(test, j->j_revoke_records_per_block, 251);
++	KUNIT_ASSERT_GT(test, max_user, 16);
++
++	/*
++	 * Start on TID 11 with a reserved handle and dirty one block so TID 11
++	 * retains 1 used credit after stop_this_handle().
++	 */
++	h = jbd2__journal_start(j, 4, 3, 0, GFP_NOFS, 5, 99);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, h->h_transaction->t_tid, 11U);
++	rsv = h->h_rsv_handle;
++	KUNIT_EXPECT_NOT_NULL(test, rsv);
++
++	bh = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	if (!bh) {
++		KUNIT_FAIL(test, "__getblk failed");
++		jbd2_journal_stop(h);
++		return;
++	}
++	set_buffer_uptodate(bh);
++	err = jbd2_journal_get_write_access(h, bh);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	if (!err)
++		KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh), 0);
++	brelse(bh);
++
++	/*
++	 * Requesting (max_user - 5) blocks + 252 revokes (+2 revoke blocks) +
++	 * 3 preserved reserved blocks == max_user cannot fit alongside the
++	 * 1 dirty block still on TID 11, guaranteeing a join on TID 12 even on
++	 * uniprocessor UML.
++	 */
++	err = jbd2__journal_restart(h, max_user - 5, 252, GFP_NOFS);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	if (!err) {
++		KUNIT_EXPECT_EQ(test, h->h_transaction->t_tid, 12U);
++		KUNIT_EXPECT_NE(test, tid_geq(j->j_commit_request, 11U), 0);
++		KUNIT_EXPECT_PTR_EQ(test, h->h_rsv_handle, rsv);
++		KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 3);
++		KUNIT_EXPECT_EQ(test, h->h_total_credits, max_user - 3);
++		KUNIT_EXPECT_EQ(test, h->h_requested_credits,
++				(unsigned int)(max_user - 3));
++		KUNIT_EXPECT_EQ(test, h->h_revoke_credits, 252);
++		KUNIT_EXPECT_EQ(test, h->h_revoke_credits_requested, 252);
++		KUNIT_EXPECT_PTR_EQ(test, current->journal_info, h);
++
++		/* Aborted handle restart returns 0 without taking action. */
++		jbd2_journal_abort_handle(h);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_restart(h, 2), 0);
++		KUNIT_EXPECT_EQ(test, h->h_transaction->t_tid, 12U);
++		KUNIT_EXPECT_EQ(test, h->h_total_credits, max_user - 3);
++	}
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), err ? 0 : -EIO);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_log_wait_commit(j, 11U), 0);
++}
++
++static void test_tx_restart_failed_detached_stop(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++	int max_user, err;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	max_user = j->j_max_transaction_buffers -
++		   j->j_transaction_overhead_buffers;
++
++	h = jbd2__journal_start(j, 2, 3, 0, GFP_NOFS, 0, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++
++	/*
++	 * Failing start_this_handle() inside jbd2__journal_restart() leaves a
++	 * detached handle (h_transaction == NULL) that jbd2_journal_stop()
++	 * must free cleanly along with h_rsv_handle.
++	 */
++	kunit_warning_suppress(test) {
++		err = jbd2__journal_restart(h, max_user + 1, 0, GFP_NOFS);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_EQ(test, err, -ENOSPC);
++	KUNIT_EXPECT_NULL(test, h->h_transaction);
++	KUNIT_EXPECT_NULL(test, current->journal_info);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_reserved_credits), 0);
++}
++
++static void test_tx_restart_failed_stop_preserves_nofs(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++	unsigned int saved_nofs;
++	int max_user, err;
++
++	jbd2_test_known_bug(test,
++			    "jbd2_journal_stop() double-restores memalloc_nofs on detached handle after failed restart");
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++	max_user = j->j_max_transaction_buffers -
++		   j->j_transaction_overhead_buffers;
++	KUNIT_ASSERT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++
++	h = jbd2_journal_start(j, 2);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++
++	kunit_warning_suppress(test) {
++		err = jbd2__journal_restart(h, max_user + 1, 0, GFP_NOFS);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_EQ(test, err, -ENOSPC);
++	KUNIT_EXPECT_NULL(test, h->h_transaction);
++	KUNIT_EXPECT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++
++	/*
++	 * Enter a fresh NOFS scope before freeing the detached handle; stop
++	 * must not restore handle->saved_alloc_context a second time.
++	 */
++	saved_nofs = memalloc_nofs_save();
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_NE(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++	memalloc_nofs_restore(saved_nofs);
++	KUNIT_EXPECT_EQ(test, current->flags & PF_MEMALLOC_NOFS, 0U);
++}
++
++static void test_tx_barrier_lock_unlock_and_wait_updates(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++
++	/* jbd2_journal_free_transaction() safely ignores NULL/ZERO_SIZE_PTR. */
++	jbd2_journal_free_transaction(NULL);
++	jbd2_journal_free_transaction(ZERO_SIZE_PTR);
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* jbd2_journal_wait_updates() returns immediately with no running txn. */
++	KUNIT_EXPECT_NULL(test, j->j_running_transaction);
++	write_lock(&j->j_state_lock);
++	jbd2_journal_wait_updates(j);
++	write_unlock(&j->j_state_lock);
++
++	/* Create an idle running transaction (t_updates == 0) and test again. */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_NOT_NULL(test, j->j_running_transaction);
++	KUNIT_EXPECT_EQ(test, atomic_read(&j->j_running_transaction->t_updates),
++			0);
++
++	write_lock(&j->j_state_lock);
++	jbd2_journal_wait_updates(j);
++	write_unlock(&j->j_state_lock);
++
++	/* Lock and unlock updates on the same thread (lockdep-safe). */
++	KUNIT_EXPECT_EQ(test, j->j_barrier_count, 0);
++	KUNIT_EXPECT_FALSE(test, mutex_is_locked(&j->j_barrier));
++
++	jbd2_journal_lock_updates(j);
++	KUNIT_EXPECT_EQ(test, j->j_barrier_count, 1);
++	KUNIT_EXPECT_TRUE(test, mutex_is_locked(&j->j_barrier));
++	jbd2_journal_unlock_updates(j);
++
++	KUNIT_EXPECT_EQ(test, j->j_barrier_count, 0);
++	KUNIT_EXPECT_FALSE(test, mutex_is_locked(&j->j_barrier));
++
++	/* Normal handle start succeeds again once the barrier is released. */
++	h = jbd2_journal_start(j, 1);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(h));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++}
++
++/* -------------------------------------------------------------------------
++ * 3. Write, create, undo access, triggers & dirty metadata (single-thread)
++ */
++
++static void test_tx_get_write_access_basic_and_fastpath(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	handle_t *h;
++	struct buffer_head *bh1, *bh2, *bh3;
++	struct journal_head *jh;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	bh1 = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh2 = __getblk(fx->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh3 = __getblk(fx->fs_disk->bdev, 12, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh1);
++	KUNIT_ASSERT_NOT_NULL(test, bh2);
++	KUNIT_ASSERT_NOT_NULL(test, bh3);
++
++	set_buffer_uptodate(bh1);
++	clear_buffer_dirty(bh1);
++	set_buffer_uptodate(bh2);
++	mark_buffer_dirty(bh2);
++	set_buffer_uptodate(bh3);
++	clear_buffer_dirty(bh3);
++
++	h = jbd2__journal_start(j, 4, 0, 2, GFP_NOFS, 0, 0);
++	if (IS_ERR(h)) {
++		brelse(bh1);
++		brelse(bh2);
++		brelse(bh3);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2__journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++
++	/* 1. Unjournaled clean buffer moves to BJ_Reserved. */
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh1));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh1), 0);
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh1));
++	if (buffer_jbd(bh1)) {
++		jh = bh2jh(bh1);
++		KUNIT_EXPECT_PTR_EQ(test, jh->b_transaction, h->h_transaction);
++		KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_Reserved);
++		KUNIT_EXPECT_EQ(test, jh->b_modified, 0U);
++	}
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh1));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh1));
++	KUNIT_EXPECT_TRUE(test, buffer_revokevalid(bh1));
++	KUNIT_EXPECT_FALSE(test, buffer_revoked(bh1));
++
++	/* 2. Second call hits lockless fastpath jbd2_write_access_granted(). */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh1), 0);
++	if (buffer_jbd(bh1))
++		KUNIT_EXPECT_EQ(test, bh2jh(bh1)->b_jlist,
++				(unsigned int)BJ_Reserved);
++
++	/*
++	 * Setting BH_Dirty on an already-journaled buffer bypasses fastpath
++	 * and exercises do_get_write_access()'s BH_Dirty -> BH_JBDDirty path.
++	 */
++	mark_buffer_dirty(bh1);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh1), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh1));
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++
++	/* 3. Unjournaled dirty buffer converts BH_Dirty -> BH_JBDDirty. */
++	KUNIT_EXPECT_TRUE(test, buffer_dirty(bh2));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh2), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh2));
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh2));
++	if (buffer_jbd(bh2)) {
++		KUNIT_EXPECT_PTR_EQ(test, bh2jh(bh2)->b_transaction,
++				    h->h_transaction);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh2)->b_jlist,
++				(unsigned int)BJ_Reserved);
++	}
++
++	/* 4. Pending revoke on bh3 is cancelled by get_write_access(). */
++	get_bh(bh3);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 12, bh3), 0);
++	KUNIT_EXPECT_TRUE(test, buffer_revoked(bh3));
++	KUNIT_EXPECT_TRUE(test, buffer_revokevalid(bh3));
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh3), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_revoked(bh3));
++	KUNIT_EXPECT_TRUE(test, buffer_revokevalid(bh3));
++
++	/* Re-revoking succeeds only because the prior revoke was cancelled. */
++	get_bh(bh3);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 12, bh3), 0);
++	KUNIT_EXPECT_TRUE(test, buffer_revoked(bh3));
++
++	brelse(bh1);
++	brelse(bh2);
++	brelse(bh3);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++}
++
++static void test_tx_get_write_access_errors_and_corrupt_states(struct kunit *test)
++{
++	struct jbd2_test_fx *fx1, *fx2, *fx3;
++	transaction_t *dummy;
++	struct buffer_head *bh;
++	struct journal_head *jh;
++	handle_t *h;
++	int err;
++
++	dummy = kunit_kzalloc(test, sizeof(*dummy), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dummy);
++
++	/* 1. Aborted handle -> -EROFS; j_fs_dev writeback error -> -EIO + abort. */
++	fx1 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx1->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++
++	h = jbd2_journal_start(fx1->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh), -EROFS);
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh));
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	h = jbd2_journal_start(fx1->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	mapping_set_error(fx1->journal->j_fs_dev->bd_mapping, -EIO);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh), -EIO);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx1->journal));
++	KUNIT_EXPECT_EQ(test, fx1->journal->j_errno, -EIO);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 2. Corrupt state: b_transaction == NULL && b_next_transaction != NULL. */
++	fx2 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx2->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	clear_buffer_dirty(bh);
++
++	h = jbd2_journal_start(fx2->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jh = jbd2_journal_add_journal_head(bh);
++	spin_lock(&jh->b_state_lock);
++	jh->b_next_transaction = dummy;
++	spin_unlock(&jh->b_state_lock);
++
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_get_write_access(h, bh);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_next_transaction = NULL;
++	spin_unlock(&jh->b_state_lock);
++	jbd2_journal_put_journal_head(jh);
++	brelse(bh);
++
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx2->journal));
++	KUNIT_EXPECT_EQ(test, fx2->journal->j_errno, -EINVAL);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 3. Corrupt state: stale non-committing b_transaction. */
++	fx3 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx3->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	clear_buffer_dirty(bh);
++
++	h = jbd2_journal_start(fx3->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jh = jbd2_journal_add_journal_head(bh);
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = dummy;
++	spin_unlock(&jh->b_state_lock);
++
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_get_write_access(h, bh);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = NULL;
++	spin_unlock(&jh->b_state_lock);
++	jbd2_journal_put_journal_head(jh);
++	brelse(bh);
++
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx3->journal));
++	KUNIT_EXPECT_EQ(test, fx3->journal->j_errno, -EINVAL);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++}
++
++static void test_tx_get_create_access(struct kunit *test)
++{
++	struct jbd2_test_fx *fx1, *fx2, *fx3;
++	transaction_t *dummy;
++	struct buffer_head *bh;
++	struct journal_head *jh;
++	handle_t *h;
++	int err;
++
++	dummy = kunit_kzalloc(test, sizeof(*dummy), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dummy);
++
++	/* 1. Locked unjournaled dirty buffer with pending revoke. */
++	fx1 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx1->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	set_buffer_uptodate(bh);
++
++	h = jbd2__journal_start(fx1->journal, 2, 0, 2, GFP_NOFS, 0, 0);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2__journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++
++	get_bh(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_revoke(h, 10, bh), 0);
++	KUNIT_EXPECT_TRUE(test, buffer_revoked(bh));
++
++	mark_buffer_dirty(bh);
++	lock_buffer(bh);
++	err = jbd2_journal_get_create_access(h, bh);
++	unlock_buffer(bh);
++
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh));
++	KUNIT_EXPECT_FALSE(test, buffer_revoked(bh));
++	KUNIT_EXPECT_TRUE(test, buffer_revokevalid(bh));
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh));
++	if (buffer_jbd(bh)) {
++		KUNIT_EXPECT_PTR_EQ(test, bh2jh(bh)->b_transaction,
++				    h->h_transaction);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh)->b_jlist,
++				(unsigned int)BJ_Reserved);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh)->b_modified, 0U);
++	}
++
++	/* Re-calling get_create_access on same transaction succeeds. */
++	lock_buffer(bh);
++	err = jbd2_journal_get_create_access(h, bh);
++	unlock_buffer(bh);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/* 2. Aborted handle returns -EROFS and detaches temporary jh. */
++	bh = __getblk(fx1->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	h = jbd2_journal_start(fx1->journal, 1);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jbd2_journal_abort_handle(h);
++	lock_buffer(bh);
++	err = jbd2_journal_get_create_access(h, bh);
++	unlock_buffer(bh);
++	KUNIT_EXPECT_EQ(test, err, -EROFS);
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh));
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 3. Unlocked buffer hits WARN_ON_ONCE and aborts with -EINVAL. */
++	fx2 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx2->fs_disk->bdev, 12, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	KUNIT_EXPECT_FALSE(test, buffer_locked(bh));
++
++	h = jbd2_journal_start(fx2->journal, 1);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_get_create_access(h, bh);
++	}
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx2->journal));
++	KUNIT_EXPECT_EQ(test, fx2->journal->j_errno, -EINVAL);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 4. Foreign b_transaction aborts journal with -EROFS. */
++	fx3 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx3->fs_disk->bdev, 13, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++
++	h = jbd2_journal_start(fx3->journal, 1);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jh = jbd2_journal_add_journal_head(bh);
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = dummy;
++	jh->b_jlist = BJ_Metadata;
++	spin_unlock(&jh->b_state_lock);
++
++	lock_buffer(bh);
++	err = jbd2_journal_get_create_access(h, bh);
++	unlock_buffer(bh);
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = NULL;
++	jh->b_jlist = BJ_None;
++	spin_unlock(&jh->b_state_lock);
++	jbd2_journal_put_journal_head(jh);
++	brelse(bh);
++
++	KUNIT_EXPECT_EQ(test, err, -EROFS);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx3->journal));
++	KUNIT_EXPECT_EQ(test, fx3->journal->j_errno, -EROFS);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++}
++
++static void test_tx_get_undo_access(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	struct buffer_head *bh1, *bh2;
++	handle_t *h;
++	char *snap_ptr;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	bh1 = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh2 = __getblk(fx->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh1);
++	KUNIT_ASSERT_NOT_NULL(test, bh2);
++
++	/* 1. Aborted handle -> -EROFS. */
++	h = jbd2_journal_start(j, 2);
++	if (IS_ERR(h)) {
++		brelse(bh1);
++		brelse(bh2);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_undo_access(h, bh1), -EROFS);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 2. Undo snapshots b_committed_data and preserves it across writes. */
++	memset(bh1->b_data, 0x3a, JBD2_TEST_DEFAULT_BLKSIZE);
++	set_buffer_uptodate(bh1);
++	memset(bh2->b_data, 0x55, JBD2_TEST_DEFAULT_BLKSIZE);
++	set_buffer_uptodate(bh2);
++
++	h = jbd2_journal_start(j, 2);
++	if (IS_ERR(h)) {
++		brelse(bh1);
++		brelse(bh2);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_undo_access(h, bh1), 0);
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh1));
++	snap_ptr = buffer_jbd(bh1) ? bh2jh(bh1)->b_committed_data : NULL;
++	KUNIT_EXPECT_NOT_NULL(test, snap_ptr);
++	if (snap_ptr) {
++		KUNIT_EXPECT_EQ(test, (u8)snap_ptr[0], (u8)0x3a);
++		KUNIT_EXPECT_EQ(test, (u8)snap_ptr[1023], (u8)0x3a);
++	}
++
++	/* Mutating bh->b_data must not alter b_committed_data. */
++	memset(bh1->b_data, 0x9f, JBD2_TEST_DEFAULT_BLKSIZE);
++	if (snap_ptr) {
++		KUNIT_EXPECT_EQ(test, (u8)snap_ptr[0], (u8)0x3a);
++		KUNIT_EXPECT_EQ(test, (u8)snap_ptr[1023], (u8)0x3a);
++	}
++
++	/* Second undo access hits lockless fastpath and keeps same snapshot. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_undo_access(h, bh1), 0);
++	if (buffer_jbd(bh1)) {
++		KUNIT_EXPECT_PTR_EQ(test, bh2jh(bh1)->b_committed_data,
++				    snap_ptr);
++		if (bh2jh(bh1)->b_committed_data)
++			KUNIT_EXPECT_EQ(test,
++					(u8)bh2jh(bh1)->b_committed_data[0],
++					(u8)0x3a);
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh1), 0);
++
++	/*
++	 * 3. Calling get_write_access() first leaves b_committed_data NULL;
++	 *    get_undo_access() misses fastpath and creates the snapshot.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh2), 0);
++	if (buffer_jbd(bh2))
++		KUNIT_EXPECT_NULL(test, bh2jh(bh2)->b_committed_data);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_undo_access(h, bh2), 0);
++	if (buffer_jbd(bh2)) {
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh2)->b_committed_data);
++		if (bh2jh(bh2)->b_committed_data)
++			KUNIT_EXPECT_EQ(test,
++					(u8)bh2jh(bh2)->b_committed_data[0],
++					(u8)0x55);
++	}
++
++	brelse(bh1);
++	brelse(bh2);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++}
++
++struct tx_test_trigger {
++	struct jbd2_buffer_trigger_type base;
++	unsigned int frozen_calls;
++	unsigned int abort_calls;
++	struct buffer_head *last_bh;
++	void *last_data;
++	size_t last_size;
++};
++
++static void tx_test_frozen_cb(struct jbd2_buffer_trigger_type *type,
++			      struct buffer_head *bh, void *mapped_data,
++			      size_t size)
++{
++	struct tx_test_trigger *t = container_of(type, struct tx_test_trigger,
++						 base);
++
++	t->frozen_calls++;
++	t->last_bh = bh;
++	t->last_data = mapped_data;
++	t->last_size = size;
++}
++
++static void tx_test_abort_cb(struct jbd2_buffer_trigger_type *type,
++			     struct buffer_head *bh)
++{
++	struct tx_test_trigger *t = container_of(type, struct tx_test_trigger,
++						 base);
++
++	t->abort_calls++;
++	t->last_bh = bh;
++}
++
++static void test_tx_triggers_set_clear_and_invoke(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	struct buffer_head *bh;
++	struct journal_head *jh;
++	handle_t *h;
++	struct tx_test_trigger trig = {
++		.base = {
++			.t_frozen = tx_test_frozen_cb,
++			.t_abort = tx_test_abort_cb,
++		},
++	};
++	struct jbd2_buffer_trigger_type empty_trig = { 0 };
++
++	fx = tx_fx_open_load(test, 1);
++	bh = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++
++	/* WARN_ON_ONCE when called on an unjournaled buffer. */
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh));
++	kunit_warning_suppress(test) {
++		jbd2_journal_set_triggers(bh, &trig.base);
++	}
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh));
++
++	h = jbd2_journal_start(fx->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh), 0);
++	jh = buffer_jbd(bh) ? bh2jh(bh) : NULL;
++	KUNIT_EXPECT_NOT_NULL(test, jh);
++
++	if (jh) {
++		jbd2_journal_set_triggers(bh, &trig.base);
++		KUNIT_EXPECT_PTR_EQ(test, jh->b_triggers, &trig.base);
++
++		jbd2_buffer_frozen_trigger(jh, bh->b_data, jh->b_triggers);
++		KUNIT_EXPECT_EQ(test, trig.frozen_calls, 1U);
++		KUNIT_EXPECT_PTR_EQ(test, trig.last_bh, bh);
++		KUNIT_EXPECT_PTR_EQ(test, trig.last_data, bh->b_data);
++		KUNIT_EXPECT_EQ(test, trig.last_size,
++				(size_t)JBD2_TEST_DEFAULT_BLKSIZE);
++
++		jbd2_buffer_abort_trigger(jh, jh->b_triggers);
++		KUNIT_EXPECT_EQ(test, trig.abort_calls, 1U);
++		KUNIT_EXPECT_PTR_EQ(test, trig.last_bh, bh);
++
++		/* NULL trigger struct and NULL callbacks are safe no-ops. */
++		jbd2_buffer_frozen_trigger(jh, bh->b_data, NULL);
++		jbd2_buffer_abort_trigger(jh, NULL);
++		jbd2_buffer_frozen_trigger(jh, bh->b_data, &empty_trig);
++		jbd2_buffer_abort_trigger(jh, &empty_trig);
++		KUNIT_EXPECT_EQ(test, trig.frozen_calls, 1U);
++		KUNIT_EXPECT_EQ(test, trig.abort_calls, 1U);
++
++		/* Clear triggers with NULL. */
++		jbd2_journal_set_triggers(bh, NULL);
++		KUNIT_EXPECT_NULL(test, jh->b_triggers);
++	}
++
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++}
++
++static void test_tx_dirty_metadata_basic_idempotent_and_enospc(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *txn;
++	struct buffer_head *bh_nojbd, *bh1, *bh2, *bh3;
++	handle_t *h;
++	int err;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	bh_nojbd = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh1 = __getblk(fx->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh2 = __getblk(fx->fs_disk->bdev, 12, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh3 = __getblk(fx->fs_disk->bdev, 13, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh_nojbd);
++	KUNIT_ASSERT_NOT_NULL(test, bh1);
++	KUNIT_ASSERT_NOT_NULL(test, bh2);
++	KUNIT_ASSERT_NOT_NULL(test, bh3);
++	set_buffer_uptodate(bh1);
++	set_buffer_uptodate(bh2);
++	set_buffer_uptodate(bh3);
++
++	/* 1. Aborted handle -> -EROFS. */
++	h = jbd2_journal_start(j, 1);
++	if (IS_ERR(h)) {
++		brelse(bh_nojbd);
++		brelse(bh1);
++		brelse(bh2);
++		brelse(bh3);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jbd2_journal_abort_handle(h);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh1), -EROFS);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 2. Without BH_JBD -> -EUCLEAN; first dirty, idempotent 2nd, -ENOSPC. */
++	h = jbd2_journal_start(j, 1);
++	if (IS_ERR(h)) {
++		brelse(bh_nojbd);
++		brelse(bh1);
++		brelse(bh2);
++		brelse(bh3);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	txn = h->h_transaction;
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh_nojbd),
++			-EUCLEAN);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 1);
++
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh1), 0);
++	KUNIT_EXPECT_EQ(test, txn->t_nr_buffers, 0);
++
++	/* First dirty_metadata consumes 1 credit and files on BJ_Metadata. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh1), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 0);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++	KUNIT_EXPECT_EQ(test, txn->t_nr_buffers, 1);
++	if (buffer_jbd(bh1)) {
++		KUNIT_EXPECT_EQ(test, bh2jh(bh1)->b_modified, 1U);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh1)->b_jlist,
++				(unsigned int)BJ_Metadata);
++	}
++
++	/* Second dirty_metadata on the same buffer is idempotent. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh1), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 0);
++	KUNIT_EXPECT_EQ(test, txn->t_nr_buffers, 1);
++
++	/* Exhausted credits -> WARN_ON_ONCE + -ENOSPC without aborting. */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh2), 0);
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_dirty_metadata(h, bh2);
++	}
++	KUNIT_EXPECT_EQ(test, err, -ENOSPC);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 0);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++	if (buffer_jbd(bh2)) {
++		KUNIT_EXPECT_EQ(test, bh2jh(bh2)->b_modified, 0U);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh2)->b_jlist,
++				(unsigned int)BJ_Reserved);
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/*
++	 * 3. Handle with 0 buffer credits and 1 revoke credit still returns
++	 *    -ENOSPC (checks jbd2_handle_buffer_credits(), not h_total_credits).
++	 */
++	h = jbd2__journal_start(j, 0, 0, 1, GFP_NOFS, 0, 0);
++	if (!IS_ERR(h)) {
++		KUNIT_EXPECT_EQ(test, h->h_total_credits, 1);
++		KUNIT_EXPECT_EQ(test, jbd2_handle_buffer_credits(h), 0);
++		KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh3), 0);
++		kunit_warning_suppress(test) {
++			err = jbd2_journal_dirty_metadata(h, bh3);
++		}
++		KUNIT_EXPECT_EQ(test, err, -ENOSPC);
++		KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++		KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	} else {
++		KUNIT_FAIL(test, "jbd2__journal_start failed: %ld", PTR_ERR(h));
++	}
++
++	brelse(bh_nojbd);
++	brelse(bh1);
++	brelse(bh2);
++	brelse(bh3);
++}
++
++static void test_tx_dirty_metadata_five_einval_cases(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *txn, *dummy, *saved_running;
++	struct buffer_head *bh1, *bh2, *bh3, *bh4, *bh5;
++	struct journal_head *jh;
++	char *fake_frozen;
++	handle_t *h;
++	int err;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	dummy = kunit_kzalloc(test, sizeof(*dummy), GFP_KERNEL);
++	fake_frozen = kunit_kzalloc(test, JBD2_TEST_DEFAULT_BLKSIZE,
++				    GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dummy);
++	KUNIT_ASSERT_NOT_NULL(test, fake_frozen);
++
++	bh1 = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh2 = __getblk(fx->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh3 = __getblk(fx->fs_disk->bdev, 12, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh4 = __getblk(fx->fs_disk->bdev, 13, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh5 = __getblk(fx->fs_disk->bdev, 14, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh1);
++	KUNIT_ASSERT_NOT_NULL(test, bh2);
++	KUNIT_ASSERT_NOT_NULL(test, bh3);
++	KUNIT_ASSERT_NOT_NULL(test, bh4);
++	KUNIT_ASSERT_NOT_NULL(test, bh5);
++	set_buffer_uptodate(bh2);
++	set_buffer_uptodate(bh3);
++	set_buffer_uptodate(bh5);
++
++	h = jbd2_journal_start(j, 10);
++	if (IS_ERR(h)) {
++		brelse(bh1);
++		brelse(bh2);
++		brelse(bh3);
++		brelse(bh4);
++		brelse(bh5);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	txn = h->h_transaction;
++
++	/*
++	 * Case 1 (transaction.c:1549): buffer has BH_JBD but belongs to
++	 * neither b_transaction nor b_next_transaction of handle.
++	 */
++	jh = jbd2_journal_add_journal_head(bh1);
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_dirty_metadata(h, bh1);
++	}
++	jbd2_journal_put_journal_head(jh);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	/*
++	 * Case 2 (transaction.c:1564): b_modified == 1 while buffer is on
++	 * our transaction but not on BJ_Metadata.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh2), 0);
++	jh = bh2jh(bh2);
++	spin_lock(&jh->b_state_lock);
++	jh->b_modified = 1;
++	spin_unlock(&jh->b_state_lock);
++
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_dirty_metadata(h, bh2);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_modified = 0;
++	spin_unlock(&jh->b_state_lock);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	/*
++	 * Case 3 (transaction.c:1615): already on txn BJ_Metadata, entering
++	 * slowpath (b_modified == 0), with jh->b_transaction !=
++	 * journal->j_running_transaction.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh3), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh3), 0);
++	jh = bh2jh(bh3);
++	spin_lock(&jh->b_state_lock);
++	jh->b_modified = 0;
++	spin_unlock(&jh->b_state_lock);
++
++	write_lock(&j->j_state_lock);
++	saved_running = j->j_running_transaction;
++	j->j_running_transaction = NULL;
++	write_unlock(&j->j_state_lock);
++
++	err = jbd2_journal_dirty_metadata(h, bh3);
++
++	write_lock(&j->j_state_lock);
++	j->j_running_transaction = saved_running;
++	write_unlock(&j->j_state_lock);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	/*
++	 * Case 4 (transaction.c:1642): b_next_transaction == txn while
++	 * b_transaction != txn and b_transaction != j_committing_transaction.
++	 * Triggers unconditional WARN_ON(1).
++	 */
++	jh = jbd2_journal_add_journal_head(bh4);
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = dummy;
++	jh->b_next_transaction = txn;
++	jh->b_modified = 0;
++	spin_unlock(&jh->b_state_lock);
++
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_dirty_metadata(h, bh4);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = NULL;
++	jh->b_next_transaction = NULL;
++	jh->b_modified = 0;
++	clear_buffer_jbddirty(bh4);
++	spin_unlock(&jh->b_state_lock);
++	jbd2_journal_put_journal_head(jh);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	/*
++	 * Case 5 (transaction.c:1669): b_transaction == txn on BJ_Reserved
++	 * with unexpected non-NULL b_frozen_data.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh5), 0);
++	jh = bh2jh(bh5);
++	spin_lock(&jh->b_state_lock);
++	jh->b_frozen_data = fake_frozen;
++	spin_unlock(&jh->b_state_lock);
++
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_dirty_metadata(h, bh5);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_frozen_data = NULL;
++	jh->b_modified = 0;
++	clear_buffer_jbddirty(bh5);
++	spin_unlock(&jh->b_state_lock);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_Reserved);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(j));
++
++	brelse(bh1);
++	brelse(bh2);
++	brelse(bh3);
++	brelse(bh4);
++	brelse(bh5);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++}
++
++/* -------------------------------------------------------------------------
++ * 4. Forget & buffer filing primitives (single-thread)
++ */
++
++static void test_tx_forget_unjournaled_and_running(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *txn;
++	struct buffer_head *bh_un, *bh_unmod, *bh_mod, *bh_cp, *bh_det;
++	struct journal_head *jh_det;
++	handle_t *h;
++	int count_before;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* Seed block 13 onto a checkpoint list before starting our handle. */
++	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 13, 0x13), 0);
++	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(j), 0);
++
++	bh_un = __getblk(fx->fs_disk->bdev, 10, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh_unmod = __getblk(fx->fs_disk->bdev, 11, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh_mod = __getblk(fx->fs_disk->bdev, 12, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh_cp = __getblk(fx->fs_disk->bdev, 13, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh_det = __getblk(fx->fs_disk->bdev, 14, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh_un);
++	KUNIT_ASSERT_NOT_NULL(test, bh_unmod);
++	KUNIT_ASSERT_NOT_NULL(test, bh_mod);
++	KUNIT_ASSERT_NOT_NULL(test, bh_cp);
++	KUNIT_ASSERT_NOT_NULL(test, bh_det);
++
++	set_buffer_uptodate(bh_un);
++	mark_buffer_dirty(bh_un);
++	set_buffer_uptodate(bh_unmod);
++	set_buffer_uptodate(bh_mod);
++
++	h = jbd2_journal_start(j, 4);
++	if (IS_ERR(h)) {
++		brelse(bh_un);
++		brelse(bh_unmod);
++		brelse(bh_mod);
++		brelse(bh_cp);
++		brelse(bh_det);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	txn = h->h_transaction;
++
++	/* 1. Unjournaled buffer calls __bforget(): clears dirty, drops 1 ref. */
++	get_bh(bh_un);
++	count_before = atomic_read(&bh_un->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_un), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_un));
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_un->b_count), count_before - 1);
++
++	/*
++	 * 2. Running txn without checkpoint, b_modified == 0: unfiles, detaches
++	 *    jh (-1 BH_JBD ref, -1 caller ref), does NOT refund credit.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh_unmod), 0);
++	get_bh(bh_unmod);
++	count_before = atomic_read(&bh_unmod->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_unmod), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh_unmod));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_unmod));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh_unmod));
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 4);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_unmod->b_count),
++			count_before - 2);
++
++	/*
++	 * 3. Running txn without checkpoint, b_modified == 1: unfiles, clears
++	 *    dirty, detaches jh, and refunds 1 credit.
++	 */
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh_mod), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh_mod), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 3);
++	KUNIT_EXPECT_EQ(test, txn->t_nr_buffers, 1);
++
++	get_bh(bh_mod);
++	count_before = atomic_read(&bh_mod->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_mod), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh_mod));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_mod));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh_mod));
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 4);
++	KUNIT_EXPECT_EQ(test, txn->t_nr_buffers, 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_mod->b_count), count_before - 2);
++
++	/*
++	 * 4. Running txn WITH checkpoint: refiles to BJ_Forget, refunds credit,
++	 *    keeps BH_JBD and b_cp_transaction, drops caller's 1 ref.
++	 */
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh_cp));
++	if (buffer_jbd(bh_cp))
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh_cp)->b_cp_transaction);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh_cp), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_dirty_metadata(h, bh_cp), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 3);
++
++	get_bh(bh_cp);
++	count_before = atomic_read(&bh_cp->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_cp), 0);
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 4);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_cp));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh_cp));
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh_cp));
++	if (buffer_jbd(bh_cp)) {
++		KUNIT_EXPECT_PTR_EQ(test, bh2jh(bh_cp)->b_transaction, txn);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh_cp)->b_jlist,
++				(unsigned int)BJ_Forget);
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh_cp)->b_cp_transaction);
++	}
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_cp->b_count), count_before - 1);
++
++	/* 5. Detached jh with !b_transaction && !b_cp_transaction drops 1 ref. */
++	jh_det = jbd2_journal_add_journal_head(bh_det);
++	get_bh(bh_det);
++	count_before = atomic_read(&bh_det->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_det), 0);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_det->b_count), count_before - 1);
++	jbd2_journal_put_journal_head(jh_det);
++
++	brelse(bh_un);
++	brelse(bh_unmod);
++	brelse(bh_mod);
++	brelse(bh_cp);
++	brelse(bh_det);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++}
++
++static void test_tx_forget_checkpoint_only(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	struct buffer_head *bh_clean, *bh_dirty;
++	handle_t *h;
++	int count_before;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/* Commit blocks 14 and 15 so both sit on a checkpoint list. */
++	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 14, 0x14), 0);
++	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 15, 0x15), 0);
++	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(j), 0);
++
++	bh_clean = __getblk(fx->fs_disk->bdev, 14, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh_dirty = __getblk(fx->fs_disk->bdev, 15, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh_clean);
++	KUNIT_ASSERT_NOT_NULL(test, bh_dirty);
++
++	/* Flush bh_clean to disk so it is checkpoint-only and clean. */
++	KUNIT_EXPECT_EQ(test, sync_dirty_buffer(bh_clean), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_clean));
++	KUNIT_EXPECT_TRUE(test, buffer_dirty(bh_dirty));
++
++	h = jbd2_journal_start(j, 2);
++	if (IS_ERR(h)) {
++		brelse(bh_clean);
++		brelse(bh_dirty);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++
++	/*
++	 * 1. Clean checkpoint-only buffer: removed via try_remove_checkpoint(),
++	 *    BH_JBD cleared (-1 caller ref, -1 BH_JBD ref).
++	 */
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh_clean));
++	if (buffer_jbd(bh_clean)) {
++		KUNIT_EXPECT_NULL(test, bh2jh(bh_clean)->b_transaction);
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh_clean)->b_cp_transaction);
++	}
++	get_bh(bh_clean);
++	count_before = atomic_read(&bh_clean->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_clean), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh_clean));
++	KUNIT_EXPECT_EQ(test, h->h_total_credits, 2);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_clean->b_count),
++			count_before - 2);
++
++	/*
++	 * 2. Dirty checkpoint-only buffer: clears BH_Dirty, files on BJ_Forget
++	 *    of the running txn, drops caller's 1 ref.
++	 */
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh_dirty));
++	if (buffer_jbd(bh_dirty)) {
++		KUNIT_EXPECT_NULL(test, bh2jh(bh_dirty)->b_transaction);
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh_dirty)->b_cp_transaction);
++	}
++	get_bh(bh_dirty);
++	count_before = atomic_read(&bh_dirty->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh_dirty), 0);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_dirty));
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh_dirty));
++	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh_dirty));
++	if (buffer_jbd(bh_dirty)) {
++		KUNIT_EXPECT_PTR_EQ(test, bh2jh(bh_dirty)->b_transaction,
++				    h->h_transaction);
++		KUNIT_EXPECT_EQ(test, bh2jh(bh_dirty)->b_jlist,
++				(unsigned int)BJ_Forget);
++		KUNIT_EXPECT_NOT_NULL(test, bh2jh(bh_dirty)->b_cp_transaction);
++	}
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh_dirty->b_count),
++			count_before - 1);
++
++	brelse(bh_clean);
++	brelse(bh_dirty);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_force_commit(j), 0);
++}
++
++static void test_tx_forget_errors(struct kunit *test)
++{
++	struct jbd2_test_fx *fx1, *fx2, *fx3;
++	transaction_t *dummy;
++	char *fake_frozen;
++	struct buffer_head *bh;
++	struct journal_head *jh;
++	handle_t *h;
++	int count_before, err;
++
++	dummy = kunit_kzalloc(test, sizeof(*dummy), GFP_KERNEL);
++	fake_frozen = kunit_kzalloc(test, JBD2_TEST_DEFAULT_BLKSIZE,
++				    GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dummy);
++	KUNIT_ASSERT_NOT_NULL(test, fake_frozen);
++
++	/* 1. Buffer with b_committed_data -> -EIO (no abort), drops 1 ref. */
++	fx1 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx1->fs_disk->bdev, 16, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	set_buffer_uptodate(bh);
++
++	h = jbd2_journal_start(fx1->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_undo_access(h, bh), 0);
++	get_bh(bh);
++	count_before = atomic_read(&bh->b_count);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_forget(h, bh), -EIO);
++	KUNIT_EXPECT_FALSE(test, is_journal_aborted(fx1->journal));
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), count_before - 1);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++
++	/* 2. Mismatched b_transaction -> WARN_ON_ONCE, -EINVAL, abort, -1 ref. */
++	fx2 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx2->fs_disk->bdev, 17, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++
++	h = jbd2_journal_start(fx2->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jh = jbd2_journal_add_journal_head(bh);
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = dummy;
++	spin_unlock(&jh->b_state_lock);
++
++	get_bh(bh);
++	count_before = atomic_read(&bh->b_count);
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_forget(h, bh);
++	}
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), count_before - 1);
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_transaction = NULL;
++	spin_unlock(&jh->b_state_lock);
++	jbd2_journal_put_journal_head(jh);
++
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx2->journal));
++	KUNIT_EXPECT_EQ(test, fx2->journal->j_errno, -EINVAL);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), count_before - 2);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++
++	/* 3. Running txn buffer with b_frozen_data -> WARN_ON_ONCE, -EINVAL. */
++	fx3 = tx_fx_open_load(test, 1);
++	bh = __getblk(fx3->fs_disk->bdev, 18, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++	set_buffer_uptodate(bh);
++
++	h = jbd2_journal_start(fx3->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	KUNIT_EXPECT_EQ(test, jbd2_journal_get_write_access(h, bh), 0);
++	jh = bh2jh(bh);
++	spin_lock(&jh->b_state_lock);
++	jh->b_frozen_data = fake_frozen;
++	spin_unlock(&jh->b_state_lock);
++
++	get_bh(bh);
++	count_before = atomic_read(&bh->b_count);
++	kunit_warning_suppress(test) {
++		err = jbd2_journal_forget(h, bh);
++	}
++
++	spin_lock(&jh->b_state_lock);
++	jh->b_frozen_data = NULL;
++	spin_unlock(&jh->b_state_lock);
++
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_TRUE(test, is_journal_aborted(fx3->journal));
++	KUNIT_EXPECT_EQ(test, fx3->journal->j_errno, -EINVAL);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), count_before - 1);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++}
++
++static void test_tx_forget_aborted_handle_drops_ref(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	struct buffer_head *bh;
++	handle_t *h;
++	int count_before, err;
++
++	jbd2_test_known_bug(test,
++			    "jbd2_journal_forget() on an aborted handle leaks bh->b_count");
++
++	fx = tx_fx_open_load(test, 1);
++	bh = __getblk(fx->fs_disk->bdev, 19, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh);
++
++	h = jbd2_journal_start(fx->journal, 2);
++	if (IS_ERR(h)) {
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	jbd2_journal_abort_handle(h);
++
++	get_bh(bh);
++	count_before = atomic_read(&bh->b_count);
++	err = jbd2_journal_forget(h, bh);
++	KUNIT_EXPECT_EQ(test, err, -EROFS);
++	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), count_before - 1);
++
++	/* Avoid leaking the extra ref when run pre-fix via run_known_bugs=1. */
++	if (atomic_read(&bh->b_count) == count_before)
++		brelse(bh);
++	brelse(bh);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), -EIO);
++}
++
++static void test_tx_file_buffer_transitions_and_dirty_flags(struct kunit *test)
++{
++	struct jbd2_test_fx *fx1, *fx2;
++	journal_t *j1, *j2;
++	transaction_t *txn1, *txn2;
++	struct buffer_head *bh1, *bh2, *bh_ab;
++	struct journal_head *jh1, *jh2, *jh_ab;
++	handle_t *h1, *h2;
++
++	fx1 = tx_fx_open_load(test, 1);
++	j1 = fx1->journal;
++	bh1 = __getblk(fx1->fs_disk->bdev, 20, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh2 = __getblk(fx1->fs_disk->bdev, 21, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh1);
++	KUNIT_ASSERT_NOT_NULL(test, bh2);
++	set_buffer_uptodate(bh1);
++	clear_buffer_dirty(bh1);
++	set_buffer_uptodate(bh2);
++	clear_buffer_dirty(bh2);
++
++	h1 = jbd2_journal_start(j1, 4);
++	if (IS_ERR(h1)) {
++		brelse(bh1);
++		brelse(bh2);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h1));
++	}
++	txn1 = h1->h_transaction;
++
++	jh1 = jbd2_journal_add_journal_head(bh1);
++	jh2 = jbd2_journal_add_journal_head(bh2);
++	KUNIT_EXPECT_EQ(test, jh1->b_jcount, 1);
++
++	/* 1. Unattached + BH_Dirty -> BJ_Reserved converts to BH_JBDDirty. */
++	mark_buffer_dirty(bh1);
++	jbd2_journal_file_buffer(jh1, txn1, BJ_Reserved);
++	KUNIT_EXPECT_PTR_EQ(test, jh1->b_transaction, txn1);
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_Reserved);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_reserved_list, jh1);
++	KUNIT_EXPECT_EQ(test, jh1->b_jcount, 2);
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh1));
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++
++	/* 2. Re-filing to the same list is a no-op with unchanged b_jcount. */
++	jbd2_journal_file_buffer(jh1, txn1, BJ_Reserved);
++	KUNIT_EXPECT_EQ(test, jh1->b_jcount, 2);
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_Reserved);
++
++	/* 3. Direct __jbd2_journal_file_buffer: BJ_Reserved -> BJ_Metadata. */
++	spin_lock(&jh1->b_state_lock);
++	spin_lock(&j1->j_list_lock);
++	__jbd2_journal_file_buffer(jh1, txn1, BJ_Metadata);
++	spin_unlock(&j1->j_list_lock);
++	spin_unlock(&jh1->b_state_lock);
++
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_Metadata);
++	KUNIT_EXPECT_NULL(test, txn1->t_reserved_list);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_buffers, jh1);
++	KUNIT_EXPECT_EQ(test, txn1->t_nr_buffers, 1);
++	KUNIT_EXPECT_EQ(test, jh1->b_jcount, 2);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++
++	/* Multi-buffer circular list append/remove on BJ_Metadata. */
++	jbd2_journal_file_buffer(jh2, txn1, BJ_Metadata);
++	KUNIT_EXPECT_EQ(test, txn1->t_nr_buffers, 2);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_buffers, jh1);
++	KUNIT_EXPECT_PTR_EQ(test, jh1->b_tnext, jh2);
++	KUNIT_EXPECT_PTR_EQ(test, jh2->b_tnext, jh1);
++	KUNIT_EXPECT_PTR_EQ(test, jh1->b_tprev, jh2);
++
++	/* 4. BJ_Metadata -> BJ_Shadow updates t_nr_buffers and list head. */
++	jbd2_journal_file_buffer(jh1, txn1, BJ_Shadow);
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_Shadow);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_shadow_list, jh1);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_buffers, jh2);
++	KUNIT_EXPECT_EQ(test, txn1->t_nr_buffers, 1);
++	KUNIT_EXPECT_EQ(test, jh1->b_jcount, 2);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++
++	/* 5. BJ_Shadow -> BJ_Forget. */
++	jbd2_journal_file_buffer(jh1, txn1, BJ_Forget);
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_Forget);
++	KUNIT_EXPECT_NULL(test, txn1->t_shadow_list);
++	KUNIT_EXPECT_PTR_EQ(test, txn1->t_forget, jh1);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh1));
++
++	/* 6. BJ_Forget -> BJ_None exposes BH_JBDDirty back to BH_Dirty. */
++	jbd2_journal_file_buffer(jh1, txn1, BJ_None);
++	KUNIT_EXPECT_EQ(test, jh1->b_jlist, (unsigned int)BJ_None);
++	KUNIT_EXPECT_NULL(test, txn1->t_forget);
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh1));
++	KUNIT_EXPECT_TRUE(test, buffer_dirty(bh1));
++	clear_buffer_dirty(bh1);
++
++	jbd2_journal_refile_buffer(j1, jh1);
++	jbd2_journal_refile_buffer(j1, jh2);
++	KUNIT_EXPECT_EQ(test, txn1->t_nr_buffers, 0);
++	KUNIT_EXPECT_NULL(test, txn1->t_buffers);
++	jbd2_journal_put_journal_head(jh1);
++	jbd2_journal_put_journal_head(jh2);
++	brelse(bh1);
++	brelse(bh2);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h1), 0);
++
++	/* 7. On an aborted journal, unlinking clears BH_JBDDirty, not dirty. */
++	fx2 = tx_fx_open_load(test, 1);
++	j2 = fx2->journal;
++	bh_ab = __getblk(fx2->fs_disk->bdev, 22, JBD2_TEST_DEFAULT_BLKSIZE);
++	KUNIT_ASSERT_NOT_NULL(test, bh_ab);
++	set_buffer_uptodate(bh_ab);
++	clear_buffer_dirty(bh_ab);
++
++	h2 = jbd2_journal_start(j2, 2);
++	if (IS_ERR(h2)) {
++		brelse(bh_ab);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h2));
++	}
++	txn2 = h2->h_transaction;
++	jh_ab = jbd2_journal_add_journal_head(bh_ab);
++	set_buffer_jbddirty(bh_ab);
++	jbd2_journal_file_buffer(jh_ab, txn2, BJ_Metadata);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh_ab));
++
++	jbd2_journal_abort(j2, -EIO);
++	jbd2_journal_file_buffer(jh_ab, txn2, BJ_None);
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh_ab));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh_ab));
++
++	jbd2_journal_refile_buffer(j2, jh_ab);
++	jbd2_journal_put_journal_head(jh_ab);
++	brelse(bh_ab);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h2), -EIO);
++}
++
++static void test_tx_refile_buffer_unfile_and_promote(struct kunit *test)
++{
++	struct jbd2_test_fx *fx;
++	journal_t *j;
++	transaction_t *old_txn, *next_txn;
++	struct buffer_head *bh_pin, *bh;
++	struct journal_head *jh;
++	handle_t *h;
++	bool dropped;
++
++	fx = tx_fx_open_load(test, 1);
++	j = fx->journal;
++
++	/*
++	 * Commit block 5 to keep a real slab transaction_t alive on the
++	 * checkpoint list as old_txn while next_txn is our T_RUNNING txn.
++	 */
++	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 5, 0x05), 0);
++	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(j), 0);
++
++	bh_pin = __getblk(fx->fs_disk->bdev, 5, JBD2_TEST_DEFAULT_BLKSIZE);
++	bh = __getblk(fx->fs_disk->bdev, 25, JBD2_TEST_DEFAULT_BLKSIZE);
++	if (!bh_pin || !bh || !buffer_jbd(bh_pin) ||
++	    !bh2jh(bh_pin)->b_cp_transaction) {
++		brelse(bh_pin);
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "failed to obtain checkpointed txn");
++	}
++	old_txn = bh2jh(bh_pin)->b_cp_transaction;
++	set_buffer_uptodate(bh);
++	clear_buffer_dirty(bh);
++
++	h = jbd2_journal_start(j, 4);
++	if (IS_ERR(h)) {
++		brelse(bh_pin);
++		brelse(bh);
++		KUNIT_FAIL_AND_ABORT(test, "jbd2_journal_start failed: %ld",
++				     PTR_ERR(h));
++	}
++	next_txn = h->h_transaction;
++	jh = jbd2_journal_add_journal_head(bh);
++
++	/* 1. b_next_transaction == NULL: returns true and unfiles buffer. */
++	set_buffer_jbddirty(bh);
++	jbd2_journal_file_buffer(jh, old_txn, BJ_Metadata);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 2);
++
++	spin_lock(&jh->b_state_lock);
++	spin_lock(&j->j_list_lock);
++	dropped = __jbd2_journal_refile_buffer(jh);
++	spin_unlock(&j->j_list_lock);
++	spin_unlock(&jh->b_state_lock);
++
++	KUNIT_EXPECT_TRUE(test, dropped);
++	KUNIT_EXPECT_NULL(test, jh->b_transaction);
++	KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_None);
++	KUNIT_EXPECT_EQ(test, old_txn->t_nr_buffers, 0);
++	KUNIT_EXPECT_FALSE(test, buffer_jbddirty(bh));
++	KUNIT_EXPECT_TRUE(test, buffer_dirty(bh));
++	clear_buffer_dirty(bh);
++	jbd2_journal_put_journal_head(jh);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 1);
++
++	/*
++	 * 2. b_next_transaction != NULL + BH_Freed (even with b_modified == 1):
++	 *    returns false, promotes to BJ_Forget, preserves BH_JBDDirty.
++	 */
++	set_buffer_jbddirty(bh);
++	jbd2_journal_file_buffer(jh, old_txn, BJ_Metadata);
++	set_buffer_freed(bh);
++
++	spin_lock(&jh->b_state_lock);
++	spin_lock(&j->j_list_lock);
++	jh->b_modified = 1;
++	jh->b_next_transaction = next_txn;
++	dropped = __jbd2_journal_refile_buffer(jh);
++	spin_unlock(&j->j_list_lock);
++	spin_unlock(&jh->b_state_lock);
++
++	KUNIT_EXPECT_FALSE(test, dropped);
++	KUNIT_EXPECT_PTR_EQ(test, jh->b_transaction, next_txn);
++	KUNIT_EXPECT_NULL(test, jh->b_next_transaction);
++	KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_Forget);
++	KUNIT_EXPECT_PTR_EQ(test, next_txn->t_forget, jh);
++	KUNIT_EXPECT_EQ(test, old_txn->t_nr_buffers, 0);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 2);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh));
++
++	clear_buffer_freed(bh);
++	clear_buffer_jbddirty(bh);
++	jbd2_journal_refile_buffer(j, jh);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 1);
++
++	/*
++	 * 3. b_next_transaction != NULL + !BH_Freed + b_modified == 1:
++	 *    jbd2_journal_refile_buffer() promotes to BJ_Metadata, preserving
++	 *    BH_JBDDirty.
++	 */
++	set_buffer_jbddirty(bh);
++	jbd2_journal_file_buffer(jh, old_txn, BJ_Shadow);
++	spin_lock(&jh->b_state_lock);
++	jh->b_modified = 1;
++	jh->b_next_transaction = next_txn;
++	spin_unlock(&jh->b_state_lock);
++
++	jbd2_journal_refile_buffer(j, jh);
++	KUNIT_EXPECT_PTR_EQ(test, jh->b_transaction, next_txn);
++	KUNIT_EXPECT_NULL(test, jh->b_next_transaction);
++	KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_Metadata);
++	KUNIT_EXPECT_PTR_EQ(test, next_txn->t_buffers, jh);
++	KUNIT_EXPECT_EQ(test, next_txn->t_nr_buffers, 1);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 2);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh));
++
++	clear_buffer_jbddirty(bh);
++	jbd2_journal_refile_buffer(j, jh);
++	KUNIT_EXPECT_EQ(test, next_txn->t_nr_buffers, 0);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 1);
++
++	/*
++	 * 4. b_next_transaction != NULL + !BH_Freed + b_modified == 0:
++	 *    promotes to BJ_Reserved, preserving BH_JBDDirty.
++	 */
++	set_buffer_jbddirty(bh);
++	jbd2_journal_file_buffer(jh, old_txn, BJ_Metadata);
++
++	spin_lock(&jh->b_state_lock);
++	spin_lock(&j->j_list_lock);
++	jh->b_modified = 0;
++	jh->b_next_transaction = next_txn;
++	dropped = __jbd2_journal_refile_buffer(jh);
++	spin_unlock(&j->j_list_lock);
++	spin_unlock(&jh->b_state_lock);
++
++	KUNIT_EXPECT_FALSE(test, dropped);
++	KUNIT_EXPECT_PTR_EQ(test, jh->b_transaction, next_txn);
++	KUNIT_EXPECT_NULL(test, jh->b_next_transaction);
++	KUNIT_EXPECT_EQ(test, jh->b_jlist, (unsigned int)BJ_Reserved);
++	KUNIT_EXPECT_PTR_EQ(test, next_txn->t_reserved_list, jh);
++	KUNIT_EXPECT_EQ(test, jh->b_jcount, 2);
++	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh));
++	KUNIT_EXPECT_FALSE(test, buffer_dirty(bh));
++
++	clear_buffer_jbddirty(bh);
++	jbd2_journal_refile_buffer(j, jh);
++	jbd2_journal_put_journal_head(jh);
++	brelse(bh);
++	brelse(bh_pin);
++	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(h), 0);
++}
++
++static struct kunit_case jbd2_transaction_test_cases[] = {
++	/* 1. Handle start, nesting, credits, reserved handles & stop */
++	KUNIT_CASE(test_tx_start_null_journal),
++	KUNIT_CASE(test_tx_start_fresh_handle_and_tid_wrap),
++	KUNIT_CASE(test_tx_start_revoke_credit_boundaries),
++	KUNIT_CASE(test_tx_start_nested_and_cross_journal),
++	KUNIT_CASE(test_tx_start_credit_limits),
++	KUNIT_CASE(test_tx_start_aborted_and_errno_ack),
++	KUNIT_CASE(test_tx_reserved_handle_lifecycle),
++	KUNIT_CASE(test_tx_start_reserved_errors),
++	KUNIT_CASE(test_tx_stop_incremental_revoke_accounting),
++	KUNIT_CASE(test_tx_stop_sync_pf_memalloc_and_expired),
++	KUNIT_CASE(test_tx_stop_aborted_handle),
++	KUNIT_CASE(test_tx_stop_aborted_sync_handle),
++	KUNIT_CASE(test_tx_stop_batching_disabled_and_same_pid),
++	/* 2. Extend, restart & transaction barrier (single-thread) */
++	KUNIT_CASE(test_tx_extend_credits_and_revoke_rounding),
++	KUNIT_CASE(test_tx_extend_not_running_and_aborted),
++	KUNIT_CASE(test_tx_restart_basic_and_aborted),
++	KUNIT_CASE(test_tx_restart_failed_detached_stop),
++	KUNIT_CASE(test_tx_restart_failed_stop_preserves_nofs),
++	KUNIT_CASE(test_tx_barrier_lock_unlock_and_wait_updates),
++	/* 3. Write, create, undo access, triggers & dirty metadata */
++	KUNIT_CASE(test_tx_get_write_access_basic_and_fastpath),
++	KUNIT_CASE(test_tx_get_write_access_errors_and_corrupt_states),
++	KUNIT_CASE(test_tx_get_create_access),
++	KUNIT_CASE(test_tx_get_undo_access),
++	KUNIT_CASE(test_tx_triggers_set_clear_and_invoke),
++	KUNIT_CASE(test_tx_dirty_metadata_basic_idempotent_and_enospc),
++	KUNIT_CASE(test_tx_dirty_metadata_five_einval_cases),
++	/* 4. Forget & buffer filing primitives */
++	KUNIT_CASE(test_tx_forget_unjournaled_and_running),
++	KUNIT_CASE(test_tx_forget_checkpoint_only),
++	KUNIT_CASE(test_tx_forget_errors),
++	KUNIT_CASE(test_tx_forget_aborted_handle_drops_ref),
++	KUNIT_CASE(test_tx_file_buffer_transitions_and_dirty_flags),
++	KUNIT_CASE(test_tx_refile_buffer_unfile_and_promote),
 +	{}
 +};
 +
-+static struct kunit_suite jbd2_journal_test_suite = {
-+	.name = "jbd2_journal_test",
-+	.test_cases = jbd2_journal_test_cases,
++static struct kunit_suite jbd2_transaction_test_suite = {
++	.name = "jbd2_transaction_test",
++	.test_cases = jbd2_transaction_test_cases,
 +};
 +
-+kunit_test_suites(&jbd2_journal_test_suite);
++kunit_test_suites(&jbd2_transaction_test_suite);
 +
-+MODULE_DESCRIPTION("KUnit tests for fs/jbd2/journal.c");
++MODULE_DESCRIPTION("KUnit tests for fs/jbd2/transaction.c");
 +MODULE_LICENSE("GPL");
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 85d84d909f78..e3e3e2a84889 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -30,6 +30,8 @@
+ 
+ #include <trace/events/jbd2.h>
+ 
++#include "jbd2-test.h"
++
+ static void __jbd2_journal_temp_unlink_buffer(struct journal_head *jh);
+ static void __jbd2_journal_unfile_buffer(struct journal_head *jh);
+ 
+@@ -61,6 +63,7 @@ void jbd2_journal_free_transaction(transaction_t *transaction)
+ 		return;
+ 	kmem_cache_free(transaction_cache, transaction);
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_journal_free_transaction);
+ 
+ /*
+  * jbd2_get_transaction: obtain a new transaction_t object.
+@@ -846,6 +849,7 @@ void jbd2_journal_wait_updates(journal_t *journal)
+ 		write_lock(&journal->j_state_lock);
+ 	}
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_journal_wait_updates);
+ 
+ /**
+  * jbd2_journal_lock_updates () - establish a transaction barrier.
+@@ -1481,6 +1485,7 @@ void jbd2_buffer_frozen_trigger(struct journal_head *jh, void *mapped_data,
+ 
+ 	triggers->t_frozen(triggers, bh, mapped_data, bh->b_size);
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_buffer_frozen_trigger);
+ 
+ void jbd2_buffer_abort_trigger(struct journal_head *jh,
+ 			       struct jbd2_buffer_trigger_type *triggers)
+@@ -1490,6 +1495,7 @@ void jbd2_buffer_abort_trigger(struct journal_head *jh,
+ 
+ 	triggers->t_abort(triggers, jh2bh(jh));
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_buffer_abort_trigger);
+ 
+ /**
+  * jbd2_journal_dirty_metadata() -  mark a buffer as containing dirty metadata
+@@ -2598,6 +2604,7 @@ void __jbd2_journal_file_buffer(struct journal_head *jh,
+ 	if (was_dirty)
+ 		set_buffer_jbddirty(bh);
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(__jbd2_journal_file_buffer);
+ 
+ void jbd2_journal_file_buffer(struct journal_head *jh,
+ 				transaction_t *transaction, int jlist)
+@@ -2608,6 +2615,7 @@ void jbd2_journal_file_buffer(struct journal_head *jh,
+ 	spin_unlock(&transaction->t_journal->j_list_lock);
+ 	spin_unlock(&jh->b_state_lock);
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_journal_file_buffer);
+ 
+ /*
+  * Remove a buffer from its current buffer list in preparation for
+@@ -2671,6 +2679,7 @@ bool __jbd2_journal_refile_buffer(struct journal_head *jh)
+ 		set_buffer_jbddirty(bh);
+ 	return false;
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(__jbd2_journal_refile_buffer);
+ 
+ /*
+  * __jbd2_journal_refile_buffer() with necessary locking added. We take our
+@@ -2690,6 +2699,7 @@ void jbd2_journal_refile_buffer(journal_t *journal, struct journal_head *jh)
+ 	if (drop)
+ 		jbd2_journal_put_journal_head(jh);
+ }
++EXPORT_SYMBOL_FOR_JBD2_TEST(jbd2_journal_refile_buffer);
+ 
+ /*
+  * File inode in the inode list of the handle's transaction
 -- 
 2.53.0
 
