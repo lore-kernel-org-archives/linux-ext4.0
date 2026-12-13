@@ -1,66 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174592;
-	b=YO1j/p06VhFhNGPKucH8TshQTo/ByhOgOxAVvLaTqJ5w82Av6VyC8mdGo5vDcIbd7cza
-	 cK34afFij7669yNQGDjPOHwvGJqwSIwaQ1kdiIh0dcVzSjdsSD9ZI89jZdfvXE3QBhf4p
-	 HRXYIW48nv5Ztm37EwH0timo7TSzkLKgKCWgy5KKC393Qnm+FAiGSIW+I+xPFSEY0YaBv
-	 VimWym1NekMfWQe+amYkI5Au32w6gYCJBIA8Ipq0cUQskg4oFrR/TnPHJ0cfS/M7c8KCb
-	 VDyNwIcKo3l2WGGzQ6Hugf0FRK2fMHDaBlBdjupyZaCx2x85XtSO7wQPWefKe3ZcwFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174592;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CfyFYX2MUVvCfKAEOLhyktEWotQcD2T4gKXfb4cH9f4=;
-	b=Cqftk57ab6NkkyuKAwq7eNBHNcdSnVj6V1/i2l15XMd8ggl8X++czPVPYg0NSR1pseAv
-	 SP2/nS1YRvF7D7YzTGjM8vgVtn2ih/8tMnnTaknGcNkf0E5L0rjvf5353EqdOIwcWarSu
-	 ++xjXGEtIP63iVVcYmyP8sRvDOI2BWr/X8iOQ/Eu4C4yAC2g8ARY5zyd66os805OPSRwq
-	 dpB8OHhfcRpjRbBHABvatrR/PvYwHui5JIMdHu95hBQ/LhY7uqSH9wcM323zownk7Tq48
-	 0LYSaIVgXCnQCvCrbsKpn/FKq8PPyg0hF6hJqM/RhIjI2s8GEjid+KGvRifmHLRgkRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th7rKgDo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797175530;
+	b=OflsGjb6NE9ykJPG0zZrMu8Fc2D+w/DCxrBNhwIyiLVOHzasPJKqptPWr78T+n/cnk6r
+	 jO/EMkaOTKACTxg0zJC8ifthmFemnkc2RlGKSad7IDQQWMShRDuEYFPr+gg3NYhW1dwT2
+	 huT3RAJGvVXt5YxFkD92yCTYZpYLpU3WOdCOCIZcCVKXNAs4OcO8pshnqzCwIPYQuyM14
+	 T+YL6KXZ71+vqNsgqpztXSzCNRss4MxLJsScaIH+uu/fkwDLeajLFG73oxkTSxGKdw9sU
+	 gsuJ7AN7TzfRZL5gcG99rQWhKjV6ZbRxAVFvXlsh/jg4ypAueHfNTf0JJ/lGSOBLscA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
+	b=is9jePb5E0WTMSxDrZJRBKowh/QbQZrrJdu6TarPlmlochaRAISl605lO5RrGaO77Us+
+	 aTVv2WcFZf25Dhs4uud/HQe+GzVGmF8JykXMkIczswXPjcQuLvMC6PqSd7IQuPUXzTQ/F
+	 rZMmHvZ3OnMDoMecqeHVLcoZIFE93o2aHOdzwOLYlFX23UL9SHEJ3a5rBayugMom0cuO/
+	 QY4S1pSYzjBzCsaODUdCEF8/ZhHmirOkgIYBKm1wAheBGetCLorNf3mMKmDN+UCgtMn8F
+	 humM6isJLl3LpcS5h2n3WX3PvtW9fy4P5QvY00ce51vT3aX9ZAhXCwU34kig+uW/ISw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=northecho.dev;
+	spf=none smtp.mailfrom=northecho.dev;
+	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oXiJybqn;
+	arc=fail smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4F5606A327;
-	Sun, 13 Dec 2026 15:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7340606A32D
+	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 15:25:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7340606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th7rKgDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F141F01563;
-	Sun, 13 Dec 2026 15:09:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797174592;
-	bh=CfyFYX2MUVvCfKAEOLhyktEWotQcD2T4gKXfb4cH9f4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Th7rKgDot3qj9+Q4ME/8sPHkxQiAVBQE0bVtAu2xDfoECP8MNFuemgLu420UncKLk
-	 3ospuspPyXtIaz6HATomHtzkZAGfzDOIx8pvNJKSsVA6b/RUQMJwgNDS8iOg9ikWJx
-	 flIEPtAptsyym/uf4PqBWBykxNv1xOMM19k3OWLEVcHHDOrjghaiQ5zb1D1r3cdj2P
-	 XDGq6xUKaU9TqwADbc8qAWPIYSPApKCzyQL7wLrv1PqTM4AqRcCKV1CWVsUBd5jloQ
-	 V+wuVBZesHKlMw7nAN7i6s+gKRFM5rpWvKCzu2Jw7JOTVBNJs5sWR6nLglM0m98yQd
-	 NoOX3SIQ6dShw==
-Message-ID: <sashiko-outbox-266879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a
- synchronous write
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ding Feng" <dingf3ng@gmail.com>
-Cc: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>, "Christian
- Brauner" <brauner@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Matthew Wilcox" <willy@infradead.org>, "Jens Axboe" <axboe@kernel.dk>, "Trond
- Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>, "Chuck
- Lever" <cel@kernel.org>, "Miklos Szeredi" <miklos@szeredi.hu>, "Amir
- Goldstein" <amir73il@gmail.com>, "Tyler Hicks" <code@tyhicks.com>, "Namjae
- Jeon" <linkinjeon@kernel.org>, "Jan Harkes" <jaharkes@cs.cmu.edu>, "Dan
- Williams" <djbw@kernel.org>, "Vishal Verma" <vishal.l.verma@intel.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R . Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, linux-cifs@vger.kernel.org, codalist@coda.cs.cmu.edu, linux-mm@kvack.org, nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261212150819.32498-1-dingf3ng@gmail.com>
-References: <20261212150819.32498-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oXiJybqn
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-53b7a2ec68bso180948b6e.3
+        for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 07:25:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797175528; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CONt3rwrxD5Zi622cylQW0QE2b3QgKY4Pc+9D8EqInCsAgkSPDBZoXCcPTAlEgFkGw
+         c5zLm8jDJKHzh0YUOono55QauSDqJ4wWaU1XfHiAtgDS/Mt08UXb3DQu4ocxYqpQnAdU
+         /475N66W8pKcp6QBTsDaiiNJnmLB26XesGQUnQeFkR3ngPdVmq1NVw3OgT/OC+8SClw1
+         oMuX9CohDBXILdjpHBOqi5LavEf9Y68DX+ggNqh9MRWOWPrbYbe+EwOsNAxYLL3fjG3l
+         NlO5u/pjh0U1ggd7vYYPCYqxbflt11ae+CS0kGM6khZ+elCZA+kUfmaVcOt1vZ1J4j5S
+         ctqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
+        fh=FsBtEUQ63cpPw25VNC1YtuV5W5K575zkmh+VZq3Oqsk=;
+        b=nTEgIu/dN9X8YmLvIs7jXbXk82fMwdO+Lw5D7tjndidfUvpxfEb/bTmzR5GcaKu5UT
+         1tiHlw2fHUi3tNdwjaZd2cf6WUrDz25ohSrRuyY2p42bQLDMCWg94A2S2J3MTsVZBhmJ
+         5mOTHOS3tHL4w2Qe7XJW8ZNlTUS0f5yLDi6nUTOcUPDmAGPFycn1ntv4a3AOcESwFWzc
+         9M65WMgybTobupigUSG9QuK/eX/YVXvq8faBltyJjFZ/fFf5qNe+ZAN9S4EXoGQI7jY+
+         gDBdO56SJc3VsUr1KKdnL1OeDz14ZeEQ9yOMP9CPI6mEXyaX4yqZMO6gI5TmKv4Hj37y
+         uYtQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797175528; x=1797780328; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
+        b=oXiJybqn/eZ7DynEzuUDVobdQpXEI5/RjxyRdvw5VnBStOIpmBFs24kYF2mwUXKf52
+         o8b/g0nZs9Ls9fDby8dtjfVJ0i9JtKjxFZxB+ie/U1OJ/1wlPSbh8GsowF7kcMi73Cfo
+         uqzEj0JXc1xTynor9M5E/JdH0VcHCoLau8vTsWJembHM+28W+oE5gNQa34VCFn0Zkua1
+         e7CLWvYDbO5t+TvPtr+VlURdMRlqp5PNhDgaf6fYMIM0IVzS3o9LeXE7xqmJzE1W97vR
+         BQcqxRs2US90PnChVB9RCQk6fStQDqo4HzD/e+/7Ze0T/ESBtOxzQiXL5RWapHrv9Nd2
+         8l0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797175528; x=1797780328;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
+        b=KkiGr3WVPsOUUJzTGCsaIbqYSaQo8u+VmOE0fzXZRlDaQ9qz6msn0/gNOBn4SOTNom
+         ZRckLkGMWb47TB4xpCXjIUIT336abgt8NrHqjLhp8F8RfV51izw4OvLdWS5LhH7rNWxz
+         PMBCDu17IFVnQaFKmnF2yKJedfgd46yIwjgK9KhhQs+i7VyHaZ1SlzFDylD5m7yh6a04
+         dXWs7ZjwjVLJLBjglk6H0mx2zzffluunJtaB/MVacj7u/ahGG3XcD4YiNdwKrQtAaiX/
+         Zc9cruPE2eF3PRDLhIhY00pqOErofviUR0JNj7pyymY6Zumq4M8PwFBZ56X8lLYF684F
+         BLOg==
+X-Forwarded-Encrypted: i=1; AL+hErHVGpgAWhOO9ehwW1IJ4d892lM6d5iJsQACb8fB4uaNZujciuAHeQ4Bpyz8jCxI3sNWyU5bocTQUI3+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8TxGQAXAcIIDLZ0HtX7O9H42v4OfIUTDxBsPia5c4MtaulFJ/
+	WoIKUqxw2JQ4Oa/SHNQ/GLKJrw7O3qzPz5hrR6oZP5t+2rh2FpCOqINuCSsiNtCOh1CK5z4lMBB
+	6ratchh5DlW0bKTsQloqPpXyDmy2oIzgKOnigHSPkuhg=
+X-Gm-Gg: AZFdTZcgBOLX1OTO2hLqkSv85WuPkE6AyAGmcaUB6lG6rfz0nrBuf3eIazmW0W79sHK
+	OYVChZBqbbQnQl6QSJ3vq7A9SON6UB4VN6eMxfG9g5WVeyFBFkKfnlPEEyTN19tjkdUqpn3JMPk
+	ww0r7GvQKpHKMnZkPwchacYP8mzFdp+LVUtwWye1BM1IJEaMaAtIVKr0bfEw71GbEuigldGARnC
+	3BkrtEjf71tNHJWlgezPMYtjyyjuDAjF2/rmkNu3amAG7lWYGDF/DkAm7nF7PByO2CoPxkzcSxS
+	8EJTXMjzhQYLks00V9VvnyjjRHJ49tiQwgN1vsam6hS8Zut0O5LPpt8aSyDI0jzbhgMgDTwlqnC
+	puLXlkjYyakWMkpvl+6OM+GTyO3LIHYqYcHS4zE/eNcXx0gQplEvtEqIy
+X-Received: by 2002:a05:6808:1a08:b0:574:6f37:6720 with SMTP id
+ 5614622812f47-57fe171554amr10698202b6e.2.1797175528572; Sun, 13 Dec 2026
+ 07:25:28 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -70,209 +103,57 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 15:09:50 +0000
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev> <sashiko-outbox-266837@kernel.org>
+In-Reply-To: <sashiko-outbox-266837@kernel.org>
+From: Christopher Lusk <clusk@northecho.dev>
+Date: Sun, 13 Dec 2026 10:25:17 -0500
+X-Gm-Features: Aa3M54o8J2O8GprsNv5T81UR7N-KstPI2ReGpYCM969Uxjv9udVlBvNwpo52zBo
+Message-ID: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
+Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
+To: sashiko-reviews@lists.linux.dev
+Cc: Christian Brauner <brauner@kernel.org>, "Theodore Ts'o" <tytso@mit.edu>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
+	Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
+	Carlos Maiolino <cem@kernel.org>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, 
+	ntfs@lists.linux.dev, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	ntfs3@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] nfs: nfs_write_reported() can advance f_fsync_err past an
-  unreported EIO
-- [Medium] overlayfs/coda: fsync can advance f_fsync_err and swallow
-  writeback errors
-- [Medium] fs: struct file alignment hole inflates 32-bit filp slab by
-  50%
-- [Low] fs: unmarked store to f_fsync_err in
-  file_check_and_advance_fsync_err()
---
+On Sun, Dec 13, 2026, sashiko-bot wrote:
+> [Severity: High]
+> Does skipping fatal_signal_pending() here regress unaligned hole punches
+> in ntfs_fallocate() into an unkillable, arbitrarily large zeroing loop?
 
-commit 1a3ba74af187ec7738ee76ab91bb11a3d23a7120
-Author: Ding Feng <dingf3ng@gmail.com>
+Yes. I missed this caller. On a sparse ntfs3 file with 640 MiB
+allocated past the initialized size, a killed unaligned punch exits
+3-4 ms after the kill without the series and 152-160 ms after it with
+v4, having zeroed the whole range.
 
-fs: report writeback errors to fsync after a synchronous write
+v5 will convert this call to iomap_zero_range_killable() in patch 2;
+with that change the punch exits 4-6 ms after the kill.
 
-This commit adds a second errseq_t cursor (f_fsync_err) to struct file so
-that fsync(), fdatasync(), msync(), sync_file_range(), and async fsync
-requests still report writeback errors that were already observed by a
-synchronous write.
+> [Severity: Medium]
+> Can this also make XFS realtime hole-punch zeroing unkillable across
+> nearly 2 GiB of pagecache on bigrtalloc files?
 
-Link: https://lore.kernel.org/r/87fub75xxr.fsf@notabene.neil.brown.name
+It can, for up to two realtime extents. But xfs_free_file_space()
+zeroes after it has unmapped the full extents, so stopping there
+leaves the punch half done, like the other punch paths this series
+leaves alone.
 
-[ ... ]
+Carlos, Christoph: do you want that zeroing to stay killable?
 
-> diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-> index 38f830a6467c9..3004c120ea21a 100644
-> --- a/fs/nfs/file.c
-> +++ b/fs/nfs/file.c
-> @@ -734,6 +734,13 @@ static const struct vm_operations_struct nfs_file_vm=
-_ops =3D {
->  	.page_mkwrite =3D nfs_vm_page_mkwrite,
->  };
-> =20
-> +/* fsync() does not repeat these errors after write() has reported them.=
- */
-> +static void nfs_write_reported(struct file *file, int error)
-> +{
-> +	if (error =3D=3D -EDQUOT || error =3D=3D -EFBIG || error =3D=3D -ENOSPC)
-> +		file_check_and_advance_fsync_err(file);
-> +}
-> +
->  ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
->  {
->  	struct file *file =3D iocb->ki_filp;
-> @@ -801,8 +808,10 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct io=
-v_iter *from)
->  					iocb->ki_pos - 1);
->  	}
->  	result =3D generic_write_sync(iocb, written);
-> -	if (result < 0)
-> +	if (result < 0) {
-> +		nfs_write_reported(file, result);
->  		return result;
-> +	}
-> =20
->  out:
->  	/* Return error values */
-> @@ -815,6 +824,7 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct iov=
-_iter *from)
->  	case -ENOSPC:
->  		nfs_wb_all(inode);
->  		error =3D file_check_and_advance_wb_err(file);
-> +		nfs_write_reported(file, error);
->  		if (error < 0)
->  			result =3D error;
->  	}
+> [Severity: Low]
+> Should the Fixes tag cite d1908f52557b
 
-[Severity: Medium]
-Can nfs_write_reported() advance file->f_fsync_err past an unreported -EIO?
-
-nfs_end_io_write() releases inode->i_rwsem before generic_write_sync() and
-file_check_and_advance_wb_err(), and file->f_lock is dropped before
-nfs_write_reported() calls file_check_and_advance_fsync_err():
-
-CPU0                                  CPU1
-nfs_file_write()
-  nfs_end_io_write(inode)
-  file_check_and_advance_wb_err()
-    (f_wb_err =3D seq1/-ENOSPC)
-                                      nfs_file_write() (O_SYNC)
-                                        generic_write_sync()
-                                          (f_wb_err =3D seq2/-EIO)
-                                        nfs_write_reported(file, -EIO)
-                                          (leaves f_fsync_err behind)
-  nfs_write_reported(file, -ENOSPC)
-    file_check_and_advance_fsync_err()
-      f_fsync_err =3D f_wb_err          <-- swallows -EIO
-
-Because file_check_and_advance_fsync_err() unconditionally copies f_wb_err
-into f_fsync_err and nfs_write_reported() discards the return value, a later
-fsync() sees f_fsync_err =3D=3D f_wb_err and returns 0, losing the -EIO.
-
-The same happens on a single thread if an earlier synchronous write left an
-unreported -EIO in f_wb_err and a later generic_write_sync() fails in
-pnfs_sync_inode() with -ENOSPC, -EDQUOT, or -EFBIG without updating
-mapping->wb_err.
-
-Advancing f_fsync_err under file->f_lock should check that file->f_wb_err
-still encodes one of the suppressed errors (or the specific errseq_t observ=
-ed
-by that write).
-
-[ ... ]
-
-> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-> index 7433220d4ad6c..4eb5f06b58893 100644
-> --- a/fs/overlayfs/file.c
-> +++ b/fs/overlayfs/file.c
-> @@ -462,7 +462,11 @@ static int ovl_fsync(struct file *file, loff_t start=
-, loff_t end, int datasync)
->  		return PTR_ERR(upperfile);
-> =20
->  	with_ovl_creds(file_inode(file)->i_sb)
-> -		return vfs_fsync_range(upperfile, start, end, datasync);
-> +		ret =3D vfs_fsync_range(upperfile, start, end, datasync);
-> +	/* msync() syncs upperfile directly and must not repeat the error. */
-> +	if (ret)
-> +		file_check_and_advance_fsync_err(upperfile);
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can ovl_fsync() swallow a pending writeback error on upperfile when
-vfs_fsync_range() returns an unrelated error?
-
-If an earlier synchronous write failed with -EIO and left f_fsync_err behind
-f_wb_err, and a later fsync() fails in vfs_fsync_range() with a non-writeba=
-ck
-error such as -EINTR or -ENOMEM, file_check_and_advance_fsync_err(upperfile)
-advances f_fsync_err past the -EIO and discards it.  A subsequent msync() on
-the mapped upperfile then returns 0, so neither fsync() nor msync() reports
-the writeback error.
-
-coda_fsync() has the same problem on host_file.  In ovl_fsync(), which does
-not hold inode_lock(), a concurrent synchronous ovl_write_iter() can also
-advance upperfile->f_wb_err to a newer -EIO before
-file_check_and_advance_fsync_err() runs, dropping the newer error.
-
-> diff --git a/fs/sync.c b/fs/sync.c
-> index 4a84dd837b863..8931ac07a1860 100644
-> --- a/fs/sync.c
-> +++ b/fs/sync.c
-
-[ ... ]
-
-> +int file_check_and_advance_fsync_err(struct file *file)
-> +{
-> +	int err;
-> +
-> +	if (READ_ONCE(file->f_fsync_err) =3D=3D READ_ONCE(file->f_wb_err))
-> +		return 0;
-> +
-> +	spin_lock(&file->f_lock);
-> +	err =3D errseq_check(&file->f_wb_err, file->f_fsync_err);
-> +	file->f_fsync_err =3D file->f_wb_err;
-> +	spin_unlock(&file->f_lock);
-> +	return err;
-> +}
-
-[Severity: Low]
-Should the store to file->f_fsync_err use WRITE_ONCE()?  The lockless fast
-path reads file->f_fsync_err with READ_ONCE(), so a plain assignment here
-triggers a KCSAN data race when two threads call
-file_check_and_advance_fsync_err() concurrently on the same open file.
-
-[ ... ]
-
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 016eeea5da5bf..b3bd78958920e 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-
-[ ... ]
-
-> @@ -1286,6 +1287,7 @@ struct file {
->  	/* --- cacheline 2 boundary (128 bytes) --- */
->  	errseq_t			f_wb_err;
->  	errseq_t			f_sb_err;
-> +	errseq_t			f_fsync_err;
->  #ifdef CONFIG_EPOLL
->  	struct hlist_head		*f_ep;
->  #endif
-
-[Severity: Medium]
-Does placing f_fsync_err here inflate the filp slab object by 50% on 32-bit
-SMP?
-
-On 32-bit EABI SMP (such as ARMv7 with 64-byte L1 cache lines,
-CONFIG_SECURITY, and CONFIG_EPOLL), inserting f_fsync_err before f_ep creat=
-es
-a 4-byte alignment hole before the 8-byte aligned f_ra union, growing
-sizeof(struct file) from 128 to 136 bytes.  Because files_init() creates
-__filp_cache with SLAB_HWCACHE_ALIGN, each filp slab object rounds up from
-128 to 192 bytes and f_ref is pushed onto a third cache line.
-
-Placing f_fsync_err after f_ref fills the existing 4-byte tail hole on 32-b=
-it
-while keeping sizeof(struct file) at 184 bytes on 64-bit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212150819.3249=
-8-1-dingf3ng@gmail.com?part=3D1
+I'd keep 68738d77ce86. Nothing I know of hits this before ext4 started
+zeroing through iomap, and d1908f52557b would send the fix back to
+v4.10.
