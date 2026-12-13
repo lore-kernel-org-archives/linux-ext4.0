@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797140332;
-	b=ezyv3UFE15c6LVz6IAZAAy1Et+6UrRF3jjz4YDadsuHfaK1o9/mKRBkHc6rKe8RnGC3u
-	 9GrmsRRJ7RqGcMZVLbugiwK1RrqVchDm8H6u9kYgGMb61biwtR99D7q3dbLqu1b919PQ5
-	 1Ll/nzWGLKxuFp7+8/fyonAJ0+5/AbyFGbQNBpqSh+H0e/SQ7WHgjQj3pgz427WzfpBrC
-	 Mg+Wp/febf9oRRggPPMaKUj/TxkqWzKBEvoxnQbv/Qkqn0aJwZmlDTZ0qUtUJAkIGQVA1
-	 qdhkahA3Hhxvi9ar4Q3df2fOh56S5C56f973ExPvc9r79DXkvb83gNmeoj5hYA2V6sw==
+	t=1797140373;
+	b=qKuG1/BOjQSLfj5VRIBx9D/by2vt3aP/SIBfsiHdUB3mWmdkWXj4AYSB5stUSNdaMSaq
+	 5eXpZ5z597Jg1g/iDVrJa15y8GE6Hrhtq7JNr88D9H2VZOkSf2xG9rGFaR+/vZvAhoImv
+	 XyDLDyOgeJzgu9zR8tIS9Zwd/25gRn9hGRinGo5p1vKtTb/8/LglG3TSSNk3FVLkm9u1u
+	 e+0EtepStLQp0gfytb1I3Z1pd1/siiHdldIadv6vrWY7iFoslnDDh3u7AiU97ZKejJpGA
+	 ipxfWiBczAuaG+PBmyqQzuKUvHey856KN60J8Bcr6dED3cbyYHOrY9nDbdXN+9meEhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797140332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797140373;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0WIOOOIXsKbdszRCM0mCt1vy/UZdaewZLmS8eOOc/2k=;
-	b=y3fwxuuKycpW1YKU0y1r6U3v+wZalxuuf5zaAR4TUi6GSDMbGCWNn/MojkJDlE4Us9aa
-	 kSnqNn9Al6DtBiTuMoW+KMdK6+wsygQhfrJ+D+Bferlrum6YUGqQESHH/kZiHEdpG85uq
-	 QXIq4eWHGTh4oBKU+OayK6JfUTmoNWZSVdk4BCApnsDrkxReq4Yn5Hj7sgjhfNx8FLM0/
-	 AkdUFnNA3EKrJfIjHTr8QU5mP4K/ghDVI8RwzYQPKWSnq6Ma9gxWpnGX6d/OD58R48wHK
-	 YdlYavvoe883GzgYT8s9mcrO4+MDms+flXmVU+ueAQ8JTdKWngy5yEZge+DKMNx720Q==
+	bh=5CioKTZO2pCNT6v3mo2PCA0N437CIfUWJIEPb07zpKs=;
+	b=ZV2taYr2caKpf5tNoxLZ7xnOlnxfH8uCzLHYnDm03JQomOr//NoYtQbkSKWq+ePEFx07
+	 2FTNFIzNgOVSkuLS3dsXL+2uYoIPmkBpJ2P0C6+17mcptdWwq9cM//vOIddqYdEpQOciF
+	 yAc5tkeM1wZJP0K6N5jtcrb5Pk41JHGDzTM5h4sEhF5J05HOPgLF0KMTCMhO8EQUKyQ6B
+	 5+2ZtCD+6JOxT3u9G0CUopxWbCEdV8OFaRvH4tzXjZgsR01jM7iYrYwONsFjceVZ7WFOW
+	 ut6wogSsPnxrhISDsJqDQ2AQhaxLt9UU8FwQbtSTOnuEK8/iHm4GHyLttY1p6gEZ0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD9Rj4f5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9JINWSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 419BC606A31D
-	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F9B606A31D
+	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD9Rj4f5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57BE1F00936;
-	Sun, 13 Dec 2026 05:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9JINWSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926111F00936;
+	Sun, 13 Dec 2026 05:39:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797140332;
-	bh=0WIOOOIXsKbdszRCM0mCt1vy/UZdaewZLmS8eOOc/2k=;
+	s=k20260515; t=1797140372;
+	bh=5CioKTZO2pCNT6v3mo2PCA0N437CIfUWJIEPb07zpKs=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AD9Rj4f5lAOJ//Rtj69FCRkSOdofq9m/G+WBAiQFo8tNekgAHWUsXNGdoSfWDO84D
-	 ZpKvRMpPriMVmMQ1s8Dc/hIUAtWXdOrhbe4hIM42OFCMTrs9TMj523DjHjUO8psEbD
-	 DKU7blFwiNM5BBuTzHQJdilsVmQZXu3c3qRHVp85edRNSZxSwpSkP/w+wmP0cnKuIF
-	 eTmptfddsb+0hztDfrPiecPeNl85F8KwcXmo+BFUmGjGdkMkB751NxKaBX3e2NTQc2
-	 GVZmzf1TaEvpT/LNl1IjCos/YP3izdd3amUGByPwQ4NqD4+R0HjojvWG0FVT5bu/t1
-	 VBNGEt3CQVfqQ==
-Message-ID: <sashiko-outbox-266318@kernel.org>
+	b=E9JINWSal2TT+67f+8H1Ts/kGHqO1hvGX5sIYyN2ufN6N9DsJiUxvAJsfrAqAmxYB
+	 CCknrtuoMoFmMbsot+4G0YpI3WcomNmTPbuOISQ2CgmDKqvAoOpM9/kI7cex5hC5hw
+	 6EyOyvfecI+vDYCQxAuWm0sJ4Nb46Pd9bO7ntz5Mqax4ybPzrjZVwlYfiYfM0XBFsR
+	 wZfEy2K5zF3T5uyhq0jlJNCwp3VKyHzzET0/UlyxLLevpNk3SBQ9ZKc5ZhRl1TJTfy
+	 1a+4HOx21FtYehqFtz+qw3KXpSsOcQ9cPAniFRthaF8RwEjqjr6Iv9bw1pWpZneoHR
+	 PtxQAQlOn/5pA==
+Message-ID: <sashiko-outbox-266319@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/15] jbd2: add KUnit tests for fs/jbd2/checkpoint.c
+Subject: Re: [PATCH 10/15] jbd2: add comprehensive KUnit tests for
+ fs/jbd2/recovery.c
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Ext4 Developers List" <linux-ext4@vger.kernel.org>
-In-Reply-To: <20261213052604.3026989-10-tytso@mit.edu>
+In-Reply-To: <20261213052604.3026989-11-tytso@mit.edu>
 References: <20261213052604.3026989-1-tytso@mit.edu>
- <20261213052604.3026989-10-tytso@mit.edu>
+ <20261213052604.3026989-11-tytso@mit.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -59,217 +60,121 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 05:38:51 +0000
+Date: Sun, 13 Dec 2026 05:39:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] jbd2: live j_shrinker races with checkpoint tests causing
-  bh2jh() NULL deref
-- [Low] jbd2: unconditional suppressed warning count fails under
-  CONFIG_BUG=3Dn
-- [Low] jbd2: checkpoint_commit_range() races with kjournald2 phase 7
-  completion
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] jbd2: premature transaction advancement in
-  jbd2_journal_shrink_checkpoint_list() [1]
+- [Medium] jbd2: misaligned 32-bit stores in jbd2_img_write_descriptor()
+  for CSUM_V2
+- [Low] jbd2: writeback race bypasses write fault in recovery KUnit test
 --
 
-commit bb35fd2709cbf3dc715f882f5ad90f269f2379a3
+commit ac2dadf147fff7c42ed147b1e5837ac8c34f730a
 Author: Theodore Ts'o <tytso@mit.edu>
 
-jbd2: add KUnit tests for fs/jbd2/checkpoint.c
+jbd2: add comprehensive KUnit tests for fs/jbd2/recovery.c
 
-This commit adds KUnit tests in fs/jbd2/checkpoint-test.c covering
-single-thread checkpoint list management, shrinking, tail cleanup,
-synchronous checkpointing, and space waiting, and exports the required
-internal symbols from fs/jbd2/checkpoint.c for jbd2-test.
+This commit expands the jbd2_recovery_test KUnit suite in
+fs/jbd2/recovery-test.c to cover the full journal recovery engine in
+fs/jbd2/recovery.c, while keeping the existing async-commit and
+fast-commit regression tests.
 
-> diff --git a/fs/jbd2/checkpoint-test.c b/fs/jbd2/checkpoint-test.c
-> new file mode 100644
-> index 0000000000000..6424d2969aa9f
-> --- /dev/null
-> +++ b/fs/jbd2/checkpoint-test.c
-> @@ -0,0 +1,2443 @@
+> diff --git a/fs/jbd2/recovery-test.c b/fs/jbd2/recovery-test.c
+> index 7e87241235ac7..0333337b086ea 100644
+> --- a/fs/jbd2/recovery-test.c
+> +++ b/fs/jbd2/recovery-test.c
 
 [ ... ]
 
-> +static void checkpoint_commit_range(struct kunit *test,
-> +				    struct jbd2_test_fx *fx,
-> +				    u64 start_blk, unsigned int nr_blocks,
-> +				    u8 fill_base)
+> +static void test_recovery_all_tag_sizes(struct kunit *test)
 > +{
-> +	KUNIT_ASSERT_EQ(test,
-> +			checkpoint_dirty_range(fx, start_blk, nr_blocks,
-> +					       fill_base),
+
+[ ... ]
+
+> +	/* Tx 11: 4 tags in one descriptor. */
+> +	for (i =3D 0; i < 4; i++)
+> +		multi_tags[i] =3D (struct jbd2_img_tag){
+> +			.blocknr =3D 11 + i,
+> +			.data =3D d[1 + i],
+> +		};
+> +	jbd2_img_write_descriptor(fx->j_disk, 68, 11, c->incompat, p.uuid,
+> +				  multi_tags, 4, false);
+
+[Severity: Medium]
+Can calling jbd2_img_write_descriptor() with JBD2_FEATURE_INCOMPAT_CSUM_V2
+and multiple tags trigger misaligned 32-bit stores?
+
+With CSUM_V2, jbd2_test_tag_bytes() returns 10 bytes (32-bit) or 14 bytes
+(64-bit).  After tag 0 and its 16-byte UUID, p lands at offset 38 or 42
+for tag 1, which is only 2-byte aligned.  jbd2_img_write_descriptor()
+casts p directly to journal_block_tag_t * (requiring 4-byte alignment):
+
+fs/jbd2/jbd2-test-lib.c:jbd2_img_write_descriptor() {
+    ...
+		} else {
+			journal_block_tag_t *t =3D (journal_block_tag_t *)p;
+
+			t->t_blocknr =3D cpu_to_be32(lower_32_bits(tags[i].blocknr));
+			t->t_checksum =3D cpu_to_be16((u16)tcsum);
+			t->t_flags =3D cpu_to_be16((u16)tflags);
+			if (is_64bit)
+				t->t_blocknr_high =3D
+					cpu_to_be32(upper_32_bits(tags[i].blocknr));
+		}
+    ...
+}
+
+This triggers deterministic CONFIG_UBSAN_ALIGNMENT splats and unaligned
+access faults on strict-alignment architectures in
+test_recovery_all_tag_sizes() and test_recovery_csum_v2v3_valid().
+Using a local struct and memcpy(), like write_custom_descriptor(), fixes it.
+
+[ ... ]
+
+> +static void test_recovery_post_sync_blockdev_write_error(struct kunit *t=
+est)
+> +{
+> +	struct jbd2_test_fx *fx;
+> +
+> +	fx =3D jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, true, 0, 0);
+> +	write_sep_single_tx(test, fx, 0xaa);
+> +
+> +	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
+> +	KUNIT_ASSERT_GE(test,
+> +			jbd2_test_fault_add_write(fx->fs_disk, JBD2_IO_WRITE,
+> +						  true, 10, 10, 0,
+> +						  BLK_STS_IOERR),
 > +			0);
-> +	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
+> +
+> +	KUNIT_EXPECT_EQ(test, jbd2_test_load(fx), -EIO);
 > +}
 
 [Severity: Low]
-Can checkpoint_commit_range() return before kjournald2 finishes phase 7 and
-sets t_state to T_FINISHED?
+Can background writeback race with this test and bypass the injected
+JBD2_IO_WRITE fault on block 10?
 
-test thread                          kjournald2
-                                     jbd2_journal_commit_transaction()
-                                       t_state =3D T_COMMIT_CALLBACK
-                                       WRITE_ONCE(j_commit_sequence, tid)
-                                       write_unlock(&j_state_lock)
-jbd2_journal_force_commit()
-  jbd2_log_wait_commit() returns
-test inspects t_state / removes jh   <-- sees T_COMMIT_CALLBACK
-                                       j_commit_callback()
-                                       t_state =3D T_FINISHED
-                                       drop empty transaction
+During PASS_REPLAY, jbd2_do_replay() dirties block 10 via
+mark_buffer_dirty() and leaves writeout to sync_blockdev().  Because
+fault_add() sets match_any_task only for JBD2_IO_READ, an untracked bdi
+flusher kworker can flush block 10 first and skip the fault rule:
 
-jbd2_log_wait_commit() only waits for j_commit_sequence to advance, so the
-test can run while kjournald2 is still in T_COMMIT_CALLBACK.  In that windo=
-w,
-test_checkpoint_list_order_after_commit() sees T_COMMIT_CALLBACK instead of
-T_FINISHED, and __jbd2_journal_remove_checkpoint() on the last buffer retur=
-ns
-0 instead of 1.
+CPU0 (test thread)                CPU1 (bdi flusher)
+jbd2_test_load()
+  jbd2_do_replay()
+    mark_buffer_dirty(nbh)
+                                  wb_workfn()
+                                    ...
+                                      check_faults_locked()
+                                        !match_any_task && !is_tracked
+                                      writes block 10 cleanly
+  sync_blockdev() -> 0
+  jbd2_check_fs_dev_write_error()
+    returns 0  <-- expected -EIO
 
-The direct jbd2_journal_force_commit() calls in
-test_checkpoint_try_remove_checkpoint_paths() and
-test_checkpoint_unmapped_sb_aborts_on_tail_cleanup() have the same window
-before an empty transaction is dropped.  Calling jbd2_test_wait_commit_idle=
-()
-after jbd2_journal_force_commit() avoids this race.
-
-[ ... ]
-
-> +	/* 3. Clean A, then set BH_Lock -> -EBUSY with caller's lock intact. */
-> +	err =3D sync_dirty_buffer(bh_a);
-> +	if (err) {
-> +		brelse(bh_a);
-> +		brelse(bh_b);
-> +		KUNIT_FAIL_AND_ABORT(test, "sync_dirty_buffer(bh_a) failed: %d",
-> +				     err);
-> +	}
-> +	lock_buffer(bh_a);
-> +	spin_lock(&j->j_list_lock);
-> +	ret_locked =3D jbd2_journal_try_remove_checkpoint(bh2jh(bh_a));
-> +	spin_unlock(&j->j_list_lock);
-> +	locked_after_lock =3D buffer_locked(bh_a);
-> +	unlock_buffer(bh_a);
-> +
-> +	KUNIT_EXPECT_EQ(test, ret_locked, -EBUSY);
-> +	KUNIT_EXPECT_TRUE(test, locked_after_lock);
-> +	KUNIT_EXPECT_EQ(test, percpu_counter_sum(&j->j_checkpoint_jh_count),
-> +			(s64)2);
-> +
-> +	/* 4. Clean unlocked detached non-last buffer A -> 0. */
-> +	spin_lock(&j->j_list_lock);
-> +	ret_clean_nonlast =3D jbd2_journal_try_remove_checkpoint(bh2jh(bh_a));
-> +	cp_after_a =3D j->j_checkpoint_transactions;
-> +	spin_unlock(&j->j_list_lock);
-> +
-> +	KUNIT_EXPECT_EQ(test, ret_clean_nonlast, 0);
-> +	KUNIT_EXPECT_NOT_NULL(test, cp_after_a);
-> +	KUNIT_EXPECT_FALSE(test, buffer_jbd(bh_a));
-> +	KUNIT_EXPECT_EQ(test, percpu_counter_sum(&j->j_checkpoint_jh_count),
-> +			(s64)1);
-> +
-> +	/* 5. Clean unlocked detached last buffer B -> 1, txn dropped. */
-> +	spin_lock(&j->j_list_lock);
-> +	ret_clean_last =3D jbd2_journal_try_remove_checkpoint(bh2jh(bh_b));
-
-[Severity: Medium]
-Can the journal's live VM shrinker detach the journal_head on bh_a or bh_b
-before bh2jh() is passed to jbd2_journal_try_remove_checkpoint(), causing a
-NULL pointer dereference?
-
-test thread                          reclaim
-sync_dirty_buffer(bh_a)
-                                     jbd2_journal_shrink_scan()
-                                       jbd2_journal_shrink_checkpoint_list()
-                                         __jbd2_journal_remove_checkpoint()
-                                           __journal_remove_journal_head(bh=
-_a)
-                                             bh_a->b_private =3D NULL
-lock_buffer(bh_a)
-spin_lock(&j->j_list_lock)
-jbd2_journal_try_remove_checkpoint(bh2jh(bh_a))
-  jh2bh(NULL)                        <-- NULL pointer dereference
-
-checkpoint_setup() initializes the journal via journal_init_common(), which
-registers journal->j_shrinker on the global shrinker list.  Once bh_a or bh=
-_b
-is clean, unlocked, and detached from a running transaction, kswapd or dire=
-ct
-reclaim can run jbd2_journal_shrink_scan() and clear bh->b_private before t=
-he
-test acquires j_list_lock.
-
-The same asynchronous reclaim can also cause checkpoint_sync_and_remove_blo=
-ck()
-to return -EINVAL and mutate t_checkpoint_list or j_shrink_transaction duri=
-ng
-the other clean-buffer tests.
-
-[ ... ]
-
-> +/*
-> + * Characterizes JBD2_SHRINK_BUSY_SKIP: every examined buffer (including=
- busy
-> + * ones) is charged against *nr_to_scan, and on a single transaction eve=
-ry scan
-> + * restarts from t_checkpoint_list head, so a busy prefix of K buffers c=
-auses
-> + * repeated scans with budget <=3D K to free nothing while larger budget=
-s skip
-> + * past the prefix and free trailing clean buffers.
-> + */
-> +static void test_checkpoint_shrink_busy_skip_and_prefix(struct kunit *te=
-st)
-
-[Severity: High]
-This problem wasn't introduced by this patch, but
-jbd2_journal_shrink_checkpoint_list() prematurely advances
-j_shrink_transaction on early exit [1], and this test codifies the
-resulting busy-prefix restart behavior as expected.
-
-When *nr_to_scan reaches zero or need_resched() triggers mid-transaction,
-jbd2_journal_shrink_checkpoint_list() sets journal->j_shrink_transaction =3D
-next_transaction, abandoning the remaining unscanned buffers in the current
-transaction.  On wrap-around, scanning restarts at the head of
-t_checkpoint_list, so busy leading buffers repeatedly exhaust the scan budg=
-et
-and prevent trailing clean buffers from being reclaimed under memory pressu=
-re.
-
-Asserting this behavior here rather than marking it with
-jbd2_test_known_bug() means fixing the shrinker would break these test
-assertions.
-
-[ ... ]
-
-> +	kunit_warning_suppress(test) {
-> +		write_lock(&j->j_state_lock);
-> +		orig_free =3D j->j_free;
-> +		j->j_free =3D 0;
-> +		__jbd2_log_wait_for_space(j);
-> +		held_write =3D lockdep_is_held_type(&j->j_state_lock, 0);
-> +		cp_locked =3D mutex_is_locked(&j->j_checkpoint_mutex);
-> +		j->j_free =3D orig_free;
-> +		write_unlock(&j->j_state_lock);
-> +		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-> +	}
-
-[Severity: Low]
-Will KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1) fail when CONFIG_BUG is
-disabled?
-
-Neither CONFIG_KUNIT nor CONFIG_JBD2_KUNIT_TESTS depends on CONFIG_BUG.  Wi=
-th
-CONFIG_BUG=3Dn, WARN_ON(1) compiles to a plain boolean check without calling
-__report_bug() or warn_slowpath_fmt(), so the suppressed warning count stays
-0.  Guarding this expectation with if (IS_ENABLED(CONFIG_BUG)) allows the
-test to pass under CONFIG_BUG=3Dn while still checking the -ENOSPC abort.
-
-[1] https://sashiko.dev/#/bug/linux-fdf7f51b-eb1d-4f4c-9f3b-d00cfb963341
+When this happens, jbd2_test_load() returns 0 instead of -EIO and the
+test fails spuriously.  Allowing write fault rules on fx->fs_disk to
+match untracked writeback threads would prevent this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213052604.3026=
-989-1-tytso@mit.edu?part=3D9
+989-1-tytso@mit.edu?part=3D10
