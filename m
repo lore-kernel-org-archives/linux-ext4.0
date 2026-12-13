@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797140373;
-	b=qKuG1/BOjQSLfj5VRIBx9D/by2vt3aP/SIBfsiHdUB3mWmdkWXj4AYSB5stUSNdaMSaq
-	 5eXpZ5z597Jg1g/iDVrJa15y8GE6Hrhtq7JNr88D9H2VZOkSf2xG9rGFaR+/vZvAhoImv
-	 XyDLDyOgeJzgu9zR8tIS9Zwd/25gRn9hGRinGo5p1vKtTb/8/LglG3TSSNk3FVLkm9u1u
-	 e+0EtepStLQp0gfytb1I3Z1pd1/siiHdldIadv6vrWY7iFoslnDDh3u7AiU97ZKejJpGA
-	 ipxfWiBczAuaG+PBmyqQzuKUvHey856KN60J8Bcr6dED3cbyYHOrY9nDbdXN+9meEhA==
+	t=1797140520;
+	b=ggdN6dt0fB3I+LXu9B/G/hOW+ZiCTJ3nByYkzxl8KuWHJAZrkDiaOab7vSgeJKzNKUV6
+	 I+0wFQQMgrGysXD+b6Z+3lR/Zj21fKmjRbNFdMDNxA8fUA1XdY96CDW5cI6mSzcaQ4Y5h
+	 soC78h2a3wE3LV3k23ThLseqmO8Q4N7E45A7Ji1CD7SaTybU11Og8TfieRqiv4h7Tl2DF
+	 fl4h+GRgd3rW36YVwIT6B2kUj5kWX3Pn2KgkZNNZuHG6drYaoQH2u6az1iq0gB5pbt710
+	 i/G8O6bbm5JhVBq+hDBVuVQN+qfk46FtWXvVYjyfLMLDGQGaYEJzrX58AC8ujGQvX4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797140373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797140520;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5CioKTZO2pCNT6v3mo2PCA0N437CIfUWJIEPb07zpKs=;
-	b=ZV2taYr2caKpf5tNoxLZ7xnOlnxfH8uCzLHYnDm03JQomOr//NoYtQbkSKWq+ePEFx07
-	 2FTNFIzNgOVSkuLS3dsXL+2uYoIPmkBpJ2P0C6+17mcptdWwq9cM//vOIddqYdEpQOciF
-	 yAc5tkeM1wZJP0K6N5jtcrb5Pk41JHGDzTM5h4sEhF5J05HOPgLF0KMTCMhO8EQUKyQ6B
-	 5+2ZtCD+6JOxT3u9G0CUopxWbCEdV8OFaRvH4tzXjZgsR01jM7iYrYwONsFjceVZ7WFOW
-	 ut6wogSsPnxrhISDsJqDQ2AQhaxLt9UU8FwQbtSTOnuEK8/iHm4GHyLttY1p6gEZ0gQ==
+	bh=xm4KsQlZ/S9wMfnUBnB2+NXIaX/DZm/+1IkNhLiAqIw=;
+	b=APk6jL2d5UJcUJqo+foUJllJFpz43KlQy2Uyywl7KCloNSCFJ1/efs91wHYsy0xvCcpV
+	 Vy2lTmyWoGCoR9Jz4B/wAEppqmT6axY/HHfKqpUm9wbV34f0L9G7xmx/tWW9yQiNPHIMz
+	 yvIK7KVGm8RGvUzI1ef/YKM4/eywMOQQaoDi/xrR6RKGmjBL+cZ5XUK69PVSaEguL2pLd
+	 dCtjSOp+6XD8yejKJ6e2qXb6x6UOnCXCQFtZn9fDxBSa6WAsc+Ip218kfQUj8ailOoUcF
+	 2mHcTZaYKmP469jZ81hci/4B6FlX5Dbc4Kh6X/72DkRGl/XRHpBi4Mkicu4dHF4hVfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9JINWSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2z1P9D2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F9B606A31D
-	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F84606A31D
+	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9JINWSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926111F00936;
-	Sun, 13 Dec 2026 05:39:32 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2z1P9D2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CC41F00936;
+	Sun, 13 Dec 2026 05:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797140372;
-	bh=5CioKTZO2pCNT6v3mo2PCA0N437CIfUWJIEPb07zpKs=;
+	s=k20260515; t=1797140520;
+	bh=xm4KsQlZ/S9wMfnUBnB2+NXIaX/DZm/+1IkNhLiAqIw=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=E9JINWSal2TT+67f+8H1Ts/kGHqO1hvGX5sIYyN2ufN6N9DsJiUxvAJsfrAqAmxYB
-	 CCknrtuoMoFmMbsot+4G0YpI3WcomNmTPbuOISQ2CgmDKqvAoOpM9/kI7cex5hC5hw
-	 6EyOyvfecI+vDYCQxAuWm0sJ4Nb46Pd9bO7ntz5Mqax4ybPzrjZVwlYfiYfM0XBFsR
-	 wZfEy2K5zF3T5uyhq0jlJNCwp3VKyHzzET0/UlyxLLevpNk3SBQ9ZKc5ZhRl1TJTfy
-	 1a+4HOx21FtYehqFtz+qw3KXpSsOcQ9cPAniFRthaF8RwEjqjr6Iv9bw1pWpZneoHR
-	 PtxQAQlOn/5pA==
-Message-ID: <sashiko-outbox-266319@kernel.org>
+	b=S2z1P9D2s2y1YKXbNp6DyCJBYBHwoR2Eehp583FtiivO70Gu0OufnihOOipGY4BLn
+	 YOaJEgEQMms6ORjfCcqxn0ZSxyO+PZWxkW7gI1did4MFgB6EpWdD8Ih/reOmzdOkju
+	 MTbNZ2PSQO1wsKeI676sQ3chlZCToID0Hc+c/4lcfc5gcFWiaLZJTnYeagrINwbiAK
+	 ZuaFVKEjdODWKWDzbJq+UNLpCFBBGF6+ydwg1elD9tHeRSTFM/JEXnLQuNGbY0R/UN
+	 Buh3STQmZmdu2Z0YdCRD9emv6vgURJy5pSFMb/UYNNLA9+OPU1SdotWnOH8gB01SDa
+	 cjPBfQD7LREMw==
+Message-ID: <sashiko-outbox-266320@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/15] jbd2: add comprehensive KUnit tests for
- fs/jbd2/recovery.c
+Subject: Re: [PATCH 08/15] jbd2: add KUnit tests for fs/jbd2/revoke.c
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Ext4 Developers List" <linux-ext4@vger.kernel.org>
-In-Reply-To: <20261213052604.3026989-11-tytso@mit.edu>
+In-Reply-To: <20261213052604.3026989-9-tytso@mit.edu>
 References: <20261213052604.3026989-1-tytso@mit.edu>
- <20261213052604.3026989-11-tytso@mit.edu>
+ <20261213052604.3026989-9-tytso@mit.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -60,121 +59,124 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 05:39:32 +0000
+Date: Sun, 13 Dec 2026 05:41:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] jbd2: misaligned 32-bit stores in jbd2_img_write_descriptor()
-  for CSUM_V2
-- [Low] jbd2: writeback race bypasses write fault in recovery KUnit test
+- [Medium] jbd2: bh->b_count checks in revoke-test.c race with per-CPU
+  bh_lrus
+- [Low] jbd2: uninitialized err read after kunit_warning_suppress() in
+  revoke-test.c
 --
 
-commit ac2dadf147fff7c42ed147b1e5837ac8c34f730a
+commit 3763205904026a48e6fe6fcf69b57f8ef98632c8
 Author: Theodore Ts'o <tytso@mit.edu>
 
-jbd2: add comprehensive KUnit tests for fs/jbd2/recovery.c
+jbd2: add KUnit tests for fs/jbd2/revoke.c
 
-This commit expands the jbd2_recovery_test KUnit suite in
-fs/jbd2/recovery-test.c to cover the full journal recovery engine in
-fs/jbd2/recovery.c, while keeping the existing async-commit and
-fast-commit regression tests.
+This commit adds a KUnit test suite for fs/jbd2/revoke.c in
+fs/jbd2/revoke-test.c and exports the required internal revoke helpers
+for jbd2-test from fs/jbd2/journal.c.
 
-> diff --git a/fs/jbd2/recovery-test.c b/fs/jbd2/recovery-test.c
-> index 7e87241235ac7..0333337b086ea 100644
-> --- a/fs/jbd2/recovery-test.c
-> +++ b/fs/jbd2/recovery-test.c
+> diff --git a/fs/jbd2/revoke-test.c b/fs/jbd2/revoke-test.c
+> new file mode 100644
+> index 0000000000000..392b60422dc61
+> --- /dev/null
+> +++ b/fs/jbd2/revoke-test.c
+> @@ -0,0 +1,2187 @@
 
 [ ... ]
 
-> +static void test_recovery_all_tag_sizes(struct kunit *test)
+> +static void test_revoke_active_with_null_bh(struct kunit *test)
 > +{
 
 [ ... ]
 
-> +	/* Tx 11: 4 tags in one descriptor. */
-> +	for (i =3D 0; i < 4; i++)
-> +		multi_tags[i] =3D (struct jbd2_img_tag){
-> +			.blocknr =3D 11 + i,
-> +			.data =3D d[1 + i],
-> +		};
-> +	jbd2_img_write_descriptor(fx->j_disk, 68, 11, c->incompat, p.uuid,
-> +				  multi_tags, 4, false);
+> +	cnt_before =3D atomic_read(&bh->b_count);
+> +	err =3D jbd2_journal_revoke(handle, 12ULL, NULL);
+> +	KUNIT_EXPECT_EQ(test, err, 0);
+> +	KUNIT_EXPECT_TRUE(test, buffer_revoked(bh));
+> +	KUNIT_EXPECT_TRUE(test, buffer_revokevalid(bh));
+> +	/* Implicitly found bh is __brelse'd without calling forget. */
+> +	KUNIT_EXPECT_TRUE(test, buffer_jbd(bh));
+> +	KUNIT_EXPECT_TRUE(test, buffer_jbddirty(bh));
+> +	KUNIT_EXPECT_EQ(test, atomic_read(&bh->b_count), cnt_before);
 
 [Severity: Medium]
-Can calling jbd2_img_write_descriptor() with JBD2_FEATURE_INCOMPAT_CSUM_V2
-and multiple tags trigger misaligned 32-bit stores?
+Can these raw bh->b_count checks race with per-CPU bh_lrus?
 
-With CSUM_V2, jbd2_test_tag_bytes() returns 10 bytes (32-bit) or 14 bytes
-(64-bit).  After tag 0 and its 16-byte UUID, p lands at offset 38 or 42
-for tag 1, which is only 2-byte aligned.  jbd2_img_write_descriptor()
-casts p directly to journal_block_tag_t * (requiring 4-byte alignment):
+__getblk() installs bh into the current CPU's bh_lrus, taking a b_count
+reference.  When the test thread migrates to another CPU during a sleeping
+jbd2 call, __find_get_block_nonatomic() inside jbd2_journal_revoke() misses
+the new CPU's LRU and calls bh_lru_install(bh), bumping b_count by 1:
 
-fs/jbd2/jbd2-test-lib.c:jbd2_img_write_descriptor() {
-    ...
-		} else {
-			journal_block_tag_t *t =3D (journal_block_tag_t *)p;
+CPU0                              CPU1
+__getblk() -> bh_lru_install(bh)
+  (b_count +1 in CPU0 bh_lrus)
+cnt_before =3D atomic_read(&bh->b_count)
+<thread migrates to CPU1>
+                                  jbd2_journal_revoke(handle, 12ULL, NULL)
+                                    __find_get_block_nonatomic()
+                                      bh_lru_install(bh)  <-- b_count +1
+                                  atomic_read(&bh->b_count) !=3D cnt_before
 
-			t->t_blocknr =3D cpu_to_be32(lower_32_bits(tags[i].blocknr));
-			t->t_checksum =3D cpu_to_be16((u16)tcsum);
-			t->t_flags =3D cpu_to_be16((u16)tflags);
-			if (is_64bit)
-				t->t_blocknr_high =3D
-					cpu_to_be32(upper_32_bits(tags[i].blocknr));
-		}
-    ...
-}
+Concurrent block I/O on the original CPU can also evict bh from bh_lrus
+between snapshots and drop b_count by 1.  The same snapshot pattern
+appears in test_clear_buffer_revoked_flags() and
+test_revoke_active_with_explicit_bh() (under CONFIG_JBD2_DEBUG=3Dy).
 
-This triggers deterministic CONFIG_UBSAN_ALIGNMENT splats and unaligned
-access faults on strict-alignment architectures in
-test_recovery_all_tag_sizes() and test_recovery_csum_v2v3_valid().
-Using a local struct and memcpy(), like write_custom_descriptor(), fixes it.
+It also affects the five tests that guard a compensating brelse() with
+exact b_count equality (test_revoke_exhausted_credits_*(),
+test_revoke_already_revoked_*(), and
+test_revoke_aborted_handle_fails_erofs_and_drops_bh_ref()).
+
+In those five tests, an LRU install or eviction breaks the equality check,
+either skipping brelse() so teardown fails fx_verify_no_leaks() or causing
+a double brelse() once the underlying jbd2_journal_revoke() leak is fixed.
+Calling invalidate_bh_lrus() before each snapshot avoids per-CPU LRU noise.
 
 [ ... ]
 
-> +static void test_recovery_post_sync_blockdev_write_error(struct kunit *t=
-est)
+> +static void test_revoke_exhausted_credits_fails_eio(struct kunit *test)
 > +{
 > +	struct jbd2_test_fx *fx;
-> +
-> +	fx =3D jbd2_test_fx_create(test, JBD2_TEST_DEFAULT_BLKSIZE, true, 0, 0);
-> +	write_sep_single_tx(test, fx, 0xaa);
-> +
-> +	KUNIT_ASSERT_EQ(test, jbd2_test_open(fx), 0);
-> +	KUNIT_ASSERT_GE(test,
-> +			jbd2_test_fault_add_write(fx->fs_disk, JBD2_IO_WRITE,
-> +						  true, 10, 10, 0,
-> +						  BLK_STS_IOERR),
-> +			0);
-> +
-> +	KUNIT_EXPECT_EQ(test, jbd2_test_load(fx), -EIO);
-> +}
+> +	struct buffer_head *bh_null, *bh_explicit;
+> +	handle_t *handle;
+> +	tid_t tid;
+> +	int cnt_null, cnt_explicit, err;
+
+[ ... ]
+
+> +	/* Exhausted credits with bh_in =3D=3D NULL (cached buffer found). */
+> +	cnt_null =3D atomic_read(&bh_null->b_count);
+> +	kunit_warning_suppress(test) {
+> +		err =3D jbd2_journal_revoke(handle, 15ULL, NULL);
+> +	}
+> +	KUNIT_EXPECT_EQ(test, err, -EIO);
+
+[ ... ]
+
+> +	/* Exhausted credits with explicit bh_in. */
+> +	get_bh(bh_explicit);
+> +	cnt_explicit =3D atomic_read(&bh_explicit->b_count);
+> +	kunit_warning_suppress(test) {
+> +		err =3D jbd2_journal_revoke(handle, 16ULL, bh_explicit);
+> +	}
+> +	KUNIT_EXPECT_EQ(test, err, -EIO);
 
 [Severity: Low]
-Can background writeback race with this test and bypass the injected
-JBD2_IO_WRITE fault on block 10?
+Is err read uninitialized here if kunit_start_suppress_warning() fails?
 
-During PASS_REPLAY, jbd2_do_replay() dirties block 10 via
-mark_buffer_dirty() and leaves writeout to sync_blockdev().  Because
-fault_add() sets match_any_task only for JBD2_IO_READ, an untracked bdi
-flusher kworker can flush block 10 first and skip the fault rule:
+kunit_warning_suppress() expands to a for loop whose body is skipped when
+kunit_start_suppress_warning() returns NULL after a non-aborting
+KUNIT_FAIL().  KUNIT_EXPECT_EQ(test, err, -EIO) then reads uninitialized
+err (and may warn with -Wmaybe-uninitialized).
 
-CPU0 (test thread)                CPU1 (bdi flusher)
-jbd2_test_load()
-  jbd2_do_replay()
-    mark_buffer_dirty(nbh)
-                                  wb_workfn()
-                                    ...
-                                      check_faults_locked()
-                                        !match_any_task && !is_tracked
-                                      writes block 10 cleanly
-  sync_blockdev() -> 0
-  jbd2_check_fs_dev_write_error()
-    returns 0  <-- expected -EIO
-
-When this happens, jbd2_test_load() returns 0 instead of -EIO and the
-test fails spuriously.  Allowing write fault rules on fx->fs_disk to
-match untracked writeback threads would prevent this race.
+In the second block above, a skipped call also leaves err holding stale
+-EIO from the first call.  test_revoke_exhausted_credits_drops_bh_ref()
+and test_revoke_already_revoked_drops_bh_ref() have the same pattern;
+setting err =3D 0 before each kunit_warning_suppress() block avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213052604.3026=
-989-1-tytso@mit.edu?part=3D10
+989-1-tytso@mit.edu?part=3D8
