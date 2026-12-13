@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797140827;
-	b=4mRM5ZxLCDqvx6b6eIF3jtKKNJf/FdMCicWd51ouuYq2nkpvcjaroSMwr4Xfy/nMrjZl
-	 TXTdB9yku6tP+jLWSkVPnXv1GgI6H6Abg18uEeI2VtZxjRLo1DT/wn0bnolRaFzhdett+
-	 wE/6nq1JRYpExPQZUC0JUzKj+52aHyYbCsONAa3SImm+0wJ+QfyGSB6Y3X7u+wPFIaa+K
-	 jv9c49B7+9Kl3/YQducO75CmL+pknDoDZld8UIxLr9qleAP4nCQbTFI4U5LzdyxZn0liH
-	 EZGVxU4bow0pD8IgJTcAG4lII196Z4JkCXObkZ7qguWngZ81sBqAGD9l2y1d0pBiUjQ==
+	t=1797140843;
+	b=3fIkN+98tgefrjTj5GDvixDYamA1b6EeKcKI6KuiXN0GN2CVHTgJYkNq+U7uLd8xkOvf
+	 7uX++RgFMoz7A1TA1SWg6AaPgXXKP9h/HnQmGy0xTBDdunPFuusgIykuPyRZhgGb1RmVx
+	 fhLPexOLOexKwQnAQWjsSL8WwUbnSwS+WocbLpE7OQ60mTWzWStMGMQQcdTVWEEpw5q8P
+	 nNFFZpCYd+K3OXDqLZXmTFOCFequipswqheeq5r2snEtYzU4xSOf13F3OVemnaJb+/FgE
+	 DrhL8i8AHaCet55qpHFpTloLCSdskjdxzYWbpfOXtMW49ohgMhmJvofn0vt+N91RXjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797140827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797140843;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LA6wdemd0s+TdnZ6YLn+bffBUXG4jbZtBpe/40/fZ/E=;
-	b=F2qZcZx21eKE4lHyDSDiNsyUGl9FXv0X24Yyt7DaYxli1PFoELnHHwVeT/fcuXCZzxau
-	 THUomNmnaBDnqkZDt23IV5+g7kbjblq1xRAVuoTs9HfZpVMN7L+q23C4dAFACRR6T1UUe
-	 O8H8On2dw0J+2PlX0QoPdV/q2l/7MzCgfQMUPITNjZG/aGe9vm9ri8y/Np0cdy7zlXQ64
-	 JsKRG9MNIHDB9WSSRvKtf7Yx/0RBzF1U8VzpZbxzPx53XN+sIe2GixFaxFekvUFduiY6e
-	 ols9incq95PfdlcwaCfsvR4Y5jF7ph/WWXt9a/gqwyHge3lUZuk6+cEOFZKsUtDgEIQ==
+	bh=S0jbMTaZvYmfnrCipl6/UEJTnOScaHajlBgLFygIX9g=;
+	b=qdpxNIgGsabiVqdDgsQK9ex72Sc/KE8NHFX6Ryc2pJzK3wQMVtKWXhATihuHvPyHSzVD
+	 VdrXqCRNkCRvPaj7uu1cnnN11LcIv648Q4iZPITQZTjnWFaur66XjYTyszla1rjvmjX1E
+	 g3SXdkgjib0G8BilofvHKfEp8Kx7nN3HihdbdbkJkNXZGI0s/QYHhDhToXuR57myOJSZD
+	 wLsQ1rmIweu4RJ8PxXel2APrHBbAg+X3LGMEauEjlsa5HuvQy8/RUGMYo3w5RIPKUkhlK
+	 mmeLFYZClx26ZwHMkUqVf9owOK7BSrpIygC4kO7lYiLim500W1hE7NwNbsAKlVY6rHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZfJQcLS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZzBXFcJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC35606A31D
-	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E572A606A31D
+	for <linux-ext4@vger.kernel.org>; Sun, 13 Dec 2026 05:47:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZfJQcLS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6D51F01562;
-	Sun, 13 Dec 2026 05:47:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZzBXFcJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADEBB1F01562;
+	Sun, 13 Dec 2026 05:47:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797140827;
-	bh=LA6wdemd0s+TdnZ6YLn+bffBUXG4jbZtBpe/40/fZ/E=;
+	s=k20260515; t=1797140842;
+	bh=S0jbMTaZvYmfnrCipl6/UEJTnOScaHajlBgLFygIX9g=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gZfJQcLSum5ZVjOgRPgcv5LgaAC7+ggOggjalCl1AZCvmdUohCwvd2/jPbcPNuQkX
-	 8fC1BGGEsuXTxY2xWD8y4HTwo05rU6dtC8kfhm4J7sgG0kosDRK/hU9uIfjE/9H7hh
-	 lm4m/hjZnhSDgPtYk1xBWy8QS4zWvvXnP83bLpnPWBhRKh+5gZe8emJQk04fJnRZjq
-	 Y8Uhq3s6lMGBzHpblba6+3QaCnKA94dWjW/aJLN//qTfXZLkMCv9myEaIO+KhTZUxC
-	 Uf1U+vKQbUceYhtAYXLMOVzVj5B75hT84d+FtumnihJGjiJ8+cGiL9O741AoGSFE1n
-	 +j1N4Rn8gc7Og==
-Message-ID: <sashiko-outbox-266326@kernel.org>
+	b=oZzBXFcJcoPeIl1DXTgffFIHlGmrX3Y6wgmluR1zu+W7XMDG2EF9Tv/marudjn+lP
+	 0FIKGanT6G5B25Wva8w88JMSq5NVFpgo/lW+hOKmw1/YZnWCi0PEbdnWBRhiUehijd
+	 rmP8fu1yh0lnr7+oDe1bAl+sxVMHbKnM31Dd184CUjppF2ZzArhD77WyGbR/ixz/76
+	 jHSR6DT6dLBRT6SOLb1MNKd6le1rv0eBXGo1c7qk0WeEnvbNNORgfXkPtRQgp5Z51W
+	 OfQldwJcwbjDe8T7i8vzZBXbx0hU2qA2ENMdqopt5py6d8r05QG7LgZg+nkvVzdGR2
+	 3raeZl8Oeriog==
+Message-ID: <sashiko-outbox-266327@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/15] jbd2: add remaining single-thread KUnit tests for
- fs/jbd2/journal.c
+Subject: Re: [PATCH 12/15] jbd2: add KUnit tests for fs/jbd2/commit.c
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Ext4 Developers List" <linux-ext4@vger.kernel.org>
-In-Reply-To: <20261213052604.3026989-14-tytso@mit.edu>
+In-Reply-To: <20261213052604.3026989-13-tytso@mit.edu>
 References: <20261213052604.3026989-1-tytso@mit.edu>
- <20261213052604.3026989-14-tytso@mit.edu>
+ <20261213052604.3026989-13-tytso@mit.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -60,179 +59,182 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 05:47:06 +0000
+Date: Sun, 13 Dec 2026 05:47:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] jbd2: race in test_get_log_tail_priority_and_wrap() after force
-  commit
-- [Low] jbd2: unlocked j_flags writes in test_write_superblock_paths()
-- [Low] jbd2: unlocked j_flags read after force_commit in journal-test
-- [Low] jbd2: unlocked percpu_counter_set() in
-  test_shrinker_count_and_scan_objects()
+- [Medium] jbd2: commit-test b_frozen_data rotation test contradicts
+  known-bug test
+- [Medium] jbd2: race overwriting j_private and callbacks before warm-up
+  commit idle
+- [Low] jbd2: unlocked read of b_cp_transaction in commit-test
+- [Low] jbd2: unlocked read of j_flags racing with kjournald2 in
+  commit-test
+- [Low] jbd2: TOCTOU race between buffer_jbd() and
+  jbd2_journal_set_triggers()
 --
 
-commit 74696d205cee256d8e51b1d6ad2cc5292ad58d9a
+commit 58429f07c730aa9656da4f91fbddfa2d784acd08
 Author: Theodore Ts'o <tytso@mit.edu>
 
-jbd2: add remaining single-thread KUnit tests for fs/jbd2/journal.c
+jbd2: add KUnit tests for fs/jbd2/commit.c
 
-This commit adds KUnit tests to fs/jbd2/journal-test.c covering the
-remaining single-thread paths in fs/jbd2/journal.c and exports the
-required internal symbols for jbd2-test.
+This commit adds the jbd2_commit_test KUnit suite in fs/jbd2/commit-test.c
+and wires it into fs/jbd2/Makefile to test commit formatting, barrier
+ordering, phase transitions, error handling, and commit-then-recover
+integration.
 
-> diff --git a/fs/jbd2/journal-test.c b/fs/jbd2/journal-test.c
-> index e6f17608b1c22..2eee2e5149175 100644
-> --- a/fs/jbd2/journal-test.c
-> +++ b/fs/jbd2/journal-test.c
-
-[ ... ]
-
-> @@ -1973,6 +1978,2897 @@ static void test_feature_clear_and_reenable_fc(s=
-truct kunit *test)
+> diff --git a/fs/jbd2/commit-test.c b/fs/jbd2/commit-test.c
+> new file mode 100644
+> index 0000000000000..f057dc5292232
+> --- /dev/null
+> +++ b/fs/jbd2/commit-test.c
 
 [ ... ]
 
-> +static void test_get_log_tail_priority_and_wrap(struct kunit *test)
-> +{
-
-[ ... ]
-
-> +	handle =3D jbd2_journal_start(fx->journal, 1);
-> +	KUNIT_ASSERT_FALSE(test, IS_ERR(handle));
-> +	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(handle), 0);
-> +	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, jbd2_journal_get_log_tail(fx->journal, &tid, &blk=
-),
-> +			1);
-> +	KUNIT_EXPECT_EQ(test, tid, 0U);
-> +	KUNIT_EXPECT_EQ(test, blk, 66UL);
-> +
-> +	handle =3D jbd2_journal_start(fx->journal, 1);
-> +	KUNIT_ASSERT_FALSE(test, IS_ERR(handle));
-> +	KUNIT_EXPECT_EQ(test, jbd2_journal_stop(handle), 0);
-> +	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, jbd2_journal_get_log_tail(fx->journal, &tid, &blk=
-),
-> +			1);
-> +	KUNIT_EXPECT_EQ(test, tid, 1U);
-> +	KUNIT_EXPECT_EQ(test, blk, 67UL);
-> +}
+> +	if (bh_trig) {
+> +		if (buffer_jbd(bh_trig))
+> +			jbd2_journal_set_triggers(bh_trig, NULL);
+> +		brelse(bh_trig);
+> +	}
 
 [Severity: Low]
-Can jbd2_journal_get_log_tail() race with kjournald2 teardown here and
-observe the just-committed empty transaction still linked on
-j_checkpoint_transactions?
+Can this hit WARN_ON_ONCE(!jh) in jbd2_journal_set_triggers()?
 
-jbd2_journal_commit_transaction() links commit_transaction onto
-j_checkpoint_transactions even when t_checkpoint_list is NULL, publishes
-j_commit_sequence, and drops j_state_lock before later dropping the empty
-transaction:
+After commit, bh_trig is pinned only by the checkpoint list.  Because
+fx->fs_disk is a live gendisk, background writeback followed by
+jbd2_journal_shrink_scan() can remove the checkpoint and detach the
+journal_head between buffer_jbd(bh_trig) and jbd2_journal_set_triggers().
 
-test thread                       kjournald2
-                                  jbd2_journal_commit_transaction()
-                                    link txn onto j_checkpoint_transactions
-                                    WRITE_ONCE(j_commit_sequence, t_tid)
-                                    write_unlock(&j_state_lock)
-jbd2_journal_force_commit()
-  jbd2_log_wait_commit() returns
-jbd2_journal_get_log_tail()
-  sees txn on checkpoint list  <-- stale tid/blk returned
-                                    write_lock(&j_state_lock)
-                                    __jbd2_journal_drop_transaction()
-
-If the test thread runs in that window, jbd2_journal_get_log_tail()
-returns the stale TID and block instead of the expected idle tail,
-causing intermittent KUnit failures.  Waiting with wait_for_stats_tid()
-or jbd2_test_wait_commit_idle() after both jbd2_journal_force_commit()
-calls closes the race.
+Grabbing jh with jbd2_journal_grab_journal_head() and clearing
+jh->b_triggers when non-NULL avoids the TOCTOU window.  The same pattern
+appears for bh_esc in test_commit_frozen_and_committed_data_rotation().
 
 [ ... ]
 
-> +static void test_mark_journal_empty_fields_and_fc_preservation(struct ku=
-nit *test)
-> +{
-
-[ ... ]
-
-> +	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 10, 0x51), 0);
+> +	jbd2_test_io_log_reset(fx->j_disk);
+> +	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 10, 0x44), 0);
 > +	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
+> +
+> +	/* JBD2_FLUSHED cleared, superblock updated first before log writes. */
 > +	KUNIT_EXPECT_EQ(test, fx->journal->j_flags & JBD2_FLUSHED, 0UL);
 
 [Severity: Low]
-Does this unlocked read of fx->journal->j_flags race with kjournald2
-finishing commit teardown?
+Does this read of fx->journal->j_flags race with kjournald2 clearing
+JBD2_FULL_COMMIT_ONGOING?
 
-Because jbd2_journal_force_commit() can return as soon as
-j_commit_sequence is published, kjournald2 can concurrently clear
-JBD2_FULL_COMMIT_ONGOING and JBD2_FAST_COMMIT_ONGOING in j_flags under
-j_state_lock, producing a KCSAN data race.  Waiting via
-wait_for_stats_tid() / jbd2_test_wait_commit_idle() or reading j_flags
-under j_state_lock avoids it.
-
-[ ... ]
-
-> +static void test_write_superblock_paths(struct kunit *test)
-> +{
+jbd2_journal_force_commit() returns as soon as j_commit_sequence advances,
+before kjournald2 finishes jbd2_journal_commit_transaction() and updates
+journal->j_flags under write_lock(&journal->j_state_lock).  Under KCSAN
+this plain unlocked load races with those stores; reading j_flags under
+j_state_lock or after jbd2_test_wait_commit_idle() avoids the data race.
 
 [ ... ]
 
-> +	/* Without JBD2_BARRIER, REQ_FUA | REQ_PREFLUSH are stripped. */
-> +	fx->journal->j_flags &=3D ~JBD2_BARRIER;
-
-[ ... ]
-
-> +	/* With JBD2_BARRIER, REQ_PREFLUSH | REQ_FUA are preserved. */
-> +	fx->journal->j_flags |=3D JBD2_BARRIER;
+> +			spin_lock(&jh->b_state_lock);
+> +			tx =3D jh->b_transaction;
+> +			committed =3D jh->b_committed_data;
+> +			jlist =3D jh->b_jlist;
+> +			cp_tx =3D jh->b_cp_transaction;
+> +			spin_unlock(&jh->b_state_lock);
 
 [Severity: Low]
-Should these updates to fx->journal->j_flags hold j_state_lock?
+Should fx->journal->j_list_lock be held when reading jh->b_cp_transaction?
 
-jbd2_test_load() has already started kjournald2(), which reads
-journal->j_flags under write_lock(&journal->j_state_lock) in its main
-loop, so these unlocked read-modify-writes cause a KCSAN data race.
-Wrapping them in write_lock(&fx->journal->j_state_lock), as
-test_trans_will_send_data_barrier_non_committing() does, fixes it.
-
-[ ... ]
-
-> +static void test_shrinker_count_and_scan_objects(struct kunit *test)
-> +{
+b_cp_transaction is protected by journal->j_list_lock, and the checkpoint
+shrinker (__jbd2_journal_remove_checkpoint()) clears it holding only
+j_list_lock, not jh->b_state_lock.  Nesting spin_lock(&fx->journal->j_list_=
+lock)
+inside b_state_lock, as in test_commit_checkpoint_dirty_and_clean_release(),
+avoids a KCSAN data race.
 
 [ ... ]
 
-> +	/* Fold all CPUs' deltas into fbc->count so count_objects is exact on S=
-MP. */
-> +	percpu_counter_set(&fx->journal->j_checkpoint_jh_count,
-> +			   percpu_counter_sum(&fx->journal->j_checkpoint_jh_count));
-> +	KUNIT_EXPECT_EQ(test, sh->count_objects(sh, &sc), 3UL);
+> +	/* Attach frozen copy + frozen triggers to bh_rot to test rotation. */
+> +	frozen =3D kmalloc(1024, GFP_KERNEL);
+> +	KUNIT_EXPECT_NOT_NULL(test, frozen);
+> +	if (!err && !stop_err && frozen) {
+> +		memset(frozen, 0x44, 1024);
+> +		jh =3D jbd2_journal_grab_journal_head(bh_rot);
+> +		KUNIT_EXPECT_NOT_NULL(test, jh);
+> +		if (jh) {
+> +			spin_lock(&jh->b_state_lock);
+> +			jh->b_frozen_data =3D frozen;
+> +			jh->b_frozen_triggers =3D trig;
+> +			spin_unlock(&jh->b_state_lock);
+> +			jbd2_journal_put_journal_head(jh);
+> +			frozen =3D NULL;
+> +		}
+> +	}
 
 [ ... ]
 
-> +	percpu_counter_set(&fx->journal->j_checkpoint_jh_count,
-> +			   percpu_counter_sum(&fx->journal->j_checkpoint_jh_count));
-> +	KUNIT_EXPECT_EQ(test, sh->count_objects(sh, &sc), 0UL);
+> +			KUNIT_EXPECT_NULL(test, f_data);
+> +			KUNIT_EXPECT_NULL(test, f_trig);
+> +			KUNIT_EXPECT_NOT_NULL(test, c_data);
+> +		}
+> +		KUNIT_EXPECT_EQ(test, committed_byte, (u8)0x44);
 
-[Severity: Low]
-Can these unlocked percpu_counter_set() calls race with concurrent VM
-reclaim updating j_checkpoint_jh_count?
+[Severity: Medium]
+Does test_commit_frozen_and_committed_data_rotation() contradict
+test_commit_undo_escaped_magic_no_stale_committed_data()?
 
-jbd2_journal_init_dev() registers j_shrinker globally, so memory reclaim
-can run jbd2_journal_shrink_scan() -> __jbd2_journal_remove_checkpoint()
--> percpu_counter_dec() under j_list_lock.  Because percpu_counter_set()
-zeroes remote per-CPU slots without excluding lockless
-percpu_counter_add_batch() updates, calling it without j_list_lock causes
-a KCSAN data race and can lose a decrement between percpu_counter_sum()
-and percpu_counter_set().
+Here bh_rot gets b_frozen_data attached manually while b_next_transaction
+is NULL, and after commit the test asserts that b_committed_data is
+non-NULL and rotated to 0x44.  Immediately below, the known-bug test
+asserts the opposite contract: when b_next_transaction is NULL,
+b_committed_data must be NULL after commit.
 
-Under memory pressure, the exact-count scan_objects() assertions after
-sync_blockdev() / sync_fs_block() and cond_resched() here, in
-test_get_log_tail_priority_and_wrap(), and in
-setup_clean_tail_nonzero_s_start() can also flake if global reclaim scans
-j_shrinker first.
+In production, do_get_write_access() only allocates copy-out b_frozen_data
+when setting b_next_transaction, so fixing commit.c to rotate b_frozen_data
+only when b_next_transaction is non-NULL will break this test.  Attaching a
+real concurrent next transaction via the fixture pause gate would test
+rotation in a valid state.
+
+[ ... ]
+
+> +	/* Warm-up commit (TID 2) clears JBD2_FLUSHED and advances head to 68. =
+*/
+> +	KUNIT_ASSERT_EQ(test, jbd2_test_journal_block(fx, 1, 0x01), 0);
+> +	KUNIT_ASSERT_EQ(test, jbd2_journal_force_commit(fx->journal), 0);
+> +	KUNIT_ASSERT_EQ(test, fx->journal->j_head, 68UL);
+
+[ ... ]
+
+> +	orig_priv =3D fx->journal->j_private;
+> +	orig_commit_cb =3D fx->journal->j_commit_callback;
+> +	fx->journal->j_private =3D cb_rec;
+> +	fx->journal->j_commit_callback =3D record_commit_cb;
+> +	fx->journal->j_fc_cleanup_callback =3D record_fc_cleanup_cb;
+
+[Severity: Medium]
+Can overwriting j_private and the commit callbacks here race with
+kjournald2 still finishing the warm-up commit?
+
+jbd2_journal_force_commit() returns as soon as j_commit_sequence advances
+in jbd2_journal_commit_transaction(), before j_commit_callback and
+j_fc_cleanup_callback run:
+
+test thread                        kjournald2 (warm-up TID 2)
+jbd2_journal_force_commit()
+                                     j_commit_sequence =3D 2
+  (returns)                          write_unlock(&j_state_lock)
+...
+j_private =3D cb_rec
+                                     jbd2_test_default_commit_cb()
+                                       fx =3D journal->j_private
+                                       cb_gate_maybe_pause(&fx->...)
+                                         <-- out-of-bounds lock access
+
+Because jbd2_test_default_commit_cb() casts j_private to struct
+jbd2_test_fx *, replacing j_private with cb_rec before the warm-up
+callback runs causes out-of-bounds memory corruption.  If kjournald2
+instead sees the new callbacks, cb_rec counts TID 2 as well and fails the
+callback count assertions.
+
+Waiting for jbd2_test_wait_commit_idle() right after the warm-up commit
+closes this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213052604.3026=
-989-1-tytso@mit.edu?part=3D13
+989-1-tytso@mit.edu?part=3D12
