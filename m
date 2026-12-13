@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170307;
-	b=X6XWO+h3NMkgRqxlRnHlj8ezYiVSueuIBkimIC1udYmOZB4WrfeAIm2QrDcVg6pyZCSl
-	 In2Im5fLNFjUukeHkbtogdSUX3ufKCXP9aiyOvIJJ6gHU9h9G/RbyOFz18+KzIYv03ezw
-	 qSpAjCcEuyu2JYJ2FxF2CMErsg+ifNsWBGbYcHNIncZq0OuPUkPmTXnDiuAmTrQMWLi+N
-	 R90Zo7V/c8GUcT5XdTH0DgjousvqWBxOYjsI4w77GK0ZeD6Kt7DAfV3QAqARCu0gI3hZb
-	 YG9n9Dv2eA/m1eZFY4XNf/j6VH5OUx/SVWdpZGuKb1Q4uO0I+B6u7HnmnzCSwmewqzw==
+	t=1797170305;
+	b=4sd5ONqZtx/2eXpTXyRBSh2tgrCWdZOgmctFTe+AW5OkejLIdVUD/kTGTsHtKXGP8N7x
+	 NQ5fDl+CeXw8VQhc3XPrigAtmGJyBWrCA7v3CsbLVHXithn692dFLLLgaIKQpTHSMSwLy
+	 l0854ghXIq3Wck3KYoPw5hAhqbVVYzsWnNR0TDuotyEfZ44Zo4fKlDTo7YX6S9vqAUJ7i
+	 QbLEfiS3koc6kcylfDM9iC9sGtc38Zg/vcYvMj6+vtcrL4i6Q8PkY0gffNPoObq67CLCZ
+	 So4vlYVzaZL2tc/eQzjuX2s6RLzledpvP846GxDdhIqcLR9VFqwvTtkBMLBkcb2I0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170305;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AkXWjHzQha0ulcRz+T3pBF+aqig4vDJM9o6CyyUXIUo=;
-	b=KqRwvJdDRi8N3jkauphW1jWmwqr3O4cyxmlgNAve06WbqT+lTJDd0W0SjXw44wpV6I+o
-	 H6FMPxR6VJRsPSpqaZjPvtSMxTVbYx2lDGDDnTe3fnXtuqmhOmudT/Co0cS4V+PAIGLP7
-	 lgq0sVxJaYI3zsNg6YVLj01RcRblPWES2HUcdnDemPYAB10zSpRCGB0cowTuJ0IjLBdv+
-	 zw/KiZNCYI7hcbwIsIiXd3YGZApL1nF/fbdU02W0ha70exlCo1z0ezs/tIDPxChb++GAf
-	 rsbg3WJypS1+q8Br8ezLVI7/aoEsCXJhEls+PJ0oS5Ak397LSi5DhdaL5rj3NXgRaBg==
+	bh=R+Mhss49pz+/RkvXf+8V4s8eKglUhhzkOMzEUdburrY=;
+	b=UlNij9kWzPp4zP4pktuLX+SRn833LQZ0HpIK5gMZyHR8Wf4Mv4+JmSAPhWkNhVxklo2j
+	 I3+x7ot/OCvIPLXtLjnTWRnPInqRFYnX1DAW/TIr48cfmuUnu1Tfu0x0e4qJARidVnL21
+	 Yzw7Mj5+mgSwJsrf24PcgU2xg24G4yqrwoWv7HdhE7gFtYB87+dultnPYDwdTp4SkcEeZ
+	 U+eNwwZpPgRd/vefwEgKcRhnfdDhhaf8P/qku2BO915dwoGRgt4ms6EUQQDezRRpsdJxN
+	 fn13THNv8N1bNM1XAIUuSX3BrhlreccRTFaChUyaRKakhpQremF210b3GNjVuKmxfpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJcDzXoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NW0/Wvds";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A340F606A33A;
-	Sun, 13 Dec 2026 13:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6BE606A31D;
+	Sun, 13 Dec 2026 13:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJcDzXoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4067D1F01562;
-	Sun, 13 Dec 2026 13:58:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NW0/Wvds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C341F00936;
+	Sun, 13 Dec 2026 13:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797170307;
-	bh=AkXWjHzQha0ulcRz+T3pBF+aqig4vDJM9o6CyyUXIUo=;
+	s=k20260515; t=1797170305;
+	bh=R+Mhss49pz+/RkvXf+8V4s8eKglUhhzkOMzEUdburrY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KJcDzXoaH93cenuouwtilsG8YaWDyn1gGbdL8MxJRzzbbkAdKu54O53mcL+Dx+bQ2
-	 hUQMj4FN8uBlsAMuCz0ISnI7YsjxqW4a0bvDrv2clXLbhg562o0rRZIIel1DTThdAC
-	 SxPXH/pBIHOrnQERbT+QL+KbfUfQWL7UnPsJVGvsGm5i7Nc4zd2p4Wk/JXEgCQcOq6
-	 Q2YPf3mMFkq5j9+v5z9dl2kAIOXyrggkYlwE2UAV2JKM/uVNTaw4epkNfFTlVqRpcU
-	 7T8+OyOlOn5WPnM2wa+imwxJwNbEtdB522vyFYQJipPH0HF3f3WZLVwf77J6YgVNnq
-	 NIZwg0wtLK+ig==
-Message-ID: <sashiko-outbox-266838@kernel.org>
+	b=NW0/WvdshxhQCxC4a06Zd2N/Mnf4VR6X3y3fKX9KgFZaJfxbr6y+McKpnnm2BE7ao
+	 7XFRopwZUHzwVut8hT8oU/FpITiDev4bvMiuzjHJTGLg/s3V99qPTAsQIm3FUYuSKg
+	 50isyjDBjsCdtiAtvOcORFdpBFjISFHeEb+qDF/8cU9AmtDNrL2TaET3KngJaduQ+p
+	 6s8Mw9DFgP3bW+LaRwACThB4Q6/0AOq6fQv7GYJuUO3O6ya633nvFZ1xfVY5syYsBa
+	 oKMzfaqrKQ/eVAsafi8BARQ8VsyWm62O+GXHmwKy9nlA4W11nHemBJbX26niSORO5u
+	 eciQPMPVWLvAg==
+Message-ID: <sashiko-outbox-266836@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 0/3] iomap: don't stop zeroing for a fatal signal
+Subject: Re: [PATCH RFC v4 2/3] ntfs3, ntfs: extend the initialized size
+ with iomap_zero_range_killable()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Lusk" <clusk@northecho.dev>
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, ntfs@lists.linux.dev, exfat@lists.linux.dev, tytso@mit.edu
-In-Reply-To: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+To: "Christopher Lusk" <clusk@northecho.dev>, "Christian Brauner" <brauner@kernel.org>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul
+ Lee" <hyc.lee@gmail.com>, "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>
+Cc: "Christoph Hellwig" <hch@infradead.org>, "Michal Hocko" <mhocko@suse.com>, "Andreas
+ Dilger" <adilger.kernel@dilger.ca>, "Baokun Li" <libaokun@linux.alibaba.com>, "Jan
+ Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
+ =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
+ Maiolino" <cem@kernel.org>, "Andreas Gruenbacher" <agruenba@redhat.com>, "Sungjong
+ Seo" <sj1557.seo@samsung.com>, "Yuezhang Mo" <yuezhang.mo@sony.com>, "Zhan
+ Xusheng" <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
+In-Reply-To: <20261212-b4-ext4-eintr-v4-2-08bf52277046@northecho.dev>
 References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-2-08bf52277046@northecho.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -59,18 +69,74 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:58:26 +0000
+Date: Sun, 13 Dec 2026 13:58:23 +0000
 
-Sashiko has finished reviewing this 3-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ntfs3: ntfs_fallocate() punch-hole head zeroing not converted
+  to killable
+--
 
-- Patch 1: no issues found.
-- Patch 2 ("ntfs3, ntfs: extend the initialized size with iomap_..."): 1
-  potential issue (1 Medium)
-- Patch 3 ("iomap: don't stop zeroing for a fatal signal"): 3 potential
-  issues (1 High, 1 Medium, 1 Low)
+commit 3255ccb34f33f73537fb2394b60bb4e19a51203a
+Author: Christopher Lusk <clusk@northecho.dev>
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+ntfs3, ntfs: extend the initialized size with iomap_zero_range_killable()
+
+This commit converts ntfs_extend_initialized_size() in ntfs3 and
+__ntfs_extend_initialized_size() in ntfs from iomap_zero_range() to
+iomap_zero_range_killable() so zeroing past the initialized size remains
+interruptible by fatal signals.
+
+> diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+> index 6c84a3e1c7fea..9866c2e1b055b 100644
+> --- a/fs/ntfs3/file.c
+> +++ b/fs/ntfs3/file.c
+> @@ -318,8 +318,9 @@ static int ntfs_extend_initialized_size(struct file *=
+file,
+>  		return 0;
+>  	}
+> =20
+> -	err =3D iomap_zero_range(inode, valid, new_valid - valid, NULL,
+> -			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
+> +	err =3D iomap_zero_range_killable(inode, valid, new_valid - valid, NULL,
+> +					ntfs_iomap_next, &ntfs_iomap_folio_ops,
+> +					NULL);
+>  	if (err) {
+>  		ni->i_valid =3D valid;
+>  		ntfs_inode_warn(inode,
+
+[Severity: Medium]
+Should the head-zeroing call in ntfs_fallocate() also be converted to
+iomap_zero_range_killable()?
+
+fs/ntfs3/file.c:ntfs_fallocate() {
+    ...
+		tmp =3D min(vbo_a, end);
+		from =3D min_t(loff_t, ni->i_valid, vbo);
+		/* Zero head of punch. */
+		if (tmp > from) {
+			err =3D iomap_zero_range(inode, from, tmp - from, NULL,
+					       ntfs_iomap_next,
+					       &ntfs_iomap_folio_ops, NULL);
+			if (err)
+				goto out;
+		}
+    ...
+}
+
+On a sparse file, fallocate(fd, 0, 0, N) allocates clusters while leaving
+ni->i_valid at 0.  A subsequent unaligned FALLOC_FL_PUNCH_HOLE near the end
+of the file zeroes from ni->i_valid up to min(vbo_a, end), advancing
+ni->i_valid across the entire range via ntfs_iomap_end().
+
+After commit "iomap: don't stop zeroing for a fatal signal", this path will
+no longer stop for a fatal signal while zeroing an arbitrarily large range
+under inode_lock() and filemap_invalidate_lock(), blocking process
+termination and stalling other waiters on the inode until zeroing finishes.
+
+Because no clusters have been punched yet at this point, returning -EINTR
+via goto out backs out cleanly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-ext4-ei=
-ntr-v4-0-08bf52277046@northecho.dev
+ntr-v4-0-08bf52277046@northecho.dev?part=3D2
