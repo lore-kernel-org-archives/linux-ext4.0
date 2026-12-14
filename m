@@ -1,59 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262008;
-	b=ryNLQExZQg0ikBEfrRioYmtTxtY/JVY8gz6v97i84SM82+CObozsyfTxvUYY5U25xC8Z
-	 ojORG+LsYFKkySSbUZHk+dOPsLkfBUiKUWiIKxL/dFLpF1DPkQMtAN4j5CW6sA+K4fW8q
-	 XXaZWlJqJi0kkbvGt8/p1EpV6nXoWWwldFiGkWebIs8I1Yp84fHxYTWo1pkL8US0LS24j
-	 mk7Y687SJvITQEvYOIWjemrz18L/BoFjLJUl9hwtBMzP/cApeqWzG9rVCPWh7abfuC5n/
-	 M8fmYi/xt9+NonS0eWFkZ6vHz7rGPERnOHx7cZiyCejQwaiPDfSX/Xv4Vf9pOnK6++A==
+	t=1797266175;
+	b=4u/8ZmLfYP489qxAhRfuAE3N2m+rgzujUO2LsYJjH3RXW9yikhmjaobrN7Fl2WAplJsg
+	 VBjIwMUA10pMCmR/75honn0MfEXblCdXFLpTuUPI5Jm9FjQ+bQNfply4fjU0QWT5ugaxe
+	 FGbE/nwCtF52YUSB/K9x5lO1OykDAI7ZZjx7kgDK45nw/kKwW2BFC9N7l2cfGlW32AgLc
+	 VUXJZEVN0ziscvNXfA2fIVkm5Zheu/h176+ipbqmFrxTEaWlbZmA2Hybn2G+4n+/kyQSB
+	 l4T3PhyI7QuDISudOaNAh/ZGBGMx1+qQmo1au71gMVQQoE7V3GMrCcwBXwNf6vA1zgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262008;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6sVRgiJe/W04WCwOgdKnBR9KR5s36d5nsw83wqBeHto=;
-	b=lHJbyQd0vEzz6u3LDXBQz1ANlXdu7HhEIulYcOKUQiaIDCDwuay6Rj0tKrFux+IOw2SG
-	 CdqpaKLHX5Ds/yyBRCoW5wsh68tTgYxoUWXxjqXnsTvV+pemFglpQUMSr/jkyeOujXIXg
-	 OQb535jJBV17xyQG785AdsIUCMC0ddrQfUgWGF7bybck6v5K4O9+0xOeLboDX8fVbM8F+
-	 gnFzfOGquim7gPCm+KgKUx3VZNfTiLaqs8q8yUlZMF5NLD6qIpVQX5nlb0gcG3PS2AdTi
-	 3cLs+sQOv2tLnbvAC0CoRncoewtbNY5GyJMJDYXb+h8+kpjvuh/znf/hYTXLQY8B8Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266175;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=oKB/x8zKYVD7QFULlwX/bVMjEIT5dWw+yVvY+VvMUvk=;
+	b=qu3oFlYwKY2nO0iVbWi1UIIWmgs3HRRZsBGLovzPkTEGHR3hwcD6qu5z1jawg8UOwr6Z
+	 7ioOcw0Ntz3+q7NVN8zcNLER+bEFLSf7ag0/2J9yTsa6ZIYHdkDcpn5Y3Wr8/ayUoQSUF
+	 yQkOqeo5n5rOx7KRdrM+sFxq3QQgnAAINwsGiJfBsdFMScsVRenIixdVpqjWemuT0ughH
+	 vmft9LRtzb+ETkob9qPMCHoUCf8ePNDENQHRcw6U268StMMlU1273qmZLaSd44EvChVle
+	 eG8NfSnhkT37kPupPDdsr0tb6tyaTsWXiuioQcbtPXEreuuUGbnolsKhfL12toaO0Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPT2BcQX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpEU99XO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEEC606A31D;
-	Mon, 14 Dec 2026 15:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE511606A331;
+	Mon, 14 Dec 2026 16:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPT2BcQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D141F00936;
-	Mon, 14 Dec 2026 15:26:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpEU99XO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 541561F01565;
+	Mon, 14 Dec 2026 16:36:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262008;
-	bh=6sVRgiJe/W04WCwOgdKnBR9KR5s36d5nsw83wqBeHto=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fPT2BcQXPjq8PugoLGD0tOiQng2/sPany5qeHqzDc+/W1AcmjFJLAoSOhFFP4karu
-	 VXH994yEuQLIcIc6m1CpbUdvn/TQ2gikb9wiMUjEYTjY69MT0NbzBgLUdmRdHDtj0L
-	 bJuiBJJdo4QzabuoweLPRklrWS/knGvq3uQxzVtwBg2a7eCinB4Xg0mG2DgS0cZrwU
-	 jeQZTmIgcLujqDeVukGNZ2JU/gfvjiU+i2KYgH3hLDuLXx5SZLt+8zxqkcRkMtMPd1
-	 mD5FYxZ+7dJswpfbDl3hf4hjVYkG5hNbxN2BxJwfsyb31tXV+NzzzY5wT6qs8l3O2Q
-	 3Qe2UCHn1DkSA==
-Message-ID: <sashiko-outbox-268865@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ext4: use fsverity_bio_complete_in_task for read
- fsverity processing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christoph Hellwig" <hch@lst.de>, "Eric Biggers" <ebiggers@kernel.org>, "Christian
- Brauner" <brauner@kernel.org>
-Cc: "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
-In-Reply-To: <20261214144609.436320-4-hch@lst.de>
-References: <20261214144609.436320-1-hch@lst.de>
- <20261214144609.436320-4-hch@lst.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797266175;
+	bh=oKB/x8zKYVD7QFULlwX/bVMjEIT5dWw+yVvY+VvMUvk=;
+	h=From:Subject:Date:To:Cc;
+	b=hpEU99XOCxtru2X34vcxps/JKCUlrV/vhdfz8ILMXcbFANfrNOtKo+jCwLJiyeBZ3
+	 uWC4vryQ8pVq5G0c+H63PbUcvqcBXUO5ef4jVjxzwoImUtVVMBAVAIMSfiGXK5jr0g
+	 2Pdg1eDvuqQyyKzOyOxhBhM6xOmxDhZqUQXn3gOyC12DIHH8cLbXHX7/UdA2oJjS6D
+	 eIRAj9uHDYhc1LdvneQXLkDKt0lHOgvIx7UP9ysFfv0ZDprJTW31DI4zN7VYvEsIpp
+	 zxUXXslH27RAeZsj2iQNX3HkMk3r8cDd1Dq0hDFDl609rfZ4MKjXa1aeS0qgB/LoY6
+	 FKnf9rBfo1cmg==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH 0/9] fs: don't copy fiemap extents to userspace under
+ filesystem locks
+Date: Mon, 14 Dec 2026 17:35:41 +0100
+Message-Id: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -63,190 +54,150 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:26:46 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM2w7CIAyA4VdZem2JEDXBVzFeUCyuLrIFnJose
+ 3epu/x7+BaoXIQrnLsFCr+lyphb2F0HsQ/5zii31uD27mSdPeBnLAMm4WeYcKA5oadoiZ33dEz
+ Q3qbCSb5/8nLdus704PhSRy8oVEYqIcdeRyqaTTQqGt3Duv4A/AFIj5wAAAA=
+X-Change-ID: 20261214-work-fiemap-kbuf-9bc1be299b5f
+To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
+ linux-fsdevel@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+ linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
+ ocfs2-devel@lists.linux.dev, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5831; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=ALKLqIkcTu9s2iIN2tN6yQtcjf/KfrsbCXMFRsIS7cE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIBrq8R0unZsBk2Rl+NJDIP2GyehYIsOBFsEEb
+ b1eEaLn9LKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayAa6gAKCRCOsFbVPuyx
+ Lf6aD/9mKZgLJ7e8jOIsCjO12RkxbAkMpten3KcodFwLWj40ZB/rfpNyvhCqHLM3iWNvlwaJcEw
+ 1/sx/0wNFcWBvyrBybSzVIM5ZWGbtQuq0+OixsB7ED1OjKHuXRUu+xbxdTHqj9/XtM0pAKmC70D
+ bO34DlWrwAcRe89reUTLSEEP/mf+h+8y5rvn3AdC24wLGVX1Gs1BF91kctkH4T0rrsEBPqSnb/U
+ PxH1KmkRcBiomzkRoNv340pxfthVUIri7i5SUo0WFSbK5jH891rXtrXSWUQr7Sc3qEI3I1c7SLc
+ lqfmXGGvnSELzSoDiSByTw1/uS3/grPJ+CYd+JBcUfkrBo/quMrFXHry4tZ7t4vq2wZnTAGu/Uu
+ 4YaWZ7kn1eo4VqU4d9AETcbnENzcS+p07Nbmq+O1kaFjvNmyThBmW4Boc7soTDbcc8w62fR/RGi
+ UO8rGzz5wsOVGTNPwOhV7/lhsLEKWSfUmx6GkADeq3xZ/53GfZJIG/dqzbtIi+ElqpzvoEJbgom
+ 8nVX4945Rvx+/M00ybTTZ1c1/z/iaUNmidKxhZevBf0U6QSAwrHB+st6lqEEZJY9vYXI/tc7zZT
+ 3bPB697PbnK+amhDqs7toCIru1FkhMNbgPcluuMxSzgRn6NQWiLadkWMrqu31Dj2UHZ7iyJaQGC
+ f6JPQNonzpDC2Bw==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ext4: missing !CONFIG_FS_VERITY stub for
-  fsverity_bio_complete_in_task()
-- [High] ext4: workqueue self-deadlock on stacked fsverity via single
-  per-CPU work
-- [High] fsverity: permanently disabled per-CPU work hangs ext4 reads on
-  hot-added CPUs
-- [High] ext4: unbounded verity drain loop omits cond_resched() causing
-  CPU starvation
-- [Medium] fsverity: missing CPUHP teardown causes cross-CPU batch->list
-  race on offline
-- [Medium] ext4: per-CPU verity work item collapses concurrency and
-  causes HOL blocking
---
+FS_IOC_FIEMAP copies every extent to userspace from inside ->fiemap().
+So the copy and with it any page fault on the caller's extent array
+happens under whatever the filesystem holds at that point. For ext4
+that's inode_lock_shared(), for xfs it's the iolock, nilfs2 even holds
+inode_lock(). And ext4, f2fs, nilfs2 and gfs2 support fiemap on
+directories so there it's the i_rwsem of the directory.
 
-commit b24ec9e23a794d7644856ba66977181c0fa5095c
-Author: Christoph Hellwig <hch@lst.de>
+We should avoid taking page faults under filesystem locks. A page fault
+can take a very long time. It can wait for reclaim, for a memcg that's
+at its limit, for a FUSE server or for userfaultfd. And everyone who
+needs the lock waits.
 
-ext4: use fsverity_bio_complete_in_task for read fsverity processing
+And the page fault can end up in the same filesystem again. The extent
+array can be a mapping of the file that is being mapped. We've been
+fixing bugs caused by this in individual filesystems for a while now:
 
-This commit replaces ext4's per-bio ext4_verity_work allocation and mempool
-with fsverity_bio_complete_in_task() for deferring fs-verity read bio
-verification to task context.
+* commit b0ad381fa769 ("btrfs: fix deadlock with fiemap and extent locking")
+* commit 04100f775c2e ("ocfs2: fix recursive semaphore deadlock in fiemap call")
+* commit e411d74cc5ba ("gfs2: fiemap page fault fix")
 
-> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
-> index c7b6cdb2e1243..ca2f6746e975c 100644
-> --- a/fs/ext4/readpage.c
-> +++ b/fs/ext4/readpage.c
+That's three different workarounds for the same bug in three
+filesystems and none of them helps anyone else. The gfs2 one doesn't
+even help gfs2 with the directory case because it faults the array in
+with i_rwsem held. Everyone else is still exposed and the next
+filesystem that takes a new lock in ->fiemap() will run into the same
+problem.
 
-[ ... ]
+So let's fix this in the VFS for all filesystems.
 
-> -static void verity_work(struct work_struct *work)
-> +static void ext4_verity_end_io(struct bio *bio)
->  {
-> -	struct ext4_verity_work *ctx =3D
-> -		container_of(work, struct ext4_verity_work, work);
-> -	struct bio *bio =3D ctx->bio;
-> -	struct fsverity_info *vi =3D ctx->vi;
-> -
-> -	/*
-> -	 * Free the ext4_verity_work right away, since it's no longer needed.
-> -	 * This relieves the pressure on the mempool as much as possible.
-> -	 */
-> -	mempool_free(ctx, ext4_verity_work_pool);
-> -	bio->bi_private =3D NULL;
-> -
-> -	fsverity_verify_bio(vi, bio);
-> -
-> +	fsverity_verify_bio(bio->bi_private, bio);
->  	__read_end_io(bio);
->  }
+fiemap_fill_next_extent() stores the extents in a kernel buffer and we
+copy them to userspace after ->fiemap() returned when the filesystem
+doesn't hold any locks anymore. The buffer is a single page, same as the
+buffer btrfs uses. I'm not allocating anything based on fm_extent_count.
+Userspace can ask for 76 million extents.
 
-[ ... ]
+If the caller's array has room for more extents than fit into the page
+and the filesystem stopped because the page was full we call ->fiemap()
+again for the range behind the last extent. That is what userspace has
+to do anyway when its array is too small. filefrag, xfs_io and e4defrag
+all do it and btrfs and cifs already do it internally. A request that
+only counts extents doesn't need a buffer and nothing changes for it.
 
-> @@ -104,28 +78,13 @@ static void mpage_end_io(struct bio *bio)
->  {
->  	if (IS_ENABLED(CONFIG_FS_VERITY) && bio->bi_private &&
->  	    !bio->bi_status) {
-> -		struct ext4_verity_work *ctx =3D bio->bi_private;
-> -
-> -		INIT_WORK(&ctx->work, verity_work);
-> -		fsverity_enqueue_verify_work(&ctx->work);
-> +		bio->bi_end_io =3D ext4_verity_end_io;
-> +		fsverity_bio_complete_in_task(bio);
->  		return;
->  	}
->  	__read_end_io(bio);
->  }
+Unfortunately two filesystems get continuing behind the last extent
+wrong today:
 
-[Severity: High]
-Does this fail to build when CONFIG_EXT4_FS is enabled and CONFIG_FS_VERITY
-is disabled?
+* btrfs reports the same extents again if the range starts in the
+  middle of a prealloc extent or a hole that has delalloc ranges in it.
+  That's already a bug without this series. filefrag gets duplicates
+  and never gets past that extent. And btrfs does the same to itself
+  when it restarts after it flushed its own buffer. With 100 delalloc
+  ranges in a prealloc extent a single fiemap call returns 100000
+  extents of which 99872 are duplicates and a request that only counts
+  extents spins in the kernel until writeback got rid of the delalloc
+  ranges.
 
-IS_ENABLED(CONFIG_FS_VERITY) is a C conditional, so the compiler still
-checks fsverity_bio_complete_in_task(bio).  In include/linux/fsverity.h,
-fsverity_bio_complete_in_task() is declared under #ifdef CONFIG_FS_VERITY,
-but the !CONFIG_FS_VERITY stub section omits it.  Adding a matching static
-inline stub calling WARN_ON_ONCE(1) fixes the build.
+* EXT4_IOC_GET_ES_CACHE reports nothing if it starts in a gap of the
+  extent status cache.
 
-[Severity: High]
-Can switching ext4 to fsverity_bio_complete_in_task() self-deadlock on
-stacked fs-verity filesystems?
+What changes for userspace:
 
-Previously each bio queued its own work_struct on fsverity_read_workqueue,
-so another worker on the same CPU could run while one slept on Merkle tree
-reads.  Now all bios completing on a CPU share a single non-reentrant
-per-CPU batch->work.
+* A caller with a large array could rely on most filesystems mapping
+  all extents without dropping i_rwsem. Now it's dropped after each
+  page of extents, i.e., after 73 extents with 4k pages. So the file can
+  change in between just like it can between two calls. I don't think
+  that's a problem. It was never a snapshot as neither writeback nor
+  mmap writes care about i_rwsem and all the tools I looked at have to
+  continue across calls anyway.
 
-On a stacked setup (such as an fs-verity ext4 filesystem on a loop device
-backed by an fs-verity ext4 image file), an upper read that misses the page
-cache on a Merkle tree page can deadlock if the lower bio completes on the
-same CPU:
+* If the extent array is bad we only notice after a page of extents has
+  been mapped. It's still -EFAULT.
 
-fsverity_bio_complete_work_fn()   /* running CPU0's batch->work */
-  ext4_verity_end_io(upper_bio)
-    fsverity_verify_bio()
-      ext4_read_merkle_tree_page()
-        read_mapping_folio()      /* sleeps waiting on lower_bio */
-  <bio completion on CPU0>
-    mpage_end_io(lower_bio)
-      fsverity_bio_complete_in_task(lower_bio)
-        queue_work_on(0, ..., &batch->work)  <-- blocked on itself
+* btrfs reports a prealloc extent from the start of the range if the
+  range starts in the middle of it. That's what ext4 and xfs do for all
+  extents.
 
-Because batch->work cannot re-enter until the running invocation returns,
-lower_bio is never popped and both bios hang with their folios permanently
-locked.
+I've compared the fiemap output of v7.4-rc1 and this series for files
+and directories on ext4, ext2, xfs, btrfs, f2fs, nilfs2, gfs2, ocfs2,
+ntfs3 and overlayfs from the same images. It's identical apart from the
+things above. The fstests fiemap group gives the same results on ext4,
+xfs, btrfs and f2fs. And there's a selftest.
 
-[Severity: High]
-Will ext4 fs-verity reads hang permanently on CPUs that were offline at boot
-and brought online later?
+Mapping a file with 100000 extents is about 6% faster on ext4 and about
+12% faster on xfs because we do one copy_to_user() per page of extents
+instead of one per extent. btrfs is unchanged.
 
-In commit "fsverity: add support for offloading bios onto
-fsverity_read_workqueue", fsverity_bio_complete_batch_init() calls
-disable_work_sync(&batch->work) for offline CPUs, but
-fsverity_init_workqueue() registers no CPU hotplug callbacks to call
-enable_work() when a CPU comes online or to drain batch->list when a CPU
-goes offline.
+The workarounds in btrfs, ocfs2 and gfs2 are removed in this series.
 
-When an ext4 verity bio completes on a hot-added CPU, queue_work_on()
-silently drops the disabled batch->work.  The bio is never completed or
-freed, leaving its folios permanently locked and leaking every queued bio.
-Bios still queued when a CPU goes offline are similarly stranded and leaked.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Christian Brauner (9):
+      btrfs: don't report ranges in front of the fiemap range
+      ext4: continue EXT4_IOC_GET_ES_CACHE behind a gap in the cache
+      fs: add vfs_fiemap()
+      ext4: use vfs_fiemap() for EXT4_IOC_GET_ES_CACHE
+      fs: copy fiemap extents to userspace after ->fiemap() returned
+      gfs2: don't handle page faults in gfs2_fiemap()
+      ocfs2: don't drop ip_alloc_sem in ocfs2_fiemap()
+      btrfs: remove the fiemap extent buffer
+      selftests/filesystems: add fiemap tests
 
-[Severity: Medium]
-Can CPU offline race fsverity_bio_complete_in_task() against an unbound
-fsverity_bio_complete_work_fn() on another CPU and corrupt batch->list?
+ Documentation/filesystems/fiemap.rst              |  17 +-
+ fs/btrfs/fiemap.c                                 | 165 ++----------
+ fs/ext4/extents.c                                 |  16 +-
+ fs/ext4/ioctl.c                                   |  29 +--
+ fs/gfs2/inode.c                                   |  16 --
+ fs/ioctl.c                                        | 163 +++++++++---
+ fs/ocfs2/extent_map.c                             |   6 -
+ include/linux/fiemap.h                            |   8 +-
+ tools/testing/selftests/filesystems/.gitignore    |   1 +
+ tools/testing/selftests/filesystems/Makefile      |   2 +-
+ tools/testing/selftests/filesystems/fiemap_test.c | 297 ++++++++++++++++++++++
+ 11 files changed, 489 insertions(+), 231 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261214-work-fiemap-kbuf-9bc1be299b5f
 
-Both paths protect batch->list only with local_irq_save() or
-local_irq_disable(), and fsverity_init_workqueue() does not register a
-CPUHP_AP_ONLINE_DYN teardown callback to call disable_work_sync(&batch->wor=
-k)
-before workqueue_offline_cpu() unbinds workers:
-
-CPU0                                CPU1
-fsverity_bio_complete_work_fn()
-  ext4_verity_end_io() /* sleeps */
-workqueue_offline_cpu(0)
-  unbind_workers(0)                 /* worker migrates to CPU1 */
-mpage_end_io(bio2)                  fsverity_bio_complete_work_fn()
-  fsverity_bio_complete_in_task()     local_irq_disable()
-    local_irq_save()                  list =3D batch->list
-    bio_list_add(&batch->list, bio2)  bio_list_init(&batch->list)
-      <-- races without a shared lock
-
-Because bio_list_add() updates head and tail non-atomically while CPU1
-clears the list and frees bios, this race can cause a NULL pointer
-dereference, a use-after-free write to bi_next, or list corruption that
-drops bio2 and leaves its folios locked forever.
-
-[Severity: Medium]
-Does serializing all verity bios on a CPU into a single work_struct cause
-head-of-line blocking and collapse Merkle tree read concurrency?
-
-Previously, per-bio work items on fsverity_read_workqueue (allocated with
-max_active =3D num_online_cpus()) let another worker run on the same CPU
-whenever one worker slept in do_read_cache_folio() waiting for a Merkle tree
-page.
-
-With a single per-CPU batch->work, fsverity_bio_complete_work_fn() runs
-each bio->bi_end_io(bio) strictly serially.  Whenever one bio blocks on an
-uncached or in-flight Merkle tree page, every other bio completing on that
-CPU (including unrelated files with cached Merkle tree pages) stalls behind
-the storage round-trip, reducing cold or random Merkle tree reads to queue
-depth 1 per completion CPU.
-
-[Severity: High]
-Can the unbounded drain loop in fsverity_bio_complete_work_fn() starve a CPU
-on non-preemptible kernels?
-
-Previously, process_one_work() called cond_resched() after every bio's
-verity_work().  Now fsverity_bio_complete_work_fn() drains batches in a
-while (1) loop on a WQ_HIGHPRI workqueue with no cond_resched() between bios
-or batches.
-
-When Merkle tree pages are cached and uptodate, ext4_verity_end_io() never
-sleeps.  Under sustained high-rate reads where completions arrive on an IRQ
-CPU faster than hashing finishes, batch->list keeps refilling and the worker
-never yields, starving other tasks and risking stop_machine() hangs, RCU
-stalls, or softlockups on CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY
-kernels.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214144609.4363=
-20-2-hch@lst.de?part=3D3
