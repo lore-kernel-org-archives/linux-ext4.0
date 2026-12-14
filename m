@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261605;
-	b=wMqByhlfsIqUFukwtc9c6U9r4YqUvK9H51Z3l/6gEVgZAmW0DPryGcUdGudGQ0vKoWGf
-	 rS89HN3jV74TbWVhdWlDmpRQ+lMwNlUZKKC9dMxJnzcQPCA/j6DBXbNHkKueIEsBr4rWR
-	 HT9IggLB4LDTY74zuFpbCsFL96OSjIEfa1w+UhLiyB/2xvJShDC8ehowTNC/YYiEDs759
-	 E2/HBSOy9/tAAcP8OAhvwGsJaa8TfkIiHMnMfzEQJbb4OM+T2vTNLHcqwHUC96TrtFe0v
-	 2TL3uRYmV4cXiS1lFChP6Q0OtKoGbG/g5rCae6USSAvK3Y5sn7ErUZ41kTxuULVnARQ==
+	t=1797262008;
+	b=ryNLQExZQg0ikBEfrRioYmtTxtY/JVY8gz6v97i84SM82+CObozsyfTxvUYY5U25xC8Z
+	 ojORG+LsYFKkySSbUZHk+dOPsLkfBUiKUWiIKxL/dFLpF1DPkQMtAN4j5CW6sA+K4fW8q
+	 XXaZWlJqJi0kkbvGt8/p1EpV6nXoWWwldFiGkWebIs8I1Yp84fHxYTWo1pkL8US0LS24j
+	 mk7Y687SJvITQEvYOIWjemrz18L/BoFjLJUl9hwtBMzP/cApeqWzG9rVCPWh7abfuC5n/
+	 M8fmYi/xt9+NonS0eWFkZ6vHz7rGPERnOHx7cZiyCejQwaiPDfSX/Xv4Vf9pOnK6++A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261605;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=aF9bx8w0SDgE5Kk8nwYXtWhtvp3ow+KWnkTrcdrlz5ppU7fBo7y4mBsoDFcuIzxfGMru
-	 erd7cfssbJ5p0N7POgnHgUp/M96nlpx9sBrfrcs7Ieh9tgMaVUWvvsKNAhYpx/f4jRBNg
-	 8jtNUSFSsOXT6OhaQgcvfrcHBH+LR4cgcjzyuRtZOLqX9sSCxlo9V5ai7+byrj6jt0tVV
-	 GR9wHV/UvvkAjBVxtTPhO5jl5/IQUY+wG1vtLoCWBdHUR/YuI/9+kCpNfH10ZlWof5HfA
-	 InAaXiUB3AnvCj6cIczzivgQui8s9M64RIbRQYxTBwy5Lnqh98qZdEwyjXOaIiQNUVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262008;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6sVRgiJe/W04WCwOgdKnBR9KR5s36d5nsw83wqBeHto=;
+	b=lHJbyQd0vEzz6u3LDXBQz1ANlXdu7HhEIulYcOKUQiaIDCDwuay6Rj0tKrFux+IOw2SG
+	 CdqpaKLHX5Ds/yyBRCoW5wsh68tTgYxoUWXxjqXnsTvV+pemFglpQUMSr/jkyeOujXIXg
+	 OQb535jJBV17xyQG785AdsIUCMC0ddrQfUgWGF7bybck6v5K4O9+0xOeLboDX8fVbM8F+
+	 gnFzfOGquim7gPCm+KgKUx3VZNfTiLaqs8q8yUlZMF5NLD6qIpVQX5nlb0gcG3PS2AdTi
+	 3cLs+sQOv2tLnbvAC0CoRncoewtbNY5GyJMJDYXb+h8+kpjvuh/znf/hYTXLQY8B8Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPT2BcQX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595A2606A31D;
-	Mon, 14 Dec 2026 15:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEEC606A31D;
+	Mon, 14 Dec 2026 15:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1dFoxxLY;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=soq3t3hv
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 560141FCE1;
-	Mon, 14 Dec 2026 15:20:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797261603; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=1dFoxxLYBUqZTFbAx93TrTH4z4qMAS07ydFqhLWtlN/D1lGko42DFF8RyyC2EChMuNBidA
-	oPcagCwy8oJ5VXoyq492ySQ7UXlPJ9hpOUZlBUA98ERYWP8o9M3Ly2lRVvejWr3vuZ2om3
-	7bwSQH/s1+rIwU5mbBltxHUfkeNdX44=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797261603;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=soq3t3hvo+jBYg8Z0y32W4CFcrFEkHMTgtY0gUOHcMNXMBhpWYbE0lO9DThzdGpEWfZAkc
-	lz6oxI11lUEzV4DA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797261603; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=1dFoxxLYBUqZTFbAx93TrTH4z4qMAS07ydFqhLWtlN/D1lGko42DFF8RyyC2EChMuNBidA
-	oPcagCwy8oJ5VXoyq492ySQ7UXlPJ9hpOUZlBUA98ERYWP8o9M3Ly2lRVvejWr3vuZ2om3
-	7bwSQH/s1+rIwU5mbBltxHUfkeNdX44=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797261603;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=K6LKSNCMxtQ2xx6amTGLDrPTd5/bEYQjuGvhAa999uw=;
-	b=soq3t3hvo+jBYg8Z0y32W4CFcrFEkHMTgtY0gUOHcMNXMBhpWYbE0lO9DThzdGpEWfZAkc
-	lz6oxI11lUEzV4DA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 27528134E6;
-	Mon, 14 Dec 2026 15:20:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d11fNyIJIGsabwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 15:20:03 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 948AE11E72A; Mon, 14 Dec 2026 16:20:02 +0100 (CET)
-Date: Mon, 14 Dec 2026 16:20:02 +0100
-From: Jan Kara <jack@suse.cz>
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Jan Kara <jack@suse.cz>, Ritesh Harjani <ritesh.list@gmail.com>, 
-	linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ext2: don't trace the kiocb after direct I/O was queued
-Message-ID: <jx5dvs6cwu2t2ezlkk74p225oxhc7dxvw26epchm5c2whb3nj7@ys46lvpvtl2l>
-References: <20261212130442.1494142-1-pointerliu@126.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPT2BcQX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D141F00936;
+	Mon, 14 Dec 2026 15:26:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797262008;
+	bh=6sVRgiJe/W04WCwOgdKnBR9KR5s36d5nsw83wqBeHto=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fPT2BcQXPjq8PugoLGD0tOiQng2/sPany5qeHqzDc+/W1AcmjFJLAoSOhFFP4karu
+	 VXH994yEuQLIcIc6m1CpbUdvn/TQ2gikb9wiMUjEYTjY69MT0NbzBgLUdmRdHDtj0L
+	 bJuiBJJdo4QzabuoweLPRklrWS/knGvq3uQxzVtwBg2a7eCinB4Xg0mG2DgS0cZrwU
+	 jeQZTmIgcLujqDeVukGNZ2JU/gfvjiU+i2KYgH3hLDuLXx5SZLt+8zxqkcRkMtMPd1
+	 mD5FYxZ+7dJswpfbDl3hf4hjVYkG5hNbxN2BxJwfsyb31tXV+NzzzY5wT6qs8l3O2Q
+	 3Qe2UCHn1DkSA==
+Message-ID: <sashiko-outbox-268865@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] ext4: use fsverity_bio_complete_in_task for read
+ fsverity processing
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christoph Hellwig" <hch@lst.de>, "Eric Biggers" <ebiggers@kernel.org>, "Christian
+ Brauner" <brauner@kernel.org>
+Cc: "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andrey Albershteyn" <aalbersh@kernel.org>, linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+In-Reply-To: <20261214144609.436320-4-hch@lst.de>
+References: <20261214144609.436320-1-hch@lst.de>
+ <20261214144609.436320-4-hch@lst.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -109,102 +63,190 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212130442.1494142-1-pointerliu@126.com>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[126.com];
-	FREEMAIL_ENVRCPT(0.00)[126.com,gmail.com];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+Date: Mon, 14 Dec 2026 15:26:46 +0000
 
-On Sat 12-12-26 21:04:42, Zizhen Liu wrote:
-> ext2_dio_read_iter() and ext2_dio_write_iter() should not dereference iocb
-> after iomap_dio_rw() has queued asynchronous direct I/O and returned
-> -EIOCBQUEUED.
-> 
-> Currently, ext2_dio_read_iter() and ext2_dio_write_iter() unconditionally
-> call trace_ext2_dio_read_end(iocb, ...) and
-> trace_ext2_dio_write_end(iocb, ...) even when ret == -EIOCBQUEUED. Once
-> iomap_dio_rw() queues asynchronous I/O, the completion handler owns iocb
-> and callers such as the LIO fileio backend may free the object embedding
-> iocb inside ->ki_complete() before iomap_dio_rw() returns. When either end
-> tracepoint is enabled, ext2_dio_class TP_fast_assign dereferences
-> iocb->ki_filp, iocb->ki_pos, and iocb->ki_flags on freed slab memory,
-> matching the bug class fixed in commit a63f17c4caca ("ext4: don't use
-> the kiocb after a direct read was queued").
-> 
-> Skip trace_ext2_dio_read_end() and trace_ext2_dio_write_end() when
-> iomap_dio_rw() returns -EIOCBQUEUED.
-> 
-> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-> developed for academic research, and verified in QEMU on mainline v7.4-rc6.
-> 
-> Fixes: 6e335cd789be ("ext2: Add direct-io trace points")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zizhen Liu <pointerliu@126.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] ext4: missing !CONFIG_FS_VERITY stub for
+  fsverity_bio_complete_in_task()
+- [High] ext4: workqueue self-deadlock on stacked fsverity via single
+  per-CPU work
+- [High] fsverity: permanently disabled per-CPU work hangs ext4 reads on
+  hot-added CPUs
+- [High] ext4: unbounded verity drain loop omits cond_resched() causing
+  CPU starvation
+- [Medium] fsverity: missing CPUHP teardown causes cross-CPU batch->list
+  race on offline
+- [Medium] ext4: per-CPU verity work item collapses concurrency and
+  causes HOL blocking
+--
 
-I believe the same as Amir [1] replied holds here and this fix is not
-necessary.
+commit b24ec9e23a794d7644856ba66977181c0fa5095c
+Author: Christoph Hellwig <hch@lst.de>
 
-								Honza
+ext4: use fsverity_bio_complete_in_task for read fsverity processing
 
-[1] https://lore.kernel.org/all/CAOQ4uxg_UtLjxHjr-sj_4J8BoLLoZfMx0dsy1Zhx-P8nTXT0ag@mail.gmail.com
+This commit replaces ext4's per-bio ext4_verity_work allocation and mempool
+with fsverity_bio_complete_in_task() for deferring fs-verity read bio
+verification to task context.
 
-> ---
->  fs/ext2/file.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext2/file.c b/fs/ext2/file.c
-> index f4607a039b0b..39a5ebe17f25 100644
-> --- a/fs/ext2/file.c
-> +++ b/fs/ext2/file.c
-> @@ -57,7 +57,8 @@ static ssize_t ext2_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  	inode_lock_shared(inode);
->  	ret = iomap_dio_rw(iocb, to, ext2_iomap_next, NULL, 0, NULL, 0);
->  	inode_unlock_shared(inode);
-> -	trace_ext2_dio_read_end(iocb, to, ret);
-> +	if (ret != -EIOCBQUEUED)
-> +		trace_ext2_dio_read_end(iocb, to, ret);
->  
->  	return ret;
+> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
+> index c7b6cdb2e1243..ca2f6746e975c 100644
+> --- a/fs/ext4/readpage.c
+> +++ b/fs/ext4/readpage.c
+
+[ ... ]
+
+> -static void verity_work(struct work_struct *work)
+> +static void ext4_verity_end_io(struct bio *bio)
+>  {
+> -	struct ext4_verity_work *ctx =3D
+> -		container_of(work, struct ext4_verity_work, work);
+> -	struct bio *bio =3D ctx->bio;
+> -	struct fsverity_info *vi =3D ctx->vi;
+> -
+> -	/*
+> -	 * Free the ext4_verity_work right away, since it's no longer needed.
+> -	 * This relieves the pressure on the mempool as much as possible.
+> -	 */
+> -	mempool_free(ctx, ext4_verity_work_pool);
+> -	bio->bi_private =3D NULL;
+> -
+> -	fsverity_verify_bio(vi, bio);
+> -
+> +	fsverity_verify_bio(bio->bi_private, bio);
+>  	__read_end_io(bio);
 >  }
-> @@ -169,7 +170,8 @@ out_unlock:
->  	inode_unlock(inode);
->  	if (status)
->  		trace_ext2_dio_write_buff_end(iocb, from, status);
-> -	trace_ext2_dio_write_end(iocb, from, ret);
-> +	if (ret != -EIOCBQUEUED)
-> +		trace_ext2_dio_write_end(iocb, from, ret);
->  	return ret;
+
+[ ... ]
+
+> @@ -104,28 +78,13 @@ static void mpage_end_io(struct bio *bio)
+>  {
+>  	if (IS_ENABLED(CONFIG_FS_VERITY) && bio->bi_private &&
+>  	    !bio->bi_status) {
+> -		struct ext4_verity_work *ctx =3D bio->bi_private;
+> -
+> -		INIT_WORK(&ctx->work, verity_work);
+> -		fsverity_enqueue_verify_work(&ctx->work);
+> +		bio->bi_end_io =3D ext4_verity_end_io;
+> +		fsverity_bio_complete_in_task(bio);
+>  		return;
+>  	}
+>  	__read_end_io(bio);
 >  }
->  
-> -- 
-> 2.43.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+
+[Severity: High]
+Does this fail to build when CONFIG_EXT4_FS is enabled and CONFIG_FS_VERITY
+is disabled?
+
+IS_ENABLED(CONFIG_FS_VERITY) is a C conditional, so the compiler still
+checks fsverity_bio_complete_in_task(bio).  In include/linux/fsverity.h,
+fsverity_bio_complete_in_task() is declared under #ifdef CONFIG_FS_VERITY,
+but the !CONFIG_FS_VERITY stub section omits it.  Adding a matching static
+inline stub calling WARN_ON_ONCE(1) fixes the build.
+
+[Severity: High]
+Can switching ext4 to fsverity_bio_complete_in_task() self-deadlock on
+stacked fs-verity filesystems?
+
+Previously each bio queued its own work_struct on fsverity_read_workqueue,
+so another worker on the same CPU could run while one slept on Merkle tree
+reads.  Now all bios completing on a CPU share a single non-reentrant
+per-CPU batch->work.
+
+On a stacked setup (such as an fs-verity ext4 filesystem on a loop device
+backed by an fs-verity ext4 image file), an upper read that misses the page
+cache on a Merkle tree page can deadlock if the lower bio completes on the
+same CPU:
+
+fsverity_bio_complete_work_fn()   /* running CPU0's batch->work */
+  ext4_verity_end_io(upper_bio)
+    fsverity_verify_bio()
+      ext4_read_merkle_tree_page()
+        read_mapping_folio()      /* sleeps waiting on lower_bio */
+  <bio completion on CPU0>
+    mpage_end_io(lower_bio)
+      fsverity_bio_complete_in_task(lower_bio)
+        queue_work_on(0, ..., &batch->work)  <-- blocked on itself
+
+Because batch->work cannot re-enter until the running invocation returns,
+lower_bio is never popped and both bios hang with their folios permanently
+locked.
+
+[Severity: High]
+Will ext4 fs-verity reads hang permanently on CPUs that were offline at boot
+and brought online later?
+
+In commit "fsverity: add support for offloading bios onto
+fsverity_read_workqueue", fsverity_bio_complete_batch_init() calls
+disable_work_sync(&batch->work) for offline CPUs, but
+fsverity_init_workqueue() registers no CPU hotplug callbacks to call
+enable_work() when a CPU comes online or to drain batch->list when a CPU
+goes offline.
+
+When an ext4 verity bio completes on a hot-added CPU, queue_work_on()
+silently drops the disabled batch->work.  The bio is never completed or
+freed, leaving its folios permanently locked and leaking every queued bio.
+Bios still queued when a CPU goes offline are similarly stranded and leaked.
+
+[Severity: Medium]
+Can CPU offline race fsverity_bio_complete_in_task() against an unbound
+fsverity_bio_complete_work_fn() on another CPU and corrupt batch->list?
+
+Both paths protect batch->list only with local_irq_save() or
+local_irq_disable(), and fsverity_init_workqueue() does not register a
+CPUHP_AP_ONLINE_DYN teardown callback to call disable_work_sync(&batch->wor=
+k)
+before workqueue_offline_cpu() unbinds workers:
+
+CPU0                                CPU1
+fsverity_bio_complete_work_fn()
+  ext4_verity_end_io() /* sleeps */
+workqueue_offline_cpu(0)
+  unbind_workers(0)                 /* worker migrates to CPU1 */
+mpage_end_io(bio2)                  fsverity_bio_complete_work_fn()
+  fsverity_bio_complete_in_task()     local_irq_disable()
+    local_irq_save()                  list =3D batch->list
+    bio_list_add(&batch->list, bio2)  bio_list_init(&batch->list)
+      <-- races without a shared lock
+
+Because bio_list_add() updates head and tail non-atomically while CPU1
+clears the list and frees bios, this race can cause a NULL pointer
+dereference, a use-after-free write to bi_next, or list corruption that
+drops bio2 and leaves its folios locked forever.
+
+[Severity: Medium]
+Does serializing all verity bios on a CPU into a single work_struct cause
+head-of-line blocking and collapse Merkle tree read concurrency?
+
+Previously, per-bio work items on fsverity_read_workqueue (allocated with
+max_active =3D num_online_cpus()) let another worker run on the same CPU
+whenever one worker slept in do_read_cache_folio() waiting for a Merkle tree
+page.
+
+With a single per-CPU batch->work, fsverity_bio_complete_work_fn() runs
+each bio->bi_end_io(bio) strictly serially.  Whenever one bio blocks on an
+uncached or in-flight Merkle tree page, every other bio completing on that
+CPU (including unrelated files with cached Merkle tree pages) stalls behind
+the storage round-trip, reducing cold or random Merkle tree reads to queue
+depth 1 per completion CPU.
+
+[Severity: High]
+Can the unbounded drain loop in fsverity_bio_complete_work_fn() starve a CPU
+on non-preemptible kernels?
+
+Previously, process_one_work() called cond_resched() after every bio's
+verity_work().  Now fsverity_bio_complete_work_fn() drains batches in a
+while (1) loop on a WQ_HIGHPRI workqueue with no cond_resched() between bios
+or batches.
+
+When Merkle tree pages are cached and uptodate, ext4_verity_end_io() never
+sleeps.  Under sustained high-rate reads where completions arrive on an IRQ
+CPU faster than hashing finishes, batch->list keeps refilling and the worker
+never yields, starving other tasks and risking stop_machine() hangs, RCU
+stalls, or softlockups on CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY
+kernels.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214144609.4363=
+20-2-hch@lst.de?part=3D3
