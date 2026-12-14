@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253540;
-	b=sJKtGeiLj3wlD8JGRpB1USMZjr7E9MFcoD/JcNye3n6tOMjEujeXcV/mxQNdlNOoaXoZ
-	 RravA2NnV7Aw/yDcSM0wMoVh71pcykQLqbbYUsWuND6g1mMwOw5sMZLcWVTT0JMxlLdCy
-	 nj2IqRicJ0r1xuZ7yfAU0sP6qLCll+BPQ//BjxVMUWkoq5NkuUsWLnFDUAI/T3QI89bsb
-	 odHRw5NoIiYUBVYmMqi99YcHiuxhL8FaeLb38Syv5Wryc4YyP3Mtqa/sPz2djSBXq9deT
-	 TW9QV3T/+Lm5tEB0QcBP+q7ezXaU+Ucu9tRj2NUPmSNDs62pYNiHH5cI3W5CK3ix3vQ==
+	t=1797253541;
+	b=lBBqJ50oWaZ10CNMAL3Sg5VsRjLIYKF6CnJ3Mc39enhoqp2ClLQzRypBRimRU11atGFq
+	 1n+StumUK2m2KTcgVa58nQ/5rzm00hxSNn1iMSVMvRquZFDx+TxUTHEQ2YN+fD6yh1NKD
+	 cQpK+h/WsGv6NTUJtsUsX9abKIK1jADZtCb48DFYbfIKB4iayXDMFnWPxDdXXy8hvFf5C
+	 cGdcIq6oB7TJDRqyylNKwkufFupHVfau0OKMoLBnADp1z9EnvD3g6YtowHKqMMPy8HFG0
+	 wxuGJNzYK8ryrxOibTws5ACZMbSPAvj3lMh5Fhgcm+obKy4+Tym/9jJyG0BGjr4sFUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zBWVsIhNJd+JU7qDpSxEUEeMKn2oQWKBEPu/MqsFS24=;
-	b=Fiz89bhiA0AmV/KuxQEmrzK5qV2U8SYjqn+gUwG539QLbGnzxpEpogwTkghjox+PVyze
-	 ZpcE75+S1GXIT3l7ojTBONIhSwGvF3sH8f9uShdBbLkKhMq+loUVlCAXqzlVqFoiQVrj3
-	 e7/YD9CBD6dKTDN/XY9PpmAEunnwyJp8NHRlZYkYVVQLlNoklQ8uYNAI6Hjgvdzl7gGQo
-	 E0fRmCEYBUWJiT+WLPOejT2B3naK4/Tu4dZkb4y2b0CRrC+ATMEWgFFDSDm3AJYvI0mOn
-	 uMkuI0G3JEam4nDND0khCczR0p+yY+LGXzx1BbGhcOyxFFnsF9hJKPlPeIfkN1gC9ww==
+	bh=xyYmG/QFFcBC3VXGiV/GTD99E5VdM+EbDoD5ppnoNCA=;
+	b=I/st325CgsP5cEddiz+V6j7YfjTNaE/5pGVjaSaAoi3fxcmc0Z5xpxPodE32xACuAQBA
+	 RpWmnhSn0xdT4rAipcEP46dglhL2bwboebs2NzDcTl+4lcRgLnoPezW6RKsdG2F8fO/Px
+	 4udK4Fa3RV1YISCkxTJVnvwA2tKYQdvyyOHh5+arv27oh2p7M+2IhYuatpY6csLHi+l7t
+	 rKMVzwDB/OxEs7ihws7H8zhWCu3IQfZFEqfSKnsPwuxLPG+NeFTcfNWjuEhFFlEJXxuSj
+	 Jc7v4ymOJAWwIHoWDoOnSW2rMsKvQ7G0uF0qcskr1tisTm73qRvl6/f+LIfYPxln3Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=e2b.dev;
 	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=JmGoWVa7;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=ObIhVts+;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8273E606A32C
-	for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 13:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8273E606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82772606A330
+	for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 13:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82772606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=JmGoWVa7
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so27242605e9.3
-        for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 05:05:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=ObIhVts+
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so14603715e9.0
+        for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 05:05:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797253539; x=1797858339; darn=vger.kernel.org;
+        d=e2b.dev; s=google; t=1797253540; x=1797858340; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zBWVsIhNJd+JU7qDpSxEUEeMKn2oQWKBEPu/MqsFS24=;
-        b=JmGoWVa701iZK/wlzibd5QstgzEK42FNtCKjf0Csk/4xQH8gfIkw9VJqHJmFwFdnit
-         8EklCRRNI1EAh9o068hVK+ylPs5cbxd1GZcx/u3VtwvS6Jw6FsTZpsCVJ21A8CxZFcLB
-         6XIkewb15XPZ3+kKMyd/p/awRErb4gjhPTSEHoeVZCa7WPa0JzGFfJOCpSwLEW0T4Djs
-         Ok7f1mmPdl+UpWEDPTmlchcDLeDxhQrmZfVFw30YjqPVOuDfHFRwDCiQqReo47SVstAs
-         q2ZX8cpPbP+JAYmuZfnTH5tLz85/6ntHugpJo7UR0Eo1ms4mY0u7uw0+6uVjX62hNKYM
-         k5oQ==
+        bh=xyYmG/QFFcBC3VXGiV/GTD99E5VdM+EbDoD5ppnoNCA=;
+        b=ObIhVts+7knj1qK3dd/vFflAsRlW9OIzJJemQ6vUlNZ0uckxCyfA0prh+kk9uGbt1f
+         MkVADKUggq0AW3CcB5NcSYtp0kxUiqk2BIY6AScTDS1AjJ17NFyyH4jQW8z4qRQV5RvU
+         DkK7CnGIcZoaQ/wkIQ6v3twq3d641GHnvopDszKGx6sDBMO51eXjy4H5Q/s45SxN0bos
+         WLx9haxmlOqmpGaq4A12+085mKVnuDC086RJ6M8+cCVtjcxLHQDj5tc5Wug3Z+naiRes
+         7N+TIAOqVf6jWSkZJaUYmFCWOSSlMogzuwSNuqGOXw7s0GbjtOmkKaeEjbtsdKQgiCuQ
+         jsMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253539; x=1797858339;
+        d=1e100.net; s=20260707; t=1797253540; x=1797858340;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zBWVsIhNJd+JU7qDpSxEUEeMKn2oQWKBEPu/MqsFS24=;
-        b=BWLsQ+Xl+VsxRgUoFSEpnHS3Fn/t9v5VE6zYKtGyakdN2pVYCK0tvpGWSnsTTOWdyq
-         KowQF+i91J8UniG1IFx8h7lLegWSInF6o3odwR6AR8s7wHYOgq1w/sXBtsfABTpD7BIP
-         3cXVu7oBTnIhH5hSDw9lJyoLBiM92GF4OheWuqeczRWxzl5PrAD2ZMgx9624bAA7XvvU
-         fAKJaYusIkb2aScfA65ZF1+JL5zB89GP9OerMee7Ju/q5IZlQOK/VviJiWtziZFJCn7d
-         i2QLF3W5Zqe1Z4kCHFAvIPkVzVDcCDHPbcG7DlpHhrYBC8/u4Js70bdF7ondA/hZ/dy5
-         3QYg==
-X-Forwarded-Encrypted: i=1; AL+hErF86PyumrbStQBFyNiAMLIoodeTFR4qBH1+34jg3RDJrHOANphiXnqoLnuRgB0NnL6FIWdE0T1P2+RW@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rRLqx14Vz6f0qR/I25gbk0L59Ihbpw/zSbSTGBr68GRHTDEDw
-	BGXHExNV62m6Cl7zHToWPpdAPsxDh9g6hFf8kCod8We28/Ivbkjff5uvqb/MjN60Vbo=
-X-Gm-Gg: AZFdTZeptIGLu39h2wMsA/HU74EsSwH5AUi5Xf6EkHWEFxV/kQtgIdDJmSqiAv1z3E1
-	IBjopAMj5yT41ZflbYfih9uE/X+yEejLxFEOc5n4E+8KNchUFU4xYI06+Iw6bkI+IRjZUujbahR
-	H5I9rkJpXO7H6yFNtiPkjO0cxRjkMm7gvP/U6DOA7sMJXLsrmpjUM27nv7R/dBiluflXwPuPo4S
-	aobljSJ7iA53lbb7dmqlAJAjhPYg2k3fWw53leW5Kgc8N6OPq2iIWntPk8vg/7WX/p5ePDnRtHt
-	SzVSu0GP6mpE3EuqKRMI2TvuLH3jOrCCkS+25656gOOyQ5MJTswSEBOV950w9vLPriZBeUBf/+h
-	TCldwlLstCFoDjrqnrJxE8hPZR3XnORxJOpuvodvadrp2aLfaakUH1Hhp1UrbJtw4k6/fDxhkvy
-	lwLsdQ1Ozh0gTxShOnEMgFmgN9mcPR7M5wUZv3PM/LcgoZ4yrhQFm6uFPxvPozn8mmVY9NQ2jc4
-	agKiJkxMrKGg6w5u3bYEA998+SRQHcMPZXj7Gz72eMgHIQSXpK6kPpgr8aZNGaMK3nxNGDvcxAT
-	Do1Zyqw++p5hpKPbG1YhQRTB
-X-Received: by 2002:a05:600c:e554:b0:4bd:8348:62c0 with SMTP id 5b1f17b1804b1-4bd83486547mr30984205e9.25.1797253538908;
-        Mon, 14 Dec 2026 05:05:38 -0800 (PST)
+        bh=xyYmG/QFFcBC3VXGiV/GTD99E5VdM+EbDoD5ppnoNCA=;
+        b=NwqJuTCNYMt8kQiorOrKbSYEDeFZB0cuTLe59WaoN+EA2p5OxAktUO9hF/+pkfyHYl
+         Bmg51DEmHDqTQnfnlwH6t1g/Pqc1c6NEx/Ny2qYrI539Rj7bk0J+P8OWW1M4qtgflX70
+         ez8i2iPrc2eRmKWP+YLL5F0dzuvGaTW4LaR7OT7iVVnaDfx2SVluKSzOoPaE388OjvbQ
+         OSAvWcVKGpH++/uQ/EJr3+uqG+g73EfHUzNakbIk8eEvVOqx5oAKjoo89C3u9ycVAA2s
+         5utvx5c3BD15CFP83tF9j8RPgHek6+5vu9CbCQF1aCEBlo/oeIuPFhhtpwASoK7lF1xE
+         Gs8w==
+X-Forwarded-Encrypted: i=1; AL+hErE1iZSHkSLGuewGfRA/P4F08gW8lI7gqEp5npCfGj/R6dVgy2S7gz40QWdnkHN1B57rC/btYlo2/8QG@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rRA3/dlaw6KgkIsmIjpUt41jrflUSUkTB9C49h3Z+71/wH/Zq
+	HRsEdQ+6vmijQVjur1F1wMbAPi9cHRs/TSq2v3x4r0Q4gCB/yNl+I73EngCix5cWv+Y=
+X-Gm-Gg: AZFdTZca0dc/DIYDuPXGg5h+IsUsyWz2KyZxgVvPhE/qKoL8NPqreqBgsPx/hnMAwiC
+	3FKX/chfGaCA/lAu35kwyl4By5/ApLErDydk6EPIzd3bejPxmCJpQYzRnnr3TmvOFtffMzv6943
+	8VVCCwhZmQVogtvCpBB+MMPs9HJXDDuXDB6Rwr1+AZPUb3hwcdc8kStoyvNwhcfiC/Q/I28hUxe
+	DJE8EMcGbSiUXUtPXY0OdSIV977ATfCckCnhejsBGoysJB5YDFO4pbLnZRnPErAwnB0IsmXT4Bl
+	YwbnfGLzNrfAWHyYzH8aZSBQmcp4iCUh2C5lfVd2BtPmeLgrNskVoAytW5Q/jMKoLxGNsxF19Bj
+	3VgmVr9eALRY/65clLJEksEVNbAVw1jLvDx6V/tjOfylEbmLUVrqp4hoqDzGCm3KSCDaq38DQIV
+	LZWmbYyovo+M6X4U3SmSyX83HwiqscvMlSAZrSRgnYZE77MJehCGO9eHVaxVdKyjWRIxwCo33K6
+	tzJQMa2MiNS9amVHmR+trmJ98fJYaK0LsBOx2vdV9fXOC5anVSy6QumfEmeVC8aFO4YDjfpdWoX
+	uto/LEYu8zdEzIOWi20QfS21
+X-Received: by 2002:a05:600c:800e:b0:4bc:67b9:d1f2 with SMTP id 5b1f17b1804b1-4bc67b9d3a0mr82829665e9.1.1797253539776;
+        Mon, 14 Dec 2026 05:05:39 -0800 (PST)
 Received: from fedora ([2001:1ae9:6617:a200:4752:c78a:bea5:1bc3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd819962f1sm74423195e9.4.2026.12.14.05.05.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd819962f1sm74423195e9.4.2026.12.14.05.05.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:05:38 -0800 (PST)
+        Mon, 14 Dec 2026 05:05:39 -0800 (PST)
 From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
 To: Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>,
@@ -92,9 +92,9 @@ Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
 	Qing Zhang <diasyzhangqing@gmail.com>,
 	linux-ext4@vger.kernel.org,
 	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
-Subject: [PATCH v2 6/8] ext4: test that a failed inline data conversion keeps the inline data
-Date: Mon, 14 Dec 2026 14:05:24 +0100
-Message-ID: <20261214130526.1892040-7-petr.vanek@e2b.dev>
+Subject: [PATCH v2 7/8] ext4: test that inline data conversion retries on -EAGAIN
+Date: Mon, 14 Dec 2026 14:05:25 +0100
+Message-ID: <20261214130526.1892040-8-petr.vanek@e2b.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214130526.1892040-1-petr.vanek@e2b.dev>
 References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
@@ -110,38 +110,128 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A buffered write whose conversion of inline data fails with -ENOSPC
-must leave the inline data in place, since no block was mapped to hold
-it.  Check that test_write_triggers_inline_to_extent_conversion() finds
-the inline data still there after the failure.
+Make the first extension of the handle fail, as if the running
+transaction was full, during a buffered write that converts inline
+data.  Check that the conversion is retried and that block 0 ends up
+mapped and dirty in folio 0 with the inline data.
 
 Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
 ---
- fs/ext4/inline-test.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/ext4/inline-test.c | 73 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
 
 diff --git a/fs/ext4/inline-test.c b/fs/ext4/inline-test.c
-index 6566617f5ef7..679c83d96a90 100644
+index 679c83d96a90..8b97c3c4d3af 100644
 --- a/fs/ext4/inline-test.c
 +++ b/fs/ext4/inline-test.c
-@@ -1250,7 +1250,7 @@ static void test_write_triggers_inline_to_extent_conversion(struct kunit *test)
- 	/*
- 	 * 3. Error paths in ext4_convert_inline_data_to_extent when
- 	 * ext4_get_block fails during ext4_block_write_begin (-EIO and -ENOSPC):
--	 * propagates the error and leaves no orphan.
-+	 * propagates the error, restores the inline data and leaves no orphan.
- 	 */
- 	reset_inode_state(ctx, S_IFREG | 0644);
- 	ret = create_inline_file(inode, buf, sizeof(buf));
-@@ -1277,6 +1277,8 @@ static void test_write_triggers_inline_to_extent_conversion(struct kunit *test)
- 					    &folio);
- 	inode_unlock(inode);
- 	KUNIT_EXPECT_EQ(test, ret, -ENOSPC);
-+	KUNIT_EXPECT_TRUE(test, ext4_has_inline_data(inode));
-+	KUNIT_EXPECT_MEMEQ(test, raw_inline_i_block(ctx), buf, sizeof(buf));
- 	KUNIT_EXPECT_TRUE(test, list_empty(&ctx->ei.i_orphan));
- 	ctx->map_blocks_ret = 1;
+@@ -63,6 +63,7 @@ struct inline_test_ctx {
+ 	int dirty_metadata_calls;
+ 	int da_get_block_prep_err;
+ 	int journal_mode;
++	int ensure_credits_fail;
+ };
  
+ static struct inline_test_ctx *t_ctx;
+@@ -176,6 +177,17 @@ static int stub_inode_journal_mode(struct inode *inode)
+ 	return t_ctx->journal_mode;
+ }
+ 
++/* Fail the next ensure_credits_fail extensions as if the journal was full. */
++static int stub_journal_ensure_credits(handle_t *handle, int check_cred,
++				       int extend_cred, int revoke_cred)
++{
++	if (t_ctx->ensure_credits_fail > 0) {
++		t_ctx->ensure_credits_fail--;
++		return 1;
++	}
++	return 0;
++}
++
+ /* --- Helpers --- */
+ 
+ static void *raw_inline_i_block(struct inline_test_ctx *ctx)
+@@ -1122,6 +1134,35 @@ static void test_inline_data_truncate(struct kunit *test)
+  * =========================================================================
+  */
+ 
++/*
++ * Check that a regular file's inline data was moved into folio 0, dirty and
++ * mapped to the new block, so that writeback writes it out.
++ */
++static void expect_converted_folio(struct kunit *test, struct inode *inode,
++				   const void *buf, size_t len)
++{
++	struct buffer_head *bh;
++	struct folio *folio;
++	void *kaddr;
++
++	folio = filemap_lock_folio(inode->i_mapping, 0);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(folio));
++	KUNIT_EXPECT_TRUE(test, folio_test_uptodate(folio));
++	KUNIT_EXPECT_TRUE(test, folio_test_dirty(folio));
++	bh = folio_buffers(folio);
++	KUNIT_EXPECT_NOT_NULL(test, bh);
++	if (bh) {
++		KUNIT_EXPECT_TRUE(test, buffer_mapped(bh));
++		KUNIT_EXPECT_TRUE(test, buffer_dirty(bh));
++		KUNIT_EXPECT_EQ(test, bh->b_blocknr, (sector_t)TEST_PBLK);
++	}
++	kaddr = kmap_local_folio(folio, 0);
++	KUNIT_EXPECT_MEMEQ(test, kaddr, buf, len);
++	kunmap_local(kaddr);
++	folio_unlock(folio);
++	folio_put(folio);
++}
++
+ static void test_convert_inline_data_and_rollback(struct kunit *test)
+ {
+ 	struct inline_test_ctx *ctx = test->priv;
+@@ -1179,6 +1220,37 @@ static void test_convert_inline_data_and_rollback(struct kunit *test)
+ 	KUNIT_EXPECT_TRUE(test, ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS));
+ }
+ 
++/*
++ * A buffered write that converts inline data must retry when the handle
++ * cannot be extended for the new extent, as ext4_write_begin() does, and
++ * still map and dirty block 0 with the inline data.
++ */
++static void test_write_conversion_retries_eagain(struct kunit *test)
++{
++	struct inline_test_ctx *ctx = test->priv;
++	struct inode *inode = &ctx->ei.vfs_inode;
++	struct folio *folio = NULL;
++	char buf[50];
++	int ret;
++
++	memset(buf, 'K', sizeof(buf));
++	ret = create_inline_file(inode, buf, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	kunit_activate_static_stub(test, __ext4_journal_ensure_credits,
++				   stub_journal_ensure_credits);
++	ctx->ensure_credits_fail = 1;
++
++	inode_lock(inode);
++	ret = ext4_try_to_write_inline_data(&inode->i_data, inode, 0, 200,
++					    &folio);
++	inode_unlock(inode);
++	KUNIT_EXPECT_EQ(test, ctx->ensure_credits_fail, 0);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, ext4_has_inline_data(inode));
++	expect_converted_folio(test, inode, buf, sizeof(buf));
++}
++
+ static void test_write_triggers_inline_to_extent_conversion(struct kunit *test)
+ {
+ 	struct inline_test_ctx *ctx = test->priv;
+@@ -1817,6 +1889,7 @@ static struct kunit_case ext4_inline_test_cases[] = {
+ 	KUNIT_CASE(test_inline_data_truncate),
+ 	KUNIT_CASE(test_convert_inline_data_and_rollback),
+ 	KUNIT_CASE(test_write_triggers_inline_to_extent_conversion),
++	KUNIT_CASE(test_write_conversion_retries_eagain),
+ 	KUNIT_CASE(test_update_final_de),
+ 	KUNIT_CASE(test_inline_dir_lifecycle_and_operations),
+ 	KUNIT_CASE(test_inline_dir_conversion_and_corruptions),
 -- 
 2.56.1
 
