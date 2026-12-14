@@ -1,94 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250783;
-	b=g5QBXTFNJIkdaMWhc4kdF699ifRo7wmoKAIyit/09u4uVyggzPL+PDONCzdA8TbyCUWk
-	 icl2vaLF/tk3qustXMk1rkYWGT1ZT0MdUVY9IKyivHomBwr14MX6n1vt+WAk1m+8hDa4L
-	 1Jz2t2vG31HaL7WnjJYa4BbSYSSSOHoYFoYsOhLop1DtlXOv/6sPDuKFjCupZ7XtbamK+
-	 x3R397KKxCigfX4EvBHLpkg9o4vlU8uCvqquJdv324rvpwBVq+pIU4BtsATZf1DcSYzIY
-	 8yXMPVe/lmM2Uo/IU1caPRricAXuF9MJxCkgdOqwJyiiW3/SQAk/vo1pN2eFVJ7a8tg==
+	t=1797250892;
+	b=OdXZrdxEeI2ARx6F2FXepi8SgitaY/LTUngjwZnWmMOP6alPK9vkuIsJAkhM0+ssQNTP
+	 BHCcbmvMdkzNOVl51IkW9NH7XyPLt/VOVUrC8FVLMe1l5n58JYpaxooEl1LLyMek8QAGG
+	 Bqp7qju9G5dV2BOM8rQpFFkkVRwSvgfS50Rt3RnkCS7Ci1y7623ELY1Yq0EUWUQSx8742
+	 Kr/fmKlRTjgCnQ7d1vvS2AERWJBr92MgUc7tu9wIPRW4Y1QVoqsDpwQSJZgyBkSsKILDF
+	 4tR8HK387am0AhB5Lb/rpxylr6fPyj+kJkSXRuUCSAFoAEl9ALms9eJrq9n6TP6MRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250783;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Mailer;
-	bh=CPRiaAAZFHaNPwfN0ZxYaYpHSIC74rTGOsOK9Mt+XZg=;
-	b=l1oewowTbcQjj/xbSi30r2AQRQvCLkKIQvvF4gpXYbdZVr/T5CshQjp0Yaml7uS+21mq
-	 Td79sZaMJlQ9MWIl63dymdjEbUSdESMYc0TNe+jAK4MA0cLXGg7fjoD1zMk7FMK4R95ui
-	 78AFQtgAgFpJuOlkNE5SYRQPq28p1cmANsAAGLkqqt6S+/ZEjBoREC+FNvAwKH4F7BtzN
-	 toRUmyUOdEE9ay2AODbNPiJL//SIppYEROMrsQwAIVHrDE2nw9oyoZfy/70O+efkF76y9
-	 1RSMxCoPygZn+y/8U6Xf6/LqDlclTtETEVfTb9xW23r2YD07dUPzCh25F6TU+v+GsPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250892;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	b=CgbSt320L0Pc0aNAWKlZiLOHAhWfWTPqbHKT73B6pEJN1DO9P+x+hy+dVcPWxICCinPF
+	 nQHoCbY8ksN8Ad64VReiMgXfOHgJtmxtX8XCoIcV/wnc2chZuQk5ibD2QeCP6M7hFo8fV
+	 1fDJD+DfQSth6UJu/m/9YKcu17bsclHcQhCDKhhTmImabKrJIbITGYv8LB7hyd4lUeEnv
+	 eS4kKvdgzGbWAHpm6l8HJwd/9CsWobrEbUhFt5+1L09Vy6SuM4tuRjVNKDDPVCTRQfp2n
+	 fChUKXtTRPR18ZdvQVmE3Xo5zAK6tgX2nvV0+vbOoqsi0o7H5N5hZgpliQ9j6QOUojw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO+EAIFC;
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F4D606A31D
-	for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 12:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F4D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A862F606A31D;
+	Mon, 14 Dec 2026 12:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO+EAIFC
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so23305435ad.1
-        for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 04:19:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797250782; x=1797855582; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPRiaAAZFHaNPwfN0ZxYaYpHSIC74rTGOsOK9Mt+XZg=;
-        b=OO+EAIFCpcvPOeqETK2mNhssOeREWYz/LIVuBxqDhYKrug0NGk11TIx/kRLe2NqriZ
-         nip8ONoAF2HKFQMhG1c4LFD3W+YRLDW/U4btLEZMNXkro56RHJ8wTxJ83sue1rpIhbXw
-         NaBxqywbhRlijCAaJoQNXNc6Iftc/Sv+snV0PQLY+MeuMcWfiUG6qil6H0Pabkre7Kzu
-         a6+Jt/jYvKu++y71e482vZ6oYGOv4Pil53H1wH2lFXd7LvfffLAtCww8PdpEz96fcYnm
-         zJ/JhJ10PsKHz86BZyu0Z92TPyx39ZhjEYwJNf0/qE8Ceq06+w1+mfO8q1UGUTlc2tt7
-         YeHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797250782; x=1797855582;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CPRiaAAZFHaNPwfN0ZxYaYpHSIC74rTGOsOK9Mt+XZg=;
-        b=paIUtcEUXHl/18e4RqwojhrgWrYLmbv/0Z5b69hfZ1VjiYzGdmPjjT9zjrXr/Q/dke
-         UmfwLePceTPBo888XwI2e63Muuc4dZb+EFxpSiKJHjVEeC+0jYZX+KUFOuutSMEWBenG
-         CV+WWn1uFx+yTty/nYETMPin2UeSDss3FQlEkBUS6ZDAZ51+6wi0wC/Dwq1CAtTBOsvV
-         wavq03P3XLX9V5EFgvw6DNrOg8/c9U0vfBhWiMnW4uweuFaPRkr/aPnjHXJHa2XFVL12
-         DD090yjSvC4BOtSuVfw9Ca61T7hMEa/d3gUoG3ZhQqy7WgLvS5pU2jhG34qVtwTDy/DK
-         emPw==
-X-Gm-Message-State: AB4q+uEHjUyw+7XG5rr1uewKuL5rcvlkDUAI1s7DK39NLIL+3kQ+CjBQ
-	v+QUBSJObEXcNeGUjnlbyBv5e5M2qda16ZN4Wf9jKEvPyOXfigVA9uOE
-X-Gm-Gg: AZFdTZcydETi5VR1L4Gw8ZgeG9qCwQTviPAZlQ+BdXH90D4FdLWPFkk6NbfD2aLFGLz
-	S4tvMKkeVJ+PQ/vtuxA2MFRKzjMXOY+8zhuUm9eMx/W3iRefGU9W1A7hbXBarIjd9mt6je24HS6
-	HbsUN5S+afJZBsqm3N6dhdmOLVRr/r+52VBtHcjxFd1GkkOE6MoOZDs9+b3BIeIAALw1xcdjSxz
-	Cqxauexn+U3heEEBr6xfKkanndXPRT1X9cyONgkQZq5DZxvwYg/YNzjweOvdIfpOQpy2YG9IqRu
-	jvjY1O1VNtQvPvLp+ZwrkrJNnrbepOPZcBiSLYFwfcIvc1Bkh3eQ4S+tdTG9z6NrpoRiRNF5AZ2
-	8T7MSd+2AuZTfRLpctwgsWZRHJJlK9bXlfZS0g5v/B232eRndFDgYWdMcVsIm71zC+J8RYKoDe/
-	yuKSerlvKIXQE9NVKgcuUfg8LASUVgH7sD9NFVoRmi2D7IZoLGJKmru+4I7N4lbrfrqF23EOOvB
-	b9Hj+snAf0PkP0m15Ych95sn0srwO5sssegw8kMavs7Osui4+4Aedb0B40S9Tcoog1o38V/vk/u
-	weCJwacDzPqckoSvhn2DHQ==
-X-Received: by 2002:a17:903:4b2b:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f4a91f5997mr49662175ad.7.1797250781786;
-        Mon, 14 Dec 2026 04:19:41 -0800 (PST)
-Received: from hhost ([2409:8a55:3160:60f0:9ec:2c0b:294c:c469])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d6138csm42438795ad.8.2026.12.14.04.19.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:19:40 -0800 (PST)
-Date: Mon, 14 Dec 2026 20:19:01 +0800
-From: Xingyuan Mo <hdthky0@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C391F00936;
+	Mon, 14 Dec 2026 12:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250892;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aBWb4kSJuuHtIEIsfkQxSk3ES5KmQ5p+kNvNn9B9MidMI19pV2DhShMMHpNQdqPEU
+	 KjoxB2ED0Jh2aK3ys4aJw27ds44BHG0hS0mjV0a10YSRs8Cry7+3cG3dn83ouA7Z3O
+	 J31Yb5hjTZaJRy5fKEt1ADm4Pryv5B/Ry/ecuNPsTq6P9ZBO8DvdQDkb61voVOFFwC
+	 A2ElbE64CMZlQxLKM4OF29SPUzjd9Ru9Um8+CheTsY+cov2KLOO7rJcRZ8xdNUX0Be
+	 r1V8PmQSpdT/coc7+ovR6aofDcB/eMulOU5Zc5/4sTUFKIytlLLGxZDhcSrrl2DLW0
+	 w6HwZs8g0iCkA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>,
+	Nitesh Shetty <nj.shetty@samsung.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Dan Williams <djbw@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
 	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>
-Cc: "open list:EXT4 FILE SYSTEM" <linux-ext4@vger.kernel.org>,
-	Xingyuan Mo <hdthky0@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v3] ext4: set DQUOT_NOLIST_DIRTY at mount and remount
-Message-ID: <20261214121858.3245940-1-hdthky0@gmail.com>
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Pavel Begunkov <asml.silence@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	gost.dev@samsung.com,
+	nitheshshetty@gmail.com,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Mon, 14 Dec 2026 13:21:16 +0100
+Message-ID: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com> <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -98,120 +91,47 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mailer: git-send-email 2.43.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1777; i=brauner@kernel.org; h=from:subject:message-id; bh=JFq/46Yu3rYZUjpMVqSJjY/UJJVdnhyTwnyMP6b7uxo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9891YE6wcFnURSdmcYAEieS+D/4lGy3Rbrp5 0oLgUPeLg+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/fPQAKCRCOsFbVPuyx LfcKD/9VJlPKbBANiWVETvK3ijhBFTQfWmG65wQ3RFCRpxooZioPhC9QSsH5PWUm4Bn5fo0Vac3 ZhH1BW/n4nqXof462plaoaY8lmFb1qR/FPiUZ3rmz+QoI6Lkzmn72Uv337eO7KIWN5N4sOdfJsZ 2j2k6dzOwSpDhtNtt9AOnJmspKjaG+L5ch+CYzbqXtkWV6dG52Q6n+td6oq2ycNOtf0mXqZg3X/ Bk5g4TyTpi8LurjrvheeYvZGRlXMqbJvmIEkyD9MlUXHe39oNIExMo+D/NOUvFEej3Yex049/ak 0IFQyQtF3fk65++mMzh3bXAR7nqSHsIo/bcaqCAub+F3k1snzaxzoWDmLPHf3mYZ8jVbHxehABn vGJ08btXmPNGABpMfVg9Rs91bF6cx74R4fnKtUrruS1pDVL5KzdO89QXw8gb+uBqbtitTOhD8hv HW+mj+5DUhtoF7z7I1epJQrxI6+DWoAIGJvChfR9tNNmgae7cmK18k8RZZvjhqcwCUuu/pdtYgh /+aZUnyxCpLuThgx7ZW0ShU6KrQzmVx5aNUPPECdHCzYdOARIcWlFecTGqlsAhWNQKZWLgnSa3E yQQmCN98J3cniNHK803teYd57MLZNsUWGZwCbwkNaRrfi6cwoKWpjm8c8KG5R4oK2fEp6Rc12KQ xELScRlum+
+ vCcMA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-ext4_quota_on() sets or clears the per-superblock DQUOT_NOLIST_DIRTY
-flag from s_qf_names[type] before dquot_quota_on() runs, so a Q_QUOTAON
-that fails afterwards (-EACCES for a directory, -EBUSY for a type that
-is already loaded) still flips the flag. With usrjquota= mounted and
-user quota active, root can therefore toggle the flag at will by
-alternating Q_QUOTAON(USRQUOTA) and Q_QUOTAON(GRPQUOTA).
+On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+> A new dma_buf_io_tag() file operation returns a tag for the device a
+> file does I/O to, or 0 if it can't do dma-buf I/O.
+> One registration serves all files with the same tag.
 
-The quota core reads that flag without any locking in
-dquot_mark_dquot_dirty() and clear_dquot_dirty(). If the flag changes
-between a dquot's mark and its clear, which are separated by the
-sleeping ext4_journal_start() in ext4_write_dquot(), the clear takes
-the bit-only path and leaves the dquot linked on dqi_dirty_list with
-DQ_MOD_B clear. dquot_writeback_dquots() then spins forever on it, and
-once the dquot drops to refcount 0 and is moved to free_dquots,
-dqcache_shrink_scan() frees it while it is still linked. The next
-list_add() of any other dquot then reads and writes the freed object.
+No, please stop piling on ever more file operations just for dmabuf. I
+granted one which seemingly also got merged last cycle without an
+explicit ack from any VFS people. This is annoying enough already and
+next time I'll revert this.
 
-The flag has to match ext4_is_quota_journalled(), which is what
-ext4_mark_dquot_dirty() tests, and that only changes with the quota
-options. ext4_check_quota_consistency() does not allow those to change
-while any quota is loaded, so the value is stable whenever a dquot can
-be dirty. Set it from the options at mount and remount time, next to
-where quotas get enabled, and leave ext4_quota_on() alone.
+Now you keep piling on. First taking a rare FMODE_* bit and that got
+dropped thankfully. Now a second file operation. What's up for next
+cycle? Three more file operations and a couple more FMODE_* bits?
 
-KASAN report:
+You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+whether the file's data is still on the device the buffer was registered
+for.
 
-  BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x2f/0x110
-  Read of size 8 at addr ffff88801c1dfdf8 by task poc-q1/343
+But that can be answered where the bio is built? iomap knows the device
+for each extent and the block layer can simply refuse a dma-buf bio for
+a disk the buffer wasn't registered on.
 
-  CPU: 0 UID: 0 PID: 343 Comm: poc-q1 Tainted: G W
-  7.4.0-rc4-00571-g9437ee8b6cf6 #1 PREEMPT(lazy)
-  Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS
-  1.13.0-1ubuntu1.1 04/01/2014
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x74/0xb0
-   print_report+0xce/0x5f0
-   kasan_report+0xd6/0x110
-   __asan_load8+0x82/0xb0
-   __list_add_valid_or_report+0x2f/0x110
-   dquot_mark_dquot_dirty+0x15d/0x1a0
-   ext4_mark_dquot_dirty+0x77/0xc0
-   dquot_set_dqblk+0x306/0x830
-   quota_setquota+0x305/0x390
-   do_quotactl+0x750/0xb60
-   __x64_sys_quotactl+0x113/0x280
-   x64_sys_call+0x183a/0x21d0
-   do_syscall_64+0x11a/0x620
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+That was even part of the first XFS RFC. Then a registration can be
+used with any file whose I/O ends up on that disk and you don't need a
+tag at all. Why is that not a design that's acceptable?
 
-Fixes: 91389240a252 ("ext4: Disable dirty list tracking of dquots when journalling quotas")
-Cc: stable@vger.kernel.org
-Suggested-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
----
-v3: https://lore.kernel.org/linux-ext4/20261211080303.2732824-1-hdthky0@gmail.com/
-- trim the KASAN splat per Jan Kara's review, no code change.
+And whether a file can do dma-buf I/O at all is answered by it
+implementing ->init_dma_buf_io_ctx().
 
-v2: https://lore.kernel.org/linux-ext4/20261203173240.2282734-1-hdthky0@gmail.com/
-- Set DQUOT_NOLIST_DIRTY in ext4_fill_super() and ext4_remount() instead of
-  ext4_quota_on(), as suggested by Jan Kara, and drop the flag handling from
-  ext4_quota_on() entirely so a failing Q_QUOTAON cannot flip it.
-- Use ext4_is_quota_journalled(sb) instead of s_qf_names[type] so the order in
-  which quota types are enabled cannot leave the flag clear, as pointed out by
-  Sashiko. Quota options cannot change while quotas are loaded, so the value
-  set at mount and remount stays valid for as long as dquots are live.
+So ->init_dma_buf_io_ctx() stays the one and only method. No second
+method, no FMODE bit and nothing in struct file unless there are
+convincing arguments why this doesn't work.
 
- fs/ext4/super.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+And even then, at least have the decency to do something like:
 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..0dd8d0be57229 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5803,6 +5803,8 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
- 		goto failed_mount7;
- #ifdef CONFIG_QUOTA
- 	/* Enable quota usage during mount. */
-+	if (ext4_is_quota_journalled(sb))
-+		sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
- 	if (ext4_has_feature_quota(sb) && !sb_rdonly(sb)) {
- 		err = ext4_enable_quotas(sb);
- 		if (err)
-@@ -6943,6 +6945,10 @@ static int __ext4_remount(struct fs_context *fc, struct super_block *sb)
- 	}
- 
- #ifdef CONFIG_QUOTA
-+	if (ext4_is_quota_journalled(sb))
-+		sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
-+	else
-+		sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
- 	if (enable_quota) {
- 		if (sb_any_quota_suspended(sb))
- 			dquot_resume(sb, -1);
-@@ -7292,13 +7298,6 @@ static int ext4_quota_on(struct super_block *sb, int type, int format_id,
- 			ext4_msg(sb, KERN_WARNING,
- 				"Quota file not on filesystem root. "
- 				"Journaled quota will not work");
--		sb_dqopt(sb)->flags |= DQUOT_NOLIST_DIRTY;
--	} else {
--		/*
--		 * Clear the flag just in case mount options changed since
--		 * last time.
--		 */
--		sb_dqopt(sb)->flags &= ~DQUOT_NOLIST_DIRTY;
- 	}
- 
- 	lockdep_set_quota_inode(path->dentry->d_inode, I_DATA_SEM_QUOTA);
--- 
-2.43.0
+int (*dma_buf_io)(struct file *file, struct dma_buf_io_ctx *ctx,
+                  enum dma_flags_t);  /* DMA_BUF_IO_INIT, DMA_BUF_IO_CHECK */
 
+and stop bloating file operations.
