@@ -1,118 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275419;
-	b=iEdGFcUQ8oqqE3XQ6eedSiOv2LbqK7WJjmDOUCJACXPKD9ir5tfrHVYsiPas7UtwaVGX
-	 WImbVfXYhNljlCoE6TTTNrTQxskKij59g2dkK0LKSqpLG38dUmkiVTMbTLZyqw2VOVfJK
-	 f4yQBoi6d/3Y24vody8kVYi1BZAyWKgbEZTOk+LFmNtG/N3Ay36pGcdSiV1zf0K4M0mwF
-	 vytEygTQugxelwfO4KEEiFVec9VmUj0otTPt9n14znLJsCwlcXh8YYsm7Q2h0hi7z4Ixt
-	 2PJRqwcG1eAvtdIjosBc/Z9jiTxY3sdR5Go3Vy3rCxgJ/edFQ9Dauu1MZAz0xAv+JvQ==
+	t=1797300346;
+	b=wvOMKmznlK86iGyAOUQAmxhtz/e7g3ex+7pR96C90TvNtYzdcfwKnZv4gflxbmPxbM7C
+	 qUa++22QYDjniPah5d2PA5OMFypONNAJB+HapUDexAyeBlIHW/no8vFnn+LHl8qerIMFR
+	 R9ZIre43zGCZCI5WZVecDopO9AsX86PGkB1VTsCQhv4Cy0m7Q7tJcaIVW2BbBLlNqC354
+	 GSS+CmUzks+CpRRhg4jBfLStgXZYGMGx81n+2YPmH83RfsqqveBTlkehVFF6fL+zPk1Im
+	 PlNk1Ki6dQVF61O+HDSvrhe0RbIx8ic2HHzuL2y5ZxkjGLq2YYtvLDMrW46FOGyte8A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275419;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-	b=YqBKApeCZ3W2aq2a6nCVze1+BLqSe6XhJ1oKdNUwDU+DdXlfZFKnP3h5mcoFtmhXctRG
-	 gKY232EB2TjHu3KhsjjmR0A4JCvWeAokGnRnbE//BBc/LMHlFHRYXWWiEdvD2vMGf1SL4
-	 J66bZDT58J8pTS9LaN3rGjz9EgVaZHQ1M1csomJeccKUMWjYdEo/XRj7aHkprrirMQiph
-	 onuam9ni5gkHzpUhPW0+6mEFOKVcsyperF11M77ExBUwEeLKerveQcl0/qGZy1x9fjEeE
-	 VvVbFnkqXHmT80xuYhrxx2XAOZgMJ8THtFBbCvltGsXeMqBMuaeX/cgEynhk31V4ltA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300346;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	b=lWqdk1o6+QNX674hUo1l8O6WMMatRDKbon7NnoMiOIDsYw/SwWT3N7SzXHKiT7sY1wbo
+	 qcvgI3KSUgUCKX8OGKIvxUzhPDtu8pihuaFFk4+irxZqXxfXXvEjVZ0e5I/7bdFYA38T9
+	 wWX+FlssXqMvArDpBvEjNJUlYq7nftd+wA6w2Ws3plhpT1e/T2wvU4sVxUrnAZNjxNdvF
+	 ZaBF3NIb5wFBu8iy5Ql1UbfmqY3xyp8Zh2E4dTlFYcx3jTCfupMSHR7JM0IaFhb8iuI/g
+	 JqKuLSH3ltQoi0h+fy7+PAUBELYNVg7YfnWQnQuKe+v9WSSHrnLCYOi34sRI0It3Uag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R9rxTkwS;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mmt6un5b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED73E606A336;
+	Tue, 15 Dec 2026 02:05:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797300345;
+	b=AW+AmYZIEbMn+hjTo85W7khfQnOmYpPmcbeln2hTMo1Y81wvKJWwq/wKPXAtX3Qc5kmv
+	 Ips7odaR2cv+12Mh8ydSlWhKCNcLn9qmK9YJx9OqTp0DaAoGruL2kwr5boTiW6o/Aq+24
+	 KkKZVhR8yXDlLcqr8FV6Xb84Nydh8pYkAEybnRCH68VUqnbZszFEcxkI/neyRXIE9jHG0
+	 ecbMDmGbYnpC2xlsm6JsR5ihPK+zhdkYDkbe9CSBOmn+suJm5+WYu2qDq/8hzm+u3Pv/z
+	 OXkHomr8TcO8wQKKRP3yvBixz9ZhEsxIWpAc0NCZZO+DpCHcob0vtjoiCHUUGpdEMSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797300345;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	b=m00xUeaOV2hK/q11UY7Jv/IePZbn5QwABg0R+t6a5IAeygOHhXKFcD9+/hXqgDX3GIUs
+	 V7Q9nQp+TWqSo5LiMQp2F6GgLPPkofjNS+HiEjlrT8BIp4/KaFoIhfVtBOR0uAoTzNWtS
+	 lxPOjo9PAKSQwVOQDN61Lbg4zODIz8Vr0R7HXTL6FDr2GEkcig6LsMy1DaL7VYHEqaBmU
+	 jRbJp0wwHg7UJbmPnkDNZIaR9VxN7ej5oeEP3wwfkSR6aNfEgXlD096zCsxcwbpWLRBh8
+	 gRQakbSm7EpbQGwN79Qp00d95wWn2YdSyKV2wM5XG7YrZoE1rpGWnPe5Mi3gI9z2Vbw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ED3606A33B
-	for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 19:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94ED3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=R9rxTkwS;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mmt6un5b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797275417;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-	b=R9rxTkwSERwNsdZLOoGFEZHjTm1+UoCX88BXuC31cGBDlOLWBdMXUmB1RTAt2GHu/cLQ/N
-	eW3Q3TcNdF9ed0LBRrIzDTzoUECfFnKIlFosfsj+H/8jBp5rswq+2SY5sdtHTPH9mFjhCW
-	KxyaM++Esd+mx+n+WOA2EklkRQKF6lo=
-Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
- [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-372-HA8dvlHrNkKTrIEx5vmkEQ-1; Mon, 14 Dec 2026 19:10:15 +0000
-X-MC-Unique: HA8dvlHrNkKTrIEx5vmkEQ-1
-X-Mimecast-MFC-AGG-ID: HA8dvlHrNkKTrIEx5vmkEQ_1797275415
-Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67dcb5f084cso5534d50.1
-        for <linux-ext4@vger.kernel.org>; Mon, 14 Dec 2026 11:10:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797275415; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Yms0n0OzSl0ERLyeTXRlfJx8LXrhPARef4IcEzgUBuhQHSaW3sRZX7wi3U87ja54oa
-         GMakmJixDYsWt7ylddsE2H89OU8VR7cREIN3S4rc567o54Ks5uLpzmVoFxEU5G0gEU2b
-         5aegdo8OgrfAhYQgOws/Qe86KSerL6fRHntwzut9Kmj/8b46pl7MnnZG4gbaeBdhH2CV
-         Kc6ZBjbRH0I5ffg8WTkLuWU2l3GnT7E7sDOvrv7VOEwHtjrsouHwD/ghSjhIAZMOSVcF
-         rrOzvkJRQBF1T9oMUhYFoXZ152eAArwrF2DuBQ6EyOEQLm1DILeLGVs/kYNbxLoPNvyb
-         D81Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-        fh=mwp8LG7BkIsdBCC4h/IbeoUJjuzEEV+WHmdi234Omxs=;
-        b=EWTcx9cZBKwaOg18tl2zf2V3ilXgscd1wYE/y1sdnh0UNBOoQ9hXher3Uk0XXpMHtZ
-         x76Vs2vUXv0Cq6ySAp/zCYA3GHNBw74yfqhFBnigy2zTaDsoAvg/6UAjgFWLJONdl4iB
-         8Z0PNO6UV6HrZmbwKgD+Y+WIIZwEMa/7RFQHFwOx4SUHdFB3Se0oOmfj+9WKJ1Q7aLEQ
-         hg2C5rnIcYG9T+hYDtgvRighj+WNOnu74Ux9zk60Jp36kneKRm0poxWtsn53juCwhEyM
-         3dR+MaNJtyYeD5Kz8ifHIt5BcZ1bWVmmmJXWOBlp0lu3x1vR9ss8L4A+4AS4nJW9LZIO
-         Vgug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797275415; x=1797880215; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-        b=Mmt6un5bCmG+yfdUML0DvZuvGVsIXFm3diG3yhro/9i2dadGMB9gY7rTIJsf8qslct
-         FZUcmu0aKh6KdITLHm5H3lD1rLP2QoPiyngALa5kPpjt6HqtO0Y0B7GIgPNawK3K2aW8
-         8SquG5+W4CWNkDZjc//KpQOGpyQ24BU9iYXT6wX6u3nchybioVzJ7o9rKKQviXZA22Ur
-         g/QeB66hautuz2uoN+nQvHV2SpKKTpRc3PsRHIDLtwr/J+Xwq6dBTscUlCRupje4oqK2
-         ULw2hQ3DtAe2j37WJgXz/07VoSaWaR3KaDbNoG69IOzj9VJ+SBBOnQZ7zbALGBH1jO6N
-         qyeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275415; x=1797880215;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rFGFrHMzrIwUp0z5JtUv/l4GAJUG4a/Hv3ndyo+Fs6Y=;
-        b=0zPxjSvBA0NgplsOoady67Me32TWLk3Buz+jXcOCt+DCbfJSb3rEGucy/yorxtQCUp
-         cM0zOgN9kabfuCKSiTbbv6g354x4H2oNtJDvRUIadIRHaFOXM11MkXSsARonmVIMWLq7
-         6zF/5nxJkEqds51zDtwr3TU5w/GuemIvVqtGyhISG4/HBy5+xatSlZNMS/CyJHkzFHNX
-         LY9v6rnTGTCgUp+bEcGFfqG/tnU8bEbl0t1vlYg4/WJhC+1lLRpKI2/e5HryR+KzikQC
-         rOXTbM4jvE6QW7uCs5k0XWXFRrjpfP4q5UTszg0r3Vs1tUORWhfgKmaqRPxOonswQ+xW
-         bA1Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6kFuuSTDz5t1GYTZTTgErjCiMzDF9huoN78iYPvzX3rXTzIuwR/Ty43B1OoTMPsHLbsP/p6W6lRId@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmYvsI3qwXt2lpf4IJfP/01Hiev/PR9s+EmLuau+Ab6K42y4xg
-	xXjVzngfHZEPnG7ue1iidHu6MJIrX7Vs1WuHOX74P0kauMahe4MmMRbm3Hx+X+PK12QfK+qUEZQ
-	Egpq34tLRuyOERS2FhuW+2E5hSNy9RJjAkh01SsxErSHkhByhZGMTnfOv7+xbb8rrL7Wf41rCaU
-	wbH5uaeKKyoUH6U44FGfdmnO0y9W1o7U5j9f+ZFQ==
-X-Gm-Gg: AZFdTZdImZ3gAYSmOG0s1oab1Mfb/WALo/AxOba3BeateqxsgL15giZN6aNkVxRs/vC
-	QTv4LF/q6TGYj5vL6zr7cRX0Qe0cYS4VeKfCZi6EfrG/Da1Xp33iz2xdw3qBbP5HAB9E+Ns8ene
-	nuQmc+9icNwCbnuZel/v3JueBVNNeqfTAwgiKI4pd9MAxev9x5kBqdWJmDBER9XdkDNg6Hve0JD
-	EU9Rrp1imvWHvOlgYWi0EfTKzUHR0BMpyunsNvoRdjuOg==
-X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id 956f58d0204a3-68067e16295mr2466111d50.116.1797275415150;
-        Mon, 14 Dec 2026 11:10:15 -0800 (PST)
-X-Received: by 2002:a05:690e:11c1:b0:67d:b995:a5af with SMTP id
- 956f58d0204a3-68067e16295mr2466098d50.116.1797275414715; Mon, 14 Dec 2026
- 11:10:14 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id E8F261F01564;
+	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300345;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I9mWDqLD+VwSrBohkNMGEjbx4Lnj3hhsciveeR37htKKTtNYkTItvUSz5+UUB9DVo
+	 2Pu8Rg7fbfJ5X9fZh4SLK+tR5G809r6j0UhwXtEQBrPirpSfCjvSCsUPsTLkJZn8Np
+	 KBcuFWqoVNxgyYlN34xeOncfSpCbRRLNU3Z8uVJUsttob/JNra6yHHVp/00MF5N7T5
+	 8ivB8UdFAFvlQwq9bMvNGTNqdsvE2/Haj6bTgJ0DQfcwpEScrVZj4pnaSux6bGmEcW
+	 HOm8tbQEdfLkWYujrFJrINpukVnlYCIS4iFVR3w+RI2CtTxwQ57GpJUxURS7w+GGs4
+	 3xZfzAhY/U88g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7503E53EF6;
+	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Mon, 14 Dec 2026 21:05:41 -0500
+Subject: [PATCH RFC v5 1/4] iomap: add a flags argument to
+ iomap_zero_range()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -122,80 +83,238 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
-In-Reply-To: <20261214-work-fiemap-kbuf-v1-6-f7b64765130b@kernel.org>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Mon, 14 Dec 2026 20:10:02 +0100
-X-Gm-Features: Aa3M54q81AxzK5q0CBe70u0xA38VaSitncQ2tERB40OCIFM9ArxO8ZAEkeKLYJU
-Message-ID: <CAHc6FU7xaLucNpiwT_MXLVU98uozRnKOCHcH4-YcroRN8rQ8Tw@mail.gmail.com>
-Subject: Re: [PATCH 6/9] gfs2: don't handle page faults in gfs2_fiemap()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
+References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+In-Reply-To: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300343; l=6855;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=K0xZpaZC3kdetczixbuwmH5Itf204ylsRiyaYK7ldxE=;
+ b=TITGVXQFoCZNimGcFXrwSkksWDad8b1k8iolot4HFt4MI+Oho/TGDOTeZAgOT7cQykMR+SgJb
+ 55LHzgz8PjZCi363RbPaid1Nk+LXjzmAj5QdcchHcJzfEyjfhUD8D48
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 at 17:43, Christian Brauner <brauner@kernel.org> wrote:
-> Commit e411d74cc5ba ("gfs2: fiemap page fault fix") disabled page faults
-> around iomap_fiemap() and faulted in the extent array by hand because a
-> page fault on the extent array could take the inode glock recursively.
->
-> The extents are copied to userspace after ->fiemap() returned now so
-> there can't be a page fault under the glock anymore. Remove it again.
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  fs/gfs2/inode.c | 16 ----------------
->  1 file changed, 16 deletions(-)
->
-> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> index 2c2dc459c037..fccfa8d42873 100644
-> --- a/fs/gfs2/inode.c
-> +++ b/fs/gfs2/inode.c
-> @@ -2206,14 +2206,6 @@ static int gfs2_getattr(const struct mnt_idmap *idmap,
->         return 0;
->  }
->
-> -static bool fault_in_fiemap(struct fiemap_extent_info *fi)
-> -{
-> -       struct fiemap_extent __user *dest = fi->fi_extents_start;
-> -       size_t size = sizeof(*dest) * fi->fi_extents_max;
-> -
-> -       return fault_in_safe_writeable((char __user *)dest, size) == 0;
-> -}
-> -
->  static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
->                        u64 start, u64 len)
->  {
-> @@ -2223,22 +2215,14 @@ static int gfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
->
->         inode_lock_shared(inode);
->
-> -retry:
->         ret = gfs2_glock_nq_init(gl, LM_ST_SHARED, 0, &gh);
->         if (ret)
->                 goto out;
->
-> -       pagefault_disable();
->         ret = iomap_fiemap(inode, fieinfo, start, len, &gfs2_iomap_ops);
-> -       pagefault_enable();
->
->         gfs2_glock_dq_uninit(&gh);
->
-> -       if (ret == -EFAULT && fault_in_fiemap(fieinfo)) {
-> -               fieinfo->fi_extents_mapped = 0;
-> -               goto retry;
-> -       }
-> -
->  out:
->         inode_unlock_shared(inode);
->         return ret;
->
-> --
-> 2.53.0
+From: Christopher Lusk <clusk@northecho.dev>
 
-Reviewed-by: Andreas Gruenbacher <agruenba@redhat.com>
+Add a flags argument that is ORed into the iter flags. All callers pass
+0, and any other value is rejected for now.
 
-Thanks,
-Andreas
+No functional change.
+
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+ fs/ext4/inode.c        |  2 +-
+ fs/gfs2/bmap.c         |  2 +-
+ fs/iomap/buffered-io.c | 10 +++++++---
+ fs/ntfs/file.c         |  4 ++--
+ fs/ntfs/inode.c        |  2 +-
+ fs/ntfs/iomap.c        |  2 +-
+ fs/ntfs3/file.c        |  7 ++++---
+ fs/xfs/xfs_iomap.c     |  2 +-
+ include/linux/iomap.h  |  3 ++-
+ 9 files changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..109eebfe87d3 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4906,7 +4906,7 @@ static int ext4_block_iomap_zero_range(struct inode *inode, loff_t from,
+ 
+ 	ret = iomap_zero_range(inode, from, length, did_zero,
+ 			       ext4_iomap_zero_next, &ext4_iomap_write_ops,
+-			       NULL);
++			       NULL, 0);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
+index 09884f698d91..b233e6eb3745 100644
+--- a/fs/gfs2/bmap.c
++++ b/fs/gfs2/bmap.c
+@@ -1321,7 +1321,7 @@ static int gfs2_block_zero_range(struct inode *inode, loff_t from, loff_t length
+ 		return 0;
+ 	length = min(length, inode->i_size - from);
+ 	return iomap_zero_range(inode, from, length, NULL, gfs2_iomap_next,
+-			&gfs2_iomap_write_ops, NULL);
++			&gfs2_iomap_write_ops, NULL, 0);
+ }
+ 
+ int gfs2_clear_beyond_eof(struct inode *inode, loff_t end)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..06d64417b18c 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1770,14 +1770,15 @@ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
+ int
+ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 		iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private)
++		const struct iomap_write_ops *write_ops, void *private,
++		unsigned int flags)
+ {
+ 	struct folio_batch fbatch;
+ 	struct iomap_iter iter = {
+ 		.inode		= inode,
+ 		.pos		= pos,
+ 		.len		= len,
+-		.flags		= IOMAP_ZERO,
++		.flags		= IOMAP_ZERO | flags,
+ 		.private	= private,
+ 		.fbatch		= &fbatch,
+ 	};
+@@ -1785,6 +1786,9 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 	int ret;
+ 	bool range_dirty;
+ 
++	if (WARN_ON_ONCE(flags))
++		return -EINVAL;
++
+ 	folio_batch_init(&fbatch);
+ 
+ 	/*
+@@ -1830,7 +1834,7 @@ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 	if (!off)
+ 		return 0;
+ 	return iomap_zero_range(inode, pos, blocksize - off, did_zero, next,
+-			write_ops, private);
++			write_ops, private, 0);
+ }
+ EXPORT_SYMBOL_GPL(iomap_truncate_page);
+ 
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 1861d0f07fef..7f7f4ca8ac52 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1323,7 +1323,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
+ 				   end_offset);
+ 			err = iomap_zero_range(vi, offset, to - offset,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err < 0)
+ 				goto out;
+ 		}
+@@ -1339,7 +1339,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
+ 		if (from < ni->initialized_size) {
+ 			err = iomap_zero_range(vi, from, end_offset - from,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err < 0)
+ 				goto out;
+ 		}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index b799e6668a69..6a12ea170280 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2597,7 +2597,7 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+ 			err = iomap_zero_range(vi, old_init_size,
+ 					       offset - old_init_size,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index b459d3e6e5fa..8b4941c10339 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -368,7 +368,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
+ 				NULL,
+ 				ntfs_zero_read_iomap_next,
+ 				&ntfs_zero_iomap_folio_ops,
+-				NULL);
++				NULL, 0);
+ }
+ 
+ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index 6c84a3e1c7fe..91c7ebd40378 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -319,7 +319,8 @@ static int ntfs_extend_initialized_size(struct file *file,
+ 	}
+ 
+ 	err = iomap_zero_range(inode, valid, new_valid - valid, NULL,
+-			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
++			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL,
++			       0);
+ 	if (err) {
+ 		ni->i_valid = valid;
+ 		ntfs_inode_warn(inode,
+@@ -559,7 +560,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
+ 		if (tmp > from) {
+ 			err = iomap_zero_range(inode, from, tmp - from, NULL,
+ 					       ntfs_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+@@ -577,7 +578,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
+ 		if (vbo < end_a && end_a < end) {
+ 			err = iomap_zero_range(inode, end_a, end - end_a, NULL,
+ 					       ntfs_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
+index 50eae7ff6145..5e334cb6df18 100644
+--- a/fs/xfs/xfs_iomap.c
++++ b/fs/xfs/xfs_iomap.c
+@@ -2392,7 +2392,7 @@ xfs_zero_range(
+ 				      xfs_dax_write_iomap_next);
+ 	return iomap_zero_range(inode, pos, len, did_zero,
+ 			xfs_buffered_write_iomap_next, &xfs_iomap_write_ops,
+-			ac);
++			ac, 0);
+ }
+ 
+ int
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4f..6d1146890911 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -453,7 +453,8 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
+ 		loff_t end, unsigned int *iomap_flags);
+ int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
+ 		bool *did_zero, iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private);
++		const struct iomap_write_ops *write_ops, void *private,
++		unsigned int flags);
+ int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
+
+-- 
+2.56.1
+
+
