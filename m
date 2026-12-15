@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355747;
-	b=Q7HhTTu6Os3I19CjHy04TfaQEvcoevYZxrtPb8gT+XMD2mgLtljAZh98UK9fgK9B1c/T
-	 PF1XzNN7akXTXuxoW+ayOtfFlU5UKVjLfzDUxgobWRzamCA9ZEBYSCopebcf+7BeU/NR1
-	 ZdyoAHPKI2sHO+xtOmjn5g5Ft5MfHpqbwGXlqevGVw9jdKXye0eud1qKZwGvZBCNwZK6p
-	 4xNkqIdibOsf/+813PfOaYDgIOOLIuCQN8oDp739AxPlnb7fbfESA9lUI6kvWexxLPw2s
-	 wn7zTyPaBVCAiCI/YKrNhcHQNYHCMA2B6fM3bubpfk8jFG48qheEBhdZZy30L188JZQ==
+	t=1797373305;
+	b=B2xlOcBEQIYaWfWef0EswDj6Z75dY+li4iqvsGPHNidvaVaXyZ22A3YcrRWhqorPqbKc
+	 pdG/KT4ySYY1Xw1BfAd8xYcwOyCZFtq5H1ve5Mb3Nhzvs50+2JqH1om6j3ha2lygdy9Ci
+	 3ITMtwWjujtmDHlDJxUJMBmus3oPA3RDaICdDCTt2NdRFzSuS8t2JZuq93qO7X2UUsOn7
+	 lxZYaVtMmwzXltD2xNqa0QEyfFKRLgDzMeOxE4hBZyTaY8ST2X1We9HC1HS98E8+UF/pO
+	 +tKGy8ExSHc+CxkM+i8L11ZqymfVqJpgTINbJ+TGN1XrQfq9KjGp6uxfh9YHWr1HrBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355747;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s2hat8MsmiQvE09lWJGnAKchVnPr2A7CZqKTNsSQfkg=;
-	b=f9qTc45kdnBCVNSZFzjFyLlKlZpzvVlJrzM087aGOCtOXG52gCfjh1CEtobScHSA8Mbt
-	 GdhauQ71/nAEHDuh27vewbqI4bR7zgA2QQHWJSqV9wn6DTvXB1f8KTZ6yxYaWBawUsY9V
-	 6+kZ2j3PEH9UNwrJnj/0sRZV4gtt2F5Zail/FlWVcUvRgiDOssGiD2grDMd9ZZEzil7Fo
-	 AbMO47IuL78gs/KI9nb+vrN9RVMAfauLAx8l4mkwzqHUn7tnKYkrmNKkFzuG6RfebjndY
-	 0XO0h5WowxQ1UcV4KAPPMlNYo4I5adAprR5HU8rYORUr2mPb/Kk+oDnRfRT+qCKRUJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373305;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
+	b=U1hxl4NQ7Is2rYhtpD3kCIjeat2dzmjaZla1hsZMUQLD8wcTWv00ww5+v7b6n3C/qFQP
+	 6skUFrW+5iPjudVt1Eoa8vdfB4qeXxrblR4DOPLhs7LkkW/NVeyesDpowblPWKlZsDHkh
+	 /qFHcpELkb1J3j13UFhCVbob+GZb6hvAzQBtcKxFt2rLZOxvILYj9wTCvkvC8khpGOmJj
+	 Tb6vw3pe2cPZvjef1NRuw3SmkU8IjCkCboaSkxO5Q/Q1KfpWOqe7lf9pb1IVC9AQY/z53
+	 SYDhvdKjoS8ASTouzoyg+HhMvmnzbAqgwc2FiwybNa0TMhjXfc8cxsqlvxHeGLhNl/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHhrEu1T;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA91606A31D
-	for <linux-ext4@vger.kernel.org>; Tue, 15 Dec 2026 17:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA91606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03B4606A31D;
+	Tue, 15 Dec 2026 22:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHhrEu1T
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso1846036c88.0
-        for <linux-ext4@vger.kernel.org>; Tue, 15 Dec 2026 09:29:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797355746; x=1797960546; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s2hat8MsmiQvE09lWJGnAKchVnPr2A7CZqKTNsSQfkg=;
-        b=YHhrEu1TleqCw5KMaw+iIYnFpCoM4wqTc8hCwOH4gKRMMWswV4PuGtEb7/4W6vKQEG
-         86dvh2A3fqSBJGCVq5ql9rVeEBIzaqxJWbAvJSQ9ArxjbzWRULyQImpLtjXOOK3ARdg+
-         BIuyjBxoMh4JRIT5kyf94wBhcWvii0uICBBFryyXUUEcZB/4WNzGPsYzDTu+rRRatBbJ
-         4M0i07XxMvluoFYfl6rfTcUXHSjZzvWKR0nKQcziqgYqH8R4eLMob6eOmZFbqygDF1SO
-         0PHIOjU3QtDDPCAwDZJoG/oHo2dwR4BiF4CKTo3023eq2Xigaz7lpnFjxhCMV9imihjm
-         xA0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355746; x=1797960546;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s2hat8MsmiQvE09lWJGnAKchVnPr2A7CZqKTNsSQfkg=;
-        b=GPvwKV9MVSQh7rCloglr0dh/18Tlub3Uc7AnAlC+FH9xslY4HMpWBJeYkxyqWkCkiT
-         7wUrn2ROHyWCXdjN7ZCIVFdnzRed7muoBUZN9fqZoECuuiSkz9+eutdg2IUpchtAEiX+
-         j+qpT98o54W7KG+Ob4u5AiPO/1EIUxBmnXlKQAMzEOTZ2bCPGnK5FECecsKdRGrjYeYj
-         +Se/KXGuHmKTY9pbKYbFgoTy5tzMwEDWk/e7kELOkRXusSQ3tO71Lo9yfPu33563LJzo
-         LmZgzLvcIoIpWuYartzS3JdzWRWHpQ2U2pXTU6Hh2nFD4SH95xCaX+AQsZDWmc2Uu7LI
-         Vzkw==
-X-Forwarded-Encrypted: i=1; AL+hErHSBrLxKwKOtlb58H5aFhxMe6UeAocgdhKvGYgkBkeCKKYt245MaErvcG2ZRdI/3gyg14liktMH+j+c@vger.kernel.org
-X-Gm-Message-State: AB4q+uHugnsW+a9y0HmXvBcEZSNkwRhWlOtiCJykOfo4pGF7awZywkMT
-	9zLUi5oUqyLAXA74S8OdXPGXejGZu817uL4Aj2GsLx2WZfYvmNsRBjGx
-X-Gm-Gg: AZFdTZcOa3qM00W4evLpf5ss8nIGxN2EO5MX3AUBthZ0do8AfOj9Lj8NbzWfEwHI2qI
-	N/gAyhVbgN21YwHTSNr4eLnXw/wB3EbisjJXXbkU0yY/QrYWAanWE6P5YLYSYpRzwjwKEn6DmmX
-	lLl3ZQt5XgQa6bM6D0vwLydEc+2Vh7y5uO+b8u8n2eByTk7zdVsdKqzqOQHmB2GULJJLA+Rx0wu
-	qFBHL7GeJXdLe7TI7HEFnzluGH4NhNJ4HmMSP9M7DWRdFUwIcuy5MPjgBruHZqp5TZZ62cbVYjE
-	pc5VpeDqdC4fZvut+lRyFwvXJkm+X3kwOcBGVKw/8d62X2IouZIkuZmUqJldVjVnM4A9w1/g044
-	H0Qd3/TfmcyOzeTRe2weBNqqvZ6s15xeUbjE65owcS3ovxI7zvlf6CP7Gis6/jIyyAmFFaToP3g
-	Gz9RzUyEqXOt+lqkwUna76GN4cq3456X5UApxnhZHwHL5K+uc9DTyIw6Apj1aVRd4RhSHCTk9bF
-	82BDi81NYC/abQSw+beT8ogokAZvrWkTMQynci5ej8FRUj36CA2M00VgkPamTyDzEJNmJSW9pfr
-	f/09qTQQ5CCC5nnxpq1ZD7JmzexF+vBUb/9dtQCCsTRwxeZGL2Q6JUWRfcZOJMifATpCWVsx6y8
-	=
-X-Received: by 2002:a05:7300:a985:b0:375:50d9:474e with SMTP id 5a478bee46e88-38a407cbaf0mr3593930eec.4.1797355745738;
-        Tue, 15 Dec 2026 09:29:05 -0800 (PST)
-Received: from DESKTOP-V28CTA4.localdomain ([103.11.62.235])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm890021eec.19.2026.12.15.09.28.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:29:05 -0800 (PST)
-From: Arbab Haider <arbabhaider649@gmail.com>
-To: petr.vanek@e2b.dev
-Cc: tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	kartikey406@gmail.com,
-	diasyzhangqing@gmail.com,
-	linux-ext4@vger.kernel.org
-Subject: Re: [PATCH v2 0/8] ext4: fix data loss in inline data conversion of regular files
-Date: Tue, 15 Dec 2026 22:28:22 +0500
-Message-ID: <20261215172821.8087-2-arbabhaider649@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214130526.1892040-1-petr.vanek@e2b.dev>
-References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVZ4qkqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993C51F00936;
+	Tue, 15 Dec 2026 22:21:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797373305;
+	bh=hxtSAUHxey7fDN5AezIVT+6S/h20z1il7oBOpWrt4R0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=bVZ4qkqSSBPcnA/2a12ukvUp5tMwMDkOb+08Ek6fDEIhwcIgFnM837v+4Mu5Ld9EE
+	 vhg7BOz2G0xVVnf/p3EyfI3FJ32Of7JiNBgXcyhwKHf5qJPiOb791a5w9FPIfbNWZ3
+	 xULkKNrwOe9djimMspICSHyWBDJ7gB4uPGVejRpu824pz+SA6+nPmmV+8+asQ15Abf
+	 84PeZnvyoUlsonigON7VgwL1ZpCHMkJox9iTLM7k1JlHF7d+l5H1jsZH5Qqb2k4rQS
+	 9h6F9zhTptJX8mZgRQ0+VKEXNwM3ZAxvyiyapuYv+egxLjjmCJL60caD3nHdS+7rl8
+	 4P4WufVs58ZEw==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Theodore Ts'o <tytso@mit.edu>, Carlos Maiolino <cem@kernel.org>, 
+ Fengnan Chang <changfengnan@bytedance.com>, Jan Kara <jack@suse.cz>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261211075044.4000714-1-hch@lst.de>
+References: <20261211075044.4000714-1-hch@lst.de>
+Subject: Re: speed up 4k dio reads by up to 12% v4
+Message-Id: <20261215-rennwagen-wehrhaft-keimen-0ad798a38c13@brauner>
+Date: Tue, 15 Dec 2026 23:21:41 +0100
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -106,22 +60,39 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-Hi Petr,
+On Fri, 11 Dec 2026 08:50:33 +0100, Christoph Hellwig wrote:
+> this series remove a bit of dead code and then optimizes the iomap
+> simple dio read path.
+> 
+> Changes since v3:
+>  - use a sensational subject to get more reviewer interest
+>  - rebased to vfs-7.5.iomap now that is has all the requirenents
+>  - fix an overflow added to the ext4 simple map helper in the last
+>    version
+> 
+> [...]
 
-Thanks for calling out the overlap. My local v5 keeps the delalloc
-handoff fix separate. The synchronous fix will need to account for
-regular files going through ext4_convert_inline_data_to_extent().
+Applied to the vfs-7.5.iomap branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.iomap branch should appear in linux-next soon.
 
-In patch 5, what happens if do_journal_get_write_access() fails after
-block 0 has been mapped? Patch 3 restores the inline bytes on a
-block_write_begin failure, but this later error seems to skip both
-rollback and the old orphan/truncate cleanup. Is journal abort
-guaranteed on that path?
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-Ted, Jan, would you prefer the delalloc fix separately and the
-synchronous changes rebased on top of Petr's series?
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Thanks,
-Arbab
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.iomap
+
+[1/2] iomap: don't call sb_init_dio_done_wq from the simple dio read path
+      https://git.kernel.org/vfs/vfs/c/fdf0246dc013
+[2/2] iomap: don't use struct iomap_iter for simple dio reads
+      https://git.kernel.org/vfs/vfs/c/676ccb3f23a9
+
