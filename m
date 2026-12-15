@@ -1,142 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340728;
-	b=DKmAcExVUCgoUrEB9Olu/prx3QvbZ5sZWZaF/TWRSjLsEkSIpOPv6tchjLMd0vm02gtw
-	 ZIUFLXl92cvICimMOTJuA+I1lPT1+ECx8ANCgHNSShBCodjiBy6r1We7LfgOnWnbHC2LU
-	 0nHnC0YbEiqNE8e6jV7kyyo+PMlK9aj4O1UY2ixQQELvAJc/yMfVwLe7oOVypALUVVS1O
-	 djQOB5XqRSCKUZfkMq9QJQVwsm9UQKUkM+tWagPjRPJ7C5Dxm6tap7A3Nt+hn+lYOuh8L
-	 gIwS67WZle7gjOMnYrD4tW82TNTGi3W1yQyR5OD2le9B/8LKW3rOUmTrdvc+AetpUnA==
+	t=1797343257;
+	b=2H14/GnEFHt8CJtckW/j6Q6dw2YB8ZSCLpDsnqvdwXD63Q6OlQMAHce+7RHxio3Co6/o
+	 8Rpjva3jsLOcHsiF+bSYiRwp7pwuvSBk6i3sBhXA5S3F7VIDmL7VMuLjzvKPhQyHArJFQ
+	 yARn75mWOaFZcngIlp4KmVSezEikvJGxgC31DyzOoWMsypPmG6+xB/9mvmfmBHG45xT2B
+	 dBltaBTkCnIxfp0LxN3t+slJo8RWNKyU97JQzO8As850ElLCdMS8VFYjiG9OVkQNToUNa
+	 8JtwD0ywHGiZKOD+CweQ8YsmW/z6Q6WOPavjUAPJmynW2DxxpFM37g0an2pr4+JiAJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340728;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
-	b=RrGGrzrJVRFnh+sNqJA0ushro5k8W0ZjGqeW73E07/P6/rY2wCvNsxg6etnjiUuGQr67
-	 zVGqY2T0PBMt+Z98tSPaszg8sEryBf173a4DoJ2KjxnJkZq0o0ZVs/uI5ukFbCK7m4yj8
-	 XSWnwsgU0voyFbvzL1x7yUXx5DOwulYZCwdru3gDIxnF+0RwaWJIIBxTv21zsgftEEqDw
-	 ft2TogfgNWthFL+WK21mXZGrXy1YZ3lzcZkuhK3bc8QGv4RPvn+GvWfIyVCnNhIzzF8oR
-	 sGocYnFOUroK4q6LPfuhJir1Zsg1LUpMKdww8qR7eTiY7TdJ7pOyEJ589+VCZqZ02iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343257;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=v3mU2FRmdPSZXRTP92EZbZlLfurGdQteL9WYOgM8P2E=;
+	b=WYLT1xJka0DKbrK/q/cK0/SmaqHRjsZ2spSAfHL+ufg3HuysmSmlu8qfok+FPnTg3YyV
+	 0y9yscGqP8aXsdN2lihZbInhrCbiEh3MWlQw063E3F1q3fBbxguCGTa+vxCXv0AZ32TPc
+	 hxTtP/IKIq0sMnRDQQl7I4+bWZj6b63GVqYJmAT6OSsbxVuITqnD//VCxGgxak35zP0Kb
+	 jdds/XNH6Dd1PPV6veZI4AJEo48HG5hex9X1656cLu5W1y44NJey2quksf+CdT4iwdoW/
+	 qvvTIV4EpfnuNEM4Niqd07YwgHGrCDdccPqSyPJqlGURCZMtuAK6mNEaTHTGe7nUCLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJj708P5;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U14TyaAz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJj708P5;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U14TyaAz;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B679B606A31D;
-	Tue, 15 Dec 2026 13:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DBB606A31D;
+	Tue, 15 Dec 2026 14:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DBB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A6E1F00936;
-	Tue, 15 Dec 2026 13:18:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340728;
-	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PenE1VRQPz+jTysk1yWUdpVzBCqJ7+bGdoOTxiV6bkS7JtFi8azcl84ygZI1Hh8lK
-	 SboF2RiQDs/6huMskyDU860V4YV6w2iuBX1bw66Q7tQ9WRtIPb1YDAqtdnDyKc7AsX
-	 Cs4orKGSAA1fLl3yP3VPEU5cxiIj6Zyx+oxNTEuDz0r3oVf+qOmMQqhehxnwEXmVOn
-	 kRE+Xb0CumObTltRypGBUkhGBc0BoHbqV3/z5Wal2OTRNslrmrsJHriWkC5R4msJ9f
-	 yZACAmgn/ZrBVCvhV5gddcZUe+Uiyc8Svq3tlq0s6z+fqsKP2Chu6XFO3qm56dCMFT
-	 n0tfOBUn7tawQ==
-Message-ID: <912db19c4b70681a69428c34bb6f6675fc2f5bf1.camel@kernel.org>
-Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
- into file locking
-From: Jeff Layton <jlayton@kernel.org>
-To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
- dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
- mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
- zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
- linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 08:18:40 -0500
-In-Reply-To: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
-References: <20261215081231.96219-1-dennylin0707@gmail.com>
-		    <20261215081231.96219-2-dennylin0707@gmail.com>
-		 <179733587047.496706.13511428046225938253@tychen.cc>
-	 <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJj708P5;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U14TyaAz;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJj708P5;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U14TyaAz
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 9E76A1F770;
+	Tue, 15 Dec 2026 14:00:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797343253; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3mU2FRmdPSZXRTP92EZbZlLfurGdQteL9WYOgM8P2E=;
+	b=dJj708P52rk1sBDNgIUF2wDXgLTFO8QKFrzMZZHn+whNsde4kSs4DqJykTUQCcbDAJs4Ef
+	PQItB2GnTIP4ALPgiPYxnscdovBi4amb028GdCgFkuX7Hn0OL4PTlPLdR377P7tkUa/89C
+	xEes3kD0AR7RvnVVPm/xtdGDlIC7CaU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797343253;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3mU2FRmdPSZXRTP92EZbZlLfurGdQteL9WYOgM8P2E=;
+	b=U14TyaAz6q8NdlC6PcIoPQ4EOw7/0Oku29aIidz7ws6viCfQjN0nDYA52L2/lDLg3sgwWd
+	z0LOnDlpGMQfSLCg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=dJj708P5;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=U14TyaAz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797343253; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3mU2FRmdPSZXRTP92EZbZlLfurGdQteL9WYOgM8P2E=;
+	b=dJj708P52rk1sBDNgIUF2wDXgLTFO8QKFrzMZZHn+whNsde4kSs4DqJykTUQCcbDAJs4Ef
+	PQItB2GnTIP4ALPgiPYxnscdovBi4amb028GdCgFkuX7Hn0OL4PTlPLdR377P7tkUa/89C
+	xEes3kD0AR7RvnVVPm/xtdGDlIC7CaU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797343253;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v3mU2FRmdPSZXRTP92EZbZlLfurGdQteL9WYOgM8P2E=;
+	b=U14TyaAz6q8NdlC6PcIoPQ4EOw7/0Oku29aIidz7ws6viCfQjN0nDYA52L2/lDLg3sgwWd
+	z0LOnDlpGMQfSLCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7344113408;
+	Tue, 15 Dec 2026 14:00:53 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id lk6xGRVIIWt/QQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 14:00:53 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id E69C211E9DF; Tue, 15 Dec 2026 15:00:52 +0100 (CET)
+Date: Tue, 15 Dec 2026 15:00:52 +0100
+From: Jan Kara <jack@suse.cz>
+To: Lingxing Guo <lingxing.guo@linux.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+Message-ID: <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -146,45 +117,213 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085302.1836366-1-lingxing.guo@linux.dev>
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[linux.dev:email,suse.cz:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 9E76A1F770
+X-Spam-Flag: NO
 
-On Tue, 2026-12-15 at 08:02 -0500, Jeff Layton wrote:
-> On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
-> > > +=09return jhash_3words(lower_32_bits(inode->i_ino),
-> > > +=09=09=09    upper_32_bits(inode->i_ino),
-> > > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
-> >=20
-> > I tried v5 on btrfs. Only the original got a recall, but the
-> > snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
-> > on the copy and succeeded on a new file in the same snapshot.
-> >=20
-> > The original and its copy share s_dev, i_ino and i_generation.
-> > Their filehandles differ in root_objectid (256 vs 257 here).
-> >=20
-> > I wonder if we can keep that distinction here.
-> >=20
-> >=20
->=20
-> Right. I tried to articulate that when I responded to the earlier
-> version, but this is not unique enough.
->=20
-> I think instead of doing this, you should generate a filehandle for
-> each entry and use that as the key. Some notes:
->=20
-> 1. nfsd will need to be switched to use the exportfs-fid-based key
-> instead of a hash of the knfsd_fh.
->=20
-> 2. When setting a delegation, you'll likely want to keep a copy of the
-> filehandle in the file_lease struct, since trying to do allocations at
-> lease break time is sketchy.
->=20
-> I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
-> back to ino/gen on error" helper, called only from sleepable context,
-> with the result cached in nfs4_file and file_lease. That fixes btrfs
-> subvolumes (and anything else whose handle carries more than ino/gen)
-> without making encode_fh run under a spinlock.
+On Thu 10-12-26 08:53:02, Lingxing Guo wrote:
+> Fast commit replay assumes that block mappings use extents. On a
+> filesystem created with -O ^extent,^64bit,fast_commit, replay can
+> misinterpret indirect block pointers in i_block and fail journal
+> recovery after a successful fsync().
 
-In fact, you don't need to keep the whole filehandle. Compute the FH
-and then hash it and just keep the hash. That will grow file_lease by 4
-bytes, but that's no big deal.
---=20
-Jeff Layton <jlayton@kernel.org>
+Perhaps you should explain here that ext4_fc_replay_add_range() is able to
+handle only extent based inode format. Also I think
+ext4_fc_replay_add_range() should verify that the inode has extent based
+format (there's inode flag for that) and bail with error instead of
+corrupting the fs.
+
+> Require a full JBD2 commit for unsupported non-extent inodes in the
+> inode, range and create tracking paths. Check the format before testing
+> global eligibility so that a newer non-extent update can advance
+> s_fc_ineligible_tid even when an older transaction is ineligible.
+> 
+> When deciding whether a mapped overwrite needs datasync, an empty fast
+> commit list is meaningful only for a tracked inode format while fast
+> commit is eligible. Otherwise use the JBD2 commit sequence to determine
+> whether metadata required by the write still needs to be committed.
+> 
+> Check directories before skipping inode and range tracking. On a
+> filesystem without extents, a directory that outgrows its inline
+> storage switches to indirect blocks. Preserve the existing handling
+> of inodes that still use inline data.
+> 
+> Validate the inode passed to __ext4_fc_track_create() directly. During
+> RENAME_WHITEOUT, ext4_rename() passes the whiteout inode along with
+> the old dentry, which still refers to the file being renamed.
+> 
+> Add the NON_EXTENT reason and report the missing counters in the fast
+> commit statistics tracepoint. Extend KUnit coverage for directory
+> formats, create-only updates, whiteouts and ineligible TID tracking.
+
+Adding tests is good but:
+1) The functionality that's easy to test from shell / with xfs_io etc.
+should go to fstests.
+
+2) Tests should be a separate commit not to clutter this patch with kernel
+functional changes.
+
+> 
+> Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
+
+...
+
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f..1f1a2f0a365f 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
+>  		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+>  }
+>  
+> +/*
+> + * Fast commit replay requires extent-based block mappings, except for
+> + * inline-data inodes, which have dedicated replay handling.
+> + */
+> +static bool ext4_fc_is_non_extent_inode(struct inode *inode)
+> +{
+> +	return !ext4_has_inline_data(inode) &&
+> +		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
+> +}
+> +
+
+I'd call the function something like ext4_fc_range_tracking_supported() to
+express what the function decides, not how it is implemented.
+
+>  /*
+>   * Wait for an inode fast-commit state bit to clear while dropping the
+>   * fast-commit lock around schedule().
+> @@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+>  	struct __track_dentry_update_args args;
+>  	int ret;
+>  
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+>  	args.dentry = dentry;
+>  	args.op = EXT4_FC_TAG_CREAT;
+>  
+> @@ -554,10 +573,7 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+>  
+>  void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
+>  {
+> -	struct inode *inode = d_inode(dentry);
+> -
+> -	if (ext4_fc_eligible(inode->i_sb))
+> -		__ext4_fc_track_create(handle, inode, dentry);
+> +	__ext4_fc_track_create(handle, d_inode(dentry), dentry);
+>  }
+>  
+>  /* __track_fn for inode tracking */
+> @@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+>  {
+>  	int ret;
+>  
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (S_ISDIR(inode->i_mode)) {
+> +		if (ext4_fc_is_non_extent_inode(inode))
+> +			ext4_fc_mark_ineligible(inode->i_sb,
+> +						EXT4_FC_REASON_NON_EXTENT,
+> +						handle);
+>  		return;
+> +	}
+>  
+>  	if (ext4_should_journal_data(inode)) {
+>  		ext4_fc_mark_ineligible(inode->i_sb,
+> -					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
+> +					EXT4_FC_REASON_INODE_JOURNAL_DATA,
+> +					handle);
+> +		return;
+> +	}
+> +
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+>  	}
+
+Why is indirect block based inode making fs fastcommit ineligible here? Is
+there anything that would break when inode itself with indirect blocks is in
+fastcommit although no data blocks change?
+
+>  
+> @@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+>  	struct __track_range_args args;
+>  	int ret;
+>  
+> -	if (S_ISDIR(inode->i_mode))
+> +	if (ext4_fc_is_non_extent_inode(inode)) {
+> +		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
+> +					handle);
+>  		return;
+> +	}
+>  
+> -	if (!ext4_fc_eligible(inode->i_sb))
+> +	if (S_ISDIR(inode->i_mode))
+>  		return;
+
+Why indirect block based directories make fs ineligible as well? AFAICS
+fastcommit does not track block allocations to directories as such, they
+are done only implicitly when __ext4_link() -> __ext4_add_entry() allocates
+block for the directory. Am I missing something?
+
+>  
+>  	if (ext4_has_inline_data(inode)) {
+> @@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+>  		return;
+>  	}
+>  
+> +	if (!ext4_fc_eligible(inode->i_sb))
+> +		return;
+> +
+>  	args.start = start;
+>  	args.end = end;
+>  
+
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
