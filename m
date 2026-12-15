@@ -1,63 +1,142 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339831;
-	b=2QYt1qImSWhF1mBPAYXSa+aykNOKFkbV+CuoReMHhW3mBDaN6uFx/VCEBbT0qsTH2yKJ
-	 cXy7E8D3/uaPhcakEldy6Qh/NCCRlvqUt4a/xVSI01vD2iLgSELbx5nhERItdbK3f9JrK
-	 roFxKqm9XZkEVqJoY2IiZcmNsUJvmdTFLqud9sbGTNe0YNoSKVWO9uzbOxJCwhJnCSJGk
-	 3PcGWsNCaefYuHWOHL2nbymjkcZNWn8i3IjQ7SMGcrE2r8muVFXPAEm81m2QMMDDWcsjX
-	 icGk0Twi2UT/TTxvCUuWwKelJ7CaakMe9aBjj90y3we6h6YJV4mNJpxn43d9bUBwKCA==
+	t=1797340728;
+	b=DKmAcExVUCgoUrEB9Olu/prx3QvbZ5sZWZaF/TWRSjLsEkSIpOPv6tchjLMd0vm02gtw
+	 ZIUFLXl92cvICimMOTJuA+I1lPT1+ECx8ANCgHNSShBCodjiBy6r1We7LfgOnWnbHC2LU
+	 0nHnC0YbEiqNE8e6jV7kyyo+PMlK9aj4O1UY2ixQQELvAJc/yMfVwLe7oOVypALUVVS1O
+	 djQOB5XqRSCKUZfkMq9QJQVwsm9UQKUkM+tWagPjRPJ7C5Dxm6tap7A3Nt+hn+lYOuh8L
+	 gIwS67WZle7gjOMnYrD4tW82TNTGi3W1yQyR5OD2le9B/8LKW3rOUmTrdvc+AetpUnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339831;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	b=q8uZKdwcNiWkIK60wb4C/F+yK5XDrpa2tK+LjEFhtYvkmAqdCPDDoHUcLoOHeRa5S1/3
-	 soSDFRBgSHo/sJweRd4SuXUXPHM5vNGgsbPoPEOWJZRar7vIHQ8EcymSPleVYKxbIdCG6
-	 sRp/sYMZoYaK5xWv3M/rXDrYWAkyrJygc8njxPww7MZ0RTTN0aaM27PRPgYANK5RVHOW8
-	 pybPIB2oxTV7Gv9Gj9hrgiz2EmgozsMYrHf57hkJ7DtfUbxrJ3/8Pgj3HlOuw1u/ew1n8
-	 IMt0I+V8RaMOUE1jENRzhr5B+/oh3WlUqVi39hVwV3aviLayXN9G5UU7rmPOdDj3mSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340728;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
+	b=RrGGrzrJVRFnh+sNqJA0ushro5k8W0ZjGqeW73E07/P6/rY2wCvNsxg6etnjiUuGQr67
+	 zVGqY2T0PBMt+Z98tSPaszg8sEryBf173a4DoJ2KjxnJkZq0o0ZVs/uI5ukFbCK7m4yj8
+	 XSWnwsgU0voyFbvzL1x7yUXx5DOwulYZCwdru3gDIxnF+0RwaWJIIBxTv21zsgftEEqDw
+	 ft2TogfgNWthFL+WK21mXZGrXy1YZ3lzcZkuhK3bc8QGv4RPvn+GvWfIyVCnNhIzzF8oR
+	 sGocYnFOUroK4q6LPfuhJir1Zsg1LUpMKdww8qR7eTiY7TdJ7pOyEJ589+VCZqZ02iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98878606A31D;
-	Tue, 15 Dec 2026 13:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B679B606A31D;
+	Tue, 15 Dec 2026 13:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUMwn6JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43201F01564;
-	Tue, 15 Dec 2026 13:03:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PenE1VRQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A6E1F00936;
+	Tue, 15 Dec 2026 13:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339831;
-	bh=hnkG4BYRn+BPwOe3wobK/CWJzdbITG90EyRbX1E02a0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUMwn6JDyJITBofVSZvHQDsc7QscGJ/nB7R7129cc5r0DwHkT6d4P4OmbS6dd1+N+
-	 tdSM2ui+h+MZF5hX9sUIT1o2BOkjI4Ysh+4OIxHyGgpZmLxMyEiE1eJM2BmPGukcs6
-	 iYxZpDRHI0LBpShGdFDLF8C8sh3c/QHE3E4nyXVy2zl7TngcnZzjJMVvawynmJQZMl
-	 mXHhdaMO29AXLTzdpFhuiMCz0dNbqQkoUueHZ+ORqWjMsx6SkkMhD3103YmtU2t2p6
-	 btCPwtJP7Y/8RbZjzhl9Q5YYyWuelXeO/KU7SQW+Ll2PnUX81gVhK1LYvJkRlTEaGJ
-	 +o0uisFUb08wA==
-From: Christian Brauner <brauner@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	linux-btrfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	gfs2@lists.linux.dev,
-	ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH 5/9] fs: copy fiemap extents to userspace after ->fiemap() returned
-Date: Tue, 15 Dec 2026 14:03:42 +0100
-Message-ID: <20261215-losging-dielenboden-blumen-d3471c9c0552@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215080337.GC26944@lst.de>
-References: <20261214-work-fiemap-kbuf-v1-0-f7b64765130b@kernel.org> <20261214-work-fiemap-kbuf-v1-5-f7b64765130b@kernel.org> <20261215080337.GC26944@lst.de>
+	s=k20260515; t=1797340728;
+	bh=8YoWgguMtlP47rNLN3BYEQ+2G4MVJ174BXE688MRICg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PenE1VRQPz+jTysk1yWUdpVzBCqJ7+bGdoOTxiV6bkS7JtFi8azcl84ygZI1Hh8lK
+	 SboF2RiQDs/6huMskyDU860V4YV6w2iuBX1bw66Q7tQ9WRtIPb1YDAqtdnDyKc7AsX
+	 Cs4orKGSAA1fLl3yP3VPEU5cxiIj6Zyx+oxNTEuDz0r3oVf+qOmMQqhehxnwEXmVOn
+	 kRE+Xb0CumObTltRypGBUkhGBc0BoHbqV3/z5Wal2OTRNslrmrsJHriWkC5R4msJ9f
+	 yZACAmgn/ZrBVCvhV5gddcZUe+Uiyc8Svq3tlq0s6z+fqsKP2Chu6XFO3qm56dCMFT
+	 n0tfOBUn7tawQ==
+Message-ID: <912db19c4b70681a69428c34bb6f6675fc2f5bf1.camel@kernel.org>
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
+ into file locking
+From: Jeff Layton <jlayton@kernel.org>
+To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
+Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
+ dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
+ zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 08:18:40 -0500
+In-Reply-To: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+References: <20261215081231.96219-1-dennylin0707@gmail.com>
+		    <20261215081231.96219-2-dennylin0707@gmail.com>
+		 <179733587047.496706.13511428046225938253@tychen.cc>
+	 <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,39 +146,45 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1668; i=brauner@kernel.org; h=from:subject:message-id; bh=Ezi4rNdVrKze0R/Mud3RKkIhlhH64tKRj2DrI9BNXJQ=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrITqwhfSpGDz7uXVuSzzFdqx/Sw3G1hFG6Ot1a Sn1WznncM+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayE6sAAKCRCOsFbVPuyx LTXvEACjUsctE3Y9F1Btft/1Jzq9LHe2sSPVMBh9uKXrB/WQsLM6Lf2gxe4dxPb+6QHR+OZKlhH qxvdXxfP5npd37bojDkB4Nqr3RHq/A3d8BtQWGM0rf6EIy1opHyJ0bD2HwXXZTW9LePUSp1IZk4 8QOPYceSoessh4vASHGQFQn1xh3WKzbLsMpD2oyZlfeCJU01y8ydF25s0DY0ciBb6GGLP+QLAmR OnPSZH5dEfaBQxgZpITLFzo+xBWgzS+gwuwPsMtRrtrrOiMF4PEEvudtRe3FB0APK1Ycxz1alQt Lvmmavs/fzrNWOJa9MFoM/DS+v0/dg3HcHHai7c3u5iYtrrSiH4gXa0PDHVCvJYzvd5AbYu9LwO DfJhbfbr1ykiqlHdDX4jAKRln9Zj9cB0J7CkmMx0RDwWBqKa7ZoVsq1yA1oa+vTEKtEWwkpi2ZR cWaN6ypQok+ymU4+i2ceinrgMOt0FTXo7cQ2d6hQWUgbCl7XANNpqaVpcs5sf/1osOEQALtOu00 ADNvIbEkqfawDwRHRaPCl10nDAsduitwVWDjCeHDHiAh20mVNQsx4DmyU/w91yEKp7urgn9igpa yRvfRMuQSlz0ne7sokE5YkdZEDTbUs0UYfdXSApunytZqjiE6QlL5eVjBdKFUMvk/Hhx9ofimqF iMnUbv4rYR
- X6KoA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 09:03:37AM +0100, Christoph Hellwig wrote:
-> That is a fairly low limit.  And at the same time a really large
-> allocation.  File systems generally have a count of extents per inode
-> that could help with sizing - it would not be correct for range queries,
-> but for the common all file query it is very useful.
->
-> For that we'd need to keep the user copy logic inside the method, which
-> seems relatively easily doable.
+On Tue, 2026-12-15 at 08:02 -0500, Jeff Layton wrote:
+> On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
+> > > +=09return jhash_3words(lower_32_bits(inode->i_ino),
+> > > +=09=09=09    upper_32_bits(inode->i_ino),
+> > > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
+> >=20
+> > I tried v5 on btrfs. Only the original got a recall, but the
+> > snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+> > on the copy and succeeded on a new file in the same snapshot.
+> >=20
+> > The original and its copy share s_dev, i_ino and i_generation.
+> > Their filehandles differ in root_objectid (256 vs 257 here).
+> >=20
+> > I wonder if we can keep that distinction here.
+> >=20
+> >=20
+>=20
+> Right. I tried to articulate that when I responded to the earlier
+> version, but this is not unique enough.
+>=20
+> I think instead of doing this, you should generate a filehandle for
+> each entry and use that as the key. Some notes:
+>=20
+> 1. nfsd will need to be switched to use the exportfs-fid-based key
+> instead of a hash of the knfsd_fh.
+>=20
+> 2. When setting a delegation, you'll likely want to keep a copy of the
+> filehandle in the file_lease struct, since trying to do allocations at
+> lease break time is sketchy.
+>=20
+> I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
+> back to ino/gen on error" helper, called only from sleepable context,
+> with the result cached in nfs4_file and file_lease. That fixes btrfs
+> subvolumes (and anything else whose handle carries more than ino/gen)
+> without making encode_fh run under a spinlock.
 
-I don't think that works:
-
-* xfs has a per-inode extent count but ext4, btrfs, f2fs, gfs2, ocfs2
-  and nilfs2 don't. So most filesystems have nothing to size the buffer
-  with.
-* Whoever can write to the file controls the count. Punch every other
-  block and you've got millions of extents. So we need a cap anyway and
-  with a cap we need to continue behind the last extent anyway.
-* Keeping the copy in ->fiemap() means every filesystem has to drop its
-  locks before copying on its own again. For iomap the filesystem takes
-  its lock around iomap_fiemap() so iomap_fiemap() can't do it for them.
-  That's how we ended up with three different workarounds in btrfs,
-  ocfs2 and gfs2.
-
-The page isn't large either. btrfs has allocated one for every fiemap
-call since 978b63f7464a ("btrfs: fix race when detecting delalloc
-ranges during fiemap"). And 73 extents per pass isn't slow. Mapping
-100000 extents is 6% faster on ext4 and 12% faster on xfs than mainline
-because it's one copy_to_user() per page instead of one per extent. The
-exception is btrfs on files shared with a snapshot because it sets up
-its backref cache again for every call. I'll let btrfs keep that across
-calls in v2.
+In fact, you don't need to keep the whole filehandle. Compute the FH
+and then hash it and just keep the hash. That will grow file_lease by 4
+bytes, but that's no big deal.
+--=20
+Jeff Layton <jlayton@kernel.org>
