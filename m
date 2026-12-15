@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323440;
-	b=LYNfDDnyxOqNG5M6njPzXHQkTTkoZ4dcUA7pAbNV4mXEnM40/3pq0ymW2Y+qL9Gz57ld
-	 J4ry79OTUy9HYknMPcY96Jp5uGkbO11iKDN/RRWV7zV/WBkRfLl3EAy4a6yaAyzMy2crz
-	 zaIqKAO7OUXF69jo7R4/dRMfzrmu+FwcKDi/LEMaNH11xgAkRvGHvlI7r9YKPkCY1GURJ
-	 cTKtdB6wkOS7JSCS9AoMVeOHsDqHhOjC0BwQ28wD+sYSmbXZATOFgLbyaWfhb/WedBrxU
-	 ZznZnCw2n128IeCPPwKWGyaO7mOCXTV1O6+HTHriHuXdm8rX12W6izFX7VOMJ59Sjng==
+	t=1797323599;
+	b=lYOf//sZaU5OrmvV2yYMa+T0GGP16dxWr6HU1Q4uOhzTmNnzMvpyKYbYz5jj3i43z70g
+	 GPPS87aVinivQ0wnReNAVrQU5iEDcbXQyHL4mhxUn2lUG8h1+MaweHPhjtswm2WdFCfh+
+	 q6wmAk/3hjruoPc8pspggHfNTA5m8TGutABqOF0EesKHEOJI219LfXGu9q6jaLXrYfyUo
+	 8li3GBgj3Di3qd/kbTavHStMn2Ke9g45WVSPLSecrugehg1WLZiW2urlBmqTE0A2XGZpM
+	 H5LmDHWprVnrJ8U9tW1y4sN92uIpyq1WG2Ig/B2/ZcxBZjgPIEvLteI/bmWS7vkX0Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323599;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kWkGcQXWmiQSi2nJ9iGbhfo1fOVemy3vAqGBFE37vjs=;
-	b=4oOPdfqsEPao3mZvWicIKH804dTLv3sO4EaOMZjdA/jG/PGMtBbP3ZD7hjA5WppVnQJL
-	 ixZu7hidaTRP4BwY7pBibaB/NeeBvjK9im9XNgsTHUg66wNmgEBNjmw50NA+LOEWKGJ8b
-	 9VcY7mzPUShw8jl3nbNK7V0y9mV9phCfOIGAabtfcIeV49Vs/krmQPJAy4hXNMrAaYkaI
-	 1OqC7CZcDA9n5P/L/S7zvqJzQcVKG1YKz89ypPrxUF4bndMjxg1RDCbPtR1F0y9iLhr3b
-	 Gfr5BBp2sFz6XcQ4O0K+E416mBHBltvlKw45IgNVHveJY//Tuivb5Pg1a8KNxB6ckUA==
+	bh=bVs7rtgh1M/PpaFMe9ffAkzETNQsJB24yHGrS7Svxgg=;
+	b=M6hKPrQxOIZyb60GT7LXVcmIHCQoBDfF2HKkvRBbopKdHhqiCTtYpVL2MBAsmiIjR80b
+	 QCe/ScgjmUws8Wmt52Uh37IsyGBhcDjzl8EmlfQfyxbKeFCjvbz+HOaqewHt49qfLqi2S
+	 KCP3fnXTzSG9S7sZHaJ+kynerNq6Pqa9S79qY+1f834BQq7TGujmiKJd1aO0siZPju5LI
+	 inWhUDtHQL+RVLqrU4bg7YMwCx+7pkLzlZ41syzrzrOtFJT1Ie5UgQe2QDJ4U8vUirYeH
+	 cfITztf46jpETnbmrD3ovhM+xw0jdYIlAfBeP1eeMcUvUMKMzOuhiCnmbOR5eIIXwQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzzrYuKA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLSX8fE+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBC9606A31D;
-	Tue, 15 Dec 2026 08:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E885606A31D;
+	Tue, 15 Dec 2026 08:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzzrYuKA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED471F00936;
-	Tue, 15 Dec 2026 08:30:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLSX8fE+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357AE1F00936;
+	Tue, 15 Dec 2026 08:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323440;
-	bh=kWkGcQXWmiQSi2nJ9iGbhfo1fOVemy3vAqGBFE37vjs=;
+	s=k20260515; t=1797323599;
+	bh=bVs7rtgh1M/PpaFMe9ffAkzETNQsJB24yHGrS7Svxgg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RzzrYuKAdn6OGH2yL13MzvLf8ms8P2fIIWNUgKvZBGR2uzPMXcdZbG81FDzB7kpLi
-	 IFWkPkqvtd5sUHStiauRGBbiADTuC+MGg0x7yFU7/cZ14gVril0jju0qFbn2HwMiIl
-	 EbwfidQ7VuxqJcvWqr3GkV1YevrpinVEHfnqAG3dF++0zgUVb2pC7qLLr0cpGRZDUK
-	 hVtFXMjdWB6/rbaGjlhDOxFcxuaYIQHRGz+lm8lP7M2q5X60HtVAnN7EW+yd2vHT0Q
-	 XkvKR471ie0FlcsYIqj/rT85vJf/mym5M4qG1pkBDU8T7LBaxYjNP+kJma9K/CR0TZ
-	 3lgrwTqrg2dJA==
-Message-ID: <sashiko-outbox-270212@kernel.org>
+	b=PLSX8fE+N8839pHU5QjWbwD4/3/kPJAuZGrOFTzhUoq0j68vlc6195UI8My17JQe3
+	 lmvJ3Df6GFkg4HumUkhtwTpGdNzy33zDtx5Cwp9/mNZl8APW5ReC2wh6rJ/xn3jl4n
+	 e8o9gFGO1ftSTYegezHcvBhjx8pydnbSaSjf4Sc6zzRdBf7jn1JEVbJlfCHg2/m0ym
+	 3fDwfU8qlR0ZjSdBzs90cWhCFlJbOukWRex5jXvNopwTIgp7Rb+hlIER5PMhnTUS6O
+	 5ATI0iR6XYmUR1aX9SF6Fl2D/GaR50t4PRoTpEltZ7OLvukzdkM5gk+E0lmqshEUXf
+	 G7DRXkRE/5pXg==
+Message-ID: <sashiko-outbox-270215@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/9] filelock: reject changes to delegations pending
- unlock
+Subject: Re: [PATCH v5 9/9] filelock: enlarge the shared delegation bloom
+ filters
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hungyu Lin" <dennylin0707@gmail.com>
 Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261215081231.96219-5-dennylin0707@gmail.com>
+In-Reply-To: <20261215081231.96219-10-dennylin0707@gmail.com>
 References: <20261215081231.96219-1-dennylin0707@gmail.com>
- <20261215081231.96219-5-dennylin0707@gmail.com>
+ <20261215081231.96219-10-dennylin0707@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -63,62 +63,54 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:30:39 +0000
+Date: Tue, 15 Dec 2026 08:33:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] filelock: global blocked_delegations bloom filter saturable
-  by users
+- [Medium] filelock: unprivileged saturation of global
+  blocked_delegations filter
 --
 
-commit cb2fb7355b5d523d0b6ed866afdca680df0150c1
+commit 782b4bd605bbd409a857365ea943c8dd90774fd6
 Author: Hungyu Lin <dennylin0707@gmail.com>
 
-filelock: reject changes to delegations pending unlock
+filelock: enlarge the shared delegation bloom filters
 
-This commit rejects attempts in generic_add_lease() to modify an existing
-FL_DELEG lease that has FL_UNLOCK_PENDING set, returning -EAGAIN so the
-holder cannot repeatedly reset the lease break timer.
+This commit increases each bloom filter in blocked_delegations from 256 to
+1024 bits and updates delegation_hash_blocked() and block_delegations() to
+index them with three 10-bit slices of the 32-bit hash.
 
 > diff --git a/fs/locks.c b/fs/locks.c
-> index 640117dad3ca4..62d89d133ef77 100644
+> index 6675aae2c1057..e9de9830368ad 100644
 > --- a/fs/locks.c
 > +++ b/fs/locks.c
-> @@ -2085,6 +2085,9 @@ generic_add_lease(struct file *filp, int arg, struc=
-t file_lease **flp, void **pr
->  	}
-> =20
->  	if (my_fl !=3D NULL) {
-> +		if ((my_fl->c.flc_flags & FL_DELEG) &&
-> +		    (my_fl->c.flc_flags & FL_UNLOCK_PENDING))
-> +			goto out;
->  		lease =3D my_fl;
->  		error =3D lease->fl_lmops->lm_change(lease, arg, &dispose);
->  		if (error)
+
+[ ... ]
+
+> @@ -1511,7 +1511,7 @@ static struct bloom_pair {
+>  	int	entries, old_entries;
+>  	time64_t swap_time;
+>  	int	new; /* index into 'set' */
+> -	DECLARE_BITMAP(set[2], 256);
+> +	DECLARE_BITMAP(set[2], 1024);
+>  } blocked_delegations;
 
 [Severity: Medium]
-Can an unprivileged local user saturate the global blocked_delegations
-bloom filter and deny delegation grants system-wide?
+Can an unprivileged local user still saturate the global blocked_delegations
+filter and deny delegations system-wide?
 
-Commits "filelock: move nfsd's delegation bloom filters into file
-locking" and "filelock: block new delegations after a recalled one is
-removed" share one global bitmap across all users, namespaces, and
-nfsd, with lease_modify() calling block_delegations() on F_UNLCK.
+Because vfs_setlease() allows any file owner to acquire F_SETDELEG without
+CAP_LEASE, breaking and unlocking owned delegations in lease_modify() inser=
+ts
+3 bits per recall into the single shared bitmap via block_delegations().
+Even at 1024 bits, roughly 2,000-3,500 recalls saturate the active filter.
 
-An unprivileged user, even inside a user namespace on tmpfs, can create
-a few hundred files, take F_SETDELEG(F_RDLCK), trigger a recall via
-chmod(), and unlock with F_UNLCK.
-
-Each recall sets three bits in blocked_delegations, saturating the
-filter so delegation_blocked() in generic_add_lease() rejects nfsd and
-F_SETDELEG grants system-wide for 30 to 60 seconds, or indefinitely if
-repeated.
-
-Commit "filelock: enlarge the shared delegation bloom filters" later in
-this series grows each filter to 1024 bits, which only raises the count
-to around 1,500-2,000 files.  Scoping the filter per superblock or user
-namespace would avoid this cross-user interference.
+Once saturated, delegation_blocked() returns true for unrelated inodes acro=
+ss
+the system, causing generic_add_lease() and nfsd's __alloc_init_deleg() to
+return -EAGAIN for all other users, containers, and remote NFSv4 clients for
+30 to 60 seconds per burst, or indefinitely if repeated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215081231.9621=
-9-1-dennylin0707@gmail.com?part=3D4
+9-1-dennylin0707@gmail.com?part=3D9
