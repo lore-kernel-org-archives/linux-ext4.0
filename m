@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323243;
-	b=j0WFVrQfI4+ZTlj1Kn3ShCi0YidG4By03CgRuG77EdqPLtjLfzXDVP26j52yA5xm5n5V
-	 lOwQaQpv88xDxndJcYmm0yWhibpxrNh2nnnu6kJqBncftpxuoFTMNhm/4Ar5dt+776OQA
-	 f9u+Xt6rZ8Y1dm6iUYUb3H1IuCCXnA7wKTsOdzF0Q02Nfg00u3gfn4jrqWz8sZI12tNg4
-	 x9OBvX5rkrQgM7DW38xxDLWfJ83/7IVQR5AL2Nwyzv7j9ZDSYp88qTmD5e2lKmEvLIUtQ
-	 9gWuROmN3KgLSdmvWcutrTeEqYO/sJ4sfbRBNoS030RMx98GXV+Bv/A61g8Md5rosGQ==
+	t=1797323268;
+	b=e6QyTkYzo2SR/kLU1Qj6kKvYsNNyo4izAAuI5aK7hclvwvi0x+Kb4khmgB0BHNIiPIhJ
+	 oAjEDUG3qaH4v6y3i+FvB/Z8NnK7H3J+b7wcR5QsuznQAb+gfCrb/LH06n61itbOGeA2j
+	 A/+t5h/lWLZCI/zxfUTIz7tGNpvAWg+T5DG04ubS2mZCczCLdKFg+qxnKP4jDOaexvx3V
+	 g+iD+/g/q9aa39s+g35LF4R6ziS/WIngMdOWaG0ULS2wpqLD4pne89IKdWlFdqT7i4uvV
+	 Gg2YxT95Z7pgsQ8/b8ipIJBMbAEEQ+sx8eWQD3b9TTUqWKTt0+OoVgn3MhzZDw/mdVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323268;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mQ20QxFDq2V7Nn4TXG6UUvS2WE5EwLPElKPy5IbRfJs=;
-	b=t1dto4w+XA3jX/V1fJtnjaY43TGXJlmHn4yVcCxgpXqlNE8Q81t7zJ3+AO4Q2F00uzbi
-	 v3WFYf0rXUwv7g8RDkT3OyY6/3TihJwax1F4LdarjV1FYTTWZWlQzXiIxdy27UNSNxMkl
-	 kFuq+nYCXnpq76rROZnDzQMYSqpCR8bfiZBNe605Yw9X79OPkdGt+AikF3qWRAj0EjkQC
-	 UfN0nuOX5hGEzq/o1+2YLFrJSRNwOm3MhG0qOcYT9cKiQhSeEw+strdrPMHA8rtPMuo/H
-	 6+N+f7zGJVQ++CwFGzjDWcwTiamiO0DLwLqoGi0HWcxnmz0tQM16zZhHJLSyPyhlT7g==
+	bh=OhH95TU4atq0+fyuviGOcBWTvN+KW9RqFOslwI/RkQo=;
+	b=PBQNK5sZN+EM0wrvWheqZuZQhR1uGUVmG/4O/d2VkMBgekLDcYULPx/MuvP4cmztPZo4
+	 SOmNvBAZuRWrfyEzXBNBJ3dURQHh/qZi55Qw/ltO8U0NVWju51sIpvTP9F5XawxVlhQqf
+	 QLEbJm+8NmDDZ7BNUpfzMb5j+EIW8rmXJXOLRjELL3V4p9gAUhIPu4t3sHvcmoL5e803a
+	 eS6xbwbS8yL9Yej0k0iHfossesrIQ/3JUgaNXfUwGDPL7x+m9AjFwXJ6PypCmJhpoGNCB
+	 GnsjzRnSCFqOVmACtKGm0hIuJumlA7VjrLf1KntRbjNo48Z3XFlkN2VpXWuHY6HiBEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0j7Z7H7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B77L/TG3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3249D606A31D;
-	Tue, 15 Dec 2026 08:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE51E606A31D;
+	Tue, 15 Dec 2026 08:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0j7Z7H7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3F51F00936;
-	Tue, 15 Dec 2026 08:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B77L/TG3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037731F01567;
+	Tue, 15 Dec 2026 08:27:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323242;
-	bh=mQ20QxFDq2V7Nn4TXG6UUvS2WE5EwLPElKPy5IbRfJs=;
+	s=k20260515; t=1797323268;
+	bh=OhH95TU4atq0+fyuviGOcBWTvN+KW9RqFOslwI/RkQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X0j7Z7H7Sy3J2cpkVEtOXKS2Re0snFHHTH2Nzhzig5Eb0YZMM9n+39O6SzyMGFl1g
-	 0PZSNy0xtUSHyf4XzBjJ20mMUuFTyAjkCTZWNWh9XH1RCVzUQdJqJBRk2i3b/s+Yh7
-	 8CjMUCRyUWDNkj4JPu9uWeavpOcFVTAl1apW3j9mnu+YuGkYvKaLg967V7kO/4MmzW
-	 8QMmARAoX8XJU+pxHytakbqiqnTRCG0PA7yvO9eRGvi4JqhhM//vrqofyie5xTqEE4
-	 ieLWTjgB22V685F21gw7ru4S/tsV66emIqP1yx9tsRfHvOpWN/4vw4mJCV2g4UxPMC
-	 aceyS29jsaECw==
-Message-ID: <sashiko-outbox-270205@kernel.org>
+	b=B77L/TG3YWSWuPzSGKsoX6mTScec5OpktAhcPGmMf5wIbwr21L/qbb5XwY/3kmO6t
+	 GF3/B+xOyXcZ2bol86yAqN+XfNZFqYp9CrypGTuyL6l9Hn/OcqVd0FtVeYv543D5t3
+	 aZepnrflU6neD9SgBJPOsZW68Y71c7wLgFRCcaHF4GhwHKf0KBi+pskrnRGRMVwLQR
+	 ff66z0F+VxXqwhn8eY0KqvOa2uh4c6e82pHaKWLre1qvFjIomklXiT/06TtKGBQMjh
+	 c6lWgDNhvthLq0fzP8ywX44DM5MdJdguhPSHzg1GkIBSK05jLpBCIsBr/sQ4F4X3MU
+	 lNIBadaXpbBsA==
+Message-ID: <sashiko-outbox-270208@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 7/9] ext2: use inode_set_generation() for
- EXT2_IOC_SETVERSION
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
+ into file locking
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hungyu Lin" <dennylin0707@gmail.com>
 Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261215081231.96219-8-dennylin0707@gmail.com>
+In-Reply-To: <20261215081231.96219-2-dennylin0707@gmail.com>
 References: <20261215081231.96219-1-dennylin0707@gmail.com>
- <20261215081231.96219-8-dennylin0707@gmail.com>
+ <20261215081231.96219-2-dennylin0707@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -63,121 +63,107 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:27:22 +0000
+Date: Tue, 15 Dec 2026 08:27:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ext2: EXT2_IOC_SETVERSION allows single-inode global delegation
-  filter DoS
-- [Medium] filelock: inode_set_generation() skips block propagation when
-  i_flctx is NULL
-- [Medium] ext2: EXT2_IOC_SETVERSION leaves active delegations and
-  fi_deleg_hash stale
-- [Low] filelock: plain store/load race on inode->i_generation
+- [Low] filelock: data race on inode->i_generation in delegation_hash()
+- [Low] nfsd: cached fi_deleg_hash goes stale after FS_IOC_SETVERSION
 --
 
-commit 6b682253f6e950ea1a3dce0836f449d56afca3e3
+commit 24cc629f1056eccfbe000e5b882930c2fe2950d5
 Author: Hungyu Lin <dennylin0707@gmail.com>
 
-ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
+filelock: move nfsd's delegation bloom filters into file locking
 
-This commit updates EXT2_IOC_SETVERSION in ext2_ioctl() to call
-inode_set_generation() instead of assigning inode->i_generation directly,
-so that an inode blocked from new delegations stays blocked after a
-generation change.
+This commit moves nfsd's recalled-delegation bloom filters into fs/locks.c,
+hashing the inode's s_dev, i_ino, and i_generation instead of a knfsd_fh,
+and caches the resulting hash in nfs4_file for use during recall callbacks.
 
-> diff --git a/fs/ext2/ioctl.c b/fs/ext2/ioctl.c
-> index f2218455fa477..13011533399e6 100644
-> --- a/fs/ext2/ioctl.c
-> +++ b/fs/ext2/ioctl.c
+> diff --git a/fs/locks.c b/fs/locks.c
+> index 6e4ff7fcec053..2030f1b5f9948 100644
+> --- a/fs/locks.c
+> +++ b/fs/locks.c
+[ ... ]
+> @@ -1486,6 +1487,118 @@ static int posix_lock_inode_wait(struct inode *in=
+ode, struct file_lock *fl)
+>  	return error;
+>  }
+[ ... ]
+> +u32 delegation_hash(struct inode *inode)
+> +{
+> +	return jhash_3words(lower_32_bits(inode->i_ino),
+> +			    upper_32_bits(inode->i_ino),
+> +			    inode->i_generation, inode->i_sb->s_dev);
+> +}
+> +EXPORT_SYMBOL_GPL(delegation_hash);
+
+[Severity: Low]
+Can this plain read of inode->i_generation race with FS_IOC_SETVERSION?
+
+nfsd4_file_init() and __alloc_init_deleg() call delegation_hash() without
+holding inode->i_rwsem or ctx->flc_lock, while EXT4_IOC_SETVERSION (and
+EXT2_IOC_SETVERSION) updates inode->i_generation with a plain store under
+inode->i_rwsem:
+
+CPU0                              CPU1
+nfsd4_file_init()                 __ext4_ioctl(EXT4_IOC_SETVERSION)
+  /* no inode->i_rwsem */           inode_lock(inode)
+  delegation_hash(inode)            inode->i_generation =3D generation
+    inode->i_generation  <-- data race
+
+Even after commit "filelock: add inode_set_generation() helper", the writer
+still holds only inode->i_rwsem and ctx->flc_lock and uses a plain store,
+so this triggers a KCSAN data race.  Using READ_ONCE() here (paired with
+WRITE_ONCE() on the writers) would avoid the race.
 
 [ ... ]
 
-> @@ -78,7 +79,7 @@ long ext2_ioctl(struct file *filp, unsigned int cmd, un=
-signed long arg)
+> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+> index 45c105a1fd2b7..ea478ed4635d1 100644
+> --- a/fs/nfsd/nfs4state.c
+> +++ b/fs/nfsd/nfs4state.c
+[ ... ]
+> @@ -5599,6 +5521,7 @@ static void nfsd4_file_init(const struct svc_fh *fh=
+, struct nfs4_file *fp)
+>  	memset(fp->fi_access, 0, sizeof(fp->fi_access));
+>  	fp->fi_aliased =3D false;
+>  	fp->fi_inode =3D d_inode(fh->fh_dentry);
+> +	fp->fi_deleg_hash =3D delegation_hash(fp->fi_inode);
+>  #ifdef CONFIG_NFSD_PNFS
+>  	INIT_LIST_HEAD(&fp->fi_lo_states);
+>  	atomic_set(&fp->fi_lo_recalls, 0);
+> @@ -6386,7 +6309,7 @@ static bool nfsd4_cb_recall_prepare(struct nfsd4_ca=
+llback *cb)
+>  	struct nfsd_net *nn =3D net_generic(dp->dl_stid.sc_client->net,
+>  					  nfsd_net_id);
 > =20
->  		inode_lock(inode);
->  		inode_set_ctime_current(inode);
-> -		inode->i_generation =3D generation;
-> +		inode_set_generation(inode, generation);
->  		inode_unlock(inode);
+> -	block_delegations(&dp->dl_stid.sc_file->fi_fhandle);
+> +	block_delegations(dp->dl_stid.sc_file->fi_deleg_hash);
 > =20
->  		mark_inode_dirty(inode);
-
-[Severity: High]
-Can an unprivileged file owner use EXT2_IOC_SETVERSION to saturate the
-global blocked_delegations bloom filter from a single file?
-
-A file owner on a writable ext2 mount can trigger one recall on their file
-(via F_SETDELEG, a conflicting open, and F_UNLCK) so its generation hash
-enters blocked_delegations.  Looping EXT2_IOC_SETVERSION with distinct
-generation values then causes inode_set_generation() to call
-block_delegations() on every ioctl under blocked_delegations_lock.
-
-A few hundred ioctls saturate the 256-bit filter (and a few thousand still
-saturate a 1024-bit filter).  Because the previous bitmap stays full across
-the 30-second rotation in age_blocked_delegations(), the loop keeps
-refilling the cleared set indefinitely without another recall.
-
-Once saturated, delegation_blocked() returns true for every inode across
-all filesystems, rejecting all NFSv4 grants in __alloc_init_deleg() and
-local grants in generic_add_lease() with -EAGAIN while contending on
-blocked_delegations_lock.
-
-Hashing only (i_ino, s_dev) in delegation_hash() would eliminate this
-single-inode amplification vector and the need for inode_set_generation().
-
-[Severity: Medium]
-Does inode_set_generation() drop the delegation block if the inode was
-evicted and reloaded within the recall cooldown window?
-
-When locks_inode_context(inode) is NULL, inode_set_generation() updates
-inode->i_generation and returns early without propagating the block.  If a
-recalled ext2 inode is evicted from icache, destroy_inode() frees i_flctx
-while the old generation hash stays in blocked_delegations for 30 to 60s.
-
-Reopening the file via ext2_iget() leaves i_flctx NULL, so
-EXT2_IOC_SETVERSION drops the block and allows immediate delegation grants.
-Since callers hold inode->i_rwsem for write (excluding generic_add_lease()),
-propagation can still run when ctx is NULL without taking flc_lock.
-
-[Severity: Medium]
-Can EXT2_IOC_SETVERSION leave nfsd's cached fi_deleg_hash stale and bypass
-post-recall blocking for active delegations?
-
-EXT2_IOC_SETVERSION does not break active delegations, and nfsd4_file_init()
-caches fp->fi_deleg_hash once without refreshing it when i_generation
-changes:
-
-CPU0 (EXT2_IOC_SETVERSION)        CPU1 (nfsd)
-                                  nfsd4_file_init()
-                                    fi_deleg_hash =3D hash(G1)
-inode_set_generation(inode, G2)
-  hash(G1) not blocked yet
-  inode->i_generation =3D G2
-                                  nfsd4_cb_recall_prepare()
-                                    block_delegations(fi_deleg_hash)
-                                      <-- blocks stale hash(G1)
-
-For direct directory-delegation recalls such as nfsd_recall_all_dir_delegs()
-that bypass __break_lease(), lease_modify() sees lease_breaking(fl) is false
-on return and skips block_delegations().  Generation G2 is never blocked, so
-__alloc_init_deleg() hashes live G2 and grants new delegations immediately.
+>  	/*
+>  	 * We can't do this in nfsd_break_deleg_cb because it is
 
 [Severity: Low]
-Does inode_set_generation() introduce a data race on inode->i_generation
-with lockless readers in nfsd?
+Can fp->fi_deleg_hash go stale if FS_IOC_SETVERSION updates
+inode->i_generation before recall?
 
-inode_set_generation() writes inode->i_generation with a plain store under
-inode->i_rwsem (and ctx->flc_lock when present), while delegation_hash()
-reads it with a plain load.  nfsd4_file_init() and __alloc_init_deleg()
-call delegation_hash() without holding either lock.
+nfsd4_file_init() caches fi_deleg_hash once using the initial generation,
+and FS_IOC_SETVERSION on ext2 or ext4 (without metadata_csum) can change
+inode->i_generation on a directory while a directory delegation is active.
 
-Concurrent EXT2_IOC_SETVERSION calls therefore trigger KCSAN data-race
-warnings and allow compiler tearing on inode->i_generation.  Using
-WRITE_ONCE() in inode_set_generation() and READ_ONCE() in delegation_hash()
-(and lockless readers like EXT2_IOC_GETVERSION) would prevent the race.
+When that delegation is later recalled directly by nfsd, such as in
+nfsd_handle_dir_event() on notification queue overflow,
+nfsd4_cb_recall_prepare() inserts the stale fi_deleg_hash.  Because those
+direct recall paths do not set FL_UNLOCK_PENDING or FL_DOWNGRADE_PENDING,
+lease_modify() also skips blocking the current generation on unlock (even
+after commit "filelock: block new delegations after a recalled one is
+removed").
+
+Subsequent GET_DIR_DELEGATION or F_SETDELEG calls then hash the new
+generation, find it unblocked, and grant a new delegation immediately
+instead of enforcing the 30 to 60 second backoff.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215081231.9621=
-9-1-dennylin0707@gmail.com?part=3D7
+9-1-dennylin0707@gmail.com?part=3D1
