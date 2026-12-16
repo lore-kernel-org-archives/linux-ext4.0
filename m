@@ -1,71 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418201;
-	b=M9O+XEj0fSahoZXH6sitCUc38t/TiSDDRWBAU7eMXQrCovOJ82vGBOUCU7ESWNw1nPhy
-	 +6iYL3jeJd4yrt2R20YFeQhsWTJTcPKtmYSXib2EWvseOSlOyJB0kSJsUYLhFnRNC8OB/
-	 SlNpxalRtsrKY2rYMKOQ+gxNFQqdSmyhoj72dz4DKmg5ieuI6rV2nyONKpEATY62A5xT8
-	 59efUnXj6w65w3n0DB00oxTEfO6ODLvQ/cBwMe1SFbjTI0xYKyO2Tvv8f7FcyOLXBlq3N
-	 BbJpMCuuqVLzx4abX+h3iBlVn51ojif9JZcGrjj5WeEJrDsbRQ3qpK82k8SNRmeGxew==
+	t=1797418331;
+	b=MCm9ynvuHZAfdzuie8NYNjBUDnM8dY6CGBKJMPyhxBwaIR14jmW9CqLX3mqbhljcRHNH
+	 XhHXPRPB7kSND/deokxxMGFEyhORkFIEGliu+UkiOyeLLriuaSXysUujVU3Rq8BB8P4Er
+	 Dr++/9oZzPqZqAdHNa+rLs96JXurR7jDm2uyYoKRiSK4PbblbfITv3CLNgQWIE5fBIs0e
+	 SciNFEzKsuq2ubYkMAo08OQr0K+g1zXEOmtP0VcO3Xa/6oWD7LRrEuKrBD/RtbO/fxswq
+	 parVqfh/TjWdXxSL5HC9GUIcYTx5Uiy9GWJJFgHpZzFfl1MVtc7wlCFYSWjMhySsiqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418201;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vmsaK6PQWNxHt6m/1aczjx+f6XkgvD5EyaNVImTp3F8=;
-	b=cq6xWIPRDtA2KzNt5KIEYNlj8Kbvp3KfWOZ1IdSZunEf/W3LeGmPfRE/0rK7KgB7Q6uX
-	 qLJTt77rpG0MpfsmujHu0kdrxykI66IIT9fUgpam0Y+HfkpKBYUgt6nSyGzqDgrBZQXJA
-	 BUhXjWiLbQ64qxGdKCHjEO3gM+3YVzyHu5NVB3GIo6CtpLASKyHui5c0yZIFYHUGG6yuX
-	 ZZA4iiU7y5nH0eBv5y0FNfTThsbrrVv5i6TQjlMYlpi6inAFj0VzaqBVjWw9TWxS6a3xk
-	 4Q6VquOzXikTVCXTcTig9lAvhrZJZeNJtc/3twCpcztrI+Ly30VQyDPN9lNG1V+h5LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KaBB7NvXEKymF1DgIh1yFlnhBLyaYRTMk3wGAguueUs=;
+	b=Rw/oCsbcoolUygp37PSosu5c6flqBYC9SMOUjTVzbFyGCr0Gfdb+gVc4EnChCN5yV8Ej
+	 QFZm2DXz2pKJ73OfXsqq01EsqbzBoFm69bTD+kCZfmdsJ/4SVrckVnhumf/rAu/mcpYoy
+	 TCEyyUPMHDqIcS1Z2XRNMHIeIM40hkWNXEcx1BIwoZmvrjrJaEVeK3dfKbrAEGNo7URnB
+	 pNZpuDK3vOhrA681TMFiQ/6mEorjqrEZmrLBbdc58iqswzCitQR6WMMFhviEhIB5zaYDD
+	 JFVoBd/KLzFGx2BQvoyuv3THL3UDt9/O4y86kc4j+EOt1/gZwRvN2yx338ZF7GWOhEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dilger.ca;
+	spf=pass smtp.mailfrom=dilger.ca;
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FicCp0Zo;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFA2606A32C;
-	Wed, 16 Dec 2026 10:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFA2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jq9df47LYz20S5;
-	Wed, 16 Dec 2026 18:49:10 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id E5D2B4056B;
-	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjHbCJr3LYtBQ--.8987S6;
-	Wed, 16 Dec 2026 18:49:51 +0800 (CST)
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-To: linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	agruenba@redhat.com,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	hch@infradead.org,
-	brauner@kernel.org,
-	yi.zhang@huawei.com,
-	yi.zhang@huaweicloud.com,
-	yizhang089@gmail.com,
-	chengzhihao1@huawei.com,
-	yangerkun@huawei.com,
-	yukuai@fnnas.com
-Subject: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
-Date: Wed, 16 Dec 2026 18:39:10 +0800
-Message-ID: <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12914606A329
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 10:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12914606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FicCp0Zo
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so939227a91.1
+        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 02:52:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418329; x=1798023129; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KaBB7NvXEKymF1DgIh1yFlnhBLyaYRTMk3wGAguueUs=;
+        b=FicCp0ZovM/WlsB8j/FHxCJuoL885/SQC5A/V45Lg6gkPGEogWLW9rwcuiI1flc2Rb
+         iiWxB8VQvTJ9OhKyE/qMClfNRrtriZqkSSVMDzt59RPm7+aQ5gIft7H6zQdpEjY8Zlo1
+         AbxUdUPfWBdzoMI3tj/c9EOhM+m634n8G0pDnh8gDP8n6rQUygQkXfsNBqzWgjuHoag6
+         HdslAkBKgCl5Xd292RkOXtvH4E4meGNIzBmdCLAnK2xl7RljhpucLABAsmsu3qu9yZO3
+         xFQoI0XRd1ohwSL5ssDrAWdPrsvrAUOSB/LvEbVoBqiW2lAumkNX3KV+cC8/eplFYCnd
+         gwxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418329; x=1798023129;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KaBB7NvXEKymF1DgIh1yFlnhBLyaYRTMk3wGAguueUs=;
+        b=xT3xvw0QhxrmrEeslBMLelESEmpGqeTyxs8WMDl61TPJK1M6kB50CSyvbl1etxUduX
+         CbwzE9PdxevHWypq+gNtJ2WmsShNfKAq4n6SWix58g4bPDUDHSJtbWLBG0TnihqWZLbV
+         BEdwfaKJDjZSAlp69sH6b1VWiE+nQbP7ZXJIgvl+NBE3dK9Q0NB8hm4ARtRsuxFHyO0B
+         gLImdH2QuQUrHPIP3+Os4qIclm3VypR32h+RfH3H4At74NKZwkWdy9hAdSXmYVNLDyYI
+         ziu62ENvr/JcRhtigSIZdKoXlsGxQTm2dWO1f95zMZBsqofMFMvkZRQaDFnBX85Ik0V0
+         tg6A==
+X-Forwarded-Encrypted: i=1; AL+hErFUSzrbS8h+EbhzSFFGhmmbkcWnQYqNlqRSixeFavi+bVou/ZaX0nDxVq79mKTxPtyJxdzWCAYQXuBm@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAcEwWJotLOClehDYw3yvjCi1dZ1ZmHUvGmp/eiEQXJMNMrfR9
+	ZqHBXdq0oyPMz+mSsOYA7YGftF5PxyZ4duDRFTAaVjgSmzO1NdN5PpeNmykXFehzoLw=
+X-Gm-Gg: AZFdTZeSW1bdUGp+pMBpIgYMC24JBJDr4STWcmMmBMJG0ycv78m7Q1qKRUUjqVjKy+b
+	1UOEibjTGA1ai1CEHV30I/d131eGAEhvYzB2UMWbBt4BXAKYNT8QVp1HJh/J181XCFzZ9xT/K/W
+	ojBivkRv+pdHp4TyOmP7wSKNTwu4r2l+XsV8jmcRDfs/pwtz4cxGNUV80pqIDOIwG0anOfETIIW
+	i71OOKZhbGCaWH+PYLH80g2E5pN4grcyG8mw5ctTQ6QKW6H4kcYfo8XLC5qK9MYQOoXddqWTT9Z
+	hPFWzs2n6m1oyDw8NirnV7XzOY5Qu7gaK8txaIYceUzynT2io6WKBTSDLaOxv0IyLD80q+0bgG7
+	A4mNQXUpzlgM/RCa5Ns5KuSkW0mQ17+dXiJ1exiEBx5lTtf9o4OTS3CC0m8ANpHzUWMrMXEAsTs
+	ANv4te46WJe+igyId3Kq1WG5HIaKa8Mg8E9TAnKGrvzqTTEj1RRYKm4+wW7ffFSQJKOlvxlppOl
+	DV0nT/59gmaQxf5/5UQoUrJYW3ph9nwLFTg0WKIRzUUn6Nl8OIYQUF7UPhOGXfILSq2fHGyDq3i
+	cviXfNjoYnoLRgeryHvEZSIs6RBlAUUIT+tD+u6jAceE+C7ViM1Fyrd3jXpfRwE2HW7KLo1eYdH
+	odKSwERQ9NiuU7i4=
+X-Received: by 2002:a17:90b:4acf:b0:3b4:c9f8:abce with SMTP id 98e67ed59e1d1-3b946189117mr2135167a91.35.1797418329294;
+        Wed, 16 Dec 2026 02:52:09 -0800 (PST)
+Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm9568079a91.6.2026.12.16.02.52.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:52:08 -0800 (PST)
+From: Andreas Dilger <adilger@dilger.ca>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>,
+	David Howells <dhowells@redhat.com>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Carlos Maiolino <cem@kernel.org>,
+	Dave Chinner <david@fromorbit.com>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/5] statx: add STATX_PROJID to return project ID
+Date: Wed, 16 Dec 2026 03:47:32 -0700
+Message-ID: <20261216105146.1375614-1-adilger@dilger.ca>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -76,87 +108,71 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBnUZjHbCJr3LYtBQ--.8987S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxZr1fJr4DGry5XFW3ArW8WFg_yoW5XFy8pF
-	98Kw45GrWDX3s09r1xXw1xXr1YyayxJ3y5Ca4fG3ZxCrW5G34a9F4UK3WjyFsxJrZ3Xa4I
-	qF4j9F4UW3W5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS
-	0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2
-	IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0
-	Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2
-	xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjTRNiSHDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-From: Zhang Yi <yi.zhang@huawei.com>
+ext4, f2fs and xfs keep a project ID in every inode, but the only ways
+to read it are FS_IOC_FSGETXATTR on an open file or file_getattr().
+Tools that scan a tree to report usage by project, or that back up and
+restore project IDs, already call statx() on every file and need one
+more syscall per file just for the project ID.
 
-iomap can now materialize the ifs when partially invalidating a dirty
-folio, but a folio without private data is skipped by
-truncate_inode_partial_folio() before ->invalidate_folio() is called.
+This series adds STATX_PROJID and stx_projid (in the unused __spare2)
+and STATX_ATTR_PROJINHERIT with the same value as FS_PROJINHERIT_FL,
+and wires them up in ext4, xfs and f2fs.  Overlayfs passes the value
+through from the real inode with no change.
 
-Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
-so that iomap_invalidate_folio() is invoked and can clear the invalidated
-range. Clear the flag in ext4_disable_buffered_iomap() when the inode
-leaves the iomap path.
+Points that reviewers may want to look at:
 
-Note that the flag is mapping-wide, so folio_needs_release() now returns
-true for every folio of the mapping and filemap_release_folio() no
-longer short-circuits to true for a folio without an ifs. Instead, it
-reaches iomap_release_folio(), which returns false while the folio is
-dirty and calls ifs_free() otherwise. One side effect is that a dirty
-folio without an ifs can therefore no longer be split, though this is
-also consistent with the traditional buffer_head path, so it should not
-be much of a problem. Most of the other paths that could be affected
-already test for dirty folios themselves, so there is no practical
-impact there. Clean folios are unaffected since ifs_free() is safe with
-or without an ifs.
+- The project ID is reported in the initial user namespace, as
+  FS_IOC_FSGETXATTR and file_getattr() do, not mapped through the
+  caller's projid_map.  Per previous comments from Dave, project IDs
+  can only be changed from the initial ns, and fileattr_set_prepare()
+  requires the old value be returned unchanged from other namespaces,
+  so the value from statx() must match the one from those interfaces.
+  Mapping it with from_kprojid_munged() would instead report 65534 for
+  every file in a container with no projid_map, which is most of them.
 
-Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
----
- fs/ext4/inode.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+- ext4 and f2fs return STATX_PROJID only when the filesystem has the
+  project feature.  Without it the project ID is always 0 and cannot
+  be changed.  XFS always has a project ID.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..0a4793c7f71b9 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -6260,6 +6260,16 @@ void ext4_enable_buffered_iomap(struct inode *inode)
- 
- 	ext4_set_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
- 
-+	/*
-+	 * Let partial invalidation of a dirty folio without an ifs reach
-+	 * iomap_invalidate_folio(), which can create the ifs and clear the
-+	 * dirty bits of the invalidated range, and avoid the race between
-+	 * partial punch and writeback, which could otherwise write to freed
-+	 * and reused blocks and corrupt data.  DAX doesn't use that path.
-+	 */
-+	if (!IS_DAX(inode))
-+		mapping_set_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Install the iomap end_io handler on the shared conversion
- 	 * work.  This is safe at inode initialization and during the
-@@ -6274,6 +6284,9 @@ static void ext4_disable_buffered_iomap(struct inode *inode)
- {
- 	ext4_clear_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
- 
-+	/* AS_RELEASE_ALWAYS is only needed while the iomap path is used. */
-+	mapping_clear_release_always(inode->i_mapping);
-+
- 	/*
- 	 * Reinstall the buffer_head end_io handler on the shared
- 	 * conversion work.  This is safe during the buffered I/O path
+- The filesystems fill in stx_projid only when it is requested, like
+  stx_btime.
+
+Tested on x86_64 in a QEMU guest with a new fstests test (posted
+separately to fstests@), generic/812, which passes on ext4, xfs and
+f2fs with this series.  It fails on all three when stx_projid is not
+copied out, and is skipped on kernels without this series.
+generic/423 also passes on all three.  test-statx was checked by hand,
+including from an unprivileged user namespace and through overlayfs.
+
+The series is based on vfs-7.5.misc, which adds
+STATX_ATTR_MULTIGRAIN_TIMESTAMP, and merges cleanly with vfs.all.
+On mainline (v7.4-rc7) patch 1 has a one-line context conflict in
+include/uapi/linux/stat.h with that change; the bit values do not
+overlap.
+
+A statx(2) man page update will follow once the patches are accepted.
+
+
+Andreas Dilger (5):
+  statx: add STATX_PROJID to return the project ID
+  ext4: report the project ID and PROJINHERIT in statx()
+  xfs: report the project ID and PROJINHERIT in statx()
+  f2fs: report the project ID and PROJINHERIT in statx()
+  samples/vfs: show the project ID in test-statx
+
+ fs/ext4/inode.c           | 11 ++++++++++-
+ fs/f2fs/file.c            | 11 ++++++++++-
+ fs/stat.c                 |  2 ++
+ fs/xfs/xfs_iops.c         | 10 +++++++++-
+ include/linux/stat.h      |  5 ++++-
+ include/trace/misc/fs.h   |  3 ++-
+ include/uapi/linux/stat.h |  6 +++++-
+ samples/vfs/test-statx.c  |  6 ++++--
+ 8 files changed, 46 insertions(+), 8 deletions(-)
+
+
+base-commit: 2415fbf8ddc2f8585c3b1bf34768d7090366e5ef
 -- 
-2.52.0
+2.43.0
 
