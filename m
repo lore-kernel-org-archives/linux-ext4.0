@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438605;
-	b=rpl+licjsTShuio9TcRaGPgdK+yFEwGJTGfb1wgQyYan8iZZsftg1KQysPsz7OGQ/5cg
-	 MMOV3DE1ydptlz81PMNEx3CyMjnWUjrylIy+T8RGwceNIAN0evz8VaUyPhff/4Z4bk7ux
-	 pFxOavSuxPAJCwARHNqKWhS1li2jKRBXyce656RYZRkKUuF0yYnqhaHavWul91jodHcD3
-	 a04seB2fQcbRd48Wg9Gb1+OdGj6UZ8qlFHlRjEJwF+ki3xYugo057Engerhsfp9PFTb5d
-	 BGUPliGhngA7YHQ2N97dbfKqX+5anGi8mIt2YKcq956cx/Y0cnqObRGTSba7FCGOcDg==
+	t=1797439041;
+	b=EMb+A4QpL7+/KbIG60rktpXHjgx/ssWMeTfrkrGCvHuQ8cpdzVwq2Sao7oTv30e6KvX0
+	 iuU+0iXq3LoNl9crSyX5YemD3PnC3Hn948zl/hGJJAV3uxKJE77B4M9pZ9qkhKzZOjWhd
+	 XO12ihg+v8tK+c0Id+uaz+p9gL+qP0mO6J1sQ4Ic3YkJsN06G9MR0m+YZeL/FaDNA2xN3
+	 j8uzMIi538YWSuDkEepWjpACh9R13+BRtPPPiO8R7xEw2Mcgam3EuA0jiy0uJNO1d7iLZ
+	 dAFVS26DtmaX3BZcIueB3Pf2xOp9urPjfAQYweKoBmpxf/ZbapkrEQlco831uM28rlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438605;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mmv+Scdm4liYZ4DSVyE4hBh9Z3kPf+x/Xb575gn/qpQ=;
-	b=L5UX7EKfzL6OsMs0sXvF4k2EaLz6PgtDiFzqqM/1nUWX7ujpaJB2+3iYDqp/JJHsCaJ+
-	 rHp+Ls3IlCkicr6wh8gG/QnC/tD/ihjR4QYog8F4DSZP6fqmVlTDuerwGKUxCvLF5vnTK
-	 jbJiL/OXPeBeUsZhfsitHud+Cys6POJaqM5o72/SmstzQKFMRl+fgJJuB20W9O3xlhX/4
-	 4yBWdVn6A/vYTp5KRHhASTj4PYIr997an51xUfZ+uZpzE2ibwi7UqpE6zYZ6hyJyyJ4sh
-	 ewbIogjgE8EDTpaPjyvVp6aK59aNfjnv6xZSR2ADGi6c4Glvabqil0OZtqXObFu+qWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439041;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=PVTEAxVm0p2TCJn9bfarnX2DpggDhSS1pLi1OgMmIuc=;
+	b=kRlFhORn9NpDBNmwd4lBMR895Lg0WiOdNS3y9SAZxPfpGQNeYgmR4MdFIvRY7QNN5nSO
+	 HpBWEFiuZ/pR/ZE7JjKJgo/BXZY+UTes0KMRV4u3NUGecX0Cxi12cUjuvYOc+UbAkkoJZ
+	 0wxvgupZUvL3nkBkG6MffCpeIOZ+Lx8XwD0Ztsl8rZ3pHjQgSZUcDqxCzYJEQw3kRlvBd
+	 gxxfDeQwimabhQWq/9zPiGHw1hoFmL4md2l193gHZRtn/VeskntUQ2mcieSyYO3F/X06l
+	 zHOEzgucgcOkdojyC1UUmlVuXgo5FOOnkzQ7/U26qTRPYYVR0VXLiNGZ25uEqBKBkiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvaOPiib;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9317606A327
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 16:30:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvaOPiib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 332201F01562;
-	Wed, 16 Dec 2026 16:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438605;
-	bh=mmv+Scdm4liYZ4DSVyE4hBh9Z3kPf+x/Xb575gn/qpQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gvaOPiib0vVbEILDrEyPBBWca5YdbrzeVGBCZuVQ16Z1GawP5cDhUvUU+k65s4THN
-	 ZuwDySLdApyJ4frJ+6QTzRT4Z4Iz8C8mU04RZABol8Ny71vVLTX6DtJtl7ooTYRfSf
-	 gQb7Kt2Niz00BiJWBdIOQ92Il+hx0jxHhKfaGK1N2TV+Qru836Y4rz/K9jeY/6wck8
-	 jRLdT1KBXcxmRqboA4/Aa6gGXjY8lUj06/OLuoUwvnCh1jEz13EV9MNbcikWX3vpHu
-	 ffgsTg6rAEPS3gx1S9QIEVMj+x0NvEN5otWh4kYHRarjiaAKqFS0X5UR2OesMtNUa3
-	 4pG+U5ePcOmDg==
-Message-ID: <sashiko-outbox-273477@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: Never record an error time of zero
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mark Brown" <broonie@kernel.org>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261216-ext4-kunit-no-rtc-v1-1-a18bd26a055c@kernel.org>
-References: <20261216-ext4-kunit-no-rtc-v1-1-a18bd26a055c@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759D6606A321
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 16:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 759D6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71f0c240b0fso757863eaf.2
+        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 08:37:21 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439040; x=1798043840;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PVTEAxVm0p2TCJn9bfarnX2DpggDhSS1pLi1OgMmIuc=;
+        b=Ps4/v/29GzFnLibOmQ0Jd4zEepMH9qWTXcMt29GN9XrUlAEVQ9nYSmbVCEM8bBWvM7
+         IZkuv/Qar+vZjpFZzDkwtG9Kya075HCg06zvfChMqztzvEuPzlCVIdxKJlfyiAj4Ple8
+         SIqKcrVOKR0ETPFX9uQS4wbPNIOm630NIO4/tiEU0KVHHEUqAnnAGWDhf2W8wlUFTpOk
+         Tf33iHQOKQyBsjGCDOVGrnIdeuNZoUKVuWycept0wr+/nLr4laRvxbo3Oflv8weuTyvP
+         T4F/Am3HVwByTC1ewXAK+AHQGCAAa2YVcddIj454dC4EmDjQ6jWapuvrKV+UsnrfGe0V
+         mUbw==
+X-Forwarded-Encrypted: i=1; AL+hErE1rTU5VvjyjbTMXVpmKelRq71125AMHpJdicbnm3wT/yqev0Vgy8ofRe6MHC9ponrm/PvEHYiF44uN@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXccN1Vtu3K27sbKsQf5gxnhxga3DgWMyIdJNFGuREqUlTwoGJ
+	0zRvHlsPTKL9Xy0ZlZQFkgZVTh/d/kZJyswJITDNJ5Acz/8DcuEaRP4i7A2crjNUk+oDjLxX1gH
+	VXbtIgv6xt3KduwGi/yYOlwsAHCXdzyN5lvT0bugEs1gzGe94p9nEzwJehFM=
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,34 +58,19 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:30:04 +0000
+X-Received: by 2002:a05:6820:1345:b0:71b:c1aa:6ea5 with SMTP id
+ 006d021491bc7-71f6a12d7a5mr2589526eaf.57.1797439040521; Wed, 16 Dec 2026
+ 08:37:20 -0800 (PST)
+Date: Wed, 16 Dec 2026 08:37:20 -0800
+In-Reply-To: <6a6f4b62.13bfb6d0.1ecdd5.0270.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b22be40.7c3e3350.2473ef.0000.GAE@google.com>
+Subject: Re: [moderation] WARNING: proc registration bug in jbd2_journal_destroy
+From: syzbot <syzbot+c9c72dac0af06fc4c94e@syzkaller.appspotmail.com>
+To: jack@suse.cz, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rkun422@gmail.com, syzkaller-upstream-moderation@googlegroups.com, 
+	tytso@mit.edu
+Content-Type: text/plain; charset="UTF-8"
 
-> save_error_info() uses a s_first_error_time of zero to mean that no
-> first error has been recorded yet, and ext4_update_super() does the same
-> with the on-disk s_first_error_time.  Both are set using
-> ktime_get_real_seconds(), which still reads zero during the first second
-> after boot on a system which has no RTC to set the clock from.  An error
-> recorded then leaves the first error looking unset, so the next error
-> overwrites it, and print_daily_error_info() will not report an error
-> whose on-disk time is zero.
->=20
-> This is visible with the ext4_super_test KUnit suite on arm64, where the
-> configuration used by kunit.py has no driver for the emulated RTC and
-> the tests can run well within the first second:
->=20
->     # test_error_recording_and_update_super: EXPECTATION FAILED at fs/ext=
-4/super-test.c:1280
->     Expected sbi->s_first_error_code =3D=3D 117, but
->         sbi->s_first_error_code =3D=3D 5 (0x5)
->=20
-> Record a time of at least one second for any error so that a recorded
-> error can always be told apart from no error.
->=20
-> Fixes: c92dc856848f ("ext4: defer saving error info from atomic context")
-> Signed-off-by: Mark Brown <broonie@kernel.org>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-ext4-kunit=
--no-rtc-v1-1-a18bd26a055c@kernel.org?part=3D1
+Sending this report to the next reporting stage.
