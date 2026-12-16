@@ -1,51 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407940;
-	b=rceNDLT6G0fv8z3T41I5Eq9Za8na+v9ZAi3Lm+wdVLd1chZpWBXeMDIFieXr5gOOqC7p
-	 jxXc8ZeYYO92MQmNPKEbaWt0Sb3u1qYUYDYi9irw6vnja1kaGCxZxGOC2JC6bsVC3ERow
-	 Iwg9/AiWjQANI46f48ZmuMypDXzSETz3hrY9+askE0wCFczCF81sOGkwDKk4tcQUOQ8PY
-	 J7IcD9wWll9Mot7Vvwp/tWGRhz7qa7sTio4+Fy8dTc07K0VC90OYpbUx8reAJRqu6ONtQ
-	 X+kgrCFNii6IS1578FtEMMSXSenKq8bGHakuDDOABqjHAMw8jIdGMO2F5kRPUKUg2ww==
+	t=1797412554;
+	b=bXk7ZX26S1ydV0b1b3RmXeOwW4/UojOv0QNL5RLJabLMZrtWoz4JZUe81J2/Uk57HNyf
+	 l4obKSiJXw0FmqCFwoEIiId4l0hjTldPBHBdm7JjoUQqx/VBnou4Y2uqtn55Qnm5t/VHp
+	 IeD04OFf9S7a4979DPLmk5qdOM3M2Qb2RL1JJQtqZs2G/5VDhJeE2mIxl40lOLzmj1i8M
+	 b1qu1mc6c6Ka9sESJqhbuNHebOa/2Lb5kba1qA5hMUKBLNpk8l3ixp/0RWWUqtFQce4pp
+	 sidhjUYcRagYPJecnfZt0gvghsnnuYFxt0bk6Tr5nFdsAjPjZP8M5rBV3q9gumWNCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407940;
-	h=DMARC-Filter:DKIM-Signature:Subject:Date:Message-Id:Mime-Version:
-	 References:Content-Transfer-Encoding:Content-Type:To:Content-Language:
-	 X-Original-From:Cc:From:User-Agent:X-Lms-Return-Path:In-Reply-To;
-	bh=GHXHFF//K93B4QfGwzQiQg2nOlrfK1ZTAVUuSB64c+g=;
-	b=HhbBTq8nqnwFTZUtkHFKBLcARd3nfkpFt15ZtYpWIOn4v/8uK3cYg33oskpitYP5Whbv
-	 MgO1FHcjyifJKiph30mRddI8UXF+Y9f1xV0mToB93+eIotlXej/vrM/vyS+T4WlfTrogr
-	 WXHkTlOY1L5b3LtK/H6y3tTo/hTNwuGY4l2R7mxTr/FM8Lw8tnrJPwZW0yf4oTDkDU+ZH
-	 7dCdvD1aviBYC/1o7N0LUpyVH/WksNCh2DYVv3F1cvQ1wGsw35GFHYOSGqaYCzrEgOJza
-	 5z8MIi075ClcMVh4PLe2ZnjD5raEHSgYbNIU7ZYorWbDuX53nrp5S2t66pAgXI4lpew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412554;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
+	b=cMwB/NI19nzOTkK9fHWeHhDhkBFFyBZsIZ4QHnGC12iig0YP6hOCbkAaJn42nHFljJ+s
+	 aGyN0aYYOxwuNOF4RamsS0JGqQ1ffuzAAV1zmkGzqkPx1ww0+BQKJFeXZ+x/Eduo60hiT
+	 bDQ5LJfgopohr2GyUWBVIKaWL1G2f+fBigi6n3T1tNUxnJRf1c/lv0ABV++Idm2NPVrGt
+	 dLYoEb7Punu0FTJIiwo4MIdCnSkSRpDWwvoCQBGvlHX3FnmxkX49HVnCVSz6Ho+senv0f
+	 iEGSILD2MQVIwuuzElCyAEegjS+xeq/sMuRI62R+0h3KWjXMNMBvTomY6M3cljFfnGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=P6fVU3G2;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E45606A31D
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 07:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E45606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B03A606A322;
+	Wed, 16 Dec 2026 09:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B03A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=P6fVU3G2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797407934; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=GHXHFF//K93B4QfGwzQiQg2nOlrfK1ZTAVUuSB64c+g=;
- b=P6fVU3G2Q0YjSla1WJ8UuN98591SijrRuTwoFNbyWanL4on2vntIwmm9F1HDyDxBhmtTLr
- idKzqrigJq+gMJf1sV4tcRzLT+c2BCHjxI9G94o60R6rS2rqfxJNnS9kiDJrOYqR1ZQA2K
- JPBVaKiyum7NZqlyIHvQJJLKl5mbKDhXjfmpwvH794UxN6+TYVqEyJ6CGM3hmuhZJET5VT
- quCV/lk1lVhc1vftAxvJnMvQTbzP1U5hiV9KIa57saSu+w4UjJXaK/EbWQ35WFxa1xIL3R
- JDGPtdy8YtpNzwMaJOh+viFGvetkEMkUI4zzdykc2XokBopWt8KfimgXS6WEMA==
-Subject: Re: [PATCH 0/2] ext4: avoid synchronous writeback wait in ext4_nonda_switch()
-Date: Wed, 16 Dec 2026 15:58:39 +0800
-Message-Id: <3326e364-547d-4992-bd2d-8c6341995420@bytedance.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N;
+	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797412545;
+	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=oJsrs75NKXTqu9oL3FHlXT5GDiyfpxDUaSewRj42LMxkbl8LmiPYtJb1p2s3TlQ7k
+	 d7Y9H0S/lU06M4Xm31oPomJ9++2vI/oIBMyi4ic0DLeKeexzK8qnKwibACyglghzDK
+	 ca/RhD+dEQOjI1WQ0K4/EkRv97YDBRkSHCs4TOZg=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261216091545epcas5p2afa8a895e7ce8df9040b6a8cfa706419~xsS-pKGy72218522185epcas5p2J;
+	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.93]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jq7Yr6PkQz6B9m5; Wed, 16 Dec
+	2026 09:15:44 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+	20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62~xsSygSHxJ2761527615epcas5p4N;
+	Wed, 16 Dec 2026 09:15:31 +0000 (GMT)
+Received: from green245.gost (unknown [107.99.41.245]) by
+	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261216091527epsmtip2fe54d2fcafffc3794173f2cb927027b1~xsSuaCpok1365213652epsmtip2R;
+	Wed, 16 Dec 2026 09:15:26 +0000 (GMT)
+Date: Wed, 16 Dec 2026 14:44:30 +0530
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Jens Axboe <axboe@kernel.dk>, Sumit
+	Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?=
+	<christian.koenig@amd.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+	Kara <jack@suse.cz>, Dan Williams <djbw@kernel.org>, Matthew Wilcox
+	<willy@infradead.org>, Theodore Ts'o <tytso@mit.edu>, Andreas Dilger
+	<adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Ojaswin
+	Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)"
+	<ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino
+	<cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>,
+	gost.dev@samsung.com, nitheshshetty@gmail.com, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Message-ID: <20261216091430.g7kwues6ygcxfkka@green245.gost>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,134 +90,61 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207141250.120253-1-diangangli@gmail.com> <7vhdc53wisqb4bqivjkrns4vklbzgy2xcdisemcx3xcf7ax6kq@hq7vscgczdnz>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-To: "Jan Kara" <jack@suse.cz>, "Diangang Li" <diangangli@gmail.com>
-Content-Language: en-US
-X-Original-From: Diangang Li <lidiangang@bytedance.com>
-Cc: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <tytso@mit.edu>, 
-	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>
-From: "Diangang Li" <lidiangang@bytedance.com>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b2244bc+c6a3c9+vger.kernel.org+lidiangang@bytedance.com>
-In-Reply-To: <7vhdc53wisqb4bqivjkrns4vklbzgy2xcdisemcx3xcf7ax6kq@hq7vscgczdnz>
+MIME-Version: 1.0
+In-Reply-To: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-CMS-MailID: 20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62
+X-Msg-Generator: CA
+Content-Type: multipart/mixed;
+	boundary="----LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
+	<20261201155938.3028275-1-nj.shetty@samsung.com>
+	<20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
 
-On 2026/12/15 23:39, Jan Kara wrote:
-> On Mon 07-12-26 22:12:48, Diangang Li wrote:
->> From: Diangang Li <lidiangang@bytedance.com>
->>
->> On nearly full ext4 filesystems, ext4_nonda_switch() calls
->> try_to_writeback_inodes_sb(), which waits synchronously on a
->> tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
->> hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
->> full disk, writers can stall for minutes and block unlink() trying to
->> free space.
->>
->> This series exports wakeup_flusher_threads_bdi() and switches
->> ext4_nonda_switch() to use it for async writeback instead.
-> 
-> No, this is going to result in hitting ENOSPC too early in quite some
-> cases. In particular there's no guarantee any writeback will happen with
-> wakeup_flusher_threads_bdi() - that depends solely on dirty limits etc.,
-> not on amount of free space vs dirty data on the fs.
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
+Content-Type: text/plain; charset="utf-8"; format="flowed"
+Content-Disposition: inline
 
-Hi Jan,
+On 14/12/26 01:21PM, Christian Brauner wrote:
+>On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+>> A new dma_buf_io_tag() file operation returns a tag for the device a
+>> file does I/O to, or 0 if it can't do dma-buf I/O.
+>> One registration serves all files with the same tag.
+>
+>No, please stop piling on ever more file operations just for dmabuf. I
+>granted one which seemingly also got merged last cycle without an
+>explicit ack from any VFS people. This is annoying enough already and
+>next time I'll revert this.
+>
+>Now you keep piling on. First taking a rare FMODE_* bit and that got
+>dropped thankfully. Now a second file operation. What's up for next
+>cycle? Three more file operations and a couple more FMODE_* bits?
+>
+>You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+>whether the file's data is still on the device the buffer was registered
+>for.
+>
+>But that can be answered where the bio is built? iomap knows the device
+>for each extent and the block layer can simply refuse a dma-buf bio for
+>a disk the buffer wasn't registered on.
+>
+>That was even part of the first XFS RFC. Then a registration can be
+>used with any file whose I/O ends up on that disk and you don't need a
+>tag at all. Why is that not a design that's acceptable?
+>
+Thanks for the feedback and sorry for the churn. We will move away from
+the extra file operation and do the device check in the block layer
+instead.
 
-Thanks for your review.
+--
+Nitesh
 
-wakeup_flusher_threads_bdi() actually goes through wb_start_writeback()
-and sets WB_start_all rather than starting background writeback. In
-wb_check_start_all(), the work item has for_background = 0 and
-for_kupdate = 0, so wb_writeback() does not check wb_over_bg_thresh()
-and flushes dirty pages regardless of dirty limits.
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
+Content-Type: text/plain; charset="utf-8"
 
-Commit c8afb44682fc ("ext4: flush delalloc blocks when space is low")
-also originally intended an async kick when writeback_inodes_sb() was
-still async, before commit 3c4d716538f3 ("writeback: queue work on
-stack in writeback_inodes_sb") made it wait on stack. And since commit
-71d4f7d03214 ("ext4: remove metadata reservation checks"), delalloc
-reserves data clusters 1:1 while metadata uses s_resv_clusters, so
-flushing delalloc moves clusters from dirty to allocated without
-freeing extra data space.
 
-Without synchronous throttling, the main difference I see is that a
-fast writer outrunning the flusher hits 2 * free_clusters < 3 *
-dirty_clusters earlier (e.g. at 2/3 full) and falls back to
-non-delalloc sooner, where fragmented writes lose delalloc coalescing
-and allocate extra extent blocks from non-reserved space. Is that the
-early -ENOSPC case you had in mind, or is there another scenario?
-
-> 
-> But I agree that try_to_writeback_inodes_sb() could be stalling one process
-> for too long, in particular if there's some cgroup IO throttling involved.
-> Maybe we could just do a variant of try_to_writeback_inodes_sb() that
-> submits only some amount (say 64M) of data so that the submission time is
-> reasonably limited. Would that fix your issue?
-> 
-
-On nearly full ext4 disks in production (2 TiB-RAM hosts where 24-174
-GiB dirty on a full disk is still below dirty_background_ratio, and
-near-full writeback drops to ~30-50 MB/s), we hit two stalls:
-
-1) A writer holding inode->i_rwsem stalls for 5-54 minutes in
-wb_wait_for_completion(), blocking unlink() trying to free space.
-
-2) An unrelated small writer (e.g. an agent writing a few hundred
-bytes) gets tied via bdi_split_work_to_wbs() to another cgroup's idle
-dirty wb and sleeps in D state for >300s.
-
-A 64M variant of try_to_writeback_inodes_sb() would bound a single folio 
-wait to ~2s and help with small writes, but two issues remain in our
-production case:
-
-1) On the default buffer_head path, generic_perform_write() calls
-ext4_da_write_begin() -> ext4_nonda_switch() for every folio while
-holding inode->i_rwsem. Below dirty_background_ratio, 
-WB_writeback_running clears right after each 64M (~2s) chunk, so a large 
-write spanning many folios still waits ~2s per folio back-to-back under 
-inode->i_rwsem and blocks unlink() for tens of seconds to minutes.
-
-2) With rq_qos cgroup throttling (blk-iocost / blk-iolatency), if a
-heavily throttled wb is the only dirty wb on the bdi,
-bdi_split_work_to_wbs() still assigns the full 64M to it and stalls an
-unrelated writer under i_rwsem/mmap_lock while the flusher sleeps in
-rq_qos_throttle().
-
-wakeup_flusher_threads_bdi() avoids both stalls completely while still 
-starting writeback via WB_start_all regardless of dirty limits. Given 
-that WB_start_all does not depend on dirty limits, does keeping 
-wakeup_flusher_threads_bdi() make sense to you?
-
-Best Regards,
-Diangang
-
-> 								Honza
-> 
->> Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
->> including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
->> (generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
->> on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
->> QEMU reproducer:
->>
->>    unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
->>               ext4_nonda_switch() -> wb_wait_for_completion();
->>               small write in another cgroup and unlink() both timed out
->>               (>45s).
->>    patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
->>               in 12.1s; small write in another cgroup returned ENOSPC in
->>               0.1 ms; unlink() finished in 25.4s; no hung tasks.
->>
->> Diangang Li (2):
->>    writeback: export wakeup_flusher_threads_bdi()
->>    ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
->>
->>   fs/ext4/inode.c   | 2 +-
->>   fs/fs-writeback.c | 1 +
->>   2 files changed, 2 insertions(+), 1 deletion(-)
->>
->> -- 
->> 2.39.5
->>
->>
+------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_--
