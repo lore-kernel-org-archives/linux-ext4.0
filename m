@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418337;
-	b=34sIgRYrMZCGgSAatFE0Mmz0NZACeoZpdoRJeRP2KF5meuuwbD+qehYStnVCC927P1s6
-	 L5fe9RwaYdJG8tAEeX5JDfnPDW/k1olrrYPW4LRG6Ayz3A0wr05/yA3Q1wRutXW2V6kis
-	 JIONlnR02HzCzd9hnkDIDHiO+8duoeS4HRSeBVUXa41oOD5TzVfwvl8bd94qfTJ479Tp9
-	 /nWnZU54uX0HGPJwXbFR+3xiRDviMwXoSW4eo54OaU+ltILQUCl7zapawq9SR6OngQypa
-	 y8o0lV51A1JYilgbrH1T0n2zq4csKAACjfq4yKD9sORNWfL53xOg9qNcq+5A9wDLiEg==
+	t=1797418338;
+	b=s4LTDS7noeqvne/bpFUYeFFZmtVZNC5ui6ycGHb6j2Ulohpp8/e5LR5eHAaL09ZKPjMF
+	 XVyHAd0wtes1dB9UxCZVePhLB0JkNuYMDANLTJqK0i1+zo/bNTxp1D3Ui1O+lNpQ2Z/EY
+	 /VQm8bBgdSf790eFqpaYbstnCkXBdAQ9jf6MaPUoZWdsgWZl55m5RAJ2RKTkVPJu6f85+
+	 vgRmmoMsoYt2V2OakesCdnYZEEueDlEN/BsdTHc6zDfHb1Q9nPwGMXT0FcrdTDLDWmmpd
+	 ARzREZvY+CfmcC132a22AzSZb1K3mksatu70WapzcyC8mQRDb1feZFYNPGT07zD9yhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418338;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UBrxRDqJPrHcqWd0oMvGgLfX4JFYvoZlT9OgHeGd8DM=;
-	b=c3oXjNSXc/2cf6n9gcEFilZl+FM5P+W8jz93dlKBX1Bkt3uIIVWKetEx9FSqmpQLpFOG
-	 uSOE+5FbbMNdKM2mPZ3xUkPuFH5zOnwJ+G7M3eoYL+ijPFpYyhCwgnffFuKjub2ubPQqb
-	 pzgMscHTk60Nd4etTyEEg96xQFdhu4vzWa59TF/ExiSf1PMl3oZ6cIA8rap5buyUTnJSV
-	 n62D4MTB8NnSUMcqOZB+VuvFDpbC0bcP8Y/deDa3pauMEvF+AUtcpKhGqinJoge8kbCCz
-	 DAG79zDdHdE1Om29elRCQz+OOdxYUdMWsaJOo1XgxKR/R13vdB3wITDy3Aek/Yv2RJw==
+	bh=/m0dW0JgZqwGKDpOP0wLG8dQW4A0mV/nToEiemmFGoo=;
+	b=BM4kG/VxHeZCqHdAtx7PfCeQA9aQ0ChJX7GQ5dCIR28pCPRhgr+luMVjfyaASGZlJ3ZU
+	 VVIcHDwq3aftVmQPa6Gd3/f5wROdkFFbaXjTuWufyxgb4aykMucGB5tW4l5SuHDPv8qCT
+	 LQpuqY99wXM2G64K9RKxxWmMN3zLPbLqg8ygt4NOxbugHeWS1GwCOnEw1jsh4FAEuFefv
+	 z8gnobIHOUZtAxm6645q6RM/8ncLqtJr1e8P50ke6QH65GEu6f89a08QSFBlRvil9g1yE
+	 3i9SQe+CtY/Zr42CJhHnY0iHlWWKRXdWfuBo2Wk95RXP2/GPM5dBUsgP9xvEMTbI0QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dilger.ca;
 	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EfVxczZY;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="iBNy6Ti/";
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413B4606A322
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 10:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413B4606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C243606A682
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 10:52:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C243606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EfVxczZY
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so966127a91.2
-        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 02:52:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iBNy6Ti/
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so884569b3a.2
+        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 02:52:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418337; x=1798023137; darn=vger.kernel.org;
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418338; x=1798023138; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UBrxRDqJPrHcqWd0oMvGgLfX4JFYvoZlT9OgHeGd8DM=;
-        b=EfVxczZYcvur00T5bcltVKl5T9DfbJkxPwzR1q6t8ikBeoRAjES09IFIg6ubuu4N78
-         3W+ev4cZeDBjmYBluTAkp90PA5kXF0ojzb6PEYJTQzS1kyXGLaf109+v2ShdMt5UVerC
-         GGT5jN6TG6BSntJ8AQJugRk8HDnMW6vHxK8ToNQ9BVjwcs3y2TmNBmdaJ4TiRlMxCIWy
-         pxHCHSJNuT1V8/5TbIfRg2AQVNLZSleUYsdYgSlras4KLjK7WYTcJXT1Xtxokg9OWijZ
-         pE33WyqjfKzCnGzPqgGQiMYTkcz3f0Q6wkxphg2Ry8uwRDfcX+3T9ZdwaxdJrGLHshA7
-         +h3Q==
+        bh=/m0dW0JgZqwGKDpOP0wLG8dQW4A0mV/nToEiemmFGoo=;
+        b=iBNy6Ti/prp+We26ZrOm+MG2WuFpRk9eaRtlECqokXq7WQHoNcWu3hfezW7zHkXaCD
+         2cyFu99uRo6Xx34gG+9in3raPFm0pakHxrxBszkt9K0kLm6/BqnAVjR7BugSyBJ/bje9
+         bVFwPqWr8aTa+2fR9wm29VvfgvJjWw2/HkF1ayJ4/t7lrY42b34o8/BKft/+lcf5213i
+         ShDeXp9P+6mMuFi88le3AfcELE7yXueSdYFZgqtEj/mlg6OYq0fKJxxYyHONv0NkZ7kt
+         Yka+7Qf/VplTvpkmfTZpHsN0sHjMtTNyo+CA3dkVKbxjxNISipkJBZ1ejqO9kMsXsRsf
+         r0lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418337; x=1798023137;
+        d=1e100.net; s=20260707; t=1797418338; x=1798023138;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UBrxRDqJPrHcqWd0oMvGgLfX4JFYvoZlT9OgHeGd8DM=;
-        b=OnmYqYz5PwPocJrPlJ3evQlXkfPRhanHIlR9B7bu6ERBHf58VH1VXulh/Uzub6HV8U
-         hYZgOCaSh39QnGgaVClAMs2CdiwlzC0n6KY/N7nXJ04U5uTePOzFsTWzg/oE5liZWMTR
-         0/M7J+Mqq0ugrj4KbGj9kEP62xorR8uMU3moIBhJS/qxHlbIhhqq1MIA3brh2IC0VsnQ
-         7R3FFBMXHbth9jjc3Jt85FT8hj2BIhANx1K4C3xWhsxCGdRcDPl4G3sZcz93vn7wLx/R
-         AZbX5xfgQCK96bPNaXqSjg+q/qErjLZoBGbvI0xDNaz+RR754i8hM83ljl6d4jSwA8Ga
-         bGAw==
-X-Forwarded-Encrypted: i=1; AL+hErFje6FTiYSZu8m3v/n++6gItsCbdd05dnS1dbxzWP+PSfJ2FGN2YnSvc/Bfed/Be+H7YndZieK+6rH9@vger.kernel.org
-X-Gm-Message-State: AB4q+uHReM2SLlkt0iCGX61tXwqs8LC8nZmxIWmf/zscSvRUwCzNW6El
-	TW2bcj4uO9GsbuIdHGRNDp6U80HFP8zykZOp4EU8zvP5bdsSwc/s+I9O2go3Z8r0C6s=
-X-Gm-Gg: AZFdTZeHxVD0f0wIrBUwQs9hBO/ux7Vjp31HFHQP2CZ43MxHjpdCpUhGRdIG/280NjH
-	+Bmg3A7Suj3WI+ABwCv4toN8+u3itejYiguaz943hh2mKyJw2+iIUMagS7FSG5CYdl2pFpkic8+
-	FyoCk/hRbIgkGNRD19PiJN51CFqUWzx1niyQ0+5n4f0SuFiIw00PpTfFqz0Yn0V5yEzJI3oUFiE
-	ivdDh4+KpIaMMc4jkwF+GNyUc5uFcQ3f4N19MXoTevfmaAg1NBBxEFPLUFbMmEQwDm7lVzUim2a
-	d1DnArsefwDLsy/f/eZg8/hu+/79mEaYhxhFH5kal8vI5s7zRjTlS+WExulVCNYRccqvPpmHYLE
-	T5ygu8DsGmiEZqS8dBofHmV12Vw30DvkBl80wjrF5DQ5iVnDIu/T9AXQ2P3XV14/JKVdvStUwGv
-	sZC/2t46BeW/A27e1fBqAJrZAJetgbFhmr8rQ98KeLti1Mz25gjoatj8fEPDdHEjXDhKuS2io1r
-	q4dkGd76jBe8SzBRKakN2LgVrc1pAZG/TXXmnjKIjHpcM07gzZkLwKV6Jqzeb6Rxw0taQVOp6HY
-	0LKrBj5BuS4qsXRRul8Jrkie5PiZ6FlcKIWHmfbJAT8E/nStoJNGJqUAf0eKHlSZj5hw75dh33S
-	smQYcDTZEbQ7izfc=
-X-Received: by 2002:a17:90a:ec87:b0:3b5:e0e9:21d2 with SMTP id 98e67ed59e1d1-3b94c96dde1mr1484575a91.22.1797418336562;
-        Wed, 16 Dec 2026 02:52:16 -0800 (PST)
+        bh=/m0dW0JgZqwGKDpOP0wLG8dQW4A0mV/nToEiemmFGoo=;
+        b=R085yrMDTf8f9P2qzhLI+JlFYq18DyM7wS2HN1hBn28A3FmajRQF0tlVM+ti1NJEMZ
+         mdTgPOt6lb0o863a6vJNoj0a2wHry9OWfE2chd7S/Rr2jSuBAmGTIdZYcI44kdNleIIK
+         Q81se9NlnJtYw6R5MST5tFOkHyWRAudQyesZDmE/SaXQ5StYLLT4i4NdqO8KPFayNBcS
+         Pz89YCA4eth9Y8ZupsokXQIMety8UnnkLO6Uw+3kfFWMbiHwcHzCbnO4RBlIjXRyHWHt
+         GnQgStvfoQgP/sFPY2v7KwQ0uxmk8E+k/dcPgYDoSZH1ei7tuZJyf4nVUuYBjAo3dubY
+         SiQA==
+X-Forwarded-Encrypted: i=1; AL+hErGR324S7z9SluEWE8m6SicwdoAGL8sx4awVGiyB2m4YNNjUhLNtibIS0K6SIQY8kwxCXgwEwAYzu7Nx@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWIUZy0/w3tBlRoH+Mbu6o74uzljvlDUs4PUOegoZGJqCV/OAW
+	ca8qMKeRvwMK5GWUf75z54FD06RWVcVvJnE31GtQmebPJAkepctWeiLnj5atW1DQ+CvH8CsRTzc
+	DWb8XTA0=
+X-Gm-Gg: AZFdTZfugH0nsQqTDsg4mGWDIeVDfVkAHzXUyxR+2MBeOfVjMx5yjA8dAmnpIia5V94
+	X0Ows58VxUBdkU728TxBiFo+DFRxvbbOA9wDThGvAR6ko//Eq7rv/3qt28tHjstmFefd6iPn/8/
+	fxtoZCrIVmtljl+vR0XihSWGAgZ5KBjD5ZYZSjjK26PcGWErtw3pI0xZ7UzrZJP5IWHUdEXcBSF
+	uDHqtagPmgkpWTSm6ixtmmATjZ8eZ+oKSNJFfvkii54Dt+8FdHnsEPAOdW15NXuR54fLPRajcKi
+	6l4AOwhD40YzHw3+3I1hmG50TonExMWbQKEyTEiguFMFw/S9wyOES6Xz1EIIeOMewI9lEQSe7lO
+	tJrY3NOtJZQjH3rMZ74uyP5cDylP51Mn1Nimym3R2JDAUrqgRVEricE43NfaE/trwPRIfA8xdLs
+	BOwtxsZdMYJLep/8QdF4/k5G28PSc/Xdfg2bHndZIRcjXXpT9omjOhnkIc1H0NGxKgTK/p57Wbq
+	8k+6iquJqM/h/yezYFSRq2aWEl8gbXrxmbQ6LbB9Pqsccsb5+JWk2yryXMu8X+/v1YNXGoXUCm4
+	Gbt4OoV1Z+3Efo6uNBZazw9FzM4nFKZcN+U7Lg1zNes1Mj5+NMgVb7X4neRIs/mxZBqVcnsQOXq
+	iwM0OKc29E23H25mrEq7GnCEQcHYQ+uY8oKHm
+X-Received: by 2002:a17:90b:2749:b0:3b5:a3:4433 with SMTP id 98e67ed59e1d1-3b946181500mr1936903a91.34.1797418337814;
+        Wed, 16 Dec 2026 02:52:17 -0800 (PST)
 Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm9568079a91.6.2026.12.16.02.52.15
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm9568079a91.6.2026.12.16.02.52.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:52:16 -0800 (PST)
+        Wed, 16 Dec 2026 02:52:17 -0800 (PST)
 From: Andreas Dilger <adilger@dilger.ca>
 To: Christian Brauner <brauner@kernel.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>
@@ -94,11 +95,10 @@ Cc: Jan Kara <jack@suse.cz>,
 	linux-ext4@vger.kernel.org,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Wang Shilong <wshilong@ddn.com>
-Subject: [PATCH 1/5] statx: add STATX_PROJID to return the project ID
-Date: Wed, 16 Dec 2026 03:47:33 -0700
-Message-ID: <20261216105146.1375614-2-adilger@dilger.ca>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/5] ext4: report the project ID and PROJINHERIT in statx()
+Date: Wed, 16 Dec 2026 03:47:34 -0700
+Message-ID: <20261216105146.1375614-3-adilger@dilger.ca>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216105146.1375614-1-adilger@dilger.ca>
 References: <20261216105146.1375614-1-adilger@dilger.ca>
@@ -113,123 +113,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ext4, f2fs and xfs keep a project ID in each inode, which is used to
-account and limit the space and inodes used by a directory tree with
-project quota.  The only ways to get the project ID of a file are the
-FS_IOC_FSGETXATTR ioctl on an open file, or file_getattr() syscall.
-Tools that scan a directory tree to report usage by project, or that
-back up and restore project IDs, already call statx() on every file
-and need a second syscall per file just to get its project ID.
+Return the inode project ID for STATX_PROJID when the filesystem has
+the project feature, and report the PROJINHERIT inode flag as
+STATX_ATTR_PROJINHERIT.
 
-Add STATX_PROJID and stx_projid, using the unused __spare2 slot in
-struct statx, and add a projid field to struct kstat that filesystems
-fill in from their ->getattr() method.
+Without the project feature every inode has the default project ID 0,
+which cannot be changed, so STATX_PROJID is not returned in that case.
 
-Report project ID from the initial user ns, like FS_IOC_FSGETXATTR and
-file_getattr().  Project IDs are not mapped into other user namespaces
-and can only be changed from the initial one, so this keeps the value
-the same across all of these interfaces.
-
-Add STATX_ATTR_PROJINHERIT, with the same value as FS_PROJINHERIT_FL,
-so statx() can show if new files in a directory inherit a project ID.
-
-The filesystems that support project IDs are wired up in the following
-patches.  Overlayfs passes the value through from the real inode.
-
-Signed-off-by: Wang Shilong <wshilong@ddn.com>
 Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 ---
- fs/stat.c                 | 2 ++
- include/linux/stat.h      | 5 ++++-
- include/trace/misc/fs.h   | 3 ++-
- include/uapi/linux/stat.h | 6 +++++-
- 4 files changed, 13 insertions(+), 3 deletions(-)
+ fs/ext4/inode.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/fs/stat.c b/fs/stat.c
-index 3ab98f3486..a985f2ad8c 100644
---- a/fs/stat.c
-+++ b/fs/stat.c
-@@ -746,6 +746,8 @@ cp_statx(const struct kstat *stat, struct statx __user *buffer)
- 	tmp.stx_atomic_write_unit_max = stat->atomic_write_unit_max;
- 	tmp.stx_atomic_write_segments_max = stat->atomic_write_segments_max;
- 	tmp.stx_atomic_write_unit_max_opt = stat->atomic_write_unit_max_opt;
-+	/* FS_IOC_FSGETXATTR and file_getattr() use PROJID from init_user_ns */
-+	tmp.stx_projid = from_kprojid(&init_user_ns, stat->projid);
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 10cd85d4c7..2461a901d7 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7218,6 +7218,12 @@ int ext4_getattr(const struct mnt_idmap *idmap, const struct path *path,
+ 		stat->btime.tv_nsec = ei->i_crtime.tv_nsec;
+ 	}
  
- 	return copy_to_user(buffer, &tmp, sizeof(tmp)) ? -EFAULT : 0;
- }
-diff --git a/include/linux/stat.h b/include/linux/stat.h
-index 9c57091328..965fca0d8d 100644
---- a/include/linux/stat.h
-+++ b/include/linux/stat.h
-@@ -18,6 +18,7 @@
- #include <linux/types.h>
- #include <linux/time.h>
- #include <linux/uidgid.h>
-+#include <linux/projid.h>
- 
- struct kstat {
- 	u32		result_mask;	/* What fields the user got */
-@@ -32,7 +33,8 @@ struct kstat {
- 	 STATX_ATTR_APPEND |				\
- 	 STATX_ATTR_NODUMP |				\
- 	 STATX_ATTR_ENCRYPTED |				\
--	 STATX_ATTR_VERITY				\
-+	 STATX_ATTR_VERITY |				\
-+	 STATX_ATTR_PROJINHERIT				\
- 	 )/* Attrs corresponding to FS_*_FL flags */
- #define KSTAT_ATTR_VFS_FLAGS				\
- 	(STATX_ATTR_IMMUTABLE |				\
-@@ -43,6 +45,7 @@ struct kstat {
- 	dev_t		rdev;
- 	kuid_t		uid;		/* This is logically a vfsuid_t. */
- 	kgid_t		gid;		/* This is logically a vfsgid_t. */
-+	kprojid_t	projid;		/* Valid if STATX_PROJID is set */
- 	loff_t		size;
- 	struct timespec64 atime;
- 	struct timespec64 mtime;
-diff --git a/include/trace/misc/fs.h b/include/trace/misc/fs.h
-index 7ead1c61f0..f4b4a3a135 100644
---- a/include/trace/misc/fs.h
-+++ b/include/trace/misc/fs.h
-@@ -162,4 +162,5 @@
- 		{ STATX_MNT_ID_UNIQUE,	"MNT_ID_UNIQUE" },	\
- 		{ STATX_SUBVOL,		"SUBVOL" },		\
- 		{ STATX_WRITE_ATOMIC,	"WRITE_ATOMIC" },	\
--		{ STATX_DIO_READ_ALIGN,	"DIO_READ_ALIGN" })
-+		{ STATX_DIO_READ_ALIGN,	"DIO_READ_ALIGN" },	\
-+		{ STATX_PROJID,		"PROJID" })
-diff --git a/include/uapi/linux/stat.h b/include/uapi/linux/stat.h
-index b978860590..13ad21f807 100644
---- a/include/uapi/linux/stat.h
-+++ b/include/uapi/linux/stat.h
-@@ -184,7 +184,9 @@ struct statx {
- 
- 	/* Optimised max atomic write unit in bytes */
- 	__u32	stx_atomic_write_unit_max_opt;
--	__u32	__spare2[1];
++	if ((request_mask & STATX_PROJID) &&
++	    ext4_has_feature_project(inode->i_sb)) {
++		stat->result_mask |= STATX_PROJID;
++		stat->projid = ei->i_projid;
++	}
 +
-+	/* Project ID, used for project quota */
-+	__u32	stx_projid;
+ 	/* Return the DIO alignment restrictions if requested. */
+ 	if ((request_mask & STATX_DIOALIGN) && S_ISREG(inode->i_mode)) {
+ 		u32 dio_align = ext4_dio_alignment(inode);
+@@ -7258,12 +7264,15 @@ int ext4_getattr(const struct mnt_idmap *idmap, const struct path *path,
+ 		stat->attributes |= STATX_ATTR_IMMUTABLE;
+ 	if (flags & EXT4_NODUMP_FL)
+ 		stat->attributes |= STATX_ATTR_NODUMP;
++	if (flags & EXT4_PROJINHERIT_FL)
++		stat->attributes |= STATX_ATTR_PROJINHERIT;
  
- 	/* 0xc0 */
- 	__u64	__spare3[8];	/* Spare space for future expansion */
-@@ -219,6 +221,7 @@ struct statx {
- #define STATX_SUBVOL		0x00008000U	/* Want/got stx_subvol */
- #define STATX_WRITE_ATOMIC	0x00010000U	/* Want/got atomic_write_* fields */
- #define STATX_DIO_READ_ALIGN	0x00020000U	/* Want/got dio read alignment info */
-+#define STATX_PROJID		0x00040000U	/* Want/got stx_projid */
+ 	stat->attributes_mask |= (STATX_ATTR_APPEND |
+ 				  STATX_ATTR_COMPRESSED |
+ 				  STATX_ATTR_ENCRYPTED |
+ 				  STATX_ATTR_IMMUTABLE |
+-				  STATX_ATTR_NODUMP);
++				  STATX_ATTR_NODUMP |
++				  STATX_ATTR_PROJINHERIT);
  
- #define STATX__RESERVED		0x80000000U	/* Reserved for future struct statx expansion */
- 
-@@ -256,6 +259,7 @@ struct statx {
- #define STATX_ATTR_DAX			0x00200000 /* File is currently in DAX state */
- #define STATX_ATTR_WRITE_ATOMIC		0x00400000 /* File supports atomic write operations */
- #define STATX_ATTR_MULTIGRAIN_TIMESTAMP	0x00800000 /* File uses multigrain timestamps */
-+#define STATX_ATTR_PROJINHERIT		0x20000000 /* [I] Dir: new files inherit project ID */
- 
- 
- #endif /* _UAPI_LINUX_STAT_H */
+ 	generic_fillattr(idmap, request_mask, inode, stat);
+ 	return 0;
 -- 
 2.43.0
 
