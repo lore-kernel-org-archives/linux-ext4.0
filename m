@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429638;
-	b=xHWpR8aQJU5wlWg29S3jHqCzC8KiIIBZHYI9vBMrdzPch+MPXyQQnakuC9HAkxYSsyBP
-	 9xiXSISp2irnrnVyOEjuRn8kbBAyg3KYcJ2L3ns8U0Fn+xzJIIE2sAOOmfBdgZz6WW5SY
-	 JjIaiCARHrlHy7xsyzOKWmhb0sDu4O9t+6K325X2iWwEr22Ps15mRJ4NpJujxtL2Ld6nu
-	 XBOSu7+KYYePy5CcgDlMV55oiHDSKCmoVvvsiGZTud5CZPP9KAvCzkzS5OxPXJLQJndOw
-	 m1h+JNn7/qYz216vcPdHUF+0fUR6ve9RcyqMKFUEAqpkVWI/ZBhYulfkdRtNcOOZ2UA==
+	t=1797430361;
+	b=WcrSMhQcwVgo2HYwSQHuWdpqI+wQTPqQmbZYjQbGo4V4zj9yyVusPjTgtyCqYsfN2Cji
+	 Tog+tk8uiNb24M8MwlYGrX3zJRC732ZxPYKG3duA8WTY4ATaG9TWRD9738EwghCHus25F
+	 vz2wvvg6lhqqzvH9lqqRD7DCZLQSVdxmWsT0JdV4lCd527CNTQIhKM+I7KGivGvmXC+na
+	 XWGGncFrDIuzet4Q7hMkKpqmewtSsrRFIF6/YAczVw5iN+DlIDezv1KPXolNGNF/Le9xi
+	 sLPl3XzGcDCbSLYr0ET75rqAKn1sJm8xVVh/EXTH88evJ7iAdmD7xMM7tUS02t8RyAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429638;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
-	b=LAEsdOp6jclji2jZVz8+i2nCDtqzEKiZvnp8xG/YsvMJLe+fdIdI/cjhkextJxH57neH
-	 hxCZF935dv3u1FCVwDEfoJmG6IudXcKbxT8C+yDcH1Km6N2hzc8Oz2tKDtytbWSzAbIgR
-	 KTl4HhG/821VLM88t5+G6rFPKbZwqhkFnPHfybadn9N+xi9vjr+NZWY5AGpAQnBooBuKR
-	 BAZ77PU1wsHOdzdDndvxBX+7+Jo0cTfgaQ18ux7pgE3/KxzhMn/j5LlH0d2dYEvW+38hs
-	 k1+nR047toKjI/3Bw3TkTdQMmisSpo7MtPcHLfn+c5dVyZFGfkAmsciykNWMXhuamIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430361;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NUs3vDIf9LQfKgnYV5meLMjZmYVodmkSHcbUCscGWgY=;
+	b=x6ipPr/Z442iNzRkWYMlaZrKubXgmVDUzx0OGuiN7Tu6sVuqwg/KsvIxb4LOvp2/evXY
+	 WkgKqbSYG8HSMCS/mjZNx0Ev5oemHC3zt7KIRn7KFocPPEyr0TEnoQjOZU2sWY25IoIUT
+	 5RpiMoHY+hWfYCTwyRRU2T66Hh5SSe4jxhvRk1Lp+gly/Kg25Comz1Ns9AdWzWd7SxjhN
+	 9p99qudahLp076/skA0x5RnSSN1z2FgDAWbOb8nN2W0mWOTKJIOdop3jBLHs3iidpDCzV
+	 F25gCxjOakJv/Ta7VnCkaqcQFWmUUMwJlNkbQ6BLCvn/xAQ3rA26Nwp20sTbjSvr2zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcegpIEV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDB4606A33D
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 14:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDB4606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B51A606A339
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 14:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8D98021EF4;
-	Wed, 16 Dec 2026 14:00:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797429635; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
-	b=wYHUnER8tXOHCdCK1L5165AlnmRSyXQeTXjw+mkIbjIbSCOqDS8UMpLAc2vWbd4RKpSs0V
-	zsmZldKWyCHp0mB/h194E7/a+phmpiecDAF8HWZH3ZUY0F0VI3At2zwueZ8uHNXCSeKyzF
-	8uatUhOc2xDPtFoxVbIyMLDVtWjTv0s=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797429635;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
-	b=aJjbBty2iERUSOBWDUzdsrZaBU7vulv+MI8QMK2FznFjjTMdtKe14VTo+T9yUsEjz4uO2f
-	bR4E9PEKV3wS+7CQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797429635; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
-	b=wYHUnER8tXOHCdCK1L5165AlnmRSyXQeTXjw+mkIbjIbSCOqDS8UMpLAc2vWbd4RKpSs0V
-	zsmZldKWyCHp0mB/h194E7/a+phmpiecDAF8HWZH3ZUY0F0VI3At2zwueZ8uHNXCSeKyzF
-	8uatUhOc2xDPtFoxVbIyMLDVtWjTv0s=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797429635;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
-	b=aJjbBty2iERUSOBWDUzdsrZaBU7vulv+MI8QMK2FznFjjTMdtKe14VTo+T9yUsEjz4uO2f
-	bR4E9PEKV3wS+7CQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 00D4113512;
-	Wed, 16 Dec 2026 14:00:35 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id CMLMOoKZImuACAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 14:00:35 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 769C613D980; Wed, 16 Dec 2026 15:00:34 +0100 (CET)
-From: Jan Kara <jack@suse.cz>
-To: Ted Tso <tytso@mit.edu>
-Cc: <linux-ext4@vger.kernel.org>,
-	Jyun-An Chen <jun930436@gmail.com>,
-	Jan Kara <jack@suse.cz>
-Subject: [PATCH 3/3] ext4: stop walking the whole fsmap meta_list for every extent
-Date: Wed, 16 Dec 2026 15:00:33 +0100
-Message-ID: <20261216140030.266691-6-jack@suse.cz>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216135637.6455-1-jack@suse.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcegpIEV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504011F01569;
+	Wed, 16 Dec 2026 14:12:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430361;
+	bh=NUs3vDIf9LQfKgnYV5meLMjZmYVodmkSHcbUCscGWgY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mcegpIEVDAW+DnACzgHEtnzPzfs/Cf5B3Y1QY87+qS7jD7XzhTy//olFN61xThOi8
+	 7I24Iv6xbTh+Z0QTU7PvAE2lEeXn1G7cAbYQNlrH25+dwBYsh4eXZfUlMwKxDRutEM
+	 TDnuGck70omKgH7AWx23JRcG37Y5Gccapw0MtSO9HPG1onlIvIF7ACdWK7lW/0yHct
+	 ZdokMiquJDpjdMVYl1T+lIWFoUITRM04FfAH0/SNfAm8paSg++cEdbY1Rknukd8fve
+	 dOqHr3O3KTcG+OEF98EBIgKi5Xriyud+hJFil5HaqUoa5hfY7m665+NNOB6ErmqJzY
+	 on7IQzQhTRKfg==
+Message-ID: <sashiko-outbox-273176@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] ext4: report metadata after the last free extent in
+ GETFSMAP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jan Kara" <jack@suse.cz>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261216140030.266691-5-jack@suse.cz>
 References: <20261216135637.6455-1-jack@suse.cz>
+ <20261216140030.266691-5-jack@suse.cz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -117,115 +61,76 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2801; i=jack@suse.cz; h=from:subject; bh=Skupg6aSeqNBUqehmk/gyrsjsnvDNkkFzLv21FWjhFw=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrIpmAB6Eat1TCBUPuIvnYoP8ojsmdx+TePENTY 7z8yQB1LbSJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCayKZgAAKCRCcnaoHP2RA 2Wt+CAC6u5cEIIDwYDOcjCnajsggwzqQ0HHefp28sC7j7qt8xr4mO+AtdPxVQ9a/J+t+16s2CBZ K17uMxVAO0zfGCa5f2/YdMwQfc979SRi7VUr8wsOrQL9qeWtWgJeKN9QcF1yQyKi0ckBWqnvihW QE7v4e188VeL1KnQCshhpVIBqKzIx4GSqlMbOz95uJO9q2EGsxdchABCT+Xsa+B8139ueLZRiHc lfCnxls+BETWgYQ1bgj8GA5/yhETyNgfMYHneZNbMMVFVNa3tqC7+fDA9E6zESuX9uLR4dz4tgf PxbM7I0Dtxd9o3Of0mzigAxmkgw/JjCkP6Ul3/No/ou4yal2
-X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -15.80
-X-Spamd-Result: default: False [-15.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	REPLY(-4.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	URIBL_BLOCKED(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,gmail.com,suse.cz];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_LAST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_THREE(0.00)[4];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Level: 
+Date: Wed, 16 Dec 2026 14:12:40 +0000
 
-From: Jyun-An Chen <jun930436@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ext4: ext4_getfsmap_meta_helper() still skips earlier-group
+  fixed metadata
+--
 
-ext4_getfsmap_datadev_helper() is called once per free extent and
-ext4_getfsmap_meta_helper() once per block group that starts with used
-blocks.  Both walk the entire remaining gfi_meta_list on every call,
-although the list is sorted by fmr_physical (list_sort() in
-ext4_getfsmap_find_fixed_metadata(), and entries are only ever removed
-afterwards).  A GETFSMAP query therefore costs
-O(free extents * fixed metadata extents).
+commit cc0de830775b33a9b692064cb862efbfd2df181b
+Author: Jan Kara <jack@suse.cz>
 
-For example, a 4 TiB filesystem (default mkfs, flex_bg=16) has 6210
-merged fixed metadata extents; with 200k free-space fragments near the
-start of the device, a single GETFSMAP call returns 408k records.
-GETFSMAP needs no privileges.
+ext4: report metadata after the last free extent in GETFSMAP
 
-Stop each walk at the first extent that starts beyond the current range
-(at or after fsb for the free-extent case, after fs_end for the metadata
-case).  Because the list is sorted, no later extent can be reported by
-this call.  Stale extents further in the list are freed by later calls
-or by the final cleanup, so the output is unchanged.
+This commit adds a loop after the block group scan in
+ext4_getfsmap_datadev() to report any remaining fixed metadata extents in
+the queried range.
 
-Time for one GETFSMAP call returning all records, measured in QEMU
-(TCG, arm64) with and without this patch:
+> diff --git a/fs/ext4/fsmap.c b/fs/ext4/fsmap.c
+> index 40bdb7736ad57..749e8380e123d 100644
+> --- a/fs/ext4/fsmap.c
+> +++ b/fs/ext4/fsmap.c
 
-  image                                   before     after
-  4 TiB, 200k free fragments near start   92.7 s     3.6 s
-  1 TiB, 200k free fragments near start    3.6 s     0.94 s
-  4 TiB, mostly allocated (meta_helper)   17.2 s    13.0 s
+[ ... ]
 
-[JK: Simplified the logic]
+> @@ -618,6 +619,22 @@ static int ext4_getfsmap_datadev(struct super_block =
+*sb,
+>  			goto err;
+>  	}
+> =20
+> +	/*
+> +	 * Report remaining fixed metadata in the range. The callbacks above
+> +	 * process only metadata in front of a free extent or overlapping used
+> +	 * blocks at the beginning of a block group.
+> +	 */
+> +	list_for_each_entry(p, &info->gfi_meta_list, fmr_list) {
+> +		if (p->fmr_physical > end_fsb)
+> +			break;
+> +		/* Already reported or before the start of the range? */
+> +		if (ext4_fsmap_next_pblk(p) <=3D info->gfi_next_fsblk)
+> +			continue;
+> +		error =3D ext4_getfsmap_helper(sb, info, p);
+> +		if (error)
+> +			goto err;
+> +	}
 
-Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
-Signed-off-by: Jan Kara <jack@suse.cz>
----
- fs/ext4/fsmap.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+[Severity: Medium]
+Can fixed metadata after the last free extent in a block group still be
+missed on multi-group queries?
 
-diff --git a/fs/ext4/fsmap.c b/fs/ext4/fsmap.c
-index 749e8380e123..55b454a2d709 100644
---- a/fs/ext4/fsmap.c
-+++ b/fs/ext4/fsmap.c
-@@ -212,8 +212,9 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
- 			kfree(p);
- 			continue;
- 		}
--		if (p->fmr_physical <= fs_end &&
--		    p->fmr_physical + p->fmr_length > fs_start) {
-+		if (p->fmr_physical > fs_end)
-+			break;
-+		if (p->fmr_physical + p->fmr_length > fs_start) {
- 			/* Emit the retained free extent record if present */
- 			if (info->gfi_lastfree.fmr_owner) {
- 				error = ext4_getfsmap_helper(sb, info,
-@@ -275,14 +276,17 @@ static int ext4_getfsmap_datadev_helper(struct super_block *sb,
- 		if (p->fmr_physical + p->fmr_length <= info->gfi_next_fsblk) {
- 			list_del(&p->fmr_list);
- 			kfree(p);
--		} else if (p->fmr_physical < fsb) {
--			error = ext4_getfsmap_helper(sb, info, p);
--			if (error)
--				return error;
--
--			list_del(&p->fmr_list);
--			kfree(p);
-+			continue;
- 		}
-+		if (p->fmr_physical >= fsb)
-+			break;
-+
-+		error = ext4_getfsmap_helper(sb, info, p);
-+		if (error)
-+			return error;
-+
-+		list_del(&p->fmr_list);
-+		kfree(p);
- 	}
- 
- 	irec.fmr_device = 0;
--- 
-2.53.0
+When a group ends with fixed metadata after its last free extent, those
+entries stay on info->gfi_meta_list.  If a later queried group starts with
+used blocks containing metadata (such as a backup superblock),
+ext4_getfsmap_meta_helper() is called with fs_start at that later group:
 
+fs/ext4/fsmap.c:ext4_getfsmap_meta_helper() {
+    ...
+	if (p->fmr_physical <=3D fs_end &&
+	    p->fmr_physical + p->fmr_length > fs_start) {
+    ...
+}
+
+Because of the p->fmr_physical + p->fmr_length > fs_start check, the
+earlier group's metadata is skipped.  Emitting the later group's metadata
+then reports the skipped blocks as EXT4_FMR_OWN_UNKNOWN and advances
+info->gfi_next_fsblk past them, so the new post-loop skips them too.
+
+Dropping the p->fmr_physical + p->fmr_length > fs_start check in
+ext4_getfsmap_meta_helper() and relying on the existing
+info->gfi_next_fsblk filter would flush earlier-group metadata first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135637.6455=
+-1-jack@suse.cz?part=3D2
