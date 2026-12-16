@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420529;
-	b=2I6EoSCnGqmm6TVpOTwpmIz2YnohQjvZZpOfSDQG6gVLrN+hBa5v3GHJ+S6k5wOYYrEe
-	 dji4Bx8D/9OhEXkR+9z1RgmShwJylQk8aTk4Mu1bwPzHuxG+CAcywXD0Jw+cldbnX2ZAQ
-	 X1vkFA8fpp9JqSLRowjxLrbMvSwEnn/W68uOXz4HCnPPc9pPHsskUvjXiSmDNz+xkHvgP
-	 4BFUK93PSXQXrjEhblLIeUn4dSp8f415hntGl0u4RDOilac2jXRX3i9qsgNijw7KKUOCs
-	 D55s4yeg/5uQJWGEM3qm/BDdKQW6kZJvt+H6+STU5Aah6UMHRIk9v45RxtHB9kvehGA==
+	t=1797422115;
+	b=z20Npo0CNQ8Nk7r0AHMBvz0NLBI5epWbI3Xh9h38liFNgz9fOnTzHPQcyFPawt13tTEk
+	 Pfz394S4LChw9TGQp1hruSJyzFHsdHmE4YixTzBRWqL5wQ54MZdEbK8iBu80FsPaj/rpb
+	 EBixSU0KwJOBgG0OkBtc+A0t8UEtzsI58s6jdXPK6P1OJBETyVRbTR8jWdk1Gv80TPVnl
+	 eHqREVNxzZ/NC9kemOltxDcCxtVJIgCbR7thT6ep+7UbKApYeKlHE8Wt59Naz1CCAlYoL
+	 MkHeWF0uMp5xsqoiQ2FcYUCz69VI5c9o/illHzQQDJWQSFagGTFx8tXElNfsvuQmoBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420529;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
-	b=V7fdSFpkOsp/kAGMDRJycZud7xjjL1JrnFG5WDjQHwwGBKpZvdCXDpsLJtyouALEvJtP
-	 87XP533nPTmgsWsWcSFSB4ve41yPJdtapT+EOCbB7NooHkWq35GFFZOqQWVel4bzt9eEe
-	 GYH6bi4L8bw3+VkL2CYpgFVPtKpqcERne4tRhKMkh7Xp4RsqV3+oOMa3Laoyu4wDs7gZ/
-	 03OkTx/LrGATWHNZhC+sKLDE2OEBdbd9Rhqo1U/5msvKRLC0c0TsfHMlgWcYcuChfviY2
-	 UNoeuMVtEdcKt7U3JHeBZuiGHAd6uHtqkDY9L0mNbq40BDbfGfJCpKR42vSelJAXAwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Nb+nDXRmjej4sSRyruxzgbNosXBy8ULRPKcV2eC5uCg=;
+	b=v4TzyaorOyfjeyfXbzFRU/7I+kVYFW86abmOTOnQT+Bp3hrZ0CqR1JVfTWIYFVvGpAsG
+	 9hUyCeyWcL+B6uorOM8/rhpoOaPB2cKaDgzXsjCrbKWSZurs9Vum/zHQds2bf22THLWP5
+	 2hJZx6c0jI2EkD0eAI4q1RgQATXakC/Yt7th/vqtW6XuhrP51CdGigDU2QTMhCPBsE10E
+	 +OVF/w1SV2CjjsnU+HBifwxUuV4giPEk9sZvEq+xS/CxIvGa1JFyiS8RHIpX3UKHzE315
+	 1gM0Gq2I7wxOqX5pkg8fI15GoiNMLqP6T22j05axv9JaeQBHlIsHt25vFJYfTZxZsgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n/JYAJsH";
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583B7606A320;
-	Wed, 16 Dec 2026 11:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF162606A31D
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 11:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF162606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF071F00936;
-	Wed, 16 Dec 2026 11:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420529;
-	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b9unwMnNGqni2moeWGsTXdNJDya236Kzvnq4P5joGrUEnhauKoMttXjGAe57+Dq2M
-	 oGtJUOIcm5ItO5mqnPwz2uK+WQzjavkrP/tQmVrgWFx7Yxt9Ma23lDgYyxiECXqeLF
-	 Yw5dGJck0GKIqYHHe9FEdNKgGirC2W2I59QDya68ScSzXuQzR2Z7DlN8cyM7N9QSqX
-	 1wILofxnW7b6NtFh8uaf9Aqc9XSZGQogMPFmH9SVOalygn5C7RsPvQitBr0f/Upt4H
-	 NJI3bEbN9+fyTjcu0LYhlc8IKb7X/cFEwheshtIBfcPYlpEyzpJp1xMsq2/VjNV2Dy
-	 gLblPLt4uJiWg==
-Message-ID: <sashiko-outbox-272893@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
- iomap path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhang Yi" <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org
-Cc: linux-xfs@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n/JYAJsH
+Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so535883a91.1
+        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 03:55:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797422114; x=1798026914; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nb+nDXRmjej4sSRyruxzgbNosXBy8ULRPKcV2eC5uCg=;
+        b=n/JYAJsHvutOyRJnmaQaybO1LOn26Sqc/6fFlbewRe2FJD5XkMaXkENwn9x9xaraQD
+         O6iFgUneiPtmD8j6Ud3Ax9Me6d4oAAZxNyW57TUg00+8i1dG+QsTcBgwy6M3Qrqs74fB
+         fabkghKIo9nNcrPdqvG8PcQ7Nrh2LZq9msJA1ZnHDyWOVUEpZBMhYxwLKv0TYW/45g+l
+         uTeocdr/pnorelGauwWubNX2UKHsiKjecsIn/7p6MlmbFAyFV/slk02eCmVeweZxpJW0
+         8myrfVTooLl3d3P4nlh7UefxkydBy4WVDsrv3FAgtf43BrmA/JuaeVfNYjMGdOth2mGG
+         ySTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797422114; x=1798026914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nb+nDXRmjej4sSRyruxzgbNosXBy8ULRPKcV2eC5uCg=;
+        b=gNSHE6I/R6QC1IKDRXfiBc9zbv2vtn9VNsVCDg+ldio4moH6gvYPvx4FP6AaSzGnur
+         ME52EH5w2JtKXpevRjyFy0uKFdmLsDkH6slNVta+4vIvwj/lf5NMss73W/7b+31YNBlQ
+         pOdVW5TncxHSB3tl6uiCXpXOu+bXx0K/D1gqouHsmDPJgKaZS+yenUoSuDN2YWMpB1UN
+         JXf29Zv1sMqwS/MG3j1m7SwQcrY7RUR5pEquUCqJUihUzFXehDnljRJweny1YPMvl9uh
+         +YbDUxrSt0y5dIyCjKRVm9IyU9PJJljAHvUEP/BNgfaaONc71/HuOMTF5CuyozsIHzWD
+         wUSg==
+X-Gm-Message-State: AB4q+uFyf+0m/O3CU7p7OErXcePPZhIYgmp+O2Ibxe2CSF6fqAJ7Smgo
+	dEEO3B09HfEv0S0l/Tdf9Ztz1V6oRA5iGhj86urQwBrYZRYu9BLt4wtdOS00RGkOKdo=
+X-Gm-Gg: AZFdTZdTir39jviQlZGASm3oJCU9C0djgvGo1NBMYepv/5gahiRS8uB0O6b+5RBbTtX
+	qBEtjVm2OW2m0GccBlydn3hDyp/BHAudCyLrzXM2PMcGK2BuEvE+j92lejTDN+a6zzUJ50uG7HT
+	l/WVzzS7KE4dgh1qbDsPRd9V6AjKmznPwpmrwLgYd6GttQKCXCdVsPAznnne4fZwr5NJ8cy7/TS
+	KNwtXnrTwADu4DDpF85VrrEZcOJXVG688TPANFICZ8lvzjzZzjPBG7XB/kvDlLHYKKWnWQtj8gK
+	yfpO2F66qftWEgvZKbpgNSLr+jnOxwAVVpfcg5lkc2l4UOg3y4nHIZLNzrYuBiG2GzyQXi7kLwT
+	yJImK36U+/WReQLcFbB7HABEtW1UV2l2C/PU1371fXvO50mmLxRJQIAL1ji3R29bIjRCVgqb/dn
+	hNsJrdgX9E0+IEGSv0uDQ1INjHiyeKmMe4s12Ei6vgivBI31t0wXIfiyRqgr5bl0/9SaadYx9j+
+	/fOOdXCP6V//LDnx7d3MwrX2KpLXY0AI+45RoYZ7qYrSgkJUl5XMTvdfGGPKJcDUD+MZGZbKgvN
+	nYQ9aQyUSocYHBhbnPI3nOX1K7iIkL3Amo6VYDJc+Oe0BRdo3OyGcNIbrWrZd88=
+X-Received: by 2002:a17:90b:4c87:b0:3b9:587b:e3e1 with SMTP id 98e67ed59e1d1-3b9587be87amr519759a91.11.1797422113743;
+        Wed, 16 Dec 2026 03:55:13 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae66eaesm2570402a12.8.2026.12.16.03.55.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:55:13 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-ext4@vger.kernel.org
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Baokun Li <libaokun1@huawei.com>,
+	hongao <hongao@uniontech.com>,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH v5] ext4: don't lose the split error when restoring the extent length
+Date: Wed, 16 Dec 2026 11:55:07 +0000
+Message-Id: <20261216115507.997320-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,86 +97,50 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:28:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
-  corrupts freed blocks
---
+ext4_split_extent_at() truncates the extent and journals it before
+inserting the second half. When that first ext4_ext_dirty() fails, it
+restores the extent back and calls ext4_ext_dirty() again. Since we
+reuse err here, a successful ext4_ext_dirty() here can overwrite the
+original error and return success to the caller even though the extent was
+not split.
 
-commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
-Author: Zhang Yi <yi.zhang@huawei.com>
+Fix this by using a dedicated variable for the 2nd ext4_ext_dirty()
+call.
 
-ext4: drop the punch hole writeback drain on the iomap path
+Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+---
+Changes in v5:
+ - shorten the commit message and drop the error-precedence reasoning
+ - remove the comment added to fix_extent_len
+ - split the fix out of the series; the kunit coverage will be sent
+   separately, as suggested in review
 
-This commit removes the unconditional filemap_write_and_wait_range() call in
-ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
-and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
+ fs/ext4/extents.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 0a4793c7f71b9..24bffa6534995 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offs=
-et, loff_t length)
->  	ret =3D ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed=
-);
->  	if (ret)
->  		return ret;
-> -	/*
-> -	 * On the iomap path, partial invalidate of a folio without an ifs
-> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
-> -	 * removing extents so that any bio in flight on a partial folio
-> -	 * completes against blocks still owned by this inode.
-> -	 */
-> -	if (ext4_inode_buffered_iomap(inode) ||
-> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
-> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
->  		ret =3D filemap_write_and_wait_range(inode->i_mapping, offset,
->  						   end - 1);
->  		if (ret)
-
-[Severity: Critical]
-Can dropping this writeback drain allow writeback to corrupt freed blocks
-when a partially punched large folio is writably mapped?
-
-When a dirty large folio has a dirty PTE on an unpunched subpage and a
-page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
-mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
-in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
-
-Because iomap_release_folio() returns false for dirty folios, folio_split()
-fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
-the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
-sets dirty bits across the entire folio and re-dirties the punched block:
-
-CPU0                                CPU1
-ext4_punch_hole()
-  truncate_inode_partial_folio()
-    iomap_invalidate_folio()
-      clear punched block dirty
-    folio_split_or_unmap()
-      folio_split() -> -EBUSY
-      try_to_unmap()
-        iomap_dirty_folio()
-          re-dirties entire folio
-  folio_unlock()
-                                    ext4_iomap_writepages()
-                                      ext4_map_blocks() -> extent valid
-                                      submit bio for punched block
-  down_write(&i_data_sem)
-  ext4_ext_remove_space()
-    frees physical block
-  [block reallocated]
-                                    [bio writes to reallocated block]
-                                      <-- silent data corruption
-
-Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
-it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
-i_data_sem and removes the extent.  If the freed block is reallocated before
-the bio completes, writeback silently overwrites another file or metadata.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216103911.3301=
-249-1-yi.zhang@huaweicloud.com?part=3D3
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index 125f628..e31297f 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -3200,6 +3200,7 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 	struct ext4_extent *ex2 = NULL;
+ 	unsigned int ee_len, depth;
+ 	int err = 0, insert_err = 0, is_unwrit = 0;
++	int restore_err;
+ 
+ 	/* Do not cache extents that are in the process of being modified. */
+ 	flags |= EXT4_EX_NOCACHE;
+@@ -3289,7 +3290,9 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 
+ fix_extent_len:
+ 	ex->ee_len = orig_ex.ee_len;
+-	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
++	restore_err = ext4_ext_dirty(handle, inode, path + path->p_depth);
++	if (restore_err)
++		err = restore_err;
+ out:
+ 	if (err || insert_err) {
+ 		ext4_free_ext_path(path);
