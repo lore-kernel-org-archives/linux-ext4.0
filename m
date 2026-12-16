@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418489;
-	b=TdCZJGY33tnMkKocNpiScw+ljsGs3l28DB+SENoDlWyTy5kcj5WQVvAtfDkqiTWs7IGL
-	 kAOeiAd3cIeTwuAGYVP9JYWM0kALQgoBbtyb/HyElgOhdsA1sWZCJPkkwwnzbTtdgCsHw
-	 pR4HlRAD+Ze7byJur3KLVmz7vnot6ZILNGhTp8t04X1RThbp4FVcSQyTdLb5MWGHkf/zm
-	 RpFovXevU8QrzY9Gad0ZJ+oYkto3OO4a1m5sfhLZMUFEk781USSjL+YO+DGbwZECmTmms
-	 pV9ooG9cYeWaY3geIiItPROoA+b2bA6HR0EFYLevdggTwZo1zX8x8AAk9ijro0a1gUQ==
+	t=1797418490;
+	b=aeAGajnI+kyZW4e9f8PZFavHHfRt0WmUpvJ6U+SqI1lpMCWnXz3qPAAOd1jVxritW6IB
+	 cDdqz16SXavcewfh90zb2OyZyUFI2aYJswSfOCVDnvn7c4/ASvwDqA2qCk6eaUpogWKMI
+	 nqKo8/+UtCoDzfDNOKJ5A63vSUCNbc5etdgoGvqRWE7W6WTnwU6XgTTNrHlrH4mX6mfME
+	 hD0ULqlGM0PTzD7ShRq1iu+fe86vaPOhPb8alg5sB03/1TO+3RqZDzMxeAzvmukhpgrId
+	 QomhaM6/3Bq0d3Eer1K6BT0Nwgit5KVnjKhgbkcDBq+jwMQ2E2UgMmUOMM2hVFbVvjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418490;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I36iAQbdTu2EEgoHHNnoOGOMD6BHnhXupK6Cnxr14QI=;
-	b=1C4pQDCCah1S22W6zwfdAjQQZI1OchRyzfHv6aV07j1qbhIEDhTQ/XjLf9Y3ObxYG3U3
-	 Wr0bY2qFNspGSoBlAWMxI61RiAucXvL0XajB2QsgnD0EjbSdqkiiEYAoUx16y16WV6vOP
-	 Sr4BIUYE+YvTb0Wx0f73mPTCHrHhKG0oH0BdRAO3xFtyZEbqv+2/EONsFNFhl2EGJebso
-	 kmMZ9zy6rp20sn0mGW73me5jVokGbK8Fet9etPT6sWnI6u0sLxB8lXcnHOyC70bP3N9H3
-	 MKwmbhzxMoNqOHPPnHzmaoHhKHqb9Ert5Hr86fRn8ZDv/3ZnONHC92ajEOj3HSQxoVA==
+	bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
+	b=0TXzD195QH81HNX754BBlr3HJr0FkCr8OF6Z1OIOJkx9ieSH9clmcksKH+XWJVGTPNpV
+	 GzXcK8xMYsURyM8tJtRVt1UhnvwVSIPExS5AJplcN8EQS/DKcheVoyKIoZcL3wERhMOm/
+	 5bSd8eO7591lTyg0cB2jgVVmfUG8XUxEhkCGrLyMeskABrIdFl8s93kVSXbw8pMDVuwxm
+	 x+ejPOBgu0mF8dSBALpoju+ftK0JOxU5JxfpFOz3Zf3GQ0yFTMWH6xjNYFvcMJNndn7YF
+	 /f0ZLwmkws5gUBToO1AxbTcn0ZXqMDRD7fE/e2/un9xTgcEcD9rjY4Yj17JVu5unluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dilger.ca;
 	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bSi4zITi;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BSj7hRZA;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC1E606A68F
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 10:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC1E606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99627606A699
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 10:54:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99627606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bSi4zITi
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so757984b3a.1
-        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 02:54:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BSj7hRZA
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1081669b3a.3
+        for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 02:54:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418488; x=1798023288; darn=vger.kernel.org;
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797418487; x=1798023287; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I36iAQbdTu2EEgoHHNnoOGOMD6BHnhXupK6Cnxr14QI=;
-        b=bSi4zITi7NWkiQedWca12tNdeaDXRjn3Ttq52Z1OiwoUPXkIon4w2YlgPCZbmEtuLD
-         Vj4R9ZxgIazHUW/3Te4iMpuYHI8BUMXXsYVd5VGgJlUX+O4oHC+f4D95UuvPRtPgcRAo
-         SQAy8LYBHHslC7rP/xn11xeYFLUD6fcIlLnaw8NZzOcsTlGCe3ArD9j0upIJSHSBDrLa
-         iI3guwPQXNVHM8TCMTpfOQfD1rRiEHgs2xQYzA0pB2eLrIVPWmCp//rOx2xUAk4euVsf
-         cxS/HIZbsCdaxze/xOsYtzRUa/Rxr+GGtW0wmoZfhyhnY6ye3jLJZVRs2CXvlPnmp+CW
-         7OCQ==
+        bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
+        b=BSj7hRZAUclnv0vr+o6Dg15nzpEJTYsopusnw0mIZ5eX2Kc4sYBChJIOflfTtoWpUG
+         HnAW0tvEAQcPj1gymCMxXCmgqcsjRKZSrMCK5k6jR66rEC3L0IF5HYNzRiQ/iSJI4iQI
+         shMeKFFm+mYq1PYNnJ3irAIVNqLjZOY44w1/XOEQiP568sEqPqI4YJqpuLHuludcHop4
+         ufNnDm7hwoi0BlnDk9mZM4BwmhClirbincEA41JCnl4mSnCgbNlfYVO4ljujy90TzS4b
+         mgpbro+tKIJ1seQb0G0UZOD7/BjD/YuGdeOgA9dzIjTsiOYlVxZxm27ins/QJG9947wo
+         2rzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418488; x=1798023288;
+        d=1e100.net; s=20260707; t=1797418487; x=1798023287;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I36iAQbdTu2EEgoHHNnoOGOMD6BHnhXupK6Cnxr14QI=;
-        b=H1PBA/G3H7ob8ctCnkuLPnyt3VVqewIyFSP+8OfEIhpvcOSX5Uyhkb3JfNW7aO1oe6
-         QD1LXERUfF1Vi61I9FyxroUVXktGOLO+xPXN+vUVCD1U7jqnDFkpp7+PREmrcJSZ0E/v
-         /JdE4qX0Qjt8jG8Cywc2fDGsy2WanTMzy3hPuB+F4DFq8yCg2shcHm1ulz6hq16/ii5x
-         IeIHZyy7OgEiC+lY0cFuJLUuIOnPzaqNCFqNm7XP8sOvwyiIfTpasL8AB8qJlYbzO60z
-         4Hi7urB4ckgImP4jsp5tIRFfDmEcBtvRG3K/oWqxPJ+DauFW+lO9RocTOQs+RFj6OkKT
-         IikQ==
-X-Forwarded-Encrypted: i=1; AL+hErHn/kp+yvMWFoRMBCzqywrnMOIkMd13eF2nMjnmGmQ4HVRaTNVDOvOxABsU/+tINyNo4jw7MuqKxMJe@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGkRrjqTTz0zbMbErzkhLqxcEG3NJwiySqJIYemwrJi7kekq3j
-	AXxHiiugmf/KCGEQmdjH+Xtan9GutJa+2lvee5uwLvaNDDskUo+ped0OY/exj1tmycQ=
-X-Gm-Gg: AZFdTZeSGhc/NmclXfy1oNdH8BeBi2aZDjzfUtZXNNYQGf4oCGE6XhhGL8zjqKXKkOG
-	zeaUtAr2OZokzwjbHxvAD6ntoTFfCzqsWXgR+VVo8ADHEDt5IAHqFZNPSMNZz30mMFsG3HJRA2y
-	WaNvRSg/PTF8sDv0jj+uPRnd3uo2kou4leBNET8Lh8zOf8r2IaK7NsityaMpfLxgyjtsd7BHwiN
-	kDZMJZNPcNixHl3hv9LjTlYlLR6/+TSMvtmASWMS+Dq5Z+DI4X2kRKEldz35a6ZCs5Fsiu2uKSO
-	HYLanDlPyYSDbz9qw0UOxGiYYOE9l6F+lSiFQzYepzpo3jS/n/NvVEfR1OxA719Jtt/yjoI3Z4f
-	lgex4bK28z8GDw63To3Sa+ftYq1u00JdfRy4OwrifrjMhrNKPXDsQ/q4NRIcITKdwxJASvxdJwh
-	+G2vt71ZGDsA/sDYjobhGtB+Rx+yOgH8MnCODnnDFzuqSavUipNBItmOvayhwiJu696q9DTxmjK
-	BgHaCENMW4qYAdJUebnHnTuqc3RGkdx0nwLfQJ05JojCqf+dTGTe3Deeph5DN5mAsohOtzSdRCs
-	ydkLnsNa6ofMhBVYzpLGSez6j8fFgbDvRKae+aLVd9zVuwiice9C1MScpMpit1ITD7TOAUllX2E
-	C2Q/E0ZMKyJceghE=
-X-Received: by 2002:a05:6a00:4309:b0:8e2:75e1:47a0 with SMTP id d2e1a72fcca58-8f08d1eaddamr1388182b3a.40.1797418487805;
-        Wed, 16 Dec 2026 02:54:47 -0800 (PST)
+        bh=I4mle4/EweUz0Ktb901N18CCWNLS8UTnYtiza9ZzuOI=;
+        b=PdJ0UylQTH68pWRLLBtAVKL5A1C995IZqtPMm5oe8KtxztgoyuPjk6pf0q4D2Gafo8
+         5Iei2RYrcpXbuGEsBOw+STznAC0zuR3cBVf37JLxkSydwmhm1OOWc2a+kLFnoqmbynE3
+         BB8yQeaPH8zLNbFhfSV/FozLYDjlVUOlmZjlaE9JDv7remdFYcTE787foEsl0baCMbT4
+         Taj5o/s+p9e2J2COF97V7KSDkeWlysO0Go6aBw5Q6vO7i0BAMMF4Q8NwPMbzH2GmA9Bu
+         /grhfEikyV7vjP07IymxuXCj8GVm6K8oUwEeIALfjShF8d3va2FP1pz/uwwyV+zA3jj9
+         ZYdg==
+X-Forwarded-Encrypted: i=1; AL+hErEtiSdhvUQKPz2T4wRTd0/TRYST6AF7xZ75yQF6ke8aFRQ88kMfsGiaG0BjVB1LxSNSd87wBulEXeic@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcovqDKEe/zFg78MPzLq+XbwLSib0ltXgWt89Cbpwh9Iw2Lplw
+	6RaJzP4Jqs6B+EMdZLVfpVXuCnING2IxKJtc43YNDF7DQ/YBYm9yawK9py4xp4oFAkA=
+X-Gm-Gg: AZFdTZdTQYS8gGsMqOJG8uuuBXkuI5Si/HogbZWf9lKg7gGQAUhTabMvgfAFU8eilEI
+	1Y7XmE6+Yr9NCvSmSum6B2pxfGmRIBMya6JVY3IJILwstnsZ+orgBrHjlBZW2NRm8DBy+74bnYp
+	XDh4eySYMsMUNOb9EYXWCv9DDbn0RdKBTfgk5wU5gIkGrdjjmV1mrT20PZ3Yh16wSHxX/p8eLbD
+	u7/BkSDyAi0aUIlAwKmvQjy65iwm941P7lPVHfUD6ECD+Mn2JJajnOpl0zC7+Y+L3qLsmALq7N9
+	Df9liEyw6eCf1K285s76WZaI2jVgL4PL49LAM86TWk+Bln21PFvcD5jr/cLUSEGYrt7WGb8fZky
+	YRWAC1A3aKiTQBEOeRcrHp6/naSki0QDMX90LGnjyqr9uLIW9EDk4JisFQzZ+5mvS+hSullGK8W
+	N4cttVY5vLi8IbtgS4NJQ1cC03qSyOkv52aFpDlWVEEgBTri7E8+QRZIugd+Sl0pfC+iwamYpae
+	TgsPgVvxHGdG8pXMWmBpExbHmU7nDEvv7uznk1mHXzYe2fBGXVVWqYQ65/RC+BXegRxwpYkio73
+	eIctyUD8fE4zzDQCuDl6c/Vb0HvnWbHX+RtdEseCKxX17qhkArodIQ4J1Kex9rElZEn8oNe7z/j
+	DA3nilatntNPs5fE=
+X-Received: by 2002:a05:6a00:3c89:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8f0a3905734mr1672488b3a.60.1797418486929;
+        Wed, 16 Dec 2026 02:54:46 -0800 (PST)
 Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm4761873b3a.53.2026.12.16.02.54.47
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm4761873b3a.53.2026.12.16.02.54.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:54:47 -0800 (PST)
+        Wed, 16 Dec 2026 02:54:46 -0800 (PST)
 From: Andreas Dilger <adilger@dilger.ca>
 To: fstests@vger.kernel.org
 Cc: Zorro Lang <zlang@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Zorro Lang <zlang@kernel.org>,
 	linux-xfs@vger.kernel.org,
 	linux-f2fs-devel@lists.sourceforge.net,
 	David Howells <dhowells@redhat.com>
-Subject: [PATCH 2/2] generic: test statx() project ID reporting
-Date: Wed, 16 Dec 2026 03:52:37 -0700
-Message-ID: <20261216105434.1376465-3-adilger@dilger.ca>
+Subject: [PATCH 1/2] src/stat_test: check stx_projid and STATX_ATTR_PROJINHERIT
+Date: Wed, 16 Dec 2026 03:52:36 -0700
+Message-ID: <20261216105434.1376465-2-adilger@dilger.ca>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216105434.1376465-1-adilger@dilger.ca>
 References: <20261216105434.1376465-1-adilger@dilger.ca>
@@ -105,140 +105,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check that statx() returns the project ID with STATX_PROJID and the
-PROJINHERIT flag as STATX_ATTR_PROJINHERIT, that new files and
-directories inherit them, that the full 32-bit range works, and that
-the value matches FS_IOC_FSGETXATTR before and after a remount.
+Add STATX_PROJID, stx_projid and STATX_ATTR_PROJINHERIT to statx.h,
+and let stat_test check them with "stx_projid=<id>" and
+"attr=[+-]projinherit".
 
-The test is skipped if the kernel or filesystem does not return
-STATX_PROJID.
+A project ID of 0 is a valid value, so stx_projid=<id> also fails if
+STATX_PROJID is not set in stx_mask.
 
 Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 ---
- tests/generic/812     | 104 ++++++++++++++++++++++++++++++++++++++++++
- tests/generic/812.out |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100755 tests/generic/812
- create mode 100644 tests/generic/812.out
+ src/stat_test.c | 12 ++++++++++++
+ src/statx.h     |  6 +++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/tests/generic/812 b/tests/generic/812
-new file mode 100755
-index 0000000000..9eba8c8a9a
---- /dev/null
-+++ b/tests/generic/812
-@@ -0,0 +1,104 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Copyright (c) 2026 Andreas Dilger.  All Rights Reserved.
-+#
-+# FS QA Test No. 812
-+#
-+# Check that statx() returns the project ID (STATX_PROJID) and the
-+# project inherit flag (STATX_ATTR_PROJINHERIT), that new files inherit
-+# them from the parent directory, and that the project ID is the same as
-+# the one returned by FS_IOC_FSGETXATTR, including after a remount.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick quota
+diff --git a/src/stat_test.c b/src/stat_test.c
+index 95cfdc4f8c..de9ebccca7 100644
+--- a/src/stat_test.c
++++ b/src/stat_test.c
+@@ -49,6 +49,7 @@ enum fields {
+ 	stx_mtime_tv_nsec,
+ 	stx_mtime_tv_sec,
+ 	stx_nlink,
++	stx_projid,
+ 	stx_rdev_major,
+ 	stx_rdev_minor,
+ 	stx_size,
+@@ -84,6 +85,7 @@ static const struct field field_list[nr__fields] = {
+ 	[stx_mtime_tv_nsec]	= { "stx_mtime.tv_nsec",	STATX_MTIME },
+ 	[stx_mtime_tv_sec]	= { "stx_mtime.tv_sec",		STATX_MTIME },
+ 	[stx_nlink]		= { "stx_nlink",		STATX_NLINK },
++	[stx_projid]		= { "stx_projid",		STATX_PROJID },
+ 	[stx_rdev_major]	= { "stx_rdev_major",		0 },
+ 	[stx_rdev_minor]	= { "stx_rdev_minor",		0 },
+ 	[stx_size]		= { "stx_size",			STATX_SIZE },
+@@ -113,6 +115,7 @@ static const struct attr_name attr_list[] = {
+ 	{ "encrypted",	STATX_ATTR_ENCRYPTED },
+ 	{ "immutable",	STATX_ATTR_IMMUTABLE },
+ 	{ "nodump",	STATX_ATTR_NODUMP },
++	{ "projinherit", STATX_ATTR_PROJINHERIT },
+ };
+ 
+ static int attr_name_cmp(const void *_key, const void *_p)
+@@ -155,6 +158,7 @@ void format(void)
+ 	fprintf(stderr, "\t\tencrypted -- The file is marked as encrypted\n");
+ 	fprintf(stderr, "\t\timmutable -- The file is marked as immutable\n");
+ 	fprintf(stderr, "\t\tnodump -- The file is marked as no-dump\n");
++	fprintf(stderr, "\t\tprojinherit -- New files in the dir inherit its project ID\n");
+ 	fprintf(stderr, "\tcmp_ref -- check that the reference file has identical stats\n");
+ 	fprintf(stderr, "\tref=<file> -- get reference stats from file\n");
+ 	fprintf(stderr, "\tstx_<field>=<val> -- statx field value check\n");
+@@ -460,6 +464,7 @@ static void cmp_ref(const struct statx *stx, unsigned int mask)
+ 	cmp("%llu", stx_rdev_minor);
+ 	cmp("%llu", stx_dev_major);
+ 	cmp("%llu", stx_dev_minor);
++	cmp("%llu", stx_projid);
+ }
+ 
+ /*
+@@ -489,6 +494,11 @@ static void check_field(const struct statx *stx, char *arg)
+ 	if (!field)
+ 		bad_arg("Field '%s' not supported\n", key);
+ 
++	/* A project ID of 0 is valid, so it must be marked as returned. */
++	if (field->mask_bit == STATX_PROJID)
++		check(stx->stx_mask & STATX_PROJID,
++		      "%s not returned in stx_mask 0x%x\n", key, stx->stx_mask);
 +
-+. ./common/quota
+ 	/* Read the stat information specified by the key. */
+ 	switch ((enum fields)(field - field_list)) {
+ 	case stx_mask:		uval = stx->stx_mask;		break;
+@@ -506,6 +516,7 @@ static void check_field(const struct statx *stx, char *arg)
+ 	case stx_rdev_minor:	uval = stx->stx_rdev_minor;	break;
+ 	case stx_dev_major:	uval = stx->stx_dev_major;	break;
+ 	case stx_dev_minor:	uval = stx->stx_dev_minor;	break;
++	case stx_projid:	uval = stx->stx_projid;		break;
+ 
+ 	case stx_atime_tv_sec:	sval = stx->stx_atime.tv_sec;	break;
+ 	case stx_atime_tv_nsec:	sval = stx->stx_atime.tv_nsec;	break;
+@@ -562,6 +573,7 @@ static void check_field(const struct statx *stx, char *arg)
+ 	case stx_rdev_minor:
+ 	case stx_dev_major:
+ 	case stx_dev_minor:
++	case stx_projid:
+ 		ucheck = strtoull(val, &p, 0);
+ 		if (*p)
+ 			bad_arg("Field '%s' requires unsigned integer\n", key);
+diff --git a/src/statx.h b/src/statx.h
+index 0a27bf030b..41b2197568 100644
+--- a/src/statx.h
++++ b/src/statx.h
+@@ -181,7 +181,9 @@ struct statx {
+ 
+ 	/* Optimised max atomic write unit in bytes */
+ 	__u32	stx_atomic_write_unit_max_opt;
+-	__u32	__spare2[1];
 +
-+_require_scratch
-+_require_statx
-+_require_test_program "stat_test"
-+_require_xfs_io_command "chproj"
-+_require_xfs_io_command "lsproj"
-+
-+STATX_ALL=0xfff
-+STATX_PROJID=0x40000
-+statx_mask=$((STATX_ALL | STATX_PROJID))
-+
-+_scratch_mkfs >> $seqres.full 2>&1
-+_scratch_enable_pquota
-+_scratch_mount
-+
-+# The new root directory has the default project ID 0.  This fails if the
-+# kernel or the filesystem does not return STATX_PROJID.
-+$here/src/stat_test -m $statx_mask $SCRATCH_MNT stx_projid=0 \
-+	>> $seqres.full 2>&1 ||
-+	_notrun "statx() does not return STATX_PROJID on $FSTYP"
-+
-+# Check the statx() fields of a file, and that stx_projid matches the
-+# project ID returned by FS_IOC_FSGETXATTR.
-+check_projid()
-+{
-+	local file=$1
-+	local projid=$2
-+	local inherit=$3
-+	local fsx
-+
-+	$here/src/stat_test -m $statx_mask $file stx_projid=$projid \
-+		attr=${inherit}projinherit || echo "$file: stat_test failed"
-+
-+	# xfs_io would open the target of a symlink
-+	[ -L $file ] && return
-+
-+	fsx=$($XFS_IO_PROG -r -c "lsproj" $file)
-+	[ "$fsx" = "projid = $projid" ] ||
-+		echo "$file: lsproj '$fsx' != statx projid $projid"
-+}
-+
-+check_all()
-+{
-+	check_projid $SCRATCH_MNT 0 -
-+	check_projid $SCRATCH_MNT/dir 42 +
-+	check_projid $SCRATCH_MNT/dir/file 42 -
-+	check_projid $SCRATCH_MNT/dir/subdir 42 +
-+	check_projid $SCRATCH_MNT/dir/subdir/file 42 -
-+	check_projid $SCRATCH_MNT/dir/symlink 42 -
-+	check_projid $SCRATCH_MNT/dir/other 7 -
-+	check_projid $SCRATCH_MNT/dir/big 4000000000 -
-+	check_projid $SCRATCH_MNT/noinherit 42 -
-+	check_projid $SCRATCH_MNT/noinherit/file 0 -
-+}
-+
-+mkdir $SCRATCH_MNT/dir
-+$XFS_IO_PROG -c "chproj 42" -c "chattr +P" $SCRATCH_MNT/dir
-+
-+# New files and directories inherit the project ID, and directories also
-+# inherit the PROJINHERIT flag.
-+touch $SCRATCH_MNT/dir/file
-+mkdir $SCRATCH_MNT/dir/subdir
-+touch $SCRATCH_MNT/dir/subdir/file
-+ln -s file $SCRATCH_MNT/dir/symlink
-+
-+# The project ID of a file can be changed, and uses all 32 bits.
-+touch $SCRATCH_MNT/dir/other $SCRATCH_MNT/dir/big
-+$XFS_IO_PROG -c "chproj 7" $SCRATCH_MNT/dir/other
-+$XFS_IO_PROG -c "chproj 4000000000" $SCRATCH_MNT/dir/big
-+
-+# Without PROJINHERIT, new files get the default project ID.
-+mkdir $SCRATCH_MNT/noinherit
-+$XFS_IO_PROG -c "chproj 42" $SCRATCH_MNT/noinherit
-+touch $SCRATCH_MNT/noinherit/file
-+
-+echo "check before remount" >> $seqres.full
-+check_all
-+
-+echo "check after remount" >> $seqres.full
-+_scratch_cycle_mount
-+check_all
-+
-+# Clearing PROJINHERIT is reported, and the project ID is kept.
-+$XFS_IO_PROG -c "chattr -P" $SCRATCH_MNT/dir
-+check_projid $SCRATCH_MNT/dir 42 -
-+
-+echo "Silence is golden"
-+status=0
-+exit
-diff --git a/tests/generic/812.out b/tests/generic/812.out
-new file mode 100644
-index 0000000000..d8dbb15dc7
---- /dev/null
-+++ b/tests/generic/812.out
-@@ -0,0 +1,2 @@
-+QA output created by 812
-+Silence is golden
++	/* Project ID, used for project quota */
++	__u32	stx_projid;
+ 
+ 	/* 0xc0 */
+ 	__u64	__spare3[8];	/* Spare space for future expansion */
+@@ -216,6 +218,7 @@ struct statx {
+ #define STATX_SUBVOL		0x00008000U	/* Want/got stx_subvol */
+ #define STATX_WRITE_ATOMIC	0x00010000U	/* Want/got atomic_write_* fields */
+ #define STATX_DIO_READ_ALIGN	0x00020000U	/* Want/got dio read alignment info */
++#define STATX_PROJID		0x00040000U	/* Want/got stx_projid */
+ 
+ #define STATX__RESERVED		0x80000000U	/* Reserved for future struct statx expansion */
+ 
+@@ -252,6 +255,7 @@ struct statx {
+ #define STATX_ATTR_VERITY		0x00100000 /* [I] Verity protected file */
+ #define STATX_ATTR_DAX			0x00200000 /* File is currently in DAX state */
+ #define STATX_ATTR_WRITE_ATOMIC		0x00400000 /* File supports atomic write operations */
++#define STATX_ATTR_PROJINHERIT		0x20000000 /* [I] Dir: new files inherit project ID */
+ 
+ static inline
+ int xfstests_statx(int dfd, const char *filename, unsigned flags,
 -- 
 2.43.0
 
