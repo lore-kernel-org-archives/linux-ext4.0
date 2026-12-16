@@ -1,89 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407768;
-	b=VJ7BD2BQ0/kpkjyZd/JJi+Y4MNqwPIMFvesRC9fqeezTAWwXsDmo6o6/jkinQ1NDCqyA
-	 YSdEuXrkDR6koX2YRfZjmC1pPo5/qVEh4p97zZOLPH+m2WxtsLUIZt2q32Iz9DTmCAP8M
-	 fJR/QrosFKY+hGEqi9Ef1yCZ37qZsXLaRfkpc+gGLnpleAhw39+TwKOHPNkL2h74gW+p2
-	 hF9uwjTT7NcvspOzRi4lUu/iXAfqiJ3bbdFGMLxXLwaM5wsEAXQK2ZwaSY/indvkhSuHt
-	 mocGPeX5vyYLk0csS55QRHoWHsvnJ4oBspqsSHTGjOCttF8syeFvg6xbjwI6mldvuKg==
+	t=1797407940;
+	b=rceNDLT6G0fv8z3T41I5Eq9Za8na+v9ZAi3Lm+wdVLd1chZpWBXeMDIFieXr5gOOqC7p
+	 jxXc8ZeYYO92MQmNPKEbaWt0Sb3u1qYUYDYi9irw6vnja1kaGCxZxGOC2JC6bsVC3ERow
+	 Iwg9/AiWjQANI46f48ZmuMypDXzSETz3hrY9+askE0wCFczCF81sOGkwDKk4tcQUOQ8PY
+	 J7IcD9wWll9Mot7Vvwp/tWGRhz7qa7sTio4+Fy8dTc07K0VC90OYpbUx8reAJRqu6ONtQ
+	 X+kgrCFNii6IS1578FtEMMSXSenKq8bGHakuDDOABqjHAMw8jIdGMO2F5kRPUKUg2ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407768;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=7KVbylYGvNEjY6QUD2cc4cY3N+HXBsjmbvJnwihwPfU=;
-	b=J0gY6xigSwyHNr/p5LAI7LdPdLT/16d45pYamoOKZAV0LAin2ULm8RJy6hftIWXfqhx4
-	 +IsmhX0aOhp9WQ6x+81Z7lKTMJm7T7dJewgnodeCz0Kr0UIL+swUfkjjwz8voCFY/Er07
-	 kslio1XytU6AfuanQu8+fC+M4CGgMNrF5IHREIqlaSwd3GjMbnb14DwDNXwXmpXvlLPyQ
-	 lEfMiDXMGa3Ho31UZjESY29BOFTiqSogwSYRXd1RHrjiQvua7in36RA+T8q29DD9j2mB+
-	 K1QRBIDozx7lqSB+EOS4gNzl38VLsGbGQCT/n8sb+0BYRJFjrnnEP4JIB85jjDWuBig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407940;
+	h=DMARC-Filter:DKIM-Signature:Subject:Date:Message-Id:Mime-Version:
+	 References:Content-Transfer-Encoding:Content-Type:To:Content-Language:
+	 X-Original-From:Cc:From:User-Agent:X-Lms-Return-Path:In-Reply-To;
+	bh=GHXHFF//K93B4QfGwzQiQg2nOlrfK1ZTAVUuSB64c+g=;
+	b=HhbBTq8nqnwFTZUtkHFKBLcARd3nfkpFt15ZtYpWIOn4v/8uK3cYg33oskpitYP5Whbv
+	 MgO1FHcjyifJKiph30mRddI8UXF+Y9f1xV0mToB93+eIotlXej/vrM/vyS+T4WlfTrogr
+	 WXHkTlOY1L5b3LtK/H6y3tTo/hTNwuGY4l2R7mxTr/FM8Lw8tnrJPwZW0yf4oTDkDU+ZH
+	 7dCdvD1aviBYC/1o7N0LUpyVH/WksNCh2DYVv3F1cvQ1wGsw35GFHYOSGqaYCzrEgOJza
+	 5z8MIi075ClcMVh4PLe2ZnjD5raEHSgYbNIU7ZYorWbDuX53nrp5S2t66pAgXI4lpew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="UFY8/IYu";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=P6fVU3G2;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB39606A31D
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 07:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB39606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E45606A31D
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 07:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E45606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UFY8/IYu
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20Fvr1086377;
-	Wed, 16 Dec 2026 07:55:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=7KVbylYGvNEjY6QUD2cc4cY3N+HXBs
-	jmbvJnwihwPfU=; b=UFY8/IYuXiwjX7IFwC9zIXRw3y6TyOLTFTkmHFBH/bi5v8
-	24Wb6rQdUi4hFFsQcoVfBbCMmk0xJCcHUhCAUsIuLTP4MJ9JxaZYgZlbs9os9Aig
-	1i5rXUzcYO7l75Ddpnc/ocbfgaT5lkG3hfImYxd6Vq3r//G5lQv7oakkbQelaRzB
-	c2aD9V1df3t7wpc7VjfSjonr4Yvl+kLfTjUTu8YU3oKYDHPPxQgEH0ytZBMA+Gpw
-	ojZotPBtXfowEjd35VY2P5cHFjWO4o+2p8gUxJfXvL46CfEMrin7ftkAxrVoVoBW
-	gZKO+1VB9j6c18yKtpUJ6yHpR2oR5kEjhcbeEtww==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfuyh8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:55:46 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7Cf1Q3384242;
-	Wed, 16 Dec 2026 07:55:45 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725urfu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:55:45 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7thrJ22545044
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 07:55:43 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 775202004B;
-	Wed, 16 Dec 2026 07:55:43 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C8E1920043;
-	Wed, 16 Dec 2026 07:55:40 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.217.150])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Wed, 16 Dec 2026 07:55:40 +0000 (GMT)
-Date: Wed, 16 Dec 2026 13:25:37 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Yifei Chu <yifeichu24@gmail.com>
-Cc: linux-ext4@vger.kernel.org, "Theodore Ts'o" <tytso@mit.edu>,
-        Jan Kara <jack@suse.cz>, Zhang Yi <yi.zhang@huawei.com>,
-        Baokun Li <libaokun1@huawei.com>, hongao <hongao@uniontech.com>
-Subject: Re: [PATCH v4 3/3] ext4: kunit: test a failed ext4_ext_dirty() while
- splitting
-Message-ID: <ayJD-TtT51LR0aUL@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261212162122.916869-1-yifeichu24@gmail.com>
- <20261212162122.916869-4-yifeichu24@gmail.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=P6fVU3G2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797407934; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=GHXHFF//K93B4QfGwzQiQg2nOlrfK1ZTAVUuSB64c+g=;
+ b=P6fVU3G2Q0YjSla1WJ8UuN98591SijrRuTwoFNbyWanL4on2vntIwmm9F1HDyDxBhmtTLr
+ idKzqrigJq+gMJf1sV4tcRzLT+c2BCHjxI9G94o60R6rS2rqfxJNnS9kiDJrOYqR1ZQA2K
+ JPBVaKiyum7NZqlyIHvQJJLKl5mbKDhXjfmpwvH794UxN6+TYVqEyJ6CGM3hmuhZJET5VT
+ quCV/lk1lVhc1vftAxvJnMvQTbzP1U5hiV9KIa57saSu+w4UjJXaK/EbWQ35WFxa1xIL3R
+ JDGPtdy8YtpNzwMaJOh+viFGvetkEMkUI4zzdykc2XokBopWt8KfimgXS6WEMA==
+Subject: Re: [PATCH 0/2] ext4: avoid synchronous writeback wait in ext4_nonda_switch()
+Date: Wed, 16 Dec 2026 15:58:39 +0800
+Message-Id: <3326e364-547d-4992-bd2d-8c6341995420@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -92,209 +54,134 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212162122.916869-4-yifeichu24@gmail.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: GfU6nipPlO0CDIvaA9V32JDDAGkiolXp
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX2ReNO1JLU6ed
- 4/YNe+nZadqM+92tE+1+12s8Vjs2N28av2DXwbv8VuiO53zr9PyUYv8xItHqNa0JfMuF6+AcpDf
- BE1r9YBY6Yj3uht+u4tfc2DQytnIwns=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX2tIF3rV3i9z8
- bXMNj2WVDKGb7UwAAQao6vXIFs59q4+FVLEFJnb4A7+ctyNhfD/Ql/U1hSSskFj6taskTfHiv8u
- h8zewc/1M5GkuK3xHnhWUPpe13Jge+vsIVNkQ4vcg0/QVsm7jB1mEU6EmahB1xjjknNM9HezK+S
- AtdfNUXUzVLdNoDyDWbuftrU0Ba8JoJpZrG5Phe/vtSckldVzV6X+XIx3vl2ijyisUNuk7AAkrv
- BQCOb2kw6CVd9coqljKei5rXsnL+7JWU2coKf11d1Vhny8sbWrLsbEHkq06gbcci/mZ514PgN6X
- 5YN3M+8sbwpkSkdPNn7Rs7ZAAK3CC34VWKsRwbviZcx0jeTWLeBpNDc34NNubYiWk/uuw8DvyzP
- SxsHLvQLtO3D+ok9BCdHS3FhmjgtYHEs6Z72KcdtU6bpR0JDdWPjeaiT+6TDtQTLvvYCpXfJu2u
- mujkY1MI4H6TlGYP0MQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b224402 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=pGLkceISAAAA:8
- a=G5gVApG8Tw0HHpEsTeEA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: 46zLwc34EKDG9MDBrLO_JldO4oBJwuMa
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160029
+Mime-Version: 1.0
+References: <20261207141250.120253-1-diangangli@gmail.com> <7vhdc53wisqb4bqivjkrns4vklbzgy2xcdisemcx3xcf7ax6kq@hq7vscgczdnz>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+To: "Jan Kara" <jack@suse.cz>, "Diangang Li" <diangangli@gmail.com>
+Content-Language: en-US
+X-Original-From: Diangang Li <lidiangang@bytedance.com>
+Cc: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <tytso@mit.edu>, 
+	<linux-fsdevel@vger.kernel.org>, <linux-ext4@vger.kernel.org>
+From: "Diangang Li" <lidiangang@bytedance.com>
+User-Agent: Mozilla Thunderbird
+X-Lms-Return-Path: <lba+26b2244bc+c6a3c9+vger.kernel.org+lidiangang@bytedance.com>
+In-Reply-To: <7vhdc53wisqb4bqivjkrns4vklbzgy2xcdisemcx3xcf7ax6kq@hq7vscgczdnz>
 
-On Sat, Dec 12, 2026 at 04:21:22PM +0000, Yifei Chu wrote:
-> Cover a split that cannot complete because the inode could not be dirtied
-> with the truncated extent: make __ext4_ext_dirty() fail on its first
-> invocation and succeed on the second one, which writes the restored length
-> back.
+On 2026/12/15 23:39, Jan Kara wrote:
+> On Mon 07-12-26 22:12:48, Diangang Li wrote:
+>> From: Diangang Li <lidiangang@bytedance.com>
+>>
+>> On nearly full ext4 filesystems, ext4_nonda_switch() calls
+>> try_to_writeback_inodes_sb(), which waits synchronously on a
+>> tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
+>> hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
+>> full disk, writers can stall for minutes and block unlink() trying to
+>> free space.
+>>
+>> This series exports wakeup_flusher_threads_bdi() and switches
+>> ext4_nonda_switch() to use it for async writeback instead.
 > 
-> The case is expressed with the existing test_split_convert() runner -- an
-> exp_err field says what the split has to report -- so the parameter fields
-> that describe the expected extent tree stay in use, and the path returned
-> by ext4_find_extent() is released with the newly exported
-> ext4_free_ext_path().
+> No, this is going to result in hitting ENOSPC too early in quite some
+> cases. In particular there's no guarantee any writeback will happen with
+> wakeup_flusher_threads_bdi() - that depends solely on dirty limits etc.,
+> not on amount of free space vs dirty data on the fs.
+
+Hi Jan,
+
+Thanks for your review.
+
+wakeup_flusher_threads_bdi() actually goes through wb_start_writeback()
+and sets WB_start_all rather than starting background writeback. In
+wb_check_start_all(), the work item has for_background = 0 and
+for_kupdate = 0, so wb_writeback() does not check wb_over_bg_thresh()
+and flushes dirty pages regardless of dirty limits.
+
+Commit c8afb44682fc ("ext4: flush delalloc blocks when space is low")
+also originally intended an async kick when writeback_inodes_sb() was
+still async, before commit 3c4d716538f3 ("writeback: queue work on
+stack in writeback_inodes_sb") made it wait on stack. And since commit
+71d4f7d03214 ("ext4: remove metadata reservation checks"), delalloc
+reserves data clusters 1:1 while metadata uses s_resv_clusters, so
+flushing delalloc moves clusters from dirty to allocated without
+freeing extra data space.
+
+Without synchronous throttling, the main difference I see is that a
+fast writer outrunning the flusher hits 2 * free_clusters < 3 *
+dirty_clusters earlier (e.g. at 2/3 full) and falls back to
+non-delalloc sooner, where fragmented writes lose delalloc coalescing
+and allocate extra extent blocks from non-reserved space. Is that the
+early -ENOSPC case you had in mind, or is there another scenario?
+
 > 
-> Without the fix in the previous patch this test fails: err is 0 instead of
-> -EIO and the extent is split at map->m_lblk, i.e. the extent tree does not
-> reflect the split that failed.  With both patches applied the whole
-> ext4_extents_test suite passes (pass:31 fail:0).
-> Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
-
-You are adding a lot of code to just test one specific case. I think the
-right approach is to add a new test type  TEST_SPLIT_EXTENT_AT and let
-it call something like 
-
-ext4_split_extent_at_test() {
-	ext4_split_extent_at()
-	/* verify the results */
-}
-
-We can then add several tests around ext4_split_extent_at() example:
-
-- how it behaves in transient errors (ENOSPC, EDQUOT, ENOMEM)
-  - ex len should be restored and error returned
-- how it behaves in critical errors (EROFS, EFSCORRUPTED, EIO)
-  - dont care about ex len but error should not be overridden
-- Also the test this patch adds can go here
-- Anything else that might be worth testing
-
-Would you be willing to take something like this up? You can always keep
-it as a separate patch from the fix. The fix can go in first and kunit
-coverage can go in separately later.
-
-Regards,
-ojaswin
-
-> ---
->  fs/ext4/extents-test.c | 62 ++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 62 insertions(+)
+> But I agree that try_to_writeback_inodes_sb() could be stalling one process
+> for too long, in particular if there's some cgroup IO throttling involved.
+> Maybe we could just do a variant of try_to_writeback_inodes_sb() that
+> submits only some amount (say 64M) of data so that the submission time is
+> reasonably limited. Would that fix your issue?
 > 
-> diff --git a/fs/ext4/extents-test.c b/fs/ext4/extents-test.c
-> index 6b53a3f..6bda659 100644
-> --- a/fs/ext4/extents-test.c
-> +++ b/fs/ext4/extents-test.c
-> @@ -101,6 +101,12 @@ struct kunit_ext_test_param {
->  	/* disable zeroout */
->  	bool disable_zeroout;
->  
-> +	/* expected error from the split, 0: expect success */
-> +	int exp_err;
-> +
-> +	/* fail the n-th __ext4_ext_dirty() call with -EIO, 0: never */
-> +	int dirty_fail_at;
-> +
->  	/* no of extents expected after split */
->  	int nr_exp_ext;
->  
-> @@ -155,10 +161,26 @@ static void extents_kunit_exit(struct kunit *test)
->  	kfree(k_ctx.k_data);
->  }
->  
-> +static int dirty_calls;
-> +static unsigned int dirty_seen_len[3];
-> +
->  static int __ext4_ext_dirty_stub(const char *where, unsigned int line,
->  				 handle_t *handle, struct inode *inode,
->  				 struct ext4_ext_path *path)
->  {
-> +	struct kunit *test = kunit_get_current_test();
-> +	const struct kunit_ext_test_param *param;
-> +
-> +	if (!test)
-> +		return 0;
-> +
-> +	param = test->param_value;
-> +	if (dirty_calls < ARRAY_SIZE(dirty_seen_len) && path && path->p_ext)
-> +		dirty_seen_len[dirty_calls] = ext4_ext_get_actual_len(path->p_ext);
-> +	dirty_calls++;
-> +	if (param && param->dirty_fail_at && dirty_calls == param->dirty_fail_at)
-> +		return -EIO;
-> +
->  	return 0;
->  }
->  
-> @@ -314,6 +336,8 @@ static int extents_kunit_init(struct kunit *test)
->  			      0);
->  
->  	/* Add stubs */
-> +	dirty_calls = 0;
-> +	memset(dirty_seen_len, 0xff, sizeof(dirty_seen_len));
->  	kunit_activate_static_stub(test, __ext4_ext_dirty,
->  				   __ext4_ext_dirty_stub);
->  	kunit_activate_static_stub(test, ext4_ext_zeroout, ext4_ext_zeroout_stub);
-> @@ -414,6 +438,16 @@ static void test_split_convert(struct kunit *test)
->  	case TEST_SPLIT_CONVERT:
->  		path = ext4_split_convert_extents_test(NULL, inode, &map,
->  					path, param->split_flags, NULL);
-> +		KUNIT_EXPECT_EQ(test, param->exp_err, PTR_ERR_OR_ZERO(path));
-> +		if (param->exp_err) {
-> +			/*
-> +			 * The recovery path must dirty the extent a second time,
-> +			 * with the original length restored.
-> +			 */
-> +			KUNIT_EXPECT_EQ(test, 2, dirty_calls);
-> +			KUNIT_EXPECT_EQ(test, 2, dirty_seen_len[0]);
-> +			KUNIT_EXPECT_EQ(test, EXT_DATA_LEN, dirty_seen_len[1]);
-> +		}
->  		break;
->  	case TEST_CREATE_BLOCKS:
->  		ext4_map_create_blocks_helper(test, inode, &map, param->split_flags);
-> @@ -485,6 +519,8 @@ static void test_split_convert(struct kunit *test)
->  		ex = ex + 1;
->  	}
->  
-> +	ext4_free_ext_path(path);
-> +
->  	if (!param->is_zeroout_test)
->  		return;
->  
-> @@ -990,6 +1026,21 @@ static const struct kunit_ext_test_param test_handle_unwritten_params[] = {
->  				.len_blk = 1 } } },
->  };
->  
-> +static const struct kunit_ext_test_param test_split_dirty_fail_params[] = {
-> +	{ .desc = "split fails because the first ext4_ext_dirty() fails",
-> +	  .type = TEST_SPLIT_CONVERT,
-> +	  .is_unwrit_at_start = 1,
-> +	  .split_flags = EXT4_GET_BLOCKS_CONVERT,
-> +	  .split_map = { .m_lblk = EXT_DATA_LBLK + 1, .m_len = 1 },
-> +	  .exp_err = -EIO,
-> +	  .dirty_fail_at = 1,
-> +	  .nr_exp_ext = 1,
-> +	  .exp_ext_state = { { .ex_lblk = EXT_DATA_LBLK,
-> +			       .ex_len = EXT_DATA_LEN,
-> +			       .is_unwrit = 1 } },
-> +	  .is_zeroout_test = 0 },
-> +};
-> +
->  static void ext_get_desc(struct kunit *test, const void *p, char *desc)
->  
->  {
-> @@ -1017,6 +1068,15 @@ static int test_convert_initialized_param_init(struct kunit *test)
->  	return 0;
->  }
->  
-> +static int test_split_dirty_failure_init(struct kunit *test)
-> +{
-> +	size_t arr_size = ARRAY_SIZE(test_split_dirty_fail_params);
-> +
-> +	kunit_register_params_array(test, test_split_dirty_fail_params, arr_size,
-> +				    ext_get_desc);
-> +	return 0;
-> +}
-> +
->  static int test_handle_unwritten_init(struct kunit *test)
->  {
->  	size_t arr_size = ARRAY_SIZE(test_handle_unwritten_params);
-> @@ -1040,6 +1100,8 @@ static struct kunit_case extents_test_cases[] = {
->  				   test_convert_initialized_param_init, NULL),
->  	KUNIT_CASE_PARAM_WITH_INIT(test_split_convert, kunit_array_gen_params,
->  				   test_handle_unwritten_init, NULL),
-> +	KUNIT_CASE_PARAM_WITH_INIT(test_split_convert, kunit_array_gen_params,
-> +				   test_split_dirty_failure_init, NULL),
->  	{}
->  };
->  
+
+On nearly full ext4 disks in production (2 TiB-RAM hosts where 24-174
+GiB dirty on a full disk is still below dirty_background_ratio, and
+near-full writeback drops to ~30-50 MB/s), we hit two stalls:
+
+1) A writer holding inode->i_rwsem stalls for 5-54 minutes in
+wb_wait_for_completion(), blocking unlink() trying to free space.
+
+2) An unrelated small writer (e.g. an agent writing a few hundred
+bytes) gets tied via bdi_split_work_to_wbs() to another cgroup's idle
+dirty wb and sleeps in D state for >300s.
+
+A 64M variant of try_to_writeback_inodes_sb() would bound a single folio 
+wait to ~2s and help with small writes, but two issues remain in our
+production case:
+
+1) On the default buffer_head path, generic_perform_write() calls
+ext4_da_write_begin() -> ext4_nonda_switch() for every folio while
+holding inode->i_rwsem. Below dirty_background_ratio, 
+WB_writeback_running clears right after each 64M (~2s) chunk, so a large 
+write spanning many folios still waits ~2s per folio back-to-back under 
+inode->i_rwsem and blocks unlink() for tens of seconds to minutes.
+
+2) With rq_qos cgroup throttling (blk-iocost / blk-iolatency), if a
+heavily throttled wb is the only dirty wb on the bdi,
+bdi_split_work_to_wbs() still assigns the full 64M to it and stalls an
+unrelated writer under i_rwsem/mmap_lock while the flusher sleeps in
+rq_qos_throttle().
+
+wakeup_flusher_threads_bdi() avoids both stalls completely while still 
+starting writeback via WB_start_all regardless of dirty limits. Given 
+that WB_start_all does not depend on dirty limits, does keeping 
+wakeup_flusher_threads_bdi() make sense to you?
+
+Best Regards,
+Diangang
+
+> 								Honza
+> 
+>> Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
+>> including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
+>> (generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
+>> on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
+>> QEMU reproducer:
+>>
+>>    unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
+>>               ext4_nonda_switch() -> wb_wait_for_completion();
+>>               small write in another cgroup and unlink() both timed out
+>>               (>45s).
+>>    patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
+>>               in 12.1s; small write in another cgroup returned ENOSPC in
+>>               0.1 ms; unlink() finished in 25.4s; no hung tasks.
+>>
+>> Diangang Li (2):
+>>    writeback: export wakeup_flusher_threads_bdi()
+>>    ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+>>
+>>   fs/ext4/inode.c   | 2 +-
+>>   fs/fs-writeback.c | 1 +
+>>   2 files changed, 2 insertions(+), 1 deletion(-)
+>>
+>> -- 
+>> 2.39.5
+>>
+>>
