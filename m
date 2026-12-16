@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420221;
-	b=hiMD0JiqVborJNabFD2rjTu6hVVBndPWGYii9lV8o9Iqsqq5BMH6kRJT168DEnxHl7o5
-	 pwjgqtdGTA7zMVEGT3Cdxs+92xJNRrZCsxm8ZdyBc6HIoUEepDsC4+dNVFVaL2n8XJTjd
-	 G88dYdIOaFQ/HqhzW+zkcGv8YmUKEgig/jaBBkAjiL2Ohael2fEbua7avohMkAep+BGXX
-	 t7hcRKn/13It11ak8WYuk8AMvaPc6CXrB9/LnfC0Vx/AFf/gyjpUKOwE6U88dWOGmBZNm
-	 FqyGKBNo2jEKaOuA6wvbVOQzFIPTB3HI8T8HOrvMHH/yyj9OINm2Qq64HA6xwCX1CLg==
+	t=1797420529;
+	b=2I6EoSCnGqmm6TVpOTwpmIz2YnohQjvZZpOfSDQG6gVLrN+hBa5v3GHJ+S6k5wOYYrEe
+	 dji4Bx8D/9OhEXkR+9z1RgmShwJylQk8aTk4Mu1bwPzHuxG+CAcywXD0Jw+cldbnX2ZAQ
+	 X1vkFA8fpp9JqSLRowjxLrbMvSwEnn/W68uOXz4HCnPPc9pPHsskUvjXiSmDNz+xkHvgP
+	 4BFUK93PSXQXrjEhblLIeUn4dSp8f415hntGl0u4RDOilac2jXRX3i9qsgNijw7KKUOCs
+	 D55s4yeg/5uQJWGEM3qm/BDdKQW6kZJvt+H6+STU5Aah6UMHRIk9v45RxtHB9kvehGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420221;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=cUSBUTO4Cr+knvQXQwzRnoL4FJ8XjUg9duB6XBsCFZI=;
-	b=kERLpYme7vJu+FJDfgZCJRgO2ttVnGrihIZXTPUCsjBqmfbJwO3vdeNCF8A7H1tSwtGV
-	 Y2vsi71rCMlkGcT8eECzl6vsI/CbDCdorQS4EiJtehaDJK0CtWIdBWYxy6THZgeqm/Z7C
-	 +DqxQnf8AnQz1PPmDpU1NGWGVuOkO/H7kJ/B7DjIpp9DRlhL7cEWzQbv9fT7N9g+Sy7B+
-	 uqZCtMmy5ANK0RKIkZ3lBCs31BID6iXQR4eKD287oiHiTpHPe/dqPBrnKDvuydYBF280t
-	 r1/ODMZmP31G9b+gELLhN0NBHLCU0kv3/XJPvX01Zv+4eDVw0lBrg24fjnxZrWJaJ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420529;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
+	b=V7fdSFpkOsp/kAGMDRJycZud7xjjL1JrnFG5WDjQHwwGBKpZvdCXDpsLJtyouALEvJtP
+	 87XP533nPTmgsWsWcSFSB4ve41yPJdtapT+EOCbB7NooHkWq35GFFZOqQWVel4bzt9eEe
+	 GYH6bi4L8bw3+VkL2CYpgFVPtKpqcERne4tRhKMkh7Xp4RsqV3+oOMa3Laoyu4wDs7gZ/
+	 03OkTx/LrGATWHNZhC+sKLDE2OEBdbd9Rhqo1U/5msvKRLC0c0TsfHMlgWcYcuChfviY2
+	 UNoeuMVtEdcKt7U3JHeBZuiGHAd6uHtqkDY9L0mNbq40BDbfGfJCpKR42vSelJAXAwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yQ+jiu6j;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ayGWyDFO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1mbbYHnU;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U+AjvIRy;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4FC606A31D;
-	Wed, 16 Dec 2026 11:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D4FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583B7606A320;
+	Wed, 16 Dec 2026 11:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yQ+jiu6j;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ayGWyDFO;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1mbbYHnU;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=U+AjvIRy
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E0C07224C2;
-	Wed, 16 Dec 2026 11:23:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797420217; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cUSBUTO4Cr+knvQXQwzRnoL4FJ8XjUg9duB6XBsCFZI=;
-	b=yQ+jiu6jbLPRxiVr70ecBfAReVAkhhpKVEKUr7kUG64O2EHd4/Gyzb5Ku7MFb0cabAMovh
-	uo5tkgmuvDg94ZD4Pf9YOyepUvUpBvfmyCh3Jp6BjV2kIQsjcjhbWxHU41AWuUVmJOwD2x
-	6UZxsE2vH/yocCKTw54cpYwSAdUET8c=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797420217;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cUSBUTO4Cr+knvQXQwzRnoL4FJ8XjUg9duB6XBsCFZI=;
-	b=ayGWyDFO9rYoSo3O+l5eyDo8ykjkXbuqGDSzVkMkH9vHcSI2xv3zfzblUloVuJ5Dfijrcd
-	DMXbZ7QGgW42oTCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797420216; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cUSBUTO4Cr+knvQXQwzRnoL4FJ8XjUg9duB6XBsCFZI=;
-	b=1mbbYHnU2r0QPMO+hHPUnAc4fq2iiu8oHhVbLtir5ogOlzB9m84ugb6S6p1+CQhdknZeYM
-	I1p6Q94QHhgEPYxpM4mVWKYRjLegoXnWYwZ8xE/UI1kDOVPLa+uWPfIKLvZ/HcO/RVWUtY
-	wLXs1GhAr9iDvGKsF4oZJzxTVHN/wJc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797420216;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cUSBUTO4Cr+knvQXQwzRnoL4FJ8XjUg9duB6XBsCFZI=;
-	b=U+AjvIRyStO15UuuApW4efB8BJK8lNH8xx2zugD3wkSlS5gmlGJNQvQD0aGgvA18evToFQ
-	ZxbLINnpkK5E8XBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A591C13408;
-	Wed, 16 Dec 2026 11:23:36 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id RIOVJ7h0ImsqYwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 11:23:36 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 6E5C611EB64; Wed, 16 Dec 2026 12:23:21 +0100 (CET)
-Date: Wed, 16 Dec 2026 12:23:21 +0100
-From: Jan Kara <jack@suse.cz>
-To: Diangang Li <diangangli@gmail.com>
-Cc: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, 
-	tytso@mit.edu, linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	Diangang Li <lidiangang@bytedance.com>
-Subject: Re: [PATCH 2/2] ext4: use wakeup_flusher_threads_bdi() in
- ext4_nonda_switch()
-Message-ID: <qztnupsjzodrprbi32ycrxsdylhs6d2mzc3altyrk5cqbjrawo@r4s3sb2enhrn>
-References: <20261207141250.120253-1-diangangli@gmail.com>
- <20261207141250.120253-3-diangangli@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9unwMnN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF071F00936;
+	Wed, 16 Dec 2026 11:28:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420529;
+	bh=b4ByAiAqMtXn/RPUpTLHxlsLuCOFjMO/mllXxx9D5bs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b9unwMnNGqni2moeWGsTXdNJDya236Kzvnq4P5joGrUEnhauKoMttXjGAe57+Dq2M
+	 oGtJUOIcm5ItO5mqnPwz2uK+WQzjavkrP/tQmVrgWFx7Yxt9Ma23lDgYyxiECXqeLF
+	 Yw5dGJck0GKIqYHHe9FEdNKgGirC2W2I59QDya68ScSzXuQzR2Z7DlN8cyM7N9QSqX
+	 1wILofxnW7b6NtFh8uaf9Aqc9XSZGQogMPFmH9SVOalygn5C7RsPvQitBr0f/Upt4H
+	 NJI3bEbN9+fyTjcu0LYhlc8IKb7X/cFEwheshtIBfcPYlpEyzpJp1xMsq2/VjNV2Dy
+	 gLblPLt4uJiWg==
+Message-ID: <sashiko-outbox-272893@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
+ iomap path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhang Yi" <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org
+Cc: linux-xfs@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -112,121 +61,86 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207141250.120253-3-diangangli@gmail.com>
-X-Spamd-Result: default: False [-9.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	SEM_URIBL(3.50)[bytedance.com:email];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:email,bytedance.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -9.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+Date: Wed, 16 Dec 2026 11:28:48 +0000
 
-On Mon 07-12-26 22:12:50, Diangang Li wrote:
-> From: Diangang Li <lidiangang@bytedance.com>
-> 
-> On nearly full ext4 filesystems, buffered writers can block for minutes
-> (300s to >3000s) in ext4_nonda_switch() while holding inode->i_rwsem,
-> which also blocks unlink() on the same file:
-> 
->   INFO: task Executor task l:4184830 blocked for more than 327 seconds.
->   Call Trace:
->    <TASK>
->    __schedule+0x9f9/0x10e0
->    schedule+0x51/0xd0
->    wb_wait_for_completion+0x52/0x80
->    __writeback_inodes_sb_nr+0xa1/0xc0
->    try_to_writeback_inodes_sb+0x4d/0x70
->    ext4_nonda_switch+0x7b/0x80 [ext4]
->    ext4_da_write_begin+0x6f/0x2f0 [ext4]
->    generic_perform_write+0xfe/0x1d0
->    ext4_buffered_write_iter+0x73/0xf0 [ext4]
->    ext4_file_write_iter+0x6e/0x6a0 [ext4]
->    new_sync_write+0x119/0x1a0
->    vfs_write+0x181/0x260
->    ksys_write+0x59/0xd0
->    </TASK>
-> 
->   INFO: task Thread-2:96674 blocked for more than 327 seconds.
->   Call Trace:
->    <TASK>
->    __schedule+0x9f9/0x10e0
->    schedule+0x51/0xd0
->    rwsem_down_write_slowpath+0x293/0x520
->    vfs_unlink+0x48/0x280
->    do_unlinkat+0x22e/0x2d0
->    __x64_sys_unlink+0x1f/0x30
->    </TASK>
-> 
-> Commit c8afb44682fc ("ext4: flush delalloc blocks when space is low")
-> originally added writeback_inodes_sb_if_idle() to kick async writeback
-> when free space got low.  Later commit 3c4d716538f3
-> ("writeback: queue work on stack in writeback_inodes_sb") and
-> commit 6e6938b6d313 ("writeback: introduce .tagged_writepages for the
-> WB_SYNC_NONE sync stage") made writeback_inodes_sb() wait synchronously
-> with tagged_writepages=1.
-> 
-> With tagged_writepages=1, writeback_sb_inodes() sets write_chunk to
-> LONG_MAX, so flushing a single large dirty file on a nearly full disk
-> can keep writepages() busy for minutes before waking waiters.  Since
-> commit 71d4f7d03214 ("ext4: remove metadata reservation checks") already
-> dropped per-extent metadata over-reservation, and ext4_nonda_switch()
-> still switches callers to non-delalloc mode below the watermark, there
-> is no need to wait synchronously here.
-> 
-> Switch ext4_nonda_switch() to wakeup_flusher_threads_bdi() so it only
-> kicks async writeback without blocking writers or taking s_umount.
-> 
-> Fixes: 3c4d716538f3 ("writeback: queue work on stack in writeback_inodes_sb")
-> Signed-off-by: Diangang Li <lidiangang@bytedance.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
+  corrupts freed blocks
+--
 
-Looks good. Feel free to add:
+commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
+Author: Zhang Yi <yi.zhang@huawei.com>
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+ext4: drop the punch hole writeback drain on the iomap path
 
-								Honza
+This commit removes the unconditional filemap_write_and_wait_range() call in
+ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
+and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
 
-> ---
->  fs/ext4/inode.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
 > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d3..76822cb159b9 100644
+> index 0a4793c7f71b9..24bffa6534995 100644
 > --- a/fs/ext4/inode.c
 > +++ b/fs/ext4/inode.c
-> @@ -3323,7 +3323,7 @@ int ext4_nonda_switch(struct super_block *sb)
->  	 * Start pushing delalloc when 1/2 of free blocks are dirty.
->  	 */
->  	if (dirty_clusters && (free_clusters < 2 * dirty_clusters))
-> -		try_to_writeback_inodes_sb(sb, WB_REASON_FS_FREE_SPACE);
-> +		wakeup_flusher_threads_bdi(sb->s_bdi, WB_REASON_FS_FREE_SPACE);
->  
->  	if (2 * free_clusters < 3 * dirty_clusters ||
->  	    free_clusters < (dirty_clusters + EXT4_FREECLUSTERS_WATERMARK)) {
-> -- 
-> 2.39.5
-> 
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offs=
+et, loff_t length)
+>  	ret =3D ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed=
+);
+>  	if (ret)
+>  		return ret;
+> -	/*
+> -	 * On the iomap path, partial invalidate of a folio without an ifs
+> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
+> -	 * removing extents so that any bio in flight on a partial folio
+> -	 * completes against blocks still owned by this inode.
+> -	 */
+> -	if (ext4_inode_buffered_iomap(inode) ||
+> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
+> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
+>  		ret =3D filemap_write_and_wait_range(inode->i_mapping, offset,
+>  						   end - 1);
+>  		if (ret)
+
+[Severity: Critical]
+Can dropping this writeback drain allow writeback to corrupt freed blocks
+when a partially punched large folio is writably mapped?
+
+When a dirty large folio has a dirty PTE on an unpunched subpage and a
+page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
+mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
+in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
+
+Because iomap_release_folio() returns false for dirty folios, folio_split()
+fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
+the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
+sets dirty bits across the entire folio and re-dirties the punched block:
+
+CPU0                                CPU1
+ext4_punch_hole()
+  truncate_inode_partial_folio()
+    iomap_invalidate_folio()
+      clear punched block dirty
+    folio_split_or_unmap()
+      folio_split() -> -EBUSY
+      try_to_unmap()
+        iomap_dirty_folio()
+          re-dirties entire folio
+  folio_unlock()
+                                    ext4_iomap_writepages()
+                                      ext4_map_blocks() -> extent valid
+                                      submit bio for punched block
+  down_write(&i_data_sem)
+  ext4_ext_remove_space()
+    frees physical block
+  [block reallocated]
+                                    [bio writes to reallocated block]
+                                      <-- silent data corruption
+
+Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
+it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
+i_data_sem and removes the extent.  If the freed block is reallocated before
+the bio completes, writeback silently overwrites another file or metadata.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216103911.3301=
+249-1-yi.zhang@huaweicloud.com?part=3D3
