@@ -1,67 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429637;
-	b=Lr1tBhW1hY8ktip8Ysxdrjb5zQHjluy1KhOpDIODS1TQbJDH4LBHgbs41XylzQpgoZwr
-	 Okv1YqgkecY+TRFxsoVRZ5CoQDcg0GaaczYxGZlWVOgsjgbva0sr6VWnc/QW8MdxWzQJw
-	 E+ViF0QUMDTtmpGVkdxNtbYPmKR4H9MXa72H0ZizKzUiK+MD6q1obyZonPjK7QQ3969zp
-	 uabmqL0/D7+rdIB7yE3pD7kjM5lsfnBL0sgrGTx1FOaXr2eMtPBEJrN4rdeALo06HKR8B
-	 6p7HSDiTs4c22xImCEgYX+146GXPRrsctAQsyeBzDlTuyiE3e6ydmCe3z3IUUVFChAg==
+	t=1797429638;
+	b=xHWpR8aQJU5wlWg29S3jHqCzC8KiIIBZHYI9vBMrdzPch+MPXyQQnakuC9HAkxYSsyBP
+	 9xiXSISp2irnrnVyOEjuRn8kbBAyg3KYcJ2L3ns8U0Fn+xzJIIE2sAOOmfBdgZz6WW5SY
+	 JjIaiCARHrlHy7xsyzOKWmhb0sDu4O9t+6K325X2iWwEr22Ps15mRJ4NpJujxtL2Ld6nu
+	 XBOSu7+KYYePy5CcgDlMV55oiHDSKCmoVvvsiGZTud5CZPP9KAvCzkzS5OxPXJLQJndOw
+	 m1h+JNn7/qYz216vcPdHUF+0fUR6ve9RcyqMKFUEAqpkVWI/ZBhYulfkdRtNcOOZ2UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429637;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429638;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
-	 X-Rspamd-Pre-Result:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:
-	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Level;
-	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
-	b=uo4K78TBmuS04t/HrHwKUYeDUMbvHQAPHb2QlJkMuQXiiEVM34/j5bYhZqK/cjGzLbV/
-	 CI+Po4BWst9uu76rAFAD3o4FlzeJQbvUpGFrYukBzYx50EUI6LlboXZ34McJ3u2FbT6k0
-	 cDqXqIua18WHiiAT4ht6nT2ofaDKyREp0RTUHCkH12KogCIx6frJZjJ0hieCNFIP8zS1T
-	 lgFbYV/qkFHt54lYP1b8bQ0nH2mG2qxfGi4loTR7Sczl5YT88tfujcQdSqHfyQt6iE72e
-	 MyI1KH53e1J6CsdVh7qSp6PIvrPG9AU/udak/EmYbI2uI61acmiRWx1bMW6YJmPZP9g==
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
+	b=LAEsdOp6jclji2jZVz8+i2nCDtqzEKiZvnp8xG/YsvMJLe+fdIdI/cjhkextJxH57neH
+	 hxCZF935dv3u1FCVwDEfoJmG6IudXcKbxT8C+yDcH1Km6N2hzc8Oz2tKDtytbWSzAbIgR
+	 KTl4HhG/821VLM88t5+G6rFPKbZwqhkFnPHfybadn9N+xi9vjr+NZWY5AGpAQnBooBuKR
+	 BAZ77PU1wsHOdzdDndvxBX+7+Jo0cTfgaQ18ux7pgE3/KxzhMn/j5LlH0d2dYEvW+38hs
+	 k1+nR047toKjI/3Bw3TkTdQMmisSpo7MtPcHLfn+c5dVyZFGfkAmsciykNWMXhuamIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD78606A33C;
-	Wed, 16 Dec 2026 14:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD78606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDB4606A33D
+	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 14:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDB4606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=wYHUnER8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aJjbBty2
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3FDAF21DB0;
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 8D98021EF4;
 	Wed, 16 Dec 2026 14:00:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797429635; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
+	b=wYHUnER8tXOHCdCK1L5165AlnmRSyXQeTXjw+mkIbjIbSCOqDS8UMpLAc2vWbd4RKpSs0V
+	zsmZldKWyCHp0mB/h194E7/a+phmpiecDAF8HWZH3ZUY0F0VI3At2zwueZ8uHNXCSeKyzF
+	8uatUhOc2xDPtFoxVbIyMLDVtWjTv0s=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797429635;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
+	b=aJjbBty2iERUSOBWDUzdsrZaBU7vulv+MI8QMK2FznFjjTMdtKe14VTo+T9yUsEjz4uO2f
+	bR4E9PEKV3wS+7CQ==
 Authentication-Results: smtp-out1.suse.de;
 	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797429635; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
+	b=wYHUnER8tXOHCdCK1L5165AlnmRSyXQeTXjw+mkIbjIbSCOqDS8UMpLAc2vWbd4RKpSs0V
+	zsmZldKWyCHp0mB/h194E7/a+phmpiecDAF8HWZH3ZUY0F0VI3At2zwueZ8uHNXCSeKyzF
+	8uatUhOc2xDPtFoxVbIyMLDVtWjTv0s=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797429635;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UCPdgOcgZLcEazbmuvSK/CuGUK2q+50TP2gFFry/NwM=;
+	b=aJjbBty2iERUSOBWDUzdsrZaBU7vulv+MI8QMK2FznFjjTMdtKe14VTo+T9yUsEjz4uO2f
+	bR4E9PEKV3wS+7CQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CE6AE13505;
-	Wed, 16 Dec 2026 14:00:34 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 00D4113512;
+	Wed, 16 Dec 2026 14:00:35 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Gx6YMYKZImt8CAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 14:00:34 +0000
+	id CMLMOoKZImuACAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 14:00:35 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 6B0CA13D97C; Wed, 16 Dec 2026 15:00:34 +0100 (CET)
+	id 769C613D980; Wed, 16 Dec 2026 15:00:34 +0100 (CET)
 From: Jan Kara <jack@suse.cz>
 To: Ted Tso <tytso@mit.edu>
 Cc: <linux-ext4@vger.kernel.org>,
 	Jyun-An Chen <jun930436@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/3] ext4: fix GETFSMAP skipping allocated blocks at end of block group
-Date: Wed, 16 Dec 2026 15:00:31 +0100
-Message-ID: <20261216140030.266691-4-jack@suse.cz>
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 3/3] ext4: stop walking the whole fsmap meta_list for every extent
+Date: Wed, 16 Dec 2026 15:00:33 +0100
+Message-ID: <20261216140030.266691-6-jack@suse.cz>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216135637.6455-1-jack@suse.cz>
 References: <20261216135637.6455-1-jack@suse.cz>
@@ -74,89 +117,115 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2415; i=jack@suse.cz; h=from:subject; bh=FLPFvbQJaOMZ66hYJKV+8Ggwu5rQVFt8x3ScEe4RUNI=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrIpl+hxZKb7czi7EcEcknZ+2Qztll9mRSomKSB o0LQ7jFRrKJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCayKZfgAKCRCcnaoHP2RA 2WkRCAC6MUUtHCkmVQcxupL3dVmikRvUPc2hQhkFSMDmIO5gGlUBHOPBme+wHMV9IOwP/D/hmvR D0A9yuXC7XansdRd3ppSCVia95igf8LSxrqeeEqgVD++zvYGNGIZOGZ0nhsJR3VRkAbQTFcOtSJ 1znxnmqiJtBHBNMTygkSqNO4SlAOfpfOxifdWCD6YRDcneOi3onmR44bhdbEJ1o+prsXZtUr+n/ eOrf2R72Znnx6Nly32MJh5yb/ma9YBBfMiF0aXyrON2ogp8XYFFBB57DW24RdA7DIYti1FBo03E H6SfOSW2ZszpmHFbd7YxlPzqUGuxy8fm1NO/RDdGoRHv1EE2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2801; i=jack@suse.cz; h=from:subject; bh=Skupg6aSeqNBUqehmk/gyrsjsnvDNkkFzLv21FWjhFw=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrIpmAB6Eat1TCBUPuIvnYoP8ojsmdx+TePENTY 7z8yQB1LbSJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCayKZgAAKCRCcnaoHP2RA 2Wt+CAC6u5cEIIDwYDOcjCnajsggwzqQ0HHefp28sC7j7qt8xr4mO+AtdPxVQ9a/J+t+16s2CBZ K17uMxVAO0zfGCa5f2/YdMwQfc979SRi7VUr8wsOrQL9qeWtWgJeKN9QcF1yQyKi0ckBWqnvihW QE7v4e188VeL1KnQCshhpVIBqKzIx4GSqlMbOz95uJO9q2EGsxdchABCT+Xsa+B8139ueLZRiHc lfCnxls+BETWgYQ1bgj8GA5/yhETyNgfMYHneZNbMMVFVNa3tqC7+fDA9E6zESuX9uLR4dz4tgf PxbM7I0Dtxd9o3Of0mzigAxmkgw/JjCkP6Ul3/No/ou4yal2
 X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
 X-Spam-Flag: NO
-X-Spam-Score: -4.00
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
-X-Rspamd-Queue-Id: 3FDAF21DB0
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
+X-Spam-Score: -15.80
+X-Spamd-Result: default: False [-15.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	REPLY(-4.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	URIBL_BLOCKED(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,gmail.com,suse.cz];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_THREE(0.00)[4];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
 X-Spam-Level: 
 
-ext4_getfsmap_meta_helper() gets called for the used blocks at the
-beginning of the queried part of a block group. When no fixed metadata
-extent overlaps them, fsb remains set to fs_start and the function
-advances gfi_next_fsblk to it. However the used blocks at the end of the
-previous group may not have been reported yet. These get reported only
-as a gap in front of the next record we emit so advancing gfi_next_fsblk
-makes GETFSMAP silently omit them from the output.
+From: Jyun-An Chen <jun930436@gmail.com>
 
-For example, on a 128 MB filesystem with 1k blocks and flex_bg where a
-60 MB file fills several block groups, we return (in units of blocks):
+ext4_getfsmap_datadev_helper() is called once per free extent and
+ext4_getfsmap_meta_helper() once per block group that starts with used
+blocks.  Both walk the entire remaining gfi_meta_list on every call,
+although the list is sorted by fmr_physical (list_sort() in
+ext4_getfsmap_find_fixed_metadata(), and entries are only ever removed
+afterwards).  A GETFSMAP query therefore costs
+O(free extents * fixed metadata extents).
 
-  [8451,8963)    inodes
-  [16385,24577)  unknown
+For example, a 4 TiB filesystem (default mkfs, flex_bg=16) has 6210
+merged fixed metadata extents; with 200k free-space fragments near the
+start of the device, a single GETFSMAP call returns 408k records.
+GETFSMAP needs no privileges.
 
-so blocks 8963-16384 are missing although they contain file data. In
-total 31224 out of 131072 blocks are not reported for this filesystem.
+Stop each walk at the first extent that starts beyond the current range
+(at or after fsb for the free-extent case, after fs_end for the metadata
+case).  Because the list is sorted, no later extent can be reported by
+this call.  Stale extents further in the list are freed by later calls
+or by the final cleanup, so the output is unchanged.
 
-ext4_getfsmap_helper() already advances gfi_next_fsblk past each record
-it processes so there's no need to update it in
-ext4_getfsmap_meta_helper() at all. Just remove the updates. The used
-blocks are then properly reported as a gap before the next record or at
-the end of the queried range.
+Time for one GETFSMAP call returning all records, measured in QEMU
+(TCG, arm64) with and without this patch:
 
-Fixes: 4a622e4d477b ("ext4: fix FS_IOC_GETFSMAP handling")
-Cc: stable@vger.kernel.org
+  image                                   before     after
+  4 TiB, 200k free fragments near start   92.7 s     3.6 s
+  1 TiB, 200k free fragments near start    3.6 s     0.94 s
+  4 TiB, mostly allocated (meta_helper)   17.2 s    13.0 s
+
+[JK: Simplified the logic]
+
+Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
 ---
- fs/ext4/fsmap.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ fs/ext4/fsmap.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/fs/ext4/fsmap.c b/fs/ext4/fsmap.c
-index f41c2298d196..40bdb7736ad5 100644
+index 749e8380e123..55b454a2d709 100644
 --- a/fs/ext4/fsmap.c
 +++ b/fs/ext4/fsmap.c
-@@ -196,11 +196,10 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
- 	struct ext4_fsmap *p;
- 	struct ext4_fsmap *tmp;
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
--	ext4_fsblk_t fsb, fs_start, fs_end;
-+	ext4_fsblk_t fs_start, fs_end;
- 	int error;
- 
--	fs_start = fsb = (EXT4_C2B(sbi, start) +
--			  ext4_group_first_block_no(sb, agno));
-+	fs_start = EXT4_C2B(sbi, start) + ext4_group_first_block_no(sb, agno);
- 	fs_end = fs_start + EXT4_C2B(sbi, len);
- 
- 	/*
-@@ -226,16 +225,11 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
- 			error = ext4_getfsmap_helper(sb, info, p);
- 			if (error)
- 				return error;
--			fsb = p->fmr_physical + p->fmr_length;
--			if (info->gfi_next_fsblk < fsb)
--				info->gfi_next_fsblk = fsb;
- 			list_del(&p->fmr_list);
+@@ -212,8 +212,9 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
  			kfree(p);
  			continue;
  		}
+-		if (p->fmr_physical <= fs_end &&
+-		    p->fmr_physical + p->fmr_length > fs_start) {
++		if (p->fmr_physical > fs_end)
++			break;
++		if (p->fmr_physical + p->fmr_length > fs_start) {
+ 			/* Emit the retained free extent record if present */
+ 			if (info->gfi_lastfree.fmr_owner) {
+ 				error = ext4_getfsmap_helper(sb, info,
+@@ -275,14 +276,17 @@ static int ext4_getfsmap_datadev_helper(struct super_block *sb,
+ 		if (p->fmr_physical + p->fmr_length <= info->gfi_next_fsblk) {
+ 			list_del(&p->fmr_list);
+ 			kfree(p);
+-		} else if (p->fmr_physical < fsb) {
+-			error = ext4_getfsmap_helper(sb, info, p);
+-			if (error)
+-				return error;
+-
+-			list_del(&p->fmr_list);
+-			kfree(p);
++			continue;
+ 		}
++		if (p->fmr_physical >= fsb)
++			break;
++
++		error = ext4_getfsmap_helper(sb, info, p);
++		if (error)
++			return error;
++
++		list_del(&p->fmr_list);
++		kfree(p);
  	}
--	if (info->gfi_next_fsblk < fsb)
--		info->gfi_next_fsblk = fsb;
  
- 	return 0;
- }
+ 	irec.fmr_device = 0;
 -- 
 2.53.0
 
