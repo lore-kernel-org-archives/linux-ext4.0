@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502414;
-	b=LVFbPU7ykO16TjzLe6J8/ctBiUdEWbSsLbsXkDrP657+/NCt7k7REFOmv77t1EJjloe+
-	 Htx4Wz7NSQ+fP4g/MC1HSVgpyAVd2fb5he/9BV1uiak3JiCGg9xJOtfTWbL27UPr/ajr4
-	 FPjAvyWPAfc2GuRxAHV929JT+fHtqB0+dI9wYE56kVnK1EdCmAh5xzs3G/doITQsUXkKu
-	 oP2Jhkcl2aCE6Rs4nZcHKV79bvX5/dPYpJtlceD7FmL5/vN8Judoh8w9q7yp3yPMfxKIZ
-	 EcYa/r6mBqEhsgOLJkij3QOPW+Y0VnU4GAt04hmJy8V/303QdzaySFCTe4Fxs3gfibw==
+	t=1797502417;
+	b=nfnzYTjF68/A7SqEtAoODYp8uqUERZV17ts9fAg7Ri8WmeH0YrW2CVEe3tVBZPYTNmP6
+	 tc41z2k/E4MOOIDM/tJo9id6T+H0HwGS78FJDbUZWpQz6ZWhGhO037gWqOR3mRPAB91P9
+	 hoqyAqiSATwUTMsR54Qp320ysl8lSrS4bbcuAVa5GRkwBFGLJHF0DgrKZd3c1eKowB3FI
+	 MIbMHk1nJsrD96zuDX7zBIGilv0cL/ENoX8k7pfAyeQQi/e2jGBrZmqNYm3JS/kDWgzxD
+	 W1CBXCwX7g1yE3Nx3SGaWOkCLRLE1ftqBMzClPh4GY62DWxyY4UnexKVL9p6VBMsnJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502417;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AhNzSDPRUE+9rcbafehdEv/cuHoeBk/b95oxJgUvez0=;
-	b=qavqmCodMvuXSYmjw0zO3A9OgHXJ8/w91a8hazCJvt83UBwNaOO4MUULZkW7rzf+OsCB
-	 K+f/gCHmqs8+mVI5Sm1ULvHc8BhbyiahVeFEBfud8G+mrh3vuu7ag945qfypssHgcZuGQ
-	 j8Sg98IeOFGHitZcJ/jH4PsiWVID15FfsX7Zryy/IvLSdyqglp29deubfBHWb/fJOcCIM
-	 Y+vjLnYLDTDi2K5yTnHE0PoCAKdEhZWWaiWB39PZcguhuPF9w3pUKITzGxmANlRCe/WZD
-	 lqielHG+Nw4/uBDo4Gc+cyKRVjqEK50EDyvkdqoz+U4+XJ3j/CCgn2QMlz7fztqH9Nw==
+	bh=6CMVM0Qqh3h3aw4mQ7QYIdsI9Ach8ju/4xDU7kv1RfA=;
+	b=D5TESnSiPkDSeZfOMnamvKEmqgiCFZ3VKNC/NkF+ea3yrP1+H8k0X0GRNJN/rTHX2HLp
+	 42kVTdjIh5U/rmH6YmKcuLqpJkiWMOABFVEttuTCiBqZO4f0clhodU7bD478o9q8PvzdB
+	 KB+B4FmlR9hJp9S8hKDMEKpKm81yfoCw7V8rODS7+5nwtsMp4Fbj7yfOXtDKiiXpkbm+h
+	 YA4XphupPkIdflaVA4DYJ4KKwArH7V9KpFsVRANb+WT30d5vRwQD1iBnHGBospNZz2wHV
+	 nU9nT+fiKethGoFJy0WgjOeozUqpJIcZlH8AAvX3S9RKk8VMLZ6pu7lxt6ap4egiiRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMV8wiNl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBOFxVq6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E894606A333;
-	Thu, 17 Dec 2026 10:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCBE606A32D;
+	Thu, 17 Dec 2026 10:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMV8wiNl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72C01F01565;
-	Thu, 17 Dec 2026 10:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBOFxVq6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9397F1F01564;
+	Thu, 17 Dec 2026 10:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502414;
-	bh=AhNzSDPRUE+9rcbafehdEv/cuHoeBk/b95oxJgUvez0=;
+	s=k20260515; t=1797502416;
+	bh=6CMVM0Qqh3h3aw4mQ7QYIdsI9Ach8ju/4xDU7kv1RfA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VMV8wiNlcElJC5DCLvmMSL85heUDEynGWhr2k4Zgrgrnt0tTr6ITZkd5qzXTmTSfV
-	 7U4iIqcep6Dh0BVgucQXW5KxMuk4aUXEOGEYrm0ZypaRjaLv+53OVrMT2hv8h5nlox
-	 ptcwZBzDifG9tCU5jilIsMQj0Ks7AyN6YZQJabnqwS5j/mTmzcqnjMo5GSLTNra8KX
-	 jjA1hBwIH07YwJHUhU9qBLzGPkuOrdBAoXcmDzCSXHr+J0cZHWZKYS5Nb0PPQcrcJZ
-	 uHU8bXUvaldNIDiWi6BwdkRSxcKR3RiYvLdbBpS1OBJTVv76VeE/1WuUaUqmB80Mia
-	 H7F2PK9JN8mUw==
+	b=nBOFxVq6qI+af8TK/zWz8jwhXmIeg44pzwRsKtPqdP225WCYFMv6lMwLF2caR4ZLJ
+	 P0UzNxHepM+pS3rJDm/vlbIz3T5cSQIzSloQniQayYRTWR9Gm1ly6RX/rBgOJqr4uj
+	 XItd4208vtuJH2KMIkT4L4QidbgMxQvZZ4zu/8HmD+Kc/OEH6YQkYJZ9nJWSdiYStc
+	 wodeX/got829A/UT9xlTF8X3B/O9Oybp3ZsiOIG2m4mSFz/sdoE+HJZai9UaU9Zajv
+	 vIBJEfANDcFRZ6eAH/Vqy50qMdUsPWlClxUDKdTe5PZqmCDweEDZRm/nteuCDCITsI
+	 UYnnUTxTnlsVg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:39 +0100
-Subject: [PATCH v2 05/12] hpfs: stop fiemap at a hole past EOF
+Date: Thu, 17 Dec 2026 11:12:40 +0100
+Subject: [PATCH v2 06/12] fs: add fiemap_ioctl()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-5-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -65,62 +65,114 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  ocfs2-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1434; i=brauner@kernel.org;
- h=from:subject:message-id; bh=cfpxg9Y69D8YKLrmq8zCygbfu8d4YgG4j0YaYtyIiHk=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WuDJe6Ni1Ngc/GvYIESxMnFYVufoLwMwn6o
- qYP4s2cwh2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1rgAKCRCOsFbVPuyx
- LYrRD/9W9qQJgocpmYXlpNXRFYCyO2q/X9+28XLomr5EvMyRLygGbXlQphKOonxhyXc5KGbGZUA
- mla195d6htI4uaAPmaoGnYbuAuoV39oFxyknqiQeZgpuAJwEkGzaQS2l9FjWHe6OsKdqPcOpj9i
- jGZtf0ZC3PTX/2zOJ+h/q0/Eqbn+pbmen9Nn6x7YHhaLuOp/QcoH7yMVf0mlHcFN+qOyoRXoIT1
- 6bxL0yeos1WWV3ryM+qpJSCxF0FmLP0o7XqBGIiwT6SM06uRIhqTC0xB1CspbXGUrUEbcKy6swx
- SIfoymNaNuTFoE13c2UEKRpXWc3qQQIM6RGF6qeDwC3kgmvnAUMQZKUMG+9yvU/OERBdB/hXGC/
- U9gd6s5U22JDoJfuNCz55jj4xnOOtye+OY/zk4J8H3QaDnbpf0SynmA/TwwD3vSR4szXT5KvSd1
- wZ3PQkt9QD1IdKX1foevuIrHYqoXD7zlqOpUdieAQZcYVsR1wP/6XzSeHpiyVmgl+3IiKYIVi9z
- S2Az8Q2zoWaC+u/93E5rVOnWui7BTHbmhdyhGEK7ESxD2gLaHH68QDoi4gWa6dMbCUE4t3tA8QH
- aV6IF3456SZIZmajzjS5O/CitXWYv5Eetqb1B9K1Ld1m5Druhr1GHDQyUN6aZOJ88zuaklImcVi
- pIa9zVKjHjzKuQA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3348; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=4dukQJaMjDsoE4yANZGx0I7dBu05vDzBOAbb7F3blqc=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WwEUAlWGNjuGyYheZ/n1bWEUo2Gwgm13goF
+ zQIKWclc7KJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1sAAKCRCOsFbVPuyx
+ LejzEADb9/E3P/Van3sce68Kux+jeCo8pBIm6Pin3OqKjc3/Zg/5J+BtARZYEufijv8OoJ8Nzxu
+ xwU3rXXus7SwzNrmvGJVsqnkW/evKDNPyeqQ5vju1PiTaWuIikelOpRtJl7ByefyBtip7v81jQK
+ q3fwDeYz1W9xpQvhn3KsaSnMXdSNrS5gtUQmmYYyzFDZusUSc/TlYNzTSFmfcCx5FoVZ8iPA6gg
+ xGYVQ9kXvwEoSHpinhEe5K8Of+LBPuOKhR7ewk9EK3gRqSCojAWV0pLXZvYpnPa/S/hFu2Ti6v1
+ JTnaEHLq7nni06XrxvrbYhMnv3tWkz+0J3rCL68+LmJcxC0MajWSA58UjDnNEzZwh7tZZ7Rb9BA
+ wqq7JGN/RXiBcgjWgAc5mYzfjWV70Pj6I9Z83WPlyoohZBem0yMcKxNHy7vrUyiokaTvNq0NTI5
+ YlxPq6ItZbPxMhXJ0grYu/EdJrUnwf3UZfdokfyKS6YXoHtnd6ZF35TKZi45txQCK+CpeD+qjZ2
+ qayg2fKVq0+CYgn/I2+lgDQP6xAp0eSLUrCmO5SObjLhtVOC/c2FzLTcR1jGCHNh+Eh7y3NpVUV
+ g1+Pxs31nhJJdNBXmP6puI5zjdOLeSiu3n4GyzBX/veq6lIW9dEpANY7iBAsW+GNyHYcW3T5PSM
+ 271mds7aYA20Q5Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-hpfs_fiemap() limits the length of the range to i_size but doesn't take
-the start of the range into account. So a request that starts at offset
-N maps up to N bytes past EOF and takes hpfs_lock() for each sector in
-there with the inode lock held. Every caller that continues after the
-last extent it got runs into this. And fiemap on an empty file fails
-with EINVAL because the length becomes 0.
+Split fiemap_ioctl() out of ioctl_fiemap() and let the caller pass the
+function that maps the extents. ext4 has a copy of ioctl_fiemap() for
+EXT4_IOC_GET_ES_CACHE and can use the helper instead. We only export it
+for ext4.
 
-Similar to gfs2 let's stop at a hole at or past EOF in
-hpfs_iomap_begin() and drop the limit.
+No functional changes.
 
-Fixes: e0cba89d22b7 ("hpfs: use iomap_fiemap to implement ->fiemap")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/hpfs/file.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/ioctl.c             | 34 +++++++++++++++++++++++++++-------
+ include/linux/fiemap.h |  4 ++++
+ 2 files changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/fs/hpfs/file.c b/fs/hpfs/file.c
-index ef7eb601be09..3f709e0bbd6f 100644
---- a/fs/hpfs/file.c
-+++ b/fs/hpfs/file.c
-@@ -153,6 +153,10 @@ static int hpfs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 	}
- 
- 	hpfs_unlock(sb);
-+
-+	/* Stop at a hole past EOF instead of walking it sector by sector. */
-+	if (!s && offset >= i_size_read(inode))
-+		return -ENOENT;
- 	return 0;
+diff --git a/fs/ioctl.c b/fs/ioctl.c
+index ecc2a4cfe610..036801b57e49 100644
+--- a/fs/ioctl.c
++++ b/fs/ioctl.c
+@@ -197,16 +197,26 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
  }
+ EXPORT_SYMBOL(fiemap_prep);
  
-@@ -233,7 +237,6 @@ static int hpfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
- 	int ret;
+-static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
++/**
++ * fiemap_ioctl - handle a fiemap request from userspace
++ * @inode:	Inode to operate on
++ * @ufiemap:	Fiemap request of the caller
++ * @fiemap_fn:	Function that maps the extents of @inode
++ *
++ * Read the request from @ufiemap, have @fiemap_fn map the extents and
++ * write the result back to @ufiemap. @fiemap_fn is called like ->fiemap().
++ *
++ * Return: 0 on success, or a negative error on failure.
++ */
++int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
++		 int (*fiemap_fn)(struct inode *inode,
++				  struct fiemap_extent_info *fieinfo,
++				  u64 start, u64 len))
+ {
+ 	struct fiemap fiemap;
+ 	struct fiemap_extent_info fieinfo = { 0, };
+-	struct inode *inode = file_inode(filp);
+ 	int error;
  
- 	inode_lock(inode);
--	len = min_t(u64, len, i_size_read(inode));
- 	ret = iomap_fiemap(inode, fieinfo, start, len, hpfs_iomap_next);
- 	inode_unlock(inode);
+-	if (!inode->i_op->fiemap)
+-		return -EOPNOTSUPP;
+-
+ 	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
+ 		return -EFAULT;
  
+@@ -217,8 +227,7 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+ 	fieinfo.fi_extents_max = fiemap.fm_extent_count;
+ 	fieinfo.fi_extents_start = ufiemap->fm_extents;
+ 
+-	error = inode->i_op->fiemap(inode, &fieinfo, fiemap.fm_start,
+-			fiemap.fm_length);
++	error = fiemap_fn(inode, &fieinfo, fiemap.fm_start, fiemap.fm_length);
+ 
+ 	fiemap.fm_flags = fieinfo.fi_flags;
+ 	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
+@@ -227,6 +236,17 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+ 
+ 	return error;
+ }
++EXPORT_SYMBOL_FOR_MODULES(fiemap_ioctl, "ext4");
++
++static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
++{
++	struct inode *inode = file_inode(filp);
++
++	if (!inode->i_op->fiemap)
++		return -EOPNOTSUPP;
++
++	return fiemap_ioctl(inode, ufiemap, inode->i_op->fiemap);
++}
+ 
+ static int ioctl_file_clone(struct file *dst_file, unsigned long srcfd,
+ 			    u64 off, u64 olen, u64 destoff)
+diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
+index 966092ffa89a..7c19d09e953b 100644
+--- a/include/linux/fiemap.h
++++ b/include/linux/fiemap.h
+@@ -23,5 +23,9 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 		u64 start, u64 *len, u32 supported_flags);
+ int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
+ 			    u64 phys, u64 len, u32 flags);
++int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
++		 int (*fiemap_fn)(struct inode *inode,
++				  struct fiemap_extent_info *fieinfo,
++				  u64 start, u64 len));
+ 
+ #endif /* _LINUX_FIEMAP_H 1 */
 
 -- 
 2.53.0
