@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514507;
-	b=JV6X+eMSkf029nGgilzUxRzXKe8MucPHUKufaWYXxUy73CMTjczrmvPjcqiunhzmlzRe
-	 /CY5in5XKlXrBN8qbj62utLjmeHsnyaCvDzVWiHNtgP52dC8wxE74GF353BlNROFU6ifE
-	 /gmXp+aGoagkDrYpWPQgnrjtswdGUfj+Iz8et0ZtIsiC0arKo8jQUDK2IhMp0crIJnnaC
-	 SFWKJkYPetxRWI0bFnfoGTxas+4nOXOoHel2BZaW8pcUgpN/RA6W8gbKQ6rUf4hsD3p1+
-	 FmynjjiCpzJP8SkrEEcuwzcQoETN3OH7Lw2DdpRI4qT9F7HtyaONzAGvPRCOvxLQ3zQ==
+	t=1797515009;
+	b=DmdQgCjDLO9M//CLEo0RUvRXb3PoUGO8JhNCtgHlsipDBNP7LBEIxB5LoeeNO6jSq3gv
+	 qxo2iqr+iyY6Dta8079v0QCVw3xQaC4OTY6L8V80p83YOTKEloNns3sNiezXKcjIHRN0g
+	 i2wyro/EE+9YLOAVyXQezU4QVOM9e71gttZVmL53HagNZ0rwnBqtJyox3of/4RmpOSALc
+	 mvsP2YWdDUiXHEts2K3694gDSVRUntavxmn36CCdO9maFS+wcLjl9ZVg8UW3cy1foWiXi
+	 P153bmxI6uaDUqGvy66v1hkxsGvFt4+U/pD+3Cb7cH7ax8TmuSdQnTyfhxxgDr4FkPw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515009;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	b=DJ2cw82soLsV4wWvODTgWRdYkVxjJZW8gr8NUWaImZ91Q2mr++BmcV2mog0plWexwfC2
-	 QsePIprHb7foHK3ueVzwPedvqCH9oprVrDKxq+JRlBT8XdlG0zlwHGguVQ/g/QoUUQZgV
-	 B3tSQX6eX9WYszyZ3RBO+IEocUXxHcYOGSo5ywvTTr/Hnhgq4KrwbICavrpzoMd/LTrUm
-	 Mr7Jj4ngpEx/yOGFdg2I0leFua0fDhl96YKf6A3V09XSBA5CU+Afj4WH6YOm8LKZ15UbW
-	 fG7oJxcnGrwjAnZrFueO9EUf1vyTorHeNxUVcWKmylFyIDbtzZriD+P+ozK51+q2TiQ==
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	b=ZNB3c4pkokD+BLzMsQNXAo4+BNJxcNe+iUgIj6+jpZlxsr8wN3IWt2v/T9UiVj+pfS1Q
+	 YH4Y1znFbCd2qMGI+h2OL6I+pCidPrwNml7nT0IbL+fzXVfxLEOmWPlj6hVN0dEH/YhxZ
+	 5UWb/J4FSVg+g8uMBsdk+eBgiAx02Q42wIXAFGIvjd+FEGn5OTZhSEbWwseHNH4MCSSzi
+	 8rgh0Qg9KtJfYY+AdLQvNgE6b50NT/alFdUJQHGcaxcit9xuDFEKlqrep6aFuPbdrf0+a
+	 qRisa9mtvqCxhQPJkJZ58yfkc3tzS/UR3hS56uyAee5I18Zlf4OkkGtiQjs4OfaAw8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSVhmRI+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVJ7uyFv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C83606A688;
-	Thu, 17 Dec 2026 13:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6E8606A68B;
+	Thu, 17 Dec 2026 13:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSVhmRI+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVJ7uyFv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514506;
-	b=zEKZoMCUVzj8dDTrqKdFJGy9jkHRXxSkJls/XXLeIE7dwsXwkvoUIPYXhBt7CYRHXFWk
-	 qbICT4vjw4/keZyck5P4wFLGMVx/VaNviWf3TdqXR80bckxvakjRmrRNv+gyCZdK6xQaJ
-	 V1zJYjNV3vzp+jtTIRD4a2F0s4V5+tyUNHq8vMDXxFYtJDPDC8q/Ybgw5H8q/EiDKKXKB
-	 6n6Gdlp42GdrF7xJRqB2cMohLUb0tBEmdrXvIQj+M5TNNgObzyggjgN1YjMNS74oDobuU
-	 JYe1/ZqmuerfK9GXLUG4fXaFB7VtTnL3FfJGx8XaSarN29Kdwev6W7Tf4mtUZnaFaFQ==
+	t=1797515009;
+	b=LIAeAtEfNydCOkwtUpPnzbKeCqgP7yYUCnBqJEjfbDepTa/bU3G012k08Iasbj8Vm/Om
+	 NbgWVlsBDm9rkWFHCnyPy7oNO4peON3sY7iwFnpUejIvr/U/PnKlsXGb3b3LLqTrwIJEZ
+	 brmPOfeuHrvGrvW+c2gX874G/nSbgJdl/s+TracczhCDQDia3lq8TBqHO/couD1cH5mj2
+	 9mIR/C94N5Pds5OkbwkUxQIo2g8CS71ZPobW8gAJL3Bb2eYS3QXd3qm18dCYq+Om15uNF
+	 ZPIyUt3auV4uIZ7FnJOG10IZCmbbEhIzFy11/eYy/0G5g0zfNapJ0QzkQkOrAB0IEGQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514506;
+	c=relaxed/relaxed; t=1797515009;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	b=eWR+8WMRYY72arnR6F0WqGdKCQQZZWv4AyPR6xTscMhRV3JL4WTOZoiVsmW2OhdehEU1
-	 Jt/SFeMMXH0y+AeMcfJQqJUJZHV0SmSEb3cEpIgJaW2KphMqeszMhxRAWRapENkbB1H8s
-	 gJ9V+QoKEL13xzo6urR3QYBcVVmihTaCC1MvJYuucmTBasdI2vQWtBdQHkDD1+OF5MTMZ
-	 g8Yto0sw6gABlReXTin1OVco2xIhW1Z6Jt+0pzdnnnyvGbcqazrGC2D/91KeAT/xeEE0y
-	 tDq0inTWPJDdZAVpELp096aoPlXjs5Rs1Re+XvOo17j/4ND2ada3XgKI0ANLKOpyY/A==
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	b=kHar6XzTkGEdGXV9lqFGxrw1jiBzXfi4nVfHvy2Tv1VPGvMeKnAOOTA0VmzA4LREXg65
+	 ph72nFjp1qYATKrmYBP2ZbesPrCXfrb1tBTrXdfU5a4//qLLlzlvsdaxDCnRgI7rGGDkW
+	 lBu3F/vDx8uNVbZpIQAu6Ful1/wev07VzMWsidFYK/UEh4XWI9L0oz89LzkRkCKTEegsR
+	 ZCpUV5CmnMXMSeInl5YvAS2rB9aZtF+kAq0DCzHeivYnmTbr/DvKAFKHo18idkQGmN8q9
+	 ybi7oDzutfUn9zE6EBqf3JoCth6eja0hST1w814x+y0C4jAqVvRI+IaslwyFq3Jjr0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5D5FC1F01565;
-	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2F4A1F00936;
+	Thu, 17 Dec 2026 13:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514506;
-	bh=4PUvMGglw77E8a/QZfvtxdWxlaCy/KEyh1GJ4965Ib8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iSVhmRI+ii3q0z6hIGib1hU0DF6hwpz2k+LqkqoUsVGLvSw4gO41BmQ6b7kZeKLlk
-	 a5Ce0425cyAKeeTfOsL98VdLmFr9buveTOfnoh5SAzMk0+gPYoXi37KV2G9ZxPKW5d
-	 j7O3IF5TxZt8vSeMjxLl/5isWJqtbWpG1bXu/M597F6GFBX947qYv72v0i4xDqWC6y
-	 CfIq9fuKExDc32VHZUJCllXu+5UEMZ5IkQ7E3wgcghj8GKE3sLtsCG/sbpRo7RCt0A
-	 FOkhZ6NobsFLWgY/QKiWPU6bW1lIglTQugSDkSN5hJYKhkgLiyRoHMUVYVetCOZyzn
-	 eLsHDAjoB+Ukw==
+	s=k20260515; t=1797515009;
+	bh=czpCV0bFFqEvIeVNNMfoQtYdejYbh5WKYjWiWcYs6S4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gVJ7uyFvT94O9giFdFZjHJgRAetu6NPXHn4JjtOMuCpL99FcJ/EtOSSJgXJP5NVV7
+	 Glj8AHAgTVNtY020pGNQtDYRkCY4UYWnRqsIH4CBrukKOKcV435jkaReAvLjjXwjct
+	 o0Ee2WrsBliXIxlyGHs4tCo4xVSfoGWpfCuftQLEx3JuWwL3rE4IPqhOMlZcsDsZaJ
+	 SFdUtHV/tIjiAYEb647fYUOMioQ/fQGH8Ia9SvH1ow2uk+9kbP+T1dzEaD5lSmtl9/
+	 P8fxREyvVzGBpfYHOSXtsiazw5Z+5CJfjSw0VFR3HUB/yXLUuaoYM+0pOcTRoV+MVn
+	 oubSppOVHh8Jg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA35D54CC2;
-	Thu, 17 Dec 2026 13:35:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6494954CB3;
+	Thu, 17 Dec 2026 13:43:28 +0000 (UTC)
 From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Thu, 17 Dec 2026 08:34:55 -0500
-Subject: [PATCH v6 1/4] iomap: add a flags argument to iomap_zero_range()
+Date: Thu, 17 Dec 2026 08:43:27 -0500
+Subject: [PATCH v2] generic: kill a truncate just before it zeroes the EOF
+ block
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -83,32 +84,22 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-ext4-eintr-v6-1-f54730d2cbb5@northecho.dev>
-References: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-In-Reply-To: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
+Message-Id: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NQQ7CIBBA0auQWRcDxCDtynuYLhDGMrEBMzREb
+ Xp3Y+PS7V+8v0JFJqwwiBUYG1UqGQZhOgEh+TyhpAiDAKOM1Ub1csKMTEHeaZ7lG7lQnqR1zvX
+ H/oTaWegEPBhv9NzZy9gJSFSXwq/90vS3/kBt/oNNSy1dVF6ZaKy/+nMuvCQMqRwiNhi3bfsAg
+ fXedLwAAAA=
+X-Change-ID: 20261209-generic-kill-zeroing-68889497e186
+To: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ Christoph Hellwig <hch@infradead.org>, Zhang Yi <yi.zhang@huawei.com>, 
+ Christopher Lusk <clusk@northecho.dev>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=6900;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797515008; l=6005;
  i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=gqhbR80Cgw2PeioFAyO5yzHzyskPUAlhzkSqksfhxJ4=;
- b=Pry4eFu/0vwA5vHVHujvR8w122Zj81+9B9IW9X9Fgw8JLAUQ3wKz1rRETsscIN97oKDlJRUH2
- bKoMmhylsYCA1rQHe4fLdTj5Hps9Rqnff+j2lWqC2SEQJvFnmeptnhU
+ bh=tH4GwzvM1LVzooVTuqMvs/s2fEZA07HmL659ym29GRM=;
+ b=O4j5aRVVtLx+s4Hsk9hTyWaOV97XHGMbPrm7Nc0uJyCqCRmvNlEH2C9L33IKcG1GsHC8JBE48
+ 7XO9pSWZB2BDvRYbvpwLPqtoKbJVqdWLyOgTZjpW+rXOmNY1t75SIST
 X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
  pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
 X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
@@ -119,202 +110,181 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Lusk <clusk@northecho.dev>
 
-Add a flags argument that is ORed into the iter flags. All callers pass
-0, and any other value is rejected for now.
+With -o buffered_iomap, ext4 zeroes the tail of the EOF block through
+iomap_zero_range(), which fails with -EINTR when a fatal signal is
+pending, and ext4_setattr() reports that as a filesystem error.
 
-No functional change.
+Suspend the dm-delay device so the EOF block's writeback stays in
+flight, start a truncate into that block, and SIGKILL it while ext4
+waits for the writeback in truncate_pagecache(), just before it zeroes.
+The filesystem must stay writable, the data below the new size must be
+intact, and fsck must pass.
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
+Without the fix, ext4 with buffered_iomap fails every run ("EXT4-fs
+error ... in ext4_setattr: error 4"); with it, it passes. ext4 without
+buffered_iomap and xfs pass either way.
+
 Signed-off-by: Christopher Lusk <clusk@northecho.dev>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 ---
- fs/ext4/inode.c        |  2 +-
- fs/gfs2/bmap.c         |  2 +-
- fs/iomap/buffered-io.c | 10 +++++++---
- fs/ntfs/file.c         |  4 ++--
- fs/ntfs/inode.c        |  2 +-
- fs/ntfs/iomap.c        |  2 +-
- fs/ntfs3/file.c        |  7 ++++---
- fs/xfs/xfs_iomap.c     |  2 +-
- include/linux/iomap.h  |  3 ++-
- 9 files changed, 20 insertions(+), 14 deletions(-)
+Reproducer for "iomap: don't stop zeroing for a fatal signal unless
+requested" (v6):
+https://lore.kernel.org/r/20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..109eebfe87d3 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4906,7 +4906,7 @@ static int ext4_block_iomap_zero_range(struct inode *inode, loff_t from,
- 
- 	ret = iomap_zero_range(inode, from, length, did_zero,
- 			       ext4_iomap_zero_next, &ext4_iomap_write_ops,
--			       NULL);
-+			       NULL, 0);
- 	if (ret)
- 		return ret;
- 
-diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-index 09884f698d91..b233e6eb3745 100644
---- a/fs/gfs2/bmap.c
-+++ b/fs/gfs2/bmap.c
-@@ -1321,7 +1321,7 @@ static int gfs2_block_zero_range(struct inode *inode, loff_t from, loff_t length
- 		return 0;
- 	length = min(length, inode->i_size - from);
- 	return iomap_zero_range(inode, from, length, NULL, gfs2_iomap_next,
--			&gfs2_iomap_write_ops, NULL);
-+			&gfs2_iomap_write_ops, NULL, 0);
- }
- 
- int gfs2_clear_beyond_eof(struct inode *inode, loff_t end)
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 25915c0f5e1c..06d64417b18c 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1770,14 +1770,15 @@ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
- int
- iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 		iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private)
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags)
- {
- 	struct folio_batch fbatch;
- 	struct iomap_iter iter = {
- 		.inode		= inode,
- 		.pos		= pos,
- 		.len		= len,
--		.flags		= IOMAP_ZERO,
-+		.flags		= IOMAP_ZERO | flags,
- 		.private	= private,
- 		.fbatch		= &fbatch,
- 	};
-@@ -1785,6 +1786,9 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
- 	int ret;
- 	bool range_dirty;
- 
-+	if (WARN_ON_ONCE(flags))
-+		return -EINVAL;
+The test and this message were drafted with LLM assistance; I reviewed,
+tested and edited them.
+---
+Changes in v2:
+- Exclude data=journal, where sync_range starts no writeback (Sashiko).
+- Size the file at two blocks or two pages, so it isn't stored inline
+  (Sashiko).
+- Check the length as well as the contents after the remount (Sashiko).
+- Stop polling when the truncate exits, and reap it before failing
+  (Sashiko).
+- _fixed_by_kernel_commit: the fix's subject gains "unless requested".
+- Link to v1: https://lore.kernel.org/r/20261212-generic-kill-zeroing-v1-1-8d0a02d26aba@northecho.dev
+---
+ tests/generic/816     | 117 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/generic/816.out |   2 +
+ 2 files changed, 119 insertions(+)
+
+diff --git a/tests/generic/816 b/tests/generic/816
+new file mode 100755
+index 0000000..b26e2b0
+--- /dev/null
++++ b/tests/generic/816
+@@ -0,0 +1,117 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (c) 2026 Christopher Lusk.  All Rights Reserved.
++#
++# FS QA Test 816
++#
++# Kill a shrinking truncate while it waits for the writeback of the EOF
++# block. ext4 waits there (in truncate_pagecache()) before it zeroes the
++# tail of that block, so the fatal signal is pending when it zeroes. The
++# truncate may fail or complete, but the filesystem must stay writable, the
++# data below the new size must be intact, and fsck must pass.
++#
++# ext4 mounted with -o buffered_iomap reported the -EINTR that
++# iomap_zero_range() returned for a pending fatal signal as a filesystem
++# error; other configurations are controls.
++#
++. ./common/preamble
++_begin_fstest auto quick rw
 +
- 	folio_batch_init(&fbatch);
- 
- 	/*
-@@ -1830,7 +1834,7 @@ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 	if (!off)
- 		return 0;
- 	return iomap_zero_range(inode, pos, blocksize - off, did_zero, next,
--			write_ops, private);
-+			write_ops, private, 0);
- }
- EXPORT_SYMBOL_GPL(iomap_truncate_page);
- 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 1861d0f07fef..7f7f4ca8ac52 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1323,7 +1323,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 				   end_offset);
- 			err = iomap_zero_range(vi, offset, to - offset,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-@@ -1339,7 +1339,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
- 		if (from < ni->initialized_size) {
- 			err = iomap_zero_range(vi, from, end_offset - from,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err < 0)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index b799e6668a69..6a12ea170280 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2597,7 +2597,7 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
- 					       NULL, ntfs_seek_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index b459d3e6e5fa..8b4941c10339 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -368,7 +368,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
- 				NULL,
- 				ntfs_zero_read_iomap_next,
- 				&ntfs_zero_iomap_folio_ops,
--				NULL);
-+				NULL, 0);
- }
- 
- static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6c84a3e1c7fe..91c7ebd40378 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -319,7 +319,8 @@ static int ntfs_extend_initialized_size(struct file *file,
- 	}
- 
- 	err = iomap_zero_range(inode, valid, new_valid - valid, NULL,
--			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
-+			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL,
-+			       0);
- 	if (err) {
- 		ni->i_valid = valid;
- 		ntfs_inode_warn(inode,
-@@ -559,7 +560,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (tmp > from) {
- 			err = iomap_zero_range(inode, from, tmp - from, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-@@ -577,7 +578,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 		if (vbo < end_a && end_a < end) {
- 			err = iomap_zero_range(inode, end_a, end - end_a, NULL,
- 					       ntfs_iomap_next,
--					       &ntfs_iomap_folio_ops, NULL);
-+					       &ntfs_iomap_folio_ops, NULL, 0);
- 			if (err)
- 				goto out;
- 		}
-diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
-index 50eae7ff6145..5e334cb6df18 100644
---- a/fs/xfs/xfs_iomap.c
-+++ b/fs/xfs/xfs_iomap.c
-@@ -2392,7 +2392,7 @@ xfs_zero_range(
- 				      xfs_dax_write_iomap_next);
- 	return iomap_zero_range(inode, pos, len, did_zero,
- 			xfs_buffered_write_iomap_next, &xfs_iomap_write_ops,
--			ac);
-+			ac, 0);
- }
- 
- int
-diff --git a/include/linux/iomap.h b/include/linux/iomap.h
-index 78a1b7603a4f..6d1146890911 100644
---- a/include/linux/iomap.h
-+++ b/include/linux/iomap.h
-@@ -453,7 +453,8 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
- 		loff_t end, unsigned int *iomap_flags);
- int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
- 		bool *did_zero, iomap_iter_next_fn next,
--		const struct iomap_write_ops *write_ops, void *private);
-+		const struct iomap_write_ops *write_ops, void *private,
-+		unsigned int flags);
- int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
- 		iomap_iter_next_fn next,
- 		const struct iomap_write_ops *write_ops, void *private);
++_fixed_by_kernel_commit xxxxxxxxxxxx \
++	"iomap: don't stop zeroing for a fatal signal unless requested"
++
++_cleanup()
++{
++	# Only wait for the truncate if its writeback can complete.
++	if $DMSETUP_PROG resume $DELAY_NAME > /dev/null 2>&1 &&
++	   [ -n "$pid" ]; then
++		kill -KILL $pid > /dev/null 2>&1
++		wait > /dev/null 2>&1
++	fi
++	cd /
++	rm -f $tmp.*
++	_cleanup_delay > /dev/null 2>&1
++}
++
++. ./common/dmdelay
++
++_require_scratch
++_require_dm_target delay
++_require_xfs_io_command "sync_range"
++# With data=journal, sync_range starts no writeback for journalled data.
++_exclude_scratch_mount_option "data=journal"
++
++echo "Silence is golden"
++
++_scratch_mkfs >> $seqres.full 2>&1
++_init_delay
++_mount_delay
++
++# Two blocks or two pages, whichever is larger, so that the file isn't
++# stored inline and its writeback goes to the device.
++len=$(_get_file_block_size $SCRATCH_MNT)
++[ $len -lt $(_get_page_size) ] && len=$(_get_page_size)
++len=$((2 * len))
++
++file=$SCRATCH_MNT/file
++$XFS_IO_PROG -f -c "pwrite -S 0x58 0 $len" -c fsync $file >> $seqres.full
++
++# Dirty the file again and start its writeback with the device suspended, so
++# that the writeback stays in flight until the device is resumed.
++$XFS_IO_PROG -c "pwrite -S 0x59 0 $len" $file >> $seqres.full
++$DMSETUP_PROG suspend --nolockfs $DELAY_NAME || _fail "suspend failed"
++$XFS_IO_PROG -c "sync_range -w 0 $len" $file || _fail "sync_range failed"
++
++# Shrink the file to a size inside the first block. The truncate waits for
++# that block's writeback; kill it while it waits.
++$XFS_IO_PROG -c "truncate 100" $file &
++pid=$!
++for ((i = 0; i < 100; i++)); do
++	state=$($AWK_PROG '{ print $3 }' /proc/$pid/stat 2> /dev/null)
++	case "$state" in
++	D|Z|"") break ;;
++	esac
++	sleep 0.1
++done
++echo "truncate state after $i polls: $state" >> $seqres.full
++if [ "$state" != D ]; then
++	# If the truncate has exited, reap it so _cleanup() doesn't kill its pid.
++	case "$state" in
++	Z|"") wait $pid; pid= ;;
++	esac
++	_fail "the truncate did not block on the writeback"
++fi
++# bash reports the killed job when it reaps it, so keep that in $seqres.full.
++{
++	kill -KILL $pid
++	killed=$?
++	$DMSETUP_PROG resume $DELAY_NAME
++	resumed=$?
++	[ $resumed = 0 ] && wait $pid
++} >> $seqres.full 2>&1
++[ $resumed = 0 ] || _fail "resume failed"
++pid=
++[ $killed = 0 ] || _fail "kill failed"
++
++size=$(stat -c %s $file)
++echo "size after the killed truncate: $size" >> $seqres.full
++case $size in
++100|$len) ;;
++*) echo "unexpected size $size" ;;
++esac
++
++# The filesystem must still take writes.
++$XFS_IO_PROG -f -c "pwrite -S 0x5a 0 4096" -c fsync $SCRATCH_MNT/after \
++	>> $seqres.full || echo "write after the killed truncate failed"
++
++# The data below the new size must be intact.
++_unmount_delay
++_mount_delay
++[ "$(head -c 100 $file | tr -cd Y | wc -c)" = 100 ] || \
++	echo "data below EOF changed"
++
++_unmount_delay
++_cleanup_delay
++
++status=0
++exit
+diff --git a/tests/generic/816.out b/tests/generic/816.out
+new file mode 100644
+index 0000000..a9d8f94
+--- /dev/null
++++ b/tests/generic/816.out
+@@ -0,0 +1,2 @@
++QA output created by 816
++Silence is golden
 
+---
+base-commit: 51346b3cce8c5a8b60b1ad890fa8773b558d0369
+change-id: 20261209-generic-kill-zeroing-68889497e186
+
+Best regards,
 -- 
-2.56.1
+Christopher Lusk <clusk@northecho.dev>
 
 
