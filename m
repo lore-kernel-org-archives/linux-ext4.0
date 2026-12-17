@@ -1,116 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520279;
-	b=jvRl3NAB5ODDY+Pz61r0whhod6fCC/0JU2xnLll/jry4GvB1OQRcY0Y4KKTur5s3+Bs0
-	 zxpaOeju99RvHFOTDcCZKipz8RcGKbanawJezEyQfoDUfmS7wCzKAql/GIFvyM57xgKtn
-	 X5iY9Vp7bcEoUUBM04Y45xrohYDcTyMv0hQ32qOPZqGoFz6u0zADzgai2jJDnO3tNmMQy
-	 0yxJjE30DTLhH1zWBcviAEVblScyWIz9MCuaILTQXQAacvP1L/fNRqSmHYveBcuyr3mVA
-	 z39sSuzyPrcKxEjfbSzj8ISz+dHXFF6iBhuths9rx0zHHEUGTwr2Cu5SEXnWi2UTbvw==
+	t=1797520468;
+	b=bdk5mVD2CiVz0Yrc5En1kM7bODcemSPEFse4LJCb0xxy+AJWmDMZ6EJBfXhLQM1Qh84d
+	 BzGEjFUT50LoySvIX2k+Q4ncqD5etT5s2xCNUS0azBXgreYM1MbnMSP4k62uBRL0GJnw+
+	 YuRHUyz5hBr0QjRPYs3KYaNR979gR4lZVvPKj3lSBEpl0hlgvtLeJ7YBwkf7QIq27pyqX
+	 R3PJ+RtWcOuxK6JvuIBECvjRuYTtUDaxtE5jwfbqRB+3u77Ns45W5fuGxzEYpsL4gcERD
+	 J0rl6/XMqP6tzLgcLFRol49EK1eVqfYREGauUBnfrhZxQYs1IdHxiPnR56kfCkkYLZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520468;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
-	b=dJyUfZHG46HFJep1bPVuhnRVD8j10WxKSh1lW296kc6R1plCgrhtplAhW1Nliqf/pN+V
-	 vf6xRVnuRn+KbHHohfRA6vsCzmh4antAqfisLYtZDvd0P2S7RPF3woHY8/Lf+aznhdOrl
-	 YTnU3SqAyxUxQtuHpUk3IVMbpqHdFq3j/cHSzkpUbuc7gyQjWo15CuDy0wuvUiDFyHiTw
-	 EiNIRvAEqksDdsEuv4vI3VM3mPaeAPXFHorygWDHElhV0knmw2mFY9fh6g2zaVf4r1IrA
-	 8LnLOUZaPnZlpTqpQtuanoS5/PHCjHbNBhyB+MFZc5G2pUZh5sGjwpeBlFbWFlivWQA==
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=cmSRfc3OEKyDqPZQmb7QBnxZRz0QG+MMsqZXu5yInXM=;
+	b=1UcI29cwrp1j+nYPXeOHbGR1q0hARwwgEpXEOmyGMlkiAnejP7c6OvcAZC/MhrMxK/15
+	 d/NTz9dSJ2cazoYZ8KRYEWoXNi55ehAIfFfJyrHooo0QlpQS10aZCpwwf1OXVxLURa4Zu
+	 pN3OZT+pANNOQ/nhvkiavzYZAp9JKzQ+H6KsATe9gFd7cbi3tioYakIhSwhfsD9TLU3hT
+	 GV7d4N8+qnUG9r7MIf5HIUiUUWyNseV/HctZUcs1FqNGzHtsN/KC30VGodXJEZdQBb4we
+	 6U3HOHdsMLPh/WNoQ5ZbRc8LeYNbTZSS/UPWdyXEdKtmX/mAtv8dIp2WJqUK+VcP0qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="1Hx/hA2B";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nsCL5dJV;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1hIePlA1;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=goQuot+B;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=l2kLRYNy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lHclsjwO;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=l2kLRYNy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lHclsjwO;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266EA606A33E;
-	Thu, 17 Dec 2026 15:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 266EA606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F47606A31D;
+	Thu, 17 Dec 2026 15:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F47606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1Hx/hA2B;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nsCL5dJV;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1hIePlA1;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=goQuot+B
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=l2kLRYNy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lHclsjwO;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=l2kLRYNy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lHclsjwO
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 252F41F44E;
-	Thu, 17 Dec 2026 15:11:16 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9594821EBE;
+	Thu, 17 Dec 2026 15:14:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797520277; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797520464; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
-	b=1Hx/hA2BliP2IISA53EKcekSidhZfshPFUnLZ03uwoEsYHAOn8a6UDYQX+SrLGb6ZaQS+a
-	Idk8egY99t70eVTiV8jEVoHuh/BM3lN9FNh/thiYP59QLoDZtvzx3K+PWzwiDqpO7hb9af
-	y3MJhVOIbxKdVUEJCd0FIkk+4Q+KYzU=
+	bh=cmSRfc3OEKyDqPZQmb7QBnxZRz0QG+MMsqZXu5yInXM=;
+	b=l2kLRYNyzHypYep7wgKuIPipjq455zxtbzL32imB6DsriXDazPy2/milbGOFzcYyooeq7Q
+	PjyavvxOLv4yE+wd8Tor/Ayvf+a0FTD+aGUDpmlRegJqcUkEi/xm6nLEnsv2zAkUHM8B9O
+	ZNXyRXaAi8Js5wr9FITeMgfiqLvdubA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797520277;
+	s=susede2_ed25519; t=1797520464;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
-	b=nsCL5dJVc8h2IQyEjfKrLMTegYPJ4zUUl6O5uuKDE/03JBObXOrzyAxocmpPsBajXYkeAz
-	Pg1w2nmPw2gJ+ABw==
-Authentication-Results: smtp-out2.suse.de;
-	none
+	bh=cmSRfc3OEKyDqPZQmb7QBnxZRz0QG+MMsqZXu5yInXM=;
+	b=lHclsjwO2nvgI+/F/jvW/QGcr8pTPGRHzqGlMakuHOMmcBhMKGcpyM1rvXs9uScTCkOWgP
+	HSic5KHecok83zCg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=l2kLRYNy;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=lHclsjwO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797520276; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797520464; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
-	b=1hIePlA1RK0WSRkLpmKAa3M2xv1ofa3a8rYOvLk5m91xXNyGOFa7FPxdz7Vd+jVx3eTAbW
-	WXV8RR8KP62GdZU7umIk4TimUYndbJRkA209VWokOTuw2HSvhcegTgIEWdtU2DbRgsF2ld
-	AIkO8dBqcSMCx1grUMjgFIfdFUgylW0=
+	bh=cmSRfc3OEKyDqPZQmb7QBnxZRz0QG+MMsqZXu5yInXM=;
+	b=l2kLRYNyzHypYep7wgKuIPipjq455zxtbzL32imB6DsriXDazPy2/milbGOFzcYyooeq7Q
+	PjyavvxOLv4yE+wd8Tor/Ayvf+a0FTD+aGUDpmlRegJqcUkEi/xm6nLEnsv2zAkUHM8B9O
+	ZNXyRXaAi8Js5wr9FITeMgfiqLvdubA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797520276;
+	s=susede2_ed25519; t=1797520464;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
-	b=goQuot+BsTJv7IJwCBfHvjPXCGcU/ofQvmHuH4WZPmhdeG0rdoIM6fF9ROsRUuO3aAe9fy
-	wtDhpDXci04RpOAg==
+	bh=cmSRfc3OEKyDqPZQmb7QBnxZRz0QG+MMsqZXu5yInXM=;
+	b=lHclsjwO2nvgI+/F/jvW/QGcr8pTPGRHzqGlMakuHOMmcBhMKGcpyM1rvXs9uScTCkOWgP
+	HSic5KHecok83zCg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F3DA21348F;
-	Thu, 17 Dec 2026 15:11:15 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 63E461348F;
+	Thu, 17 Dec 2026 15:14:24 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id KnlyOpP7I2uSRgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 15:11:15 +0000
+	id GAEUFFD8I2vGSQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 15:14:24 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9D9EB19096E; Thu, 17 Dec 2026 16:11:15 +0100 (CET)
-Date: Thu, 17 Dec 2026 16:11:15 +0100
+	id 02F3A190975; Thu, 17 Dec 2026 16:14:15 +0100 (CET)
+Date: Thu, 17 Dec 2026 16:14:15 +0100
 From: Jan Kara <jack@suse.cz>
-To: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Deepanshu Kartikey <kartikey406@gmail.com>, 
-	Arbab Haider <arbabhaider649@gmail.com>, Qing Zhang <diasyzhangqing@gmail.com>, 
-	linux-ext4@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/8] ext4: convert regular file inline data through
- the page cache
-Message-ID: <bdzj7l7jboug5vu2ggm2xlyeiezdrcnhay52u7pi5uxbdltuzy@vo6d7jij2x33>
-References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
- <20261214130526.1892040-6-petr.vanek@e2b.dev>
+To: "YuKun.Song" <rkun422@gmail.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+c9c72dac0af06fc4c94e@syzkaller.appspotmail.com
+Subject: Re: [PATCH] jbd2: use proc_remove() in jbd2_stats_proc_exit()
+Message-ID: <zyq67zzdfzhkihxtxduwmiwuoxubu3a3skrawprq3m6eaadloa@6e27ghzbokav>
+References: <20261214133317.43869-1-rkun422@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -120,174 +112,95 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214130526.1892040-6-petr.vanek@e2b.dev>
-X-Spamd-Result: default: False [-11.30 / 50.00];
+In-Reply-To: <20261214133317.43869-1-rkun422@gmail.com>
+X-Spamd-Result: default: False [-11.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[13];
-	TAGGED_RCPT(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MX_GOOD(-0.01)[];
 	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[e2b.dev:email,imap1.dmz-prg2.suse.org:helo,suse.com:email,iloc.bh:url]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_FIVE(0.00)[6];
+	DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[c9c72dac0af06fc4c94e];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.cz:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
 X-Spam-Level: 
+X-Rspamd-Queue-Id: 9594821EBE
+X-Spam-Flag: NO
 
-On Mon 14-12-26 14:05:23, Petr Vaněk wrote:
-> ext4_convert_inline_data() moves a regular file's inline data to a new
-> block by journalling a block device buffer for that block as metadata.
-> The file's later writes reach the same block through the page cache,
-> and when the journal checkpoints the stale buffer, it overwrites them.
+On Mon 14-12-26 21:33:17, YuKun.Song wrote:
+> jbd2_stats_proc_init() does not check whether proc_create_data() for
+> the "info" file succeeds. If that allocation fails,
+> jbd2_stats_proc_exit() later calls remove_proc_entry("info", ...) for an
+> entry that does not exist, which triggers the WARNING in
+> remove_proc_entry():
 > 
-> Since commit ed9356a30e59 ("ext4: convert inline data to extents when
-> truncate exceeds inline size"), every truncate that grows an inline
-> file takes this path, so an ordinary sequence loses data:
+>   WARNING: fs/proc/generic.c:742 at remove_proc_entry+0x313/0x520
+>   Call Trace:
+>    jbd2_journal_destroy+0x4ef/0x930
+>    ...
 > 
->   mkfs.ext4 -O inline_data /dev/vda
->   mount /dev/vda /mnt
->   xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/f
->   sync; echo 3 > /proc/sys/vm/drop_caches
->   xfs_io -c "truncate 0" -c "truncate 77" -c "pwrite -S 0x62 0 77" /mnt/f
->   sync; echo 3 > /proc/sys/vm/drop_caches
->   od -c /mnt/f    # 77 zero bytes instead of 77 'b'
+> This can be reproduced by mounting an ext4 filesystem with fail-nth
+> fault injection.
 > 
-> fallocate, page_mkwrite and fs-verity lose data the same way.
+> Use proc_remove() on the journal directory instead. It removes the
+> directory together with whatever entries were created under it.
 > 
-> Convert regular files with ext4_convert_inline_data_to_extent(), as a
-> buffered write does: the data goes to folio 0 and reaches the disk by
-> writeback, and only metadata goes through the journal.  Directories
-> keep the old path, since their blocks are metadata.  The helper needs
-> three changes for its new callers:
-> 
->  - Don't truncate on error.  ext4_truncate_failed_write() takes
->    invalidate_lock, which page_mkwrite already holds, and since the
->    inline data is restored on failure, there is nothing to remove.
->    The orphan handling only protected the truncate.
-> 
->  - Map a written extent even with dioread_nolock.  The old path
->    journalled the data so that it survived a crash before writeback.
->    The helper does not use delayed allocation: it allocates block 0 in
->    the transaction that drops the inline data, and a written extent
->    puts the block on the ordered list, so in data=ordered mode the
->    commit writes the data first.  data=writeback gives no such
->    guarantee, as for any other allocation in that mode.
-> 
->  - In data=journal mode, journal the folio's buffer, since there is no
->    write_end to do it.
-> 
-> Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
-> ---
->  fs/ext4/inline.c | 37 ++++++++++++++++++++-----------------
->  1 file changed, 20 insertions(+), 17 deletions(-)
-> 
-> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-> index 7a0a18efb753..66dd74eed5b9 100644
-> --- a/fs/ext4/inline.c
-> +++ b/fs/ext4/inline.c
-> @@ -661,12 +661,11 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
->  	if (ret)
->  		goto out;
->  
-> -	if (ext4_should_dioread_nolock(inode)) {
-> -		ret = ext4_block_write_begin(handle, folio, from, to,
-> -					     ext4_get_block_unwritten);
-> -	} else
-> -		ret = ext4_block_write_begin(handle, folio, from, to,
-> -					     ext4_get_block);
-> +	/*
-> +	 * A written extent goes on the ordered list, so in data=ordered mode
-> +	 * the commit that drops the inline data writes block 0 first.
-> +	 */
-> +	ret = ext4_block_write_begin(handle, folio, from, to, ext4_get_block);
+> Fixes: 8e85fb3f305b ("jbd2: jbd2 stats through procfs")
+> Reported-by: syzbot+c9c72dac0af06fc4c94e@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=c9c72dac0af06fc4c94e
+> Signed-off-by: YuKun.Song <rkun422@gmail.com>
 
-You cannot really do this. Sashiko outlined details of the race but
-generally the problem is that this can race with direct IO read which would
-expose uninitialized block contents. And also there's no good reason *not*
-to allocate unwritten extent - it will get converted to written on
-writeback completion.
+Looks good. Feel free to add:
 
-Otherwise the patch looks mostly ok to me (a lot of Sashiko comments on
-this patch look bogus because a file i_size == 0 should have
-!ext4_has_inline_data(inode) and thus we bail early).
+Reviewed-by: Jan Kara <jack@suse.cz>
 
 								Honza
 
-
-> @@ -686,20 +685,10 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
->  		folio_unlock(folio);
->  		folio_put(folio);
->  		folio = NULL;
-> -		ext4_orphan_add(handle, inode);
->  		ext4_write_unlock_xattr(inode, &no_expand);
->  		sem_held = 0;
->  		ext4_journal_stop(handle);
->  		handle = NULL;
-> -		ext4_truncate_failed_write(inode);
-> -		/*
-> -		 * If truncate failed early the inode might
-> -		 * still be on the orphan list; we need to
-> -		 * make sure the inode is removed from the
-> -		 * orphan list in that case.
-> -		 */
-> -		if (inode->i_nlink)
-> -			ext4_orphan_del(NULL, inode);
->  		kfree(buf);
->  		buf = NULL;
->  	}
-> @@ -708,8 +697,14 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
->  	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
->  		goto retry;
+> ---
+>  fs/jbd2/journal.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index ee8c916cb9..00aff705f2 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+> @@ -1246,8 +1246,7 @@ static void jbd2_stats_proc_init(journal_t *journal)
 >  
-> -	if (folio)
-> +	if (folio && ext4_should_journal_data(inode)) {
-> +		/* There is no write_end to journal the buffer, so do it here. */
-> +		folio_mark_dirty(folio);
-> +		ret = ext4_handle_dirty_metadata(handle, NULL,
-> +						 folio_buffers(folio));
-> +	} else if (folio) {
->  		block_commit_write(folio, from, to);
-> +	}
->  out:
->  	if (folio) {
->  		folio_unlock(folio);
-> @@ -2048,6 +2043,14 @@ int ext4_convert_inline_data(struct inode *inode)
->  			return 0;
->  	}
+>  static void jbd2_stats_proc_exit(journal_t *journal)
+>  {
+> -	remove_proc_entry("info", journal->j_proc_entry);
+> -	remove_proc_entry(journal->j_devname, proc_jbd2_stats);
+> +	proc_remove(journal->j_proc_entry);
+>  }
 >  
-> +	/*
-> +	 * A regular file's data block is written through the page cache.
-> +	 * Converting it as metadata would leave a journalled copy that a
-> +	 * checkpoint writes over the file's later writes.
-> +	 */
-> +	if (S_ISREG(inode->i_mode))
-> +		return ext4_convert_inline_data_to_extent(inode->i_mapping, inode);
-> +
->  	needed_blocks = ext4_chunk_trans_extent(inode, 1);
->  
->  	iloc.bh = NULL;
+>  /* Minimum size of descriptor tag */
 > -- 
-> 2.56.1
+> 2.31.1
 > 
 -- 
 Jan Kara <jack@suse.com>
