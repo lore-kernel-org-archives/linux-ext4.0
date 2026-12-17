@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494953;
-	b=a8SaA3g7MzTeRMyBA0D3wcs8wYL70IK5RXSeMB39fMR5r9saxN6uRqktq43wuvf5MSwW
-	 D7ySvtJsOMDKItTfzJvTRwy3m5F1M5myUMXxIHIQRM72AH7A7RenjiChooRxe3nFkZ+wR
-	 EldT0493dwyBML3tiwme75bLH7Zrng2kK+NIsmMhoY3HgsYgoGQvVRxWkGBtt9sApTy1l
-	 RednQzPBE8tuogR8LYD/1wSW/QDZ7A2WySRfkeb+DT0crtIZbFR3pDBPJKaZXayROubKn
-	 KHFKbbgp4JFhE+icXMOzs3EzcDNUaG59wlVjN7Ew+vxXShgHKLSFB/sIU+dZIPuqEHQ==
+	t=1797494989;
+	b=t5oKiwKH1PBtD/43oPriDbQYUkwmMteQ0DUUs6RnUlYSOx6ew3NHg85m0O0y39vXfTPh
+	 5ioCLbXCJzETQUXQrj9yH0WjqPUfMy+eIrXW8l9+jabUcW8JUEaU+u4pU43tgeyYBGnHp
+	 DhZ9DjTFO96HHN2UyJoVzhTuytPC1g8/gWw3E+Njyoij+O1KUth3iw1T+B0/c09E7tNL8
+	 GXFXlebmVLVoHp3wUOEZK5TWC704XT5XNLRJEPRRDZs4QH0l9qlpkfMAZjmDYXlzX4Skv
+	 rYDLWbRdT9578rRPJssgP9+wpZKMG/SV7uFbJbFPdLmrvmWDtykIv3kmAdxOND8JEmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494989;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l8mkhzu3t2rmQMwiUBvfIWnFaYOdeAzt1p5N8+afRw4=;
-	b=YGra4dY5zFqd3YLiNgDP4Tq84KF7ampnJ13/pkVE4K/Z3SHXmyMcnqobG+bhARpM1V8+
-	 IUlUX7+r4vazDm/esQBnOilFPvwvAwF3kiMcpjYw9uhdlr7Fspaw1gBIkFYGR/VQoDy8+
-	 SvhScO3FQjKQi19FPgdG5KqO6Z66ukNq+8JGaLwN8qiwZlMt4AZRR2wwSnEV/QAgK5nqn
-	 7ou29YjAOmiHa2g+sDIT4fhE2vnh9BTeZcpap3X4JxZUYD791TCnY+DBFrk2Kv4hKpAfs
-	 zzp/ZLhj4cqOZaa2/IUySZIHEekm9lOHiKwR1jNt8EJyxpTOL20OSHB+tM9C2CZ7HpQ==
+	bh=OYoSnIYCBKtvykh3sMNkPTZuY3Em4GNKmEvB9Yeqqfc=;
+	b=U+rg+d+m6966WbgHN8OKgjrI9lVQEoqmVddZRi4hrcUypoYJsTkSbUFLzI3o8TlzXOtt
+	 61YEqPbBq6rpTBj1now+BqMN/B/CqMXccgZGEyQ9LMzWe54DsoDNQwyyL57o19iVK7L1t
+	 ea1aSqWq0uwAXeiCOJ03ItpTXskbe40R+J5jI1tbJxw/N2Ce7f5c/N2MSD2tsjjYtyc4y
+	 tDu9e8403zHiQtpfgt5EjoMZS4PG7/I0kNfjwrsH/YFKgl0LKCcAURmOoR88OidsNF5l7
+	 rqV2/mc/chq1kR94atocN2WC1AndBfXxPl+LldBPxScTttlxPMyFNMX1ltQAuoPj7+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnZalWFF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCZFRQ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68572606A31D
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 08:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6185F606A31D
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 08:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnZalWFF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98491F00936;
-	Thu, 17 Dec 2026 08:09:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMCZFRQ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6DF51F01564;
+	Thu, 17 Dec 2026 08:09:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494953;
-	bh=l8mkhzu3t2rmQMwiUBvfIWnFaYOdeAzt1p5N8+afRw4=;
+	s=k20260515; t=1797494988;
+	bh=OYoSnIYCBKtvykh3sMNkPTZuY3Em4GNKmEvB9Yeqqfc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZnZalWFF2QBfmM7ffTtnPi1VOu1N2P5pNThOngkyl2B3b8kL1JuzaCdgHT06WsYEw
-	 9Vxu6T8LdG0Beph70/qRe/G2l/hmtt6QpX5CFOtRaGshO9IZOYIGbK+Q//ACYdoeOw
-	 MEuU8MKs1aKM5dSNZX/YTafwU6Cke3BsKEhmMLEuzSeel1DdpSI2de4GiEIj4U2q81
-	 5sBpQf0rvjH2KdVgg6XZwm/yYY8b7CxVUZEjx4ffjLWY9ubsCQPE/jP8VSNtfttwWy
-	 faRpKTp5vfw4fgOjL7BlqBxKLoMvhq1M2R0Sfn28nDItKZfiqfHcDPDuZjjgpuSZYD
-	 5CKm19KoHZ+eQ==
-Message-ID: <sashiko-outbox-274757@kernel.org>
+	b=FMCZFRQ5NtLXFf4y/xJT/AXZkIc+vkmvkyD0eeKJ7z5mT7g5QVJmQAM4CMEG1n6sB
+	 X4gzNW8cSMBy/Ddb7RL7md2q8D7MAoOWdEWsw6KTc/1ihLE0Gfp6qOI+UzVkt0m9pE
+	 6rqpUUWyBj8qN3LHilu19Z/PV2GJczE2hEbzH9fRjZljo632+IpmunccVip2XJuCBY
+	 BHPsww8A1afr9JzCaO4g8Do1uPSfObXRdnoxdu8LpGyVzsmHDu21xX9GsUUMNzwKaN
+	 b35eraqWT+IKxqaHAME3gs/WxZrRKsyiYjXuXrLcBdzWIq1Wk33HzFyNhBu9cITPTl
+	 o4RQU7zxUe/kw==
+Message-ID: <sashiko-outbox-274758@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: reject changing delalloc during remount
+Subject: Re: [PATCH] ext4: fix use-after-free in
+ ext4_seq_es_shrinker_info_show()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yifei Chu" <yifeichu24@gmail.com>, linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu
-In-Reply-To: <20261217080134.862264-1-yifeichu24@gmail.com>
-References: <20261217080134.862264-1-yifeichu24@gmail.com>
+In-Reply-To: <20261217080126.862204-1-yifeichu24@gmail.com>
+References: <20261217080126.862204-1-yifeichu24@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -59,44 +60,38 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:09:12 +0000
+Date: Thu, 17 Dec 2026 08:09:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ext4: missing Fixes trailer for commit 3d2b15826282
+- [Low] ext4: missing Fixes trailer for commit eb68d0e2fc5a
 --
 
-commit c2fe6b3835527a2d6453054c0c61e92657b362dd
+commit bccaf805a040dd3bf31719078f8ec2574cfada99
 Author: Yifei Chu <yifeichu24@gmail.com>
 
-> ext4: reject changing delalloc during remount
+> ext4: fix use-after-free in ext4_seq_es_shrinker_info_show()
 >
-> ext4_inode_journal_mode() uses the current DELALLOC mount option, while
-> the address_space operations are set when the inode is loaded, created,
-> or chattr changes the journal flag.  Enabling delalloc on remount thus
-> changes the data journalling mode of a cached inode with
-> EXT4_INODE_JOURNAL_DATA without updating its aops.  A buffered write
-> then reaches ext4_journalled_write_end() without having journaled the
-> data buffers, which aborts the journal, and unlinking or truncating the
-> inode can skip the revoke of previously journaled data blocks.  A
-> failed remount can also expose the reverse mismatch after options are
-> rolled back, and an evicted inode reloads in the new mode while old
-> journal records are still outstanding.
+> ext4_seq_es_shrinker_info_show() records a pointer to the inode with the
+> largest number of extent status objects while walking sbi->s_es_list
+> under s_es_lock, but dereferences it after dropping the lock.  The inode
+> can be evicted and freed in the meantime, resulting in a
+> slab-use-after-free read.
 >
-> Reject changing DELALLOC on remount in either direction so the mount
-> option cannot diverge from the installed address_space operations.
-> Disabling delalloc was already rejected.
+> Sample the inode number and extent status counts under s_es_lock and
+> print only the samples after dropping the lock.  Use the same sampled
+> all-object count for both choosing the inode and printing it, and clamp
+> the separately sampled reclaimable count to the all-object count.
 >
 > Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
 
 [Severity: Low]
-This looks like a bug fix for the journal mode mismatch introduced when
-ext4_inode_journal_mode() started depending on the delalloc mount option.
+This fixes a use-after-free introduced when es_shrinker_info was added.
 Should this include:
 
-  Fixes: 3d2b15826282 ("ext4: ignore EXT4_INODE_JOURNAL_DATA flag with dela=
-lloc")
+  Fixes: eb68d0e2fc5a ("ext4: track extent status tree shrinker delay stati=
+ctics")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217080134.8622=
-64-1-yifeichu24@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217080126.8622=
+04-1-yifeichu24@gmail.com?part=3D1
