@@ -1,74 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487179;
-	b=dEK8uUAvyqDHHaS2WpLiTogsPeMgdgZ0ZuNHYhkmdbdSDXbO0Ne3AlmXLgSn6ylCsijt
-	 cNmnoq2AmssEgBo8j6oG1pkaYmCqXBFEU+4i+5yVohbHdfNw4xjb74Ov4RAzg2dyEZwc2
-	 KY/ni1ON9g7VaoDc7VvznJgl0WwrBlVCjg30EdJzeAxnjclSygA5BQ/pAlJCjXwU8+5Q1
-	 OAzcKKroGw8QGImLV/q3S/0LgTU1DyfM7S2Xx8+t+RLQagvXHLcbkjqEJPJWqQuFTp1Om
-	 HizxppriabrSP/6CsWqfnKdZZJZU+btD6Hw+MIGLdXI6KEMSYcgDfV0a9Ym35RmGiRQ==
+	t=1797494485;
+	b=YHed5i33vbdyElfFKgPVjUsG3hI8t53NZF560KYbGmrzz2ikwXJppZ4HNYD1to1umahs
+	 edGj+hwoL9A13LJwP/m/tKcs/PtQfrpjpnqfYw9PI+QmqfQxRLtnp6/ODD/dON6Aou54x
+	 F9EMxeH6/qauGXm2YHV+2/iWEmrraisbGauRPrdXrD/JAZpWX8LEQJdVAJeLskE65hTck
+	 XF5VWnsSuYKfOInw7q9RLoqzaAnIaxuGggP9uQiLbKzVAnC78lJQRNdyNvJCVcUQOGCTd
+	 hj9umCwAOmttLJe0EgdqmfQGTuHDIiex2ojC74pFSxwTfhoMlmYYjx5BXoJAe5J5Blg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487179;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
-	b=tNqs1qZsfDT2J9VOA4LBUtBI5rAIeJULAFu00FAP1FZLruRXCI8ldh4HuVp97fqXON5I
-	 OERt5jvy6kO0qJPNNp9VJE1ZzS4BXg1fTT2cbvC8/pBqCcf5CSUeOv3Q2yiplpKmbth+l
-	 3SyRcpSdgXNy7Qb7eWmFNzK2yCxasl8dpmyGAiuB04m/KZ9k1y7yAopMGXccj8lo3Ztef
-	 xwpTfRibdB/vaCqPfqWRM9Z7cMMeGIRdXa2grVfW16Xb9cM7NKRMkEFAUWGYDDYNqULcH
-	 oXOcJwCBc8tiL6T01EMDZHBpIfMoy/4PvyQ7u7acDE3Hrh9FDNWkWLzMKdd8Rsg+tVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=X1uQVJwHgB9KL0QMyLtMZEXujqdrsY2VSj/je6HH6nc=;
+	b=nmcvak61lZZ3aeF38em0+e6X7ctgThU8kR+FMxJklcrUGr5GrQewwwZSZqM76VsgQsv0
+	 mO6kJKNd1kklwDPSPR/lfIEQI7LDq9SPNoPxlhigErCh5BQq6mjdSJ2xYOlGMJN7hf7/U
+	 423k+rnJzBvkcAl2JnHMByBY/kcJhUuf6DenJvpHEFFeqdm9SmMsTDJKR1TvBnHOWJr1r
+	 TYPbfDfmhIQjNwbyDYnh47ACigLl0K7waGF770LPpHVcs/YipIyX8nyDIjQXLiQg+Pxpt
+	 0c3fHreSMywYeJGrBhfbPR+3OrcqitUHztXj69JZDS8sEdxIjrKt1gTZ0p623jwwykw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u;
-	arc=none smtp.remote-ip=91.218.175.156
-Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBxisgpf;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74AD606A322
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 05:59:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B74AD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D50606A32C
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 08:01:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D50606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u
-X-Envelope-To: linux-ext4@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797487176; v=1; x=1798091976;
- b=UmwZKu2uldUiZpawFavcVRrm31i+6X1o47lUtzJ+wmpIel05k3dl2cMb1YLJlWVPbbfw+aoP
- nO0YJEYQv3NznHyZxjoc7dzDXjzrcYDfXAkzPZTHFQbWRD8eqvNkdCggmetBu1IJ/ZnuSGTo2qu
- pb/mOujIOP601A3+Hth0lxK4=
-X-Envelope-To: linux-ext4@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bbcfe6a6e2689cd9;
-	Thu, 17 Dec 2026 05:59:36 +0000
-X-Mizu-Trace-ID: bbcfe6a6e2689cd9
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 05:58:28 GMT
-Message-ID: <179748683266.1226721.93140235968984963@linux.dev>
-From: Lingxing Guo <lingxing.guo@linux.dev>
-To: Jan Kara <jack@suse.cz>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBxisgpf
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso1667625ad.0
+        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 00:01:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797494485; x=1798099285; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X1uQVJwHgB9KL0QMyLtMZEXujqdrsY2VSj/je6HH6nc=;
+        b=CBxisgpfYPIrbPWLatUiCTsUhqgi9y5n8Isc2y2aGZvYSGj4CJ2/BRBhK0Y9pv6Ot2
+         1CmTKUFJ0WNPKmZ3wBiLxjqPpJrf+PoZc04b2osshqvJpva4iPyx/urwymwer7LrS0TZ
+         sFTqHPjNDAhI+dOsf2oQnw3Tb1cNMzlZ/6zx/7ERTwzoG3A8bhPV1bajiyPqtNsRZ5lo
+         uA/kVDqSfIIu6Fc+yYq/ZdxRn73XoGGMJWsr991kH1k3Ctlg5LeoCIBOB/3ZftnLO936
+         Q1t0k90ojg43isq9Dk7aELxq8sUSKL9s3/sFF7t9uhONbb01P+23KgKcLbmkxnSoc65O
+         693A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797494485; x=1798099285;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X1uQVJwHgB9KL0QMyLtMZEXujqdrsY2VSj/je6HH6nc=;
+        b=C6bbSSMD7uOnoTl3OQacTUs/U5fc9T9DVI4jL+QxSVJjdLFw+6n9daJWeWf35sIasr
+         3OUP0GBYILRi+8Z7nTgVXjJyyyunjwKQ+wPJHI5w2ggMb4cXu1rAmamdDML36e38TJzr
+         eCADtDccDwkOUarZMT9lvTkK0dGDMAd5UzRy6XgeKd2VG6Go08vwK2EsOzxsZ1uU46UA
+         nKZy7VW2aw1MT9K5G0ZwWDg9SQAN+YSxRjh8GpqZByxaZYuJB9Rvo+4bgZj9KuFgK5hl
+         bYfPkf+efaDUOlBT8ikXLtXgB1UKAiMUiKiNARi/99BZqYsFhWi9zVP9fadnJ+uk65aK
+         3CaQ==
+X-Gm-Message-State: AB4q+uGjJZMeTbLnYLI71b2G80C+I1JwJSlFWbVSaBSoTVrFl/0vRItH
+	lfNtKwWdPDw3O7Sc4U4BWdn4ebu5S2+yfZ4hwn9lQRdtRSIbuc9Ay4j2Q+s9/NTJoziHRw==
+X-Gm-Gg: AZFdTZc0I640Fybg6Ts16S4sXkvMFAT2Ovij4RfM+8fvt88GaEKJqHI08BfkfTmjfmf
+	olmTeoS11wq8pVq15QsjuC91+X0itjQAirCZCo3wjU1ghxVc740ppqgxLa8CO83942Fl0j5eQ8O
+	y6lVMfFKGxGdBMeaFvYtwjEe6jA491VB2T4TRWKF1t2fv5a5E7HhFReaWOEuQXgm+6mxfi0SW66
+	6iTw7PxjfOsvQ/1f8Us5iyLn9R6KkPeFAkI2icseE2AhLENP1caj27Yaf29AwfBy8E1Sj3bm6JR
+	B4cMdUdELFDuz5KOIGI1M/LSeGCfZETiMmBvwIdW8ym5TUiUpWkWzQ2fMCTL3jnoFfiUjwabgMi
+	K2V+RbD+5KQrNKMjYCzwuRqIGEwx/L2D+7jBrbiA8kzDFFvpjS0K5CTt831x8ZpqelMRTHhEiez
+	7AtXPWN6kHQb3ZvvZz9ifrOWNIuoW4OkEX2DdvIu9l7Ar2NyX8F7gx4EV9ttgb2pOwQS7bh5R7r
+	8i8lT30WFpj1sEUs6IFRTL1KpAaSQqPZR0OUAfts10SnuyVgZt/ZJOObtjOe+Q0atRC2CHVYwB7
+	avfiUi7F9L6lTdItKHUFYTH/B1G/adGuAnyH4B1UmaUffc5SlJG9eQOEV6Oi/niVSB/0LdjDhkv
+	pXSU4GF6foAQc4mYu9g==
+X-Received: by 2002:a17:902:da88:b0:2f5:3bfb:320 with SMTP id d9443c01a7336-2f54903bbe2mr10673315ad.41.1797494484775;
+        Thu, 17 Dec 2026 00:01:24 -0800 (PST)
+Received: from yifei-server.wingtecher.com ([166.111.80.238])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm69510925ad.7.2026.12.17.00.01.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:01:24 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-ext4@vger.kernel.org
 Cc: Theodore Ts'o <tytso@mit.edu>,
- Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>,
- Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
- Lingxing Guo <lingxing.guo@linux.dev>,
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-In-Reply-To: <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Baokun Li <libaokun1@huawei.com>,
+	hongao <hongao@uniontech.com>,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH] ext4: clamp implied cluster allocations to the maximum extent length
+Date: Thu, 17 Dec 2026 08:01:12 +0000
+Message-Id: <20261217080112.862012-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -78,54 +98,52 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Jan,
+When a bigalloc filesystem has a cluster larger than the maximum extent
+length, the implied cluster allocation paths in ext4_ext_map_blocks()
+skip the extent length clamping done for normal allocations.
+get_implied_cluster_alloc() can return a mapping of up to s_cluster_ratio
+blocks, which is then stored in the 16-bit ee_len field.  This can hit
+BUG_ON() in ext4_ext_mark_unwritten() for unwritten allocations, or store
+a truncated length and a wrong unwritten bit on disk.
 
-Thanks for the review.
+Clamp ar.len at got_allocated_blocks so that both allocation paths respect
+the maximum initialized and unwritten extent lengths.
 
-I agree that ext4_fc_replay_add_range() should check EXT4_INODE_EXTENTS
-and return an error if the inode doesn't use extents. I'll add that
-check and explain the restriction in the commit message. I'll also
-look at ext4_fc_replay_del_range(), which calls ext4_ext_remove_space().
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+---
+Tested on 7.4.0-rc7 with KASAN in QEMU, using a 1024 MB image created
+with "-O bigalloc,^has_journal -b 1024 -C 64M".  The reproducer writes
+one block and then calls fallocate(fd, 0, 1024, 32768 * 1024).
 
-For the helper, how about ext4_fc_inode_format_supported()? We also
-use it for inode and create tracking.
+Before: kernel BUG at fs/ext4/ext4_extents.h:193 in ext4_ext_map_blocks().
+After: fallocate() returns 0 and no BUG or other report is seen.
 
-> Why is indirect block based inode making fs fastcommit ineligible here?
+ fs/ext4/extents.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Even if the block mappings haven't changed, replaying an INODE record
-can reach ext4_find_extent() without an ADD_RANGE record.
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261e..1f7ed1576 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4509,6 +4509,16 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+ 		ar.len = allocated;
+ 
+ got_allocated_blocks:
++	/*
++	 * The implied cluster allocation paths above bypass the extent length
++	 * clamping.  A bigalloc cluster can be larger than the maximum extent
++	 * length, so clamp here before the length is stored in ee_len.
++	 */
++	if (flags & EXT4_GET_BLOCKS_UNWRIT_EXT)
++		ar.len = min_t(unsigned int, ar.len, EXT_UNWRITTEN_MAX_LEN);
++	else
++		ar.len = min_t(unsigned int, ar.len, EXT_INIT_MAX_LEN);
++
+ 	/* try to insert new extent into found leaf and return */
+ 	pblk = newblock + offset;
+ 	ext4_ext_store_pblock(&newex, pblk);
+-- 
+2.25.1
 
-If ext4_iget() finds the existing inode, ext4_fc_replay_inode() calls
-ext4_ext_clear_bb(). Later it calls ext4_ext_replay_set_iblocks() for
-non-inline inodes. Both paths skip inline data but assume the remaining
-inodes use extents.
-
-That's why I'd keep the check in ext4_fc_track_inode() for indirect
-files. I'll make this explicit in the commit message.
-
-> Why indirect block based directories make fs ineligible as well?
-
-You're right that we don't track directory block allocations directly.
-The case I had in mind is a newly created inline directory on a
-filesystem without extents. It can be queued for CREAT while still
-inline, then switch to indirect blocks before we take the snapshot.
-
-ext4_fc_commit_dentry_updates() writes an INODE record before the CREAT
-record, even if the directory isn't on the regular inode queue. So the
-format check at create time alone doesn't cover that conversion.
-
-I agree that forcing a full commit for every indirect directory update
-seems too broad. One option is to keep the directory early returns in
-ext4_fc_track_inode() and ext4_fc_track_range() and check the directory
-format in ext4_fc_snapshot_inode(). That also covers create-only inodes
-while journal updates are locked. We could then fall back to a full
-commit if the directory being snapshotted has switched to indirect
-blocks.
-
-Would that be a reasonable place to handle the conversion?
-
-Thanks,
-Lingxing
