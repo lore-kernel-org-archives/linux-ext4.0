@@ -1,109 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440238;
-	b=p23Z1NERYxBn7GRePxtKOhEzvFU8M9siadQvibJ7QMe10dxnGtEE1u13dzIuqXvc0kHL
-	 6cq4ctzEef7TxqG5awnwAUH1gPIKoaygiNuuVu+8LRIYZSl8GiIhltJNiJJCrfhMSMzXN
-	 Re4CWrTe7J2QhgmpgorCvBKpiMV43rjTQPc6niR83P9Bzn6W666Gop6FJ8tCNJxofRKgm
-	 WRMIOtatbPPJly05rEDrBNNAdxUbaxj8g+dtCnMsaA/vdrAWBmYhZLsKIOg0JZZyY5A3b
-	 XnnHbCeyFQHWrcToAVbCf1eRMAw3IVWD8Iqdz9I/x85bvzFtyL/DGIJrrAn6rXIefXA==
+	t=1797487179;
+	b=dEK8uUAvyqDHHaS2WpLiTogsPeMgdgZ0ZuNHYhkmdbdSDXbO0Ne3AlmXLgSn6ylCsijt
+	 cNmnoq2AmssEgBo8j6oG1pkaYmCqXBFEU+4i+5yVohbHdfNw4xjb74Ov4RAzg2dyEZwc2
+	 KY/ni1ON9g7VaoDc7VvznJgl0WwrBlVCjg30EdJzeAxnjclSygA5BQ/pAlJCjXwU8+5Q1
+	 OAzcKKroGw8QGImLV/q3S/0LgTU1DyfM7S2Xx8+t+RLQagvXHLcbkjqEJPJWqQuFTp1Om
+	 HizxppriabrSP/6CsWqfnKdZZJZU+btD6Hw+MIGLdXI6KEMSYcgDfV0a9Ym35RmGiRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440238;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=fBWoF+8PSRJ4KZuCVSLPsszajxsN/SH1PQwKaTd6Ha8=;
-	b=0d7QKRhntm+dMSE93ULueO0iEdwVxsLJ+OVLSblMW2fXSW7W+caG6mA2m90YUn6wT/Wv
-	 hOOU7rzCxDh6f+z789MLhX/fl7CLgCleUnL9JorfMLc8Nt6SoepKsO1WOx6Z0yiAurv3s
-	 MCNEQ8cYnx/UjSx4Vo0WTU3LPO4uDrlkQm4r167mHNwq/2gnSdI4C3fScYq8xQ3Gpg4Q7
-	 wIOQYBVWc7yrRTUktihA2fWbgDdVZt+5rxzPlJEhTLguRG+DDheVsiKaQEB4sBlkfKZLS
-	 YwFGtSNd00VXVic7sjHGQQru7tZLg5CEZO2hr8YbPfyomDAaFxdxzYGeDJFRJyjjWNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487179;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
+	b=tNqs1qZsfDT2J9VOA4LBUtBI5rAIeJULAFu00FAP1FZLruRXCI8ldh4HuVp97fqXON5I
+	 OERt5jvy6kO0qJPNNp9VJE1ZzS4BXg1fTT2cbvC8/pBqCcf5CSUeOv3Q2yiplpKmbth+l
+	 3SyRcpSdgXNy7Qb7eWmFNzK2yCxasl8dpmyGAiuB04m/KZ9k1y7yAopMGXccj8lo3Ztef
+	 xwpTfRibdB/vaCqPfqWRM9Z7cMMeGIRdXa2grVfW16Xb9cM7NKRMkEFAUWGYDDYNqULcH
+	 oXOcJwCBc8tiL6T01EMDZHBpIfMoy/4PvyQ7u7acDE3Hrh9FDNWkWLzMKdd8Rsg+tVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EFASPaNK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=R63XtOlT;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EFASPaNK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=R63XtOlT;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u;
+	arc=none smtp.remote-ip=91.218.175.156
+Received: from mta0.migadu.com (out-156.mta0.migadu.com [91.218.175.156])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427BF606A691
-	for <linux-ext4@vger.kernel.org>; Wed, 16 Dec 2026 16:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 427BF606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74AD606A322
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 05:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B74AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EFASPaNK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=R63XtOlT;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EFASPaNK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=R63XtOlT
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 23EA21F822;
-	Wed, 16 Dec 2026 16:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797440236; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fBWoF+8PSRJ4KZuCVSLPsszajxsN/SH1PQwKaTd6Ha8=;
-	b=EFASPaNKahp9dkwq4jIYWTY6mHFWTkB2KJEWN/SD/XUfn0E6P1c07tdtV2RiIn0/VrNLHx
-	UokrEaxZ3o6u1b8gMdX4L1CuUOOWtjbb28X6PgBM7Ivuup2i3SeVkx9jELa1eRDj+xBR/F
-	yTkzOwVFRFQqhyRZKGuJNVjrcWgJ4dU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797440236;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fBWoF+8PSRJ4KZuCVSLPsszajxsN/SH1PQwKaTd6Ha8=;
-	b=R63XtOlTNHT9p3yDcmzzcU4ZHeVdRuMojjeudw8t2SNNc6TljOuyjofRlC8ClujLZBfaZq
-	JE3X936AXVgaqcCw==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=EFASPaNK;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=R63XtOlT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797440236; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fBWoF+8PSRJ4KZuCVSLPsszajxsN/SH1PQwKaTd6Ha8=;
-	b=EFASPaNKahp9dkwq4jIYWTY6mHFWTkB2KJEWN/SD/XUfn0E6P1c07tdtV2RiIn0/VrNLHx
-	UokrEaxZ3o6u1b8gMdX4L1CuUOOWtjbb28X6PgBM7Ivuup2i3SeVkx9jELa1eRDj+xBR/F
-	yTkzOwVFRFQqhyRZKGuJNVjrcWgJ4dU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797440236;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fBWoF+8PSRJ4KZuCVSLPsszajxsN/SH1PQwKaTd6Ha8=;
-	b=R63XtOlTNHT9p3yDcmzzcU4ZHeVdRuMojjeudw8t2SNNc6TljOuyjofRlC8ClujLZBfaZq
-	JE3X936AXVgaqcCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0198813505;
-	Wed, 16 Dec 2026 16:57:15 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id DAiUOOvCImtsPQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 16:57:15 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 5847B18BA14; Wed, 16 Dec 2026 17:57:11 +0100 (CET)
-Date: Wed, 16 Dec 2026 17:57:11 +0100
-From: Jan Kara <jack@suse.cz>
-To: Mark Brown <broonie@kernel.org>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org
-Subject: Re: [PATCH] ext4: Never record an error time of zero
-Message-ID: <md46gfhrauwpbamjaao5s5w4qvfcwdnoflreoc62q5is5hkch4@cje33zlhukqa>
-References: <20261216-ext4-kunit-no-rtc-v1-1-a18bd26a055c@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UmwZKu2u
+X-Envelope-To: linux-ext4@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dpVepoWKQRN5yOflS/ThWMVDiQULtuyKKpnQEYMvdnI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797487176; v=1; x=1798091976;
+ b=UmwZKu2uldUiZpawFavcVRrm31i+6X1o47lUtzJ+wmpIel05k3dl2cMb1YLJlWVPbbfw+aoP
+ nO0YJEYQv3NznHyZxjoc7dzDXjzrcYDfXAkzPZTHFQbWRD8eqvNkdCggmetBu1IJ/ZnuSGTo2qu
+ pb/mOujIOP601A3+Hth0lxK4=
+X-Envelope-To: linux-ext4@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bbcfe6a6e2689cd9;
+	Thu, 17 Dec 2026 05:59:36 +0000
+X-Mizu-Trace-ID: bbcfe6a6e2689cd9
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 05:58:28 GMT
+Message-ID: <179748683266.1226721.93140235968984963@linux.dev>
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+ Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+ Lingxing Guo <lingxing.guo@linux.dev>,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+In-Reply-To: <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -113,108 +78,54 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-ext4-kunit-no-rtc-v1-1-a18bd26a055c@kernel.org>
-X-Rspamd-Queue-Id: 23EA21F822
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[kunit.py:url,suse.com:email,suse.cz:email,suse.cz:dkim]
-X-Spam-Level: 
-X-Spam-Score: -11.51
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-On Wed 16-12-26 16:13:31, Mark Brown wrote:
-> save_error_info() uses a s_first_error_time of zero to mean that no
-> first error has been recorded yet, and ext4_update_super() does the same
-> with the on-disk s_first_error_time.  Both are set using
-> ktime_get_real_seconds(), which still reads zero during the first second
-> after boot on a system which has no RTC to set the clock from.  An error
-> recorded then leaves the first error looking unset, so the next error
-> overwrites it, and print_daily_error_info() will not report an error
-> whose on-disk time is zero.
-> 
-> This is visible with the ext4_super_test KUnit suite on arm64, where the
-> configuration used by kunit.py has no driver for the emulated RTC and
-> the tests can run well within the first second:
-> 
->     # test_error_recording_and_update_super: EXPECTATION FAILED at fs/ext4/super-test.c:1280
->     Expected sbi->s_first_error_code == 117, but
->         sbi->s_first_error_code == 5 (0x5)
-> 
-> Record a time of at least one second for any error so that a recorded
-> error can always be told apart from no error.
-> 
-> Fixes: c92dc856848f ("ext4: defer saving error info from atomic context")
-> Signed-off-by: Mark Brown <broonie@kernel.org>
+Hi Jan,
 
-Looks good. Feel free to add:
+Thanks for the review.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+I agree that ext4_fc_replay_add_range() should check EXT4_INODE_EXTENTS
+and return an error if the inode doesn't use extents. I'll add that
+check and explain the restriction in the commit message. I'll also
+look at ext4_fc_replay_del_range(), which calls ext4_ext_remove_space().
 
-								Honza
+For the helper, how about ext4_fc_inode_format_supported()? We also
+use it for inode and create tracking.
 
-> ---
->  fs/ext4/super.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04..ab5a9ad59ad7 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -713,7 +713,13 @@ static void save_error_info(struct super_block *sb, int error,
->  	sbi->s_last_error_ino = ino;
->  	sbi->s_last_error_block = block;
->  	sbi->s_last_error_func = func;
-> -	sbi->s_last_error_time = ktime_get_real_seconds();
-> +	/*
-> +	 * A time of 0 means that no error has been recorded, both here
-> +	 * and in the on-disk superblock, so never store it for an error.
-> +	 * The clock can still read 0 early in boot on systems without an
-> +	 * RTC.
-> +	 */
-> +	sbi->s_last_error_time = max_t(time64_t, ktime_get_real_seconds(), 1);
->  	if (!sbi->s_first_error_time) {
->  		sbi->s_first_error_code = error;
->  		sbi->s_first_error_line = line;
-> 
-> ---
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
-> change-id: 20261216-ext4-kunit-no-rtc-f62cd568099c
-> 
-> Best regards,
-> --  
-> Mark Brown <broonie@kernel.org>
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> Why is indirect block based inode making fs fastcommit ineligible here?
+
+Even if the block mappings haven't changed, replaying an INODE record
+can reach ext4_find_extent() without an ADD_RANGE record.
+
+If ext4_iget() finds the existing inode, ext4_fc_replay_inode() calls
+ext4_ext_clear_bb(). Later it calls ext4_ext_replay_set_iblocks() for
+non-inline inodes. Both paths skip inline data but assume the remaining
+inodes use extents.
+
+That's why I'd keep the check in ext4_fc_track_inode() for indirect
+files. I'll make this explicit in the commit message.
+
+> Why indirect block based directories make fs ineligible as well?
+
+You're right that we don't track directory block allocations directly.
+The case I had in mind is a newly created inline directory on a
+filesystem without extents. It can be queued for CREAT while still
+inline, then switch to indirect blocks before we take the snapshot.
+
+ext4_fc_commit_dentry_updates() writes an INODE record before the CREAT
+record, even if the directory isn't on the regular inode queue. So the
+format check at create time alone doesn't cover that conversion.
+
+I agree that forcing a full commit for every indirect directory update
+seems too broad. One option is to keep the directory early returns in
+ext4_fc_track_inode() and ext4_fc_track_range() and check the directory
+format in ext4_fc_snapshot_inode(). That also covers create-only inodes
+while journal updates are locked. We could then fall back to a full
+commit if the directory being snapshotted has switched to indirect
+blocks.
+
+Would that be a reasonable place to handle the conversion?
+
+Thanks,
+Lingxing
