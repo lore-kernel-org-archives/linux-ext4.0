@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500785;
-	b=BswTDMBYs9IiasmtW/QBcdZuCQMOHxhxWGX3CzR7VhfyCKkZuGczVwGFiHbYbgOCdMYy
-	 VWGz9rPBbSPt5/q6J1rcMvjQbpN5VA+YtRGoHM/b62LYMbwGPj/jdOjbHuyv/5Mt0bh+1
-	 3H8fC7iPfOvhLtfw7rGJeVSlUWL11OAYVFNLO5uqx/OpUmjoFA38nXhxqDi7E9EyzR3m8
-	 LZinMxqMkNm3A1nNLMZAzxojC3vc5BEr5PXx0v3ZBUxh6lGm7mGBqClhJadAmysq7POB4
-	 bjp97NkY44X9kjNqxYf71eDplJ5amp2cVzv18Bvqa19NJ60po6HPYD1w17wqN7NGaJA==
+	t=1797500792;
+	b=pnGyBGPoi1Xjp5kmABUkRpfYsIKL3LkrinDgUZr6JWPx8HRzu/amlRGtVJJsortoGcV7
+	 Yi1YHyW1gMFp7GcavbZJ+iCXQ0v998c5JcB8wXpx4xg9l1L+2jPJS8QadrNor0y5KPv5r
+	 GWDsdj0QQiEm7kJYBVAYJUAEMDlGJIqsUAY2na5fu2HH0ac16sdKFAYyPK76CguabqTzm
+	 uvakbgOcpWLwR9D0KOpLL6SYScRk3goxNDLoNHQikDM3y0SEA/T7vMIzMXZmAmzBpXZFy
+	 Vx8l1alZ4PvxOkX6wouD0CADXlymBNV0cvWVkl8zoYf5dxW4sZKdrOw3JmuWwad57hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wDKufcqQDR3gISXUPcbLBWb4+oqW/0INGfy32XPU0BI=;
-	b=tn+U+tTya1rnlj7Gipxdej8OqV6INg2LRpuzMUOiKxCTYxbnu+Ag6A43WAfnMjRobAdM
-	 bA8REZNmlMjkHyY2eyrulQ90ysyQfy34mRbaTSjFmhoQ4CHOoIrLxXdwIZe0WrrXxMU+P
-	 aSzPdY/8JnTOEi62tKcPhffwX/E0Zt9vECyii07PKEYQX1q6kHucg4pe4hqIlSRgM+lFH
-	 cXH7XODQp3g/JIwrJXdIBapuf09dwGzQBaOcwpIZZnLJO7nrgTMcj909qkEqh+gB5+5bS
-	 3QV4OXyr1nC4fiOsVzAMnuuM1CHAVqC6cy2Kk5T85+d4o12jckOBrZkD3mwetCXb+UQ==
+	bh=+8qQLpYZLNp7jc9c1wLdYVGFcivvgj2NePONmoxRYbA=;
+	b=K2K/QFyFQx2IenGlQKplhWJyoePM2R6c4b/UTAxMxyLSG7adWd6lfBwDGVIHHBuPNhbv
+	 gHvS6D+zDwy7cv92IzCMd/9dal1jBBk/uuF2zxc5dZ20WF9c36EWXXB5pxq0iiKx55nr+
+	 6XF+4NjFcUY6xHLa5stvk1sZAPbzg583b7BgHn27PVzOgeA0hjJ+N16s5dpeFkBnqk9Zt
+	 emXINupuC3WN/vcxiK2hrPv3DkEmtctEBJBn12ZeYU5tZK08sT0+EO3VG2Fn8iES+Z0ux
+	 s0v1MpJTebogiZAXfOab8twwXYQ0QvbNFJcRVq2JLVIHifn2p4NEpcvT/HeFHWvbbZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUMTsA0D;
-	arc=none smtp.remote-ip=74.125.227.129
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvLr5Qmx;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34476606A31D
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 09:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34476606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92A9606A31D
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 09:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92A9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUMTsA0D
-Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b863a0a63cso305729a91.1
-        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 01:46:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CvLr5Qmx
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b8af9b3a7eso299400a91.0
+        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 01:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500784; x=1798105584; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797500791; x=1798105591; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wDKufcqQDR3gISXUPcbLBWb4+oqW/0INGfy32XPU0BI=;
-        b=pUMTsA0DguqCRle/YveaZwvAefq0lq+Qwnehpdr3g5joO1XE1Fjn2f7bTMio2B7DIJ
-         dH5AVxZmv9cT7R50bKr2q1YDK/DwG2iDN3sbtprhIrauMIrW/Nn99L0yaNJOZHcWEgAb
-         wYn0QU9pj4UUB8lp1ahta295Q8V/Hvr8BA1cqr6Aj1/KU+VtZm32cYa/xBmugd8da3aM
-         1fXJ3s41qkSb+sOvjIN+DPPgO8dKUaDLCOu5UsLJAYwDx6TAaF9Kl7/sDVCfL66qj2fy
-         trCnsiLhx8BqEJSBgB8t9Tzuo3R6TM2DnyBp58UYXMqHplI/IbJisGHm1dd4Ggt2EMGW
-         cc1w==
+        bh=+8qQLpYZLNp7jc9c1wLdYVGFcivvgj2NePONmoxRYbA=;
+        b=CvLr5QmxfIDVo5E5MDMUgSDh0PAOzo+DQlZbpymqacs5cbF9o0L7WCGXFnscmLP1mA
+         zW/tTi1s+b91H1eVF0Jkq4iZhPVYGqRW3UuMjTTWDUcLovykFTF1TeIA9N9qXlFVC3pt
+         M8czPZ66bO4cUvrndcEeC7N+J7GcbHDpUC5UotsqGiCoawIQugsql72DWU0mNy43iCsH
+         cXvIbnU2aaNnRXdJjydY1W5LNGWiX+lBbTr6FE6sc83xX3SB/MTcFWicaE71xTmvi5c2
+         yAnVZqx1oJV5Zf2XMhGDbgEsslVGhdXYkiqmavg+T6yMdY9+sue7FsuCJcMSqm34XGn+
+         CD0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500784; x=1798105584;
+        d=1e100.net; s=20260707; t=1797500791; x=1798105591;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wDKufcqQDR3gISXUPcbLBWb4+oqW/0INGfy32XPU0BI=;
-        b=e8v962VV53icKdDwH4wuhUhSJrDJDv+XY4FEs/ARJ5V2u2OpT/1K2m8rYw/sUOKhrb
-         B2jqbYRYiPTF1/6AKiSN5PoEI/0AsTxuZtiOLHfrBrQjNWYqSRLjMzDpMPLX1MsGUUmx
-         LROZIobGyrzTEdq7ceQD3tSEftYJ6usEg8H2xCugrrBxY1zjjZgTt+RHQZesaH+c72UF
-         x2PR54uso71YmNcV3XSDY8H1dKPYWQywAVFxs+ZOhH3GLiZG00UWdMqeYETCGp27Dtrx
-         zZava5fCqiSsd8ZKLshNNuj0JcgZ+ctL8wpGCyFcU4xwCsdt0OeXMEe2DP8tZbLG8UU/
-         rCyg==
-X-Gm-Message-State: AB4q+uEFPYd3jbi/k+QUMQZ2fy/j5lKTxvA1LiHtWSdwvHkBrDEawZze
-	JWwWb6o4L60ImMWVHdV6IbJeEasOgQbDiypYzFymEFjDo5mXEN0oVHxBeMEvg9nk
-X-Gm-Gg: AZFdTZcsHmPpWecJA4a1jFQhObcZiCZRbFTrH7PpNX49d9PM/wxj8fI+ceFlwBLIkwz
-	yBC97AFzobeMLCaLvCJUuq4SThLMd5tiaQLSHwxOdzGJ413BLRFTSW9gRP5O5SnXOkbtKgLbqN5
-	wl0exPA9ELocdtaruTY1rEK/hnEJTtVXWUxS3qbS+9/gCM2BN59fLP/9zxlT0c7il4rk8BMJj3B
-	0+HIdugBvdSa8x+clGMJaOu9phdci5PXArYwSYDSkaRYfJe7+3urYYQvi/2yDmr7o1wq6MhAvyJ
-	P0hc8ZGORtxDfbf7TexfYotz7hf/6IytZ/S/JRf+8toHpAo3YQfm/gwB0AHzicjwMH4t/T62vBg
-	XELsi8AqxiGYo0cnL8AmOOUhZns929cClbFlv6pRq4rmX9JsFbzLBtm65qdtIIR4qT9rfMKaAP+
-	QG4DltPI0NOW4O5UGiqedJkg30dGtm6mKzTyR1DAAGiJZvDfwLZPDnLxjQZBsdHhvbVDU+qU0HT
-	J9gsdUSuYgaw53gZSl9XJXWKiu4Udtp4hRyF8EnveQWZCNhX1s6Izyk3lnFJqFVlRN09Bv1M8NG
-	D6khm6DvsIq+ySWEUSZT3AArFRdNKkOyPVLJQfii5TDLM/lTMc6lCjU1okr1av3FGTm0xuBQ
-X-Received: by 2002:a17:90b:51c3:b0:3b9:4809:894f with SMTP id 98e67ed59e1d1-3b9701cc387mr1072951a91.19.1797500784397;
-        Thu, 17 Dec 2026 01:46:24 -0800 (PST)
+        bh=+8qQLpYZLNp7jc9c1wLdYVGFcivvgj2NePONmoxRYbA=;
+        b=y2U/a2cizpWJOyy21xydejkil+LIpxGBq89VHyq+A92q5Su9X6ak+VS3wV3Ft+RTGd
+         bFzmVHt+H3F8LJ8aVaBFGUoBDmD/6xo2v12iSJRpeHnpsxj54XimehlL6jZpm8cuNeYA
+         9ZjK9vN7GVynr+hMSDbmB6gI7SxNwO+42Rxq6qA6xlaUNP4oud5mBmf30U2Vo1WXTYD5
+         j01/HKh71a6Y8fzTwxhwdsWbPUonUXQ5DlDou1IzsPgGqp3W9XZWpgTAzIsBSxj4ewxa
+         1S6hIhg7FFjAB8DV7pocR/E2w0TVXDoJFpLGMnYpZ9V/uL81C7gHhMNhDTJMKvCmbyaX
+         7w6w==
+X-Gm-Message-State: AB4q+uEn3fttSFcFVZJKMAJVCXASz5sYpd/RkMlkluO3BiYCbHH0hKyO
+	MVoHePlbZIGmkzZrVj3yQL6Hh7CsTbznSRqStIsCDiHp3ClguzB3U8z63mwgBGtddaxfDw==
+X-Gm-Gg: AZFdTZc/fnSqcdzyjs5qwrWbYZuI8vD64ZmM6WhF3l31KYjkg/YgUL1gGE6mcFnTDC5
+	qmg9oZ9X+QEZ9fm2Ge66JByC2UW6Uwh37GW1mxXNFdP363Ras7yL2Y8/y0jLUvu7PtBrBuJQjR2
+	P8RHq508yZcskb7EEb6FAXBXCN/9ptUUFJXSnPt6vJ5u5OooCdGKXBtNLNRn0uxffWSn7jvVlFH
+	6lS9c3n0zhRxwYhsul3y+dFgC9Y6JrtCkRQ+TPmu3lLEiKF/lCyIKRmqJR29EkKZRTQDOESSLrk
+	rQECL2v0lVEEnwZpK5FEChY/K3Dp2mPtLsfPfpHjrIeOyyfY5dmOsIaKtBpyLnX35AyDgToB7p1
+	TKNCyrS9cTwxyDsdA6051O4wlB7Y7ekj6jqKPsJHuCK9GuL2A4LcfyE1h1MgcW7/7jkqGXzgGxK
+	DA3xJinryRIomG/aEL3bXEzPtNkjkqw7Eh7/vz90K9t+xi6jJZHlu6POGmBxxYiF2v+j1YXdV2O
+	14l8jrsyVV0FMgiGhi6IuMpaAO6BP7sIOqJYnuaDpM81o9+8/jAISIqL6JcpIVc0FCWi9cYvBBo
+	0PG+HvWdMrwJuKSHVnzC9dtT+hxdmA0WoFVCz1/iXE/W/a9zqDTssFOoxY1Mad4nOH44BPhC
+X-Received: by 2002:a05:6a20:3c8e:b0:423:e77a:845e with SMTP id adf61e73a8af0-429e8f8ddc2mr1598468637.21.1797500791188;
+        Thu, 17 Dec 2026 01:46:31 -0800 (PST)
 Received: from yifei-server.wingtecher.com ([166.111.80.238])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm6026141b3a.9.2026.12.17.01.46.20
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80e873sm5813164a12.2.2026.12.17.01.46.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:46:24 -0800 (PST)
+        Thu, 17 Dec 2026 01:46:30 -0800 (PST)
 From: Yifei Chu <yifeichu24@gmail.com>
 To: linux-ext4@vger.kernel.org
 Cc: Theodore Ts'o <tytso@mit.edu>,
@@ -83,9 +83,9 @@ Cc: Theodore Ts'o <tytso@mit.edu>,
 	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
 	hongao <hongao@uniontech.com>,
 	Yifei Chu <yifeichu24@gmail.com>
-Subject: [PATCH v2] ext4: clamp implied cluster allocations to the maximum extent length
-Date: Thu, 17 Dec 2026 09:46:18 +0000
-Message-Id: <20261217094618.872918-1-yifeichu24@gmail.com>
+Subject: [PATCH v2] ext4: fix use-after-free in ext4_seq_es_shrinker_info_show()
+Date: Thu, 17 Dec 2026 09:46:25 +0000
+Message-Id: <20261217094625.872977-1-yifeichu24@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
@@ -98,54 +98,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a bigalloc filesystem has a cluster larger than the maximum extent
-length, the implied cluster allocation paths in ext4_ext_map_blocks()
-skip the extent length clamping done for normal allocations.
-get_implied_cluster_alloc() can return a mapping of up to s_cluster_ratio
-blocks, which is then stored in the 16-bit ee_len field.  This can hit
-BUG_ON() in ext4_ext_mark_unwritten() for unwritten allocations, or store
-a truncated length and a wrong unwritten bit on disk.
+ext4_seq_es_shrinker_info_show() records a pointer to the inode with the
+largest number of extent status objects while walking sbi->s_es_list
+under s_es_lock, but dereferences it after dropping the lock.  The inode
+can be evicted and freed in the meantime, resulting in a
+slab-use-after-free read.
 
-Clamp ar.len at got_allocated_blocks so that both allocation paths respect
-the maximum initialized and unwritten extent lengths.
+Sample the inode number and extent status counts under s_es_lock and
+print only the samples after dropping the lock.  Use the same sampled
+all-object count for both choosing the inode and printing it, and clamp
+the separately sampled reclaimable count to the all-object count.
 
-Fixes: 4d33b1ef1099 ("ext4: teach ext4_ext_map_blocks() about the bigalloc feature")
+Fixes: eb68d0e2fc5a ("ext4: track extent status tree shrinker delay statictics")
 Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
 ---
 Changes in v2:
  - add Fixes trailer
 
-Tested on 7.4.0-rc7 with KASAN in QEMU, using a 1024 MB image created
-with "-O bigalloc,^has_journal -b 1024 -C 64M".  The reproducer writes
-one block and then calls fallocate(fd, 0, 1024, 32768 * 1024).
+Tested on 7.4.0-rc7 with KASAN in QEMU, using a 512 MB image created with
+"-O ^has_journal -b 1024".  The reproducer repeatedly allocates and
+unlinks files with many extents while eight threads read
+/proc/fs/ext4/vda/es_shrinker_info.
 
-Before: kernel BUG at fs/ext4/ext4_extents.h:193 in ext4_ext_map_blocks().
-After: fallocate() returns 0 and no BUG or other report is seen.
+Before: KASAN slab-use-after-free in ext4_seq_es_shrinker_info_show().
+After: the run completes without a report and the reproducer exits 0.
 
- fs/ext4/extents.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/ext4/extents_status.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b65b0261e..1f7ed1576 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4509,6 +4509,16 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
- 		ar.len = allocated;
+diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+index b7fb8502f..bf856f925 100644
+--- a/fs/ext4/extents_status.c
++++ b/fs/ext4/extents_status.c
+@@ -1816,6 +1816,10 @@ int ext4_seq_es_shrinker_info_show(struct seq_file *seq, void *v)
+ 	struct ext4_es_stats *es_stats = &sbi->s_es_stats;
+ 	struct ext4_inode_info *ei, *max = NULL;
+ 	unsigned int inode_cnt = 0;
++	unsigned int all_nr;
++	unsigned long long max_ino = 0;
++	unsigned int max_all_nr = 0;
++	unsigned int max_shk_nr = 0;
  
- got_allocated_blocks:
-+	/*
-+	 * The implied cluster allocation paths above bypass the extent length
-+	 * clamping.  A bigalloc cluster can be larger than the maximum extent
-+	 * length, so clamp here before the length is stored in ee_len.
-+	 */
-+	if (flags & EXT4_GET_BLOCKS_UNWRIT_EXT)
-+		ar.len = min_t(unsigned int, ar.len, EXT_UNWRITTEN_MAX_LEN);
-+	else
-+		ar.len = min_t(unsigned int, ar.len, EXT_INIT_MAX_LEN);
-+
- 	/* try to insert new extent into found leaf and return */
- 	pblk = newblock + offset;
- 	ext4_ext_store_pblock(&newex, pblk);
+ 	if (v != SEQ_START_TOKEN)
+ 		return 0;
+@@ -1824,10 +1828,13 @@ int ext4_seq_es_shrinker_info_show(struct seq_file *seq, void *v)
+ 	spin_lock(&sbi->s_es_lock);
+ 	list_for_each_entry(ei, &sbi->s_es_list, i_es_list) {
+ 		inode_cnt++;
+-		if (max && max->i_es_all_nr < ei->i_es_all_nr)
+-			max = ei;
+-		else if (!max)
++		all_nr = READ_ONCE(ei->i_es_all_nr);
++		if (!max || max_all_nr < all_nr) {
+ 			max = ei;
++			max_ino = ei->vfs_inode.i_ino;
++			max_all_nr = all_nr;
++			max_shk_nr = min(READ_ONCE(ei->i_es_shk_nr), all_nr);
++		}
+ 	}
+ 	spin_unlock(&sbi->s_es_lock);
+ 
+@@ -1847,7 +1854,7 @@ int ext4_seq_es_shrinker_info_show(struct seq_file *seq, void *v)
+ 		seq_printf(seq,
+ 		    "maximum:\n  %llu inode (%u objects, %u reclaimable)\n"
+ 		    "  %llu us max scan time\n",
+-		    max->vfs_inode.i_ino, max->i_es_all_nr, max->i_es_shk_nr,
++		    max_ino, max_all_nr, max_shk_nr,
+ 		    div_u64(es_stats->es_stats_max_scan_time, 1000));
+ 
+ 	return 0;
 -- 
 2.25.1
 
