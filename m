@@ -1,99 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797519881;
-	b=PTikNAp9RN6yEcNq+X/fdHnhSBDcOQzZTIlNl5SULV7uifZ79w+Y54N8wHc4yaZkU6q1
-	 KPe0WZVXAZm5IC1z837PhHAEn7wT2PN23rOY1rMx8Z7rptJvv1MuuyJoG1ZAt/us69qT2
-	 ZM1yVuAyTWaDglVHc8KJWNTTm7AY8YEYJ216isYbylIiZPUgzDP6zCfgmnemGXMW8cRa+
-	 Mmak04VTrprnedZgB7iPrphQ2BGTisNd0gi5MQ6EA7NLfgJ9CkEFm50mlTBs5Yqi4+hcl
-	 9gNAxJoVyW8MzTjhyu6UY1xKvUmBxACSt8xYYcfR79w38266PkodrbeedStQ2dA+Tyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-	b=Ys5ALGFXJ/805F7bgmzzx2v+Xwo8I3A1nrl/xvN00YLeBg0O9hH1kvdM+SfriYx5FNCV
-	 WF5+fEjNggRo67f8zqqlbc3tNGzQxdo8PD4hlB5Pz18YKmG/nHDalU2F6LZPKxGhNKSkO
-	 AOG+xg54sOVNH1bH21xHp1ewCORcDXmKHZTgnmyB/gbTUbHFeRfT7O5KSl6K0mWk8xa55
-	 H/LQt7P6AMhu1/FXRtLBEpusaQ+HKNjVvvqm5mv6+81lsNKVM/ya8/A2MsAw1FvHYcyDa
-	 G8GVbvFgY6/YNNmcTn3j4IpXbzsA5RI3ZjDZ4D5MxjcKlxRtj6kU6pdqZC3UeE1CRDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797520279;
+	b=jvRl3NAB5ODDY+Pz61r0whhod6fCC/0JU2xnLll/jry4GvB1OQRcY0Y4KKTur5s3+Bs0
+	 zxpaOeju99RvHFOTDcCZKipz8RcGKbanawJezEyQfoDUfmS7wCzKAql/GIFvyM57xgKtn
+	 X5iY9Vp7bcEoUUBM04Y45xrohYDcTyMv0hQ32qOPZqGoFz6u0zADzgai2jJDnO3tNmMQy
+	 0yxJjE30DTLhH1zWBcviAEVblScyWIz9MCuaILTQXQAacvP1L/fNRqSmHYveBcuyr3mVA
+	 z39sSuzyPrcKxEjfbSzj8ISz+dHXFF6iBhuths9rx0zHHEUGTwr2Cu5SEXnWi2UTbvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520279;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Flag:X-Spam-Level;
+	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
+	b=dJyUfZHG46HFJep1bPVuhnRVD8j10WxKSh1lW296kc6R1plCgrhtplAhW1Nliqf/pN+V
+	 vf6xRVnuRn+KbHHohfRA6vsCzmh4antAqfisLYtZDvd0P2S7RPF3woHY8/Lf+aznhdOrl
+	 YTnU3SqAyxUxQtuHpUk3IVMbpqHdFq3j/cHSzkpUbuc7gyQjWo15CuDy0wuvUiDFyHiTw
+	 EiNIRvAEqksDdsEuv4vI3VM3mPaeAPXFHorygWDHElhV0knmw2mFY9fh6g2zaVf4r1IrA
+	 8LnLOUZaPnZlpTqpQtuanoS5/PHCjHbNBhyB+MFZc5G2pUZh5sGjwpeBlFbWFlivWQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="1Hx/hA2B";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nsCL5dJV;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1hIePlA1;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=goQuot+B;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C406606A32C
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 15:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C406606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266EA606A33E;
+	Thu, 17 Dec 2026 15:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 266EA606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jl9T+8UB
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4680a0a0552so11599fac.3
-        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 07:04:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797519880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EkfpphSWJaePtesoiHhE1ZdTZkGWE+wwQeFc6S4DrqRbiO0sHBIxuGP8voKN2/aWZU
-         D7sCTdZY36cXS9QR/Kx7wlZQCeXnnvHQVKZUBJd9a45fLKrTg2jwjDsmPOyZEud82X2j
-         pOId2QH0zs3Oj4e29B17SVkW7uCEN6P25p2k2bd4UyZ+hBBFTEPeX1N3XRh5Ka7uL9yQ
-         tKesL8HOeuiymR8veNFMH4IDYuh7oLYtmy5VEgDqGlA1awEZ7u2wsUW4QdW2d9MN7OUb
-         JJoLCsWaanhK/A38NnX4MEqm6yRemYCIe6hKH4yrVJP5Kl88w4n3wnf49pUFsO5matrx
-         ZXYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        fh=NffGspn/MXCeYHykTCXuOjb95stCr8+eFc0xHXfWB+Q=;
-        b=FRKAEP6JOAzrn2f9X/vdLkhIKSy9oBgikvG9aGHCbjt5kjLZoA2mIJvWmjpGwKmsXJ
-         sPRq4wFQaNoGw/Ghd/9CZj8Xu2lWDDm3jiMma14oSYsSugSx64M6p5rnUO1rzHZSVf1N
-         uceJfsimuqPlsviq3J2A7AwvylpZ+A/dLHqNOem2I6zfvjmxUILd70anWKd9BTKM3KME
-         mD3N6yM59SsHsT1gUBK513bodHYjV7zMSFFqt/TLb4GjSI3YONUm0DcIC2D/GJ8uY8MC
-         CtAWCmhEytN8cS/hhmGtU1bcckmBnvmF8XOIGOYv4Fs2DOWmwgj8ybS23NnaXwZ8tI4M
-         cR+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797519880; x=1798124680; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        b=jl9T+8UBEc+TNPD3KA2qeEOCcUEdA/0xWVZWCzShP9VToWMl8/Xh9mV/k/McuszfhQ
-         5/Spb5jI7IKWmd/8Mc0hhZghiMAhGrHWNVd8kABJ+DFQVdfiKIR73SAjZ87R6wVuRTTG
-         X5OYMx5cpYNR0QQOoAvax1ScWYYgNuk+CSJ12t8ryyztwfgEhq4nhEzzREG93f68KBz/
-         WLl6ch/ViHs2S54yt2ROgyAPIJkPI2ouPBBe5EIIeYCRoXRrt+SjmtUSpjZrLyutHVRo
-         mANhv5q0Vo61eJbVUsQqZs+kfIA9lYsQ4vPmsICsA69ojHK+nwpn96Boqhs+kyZDCeFz
-         AvFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519880; x=1798124680;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
-        b=GVfpDyd5r4ttJEVHQDJ84rhQuPM1vJPpFndtyk1m6SkFry0WStzbv7rGGJotlEOGFm
-         Mqa4GrV186nhQP/n2jNMyGdqsvNkZQCUOj5rwwEFFAscrj3L1dtFvuNpgAc9JKlG3lLQ
-         kR2XFvrE8a+LfpJBIPNReC2O6wAb9pmChk5NDUHcW1DKK4eFzUMkwTOJZpMysN9rWHui
-         8ufM07kMPeUI2J2d+L2M3HMFf3xEG4j+7d36RjCmqw4I4GnbKB7LoQZGVh4odGLJTwWq
-         5YZAOoiOANGK9LPvLxLahE/tF2c6s0EmhLVMQdo0wvu4XWZxgOSl0nkUpIMi/9SfacTI
-         J1cw==
-X-Gm-Message-State: AB4q+uHod0BAc4oNuwQ0A0RU/882WPltaNN0j6yxbLhYC0HMXJN0CgwY
-	A/eK4h1gTT0TwJyYm4JYJLbYJYlUrLWV4sju9+ijDOsmav2uyrDsQZjy8NYH3ieUKbbi+tuCykP
-	l8hJF5fD4VVwf/0mrHm13L0GdVAhKdHcCXRpzLvRZ3Wo=
-X-Gm-Gg: AZFdTZeVuXojt0NlhoFDVA3pG636JMg6fTv28a6sOXS4T7FO496UqDBm9h2Jr4y8d74
-	04IjaQc138UhZX1ndplMehWaMv6XVjsa6q4qrFLJyF2nL0mMgbwvalVWwPINWI0PIi+rfTrHZWT
-	7jKIjGy+wKxfKfJmLMxYxoR3yy1Xh2g2//mq4c9N/8Q6hDHEYVhbuQ0vBmHlAs4160Q0pNm76hX
-	lTIL4cT2tA2A8RTVSVimryEH6VSvZAglzb5jrDlljeUyilVka7NKOhj+23exr4Q2UnPMooo2D9+
-	WRr9tHoqh8PIMBV0+te6njhE+1zPKcVoYhNX9mE9XdQ4hv9X7ifP6sG2LcUlTut1XENtM2ftxd+
-	1Kyv8WQYOMcrrUJMNgecXdnHS7lze9gO6C8TbW1CnE6Pd+QgZLvCT2nX5uFGOepBnLWKbXPI3S1
-	e+CmE=
-X-Received: by 2002:a05:6870:b295:b0:46f:5b3c:90f1 with SMTP id
- 586e51a60fabf-50c8d857b27mr2222250fac.3.1797519880145; Thu, 17 Dec 2026
- 07:04:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1Hx/hA2B;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nsCL5dJV;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1hIePlA1;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=goQuot+B
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 252F41F44E;
+	Thu, 17 Dec 2026 15:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797520277; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
+	b=1Hx/hA2BliP2IISA53EKcekSidhZfshPFUnLZ03uwoEsYHAOn8a6UDYQX+SrLGb6ZaQS+a
+	Idk8egY99t70eVTiV8jEVoHuh/BM3lN9FNh/thiYP59QLoDZtvzx3K+PWzwiDqpO7hb9af
+	y3MJhVOIbxKdVUEJCd0FIkk+4Q+KYzU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797520277;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
+	b=nsCL5dJVc8h2IQyEjfKrLMTegYPJ4zUUl6O5uuKDE/03JBObXOrzyAxocmpPsBajXYkeAz
+	Pg1w2nmPw2gJ+ABw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797520276; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
+	b=1hIePlA1RK0WSRkLpmKAa3M2xv1ofa3a8rYOvLk5m91xXNyGOFa7FPxdz7Vd+jVx3eTAbW
+	WXV8RR8KP62GdZU7umIk4TimUYndbJRkA209VWokOTuw2HSvhcegTgIEWdtU2DbRgsF2ld
+	AIkO8dBqcSMCx1grUMjgFIfdFUgylW0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797520276;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7DwIoPajoZnfSaupFVw7/hg0Pk0RjJf1DwJyNghuk/c=;
+	b=goQuot+BsTJv7IJwCBfHvjPXCGcU/ofQvmHuH4WZPmhdeG0rdoIM6fF9ROsRUuO3aAe9fy
+	wtDhpDXci04RpOAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F3DA21348F;
+	Thu, 17 Dec 2026 15:11:15 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id KnlyOpP7I2uSRgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 15:11:15 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 9D9EB19096E; Thu, 17 Dec 2026 16:11:15 +0100 (CET)
+Date: Thu, 17 Dec 2026 16:11:15 +0100
+From: Jan Kara <jack@suse.cz>
+To: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Deepanshu Kartikey <kartikey406@gmail.com>, 
+	Arbab Haider <arbabhaider649@gmail.com>, Qing Zhang <diasyzhangqing@gmail.com>, 
+	linux-ext4@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 5/8] ext4: convert regular file inline data through
+ the page cache
+Message-ID: <bdzj7l7jboug5vu2ggm2xlyeiezdrcnhay52u7pi5uxbdltuzy@vo6d7jij2x33>
+References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
+ <20261214130526.1892040-6-petr.vanek@e2b.dev>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -103,34 +120,175 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev> <sashiko-outbox-275443@kernel.org>
-In-Reply-To: <sashiko-outbox-275443@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Thu, 17 Dec 2026 10:04:29 -0500
-X-Gm-Features: Aa3M54pi5J5X5IGYmE0pEGir7DCiCYl5L_DvDeaTp5yvFi03BCaBjTjNfQDURNg
-Message-ID: <CALgo1C9C-xbC_WpyS-MJpiftJ3R5CYXa5HBrKd6j-mMO-S3fDA@mail.gmail.com>
-Subject: Re: [PATCH v2] generic: kill a truncate just before it zeroes the EOF block
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
-	zlang@kernel.org, fstests@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214130526.1892040-6-petr.vanek@e2b.dev>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[13];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[e2b.dev:email,imap1.dmz-prg2.suse.org:helo,suse.com:email,iloc.bh:url]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Thu, Dec 17, 2026 at 2:07 PM <sashiko-bot@kernel.org> wrote:
-> - [Medium] fstests: foreground sync_range -w can deadlock on suspended
->   dm-delay
-> - [Low] generic/816: missing sync mount option exclusion causes spurious
->   failure
-> - [Low] fstests: stale PID kill in _cleanup() and polling timeout in
->   generic/816
-> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
->   generic/816
-> - [Low] fstests: generic D-state poll and unchecked wait allow false
->   pass
+On Mon 14-12-26 14:05:23, Petr Vaněk wrote:
+> ext4_convert_inline_data() moves a regular file's inline data to a new
+> block by journalling a block device buffer for that block as metadata.
+> The file's later writes reach the same block through the page cache,
+> and when the journal checkpoints the stale buffer, it overwrites them.
+> 
+> Since commit ed9356a30e59 ("ext4: convert inline data to extents when
+> truncate exceeds inline size"), every truncate that grows an inline
+> file takes this path, so an ordinary sequence loses data:
+> 
+>   mkfs.ext4 -O inline_data /dev/vda
+>   mount /dev/vda /mnt
+>   xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/f
+>   sync; echo 3 > /proc/sys/vm/drop_caches
+>   xfs_io -c "truncate 0" -c "truncate 77" -c "pwrite -S 0x62 0 77" /mnt/f
+>   sync; echo 3 > /proc/sys/vm/drop_caches
+>   od -c /mnt/f    # 77 zero bytes instead of 77 'b'
+> 
+> fallocate, page_mkwrite and fs-verity lose data the same way.
+> 
+> Convert regular files with ext4_convert_inline_data_to_extent(), as a
+> buffered write does: the data goes to folio 0 and reaches the disk by
+> writeback, and only metadata goes through the journal.  Directories
+> keep the old path, since their blocks are metadata.  The helper needs
+> three changes for its new callers:
+> 
+>  - Don't truncate on error.  ext4_truncate_failed_write() takes
+>    invalidate_lock, which page_mkwrite already holds, and since the
+>    inline data is restored on failure, there is nothing to remove.
+>    The orphan handling only protected the truncate.
+> 
+>  - Map a written extent even with dioread_nolock.  The old path
+>    journalled the data so that it survived a crash before writeback.
+>    The helper does not use delayed allocation: it allocates block 0 in
+>    the transaction that drops the inline data, and a written extent
+>    puts the block on the ordered list, so in data=ordered mode the
+>    commit writes the data first.  data=writeback gives no such
+>    guarantee, as for any other allocation in that mode.
+> 
+>  - In data=journal mode, journal the folio's buffer, since there is no
+>    write_end to do it.
+> 
+> Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
+> ---
+>  fs/ext4/inline.c | 37 ++++++++++++++++++++-----------------
+>  1 file changed, 20 insertions(+), 17 deletions(-)
+> 
+> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+> index 7a0a18efb753..66dd74eed5b9 100644
+> --- a/fs/ext4/inline.c
+> +++ b/fs/ext4/inline.c
+> @@ -661,12 +661,11 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  	if (ret)
+>  		goto out;
+>  
+> -	if (ext4_should_dioread_nolock(inode)) {
+> -		ret = ext4_block_write_begin(handle, folio, from, to,
+> -					     ext4_get_block_unwritten);
+> -	} else
+> -		ret = ext4_block_write_begin(handle, folio, from, to,
+> -					     ext4_get_block);
+> +	/*
+> +	 * A written extent goes on the ordered list, so in data=ordered mode
+> +	 * the commit that drops the inline data writes block 0 first.
+> +	 */
+> +	ret = ext4_block_write_begin(handle, folio, from, to, ext4_get_block);
 
-Ack. I'll run sync_range in the background with a timeout, exclude
-the sync mount option, kill before resuming in _cleanup(), and check
-that the truncate was blocked for two polls and died from SIGKILL. v3
-early next week.
+You cannot really do this. Sashiko outlined details of the race but
+generally the problem is that this can race with direct IO read which would
+expose uninitialized block contents. And also there's no good reason *not*
+to allocate unwritten extent - it will get converted to written on
+writeback completion.
 
-Thanks,
-Christopher
+Otherwise the patch looks mostly ok to me (a lot of Sashiko comments on
+this patch look bogus because a file i_size == 0 should have
+!ext4_has_inline_data(inode) and thus we bail early).
+
+								Honza
+
+
+> @@ -686,20 +685,10 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  		folio_unlock(folio);
+>  		folio_put(folio);
+>  		folio = NULL;
+> -		ext4_orphan_add(handle, inode);
+>  		ext4_write_unlock_xattr(inode, &no_expand);
+>  		sem_held = 0;
+>  		ext4_journal_stop(handle);
+>  		handle = NULL;
+> -		ext4_truncate_failed_write(inode);
+> -		/*
+> -		 * If truncate failed early the inode might
+> -		 * still be on the orphan list; we need to
+> -		 * make sure the inode is removed from the
+> -		 * orphan list in that case.
+> -		 */
+> -		if (inode->i_nlink)
+> -			ext4_orphan_del(NULL, inode);
+>  		kfree(buf);
+>  		buf = NULL;
+>  	}
+> @@ -708,8 +697,14 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
+>  		goto retry;
+>  
+> -	if (folio)
+> +	if (folio && ext4_should_journal_data(inode)) {
+> +		/* There is no write_end to journal the buffer, so do it here. */
+> +		folio_mark_dirty(folio);
+> +		ret = ext4_handle_dirty_metadata(handle, NULL,
+> +						 folio_buffers(folio));
+> +	} else if (folio) {
+>  		block_commit_write(folio, from, to);
+> +	}
+>  out:
+>  	if (folio) {
+>  		folio_unlock(folio);
+> @@ -2048,6 +2043,14 @@ int ext4_convert_inline_data(struct inode *inode)
+>  			return 0;
+>  	}
+>  
+> +	/*
+> +	 * A regular file's data block is written through the page cache.
+> +	 * Converting it as metadata would leave a journalled copy that a
+> +	 * checkpoint writes over the file's later writes.
+> +	 */
+> +	if (S_ISREG(inode->i_mode))
+> +		return ext4_convert_inline_data_to_extent(inode->i_mapping, inode);
+> +
+>  	needed_blocks = ext4_chunk_trans_extent(inode, 1);
+>  
+>  	iloc.bh = NULL;
+> -- 
+> 2.56.1
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
