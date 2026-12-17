@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529421;
-	b=rE+oSVlPynAFrNrBbu79ENAfOQx7eLYG44T8bFAvUeQPQJoiLHzwyBBpngU4I0YpfXEu
-	 o7GRhJbFY6bVRphb+vzLK7Wzy4NVJA6MQZ+NGKPWKgjpaS1lCvBRnhsIwbMklQm3IsWTB
-	 xkBdJW5q4uUEMtwr2+Vt/OVg1fIQQ5sqT8ap1aeNmSho6ioI6/sODVT9yzAmQYBZIbl52
-	 wFIcoCoRwr1TO6LYMWrRW0fKoazZSkcev5H8yz8ITtOE9fhccpg1jmJHcQuH3CeEAAHmu
-	 EMIraZC6KYZysJAyTttLE0eKQ1d/AiXhpcJvEKH4aeHNRHkTLwW/TdpZqazLPpnsZVw==
+	t=1797529430;
+	b=pMziMU2Tdy3GMlPP8C+EBbPLA++IK94/3NDu8wLk0KgaioUyEGOTUoKZJlDt0/ewAjZr
+	 dlMVsZ1fX2H43SaDI2ruCgbbQbyCUVDo4rKeQCDLmIfi7HC8ElLTh+2vojjMZ+h9Lrnw8
+	 cRSkHCmzSuL7oi2LPFsA4QKXmjvKuZEsEVS241xy43raazlK9egZteLFSCoxcJRcSbvr2
+	 y+FHRndc3oQGvUByg13JLGXs0FTuYo8aEeu8wg6P5625I4UG/Oi05fBbSUc5Pqg1InIZS
+	 aNxLlDDegmF4zhkgEiZY6wsRmfpu28qyfyva8qmhsqbpPdmAvY2e9tNDQ/LfcHSlRxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529430;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
-	b=y0R/xhtJ81XTqHE4qcbcAXAdc9S4I9+DlRSvtEjrUXjl9HuSNL0cjhBRQCOEIu2T6uxz
-	 ha5pHuTtswxCzu5CWGsm317q0vf8PWDKurxyEvSJvHYy1f+jrcfw1jiv5P7kD/u4jJpD+
-	 QJcuwj7z6d6fIaQeHvCb3PvS1eF+l+vHZKX4UveeuNUVuYYQEDHvT7VzgWlstCL8JAfRD
-	 P/U60+VxpIO6NvS3zkfsKyWdmo4sBtyzaAm8B3TNUKD/QX1g5U5Y9BT3liF+SoR26u3S4
-	 yVXw4CZZABqOOgPRxFXR+KzIj8+FmvboRAInCxDUgz+AldnEe1jLRWVaCn+mdMoKp2g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7QIU9ZxHFzolt2j73AMePxidfHuz+J1HG5xawWEGF5Q=;
+	b=2wUyemdME0OlZ2Hh4K7gQroiCH+878JtO6ukiB53G1FKirTprTSvTr9DWfBbg5yAwNCV
+	 pLwjVV/Rr0me1kFIVGLxcPIgJqVwvoQ5pClJTcAKhFjJYddDo9Bv43nrXqh9+09ogEfP0
+	 91WfUqvcp06Mii6BesazdAg/j1Nd02PsA4ERXEd2pDdPCep1h6iCFwAA445cEk0mahuYm
+	 P9UGutIamxSO6zHhMBeexqJQEv1DsGHhvZ2cAIfmAZeRlfD0TSqQIysjxc75aJSNLIOci
+	 b6++H/N1WrhqdydsBRC95/v1ARUiyXu5Hpxdmeo/OXu9HTZtDVPflyeHe+Dw2mY8jsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05fkbqrS;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ART7h0Rt;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF74606A33D
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 17:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF74606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53223606A31D
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 17:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53223606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05fkbqrS
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so4555365ad.1
-        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 09:43:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ART7h0Rt
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so78916a91.0
+        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 09:43:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797529419; x=1798134219; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
-        b=05fkbqrS+b/o0mhMncAVbduwdPSgbcHov1cMeeTFE8CItWXqvJyG40NsxHO/h+efB6
-         bqz6bX6ZQA7jyqJ5F1xYDGMZLVpp5DVBH4KZkNU0N59Rv/HHS6GhuAhuR3dkh+IeCErZ
-         11YqV3/F594EI7pn55rMwmTIQliPu1HvnVP2W2UjmE75K3Wc004O977/hBKWf4s4P4LR
-         Wy5VX9ZkA+N6hFb67JuE5WdheGHjlehPLqZEMq6wH2BsH3tnb0jyvyGyDRbyViH9380Y
-         osuwrSieh72x0MFaaZeegdxGHQweUJvZ/4VWAkZ7hKeUztknq234DOnXiFQv+osY9vl8
-         CBAQ==
+        d=gmail.com; s=20260707; t=1797529430; x=1798134230; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7QIU9ZxHFzolt2j73AMePxidfHuz+J1HG5xawWEGF5Q=;
+        b=ART7h0Rtvhd1uuE3GFL+U3b1nldZkRglCuzopgNDZG4bJ5jc+8Y66keNmHXvXkjOuj
+         l7J2Gy9UzJpjaTAAWF5EKPg1KuXezHMZqWDzd8aMio3ogxJy1B5e38RaatxBHasTvP5Q
+         PxKM7JOPM46k9CZOFjWAYwYWwMEDfXSpJtxGxZWE5LZK2LhWmdXYhjOI1JErM+DDj5vn
+         /GoLeegrjgnashhFlXFnw1na6XIkq44GbPCJQhw5kcEKjONn/7hC8qzIOtS2KI9bS0BL
+         3m1N1KDC03gLuewxWdi+qSI6uUFAxGIP7Zw9UhFz5xQ8VQnn4nkA6FAdvwlWybNZYhgO
+         Udgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529419; x=1798134219;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
-        b=wfTkIf61CB6OVtBdYjwdDUPQIHFvSOeV4YK1Y+L1ZmKJ/eQXis53dCxS/LQEFmui2W
-         Zb3KLwCIYstpO7HVN79KUvjd+KMJh9VxXXq/Pv2xPJLnk6urG+TXk7TkVVHuRPGScBtV
-         jcblWGVvaE34susI8N7G5T5I+QJYP+e/9JNUL3jxibuHV+tx006SsqSNyx81DhMSaGA2
-         ATGKcBVMU6UNDsRiPfCGo5fskR66Rm+uBhdDoOCJW8m5Jf3dB5ok45X7FLoR9MrOBfON
-         pFkkF6dvq47hzCxIigYPu6zXaGzo8AKjGOkifWvWViL328FZixSzMcru/M6OV2HR3CE8
-         Wf/A==
-X-Gm-Message-State: AB4q+uFz7OakkOM9G/ydcHoUh4j47IZRGlWwUyePmQipPc9+uNOvgXxC
-	Q1gkQB3hFO9W3hFyz/O5aSQo5dQLJhlGYFdIsjBEpSFtj4oket/tUorrv8uoAbc1ySt0XQ==
-X-Gm-Gg: AZFdTZf2/NmxvNpWbZd2wcg66kEf9U3uPLIZgmsyQF5A31SuEHqxEFr5+G0C0nADYIX
-	b2M6eZoHSjmbJGPnaYGxKDQlacxGn7IIhADm5xaM0k8fhbl5bDFRyiBCBaiylWQnQRPULfO+viw
-	aRHhW2aYdLPDwZ/uJAuLCoraOPEIRO3ay1ue7BDVXRnevQpwJDORsmFyKD/2+nD/zY6TI7F+hJS
-	wFdgKNF98pBaFMjJETBj0EpQkMEfqK8u/2S143gGN1qJFv7sksspTJhBwJzBonc89PeoUC853t+
-	Skvns6nFgHcwuqhRrp7pTP+ienlAe5YY25qcQwEaPUEo9PVMoCuugRSE60gqyS1y+PCtz66d83+
-	52VIUJO0yyADskTJEZY2r24rjhlnXjoC9WvtF0MOeLJ48jAVsSXmf7cnjUbmN6wePdSo8PnP7bA
-	zmwD2VmHzsW0D1g1mCuOE0PUH2JxRpPiXiLS5A/rwS/NwwFQhpnyif9GBW86gzA9G2zwPFWv25+
-	ukNXvEpSUAsFMq2y4nbImGs1isyodhepcXg46eNXYkLX0b4PkVn74qskQpKYdyWK5pXJY7flh4i
-	OuJTz+sq4sagGsZbRy722z44TQvaiQHF40WPjg14boK1C6f71wLgJiL5vaodgPY=
-X-Received: by 2002:a17:902:da88:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f5490220dbmr24649415ad.42.1797529419077;
-        Thu, 17 Dec 2026 09:43:39 -0800 (PST)
-Received: from localhost.localdomain ([61.149.15.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm79570485ad.44.2026.12.17.09.43.36
+        d=1e100.net; s=20260707; t=1797529430; x=1798134230;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7QIU9ZxHFzolt2j73AMePxidfHuz+J1HG5xawWEGF5Q=;
+        b=Hj3m9FGr99pDusbt3cyCOERj9cWy9cF7RPKENHcUg1dJG2V3u2ImNDOHkoLXljhtuD
+         5jXLvgWFnFwdnfVlf9bWJzIY0GtUTvkjab4zyhFzdtb1qG+AbfT5cAzWOnnf5NxRXdm3
+         OQR23D4xiNyjMVitY/kNT3Q1/4uTwumhP4DxX+J0n5JzVZ2uWqItJg4KbGcGfrAGmWxl
+         1OequZLhonWX8T9E2yi4uK/qh4yrrQvn+jFSCJSxgDRUJRxTbqBYQI4ANRTUZnZoVwVs
+         73+58uBvmB0CGkWtdL2gSeqew47c47nOHZj8+ID4IBF4L0cFf6nk5m47gjH0eptyhvvc
+         Jz1w==
+X-Gm-Message-State: AB4q+uGwew6u1ZxYTRRmWZGA5d32BvWHXQyNUJpGdWn0l08rc/+4pZ5X
+	C/zzRFTmHJDLEz5sEsDcfvckqzYD/4xs3dYHY5fdInmvsg+Ldc2XegAS
+X-Gm-Gg: AZFdTZdJ4GMubaF8rCaQD3KsDJWfpXm2HRadCrbWdHcAeu5WqpIyS75R88e4hzl4akW
+	eXz9gSGk/QVXLJhmREqE7kC6NdlD9aYyXKJ0FUIaoeSafrUDrkgzooXB02cKLKdhmrFt6R9AswI
+	pGAz/03DUUEEyANczgOjwPtnCyai2QBgq3i/SWT69ECyps9gQ+bZvyM6tbFJfyBE28BC+0FzWrE
+	BVxsjLT1IJqTxUE0wJVhAm7foDNmhl/uuLU5L1MkCVw8umLzz3uGHdV7aMZ4lLQ+Pap9MzC9QGh
+	5SHRIMRq0IzlvRwcyLWnFnLeOJ9CMCsBRubaYq49FqzUQiaWnYGQp9fiCXDx2aS/7xtKUey8Tge
+	5Fn3j+xaZzeYDqIQnwJr6hG0ttfKXYvBQ9pc9+Q/PufC6NLqo7eoX3rTr9s1KBhzuk1eKfTrMrH
+	wXb/rypb6HvVvE8dijWfApGDF5eN6U0ffYl5VooMGkQkdP+mJPJ7EiBff7P/gnBbIublZblSANo
+	UKybVgIYoSo0/ZG4b7P6FxPnXrMOsflDUEikvfcbdQGzUzArnQ20yNTtTrcro2d/jO/o1meRe/4
+X-Received: by 2002:a17:90b:39a5:b0:3b7:e55d:a1a5 with SMTP id 98e67ed59e1d1-3b9701fa32bmr2212170a91.29.1797529429546;
+        Thu, 17 Dec 2026 09:43:49 -0800 (PST)
+Received: from [127.0.1.1] ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9176sm8845315b3a.33.2026.12.17.09.43.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:43:38 -0800 (PST)
+        Thu, 17 Dec 2026 09:43:49 -0800 (PST)
+Message-ID: <6b241f55.f24e74e8.ee95b.29c5@mx.google.com>
+Date: Thu, 17 Dec 2026 09:43:49 -0800 (PST)
 From: Yifei Chu <yifeichu24@gmail.com>
-To: linux-ext4@vger.kernel.org
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Baokun Li <libaokun1@huawei.com>,
-	hongao <hongao@uniontech.com>,
-	Yifei Chu <yifeichu24@gmail.com>
-Subject: [PATCH v6] ext4: don't lose the split error when restoring the extent length
-Date: Thu, 17 Dec 2026 17:43:34 +0000
-Message-Id: <20261217174334.1082289-1-yifeichu24@gmail.com>
-X-Mailer: git-send-email 2.34.1
+To: Jan Kara <jack@suse.cz>
+Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+ Zhang Yi <yi.zhang@huawei.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ Baokun Li <libaokun1@huawei.com>, hongao <hongao@uniontech.com>
+Subject: Re: [PATCH v5] ext4: don't lose the split error when restoring the
+ extent length
+In-Reply-To: <gggpcyqotlsv77af2exbt6ym3x3qkqs7q3z5ahwdzqiwupv32p@6rnzyqt5pgrg>
+References: <20261216115507.997320-1-yifeichu24@gmail.com>
+ <sashiko-outbox-272962@kernel.org>
+ <gggpcyqotlsv77af2exbt6ym3x3qkqs7q3z5ahwdzqiwupv32p@6rnzyqt5pgrg>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -97,57 +101,14 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ext4_split_extent_at() truncates the extent and journals it before
-inserting the second half.  When that first ext4_ext_dirty() fails, it
-restores the extent back and calls ext4_ext_dirty() again.  Since we
-reuse err here, a successful ext4_ext_dirty() here can overwrite the
-original error and return success to the caller even though the extent was
-not split.
+Hi Honza,
 
-Fix this by restoring the extent length inline when the first
-ext4_ext_dirty() fails.  This keeps the original error instead of
-overwriting it with the result of the second ext4_ext_dirty().
+Thanks for the review.  Agreed, the extra variable is unnecessary.  I've
+dropped the fix_extent_len label and restored the extent length inline in
+the error path as you suggested.  The second ext4_ext_dirty() return is
+intentionally not propagated so the original error is preserved.  I've
+updated the patch and sent v6.
 
-Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
-Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
----
-Changes in v6:
- - drop the fix_extent_len label and restore the extent length inline,
-   as suggested by Jan Kara
-
- fs/ext4/extents.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 125f628..5198126 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -3238,8 +3238,11 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
- 	 * after ext4_ext_insert_extent() returns,
- 	 */
- 	err = ext4_ext_dirty(handle, inode, path + depth);
--	if (err)
--		goto fix_extent_len;
-+	if (err) {
-+		ex->ee_len = orig_ex.ee_len;
-+		ext4_ext_dirty(handle, inode, path + depth);
-+		goto out;
-+	}
- 
- 	ex2 = &newex;
- 	ex2->ee_block = cpu_to_le32(split);
-@@ -3287,9 +3290,6 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
- 	if (err)
- 		goto out;
- 
--fix_extent_len:
--	ex->ee_len = orig_ex.ee_len;
--	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
- out:
- 	if (err || insert_err) {
- 		ext4_free_ext_path(path);
--- 
-2.34.1
-
+Thanks,
+Yifei
