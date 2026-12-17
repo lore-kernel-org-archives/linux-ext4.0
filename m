@@ -1,109 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523045;
-	b=sE8KS8e2z8c4cqrPHN1TqUklVZJnscka55stzfIDPJz3XIcsCqATk9CtuVD3AQNC6Cxg
-	 kE/JFYBBOVwwVnIrvWdhvgUd0M/y1Aopb0kmY2akwLmatMOsLcs5j27SNwiMFm6vi3wbG
-	 yQZlaIOh2xrQBq9ian6i0yVkJ3weiY27FPdkLetweQ/LNYEB2kUV6RbR0u86WEZQVDBHP
-	 zQAqpqrI9U0f3v9OMAlV0FSoefPs44z/Iq0XHuH+UxtReG+KfFPO/J8YkBmdexAgZZWv/
-	 ZDbf9im7cnUGkH4GaEEk3f8942ThGwVXhXM7ybccu5j3Y1pYYKcFDPHQw9UPGqINh3g==
+	t=1797529421;
+	b=rE+oSVlPynAFrNrBbu79ENAfOQx7eLYG44T8bFAvUeQPQJoiLHzwyBBpngU4I0YpfXEu
+	 o7GRhJbFY6bVRphb+vzLK7Wzy4NVJA6MQZ+NGKPWKgjpaS1lCvBRnhsIwbMklQm3IsWTB
+	 xkBdJW5q4uUEMtwr2+Vt/OVg1fIQQ5sqT8ap1aeNmSho6ioI6/sODVT9yzAmQYBZIbl52
+	 wFIcoCoRwr1TO6LYMWrRW0fKoazZSkcev5H8yz8ITtOE9fhccpg1jmJHcQuH3CeEAAHmu
+	 EMIraZC6KYZysJAyTttLE0eKQ1d/AiXhpcJvEKH4aeHNRHkTLwW/TdpZqazLPpnsZVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523045;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=DftcQlAMtZ2UQjdNG37TmYVeRUgD8ggM8BV1LmDi4Vs=;
-	b=gz16eu0B2Zxnk/8gy0yP5rr9TK9RcXBDr9unJzngsPwP20c9LpzlzgghQlhz9zDufPNf
-	 12C43VjZpj/SvyLIJHOcf7ARc3YlQzKkw5d2cOp2iT77R7C0Ivw6AivPUmczy7FSXphX7
-	 WXjqx4/+2/6pI/4JXPZ8/6wivDdpXFzc3Cvmc+9UtX0qowu5FArGC5JvB8T/sLXEIpMNu
-	 ErZmROyfZqbqNEispkweWKhtuBFfScG4/dpoDE6UOR3B0j7gfxrkXQzOAyPRyS9fO9lJv
-	 ppdiYqmVmmsAW2yCf4QVv7su5aAersULoL0VkiBQrFp2MByA7fJ/6WQlOfm+CpAj4mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
+	b=y0R/xhtJ81XTqHE4qcbcAXAdc9S4I9+DlRSvtEjrUXjl9HuSNL0cjhBRQCOEIu2T6uxz
+	 ha5pHuTtswxCzu5CWGsm317q0vf8PWDKurxyEvSJvHYy1f+jrcfw1jiv5P7kD/u4jJpD+
+	 QJcuwj7z6d6fIaQeHvCb3PvS1eF+l+vHZKX4UveeuNUVuYYQEDHvT7VzgWlstCL8JAfRD
+	 P/U60+VxpIO6NvS3zkfsKyWdmo4sBtyzaAm8B3TNUKD/QX1g5U5Y9BT3liF+SoR26u3S4
+	 yVXw4CZZABqOOgPRxFXR+KzIj8+FmvboRAInCxDUgz+AldnEe1jLRWVaCn+mdMoKp2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XxtdJDr4;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OzO3VP48;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XxtdJDr4;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OzO3VP48;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05fkbqrS;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6196606A32C
-	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 15:57:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6196606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF74606A33D
+	for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 17:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF74606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XxtdJDr4;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OzO3VP48;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XxtdJDr4;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OzO3VP48
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id B6CC11F74B;
-	Thu, 17 Dec 2026 15:57:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797523042; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DftcQlAMtZ2UQjdNG37TmYVeRUgD8ggM8BV1LmDi4Vs=;
-	b=XxtdJDr4tySnRiKs4t3euIR417K9NfXzqi1D7NLDQnm9Qzvu+M3B5wfgyzdILRnjVBn5eM
-	z4nlbmXiTU52UGja9XJVWQIsx0/9W7Yb3DJy82NuR844/ArRLpxl0gff3FzRFAAddteh1B
-	TeTn/GlqW4L9eQheIj23t0pp8rWwGCw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797523042;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DftcQlAMtZ2UQjdNG37TmYVeRUgD8ggM8BV1LmDi4Vs=;
-	b=OzO3VP485493XnpA/nHWy1JYjNoMucwUsi6764nT9S0lf0j/CkXadY6CbHiyqF959H88QP
-	AOyBUJnLPCTnNJCQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=XxtdJDr4;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OzO3VP48
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797523042; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DftcQlAMtZ2UQjdNG37TmYVeRUgD8ggM8BV1LmDi4Vs=;
-	b=XxtdJDr4tySnRiKs4t3euIR417K9NfXzqi1D7NLDQnm9Qzvu+M3B5wfgyzdILRnjVBn5eM
-	z4nlbmXiTU52UGja9XJVWQIsx0/9W7Yb3DJy82NuR844/ArRLpxl0gff3FzRFAAddteh1B
-	TeTn/GlqW4L9eQheIj23t0pp8rWwGCw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797523042;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DftcQlAMtZ2UQjdNG37TmYVeRUgD8ggM8BV1LmDi4Vs=;
-	b=OzO3VP485493XnpA/nHWy1JYjNoMucwUsi6764nT9S0lf0j/CkXadY6CbHiyqF959H88QP
-	AOyBUJnLPCTnNJCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9D2CD13408;
-	Thu, 17 Dec 2026 15:57:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id +AlEI2IGJGtXdQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 15:57:22 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 4207D19098E; Thu, 17 Dec 2026 16:57:22 +0100 (CET)
-Date: Thu, 17 Dec 2026 16:57:22 +0100
-From: Jan Kara <jack@suse.cz>
-To: "yebin (H)" <yebin10@huawei.com>
-Cc: Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 2/2] ext4: protect ext4_acquire_dquot against freezing
-Message-ID: <d66pesgzkp6osqyapcokrp5y4opgabquepsh7nxvsyu3w6jm72@x3dpyjmlrfdr>
-References: <20261126123611.2517017-1-yebin@huaweicloud.com>
- <20261126123611.2517017-3-yebin@huaweicloud.com>
- <sashiko-outbox-235531@kernel.org>
- <6B1A21E7.8030701@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05fkbqrS
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so4555365ad.1
+        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 09:43:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797529419; x=1798134219; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
+        b=05fkbqrS+b/o0mhMncAVbduwdPSgbcHov1cMeeTFE8CItWXqvJyG40NsxHO/h+efB6
+         bqz6bX6ZQA7jyqJ5F1xYDGMZLVpp5DVBH4KZkNU0N59Rv/HHS6GhuAhuR3dkh+IeCErZ
+         11YqV3/F594EI7pn55rMwmTIQliPu1HvnVP2W2UjmE75K3Wc004O977/hBKWf4s4P4LR
+         Wy5VX9ZkA+N6hFb67JuE5WdheGHjlehPLqZEMq6wH2BsH3tnb0jyvyGyDRbyViH9380Y
+         osuwrSieh72x0MFaaZeegdxGHQweUJvZ/4VWAkZ7hKeUztknq234DOnXiFQv+osY9vl8
+         CBAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529419; x=1798134219;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KJFyKZiqrtWemnjOuJV1YAx5fUIVEHQmvoxIE5wjOZA=;
+        b=wfTkIf61CB6OVtBdYjwdDUPQIHFvSOeV4YK1Y+L1ZmKJ/eQXis53dCxS/LQEFmui2W
+         Zb3KLwCIYstpO7HVN79KUvjd+KMJh9VxXXq/Pv2xPJLnk6urG+TXk7TkVVHuRPGScBtV
+         jcblWGVvaE34susI8N7G5T5I+QJYP+e/9JNUL3jxibuHV+tx006SsqSNyx81DhMSaGA2
+         ATGKcBVMU6UNDsRiPfCGo5fskR66Rm+uBhdDoOCJW8m5Jf3dB5ok45X7FLoR9MrOBfON
+         pFkkF6dvq47hzCxIigYPu6zXaGzo8AKjGOkifWvWViL328FZixSzMcru/M6OV2HR3CE8
+         Wf/A==
+X-Gm-Message-State: AB4q+uFz7OakkOM9G/ydcHoUh4j47IZRGlWwUyePmQipPc9+uNOvgXxC
+	Q1gkQB3hFO9W3hFyz/O5aSQo5dQLJhlGYFdIsjBEpSFtj4oket/tUorrv8uoAbc1ySt0XQ==
+X-Gm-Gg: AZFdTZf2/NmxvNpWbZd2wcg66kEf9U3uPLIZgmsyQF5A31SuEHqxEFr5+G0C0nADYIX
+	b2M6eZoHSjmbJGPnaYGxKDQlacxGn7IIhADm5xaM0k8fhbl5bDFRyiBCBaiylWQnQRPULfO+viw
+	aRHhW2aYdLPDwZ/uJAuLCoraOPEIRO3ay1ue7BDVXRnevQpwJDORsmFyKD/2+nD/zY6TI7F+hJS
+	wFdgKNF98pBaFMjJETBj0EpQkMEfqK8u/2S143gGN1qJFv7sksspTJhBwJzBonc89PeoUC853t+
+	Skvns6nFgHcwuqhRrp7pTP+ienlAe5YY25qcQwEaPUEo9PVMoCuugRSE60gqyS1y+PCtz66d83+
+	52VIUJO0yyADskTJEZY2r24rjhlnXjoC9WvtF0MOeLJ48jAVsSXmf7cnjUbmN6wePdSo8PnP7bA
+	zmwD2VmHzsW0D1g1mCuOE0PUH2JxRpPiXiLS5A/rwS/NwwFQhpnyif9GBW86gzA9G2zwPFWv25+
+	ukNXvEpSUAsFMq2y4nbImGs1isyodhepcXg46eNXYkLX0b4PkVn74qskQpKYdyWK5pXJY7flh4i
+	OuJTz+sq4sagGsZbRy722z44TQvaiQHF40WPjg14boK1C6f71wLgJiL5vaodgPY=
+X-Received: by 2002:a17:902:da88:b0:2f0:b599:8c98 with SMTP id d9443c01a7336-2f5490220dbmr24649415ad.42.1797529419077;
+        Thu, 17 Dec 2026 09:43:39 -0800 (PST)
+Received: from localhost.localdomain ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b4bbsm79570485ad.44.2026.12.17.09.43.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:43:38 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: linux-ext4@vger.kernel.org
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Baokun Li <libaokun1@huawei.com>,
+	hongao <hongao@uniontech.com>,
+	Yifei Chu <yifeichu24@gmail.com>
+Subject: [PATCH v6] ext4: don't lose the split error when restoring the extent length
+Date: Thu, 17 Dec 2026 17:43:34 +0000
+Message-Id: <20261217174334.1082289-1-yifeichu24@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -113,157 +97,57 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6B1A21E7.8030701@huawei.com>
-X-Rspamd-Queue-Id: B6CC11F74B
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim];
-	RCPT_COUNT_THREE(0.00)[4];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+]
-X-Spam-Level: 
-X-Spam-Score: -13.01
+Content-Transfer-Encoding: 8bit
 
-On Thu 10-12-26 11:52:07, yebin (H) wrote:
-> Hi Jan
-> After thinking about the ustat system call deadlock issue, it seems there isn't
-> a good solution other than handling it at the VFS layer. However, this would
-> affect other file systems. As you mentioned earlier, providing a dqget_readonly()
-> interface, which is called for the query paths Q_GETQUOTA/Q_GETNEXTQUOTA/Q_XGETQUOTA/
-> Q_XGETNEXTQUOTA and the ext4_statfs_project()/f2fs_statfs_project() paths. I
-> wonder if there are any better solutions or suggestions?
+ext4_split_extent_at() truncates the extent and journals it before
+inserting the second half.  When that first ext4_ext_dirty() fails, it
+restores the extent back and calls ext4_ext_dirty() again.  Since we
+reuse err here, a successful ext4_ext_dirty() here can overwrite the
+original error and return success to the caller even though the extent was
+not split.
 
-After thinking about it for some time, I agree, let's provide dqget_ro()
-which will not create on disk structure if it does not exist. We will have
-to provide a parameter 'ro' to .acquire_dquot and pass it down to
-dquot_acquire(), I expect we could get away with dquot_acquire() just
-stopping after setting DQ_READ_B. We should never set DQ_ACTIVE_B for such
-dquots as that would then break things when racing with non-ro dget()s.
+Fix this by restoring the extent length inline when the first
+ext4_ext_dirty() fails.  This keeps the original error instead of
+overwriting it with the result of the second ext4_ext_dirty().
 
-Also such dquots should never get pointed to from inode's i_dquot arrays
-but if we restrict usage of dqget_ro() to Q_GETQUOTA/Q_GETNEXTQUOTA/... and
-places like statfs(), it should be fine.
+Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
+Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+---
+Changes in v6:
+ - drop the fix_extent_len label and restore the extent length inline,
+   as suggested by Jan Kara
 
-In ext4 we still need to acquire the freeze protection & start transaction
-but only when this is non-ro acquisition. So overall this should work fine.
-Thanks for looking into this!
+ fs/ext4/extents.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-								Honza
-
-> 
-> Thanks.
-> Ye Bin
-> 
-> On 2026/11/26 20:50, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] ext4: s_umount vs SB_FREEZE_FS deadlock in ext4_acquire_dquot()
-> >    via vfs_ustat()
-> > --
-> > 
-> > commit 5d68ea2752fdd861a0ff07e25a26ec6f31917f7a
-> > Author: Ye Bin <yebin10@huawei.com>
-> > 
-> > ext4: protect ext4_acquire_dquot against freezing
-> > 
-> > This commit takes sb_start_intwrite() in ext4_acquire_dquot() when no
-> > transaction is running so that quota acquisition during file open does not
-> > start a transaction on a frozen filesystem.
-> > 
-> > > diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> > > index 880f664d6c04b..af965cab32e7f 100644
-> > > --- a/fs/ext4/super.c
-> > > +++ b/fs/ext4/super.c
-> > > @@ -7168,11 +7168,25 @@ static int ext4_acquire_dquot(struct dquot *dquot)
-> > >   {
-> > >   	int ret, err;
-> > >   	handle_t *handle;
-> > > +	bool freeze_protected = false;
-> > > +
-> > > +	/*
-> > > +	 * Trying to sb_start_intwrite() in a running transaction
-> > > +	 * can result in a deadlock. Further, running transactions
-> > > +	 * are already protected from freezing.
-> > > +	 */
-> > > +	if (!ext4_journal_current_handle()) {
-> > > +		sb_start_intwrite(dquot->dq_sb);
-> > > +		freeze_protected = true;
-> > > +	}
-> > 
-> > [Severity: High]
-> > Can this cause an ABBA deadlock between sb->s_umount and SB_FREEZE_FS when
-> > ustat(2) runs on a frozen filesystem?
-> > 
-> > Commit "quota: Forbid Q_XGETQUOTA and Q_XGETNEXTQUOTA for frozen filesystem"
-> > blocks quotactl from reaching ext4_acquire_dquot() on a frozen superblock,
-> > but vfs_ustat() also acquires s_umount for reading via user_get_super()
-> > without checking whether the filesystem is frozen:
-> > 
-> > fs/statfs.c:vfs_ustat() {
-> > 	struct super_block *s = user_get_super(dev, false);
-> > 	int err;
-> > 	if (!s)
-> > 		return -EINVAL;
-> > 
-> > 	err = statfs_by_dentry(s->s_root, sbuf);
-> > 	drop_super(s);
-> > 	return err;
-> > }
-> > 
-> > When project quota limits are enabled and the root directory inode has
-> > EXT4_INODE_PROJINHERIT set, ext4_statfs() calls ext4_statfs_project() ->
-> > dqget().  Because the root inode is a directory, its project dquot is not
-> > kept attached in i_dquot[PRJQUOTA], so if no other inode holds an active
-> > reference to that project dquot when the filesystem is frozen, dqget()
-> > invokes ext4_acquire_dquot() with no running transaction:
-> > 
-> > CPU0                              CPU1
-> > ----                              ----
-> >                                    freeze_super()
-> >                                      /* freezes at SB_FREEZE_COMPLETE */
-> > vfs_ustat()
-> >    user_get_super()
-> >      down_read(&sb->s_umount)
-> >    ...
-> >    ext4_acquire_dquot()
-> >      sb_start_intwrite(sb)
-> >                                    thaw_super()
-> >                                      super_lock_excl(sb)
-> >                                        down_write(&sb->s_umount)
-> > 
-> >   *** DEADLOCK ***
-> > 
-> > CPU0: vfs_ustat() -> statfs_by_dentry() -> ext4_statfs() ->
-> >        ext4_statfs_project() -> dqget() -> ext4_acquire_dquot()
-> > CPU1: thaw_super() -> super_lock_excl()
-> > 
-> > CPU0 blocks in sb_start_intwrite() waiting for SB_FREEZE_FS while holding
-> > s_umount for reading, and thaw_super() cannot unlock SB_FREEZE_FS until it
-> > acquires s_umount exclusively, leaving the filesystem permanently frozen.
-> > 
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index 125f628..5198126 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -3238,8 +3238,11 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 	 * after ext4_ext_insert_extent() returns,
+ 	 */
+ 	err = ext4_ext_dirty(handle, inode, path + depth);
+-	if (err)
+-		goto fix_extent_len;
++	if (err) {
++		ex->ee_len = orig_ex.ee_len;
++		ext4_ext_dirty(handle, inode, path + depth);
++		goto out;
++	}
+ 
+ 	ex2 = &newex;
+ 	ex2->ee_block = cpu_to_le32(split);
+@@ -3287,9 +3290,6 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+ 	if (err)
+ 		goto out;
+ 
+-fix_extent_len:
+-	ex->ee_len = orig_ex.ee_len;
+-	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
+ out:
+ 	if (err || insert_err) {
+ 		ext4_free_ext_path(path);
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.34.1
+
