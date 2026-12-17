@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502406;
-	b=R05piArfq62lJBaoevydPE/tmoO3LChdRWEQiETUclUD2e7uzB5UxWs9xc/QztNMvbX9
-	 Z08o3lwQUzQZyBoUZnGXHVD6Fm0P5Hks0izhnJrtQ94eFjPCKByMi5vyJBqxzbHepL42q
-	 6s08kw3jS+VK1o6C5vIFgLx+cykFn8RlWjjcV/dryoaiRodod4DKksobwFAy0wvIwYK6Q
-	 6astC9AO3MW6JwlV//nCHt6+vO1ZkxuBin9FbK6T4zruHBaazeO2fDiaJNh4zCbePHzE7
-	 GnZoQTgDvOUhFCpy/HM7XcqnyP7L4rvhsrOaemZheEuCJkcFYhNDHeM+/Ydmuv1K8vA==
+	t=1797502403;
+	b=LaNkkoMrF7iCYwtSbdYSnqd02EMZkkY2wR+DH20/pzFIlemP4db273dml87BGN6XVbHo
+	 cqkPdpXZkKckj/DaOSy/GkMTkRevFIyz0k3D4NCPAiSiCVeaPoSadt/PecJ+maZQz4d4n
+	 B892X7WkioYICGyodTrT5nnr5Urd1RBpRl4BeWng3cwwww3f1muoRcpBFsN+z3FinLC/a
+	 81i5xRmsGhEbfdV7+0P9jiSDDwob7IbKWOJwMtVTaC6WdIPE+jaGUZIm0ihto5kdgw+L/
+	 MKCM+rw3gRuUnTxLOxMOW42zb0E6CQDwZDyvQerTrpQqOm8S93xGLZ/GPnKIjfTrUdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502403;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=l3/JgQEebCDFA7TYtKK2CLuM6TbZhpHQwscksfItbKA=;
-	b=QRt7Z54NtNaT4Q4t7Zy3Mc95pJXYuwWnR3DewuAkD02xU/GPlnN60XUxtp5v8tj2ulef
-	 ej1K/fRzZJQs/nxxLASlRCWgEgRaR1K8ftwnkHbAdtWrX3ZGLzrCgS/r0oijQQbU8ALox
-	 L/oYT+YV/9srbztmBP6PQlaiFEOtAT9yBYkIV5iVn9wk/lb1S8FzLjgXBamoS8w0FHqfx
-	 NtU1Rfq7U4uDmJ2AqKLrNwwhGAW4j/QfP+BEDJo/i56tGamD936fyEseqwQO3YpWfTned
-	 tjctescyyUpaJBYq/QexaDBdPQE2ZFsm7fKLvoGo+X/pzcjxKeReOfFKQ8vNsL77e6A==
+	bh=qb/pXkqCfjXNcq/2Yl5lz9TtZupymp35U0xwaGWd9c4=;
+	b=sSMfZHkuRoGuEq2nK7HFaQH5eyLuPCi8jOXkeh95plgeGN0NpWQYc+ZR/U+4aESUSHfi
+	 byQ1chzM60jLe9mdZIcHAWf2iwjpa2WW+hzhYwDLYXjSTN+oI9OlnnbeNVJO0B0e0dL5G
+	 uJd8iq2fi6lvlKEbAHI3cZCzve6apGQPIUPbg96ztwKudfSm9jpS/tjcuLUViec2oGbEw
+	 KKQmc2mu+n7c7sEed0819VghhjARMVdkNawZ7jGih/maMvW+8UXiGSJ0SzUzfeDxpbC5W
+	 84q36zC6ouPF/ATMlaI3L3VMnI3Lq08eLoZefmsjpMuc6Bm26WtnUWBL5e8DesWoFvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BycAvYQW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNaGNGDe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52692606A32E;
-	Thu, 17 Dec 2026 10:13:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BycAvYQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEEC1F01568;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3F7606A329;
 	Thu, 17 Dec 2026 10:13:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNaGNGDe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F2B1F01564;
+	Thu, 17 Dec 2026 10:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502406;
-	bh=l3/JgQEebCDFA7TYtKK2CLuM6TbZhpHQwscksfItbKA=;
+	s=k20260515; t=1797502403;
+	bh=qb/pXkqCfjXNcq/2Yl5lz9TtZupymp35U0xwaGWd9c4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BycAvYQWEaG7PJn1BxnvSw3SbTI5cSdE9K5i/DICiY/BnebAmravJW/EBYeMez+6B
-	 rCLy3SoH1jGLGTsV1+fOijLzPU5JLxcBwcDWS85knUcroWviMm9DJZ8A+gnkPAe/Ur
-	 AKRNSlMuY/oB9gvf/rKjnYV3CfGpkpSMyKajdT/tY3sQxkDA91NpjRFYcDfzKDH6WR
-	 WTwTEtIhp1k8oNMFb+dCXDyfVX3hH5IrFsGaSxgqYxBQkOvGPgZk1D5vWSiAOrsIF5
-	 88VqSocAZKS0gc6XoDKYtqtuas5pn6sf8CIj/Nncam0FEH7CCqRAdRztwn/3xbSckz
-	 MfFNmeV6a5d0Q==
+	b=bNaGNGDeG1m6ymO3r7G5CI2+h9oZAnnyeuv8DogRbmeC/PwjD5nw94s1TnuZFTRDP
+	 qTjKdHC4VwrGYrJC0i01Slgxf9Y3uSULy3z30G+3WVOJCzYASnxXPQqfsaGOgsT+hP
+	 +MA5Py3HIfC+mRxfzKmEXqbkpyuWlW6yIb2C3hNWo01bM/ENfuhprSoG1g3D8TRW+N
+	 BzMHTZ1V4Jw5Lg9hpfyWrS+k8yjnt2BciAPr36Ba7ftjq1okoMIRRpE9IA2H4/1Xya
+	 +yqUNR82YnVjNvNjw9OKn5WgQrMHSp+fpbvLV+Fst/HvO57GXqcOOc5kzlgLIo0Py5
+	 FBjt9BLw/a7GA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Thu, 17 Dec 2026 11:12:36 +0100
-Subject: [PATCH v2 02/12] ext4: continue EXT4_IOC_GET_ES_CACHE after a gap
+Date: Thu, 17 Dec 2026 11:12:35 +0100
+Subject: [PATCH v2 01/12] btrfs: don't report ranges before the fiemap
+ range
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-work-fiemap-kbuf-v2-2-2ee947d01c84@kernel.org>
+Message-Id: <20261217-work-fiemap-kbuf-v2-1-2ee947d01c84@kernel.org>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 In-Reply-To: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
 To: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
@@ -65,85 +66,113 @@ Cc: Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
  ocfs2-devel@lists.linux.dev, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2429; i=brauner@kernel.org;
- h=from:subject:message-id; bh=S+DPvfgQVTpzh3riYII23Mx4oa7mKlzKNiqLyd2ifr8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WpDXcE1S/mIBChORzYPlo8mODRMvLHeQDTI
- KRZDwMWTR+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1qQAKCRCOsFbVPuyx
- LauDEACZQvtJzh3JWJbH58UR6RVNMZWMrvPgYbasTSb+KbBJfBwBehYY/vM7URyw9nGtWQ9KAGm
- wxTco+8uCinY0bvCc36pyHM1pv7/UDuI5l+rwm8rTt4wbw1fUDWT07SAy+bDfK8IwBO133gnFU1
- T7WTxM+7dtMdDOZcswnyDiTvkAEf5OXGpkJXGqMVrNqs9J8CHEaQPmediP+pUvBy8Z6M4pPb8u9
- x088T6DxCi8jtQKxOFh/4W2itE46emVVgGTvS3xzbJbhVARcv1vGaVbOYbUhgCWz3OURuhEq7my
- 0vCqly1KWV3NLQrh8hZDV6ut+Gz7EQE2sbM0iHDuXK0c2hf3iae1U4wvO3x4i6HmXsWuJehlgQW
- qQ+PGDpFuibWgQjCf3sQLGabvx6lAD4An/kB45vZgSLE6C+uIy6MXer5o35xVJdFte5a7mHdhU9
- gvqudKMJ25WEfVUK68wkd8/kV0CHZGHGRc5gbqsgv2AyKd23SxU/hIqlA9LBEMEnLRUt2vVFAJI
- gXe4YaPcShDQcJt/PCe/8KbcG6yQuMSs+xclEUUT9/S/pHqX1WgFrWqVpfZkB7ptGGupBxRlYzo
- 6Y2fvDP+ZCQVrc5WbNB8nlRFqP0Dv+nZ/zmjjM6Rh8jg95eJPuDYchWKT5E7ZhJ+ExK6MDchDk3
- OaRHXT5J9sGYRLQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3788; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=PHOLLk/3r22ZhjCVqKSCvVg3L7yBxlxLcypogzLbcWE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrI7WocCXnonYhd2X7a7FZY09ECm9nhPW+z8NiE
+ Bu4UjsBtkSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayO1qAAKCRCOsFbVPuyx
+ LQRCD/4u3EJuxfBExvOiuuRmn+tl4yqFu3xg39R8EQHbcTCahCub5l4MWcLjHvuh0yfri/5OV/J
+ RqtBsOICwgbjzyvnCzBA/0GsOCUHXLCfHyw0ZPYzxkP+8qCTQEnvW8Le6H40Mx0MykZ1Fm1Wjjz
+ cbxAwDZivAE42hPrDk65OEQ/LkmQP5pKl8N7GgwTVPzEo71ZMfxiSWQ1CxjmDivJF8YA5tVoSxD
+ 5MoO9iOahOpF/z2gMBBF1qWvUZIIdv1bCrXqq8Tl+1+NXVcyJAotRWeHgCkJOTvezVi4X6WBsGf
+ hhoc0FVYZKrgd5x7wk6rcFwXE4hmj0AMUnZt4MGA24YqakSU254IhUOByB371ewl52FeFHE6tFr
+ SmtV+JoZtJ6MoB7fTTygeAYvgOMoS9q93J3JQ50vSrBWvsy2Kx37h2Jt3zbAhrsgVEO6KrdOuE7
+ QGV6bQMev96LmPl/qyQr+Un7TlYolP+pwmLpbqmQvNiZn9oDFFErNAjFQ2UvXC4Yhg7oHFwg3Fx
+ Um+md8F8ylyNgih4yKUp1jRk60YhZHgqF4YLlSnYOdhxJ3iZztt/giJGU96aDRb2jjByXnVXiQZ
+ agRxk4NSOuiDNi06IFEivZUgehaKrgH27AILcpEJz2zDrbidYzEwdoJ7YUtbVBX40S5TfwxuJty
+ Dihy5IDMMnLAeeQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-ext4_fill_es_cache_info() skips the gaps between cached extents but
-reports nothing if the block it starts at isn't cached. So callers such
-as filefrag -E that continue after the last extent they got never see
-anything after the first gap that follows the last extent of a call.
+If the fiemap range starts in the middle of a prealloc extent or a hole
+we process the file extent item from its start. So we report the
+delalloc ranges in there and the prealloc parts between them even if
+they end before the fiemap range.
 
-Let ext4_es_lookup_extent() also return the start of the next cached
-extent when the lookup misses and continue there. We do that under the
-same lock as the lookup so the walk can't go backwards even if the
-extent status tree changes concurrently.
+Callers such as filefrag continue after the last extent they got. They
+get the same extents again and never get past that file extent item.
+btrfs itself does the same when it searches the tree again after
+flushing the fiemap cache. For a prealloc extent with 100 delalloc
+ranges in it we report the same extents over and over until the
+caller's array is full. And a request that only counts extents loops
+until writeback is done with the delalloc ranges.
 
-Fixes: bb5835edcdf8 ("ext4: add new ioctl EXT4_IOC_GET_ES_CACHE")
+Fix this by starting at the beginning of the range like we already do
+for implicit holes. A prealloc extent that the range starts in is then
+reported from the start of the range.
+
+We also need to skip a file extent item that doesn't end after the
+previous one. Otherwise we'd report a prealloc extent of length zero or
+with an underflowed length. We can see such an item if an ordered extent
+completes and splits the first item of the range before
+btrfs_next_leaf() searches the tree again. Then we end up at the rest of
+an item we already processed. A broken tree can also have overlapping
+items in different leaves.
+
+Fixes: ac3c0d36a2a2 ("btrfs: make fiemap more efficient and accurate reporting extent sharedness")
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/ext4/extents.c        | 9 +++++++--
- fs/ext4/extents_status.c | 7 +++++++
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ fs/btrfs/fiemap.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b65b0261ee5c..5c086379c04d 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -2251,8 +2251,13 @@ static int ext4_fill_es_cache_info(struct inode *inode,
- 	while (block <= end) {
- 		next = 0;
- 		flags = 0;
--		if (!ext4_es_lookup_extent(inode, block, &next, &es, NULL))
--			break;
-+		if (!ext4_es_lookup_extent(inode, block, &next, &es, NULL)) {
-+			/* Not cached so continue at the next cached extent. */
-+			if (!next)
-+				break;
-+			block = next;
-+			continue;
-+		}
- 		if (ext4_es_is_unwritten(&es))
- 			flags |= FIEMAP_EXTENT_UNWRITTEN;
- 		if (ext4_es_is_delayed(&es))
-diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-index b7fb8502f9d4..0a5c0a806949 100644
---- a/fs/ext4/extents_status.c
-+++ b/fs/ext4/extents_status.c
-@@ -1087,6 +1087,9 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
-  *
-  * ext4_es_lookup_extent is called by ext4_map_blocks/ext4_da_map_blocks.
-  *
-+ * If @next_lblk isn't NULL it is set to the start of the first extent that
-+ * starts after @lblk or to 0 if there's none.
-+ *
-  * Return: 1 on found, 0 on not
-  */
- int ext4_es_lookup_extent(struct inode *inode, ext4_lblk_t lblk,
-@@ -1157,6 +1160,10 @@ int ext4_es_lookup_extent(struct inode *inode, ext4_lblk_t lblk,
- 			*pseq = EXT4_I(inode)->i_es_seq;
- 	} else {
- 		percpu_counter_inc(&stats->es_stats_cache_misses);
-+		if (next_lblk) {
-+			es1 = __es_tree_search(&tree->root, lblk);
-+			*next_lblk = es1 ? es1->es_lblk : 0;
-+		}
- 	}
+diff --git a/fs/btrfs/fiemap.c b/fs/btrfs/fiemap.c
+index 285398eb36dc..e21242468ef4 100644
+--- a/fs/btrfs/fiemap.c
++++ b/fs/btrfs/fiemap.c
+@@ -690,6 +690,7 @@ static int extent_fiemap(struct btrfs_inode *inode,
+ 		u64 extent_end;
+ 		u64 extent_len;
+ 		u64 extent_offset = 0;
++		u64 hole_start;
+ 		u64 extent_gen;
+ 		u64 disk_bytenr = 0;
+ 		u64 flags = 0;
+@@ -704,9 +705,12 @@ static int extent_fiemap(struct btrfs_inode *inode,
  
- 	read_unlock(&EXT4_I(inode)->i_es_lock);
+ 		/*
+ 		 * The first iteration can leave us at an extent item that ends
+-		 * before our range's start. Move to the next item.
++		 * before our range's start. And if an ordered extent before our
++		 * range completed and split the first extent item before
++		 * btrfs_next_leaf() searched the tree again we end up at the
++		 * rest of an item we already processed. Move to the next item.
+ 		 */
+-		if (extent_end <= range_start)
++		if (extent_end <= prev_extent_end)
+ 			goto next_item;
+ 
+ 		backref_ctx->curr_leaf_bytenr = leaf->start;
+@@ -734,6 +738,11 @@ static int extent_fiemap(struct btrfs_inode *inode,
+ 			}
+ 		}
+ 
++		/*
++		 * The first extent may start before our range. Don't report
++		 * the delalloc and prealloc sections in front of our range.
++		 */
++		hole_start = max(key.offset, prev_extent_end);
+ 		extent_len = extent_end - key.offset;
+ 		ei = btrfs_item_ptr(leaf, path->slots[0],
+ 				    struct btrfs_file_extent_item);
+@@ -759,15 +768,16 @@ static int extent_fiemap(struct btrfs_inode *inode,
+ 			ret = fiemap_process_hole(inode, fieinfo, &cache,
+ 						  &delalloc_cached_state,
+ 						  backref_ctx,
+-						  disk_bytenr, extent_offset,
+-						  extent_gen, key.offset,
++						  disk_bytenr,
++						  extent_offset + hole_start - key.offset,
++						  extent_gen, hole_start,
+ 						  extent_end - 1);
+ 		} else if (disk_bytenr == 0) {
+ 			/* We have an explicit hole. */
+ 			ret = fiemap_process_hole(inode, fieinfo, &cache,
+ 						  &delalloc_cached_state,
+ 						  backref_ctx, 0, 0, 0,
+-						  key.offset, extent_end - 1);
++						  hole_start, extent_end - 1);
+ 		} else {
+ 			/* We have a regular extent. */
+ 			if (fieinfo->fi_extents_max) {
 
 -- 
 2.53.0
