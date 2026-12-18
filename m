@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615073;
-	b=pOjJ/gI7aX1plklAJ/iEQYWX7kU8St76T5bMqdYWhCQlLUwDYWaiXvc1/pLD8+/SiaOl
-	 pls3Qb8tlh0OwqMn23EdGpG0VJFImWgGkF/+q62GL0i7UBAyCY0UqRdPy1DHFDlWnPHKI
-	 Oy+Xln+PpHeg6RDx53Xfrfeenc5iigjy7bAxBTHsEe5RdSX9zM0GeOIMWHHEiI6ORggFJ
-	 vWa/hIjoTj3fsE0urGUp1erpHtg+lTdf9F5CHKRdexmTLMUYniSZVMGhM7OZ/ftwGkHOe
-	 qZaK1I0KfvLKtjuYHmchYBLFwBjrhDg40dqTRjFZL3hng+7XKQ8ng+75i5HD0+EedWQ==
+	t=1797617391;
+	b=LD2hipN83xt/S1ztgedj27vPvenB+G3A1W7cgAyMyu/VfQvmJJrCNL1r++7+GBTQIE7T
+	 mGEfk3zFagR+gLup7Vwc/EBMTHM874bq7OKONdlnZCNMQChPuVVvxLpxCmghK/X2gc/Yt
+	 PBC8slJmrxayJlFcptJWZtZm1qGZEpkkcwrYYO8mjn7DEXMn6F0G8j6uUC8ckeUqdl7re
+	 BxUXblBvs12LIIjKWhxzpWfO+IqpVOHSLYNAzMZtVA4ZhXHiDppwNq/ypmKYCAqPKec4P
+	 JVyxtlOs5c5XjILHl91t2lJsWM8AGRBSCr/dBznQqyUagYZmBAeI+jjI4uhMfVwLd9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615073;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=C43qXh3lzx8+Rsu6VrOlR4nNinNY7CEgEaSYxnX1sGs=;
-	b=fBj+V1p1UcZN3ae2k+CTd9L94z3dV+1PHmcwFuoBLG+J/w69TBxTZ//c7hElU2tjoRe3
-	 jFmpJb4pR5MB8edA+u9JY8h4VgPkv+UTpXnW59AWxyznG7y9e43zHUJelMQ/QFt1MzSbG
-	 Oc34Fmxvn6fkMSIqvhwILcg08/nC94j0CN/E4iAoM8fw2trqgGViki4F7GmOBKnCKW0dq
-	 TDJJwuhR4FGjSi+zfLDXKSNof1Z+kBbpNmPsf4qN3eFUUNkMjzIZvkZfo0JOHZGgHn1Pn
-	 ZsnEtJLIyXpakM+LwMCWqvjHb88OldiSPl/GRtfEhzktA7qGeDP/fFqJh3dQWwyd2pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+	b=BvulgurlQorgGc4j2DRGB1gQBn2EndRZARURebv/Xc9C9FEiBk3Y1G8TdIKBNO045U4W
+	 F8wRxTT/XINSea0LFUznNryVVHWxlfRIPN9IVg3tz5Ic7VZ6q7uHhqLUujFrc/+JwNjcG
+	 /a63T6fFFVCbrgf3BoBf84eNJnBCDtxDucBYNGjQH904C/CZ45iXS0p21yvgclBXakL9d
+	 hEjlot5ctaNXM36cZ227uCt+NFWHixEEDxoUAPWtQAc7PR5XacBml9F0iDkL0oOnud7/R
+	 1XvTpQhCAaKF4tFIQ6U99Poet9RU6N9HAfk0OLQZt+fPFPteQo6+eoHO0DlxJ1F/x0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=sfLMeCEr;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaH+LQqk;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAC1606A32D;
-	Fri, 18 Dec 2026 17:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAC1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9473606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 18:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9473606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=sfLMeCEr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797614987;
-	bh=C43qXh3lzx8+Rsu6VrOlR4nNinNY7CEgEaSYxnX1sGs=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=sfLMeCErzH8hoRkmL3Dz3CXhqeIgZc+tclhkXy7IcWTIUImd0wf5GZXwv4C+X1Hf1
-	 9V99j/d92qctLRWAMouAaJAhnTZRnjPShSQCoOqha8prhbR9y4IavXVn3wrTLS4Uqg
-	 qPQ3r5vM3/rz3GpqF21xsgvLkgW15CkyImhbDv/c=
-X-QQ-mid: zesmtpgz5t1797614981tab513880
-X-QQ-Originating-IP: h4GStOtEl1PpgPi/pjsTB9x0ihhisOS/GZkbYoLaF0w=
-Received: from smtpclient.apple ( [202.120.234.212])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 01:29:39 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4996251620753218960
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaH+LQqk
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-951589aea94so26006985a.3
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 10:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797617390; x=1798222190; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+        b=OaH+LQqkPqMPrC2UQaQ9n8V8968oKbmTqW1CT3BmmTfn/nQqitLe4utS62v4az+/Dw
+         FVkWu6bxwHP2wKV6/vJCfV447d6pgA8WHIHlqN1XlHLwTqETuixy5Pjihai3ASlOhyWo
+         lzrA4USu5KPHjc1FxorF/M6eCtKbphPL+lWP9VuELbeimFEU1tZK4j3qE0SFZTgMWrq4
+         R4CMRyOqoLUsfvUOb07tJ9gaadUHDAGBKB5WdL3jlcKW/4F3ilrru1Nwo6q1j/ktv3dy
+         mNXv5BgKrWdr3yT/47BgmtDKfLPFZjwcy4xWAYxpezCMzB37dIYFmjY2NPrc9LvOqOIo
+         Z9bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617390; x=1798222190;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+        b=m0QDvgpV8tg5AEjbk3i30SQ7dKJCntAowcTBYziA+JSkPr0UEmIwiJTr91kZ5JCThi
+         6xU40ceHqY8PQ95yU9dO85a+oYJ8cIqZKxBFuWQDeofhSJqRkw9XqtN5kryp0jrIsqnn
+         5gENFa5t+z6a42p9ml8YHxiD+Tt7szpoiCEyLwG0M9KElrY8q+Y03HA8hqYBcAnOWJJ6
+         p17fscdUQurnr3UYLyJ181HKIQ0UCyT8lJgZPwQSKYS/PYEDhEXOVuAQLodSMspcJ7dp
+         M7lx5DxnZJcSgEhNOz1AlEmDr1nt6Fc91frmnToK3KxwB/xTEPi+vKQ9a7ul03SLiw5l
+         KXIw==
+X-Forwarded-Encrypted: i=1; AL+hErHpfr4lZWXdDbRg9CgTnMQVfCQT9sYXorCST83gmD/ey5GZgQDdOGZeWTBLBBmUhOm5+k/ELgnB4otv@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3JrnzWb0dHjA2nciSTcBU8f/Ip6xKJOZV04YYAd/e/3SXy8pS
+	BWcGmU50AoxviwhK7XWANAzALHrtq8E7FK39rfqucsIVg8iOE1pNQUeh
+X-Gm-Gg: AZFdTZe70Etp9vQi9t3mhhKUBFS5wTkmwuxwpv4uQh0dc3QaDzIuqzlHLQYCGGgcmAU
+	v+rGPSA3nkxCKjRNr24yq9RSj1Kv7KZps8ghXh0ZCMaYqVMmyx3c+MAG/aPDGdwgVofYmYhLbWY
+	i/fPGeU+pSsmtltB2XGn3rEL1U1f80UlkdGl8bV0O0in8BCqumrd8FqplsCi9tKxJ+yJOXgadbu
+	bN0/7u6uNOYGH+zGK5WNIcqGxx6+dEZdWn0v58xRYSusS5hlJZfLIQF3amcPVtzVudyioZsL5D6
+	QQDt5Wuv5YXTT6xRSsj82cKGzKE82aXka4kddM4ChpWhYBkUIab6xFp3qLFZGO6BWCUwmN44Wkx
+	vssouXGKxQoPo/M5+YiaR2oA08Ayfm6IcyCxOEwvP2VRC/5RDA/yvqPSJtl9uWR7sTNuI+J0qgm
+	wZNZreZFnraa0m1Cl1cye7sPhFP8jig0maUGSOOMoJku4s3qH0T/TRlqtovTrthPj3CYZ+GEL7t
+	NJnFOLXCQhPx/9OvuuMOIZoTb3qpZAb3UvkhFYiSlrsqyDI3HdskHQ5QefRqxfXW8rT0OTYnNWa
+	Gi9N3gzPAn3Koobw5cuQvkQftDJnF1dWQglQLLEPkvZqPcEyhPnXMID2l1HGF5PwIY7B+7A+ZCA
+	CfEJ5d0MSuejcqA4ebDh4E5X4kCw=
+X-Received: by 2002:a05:620a:4142:b0:949:72f0:cc12 with SMTP id af79cd13be357-9504eb60e0amr580403285a.64.1797617389654;
+        Fri, 18 Dec 2026 10:09:49 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e0e13d19bsm588059485a.38.2026.12.18.10.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:09:49 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	Matthew Wilcox <willy@infradead.org>
+Cc: linux-nilfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/6] fs: fix 32-bit truncation of directory page offsets and count
+Date: Fri, 18 Dec 2026 21:09:40 +0300
+Message-ID: <20261218180946.77-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,119 +101,58 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] ocfs2/jbd2: null-ptr-deref in jbd2_journal_update_sb_errno() on
- mount failure
-Message-Id: <0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 01:29:28 +0800
-Cc: Heming Zhao <heming.zhao@suse.com>,
- ocfs2-devel@lists.linux.dev,
- linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>,
- Joseph Qi <joseph.qi@linux.alibaba.com>,
- Theodore Ts'o <tytso@mit.edu>,
- Jan Kara <jack@suse.cz>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: OPD0LeIz4IX2QMZ8QXpSwfk6/ohtY2d0xfHN7DUu6+Ig0Sier7mKJYtf
-	3wFkxttR+4f2kL/Z0bdCUe+ElFPnTrHhP1LDL1e6o/DDBHz4s8F4lseQJ+SsobtOC3WJ2Lf
-	FaAgWP90z7RLbCLO9yRcPu0P+PLGfg8hj+K0k13cMe99PvXmC16/kKb27j+f1gW5Q98Hvkx
-	DO9LI8t/AloGmlbk7GWGP4eyygzVUrJcqWz51vdc1TfxfKo/7TF0EAswSy0QS19NNvw7ggm
-	ou7ARvHWdQivniZOKCx0qUPYybGj57w5EGUapEWKcEG5klvvkHIqAGHixl4Aq/3P1erHXCR
-	z5o6AQf1+RuRcyBic8a6ylUP88xrrHXy6S9QZP7Sprb0c5jbhdfT+a3kpwAX/rYNH+O+LGo
-	c3yDLv6p8SHfu7HukHSYNN/QRAc3X3iwh3EE8gWkwveqZsRN6cm71NO/dRRAWxDQNEyftC9
-	mM13wEYvuBgK1EhVkNdkqYIeQfI45G9zLHuLr1q6hWL/4qi7nHwnePr+7f04+TzgOf/5BL5
-	tv1msOB9BgdmNPehkj91OL5yPAjVeZ72jKS71BBswD79ycJ3RWgmv8ybkCrCiloQ9/3d/bq
-	TpFNTIrSCZxtAmtG+2AjIMs4fROH2W4olAoKl2E9SMAifiA3+rxbkZMwWrrtZd60MPDCrHm
-	lPJwNEr+yNeaEybgcg3j/FaEcWdf9oeD8xA+WRrjAcYqw7l+cDR5hQM1LAESkN5rMQKHJL8
-	YlD+UC/duIf00L/wHNWQ6v+xQP8+U6ybwaS3brV5fkHeZLhJC458/tXJM7Fz/9ugJQfpfug
-	pHv+dPNK9zMvRdX5CtOk1PZ8yM4Ha8XLT1c/nLGuybuoSH0n1SxYJq/EqmwJx6YQ/IUkCYd
-	BzEkLi0zUxFfCi5SNlObD5l2Gd8zpXvM536ujwMIWnM3285yu25K0zQ3PbL3RIu8WLvqW4j
-	GyF63jFqQCZgvC5aWUwBFe2NDC0NCJ+Epq3UmHkJDxH2qdEei7iZJwZIuxhSsv6wZRQ2/t4
-	KYdVyE0g7jtczhJm8n8Q4OEHNyM4igVrxGpWCre+ZRUaUR6AkTU5npgvWBRM4=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+dir_pages() casts inode->i_size + PAGE_SIZE - 1 to unsigned long before
+shifting, so on 32-bit kernels a directory larger than 4 GiB -
+PAGE_SIZE reports a wrong page count.  UFS2 and nilfs2 support 64-bit
+directory sizes and s_maxbytes above 4 GiB; ext2 directories can reach
+the top of the 32-bit range, and qnx6 stores 64-bit directory sizes on
+disk.  Directory loops then terminate early or compute wrong page-local
+state.
 
-Mounting a corrupted ocfs2 image hits a NULL pointer dereference in
-jbd2_journal_update_sb_errno() on next-20261217 (4ec6bc80cce1).
+The helper patches fix the 32-bit page-index-to-byte arithmetic in
+ufs_last_byte(), ufs_readdir(), nilfs_last_byte(), nilfs_check_folio(),
+ext2_last_byte(), ext2_readdir() and qnx6 last_entry()/qnx6_readdir()
+before dir_pages() starts returning the real page count.  Ext2 cannot
+persist directories at or above 4 GiB because its on-disk i_size is
+32-bit, so one patch also rejects directory growth that would overflow
+that field; this also fixes the pre-existing 64-bit wrap.  The ext2
+helper patch aligns its page-offset arithmetic with the other
+filesystems before the growth limit is enforced.  The final patch fixes
+dir_pages() itself.  Keep the six patches together for stable backports
+so that the final patch never exposes those shifts.
 
-When ocfs2_journal_load() fails with -EINVAL ("JBD2: Journal too short"
-/ "JBD2: journal reset failed"), the mount error path runs
-ocfs2_mount_volume -> ocfs2_journal_shutdown -> jbd2_journal_destroy ->
-jbd2_journal_abort -> jbd2_journal_update_sb_errno =
-(fs/jbd2/journal.c:2056),
-which attempts to lock a NULL journal->j_sb_buffer (write of size 8 at
-addr 0x0).
+At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
+in unsigned long.  The series applies cleanly on the stated base and
+passes checkpatch --strict.  The modified files were built as i386
+objects, and dir_pages() was runtime-tested around the 32-bit boundary on
+an i386 kernel.  The old expression is correct at 0xfffff000 and starts
+returning wrong values at 0xfffff001 (just below 4 GiB): it returns 0 at
+the tested sizes 0xfffff400 through 0x100000000 where the fixed helper
+returns 1048576, returns 1 instead of 1048577 at 0x100000fff, and at
+MAX_LFS_FILESIZE returns 1048575 instead of 4294967295.  No runtime
+filesystem tests were run; the filesystem impact described above follows
+from code inspection.
 
-Preceding dmesg lines:
-  JBD2: Journal too short (blocks 65794-16384).
-  JBD2: journal reset failed
-  (poc,257,0):ocfs2_journal_load:1189 ERROR: Failed to load journal!
-  (poc,257,0):ocfs2_check_volume:2420 ERROR: ocfs2 journal load failed! =
--22
-  (poc,257,0):ocfs2_check_volume:2476 ERROR: status =3D -22
-  (poc,257,0):ocfs2_mount_volume:1795 ERROR: status =3D -22
-  Aborting journal on device loop0-27.
+Nikolai Dokutovich (6):
+  ufs: fix 32-bit truncation of directory page offsets
+  nilfs2: fix 32-bit truncation of directory page offset
+  ext2: fix 32-bit directory page offset arithmetic
+  ext2: reject directory growth beyond 32-bit size limit
+  qnx6: fix 32-bit directory page offset arithmetic
+  fs: fix 32-bit truncation of directory page count
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+ fs/ext2/dir.c           | 12 +++++++++---
+ fs/nilfs2/dir.c         | 10 +++++-----
+ fs/qnx6/dir.c           |  9 ++++++---
+ fs/ufs/dir.c            |  4 ++--
+ include/linux/pagemap.h |  4 ++--
+ 5 files changed, 24 insertions(+), 15 deletions(-)
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/ocfs2-jbd2_journal_updat=
-e_sb_errno/repro.c
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+--
+2.43.0
 
-KASAN report:
-
-BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno =
-(include/linux/instrumented.h:112 =
-include/asm-generic/bitops/instrumented-lock.h:57 =
-include/linux/buffer_head.h:481 include/linux/buffer_head.h:487 =
-fs/jbd2/journal.c:2056)
-Write of size 8 at addr 0000000000000000 by task poc/257
-
-CPU: 0 UID: 0 PID: 257 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_report (mm/kasan/report.c:485)
-kasan_report (mm/kasan/report.c:595)
-kasan_check_range (mm/kasan/generic.c:194 mm/kasan/generic.c:200)
-__kasan_check_write (mm/kasan/shadow.c:37)
-jbd2_journal_update_sb_errno (include/linux/instrumented.h:112 =
-include/asm-generic/bitops/instrumented-lock.h:57 =
-include/linux/buffer_head.h:481 include/linux/buffer_head.h:487 =
-fs/jbd2/journal.c:2056)
-jbd2_journal_abort (fs/jbd2/journal.c:2628)
-jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-ocfs2_mount_volume.isra.0 (fs/ocfs2/super.c:1817)
-ocfs2_fill_super (fs/ocfs2/super.c:1083)
-get_tree_bdev_flags (fs/super.c:2111)
-get_tree_bdev (fs/super.c:2134)
-ocfs2_get_tree (fs/ocfs2/super.c:1196)
-vfs_get_tree (fs/super.c:2171)
-fc_mount (fs/namespace.c:1295)
-do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
-path_mount (fs/namespace.c:4508)
-__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
-fs/namespace.c:4725 fs/namespace.c:4725)
-</TASK>
-
-Note: this was found using automated testing with LLM assistance=20
-and manually verified on next-20261217.
-
-Thanks,
-Kun Hu=
