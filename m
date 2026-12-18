@@ -1,108 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610998;
-	b=cVhj2LMbLwWqmPngp+qHB0yT+i93j4RROJg61j9f3fPDL7k3rPIr3nA6oD2WUslUV/yr
-	 XFA3X6pZsVR/nwRV6dLO9m/0bmXcffJjvw7zu4TGucvaE9F0hxfiidmiFpwtQHBKlZKIl
-	 E2wu+HWJRAH0jtry3zY5unGWridkNnhMC7bPcxoCmIHhv7mJHOQ0n/JxTF3PlS/iHvEBj
-	 ubFJmVv2AkIqEb3r5cyd+0Luw70r62ILBQ/H8xlpQ9wwotAlHwU7NEn3PxvuaDNLDePzb
-	 FatYV3KVvqN/QCe0m13Iw5mzw99yr2DmaWfaxV0hKXwlf8zrotzU/Djcm3C70sX1ahA==
+	t=1797611492;
+	b=iB5/OZigLYM0Sk5Z9FfBBM4E0BWUG8MHoO50sTdjktKuFWxqGVMoEyhWXf0vomgVAGIU
+	 W4APFSVPaI7l3s7wFwyKNBPqdSNQiI6dmiN73Ch9PBcmuqopKNGNEpX2h6i71o2SAbpMr
+	 B4TvwPG6O25FNC74HjQlOHrtlLTjo+C0VQ+SYqXyBudx7z5eyRXnr5q4yTJPhcVakVoA5
+	 49eEbnBGuZJULb+fJcwcYsbnDsKcpO8PGT8AkKTigyrpE0eatEb2q5ri1720mnLLqygQC
+	 IZotj71m4u01hOVOGuo6U75pUYoTCwzU5aTYyu8QCh7ypeuH7H1xKDlTQjXNEFDKA/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611492;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=tVpkpEA9ZG8evFS7rLCgWuXMWGwWN1itvQQXKWGm5iA=;
-	b=Hcwi6jRbfK7oq4fdrJkEN8bhN0SuSIdjUrJCLC/4jpnx1/GvD3rXnVt4yQ9UCTV0AX0b
-	 Utue3hbByPnqO9FRhxZZh3U25BBPsvTi1M9Bs0jLC4C9efIzq10QxoaaBuDNeXtOfjr+x
-	 TVPmcW+eWxZscxlbpCzmvmZFomMBhlvdUuA4gDsXr320XmGdjGDhfpyaUXphGpyeZBNgh
-	 5lg9cdkv40SNUmXICElUIDwsdxVj/htzk38wYh++rcW2e+t/E/IjI00K2wlcmfBUu5tqa
-	 E0qSTwotgBx/fRPnchAZg9Y23knme9MiSD05WqTeSX7GRpDXDLQX/SekdGnrXLVdJEg==
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=gbMzgPzYL4vcNXD4EM9sHVgrKp2e6O9+9OKG817cLlU=;
+	b=oa0VU8w9t3BluzBUYSMnsoLBZBwzjcCTC4678hJH0I8ilIElaCMgqsaoJOwcRcaOvyJg
+	 o7TF4tnNLuQ5SST/o6YwlerluLeB3h6RhMVPRFZj5WmgHWWWV4T5GlHuW+LvnwVl7evBz
+	 VWUInQR8bmMb/loR3Gq+OV1yKgCA2Fn53T2GX78WizQq+b231ofTbkz4++X1UfDJqnsO7
+	 24fU81xXJviUpaeeZ6WNbBB3AvlfAo/EL8T4XfbU1gcSnN4v9jw1HKjugjcQpg2VT99uy
+	 2wcn+BwCSjRYS9p4YWQ+OrkNHBwn5t+NOWX32+JB21wKNLgnTwjRM8wmXMTG0cGbssQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oJrM0TGI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="wQdN/pgz";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WTV40khw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTYkaAoT;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=E++hIWCJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rsyab8sf;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=E++hIWCJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rsyab8sf;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25827606A689
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 16:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25827606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A52606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 16:31:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A52606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oJrM0TGI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=wQdN/pgz;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WTV40khw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=KTYkaAoT
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=E++hIWCJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rsyab8sf;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=E++hIWCJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rsyab8sf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id C11A9222C0;
-	Fri, 18 Dec 2026 16:23:11 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0BFCA2225B;
+	Fri, 18 Dec 2026 16:31:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797610993; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797611489; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tVpkpEA9ZG8evFS7rLCgWuXMWGwWN1itvQQXKWGm5iA=;
-	b=oJrM0TGIOTrfZecGHYDJ5qHSOrMpW6/LhCOwN9OI9eV+MhabsLgY5ICc61FZmR8EWheIZ+
-	hXzPq5jWnSJhfDKJnecHtgg1Nx6h1OlKXb40X7z02A8YtBsEBJ12ORhdhm7Yr6w9vZIF/i
-	79SWwl6ZjSiz5OR1v44fxT9A0VxOgOo=
+	bh=gbMzgPzYL4vcNXD4EM9sHVgrKp2e6O9+9OKG817cLlU=;
+	b=E++hIWCJ1dPHiPiJ/TfFOSBJWBurUj90/RxAUuFjJwnjNRrApaYtis73ZvoF/3MJRfFC6M
+	a/IcanAA6TtOSaGFTPXtTX7GMhkYv3fqso5w6FgwB+1agu/tXzPdZTHUWU3M3IETurQubc
+	RI+zNia4tYme0j+yVvoY9WbDeqIrjcE=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797610993;
+	s=susede2_ed25519; t=1797611489;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tVpkpEA9ZG8evFS7rLCgWuXMWGwWN1itvQQXKWGm5iA=;
-	b=wQdN/pgz6avEFnZRiBmQgtM5YBJcaz4TM/+ExIxbzAhRxwE1fy218xYjVscUV9vPwuHYVA
-	y0xAqM9dJuWbIIBg==
+	bh=gbMzgPzYL4vcNXD4EM9sHVgrKp2e6O9+9OKG817cLlU=;
+	b=rsyab8sf3JUI00uZb4uxsmuD5ri4mSuLkzTT4HGH+k/4NB19ufYUDgZsrRukD3nqobYqBX
+	iZBATcXtMz46bdAA==
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=WTV40khw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=KTYkaAoT
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797610991; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797611489; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tVpkpEA9ZG8evFS7rLCgWuXMWGwWN1itvQQXKWGm5iA=;
-	b=WTV40khw86l8KqGVzRhWu2nD6TPoalZNwMQ2fOop/OpsIjtiegLTDz/nG9pah/xX3sCNQW
-	qeuBA0fFunZ181rB6JT7w3k1uS/Iira2gjI/CH3+nP3YI69ZYB/4zwNPOqUFtVGkwJYXuu
-	38hDdHPCWr7r5MUgnVczY249OlGkjUE=
+	bh=gbMzgPzYL4vcNXD4EM9sHVgrKp2e6O9+9OKG817cLlU=;
+	b=E++hIWCJ1dPHiPiJ/TfFOSBJWBurUj90/RxAUuFjJwnjNRrApaYtis73ZvoF/3MJRfFC6M
+	a/IcanAA6TtOSaGFTPXtTX7GMhkYv3fqso5w6FgwB+1agu/tXzPdZTHUWU3M3IETurQubc
+	RI+zNia4tYme0j+yVvoY9WbDeqIrjcE=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797610991;
+	s=susede2_ed25519; t=1797611489;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tVpkpEA9ZG8evFS7rLCgWuXMWGwWN1itvQQXKWGm5iA=;
-	b=KTYkaAoTbdmcb4O2NdvmKArJh+9sA39j/fnrFopiAtQFODRJQugkYnRwCiOxkF/ZWB4IMV
-	GK1lxBYg/FDmqICw==
+	bh=gbMzgPzYL4vcNXD4EM9sHVgrKp2e6O9+9OKG817cLlU=;
+	b=rsyab8sf3JUI00uZb4uxsmuD5ri4mSuLkzTT4HGH+k/4NB19ufYUDgZsrRukD3nqobYqBX
+	iZBATcXtMz46bdAA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8FE13134F4;
-	Fri, 18 Dec 2026 16:23:11 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C4FA2134F4;
+	Fri, 18 Dec 2026 16:31:28 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id h2W/Hu9dJWtBcQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:23:11 +0000
+	id mjXMK+BfJWsseQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:31:28 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 227B519240E; Fri, 18 Dec 2026 17:23:03 +0100 (CET)
-Date: Fri, 18 Dec 2026 17:23:03 +0100
+	id 58A1E192410; Fri, 18 Dec 2026 17:31:24 +0100 (CET)
+Date: Fri, 18 Dec 2026 17:31:24 +0100
 From: Jan Kara <jack@suse.cz>
 To: Julian Sun <sunjunchao@bytedance.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
 	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
 	yi.zhang@huawei.com
-Subject: Re: [PATCH v2] ext4: reject page_mkwrite() in emergency state
-Message-ID: <ig3dp3qc4whr4vvvyjzs544mec2aiiom5idg35xcn3td3tnrf2@m4l3qaeeflso>
-References: <20261218075155.2338518-1-sunjunchao@bytedance.com>
+Subject: Re: [PATCH v2 1/2] jbd2: replace j_barrier mutex and j_barrier_count
+ with j_blocked
+Message-ID: <wzvrwfwir3xxdypyagdr3vqfrakseolbcv3pc6c4thavw6gpel@2h4k52lq23t5>
+References: <20261218080001.2350423-1-sunjunchao@bytedance.com>
+ <20261218080001.2350423-2-sunjunchao@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -114,8 +114,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218075155.2338518-1-sunjunchao@bytedance.com>
-X-Spamd-Result: default: False [-7.71 / 50.00];
+In-Reply-To: <20261218080001.2350423-2-sunjunchao@bytedance.com>
+X-Spamd-Result: default: False [-7.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	SEM_URIBL(3.50)[bytedance.com:email];
 	BAYES_HAM(-3.00)[100.00%];
@@ -124,91 +124,192 @@ X-Spamd-Result: default: False [-7.71 / 50.00];
 	MID_RHS_NOT_FQDN(0.50)[];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	BAD_REP_POLICIES(0.10)[];
-	MX_GOOD(-0.01)[];
-	R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,suse.cz:dkim,suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -7.71
-X-Spam-Level: 
-X-Rspamd-Queue-Id: C11A9222C0
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,bytedance.com:email,imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -7.80
 X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Fri 18-12-26 15:51:55, Julian Sun wrote:
-> ext4_file_mmap_prepare() already rejects new writable mappings once the
-> filesystem enters an emergency state (EXT4_FLAGS_SHUTDOWN or
-> EXT4_FLAGS_EMERGENCY_RO), but ext4_page_mkwrite() does not check
-> ext4_emergency_state().
+On Fri 18-12-26 16:00:00, Julian Sun wrote:
+> jbd2_journal_lock_updates() currently uses two separate mechanisms:
+> j_barrier_count (protected by j_state_lock) to block new handles, and
+> the j_barrier mutex to serialize concurrent jbd2_journal_lock_updates()
+> callers after draining running updates.
 > 
-> If a process already holds a writable MAP_SHARED mapping before the
-> filesystem enters an emergency state, subsequent write faults can still
-> dirty folios: under delalloc, block_page_mkwrite() with
-> ext4_da_get_block_prep() neither checks ext4_emergency_state() nor
-> starts a journal handle; under nodelalloc, the fast path for already
-> mapped buffers returns VM_FAULT_LOCKED directly without starting a
-> journal handle.
+> The only benefit of keeping both was batching concurrent barrier callers
+> into a single handle-draining window: once the first caller drains
+> running handles, a second waiting caller on j_barrier can run directly
+> behind it without letting new handles in between. With a single boolean
+> j_blocked, waking waiters on j_wait_transaction_locked lets new handles
+> race in before the next barrier caller sets j_blocked again. Since
+> jbd2_journal_lock_updates() is an infrequent slow path, losing this
+> batching does not matter.
 > 
-> Check ext4_emergency_state() right after sb_start_pagefault() in
-> ext4_page_mkwrite() and return VM_FAULT_SIGBUS. Checking after
-> sb_start_pagefault() also closes the race where a fault sleeps in
-> sb_start_pagefault() during ext4_force_shutdown(EXT4_GOING_FLAGS_DEFAULT)
-> and wakes up after EXT4_FLAGS_SHUTDOWN has been set and the filesystem
-> thawed.
+> Remove j_barrier and replace j_barrier_count with a boolean j_blocked
+> flag. This simplifies the barrier logic and makes it straightforward to
+> add a shared trylock variant in the next patch.
 > 
+> Suggested-by: Jan Kara <jack@suse.cz>
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 
-Looks good. Feel free to add:
+Looks good to me. Feel free to add:
 
 Reviewed-by: Jan Kara <jack@suse.cz>
+
+Bonus points for addressing the Sashiko note that it would be nice to have
+lockdep tracking for the barrier. But I don't really insist.
 
 								Honza
 
 > ---
-> Changes since v1:
-> - Move the ext4_emergency_state() check after sb_start_pagefault()
->   (calling sb_end_pagefault() before returning VM_FAULT_SIGBUS) to close
->   the freeze/thaw race with ext4_force_shutdown(EXT4_GOING_FLAGS_DEFAULT).
+>  fs/ext4/fast_commit-test.c |  1 -
+>  fs/jbd2/journal.c          |  1 -
+>  fs/jbd2/transaction.c      | 31 ++++++++++++++-----------------
+>  include/linux/jbd2.h       | 11 +++--------
+>  4 files changed, 17 insertions(+), 27 deletions(-)
 > 
->  fs/ext4/inode.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d3..936643a8f024 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -7989,6 +7989,10 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
->  		return VM_FAULT_SIGBUS;
+> diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
+> index 07cb9c043cd2..260b70ce4202 100644
+> --- a/fs/ext4/fast_commit-test.c
+> +++ b/fs/ext4/fast_commit-test.c
+> @@ -975,7 +975,6 @@ static int fast_commit_test_init(struct kunit *test)
+>  	/* Mock journal, running transaction, and handle setup */
+>  	rwlock_init(&ctx->journal.j_state_lock);
+>  	spin_lock_init(&ctx->journal.j_list_lock);
+> -	mutex_init(&ctx->journal.j_barrier);
+>  	lockdep_init_map(&ctx->journal.j_trans_commit_map, "jbd2_handle",
+>  			 &fc_test_commit_key, 0);
+>  	init_waitqueue_head(&ctx->journal.j_wait_transaction_locked);
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index ee8c916cb922..9a037e9353bc 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+> @@ -1576,7 +1576,6 @@ static journal_t *journal_init_common(struct block_device *bdev,
+>  	init_waitqueue_head(&journal->j_wait_reserved);
+>  	init_waitqueue_head(&journal->j_fc_wait);
+>  	mutex_init(&journal->j_abort_mutex);
+> -	mutex_init(&journal->j_barrier);
+>  	mutex_init(&journal->j_checkpoint_mutex);
+>  	spin_lock_init(&journal->j_revoke_lock);
+>  	spin_lock_init(&journal->j_list_lock);
+> diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+> index 85d84d909f78..d18101a3c39c 100644
+> --- a/fs/jbd2/transaction.c
+> +++ b/fs/jbd2/transaction.c
+> @@ -375,10 +375,10 @@ static int start_this_handle(journal_t *journal, handle_t *handle,
+>  	 * we allow reserved handles to proceed because otherwise commit could
+>  	 * deadlock on page writeback not being able to complete.
+>  	 */
+> -	if (!handle->h_reserved && journal->j_barrier_count) {
+> +	if (!handle->h_reserved && journal->j_blocked) {
+>  		read_unlock(&journal->j_state_lock);
+>  		wait_event(journal->j_wait_transaction_locked,
+> -				journal->j_barrier_count == 0);
+> +				!READ_ONCE(journal->j_blocked));
+>  		goto repeat;
+>  	}
 >  
->  	sb_start_pagefault(inode->i_sb);
-> +	if (unlikely(ext4_emergency_state(inode->i_sb))) {
-> +		sb_end_pagefault(inode->i_sb);
-> +		return VM_FAULT_SIGBUS;
+> @@ -388,7 +388,7 @@ static int start_this_handle(journal_t *journal, handle_t *handle,
+>  			goto alloc_transaction;
+>  		write_lock(&journal->j_state_lock);
+>  		if (!journal->j_running_transaction &&
+> -		    (handle->h_reserved || !journal->j_barrier_count)) {
+> +		    (handle->h_reserved || !journal->j_blocked)) {
+>  			jbd2_get_transaction(journal, new_transaction);
+>  			new_transaction = NULL;
+>  		}
+> @@ -861,8 +861,15 @@ void jbd2_journal_lock_updates(journal_t *journal)
+>  {
+> +	might_sleep();
+>  	jbd2_might_wait_for_commit(journal);
+>  
+>  	write_lock(&journal->j_state_lock);
+> -	++journal->j_barrier_count;
+> +	while (journal->j_blocked) {
+> +		write_unlock(&journal->j_state_lock);
+> +		wait_event(journal->j_wait_transaction_locked,
+> +			   !READ_ONCE(journal->j_blocked));
+> +		write_lock(&journal->j_state_lock);
 > +	}
->  	file_update_time(vma->vm_file);
+> +	WRITE_ONCE(journal->j_blocked, true);
 >  
->  	filemap_invalidate_lock_shared(mapping);
+>  	/* Wait until there are no reserved handles */
+>  	if (atomic_read(&journal->j_reserved_credits)) {
+> @@ -876,14 +883,6 @@ void jbd2_journal_lock_updates(journal_t *journal)
+>  	jbd2_journal_wait_updates(journal);
+>  
+>  	write_unlock(&journal->j_state_lock);
+> -
+> -	/*
+> -	 * We have now established a barrier against other normal updates, but
+> -	 * we also need to barrier against other jbd2_journal_lock_updates() calls
+> -	 * to make sure that we serialise special journal-locked operations
+> -	 * too.
+> -	 */
+> -	mutex_lock(&journal->j_barrier);
+>  }
+>  
+>  /**
+> @@ -894,13 +893,11 @@ void jbd2_journal_lock_updates(journal_t *journal)
+>   *
+>   * Should be called without the journal lock held.
+>   */
+> -void jbd2_journal_unlock_updates (journal_t *journal)
+> +void jbd2_journal_unlock_updates(journal_t *journal)
+>  {
+> -	J_ASSERT(journal->j_barrier_count != 0);
+> -
+> -	mutex_unlock(&journal->j_barrier);
+>  	write_lock(&journal->j_state_lock);
+> -	--journal->j_barrier_count;
+> +	J_ASSERT(journal->j_blocked);
+> +	WRITE_ONCE(journal->j_blocked, false);
+>  	write_unlock(&journal->j_state_lock);
+>  	wake_up_all(&journal->j_wait_transaction_locked);
+>  }
+> diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+> index 94f71291ba1f..2f0865a27d6f 100644
+> --- a/include/linux/jbd2.h
+> +++ b/include/linux/jbd2.h
+> @@ -799,17 +799,12 @@ struct journal_s
+>  	rwlock_t		j_state_lock ____cacheline_aligned_in_smp;
+>  
+>  	/**
+> -	 * @j_barrier_count:
+> +	 * @j_blocked:
+>  	 *
+> -	 * Number of processes waiting to create a barrier lock [j_state_lock,
+> +	 * Is the journal blocked by a transaction barrier? [j_state_lock,
+>  	 * no lock for quick racy checks]
+>  	 */
+> -	int			j_barrier_count;
+> -
+> -	/**
+> -	 * @j_barrier: The barrier lock itself.
+> -	 */
+> -	struct mutex		j_barrier;
+> +	bool			j_blocked;
+>  
+>  	/**
+>  	 * @j_running_transaction:
 > -- 
 > 2.39.5
+> 
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
