@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592259;
-	b=f2Aam8dmYTAkqBUJ2ScEp/OGn6SNNi77fcCzpgMF8ICb2/+dfrDjnWCF5066848Za3QM
-	 t16m+S7e1pSWIJsMKGrnza13d29v+Bwb09D4mEFBf+rSeelzQHdwWhZG3MprAD0/PhA6z
-	 9qJEnYZ1aVdz0Nr4lCU6Ja+9FGpUFareMN9uBXxenKewhG7ScsxFYGCITEfE6ZLbeW6CM
-	 xOFZVoixo0L5nfXaaicMvHXHB74IQjLvPRON7UxAr7D1HRUwGK3KSRYqjZRuwLYsHX9M+
-	 1OUfKZ76cko4wOf/soN+vDfP8H6V+99M9lUj8jJyD8vPVa3jGOsE0Y6HwQUE+WukJJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592259;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=48M3LmndkoiCgm4v3BGdMeSi3fPNHCykiuNjOyfpd78=;
-	b=FPqzyN6+uMCF00JfVi2Vz3MGLrNbN5Yi4W5Y6WQPPopT+FkyBiR5gaQxHwhHU4Q7wM1t
-	 JXo13IuDBtyA63tYB7PBp/HQwI0WlGt2SCysy9NyruxeaeEOEMviNzVyLfPIdPNOVhbvY
-	 cfViX6GL438+tDH5VjP/IYVsLRwKKX3t3NjyF/Fv0O1ZwHaBJuRpZoy2UEgJ15BpBl0bJ
-	 ddVrl4VNTnQIEaI0y300RnruonF4cooI27vmooHo8gonhMZB9qzajicRwZyH7SGWJk1mJ
-	 JFrOwkXIyCuFeGLfOz1pq3i9JdtkDSuUK905ChNM5g7lSaAPx3JQaRzsNi2ndubis6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lf5EMWQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797592840;
+	b=1tDbrEfwwDJXi+99MV/3RQOCpfgYIiivX231XWGM1dK8KK23Mhzb5zSo1sGX8DqM2TrJ
+	 CJWmKrul6CUbS3Z/jegeGAEYVVmUQv7BVOdmj7FqsRwaMMuYaUjqvhULqspDHhbr8NmVf
+	 oXwtvYrdXD6I4XbwvEvnhtfTgH9wjRxiRwGP2utJ9aqqqaFHBK2HsVLOO4LSrtCNibnPK
+	 d00swIqw+qzhtl4dsT/N9WGnzFKfgrK9hXquoo4qqxyqBW0QCsxxJSNmP8plpHSgAe8le
+	 CsKsMlBz6y2cLM8lT/7DTWrsmxrnBKGvzAwsW1RprvPywO6kn1NTqGuVUvGJ8CcKStg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
+	b=LypupKaD46H7/RaZ/EGx4ZnGLMEBlUDiis0jGWiOGA5jds5KPwb1rbWfRCtdf7emA549
+	 nRYTCO4U9u9CK+WQQFcX5EtAF79sv1M15y+ZfoAY5KTC46r6X3GbQo2iwrW/YrbLm2kmt
+	 Whvcj2Em+r7X1riRjxojdHTPI2kRksC7DEkKl92VHZQdk0v7Lz51ij5EjBueJVJgxT15v
+	 /MkijBugVJJwi8jXZt463UqxkrompI4ze1jLMN1w9yGCWWGXfzV4e7OeuAuEQH8R65/VW
+	 MOGGgZ+ZoAwn8O3fAv0ZBtszm3Lh1KvOI0Y0Bp+mpxw42x0yIpPse8BJfgrQTA9wbpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rMBG2/WR";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CA8606A332
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 11:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D94E606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 11:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D94E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lf5EMWQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763501F000DA;
-	Fri, 18 Dec 2026 11:10:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592259;
-	bh=48M3LmndkoiCgm4v3BGdMeSi3fPNHCykiuNjOyfpd78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lf5EMWQF6TJ1AsvjU1T/DmBuAtx7BhhtlZ5+Ds/XS1qE3StGkRDG1RJgEh4MeuhT2
-	 T1TyajynvY4XVWxWg8VZI7HZVVkVDjYoOYHtvYiYdAvbI1+X3b53YEtgXHuFz9Hmau
-	 0Pg2N2FmrSPem/utuhN/amtBzTLAC5VJSW9I1SEDnfXmU0P4OYmF2ITOny//X6m4Gg
-	 UDhhBQB6hd7K2T6GOO8FuWjTKHYXqk5emcxn0nUBJlI1q6Xj0cajn1WeyoEchaih7H
-	 eahmEsbGy6cqWt0DqziAzI7tiG+gC8tIgEC/KOp08xW3AvcO9KNRb0Lmr5ZOW4/aK1
-	 nM4OxoYmanIfQ==
-Message-ID: <sashiko-outbox-277417@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 00/10] filelock: share nfsd's delegation recall
- filter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hungyu Lin" <dennylin0707@gmail.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261218104355.47010-1-dennylin0707@gmail.com>
-References: <20261218104355.47010-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMBG2/WR
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-4fc41705f2aso701377fac.1
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 03:20:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797592839; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R5oplNRvRoqHP0E6bc803gyIlSTc4GXxQAzXpe5DC7HEkAEyK8hr6VVDO7TK5qnGLN
+         /K60Azw2H1wd8togr5eCEBxnKbmGSWUkxVdiAjcCr0vsT8mgn8Ovn7B2REN30imh7Qrn
+         2deiOBW2iDMFclR+pZOjHFy26NNhntSnSkx74rstO0AAhQp8c1oWVXgsQQqYpdo98oOr
+         o58skcc8QsC4MFBPDI84Co7SNlI5YnFtE7xSVyTMJtmWzykL1woCMPChAIRAtsVNo7gZ
+         +a3j80EuSyytDYyLCuLmkBDKGpqvLj78D5MZcArftjqm14Xqi2KQqoJN3xakoK9kgoy7
+         iQwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
+        fh=df+0ZWWr7Tt+UmGNZkgfkO7/pc7p8DWsNikkFpFVg7A=;
+        b=XeEf92qBhbA1W0uF2uSlAdDVj4yBhIspMWQs1jpSnn/kxsvejyWeitUWujrt4r9bes
+         jI3PuapAx6f9tbx0OzdsZRAn90HF0JC+YTNlSpqEMEq1kKQ/8DFZfP+p0FiIJDOxb7e9
+         2vEkKWV0rnxEoU2BBJQCFf4Jb9qvnLrplW21QqMKqm4sJ1UOLMa0I5rt8yWRyg13GzrZ
+         opEfuI7yLWkwP9xMVHQNIkovZEWjcok96OuxRb4xgujTikTv9vu1trCpqPfs4W5YbiHW
+         8iekJiXWuOcRBf1QhvtWjIJ/ipwqQSBQc6oEhA3hx0EfcXTKmBTorPUXSaAQw87Mxr1m
+         v6Gg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797592839; x=1798197639; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
+        b=rMBG2/WR2G0Xknudz0USI1fc5T4j5uGKUwuOrRnvG6jKeDbcaprRSo9eeaiomlpiJk
+         r8Y2yvJSRDJLrtgsRfVSQFtFXS/GSfFlQr7mJJm3kzfmHMmg6mGE+a+ghmHCrMkacNfO
+         EQ9cS8DXllgCSxC2V1fJK7Mz97ANziMi22iVfw68EpF+f/ojSisNITv6J8XieUHY5rr0
+         ReSKDWHrTdhJZHxH2CdT9cRVtoScmF7InPzLgGKu4L3vvoyx8Izxa1EkIWjmg8DOX8ND
+         FLjjznCXLcQyR4IUn3KW9RCV2otxVZtlyfjxCx6qyWrui75IsDWSlyo6p97f1wgcpy/r
+         MjbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592839; x=1798197639;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
+        b=Fue5BrXdUioFWjni/EyVPBvqTukl4hplEVVuE1Gs2bVybZNt82RGIq0Ddj2PZMP/rn
+         IjMa896OInTFlXpeAevnxIbix7RZbYgVmYg6pwLuZ5+l+3KIO8f2MiKbI8PVqjHMp9Zj
+         VZXZ0Deh1aolrFC/4INfCeeYpuaFYuvjUClXAApWxLeftuQeQob//aPQf4imhq7EzvAd
+         7CVHU9eIXrtZ+YzdCWvuZlL37X8ANAGbDQROcee2OdiVWf1sCcoGcQk59ybV0SA/cVyo
+         MS43soyDO31v44f+DVenBZHhsycygyvz4ZL0/450ajHPGdl0lW8/m5hYBiXjErVR4fH4
+         18Sw==
+X-Forwarded-Encrypted: i=1; AL+hErEvRm3R9Sty4M/KOo2XFd+pfBXQ5pyYAnfRkQJsYQT+CL79TqYVa1okY+TqTRLaEfJIGZY/Ve7Fp2tq@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNCAPlrqnf34RIYVm7FshSM2jKqmhzNSy/eMc7K1KDm+3YN6lp
+	EzsveINGAORB+uuPNEt43mcio/Trw117HWcS9IzgEgmiEC60aDHzAdzFdKbc+UNlOiB4o/KnUt1
+	SNGy3drjU0V54CzrpidN0GCkbe4eOp5w=
+X-Gm-Gg: AZFdTZfUYdHbMI/XjZ18rHDGtSNdJlcmAUReoVhfZ+l7cfEAeWsYbMUyzcDS7Xt/KNL
+	RE4mIt3ecNaU8c7Bi3CfP26S0dZGq33UvFgXRLXNJTWdRS7OWGIqBEcqv8NC4eDbvGmaHpZdFxU
+	7ZsLhFTkAhq5kVgeeDV1DnvPspuHhX0ubBfBcueXRFeGWxRXiIkg/76JqDaSeumezkas9DHVGox
+	WlhBeTQ38k/V8apX3eCbSWc8Yg8iMMu5oqh1odEYybJZ6He0LVJc9rPZdppUsohVKlyR00aBD4k
+	WENjvlAwUAmlnE1/024bf/rrIZQ6KHhFYIZZN0GhTqDWlZw90f4os+OFwJVcscreQFyyL1xHDmF
+	SsqH8z8ByMwogcSQhSAjkHigHup8+TJkv5su1MzbKtDRC4zQTYjfCzxU4oRTZZV3mpnj9uSJgwT
+	RbFaJ8EJ8sAYUoYei/jrGwRvZr4mbya1nTfNMEPS88mULRVS0YeWCPinbgPPZxeKk4YZFMEKlhZ
+	W9K3OQ9+MnMJb75+S6nCw==
+X-Received: by 2002:a05:6808:50a0:b0:53c:7298:3591 with SMTP id
+ 5614622812f47-5826eca43fcmr3604259b6e.1.1797592839499; Fri, 18 Dec 2026
+ 03:20:39 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,27 +105,30 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:10:59 +0000
+References: <20261116185810.82581-1-dennylin0707@gmail.com>
+In-Reply-To: <20261116185810.82581-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 18 Dec 2026 03:20:28 -0800
+X-Gm-Features: Aa3M54o9Sfu8CMALHIYtGVIGh0q3bonjceNcfhE9PePF1msJ4nsV3pcdszVVa38
+Message-ID: <CAGEkeHdJgOTr+GiqhW0z9s0VpVhtgvaJRNRQ-G+eky8CRKw3PA@mail.gmail.com>
+Subject: Re: [PATCH] ext4: check RLIMIT_FSIZE in insert range
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sashiko has finished reviewing this 10-patch series:
+On Mon, Nov 16, 2026 at 10:58 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> ext4_insert_range() grows the file by len bytes but only checks the new
+> size against s_maxbytes. FALLOC_FL_INSERT_RANGE can therefore make a
+> file larger than RLIMIT_FSIZE allows, while ftruncate() and the
+> fallocate() modes that extend a file fail with -EFBIG and SIGXFSZ. xfs,
+> f2fs and ntfs3 already refuse to insert a range past the limit.
 
-- Patches 2, 4, 5, and 9: no issues found.
-- Patch 1 ("filelock: move nfsd's delegation bloom filters into..."): 2
-  potential issues (2 Low)
-- Patch 3 ("filelock: block new delegations after a recalled one..."): 4
-  potential issues (4 Medium)
-- Patch 6 ("filelock: add inode_set_generation() helper"): 2 potential
-  issues (1 High, 1 Medium)
-- Patch 7 ("ext2: use inode_set_generation() for EXT2_IOC_SETVER..."): 3
-  potential issues (2 Medium, 1 Low)
-- Patch 8 ("ext4: use inode_set_generation() for EXT4_IOC_SETVER..."): 3
-  potential issues (3 Medium)
-- Patch 10 ("filelock: keep the delegation bloom filters per supe..."):
-  1 potential issue (1 Medium)
+Ted, gentle ping. This has Jan's Reviewed-by, and it still applies to
+next-20261217.
 
-Detailed reviews have been sent as separate replies to patches 1, 3,
-6-8, and 10.
+Could this be picked up?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218104355.4701=
-0-1-dennylin0707@gmail.com
+Thanks,
+Hungyu
