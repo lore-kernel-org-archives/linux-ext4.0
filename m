@@ -1,101 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797592840;
-	b=1tDbrEfwwDJXi+99MV/3RQOCpfgYIiivX231XWGM1dK8KK23Mhzb5zSo1sGX8DqM2TrJ
-	 CJWmKrul6CUbS3Z/jegeGAEYVVmUQv7BVOdmj7FqsRwaMMuYaUjqvhULqspDHhbr8NmVf
-	 oXwtvYrdXD6I4XbwvEvnhtfTgH9wjRxiRwGP2utJ9aqqqaFHBK2HsVLOO4LSrtCNibnPK
-	 d00swIqw+qzhtl4dsT/N9WGnzFKfgrK9hXquoo4qqxyqBW0QCsxxJSNmP8plpHSgAe8le
-	 CsKsMlBz6y2cLM8lT/7DTWrsmxrnBKGvzAwsW1RprvPywO6kn1NTqGuVUvGJ8CcKStg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
-	b=LypupKaD46H7/RaZ/EGx4ZnGLMEBlUDiis0jGWiOGA5jds5KPwb1rbWfRCtdf7emA549
-	 nRYTCO4U9u9CK+WQQFcX5EtAF79sv1M15y+ZfoAY5KTC46r6X3GbQo2iwrW/YrbLm2kmt
-	 Whvcj2Em+r7X1riRjxojdHTPI2kRksC7DEkKl92VHZQdk0v7Lz51ij5EjBueJVJgxT15v
-	 /MkijBugVJJwi8jXZt463UqxkrompI4ze1jLMN1w9yGCWWGXfzV4e7OeuAuEQH8R65/VW
-	 MOGGgZ+ZoAwn8O3fAv0ZBtszm3Lh1KvOI0Y0Bp+mpxw42x0yIpPse8BJfgrQTA9wbpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rMBG2/WR";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.65
-Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797592950;
+	b=TvUVNfc0FFkqUkoVkqf/+HjZuViH2hIkbnnL+A5UOXeFIms75JMDRga+H6ZV4LTNrFas
+	 GTN44LwY9ELPb8tvf6vPvJHOhPy4mnjWfjgHlIaHEj4gBf+OHTv9tzSlwRNcuKKqp799A
+	 mGnMxRDUm6vy5/HZ/saau+HnsF3nY9dpTrxLz3M94E/VbKJuukma08WoeiX2QANm7rcA+
+	 w/HiduGA/K32Wwy+lGeJik0VXrvN2tRWWA+0JOYGxpkAvl0Z28RX1VtqllwyuFW61pGaq
+	 VXxy7d18xF+ZQf22aQN23DnweELbAhLzSG799FWdzFEZdepA6glh00XvHkQ9bep8TTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592950;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=+wHrfxZ3jxBxZ0mFvjtzEk1wnJe0LiSv5H7uKMMOyZU=;
+	b=FBUKfgLyWIhkM5ynt9gVpW0bLVmlj6ST2jA7rgFx0LkUCBVp8GL4r7gBsqoIZ1JTIHtf
+	 GATw3ZXtJyOvUX9pctEPBAcxT5blY77sdid2H7cR+vslZVM4t2/KTSCH1yrIRF+mRGkjD
+	 LTBXDoWBXBv2sHs4RqKVlcGtf0SXEKjrfPf63FonwG2XZYdAk9tNrYMdfbAjBWVCUBJQb
+	 PjjkOPR983jbgfqT5cmhxwz5NUL6rhwfngYQhjsEfdakxfwYZPf4iFAIEYsM8kOfQUmHf
+	 E2J3jCoY9EF5ySozO4gcFIZKNOiW2eqQjL+/EkpMH2rpQ0cL+yMuUer/j891Y5IPtSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DoVK44Hp;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHMdlFVg;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DoVK44Hp;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHMdlFVg;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D94E606A32D
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 11:20:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D94E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B54606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 11:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B54606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMBG2/WR
-Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-4fc41705f2aso701377fac.1
-        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 03:20:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797592839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R5oplNRvRoqHP0E6bc803gyIlSTc4GXxQAzXpe5DC7HEkAEyK8hr6VVDO7TK5qnGLN
-         /K60Azw2H1wd8togr5eCEBxnKbmGSWUkxVdiAjcCr0vsT8mgn8Ovn7B2REN30imh7Qrn
-         2deiOBW2iDMFclR+pZOjHFy26NNhntSnSkx74rstO0AAhQp8c1oWVXgsQQqYpdo98oOr
-         o58skcc8QsC4MFBPDI84Co7SNlI5YnFtE7xSVyTMJtmWzykL1woCMPChAIRAtsVNo7gZ
-         +a3j80EuSyytDYyLCuLmkBDKGpqvLj78D5MZcArftjqm14Xqi2KQqoJN3xakoK9kgoy7
-         iQwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
-        fh=df+0ZWWr7Tt+UmGNZkgfkO7/pc7p8DWsNikkFpFVg7A=;
-        b=XeEf92qBhbA1W0uF2uSlAdDVj4yBhIspMWQs1jpSnn/kxsvejyWeitUWujrt4r9bes
-         jI3PuapAx6f9tbx0OzdsZRAn90HF0JC+YTNlSpqEMEq1kKQ/8DFZfP+p0FiIJDOxb7e9
-         2vEkKWV0rnxEoU2BBJQCFf4Jb9qvnLrplW21QqMKqm4sJ1UOLMa0I5rt8yWRyg13GzrZ
-         opEfuI7yLWkwP9xMVHQNIkovZEWjcok96OuxRb4xgujTikTv9vu1trCpqPfs4W5YbiHW
-         8iekJiXWuOcRBf1QhvtWjIJ/ipwqQSBQc6oEhA3hx0EfcXTKmBTorPUXSaAQw87Mxr1m
-         v6Gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797592839; x=1798197639; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
-        b=rMBG2/WR2G0Xknudz0USI1fc5T4j5uGKUwuOrRnvG6jKeDbcaprRSo9eeaiomlpiJk
-         r8Y2yvJSRDJLrtgsRfVSQFtFXS/GSfFlQr7mJJm3kzfmHMmg6mGE+a+ghmHCrMkacNfO
-         EQ9cS8DXllgCSxC2V1fJK7Mz97ANziMi22iVfw68EpF+f/ojSisNITv6J8XieUHY5rr0
-         ReSKDWHrTdhJZHxH2CdT9cRVtoScmF7InPzLgGKu4L3vvoyx8Izxa1EkIWjmg8DOX8ND
-         FLjjznCXLcQyR4IUn3KW9RCV2otxVZtlyfjxCx6qyWrui75IsDWSlyo6p97f1wgcpy/r
-         MjbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592839; x=1798197639;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UklnuQRVw38lrfuSxY68EOUVioXquUPhQYte22rDDkY=;
-        b=Fue5BrXdUioFWjni/EyVPBvqTukl4hplEVVuE1Gs2bVybZNt82RGIq0Ddj2PZMP/rn
-         IjMa896OInTFlXpeAevnxIbix7RZbYgVmYg6pwLuZ5+l+3KIO8f2MiKbI8PVqjHMp9Zj
-         VZXZ0Deh1aolrFC/4INfCeeYpuaFYuvjUClXAApWxLeftuQeQob//aPQf4imhq7EzvAd
-         7CVHU9eIXrtZ+YzdCWvuZlL37X8ANAGbDQROcee2OdiVWf1sCcoGcQk59ybV0SA/cVyo
-         MS43soyDO31v44f+DVenBZHhsycygyvz4ZL0/450ajHPGdl0lW8/m5hYBiXjErVR4fH4
-         18Sw==
-X-Forwarded-Encrypted: i=1; AL+hErEvRm3R9Sty4M/KOo2XFd+pfBXQ5pyYAnfRkQJsYQT+CL79TqYVa1okY+TqTRLaEfJIGZY/Ve7Fp2tq@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNCAPlrqnf34RIYVm7FshSM2jKqmhzNSy/eMc7K1KDm+3YN6lp
-	EzsveINGAORB+uuPNEt43mcio/Trw117HWcS9IzgEgmiEC60aDHzAdzFdKbc+UNlOiB4o/KnUt1
-	SNGy3drjU0V54CzrpidN0GCkbe4eOp5w=
-X-Gm-Gg: AZFdTZfUYdHbMI/XjZ18rHDGtSNdJlcmAUReoVhfZ+l7cfEAeWsYbMUyzcDS7Xt/KNL
-	RE4mIt3ecNaU8c7Bi3CfP26S0dZGq33UvFgXRLXNJTWdRS7OWGIqBEcqv8NC4eDbvGmaHpZdFxU
-	7ZsLhFTkAhq5kVgeeDV1DnvPspuHhX0ubBfBcueXRFeGWxRXiIkg/76JqDaSeumezkas9DHVGox
-	WlhBeTQ38k/V8apX3eCbSWc8Yg8iMMu5oqh1odEYybJZ6He0LVJc9rPZdppUsohVKlyR00aBD4k
-	WENjvlAwUAmlnE1/024bf/rrIZQ6KHhFYIZZN0GhTqDWlZw90f4os+OFwJVcscreQFyyL1xHDmF
-	SsqH8z8ByMwogcSQhSAjkHigHup8+TJkv5su1MzbKtDRC4zQTYjfCzxU4oRTZZV3mpnj9uSJgwT
-	RbFaJ8EJ8sAYUoYei/jrGwRvZr4mbya1nTfNMEPS88mULRVS0YeWCPinbgPPZxeKk4YZFMEKlhZ
-	W9K3OQ9+MnMJb75+S6nCw==
-X-Received: by 2002:a05:6808:50a0:b0:53c:7298:3591 with SMTP id
- 5614622812f47-5826eca43fcmr3604259b6e.1.1797592839499; Fri, 18 Dec 2026
- 03:20:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DoVK44Hp;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHMdlFVg;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DoVK44Hp;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHMdlFVg
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 4A7F91F74D;
+	Fri, 18 Dec 2026 11:22:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592947; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+wHrfxZ3jxBxZ0mFvjtzEk1wnJe0LiSv5H7uKMMOyZU=;
+	b=DoVK44HppGmxgTJdAUJJS844nTjRgd2tANMYiYFpoTmxwEmUTSQcPa87SLrnLSLreHTEAE
+	g4x5dC7rgSdXAyKbkv+mkF4UrtV6+kPaRAp+/R3Le/09cqLc4V2CI5zolEVXRYvblaVIRS
+	gUuMU9quzQ62MDrbJ6bXZKjKZvL//qI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592947;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+wHrfxZ3jxBxZ0mFvjtzEk1wnJe0LiSv5H7uKMMOyZU=;
+	b=LHMdlFVgCC3pRJqj7Cu1EQQzy0QoX3fpxzEYIO8MUomnLJSGVF9QkzApnnaSzFAyy59hYx
+	W+dtC2HbNXNOxgAw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=DoVK44Hp;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=LHMdlFVg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592947; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+wHrfxZ3jxBxZ0mFvjtzEk1wnJe0LiSv5H7uKMMOyZU=;
+	b=DoVK44HppGmxgTJdAUJJS844nTjRgd2tANMYiYFpoTmxwEmUTSQcPa87SLrnLSLreHTEAE
+	g4x5dC7rgSdXAyKbkv+mkF4UrtV6+kPaRAp+/R3Le/09cqLc4V2CI5zolEVXRYvblaVIRS
+	gUuMU9quzQ62MDrbJ6bXZKjKZvL//qI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592947;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+wHrfxZ3jxBxZ0mFvjtzEk1wnJe0LiSv5H7uKMMOyZU=;
+	b=LHMdlFVgCC3pRJqj7Cu1EQQzy0QoX3fpxzEYIO8MUomnLJSGVF9QkzApnnaSzFAyy59hYx
+	W+dtC2HbNXNOxgAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4291F1348F;
+	Fri, 18 Dec 2026 11:22:27 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id GVw7D3MXJWvuQQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 11:22:27 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D67E519223E; Fri, 18 Dec 2026 12:22:26 +0100 (CET)
+Date: Fri, 18 Dec 2026 12:22:26 +0100
+From: Jan Kara <jack@suse.cz>
+To: Yifei Chu <yifeichu24@gmail.com>
+Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>, 
+	Jan Kara <jack@suse.cz>, Zhang Yi <yi.zhang@huawei.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, Baokun Li <libaokun1@huawei.com>, hongao <hongao@uniontech.com>
+Subject: Re: [PATCH v6] ext4: don't lose the split error when restoring the
+ extent length
+Message-ID: <7uc4qdozckfkeetfghvnhszm3kuk2vgcn7zzkv5l7gmbvl5q5y@ejon7axkiauv>
+References: <20261217174334.1082289-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -105,30 +113,74 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261116185810.82581-1-dennylin0707@gmail.com>
-In-Reply-To: <20261116185810.82581-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 18 Dec 2026 03:20:28 -0800
-X-Gm-Features: Aa3M54o9Sfu8CMALHIYtGVIGh0q3bonjceNcfhE9PePF1msJ4nsV3pcdszVVa38
-Message-ID: <CAGEkeHdJgOTr+GiqhW0z9s0VpVhtgvaJRNRQ-G+eky8CRKw3PA@mail.gmail.com>
-Subject: Re: [PATCH] ext4: check RLIMIT_FSIZE in insert range
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217174334.1082289-1-yifeichu24@gmail.com>
+X-Rspamd-Queue-Id: 4A7F91F74D
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.cz:+]
+X-Spam-Level: 
+X-Spam-Score: -13.01
 
-On Mon, Nov 16, 2026 at 10:58 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> ext4_insert_range() grows the file by len bytes but only checks the new
-> size against s_maxbytes. FALLOC_FL_INSERT_RANGE can therefore make a
-> file larger than RLIMIT_FSIZE allows, while ftruncate() and the
-> fallocate() modes that extend a file fail with -EFBIG and SIGXFSZ. xfs,
-> f2fs and ntfs3 already refuse to insert a range past the limit.
+On Thu 17-12-26 17:43:34, Yifei Chu wrote:
+> ext4_split_extent_at() truncates the extent and journals it before
+> inserting the second half.  When that first ext4_ext_dirty() fails, it
+> restores the extent back and calls ext4_ext_dirty() again.  Since we
+> reuse err here, a successful ext4_ext_dirty() here can overwrite the
+> original error and return success to the caller even though the extent was
+> not split.
+> 
+> Fix this by restoring the extent length inline when the first
+> ext4_ext_dirty() fails.  This keeps the original error instead of
+> overwriting it with the result of the second ext4_ext_dirty().
+> 
+> Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
+> Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+> ---
+> Changes in v6:
+>  - drop the fix_extent_len label and restore the extent length inline,
+>    as suggested by Jan Kara
+...
 
-Ted, gentle ping. This has Jan's Reviewed-by, and it still applies to
-next-20261217.
+> @@ -3287,9 +3290,6 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+>  	if (err)
+>  		goto out;
+>  
+> -fix_extent_len:
+> -	ex->ee_len = orig_ex.ee_len;
+> -	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
 
-Could this be picked up?
+Err, you should have dropped the label but the code should stay. The
+above code needs it...
 
-Thanks,
-Hungyu
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
