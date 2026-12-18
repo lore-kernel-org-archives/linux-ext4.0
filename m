@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590210;
-	b=z5bt1b+v8lciR0q4QLw78vclZx4K8wBrn2/xPJGRvs9tc9kX4c3ltEld5tnLfCeAsQmj
-	 +a8xmJW+xWhodApG1LteRnzgV8MInCgcGJS2XVWCf96abeNt7LPzYS4PxcocsZTBopT4E
-	 XgP+pWvKmYbydszCfUVC7ugGEV1GvC0AoCCj9G8WWVl2wsKVvh5wOfUXc1ZJqKhEeeY+u
-	 yINDvv53NStBHEHgsf+SiuInK9fbeFjcdVU90YmwezA3AUvnk0V0qpYdWTTZBctPcruPc
-	 V45rtbhgoawr8DgLVnQaDmRR/E/Ciru0DxCM9NUMHqZXVOEwY5i1zMz1crcdc2BeYgA==
+	t=1797590511;
+	b=sdRV656zFVkPo8pYhN9UCaeZj/0TJsHdxwUl/9vhIgg/1x89u0qfR9U/qnHkOG5vjDaB
+	 YFEckwew99VQSvzCDQH6KMWsLZw0jyvHWJluwb2ESF0wUEAFaqzGhCAumECs0g4mEjGoT
+	 TOOI3PdKBNZ/mmeYjGWXMQRBlL8o0d8ePWR3uScyZxLuRymogzmVPq2+0nczgaNJGEWMW
+	 4nkxt589Mx8E6UwKx7c4nC1gKPSAgOPSUkhcVRkF/Ztt6U28/LCHVPyPHN60vIfV88/ft
+	 n7L0cU+gtoVDiF1UQqiQUOgQ3nqzRgRx0XWX533tSSyNES/HJcUDfkMi6YqLb+a0ZTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590210;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=3ZwzfFyAzTcmTY5lEbBH7e1ZEzCAclRxBACwff093Cg=;
-	b=bwB/DBd7a5TyALaZmCT4cn/y+uC0+UnHcLKI3tupLOzwjuNm9kjp6BjzWNmEu6rOhH7v
-	 1GD/5Nmpit24YUCICVaWNoaOlrYg7cImG0nehe1BrTtUUWylU4W4julmphg3uatkDfwzc
-	 R8q6+X5nJgFkSzf7mcXqhd8fsZNUAIzJ/CktI+sRewCMahQBgXLFeV/eLQQckwxT6va/q
-	 uB6lvwonciJK3UTubNTdnb5Yw2Djz2D37A0V0mqzqVbmCgR1ovCETp/kR5WV6Tq5dVJZH
-	 qMXzLs1dbmxil08WEI7QHoENoXKiI8CIMJXcDkiWbhNSoKLkfriAVho+UwcUHUOs2pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=96uqeQwAbZbpJ0y8YuaG/SIWJwf1IBp7A+33F7LIHlM=;
+	b=wlUFLoG+myjoWO8BNkkpR6mTby3+zLZ+HP2EAsIHmRXr2pE+Ik9dO7IuFs3PB9qSXlfO
+	 DuB4nAmSOnzuETtvzwDAPfhcbz61XHTsgJTjcEKV94VXz98kFUaDgu7tvd4MmE2XIcjd/
+	 jqwuPVV6XqODRmNSILoOP6YOWFTdhW1zZ/tk9LSllh7F9mbbK5dYSdzDA6Mgx8UWbQmv0
+	 KtgEhZKyz0IeDAym9rjFIwzLaYdCfOXkN4pIqXU4wMGfo/NTNcg5uqJAFklwf0DfhjQf2
+	 NZRdqBHf72d1b7hhM07EFD4risW9b0eZyg6guFViTzT/4hVEodI+nSvKzLenMboTL9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zTydSLuw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="o/OPizkH";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zTydSLuw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="o/OPizkH";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6vT6KZh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBF0606A32D;
-	Fri, 18 Dec 2026 10:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBF0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B876606A32D;
+	Fri, 18 Dec 2026 10:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zTydSLuw;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o/OPizkH;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zTydSLuw;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o/OPizkH
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A422C1FB23;
-	Fri, 18 Dec 2026 10:36:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797590207; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3ZwzfFyAzTcmTY5lEbBH7e1ZEzCAclRxBACwff093Cg=;
-	b=zTydSLuwMq1Rm43G5RmBVRXkF1J67ORiAR++BMKEnzEyR/RFgCbkSsX8WZq+bOtRu0py4Z
-	kxPrn7ZKgG2v89hTiE5zqj0/cr9Oz+hlK6MrFXlFZBLvCKI9EXIQ6zjnovXuWb63ok54eH
-	t0kNV/LsodT1rm1PRvyFZPv6mvXDG+Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797590207;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3ZwzfFyAzTcmTY5lEbBH7e1ZEzCAclRxBACwff093Cg=;
-	b=o/OPizkH+mLzg3hQ5Aq8SNA0abeEwvySHvVwkii+r/iOg7Ws0w4sJiKwYVTMdhVowRP9c2
-	VNUEZ9wZLsopPgCg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=zTydSLuw;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="o/OPizkH"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797590207; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3ZwzfFyAzTcmTY5lEbBH7e1ZEzCAclRxBACwff093Cg=;
-	b=zTydSLuwMq1Rm43G5RmBVRXkF1J67ORiAR++BMKEnzEyR/RFgCbkSsX8WZq+bOtRu0py4Z
-	kxPrn7ZKgG2v89hTiE5zqj0/cr9Oz+hlK6MrFXlFZBLvCKI9EXIQ6zjnovXuWb63ok54eH
-	t0kNV/LsodT1rm1PRvyFZPv6mvXDG+Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797590207;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3ZwzfFyAzTcmTY5lEbBH7e1ZEzCAclRxBACwff093Cg=;
-	b=o/OPizkH+mLzg3hQ5Aq8SNA0abeEwvySHvVwkii+r/iOg7Ws0w4sJiKwYVTMdhVowRP9c2
-	VNUEZ9wZLsopPgCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 938C8134F4;
-	Fri, 18 Dec 2026 10:36:47 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yq2aIr8MJWvAFQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:36:47 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 325F8192222; Fri, 18 Dec 2026 11:36:47 +0100 (CET)
-Date: Fri, 18 Dec 2026 11:36:47 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH v2 12/12] ocfs2: don't drop ip_alloc_sem in ocfs2_fiemap()
-Message-ID: <74lh653i6w4tyskyubeiigemxdafw3v3fbt6vfw5y6czhcux6g@gu5hsdn4ache>
-References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
- <20261217-work-fiemap-kbuf-v2-12-2ee947d01c84@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6vT6KZh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E185C1F000D9;
+	Fri, 18 Dec 2026 10:41:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590511;
+	bh=96uqeQwAbZbpJ0y8YuaG/SIWJwf1IBp7A+33F7LIHlM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q6vT6KZhHQ9Micu49lTIkh06/tVA3e+L1ZX0DZOLLQWqyExUyKmoBG9HHMZN07dSM
+	 L6y+ivq26VH7GR7trTGwKIJCE2yLSEoXRkawLslq62Gg2lrGrDkipB24Q9h0ERJp/v
+	 RqAwV3iGeWi87QJzu2i73Rg0zHdKqinCpbrgxsuMpDv70AvanywFpbHfbBcO9pmeVa
+	 8+5FPvMPJR2hQLPYy/vDkEMP8HoLjKmdH3+WGtFdIQEkl/uzDficQmeR8oIDYHZ+Qo
+	 R63tyqwjGpW48vUq6RwLhs3AkyxE/W6sp64rShzwPGX4KdqtNhyNo0mTI6nV1oj/h0
+	 ihuFc4XVhrWRA==
+Message-ID: <sashiko-outbox-277354@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] ext4: clear dirty folios in ext4_writepages() on
+ shutdown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julian Sun" <sunjunchao@bytedance.com>, linux-ext4@vger.kernel.org
+Cc: linux-xfs@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261218102353.2641547-3-sunjunchao@bytedance.com>
+References: <20261218102353.2641547-1-sunjunchao@bytedance.com>
+ <20261218102353.2641547-3-sunjunchao@bytedance.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -114,94 +61,207 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-work-fiemap-kbuf-v2-12-2ee947d01c84@kernel.org>
-X-Rspamd-Queue-Id: A422C1FB23
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:email,suse.cz:dkim,suse.com:email]
-X-Spam-Level: 
-X-Spam-Score: -13.01
+Date: Fri, 18 Dec 2026 10:41:50 +0000
 
-On Thu 17-12-26 11:12:46, Christian Brauner wrote:
-> Commit 04100f775c2e ("ocfs2: fix recursive semaphore deadlock in fiemap
-> call") dropped ip_alloc_sem around fiemap_fill_next_extent() because a
-> page fault on the extent array could end up calling ocfs2_page_mkwrite()
-> which takes ip_alloc_sem as well.
-> 
-> Now that the extents are copied to userspace after ->fiemap() returned
-> there can't be a page fault under ip_alloc_sem anymore. So hold it
-> across the whole walk again.
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] ext4: race clearing BH_Dirty on data=3Djournal checkpoint
+  buffers on shutdown
+- [Medium] ext4: mmap read faults return zeroes/stale data after
+  shutdown folio discard
+- [Medium] ext4: per-folio writeback cycling in
+  ext4_shutdown_writepages()
+- [Low] ext4: unbatched per-folio ext4_es_remove_extent() on shutdown
+  writepages
+- [Low] ext4: missing Fixes trailer for shutdown writepages dirty folio
+  bug fix
+--
 
-Looks good. Feel free to add:
+commit a30f142a601359097d43faacc1fd1a607f91dde1
+Author: Julian Sun <sunjunchao@bytedance.com>
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+> ext4: clear dirty folios in ext4_writepages() on shutdown
+>
+> When an ext4 filesystem is shut down (EXT4_FLAGS_SHUTDOWN), read entry
+> points already return -EIO, so pre-existing dirty folios can neither be
+> written back nor read out for backup. Currently ext4_writepages()
+> returns -EIO immediately without clearing dirty state, leaving those
+> folios pinned and unreclaimable until all open file descriptors are
+> closed and the inodes are evicted, which can trigger memory pressure or
+> OOM for other workloads.
+>
+> On forced shutdown, discard dirty folios in ext4_writepages() under
+> s_writepages_rwsem before returning -EIO, clearing folio/buffer dirty
+> state and delayed allocation reservations so the folios can be
+> reclaimed cleanly. Handling this in ext4_writepages() rather than
+> ext4_do_writepages() keeps the normal writeback path and the jbd2
+> commit path (ext4_normal_submit_inode_data_buffers()) untouched.
+>
+> EXT4_FLAGS_EMERGENCY_RO is intentionally left unchanged so users can
+> still read and back up dirty pagecache without kswapd reclaiming it.
+>
+> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 
-								Honza
+[Severity: Low]
+This fixes a bug where dirty folios stay pinned and unreclaimable after a
+forced shutdown.  Should this include a Fixes tag for the commit that
+introduced the early -EIO return in ext4_writepages()?
 
-> ---
->  fs/ocfs2/extent_map.c | 6 ------
->  1 file changed, 6 deletions(-)
-> 
-> diff --git a/fs/ocfs2/extent_map.c b/fs/ocfs2/extent_map.c
-> index eb5dcd17d437..8054663daff8 100644
-> --- a/fs/ocfs2/extent_map.c
-> +++ b/fs/ocfs2/extent_map.c
-> @@ -735,11 +735,8 @@ static int ocfs2_fiemap_inline(struct inode *inode, struct buffer_head *di_bh,
->  			phys += offsetof(struct ocfs2_dinode,
->  					 id2.i_data.id_data);
->  
-> -		/* Release the ip_alloc_sem to prevent deadlock on page fault */
-> -		up_read(&OCFS2_I(inode)->ip_alloc_sem);
->  		ret = fiemap_fill_next_extent(fieinfo, 0, phys, id_count,
->  					      flags);
-> -		down_read(&OCFS2_I(inode)->ip_alloc_sem);
->  		if (ret < 0)
->  			return ret;
->  	}
-> @@ -808,11 +805,8 @@ int ocfs2_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  		len_bytes = (u64)le16_to_cpu(rec.e_leaf_clusters) << osb->s_clustersize_bits;
->  		phys_bytes = le64_to_cpu(rec.e_blkno) << osb->sb->s_blocksize_bits;
->  		virt_bytes = (u64)le32_to_cpu(rec.e_cpos) << osb->s_clustersize_bits;
-> -		/* Release the ip_alloc_sem to prevent deadlock on page fault */
-> -		up_read(&OCFS2_I(inode)->ip_alloc_sem);
->  		ret = fiemap_fill_next_extent(fieinfo, virt_bytes, phys_bytes,
->  					      len_bytes, fe_flags);
-> -		down_read(&OCFS2_I(inode)->ip_alloc_sem);
->  		if (ret)
->  			break;
->  
-> 
-> -- 
-> 2.53.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+  Fixes: 0db1ff222d40 ("ext4: add shutdown bit and check for it")
+
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..f076c757a06ed 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -3227,6 +3227,64 @@ static int ext4_do_writepages(struct mpage_da_data=
+ *mpd)
+>  	return ret;
+>  }
+> =20
+> +/*
+> + * Discard dirty folios on forced shutdown so they become reclaimable.
+> + * Called from ext4_writepages() with s_writepages_rwsem held.
+> + */
+> +static void ext4_shutdown_writepages(struct address_space *mapping,
+> +				     struct writeback_control *wbc)
+> +{
+
+[ ... ]
+
+> +		if (head) {
+> +			struct buffer_head *bh =3D head;
+> +
+> +			do {
+> +				clear_buffer_dirty(bh);
+> +				if (buffer_delay(bh)) {
+> +					clear_buffer_delay(bh);
+> +					clear_buffer_mapped(bh);
+> +					has_delalloc =3D true;
+> +				}
+> +				bh =3D bh->b_this_page;
+> +			} while (bh !=3D head);
+> +		}
+
+[Severity: Medium]
+Can clearing BH_Dirty here race with JBD2 checkpointing in data=3Djournal
+mode and drop an uncheckpointed transaction from the journal?
+
+In ext4_force_shutdown() (for example under EXT4_GOING_FLAGS_LOGFLUSH),
+EXT4_FLAGS_SHUTDOWN is set before jbd2_journal_abort() acquires
+j_abort_mutex and sets JBD2_ABORT.  During that window,
+ext4_shutdown_writepages() clears BH_Dirty without locking bh or checking
+buffer_jbd(bh) or is_journal_aborted(journal), while checkpointing runs
+without folio_lock:
+
+CPU0                                  CPU1
+ext4_writepages()                     jbd2_log_do_checkpoint()
+  ext4_shutdown_writepages()
+    clear_buffer_dirty(bh)
+                                        trylock_buffer(bh)
+                                        !buffer_dirty(bh)
+                                        __jbd2_journal_remove_checkpoint()
+                                        jbd2_cleanup_journal_tail()
+                                          jbd2_write_superblock()
+                                            <-- advances s_start
+
+Because JBD2_ABORT is not set yet, jbd2_journal_update_sb_log_tail()
+writes the updated journal superblock to disk, silently losing committed
+data=3Djournal file data that was never written to its home blocks.
+
+> +		if (has_delalloc) {
+> +			ext4_lblk_t lblk =3D folio_pos(folio) >> inode->i_blkbits;
+> +			ext4_lblk_t len =3D folio_size(folio) >> inode->i_blkbits;
+> +
+> +			/*
+> +			 * Drop non-shrinkable EXT4_ES_DELAYED extents and
+> +			 * release delayed space reservations while the fd
+> +			 * remains open.
+> +			 */
+> +			down_write(&EXT4_I(inode)->i_data_sem);
+> +			ext4_es_remove_extent(inode, lblk, len);
+> +			up_write(&EXT4_I(inode)->i_data_sem);
+> +		}
+
+[Severity: Low]
+Could contiguous delayed-allocation folios be coalesced before calling
+ext4_es_remove_extent()?
+
+As written, every delayed folio takes i_data_sem for write, updates the
+extent-status tree under i_es_lock, and releases delayed reservations
+through ext4_da_release_space() -> dquot_release_reservation_block()
+(bouncing inode->i_lock and shared dquot->dq_dqb_lock) while holding
+s_writepages_rwsem.  Since writeback_iter() yields folios in ascending
+index order, tracking contiguous runs and calling ext4_es_remove_extent()
+once per run, as mpage_release_unused_pages() does, avoids O(N) lock and
+quota churn on large dirty files.
+
+> +		/*
+> +		 * Record -EIO before ending writeback so concurrent waiters
+> +		 * see the error; cycle writeback state to clear xarray tags.
+> +		 */
+> +		mapping_set_error(mapping, -EIO);
+> +		__folio_start_writeback(folio, false);
+> +		folio_end_writeback(folio);
+> +		folio_unlock(folio);
+
+[Severity: Medium]
+Does cycling __folio_start_writeback() and folio_end_writeback() on each
+folio cause unnecessary lock contention across sibling partitions?
+
+Ending writeback on each folio before starting the next transitions
+PAGECACHE_TAG_WRITEBACK from empty to non-empty and back on every
+iteration, acquiring sb->s_inode_wblist_lock twice and wb->work_lock once
+with IRQs disabled, queuing wb->bw_dwork, and accounting discarded folios
+as writeout via __wb_writeout_add().  Because partitions on the same disk
+share disk->bdi, discarding a large dirty pagecache contends on
+wb->work_lock and skews writeback bandwidth accounting for healthy
+filesystems on sibling partitions.
+
+Keeping one trailing folio in writeback across loop iterations (starting
+writeback on the next folio before ending the previous one) and hoisting
+mapping_set_error() out of the loop would reduce those transitions to once
+per call.
+
+[ ... ]
+
+> @@ -3239,9 +3297,24 @@ static int ext4_writepages(struct address_space *m=
+apping,
+>  	int ret;
+>  	int alloc_ctx;
+> =20
+> +	/*
+> +	 * On forced shutdown, reads already return -EIO so dirty folios cannot
+> +	 * be read out for backup; proceed to discard them so they can be
+> +	 * reclaimed. Under EMERGENCY_RO, keep them pinned for user recovery.
+> +	 */
+>  	ret =3D ext4_emergency_state(sb);
+> -	if (unlikely(ret))
+> -		return ret;
+> +	if (unlikely(ret)) {
+> +		if (!ext4_forced_shutdown(sb) ||
+> +		    !mapping->nrpages ||
+> +		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
+> +			return ret;
+> +
+> +		alloc_ctx =3D ext4_writepages_down_read(sb);
+> +		if (!ext4_inode_buffered_iomap(mapping->host))
+> +			ext4_shutdown_writepages(mapping, wbc);
+> +		ext4_writepages_up_read(sb, alloc_ctx);
+> +		return -EIO;
+> +	}
+
+[Severity: Medium]
+Do pre-existing mmap() reads actually return -EIO on forced shutdown?
+
+ext4_file_vm_ops uses filemap_fault() -> ext4_read_folio() ->
+ext4_mpage_readpages(), and neither ext4_read_folio() nor
+ext4_mpage_readpages() checks ext4_forced_shutdown().  Once
+ext4_shutdown_writepages() clears dirty and delayed state and memory
+reclaim evicts the folio, a later mmap read fault sees a hole for
+discarded delalloc writes and zero-fills it in ext4_mpage_readpages()
+(or reads stale pre-write on-disk data for overwrites when the device is
+still readable), silently returning bad data instead of SIGBUS.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218102353.2641=
+547-1-sunjunchao@bytedance.com?part=3D2
