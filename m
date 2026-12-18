@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582030;
-	b=nXjrcWlATfo4yE2iAk18wgVX924PlFwwg3J1aUsFFZY0Dw3WOvmTfn7OP6jFe1bMlYcK
-	 xCPQSu5qMgT1Qsz6pBbRkZkjQfk5ZsZr+5dMIe7rDGg9bA7wohppSeV0SArnaC4MUcEIA
-	 iqy/m7kK7pV2+tpp3HoB3k214Qn2QrLAREbtZBeyP+oEpzYnHudYezmTsZ0ErN9wSHmrt
-	 RyDKiL8WqU3EgEhhZMSSDfeXhmxFQBk751jYh5MJiVv2xv78X5I7LDPsx2LiIx1wLrVpO
-	 NBxMXM6qZUWBN2Hal6wFhkSjCBLU70vD09UxRFG+b2Dl/4F/cTAI+QDY0YJU0ejuINg==
+	t=1797585621;
+	b=OXflZIpqTCMeUVMUUS1MYnBfqhOzpbUL2uOm86f5Vzpkm3G3Z3hCHAjzUougrLbmXH8e
+	 kKAFxu+A3G3AnpCJ1TWD023LDBdopD66iqDU8+1WiIQeRB5VdJKbf3RyLBXXjMtawfcx5
+	 touKcvIYvZ+EuVkWsksavrL0puC1dV7sfLOjvAtsSDJYK/jiFGYqE+qHLqs39mzQ8k1Y+
+	 ePsA7ekisOiuL0iR29ZC14PZKK9cZmeYHJFFVESFCAK9AVWvs1IKlgZo18RFFPa6C4taX
+	 cFt4lk6eJWILTAn4fEV+s/FxXJvv7je8g4marAdQjJ5nQVpoR40r+OxYQ7Rbe1jxvBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582030;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rWvwE3kioIiNUdMBx1J7FI6A2elHdjvaTVd/NF6A0t0=;
-	b=kzI7EQRqHitgPknvD7o3m43aUih24PmN5eBY3pNAJHG0dNfWMUZJMtM/4YNqkyAw6E5h
-	 RrtDPqtTUMVKFbVtbT6KeU0/OHdIOTu8nqYcZouGLYyZSwBcXMlxcxzJUi6B4n8usTeBS
-	 wDLFNXaD7mqZw2/DR4DEMjB5gkJGHcYf4KbHaWKrXNAIV/4YNe2IwQmnsk9ed0pTVGP6R
-	 ArDAQxz7SQEnuMexI3EFJi2dh6+VB680L36MyFlYdT8PHugjFlCRrtDxITq2H/EmjLjZu
-	 cQbk1BCvCgJgHVPS4KUEWZDidBMPOyR+A1MgUeyKTueimDoDOur6I0w1L/sVcr4HKQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585621;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hRFsIiU/RBhC15Y9cwFbB8A+QsHGXOuYWVfFHduylJ8=;
+	b=yW7TdiHzQvb86HXyTtM2FTxHIcS7YbuOICT6M7AJd0jXq1I7dzA6CY20JsshXiOS8cW0
+	 iaJ1k4n2Y2pn4kFRRDG3mvk//1g8uLoaCKgRewUDxTvGP4ntPWGVz3hzYLQM3k//c+Rne
+	 zMQesQqCXGO4dJnn1dVXhBDpKd89TraeF2TRUQzBqDKoepLy1joN19TsokTGXEma/aBC0
+	 iMZgct6dMqU05bfziqbM9/SzEJ1/dZop87rpvUAikTemUPuCJFVVc9e/wnRoaJdsqCsb4
+	 jXqbg4K3QcOauXnedoOHR1sqO+AxXyToMaVrv3yGCJwYVYTqQmD0vaaM29EBQZ7ez0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtvFO1fe;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84A606A683;
-	Fri, 18 Dec 2026 08:20:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC84A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jrLD40TBTz1c0lJ;
-	Fri, 18 Dec 2026 16:19:32 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 58F76405C4;
-	Fri, 18 Dec 2026 16:20:18 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgCXgZjA7CRrweonBg--.44174S3;
-	Fri, 18 Dec 2026 16:20:18 +0800 (CST)
-Message-ID: <d05d60be-81a2-4a0b-8597-59ed04ef12bf@huaweicloud.com>
-Date: Fri, 18 Dec 2026 16:20:15 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87E7606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 09:20:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C87E7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtvFO1fe
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b997ce4123so155404a91.1
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 01:20:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797585620; x=1798190420; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hRFsIiU/RBhC15Y9cwFbB8A+QsHGXOuYWVfFHduylJ8=;
+        b=mtvFO1fe+sqxcj/F8p7xwK6zaZoqwaamryQsVO5BZxJGTNf1TkUnUBC6w3srpiBuir
+         MHQWJvgLOKCpHH6ifgTyoBifl82Tdv5yZ2JXEoDRrqL2gmm8INIigFKnEAvV9hKfCq5h
+         2qEueVyzwzSduPGnxOapWJr9uwNe77tlMies8VjweUky3ekNBzgowj+khK2mBt2V8+VC
+         9jNQWO5de5AG54x5J3262pl7xrCvQa+Nog1eQLfPp7Xv7Rwz4cgYcj4DtVaW97xNU3kb
+         fKfTPrcg9IUhj0hh0s3kBFt/AYMfHb4KQh7a6+H0t5V7C5nETWkK+yn2s1fx0mQLduOQ
+         mnAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797585620; x=1798190420;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hRFsIiU/RBhC15Y9cwFbB8A+QsHGXOuYWVfFHduylJ8=;
+        b=gt2EEbTPoZZkKjMWDfrpcg5kiccunQpY+9UjzGf2jcsfKP/Pyd1irJfR213xHIalmV
+         FDdhsiiwb0v4Hz/VomxPDdIqqRx2O/tyOaxkvA7cY+Z6+8lccHr+HNnGm5bVx5gMJpjH
+         QAtfQdkumQF8Wqjqxnt+7YqzQObsU7/KTbiWqRoyJNz5lz6VVRnA9MEpD6AhZpu2Fn5T
+         JSI+AwTat3y2nubMz0+kCQzJqWnhFszKPWaQF/mMXDILC/cwn6NNO2QyFsgqm7WATVBa
+         LEuBYEPlpDDsKaSvcKkACO1FEPKAmXHQR31H3Nswtuejl7kI+ABcIBOdItzU7iI8p8+M
+         rE3g==
+X-Gm-Message-State: AB4q+uE5bY5Xa1yj64w0Cf2vW0FrHgCVBAgqXG3GyZPXIitwJnqNMs/2
+	YU08H2IbMNpV9wi8jbziBFId7yvOCRpKplAqouBpAsofuP6YkUYeTQYJ
+X-Gm-Gg: AZFdTZdk5eaPPDiSrT1v8yLdvY9TpziWgXSOox+1ljxL22oulpm034H7QsTtrZ3XUyW
+	SgnM9ofwWfWYiz0lj68/W/b5bejSZYxhkNuAxGcdiQFHFL63rW78vft+Zh0U8U7x8swAG3IZYf3
+	6V+CgG6BjjvFd5A0AqPkeb9tvd0dN+2nSnODunTkh2j995+yFtX+baKPh28MrOPdwVCfahp3sHg
+	dCwVTY1KNY0wzMfKtg8BPrA0DSbsaCdYXiJJXr8H5XNzgI0KtxbKgCJDHNazyjIpxBw+exMExI7
+	dDkYeY2er/R3C8/wzwEny6aPFfMwd4MJPA5DKx7pMjA9pEmTJ2/mTjMrKLpg6D+JjqpDERmWAwq
+	zQ4QwsP9HXY86bBiLqck7VgwQKpV/DKeKqt8SmkGRoJY0pM6JM1Fq/zvMizVguF82OWr8IrFV82
+	k+kY9SG1cJOBcDwU7jtvFWWQVpNkSan3+aDfMSkamhVEZgAN+xIay9+nZdbpPAmrPw+CTOBxiUw
+	OjM2wsoV+kD0qHZ3DW/a/hi5FbKXka2F17OdCPtHghxAdiHz2eOcw6ITuGsggs3Us3KVWbqBol3
+	kOhletb9UriUu9OXhRd4Og==
+X-Received: by 2002:a17:90b:224a:b0:3b9:7d36:bade with SMTP id 98e67ed59e1d1-3b97d36bb5fmr2681216a91.2.1797585620003;
+        Fri, 18 Dec 2026 01:20:20 -0800 (PST)
+Received: from [127.0.1.1] ([61.149.15.167])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm20762998a91.4.2026.12.18.01.20.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:20:19 -0800 (PST)
+Message-ID: <6b24fad3.59d373f3.12306b.a5eb@mx.google.com>
+Date: Fri, 18 Dec 2026 01:20:19 -0800 (PST)
+From: Yifei Chu <yifeichu24@gmail.com>
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+ Jan Kara <jack@suse.cz>, Zhang Yi <yi.zhang@huawei.com>,
+ Baokun Li <libaokun1@huawei.com>, hongao <hongao@uniontech.com>
+Subject: Re: [PATCH v7] ext4: don't lose the split error when restoring the
+ extent length
+In-Reply-To:
+ <ayTUCqaYeEOAfrcf@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261218012016.1086664-1-yifeichu24@gmail.com>
+ <ayTUCqaYeEOAfrcf@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -51,120 +102,12 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
- dirty folio
-To: Brian Foster <bfoster@redhat.com>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
- libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
- ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
- yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
- yangerkun@huawei.com, yukuai@fnnas.com
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
- <ayKwfpyMcsDNTVHx@bfoster>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <ayKwfpyMcsDNTVHx@bfoster>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgCXgZjA7CRrweonBg--.44174S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxArW5Xw1ruF4xCw1xXFWfAFb_yoW5WrWxpF
-	WDKr4DCF4DXrnrur12qFy8XF10g3y3XFWUWFW3G3W3XFs0yrn2gF1DKa1j9FW7Awn5Cr1I
-	vF4YvaySgFyYyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWr
-	XwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
-	s2-5UUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 12/16/2026 11:38 PM, Brian Foster wrote:
-> On Wed, Dec 16, 2026 at 06:39:09PM +0800, Zhang Yi wrote:
->> From: Zhang Yi <yi.zhang@huawei.com>
->>
->> A folio dirtied by a buffered write that covered the whole folio may
->> have no iomap_folio_state (ifs) attached. Partially invalidating such a
->> folio, for example when punching a hole, cannot clear the dirty bits of
->> the invalidated blocks because iomap_clear_range_dirty() has no
->> per-block state to update.
->>
->> When the folio is written back afterwards, iomap_writeback_folio()
->> allocates an ifs and marks the whole folio dirty, so it submits
->> writeback for the blocks that the punch hole is about to free. If the
->> I/O completes after those blocks have been freed and reallocated, it
->> silently corrupts the data of another file. Most filesystems drain
->> writeback before punching a hole to avoid this race. ext4 originally
->> did not do so, but adopted the same approach as a temporary measure in
->> commit 3c612a5720942 ("ext4: drain writeback before removing extents on
->> the iomap path") when converting its I/O path to iomap.
->>
->> Materialize the ifs in iomap_invalidate_folio() before clearing the
->> range, preparing for ext4 to drop the writeback drain in
->> ext4_punch_hole().
->>
->> Co-developed-by: Andreas Gruenbacher <agruenba@redhat.com>
->> Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
->> Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
->> ---
-> 
-> Personally I'm not sure we should try as hard as Sashiko suggests to
-> avoid the ifs alloc, so FWIW:
-> 
-> Reviewed-by: Brian Foster <bfoster@redhat.com>
+Hi Ojaswin,
 
-Hi Brian,
-
-Thanks for the review. My personal understanding is that we probably
-don't need to be this precise.
+Thanks for the Reviewed-by, and sorry for the churn — I'll run kunit and
+fstests -g quick before reposting, wait for review feedback, and add your
+tag in the next version.
 
 Thanks,
-Yi.
-
-> 
->>  fs/iomap/buffered-io.c | 7 +++++--
->>  1 file changed, 5 insertions(+), 2 deletions(-)
->>
->> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
->> index 5d789655b8600..883b2afda1247 100644
->> --- a/fs/iomap/buffered-io.c
->> +++ b/fs/iomap/buffered-io.c
->> @@ -830,8 +830,9 @@ EXPORT_SYMBOL_GPL(iomap_release_folio);
->>  
->>  void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->>  {
->> -	trace_iomap_invalidate_folio(folio->mapping->host,
->> -					folio_pos(folio) + offset, len);
->> +	struct inode *inode = folio->mapping->host;
->> +
->> +	trace_iomap_invalidate_folio(inode, folio_pos(folio) + offset, len);
->>  
->>  	/*
->>  	 * If we're invalidating the entire folio, clear the dirty state
->> @@ -842,6 +843,8 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
->>  		folio_cancel_dirty(folio);
->>  		ifs_free(folio);
->>  	} else {
->> +		if (folio_test_dirty(folio))
->> +			ifs_alloc(inode, folio, 0);
->>  		iomap_clear_range_dirty(folio, offset, len);
->>  	}
->>  }
->> -- 
->> 2.52.0
->>
->>
-> 
-> 
-> 
-
+Yifei
