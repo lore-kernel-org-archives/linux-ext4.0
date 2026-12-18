@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532713;
-	b=5MsY4NW+jxwtkzp9u8cU8tWaJHRuVL/F9LDDa6ShkVkCvE1KBkeqXA5vpB9BkuRmpfbA
-	 ea/seXmICIG2z3h89p6c06alvwCwxyMK4QNZHaDfvwPbZnVZiD2y64MAiCIyDyau8d5MJ
-	 4YJ13ytA1mA2AlxUoLOgV1VEn6ypdn6Q/2O7ovT7wcYm9y46oFH6fbrmVfz6Vg2joOJtn
-	 bTCsPkPD45X9bkhXhwu8UPcQa3catC9WpaFSwlOCAj/QS0s76GPfJDkjDWseDrkLwaBUk
-	 abM9BjAFtQcpaqBTfsHzbD64I6qXRxSfd/Jpn5HrDuNiaLbxO0NBiMxA010xKfv4ljw==
+	t=1797556208;
+	b=5Wd5UJUcfsL98ryNnaCdkINAcvcqt1EDpQQ6372FMfA5rW9KtZcSuQ5yFYqyudaABtSZ
+	 Lu7SwtY9AnpYSl0tsyuuWsA17fda5GfzF4u3cf3CQ0M8YNqpFrCCurAqLhk7MDelhwUoD
+	 dEXF3DF2gwM5GHCvLgTiptW9MNybvFLItvgQO/fuUJditO9+QUO13w47mBKKjijZLEuLK
+	 O9J94GFAxHq7nC7UaWliScWP7GUc1joAFLBAkVEzSYsYkM3DhdV/RJolcZSH64DAiWkf0
+	 yd4zLLNzx+2PfgJEbROkHw/i2+RegQHFG2kCe+sbCrFPXPq+m49srUsDq87X2H1pPjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532713;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
-	b=z5TiaIs8Q1k0si2q2HOXmUT45CGfdJ4J5Oa+gQgEmAMImi6jn9ZGd7k8bO750GHRVljn
-	 iNAaGoz849qF5Cs/H9bbOCsNCfpncY9/94mnqa4E8ThVjJnVtuhKHH7EjhS48HhmwwXRj
-	 dWTGMRMponxv3EFcoZB6x+F55aYoD6i5lsY3Znpy+R67puUsvgG26aGHGC1EICfxTRpWA
-	 nggsi5smKVb1T6HV3mM3Q1DfFUXcywhcrAvo2TYr71UO5rUhd7rizaur+Lmehz5MZpnpe
-	 Eh3hsJqdfmZiISUXW0rEE+XlCVNaBwh5ISu5FOelD9rDfICmsBsevf/NW/U7SiK/rCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556208;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x9w9PVCD2AXveRntoPrOuMuHsja1PHnHjc78GWenisI=;
+	b=s5AI8c7urQaXDjs8qnmcQ48yELxZXf9+uJJaOSkBsKGJR77Lj/KVfPMPMioC+pc2lA18
+	 nKVeVFwv9xIcQwwua6cQxb4iLCvp81C33+V5csopx11Z6F1cYgXsQQGrMOwQx/0BZMWnE
+	 XAnSj7X16cvRP//e2mfke2nLPrJKpBGd2R7b17FfzCMgx5tbyLBMzozWqff8P7sfCFSG8
+	 hLOW+5keoQypgctlasA6wNSr+icLRJup/iZYatCqjfdGHwbzxFglu4vrB+FP5i+b+NPt7
+	 h1PxUmKGvF6cnYhJUlplLtHkrb2XkcNPSh2Tt5pg9F5kaXXvmn4fEL9LFnJxlcKUpHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9bRtZlG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93024606A31D;
-	Thu, 17 Dec 2026 18:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7954606A689;
+	Fri, 18 Dec 2026 01:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C11F000D9;
-	Thu, 17 Dec 2026 18:38:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9bRtZlG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69431F000D9;
+	Fri, 18 Dec 2026 01:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532713;
-	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
-	h=From:Date:Subject:To:Cc;
-	b=IYq2ROXIyPCsop4cPPLiYZKluocLFD7cWWERWSqhVsRA8nDtzVU+EH5R8eETZogZ6
-	 LS7irMnd2kLCAR0PsK8k/XOCZn0F7WJTFeF6/Hd61qU8csnxwkAbvn8YcAkzPH9EJs
-	 PUUZ9P94SrpeU1lR6/xRPB+p7ugipA25i8jInjqNy/6HatxMDYo4DJtsvLOHKclhWO
-	 NERPA+QX2ifF5k2xgeA87lRYugjAfeL+4psGAhY6h5VqqdwuPhej2VQ9wbPICqTya9
-	 QqklVUi5C6ydn0/92FkJIfpDKRzbHg2gjZPLqFRfntK8k1shT9QJI8Bu+WhzYGL/4S
-	 kUVbBkYLNEUIw==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Thu, 17 Dec 2026 13:38:11 -0500
-Subject: [PATCH] nfsd: grant timestamp delegations only where writes honor
- FMODE_NOCMTIME
+	s=k20260515; t=1797556208;
+	bh=x9w9PVCD2AXveRntoPrOuMuHsja1PHnHjc78GWenisI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y9bRtZlGNmg1VAJqgETaTQnMsrRBz3lVoFvv3bc9/jXKMbdtdEOUM8kXcT5xLGHSe
+	 8SLjTK5XhWOFPFTccqFGVIWPIDMaoUbORJftXJd1E4y5tpaFwjLgqWp6K/rm4QP/WO
+	 m34iz6fKFDDwh7do5Q8wxw7VXNNhHb7KViUNTpJp4Hk9m0cFzkQXle3NIV17lePrCX
+	 z5yBtjpK37CImJTaQv1f99V8LLQknJI94X7RXyLpjeh0RY8zTTbp8qKs5ZQ01CAksX
+	 W3fyuyLIBNHY3//SrKfOFixzLU4Fyzt0YPPE6mYIbksF6JgOREKrFPoVN7E+8KGKgh
+	 yj2z1Mz6An1og==
+Date: Fri, 18 Dec 2026 01:10:06 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH] fs: verify holes in block-backed fs-verity reads
+Message-ID: <20261218011006.GE1493153@google.com>
+References: <20261217145619.3923467-1-shawnq1@163.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -53,234 +63,142 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss71shhQq8SvRhutpCVKhEEN09a
- A4wDyoX4QpHDwpfUuXY4cgoQlj9nllLhCPYzg7GmlFH3ji3qrNvrM24DMFG3yXfQxHOwknuv5v
- m9/0Ae6+MJl4AAAA=
-X-Change-ID: 20261217-delegts-gate-17b6c2da0fa5
-To: Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org, 
- linux-xfs@vger.kernel.org, linux-mm@kvack.org, 
- Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8036; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=0OyI/DDTsRsM/TNl8te1jTrRCE4+t/alqtUY296WUJk=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJCwmXqoy7w0xdPKCzNwmUIJPv5YCPx6eIB9IB
- /qAtHV7KX2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQsJgAKCRAADmhBGVaC
- Ff6dD/434Qx5HynjY10aRYCItuVYU6YnG296oBzp+THATRlkEHbG53ui95GeCxy5r3+5aTOsuHu
- g6zoPv2odaOeEV2c0vj6dQUFl4jTMJ3lVktaBBokCyF6CQufQAVzvBT0tSttKEFPsIpSQwO5Vvk
- 1LOu5XKDg6TyEeG1yyI+h+bimiJKoYDlw8cJWLW51WFyVhFHmm+9Xv39CogQJdoNmHm6UAEjJQT
- PRS/uKaOVly+vS6e6ulSerSV/JKDRnmBey08kdbPQMcsJODyAoIXv2eh/b0WTEz4nudJtcYu16h
- F5dDZTKW9tCWGqXlTlpEWgQga0j2XkX8cofxs0fzhJgm+VM1v+pwKk0lSSlodMatBIrfVn/AkHk
- jeEaLEiGrNKgbPRjjuOs5tQJm1a0YaYj7X1GIkEzojHKuOAT5UTqZWXT4tZQyK77U1R3lwcRNiq
- EjNCi1hpflMRXnMa3Al+DV5xvANdXTHrQNkLsSfiPGJY+ThRcHqHl7DwC7wTqDwUyXMzlY5mdlG
- l9Nqc92v0HqepfPWN7ZXlpJ4LgoGmYOzfj6bAmlgMv4FcLDmEHuKwW0yK+aZu7bgctPP9b/24K7
- WRCGgoEzhtKN+Ks47BX96ulNzH0GdfRKnBcoucJ25OzzSsX4vKQIdO6icR2rEqLIs+YaFXKTQny
- sZp7rBH48Z2W9Kg==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217145619.3923467-1-shawnq1@163.com>
 
-While a client holds an OPEN_DELEGATE_WRITE_ATTRS_DELEG delegation, it
-sets the file's mtime and ctime, and NFSD sets FMODE_NOCMTIME on the
-delegation's file so that the holder's WRITEs don't stamp the server's
-time over the client's. The VFS checks that flag only in
-file_update_time() and its file_modified() and kiocb_modified()
-wrappers, and not every filesystem stamps its writes through them:
+[+Cc fsverity@lists.linux.dev]
 
-- overlayfs writes through the real file, which doesn't have the flag,
-  so the upper filesystem stamps the time.
-- On a re-exported FUSE or orangefs mount, the server stamps the time.
-- btrfs_write_check() checks only the inode's S_NOCMTIME.
+Hi Shawn,
 
-On those, the file's mtime moves with each WRITE under the delegation,
-and moves back to the holder's time when the delegation is returned.
-Over an overlayfs export, a local process saw the mtime go from
-.931 to .930.
+Please Cc the fsverity mailing list on any fsverity related changes.
 
-Add EXPORT_OP_HONOR_NOCMTIME, for a filesystem whose writes through a
-file with FMODE_NOCMTIME leave mtime and ctime alone, and grant
-timestamp delegations only on those. Elsewhere the client gets a plain
-write delegation, as it does when it doesn't ask for timestamps.
+Comments below.
 
-Set the flag for ext4, xfs and tmpfs, whose writes stamp the time
-through file_update_time(), file_modified() or kiocb_modified(). The
-flag is opt-in, so that a filesystem nobody has checked doesn't get
-timestamp delegations.
+On Thu, Dec 17, 2026 at 02:56:19PM +0000, Shawn Shao wrote:
+> When a hole follows mapped data in an ext4 folio, ext4_mpage_readpages()
+> zero-fills the hole but verifies only the mapped prefix submitted in the
+> bio. When an interior hole is followed by mapped data, ext4 falls back to
+> block_read_full_folio(), which marks synchronous hole buffers uptodate
+> without verifying the zero-filled data.
+> 
+> A read can therefore return zeroes that do not match the fs-verity digest
+> instead of failing with EIO. This violates the fs-verity read contract:
+> filesystems must verify hole blocks against the Merkle tree.
+> 
+> Verify the zero-filled range in ext4's mpage path and verify synchronous
+> hole buffers in block_read_full_folio() before marking them uptodate.
+> 
+> Fixes: 22cfe4b48ccb ("ext4: add fs-verity read support")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
-We should also be able to enable this for btrfs once this patch series
-lands:
+Thanks for finding this and sending a fix!
 
-https://lore.kernel.org/linux-btrfs/20261105-delegts-btrfs-v1-0-a42a2b93cdc2@kernel.org/
----
- Documentation/filesystems/nfs/exporting.rst | 14 ++++++++++++++
- fs/ext4/super.c                             |  1 +
- fs/nfsd/nfs4state.c                         | 14 +++++++++++---
- fs/xfs/xfs_export.c                         |  1 +
- include/linux/exportfs.h                    | 14 ++++++++++++++
- mm/shmem.c                                  |  1 +
- 6 files changed, 42 insertions(+), 3 deletions(-)
+This should be split into two patches: one for fs/buffer.c and one for
+fs/ext4/readpage.c.
 
-diff --git a/Documentation/filesystems/nfs/exporting.rst b/Documentation/filesystems/nfs/exporting.rst
-index 4aa59b0bf253..72798fbe50f6 100644
---- a/Documentation/filesystems/nfs/exporting.rst
-+++ b/Documentation/filesystems/nfs/exporting.rst
-@@ -207,6 +207,20 @@ following flags are defined:
-     way should set EXPORT_OP_FLUSH_ON_CLOSE so that NFSD knows to skip
-     waiting for writeback when closing such files.
- 
-+  EXPORT_OP_HONOR_NOCMTIME - Writes honor FMODE_NOCMTIME
-+    NFSD grants an NFSv4 client a delegation of a file's timestamps
-+    (RFC 9754) only on filesystems that set this flag. While the client
-+    holds it, the client sets the file's mtime and ctime, and NFSD sets
-+    FMODE_NOCMTIME on the file it writes through, so that its writes do
-+    not stamp the server's time over the client's. A filesystem should
-+    set this flag only if writes through such a file leave mtime and
-+    ctime alone: if it stamps them itself (as remote filesystems' servers
-+    do) or writes through a different file (as stacking filesystems do),
-+    a local process sees the file's times jump and then go back when the
-+    delegation is returned. Changes to the file's size that the
-+    filesystem stamps regardless, such as by truncate(2), are not
-+    covered.
-+
- Signed Filehandles
- ------------------
- 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04..4a5ef30d0a10 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_ops = {
- 	.fh_to_parent = ext4_fh_to_parent,
- 	.get_parent = ext4_get_parent,
- 	.commit_metadata = ext4_nfs_commit_metadata,
-+	.flags = EXPORT_OP_HONOR_NOCMTIME,
- };
- 
- enum {
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 45c105a1fd2b..f3618b2e0c60 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -7067,11 +7067,19 @@ nfsd4_verify_setuid_write(struct nfsd4_open *open, struct nfsd_file *nf)
- /*
-  * Timestamp delegation was introduced in RFC7862. Runtime switch for disabling
-  * this feature is /sys/kernel/debug/nfsd/delegated_timestamps.
-+ *
-+ * The holder's times are the file's only if the holder's WRITEs don't stamp
-+ * the server's: FMODE_NOCMTIME on the delegation's file keeps them from
-+ * doing so, on filesystems that honor it. Elsewhere the client gets a plain
-+ * delegation.
-  */
--static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open)
-+static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open,
-+					const struct nfs4_file *fp)
- {
- 	if (!nfsd_delegts_enabled)
- 		return false;
-+	if (!exportfs_honors_nocmtime(fp->fi_inode->i_sb->s_export_op))
-+		return false;
- 	return open->op_deleg_want & OPEN4_SHARE_ACCESS_WANT_DELEG_TIMESTAMPS;
- }
- 
-@@ -7126,7 +7134,7 @@ nfs4_set_delegation(struct nfsd4_open *open,
- 		    struct svc_fh *currentfh, u32 *held_type,
- 		    u64 *grant_change)
- {
--	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
-+	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
- 	struct nfs4_client *clp = stp->st_stid.sc_client;
- 	struct nfsd_net *nn = net_generic(clp->net, nfsd_net_id);
- 	struct nfs4_file *fp = stp->st_stid.sc_file;
-@@ -7413,7 +7421,7 @@ nfs4_open_delegation(struct svc_rqst *rqstp, struct nfsd4_open *open,
- {
- 	struct nfsd4_compoundres *resp = rqstp->rq_resp;
- 	struct nfs4_openowner *oo = openowner(stp->st_stateowner);
--	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
-+	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
- 	struct nfs4_client *clp = stp->st_stid.sc_client;
- 	struct svc_fh *parent = NULL;
- 	struct nfs4_delegation *dp;
-diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
-index 9dd6dd8c27c8..127729bb1c21 100644
---- a/fs/xfs/xfs_export.c
-+++ b/fs/xfs/xfs_export.c
-@@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations = {
- 	.fh_to_parent		= xfs_fs_fh_to_parent,
- 	.get_parent		= xfs_fs_get_parent,
- 	.commit_metadata	= xfs_fs_nfs_commit_metadata,
-+	.flags			= EXPORT_OP_HONOR_NOCMTIME,
- #ifdef CONFIG_EXPORTFS_BLOCK_OPS
- 	.block_ops		= &xfs_export_block_ops,
- #endif
-diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
-index c835bc64f4fa..f3c74cac2f19 100644
---- a/include/linux/exportfs.h
-+++ b/include/linux/exportfs.h
-@@ -294,6 +294,7 @@ struct export_operations {
- 						*/
- #define EXPORT_OP_FLUSH_ON_CLOSE	(0x20) /* fs flushes file data on close */
- #define EXPORT_OP_NOLOCKS		(0x40) /* no file locking support */
-+#define EXPORT_OP_HONOR_NOCMTIME	(0x80) /* writes honor FMODE_NOCMTIME */
- 	unsigned long	flags;
- 
- #ifdef CONFIG_EXPORTFS_BLOCK_OPS
-@@ -313,6 +314,19 @@ exportfs_cannot_lock(const struct export_operations *export_ops)
- 	return export_ops->flags & EXPORT_OP_NOLOCKS;
- }
- 
-+/**
-+ * exportfs_honors_nocmtime() - check if writes honor FMODE_NOCMTIME
-+ * @export_ops:	the nfs export operations to check
-+ *
-+ * Returns true if a write through a file with FMODE_NOCMTIME set leaves
-+ * the inode's mtime and ctime alone.
-+ */
-+static inline bool
-+exportfs_honors_nocmtime(const struct export_operations *export_ops)
-+{
-+	return export_ops->flags & EXPORT_OP_HONOR_NOCMTIME;
-+}
-+
- extern int exportfs_encode_inode_fh(struct inode *inode, struct fid *fid,
- 				    int *max_len, struct inode *parent,
- 				    int flags);
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..021f200b674f 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_ops = {
- 	.get_parent     = shmem_get_parent,
- 	.encode_fh      = shmem_encode_fh,
- 	.fh_to_dentry	= shmem_fh_to_dentry,
-+	.flags		= EXPORT_OP_HONOR_NOCMTIME,
- };
- 
- enum shmem_param {
+The Fixes tag is incorrect.  The fixed commit is actually 4fa512ce7051
+("fs/buffer.c: support fsverity in block_read_full_folio()") for
+fs/buffer.c, and db85d14dc5c5 ("ext4: allow verity with fs block size <
+PAGE_SIZE") for fs/ext4/readpage.c.
 
----
-base-commit: 70b4a5412c602c818fd56003d094a852d819a629
-change-id: 20261217-delegts-gate-17b6c2da0fa5
+The commit message needs: 'Cc: stable@vger.kernel.org'.
 
-Best regards,
--- 
-Jeff Layton <jlayton@kernel.org>
+The commit message should mention the situations in which a folio of a
+verity file can contain multiple filesystem blocks on ext4: either
+fs_blocksize < PAGE_SIZE (since v6.3), or (new in v6.19) when large
+folios are enabled.
 
+> diff --git a/fs/buffer.c b/fs/buffer.c
+> index f951559e7d32c..b89e99c4034ea 100644
+> --- a/fs/buffer.c
+> +++ b/fs/buffer.c
+> @@ -2295,8 +2295,12 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+>  	size_t blocksize;
+>  	int fully_mapped = 1;
+>  	bool page_error = false;
+> +	struct fsverity_info *vi = NULL;
+>  	loff_t limit = i_size_read(inode);
+>  
+> +	if (folio->index < DIV_ROUND_UP(inode->i_size, PAGE_SIZE))
+> +		vi = fsverity_get_info(inode);
+> +
+
+This reads raw inode->i_size unconditionally on all non-verity files,
+even though i_size_read(inode) was just called on the previous line.  On
+non-verity files, i_size can change concurrently.
+
+It also does an unnecessary 64-bit calculation on every non-verity call
+to block_read_full_folio().
+
+How about:
+
+	/* This is needed for ext4. */
+	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode)) {
+		if (folio_pos(folio) < limit)
+			vi = fsverity_get_info(inode);
+		limit = inode->i_sb->s_maxbytes;
+	}
+
+> +				if (!err) {
+> +					/* Hole buffers skip bh_end_async_read(). */
+> +					if (vi &&
+> +					    !fsverity_verify_blocks(vi, folio, blocksize,
+> +								    bh_offset(bh)))
+> +						page_error = true;
+> +					else
+> +						set_buffer_uptodate(bh);
+> +				}
+>  				continue;
+
+Also, further down in block_read_full_folio(), the comment above "if (prev)"
+still says "All buffers are uptodate or get_block() returned an error when
+trying to map them".  This change makes that comment outdated.  Please update it
+to mention verification errors too.
+
+> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
+> index c7b6cdb2e1243..139c4d9c14233 100644
+> --- a/fs/ext4/readpage.c
+> +++ b/fs/ext4/readpage.c
+> @@ -252,11 +252,16 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
+>  			}
+>  		}
+>  		if (first_hole != blocks_per_folio) {
+> -			folio_zero_segment(folio, first_hole << blkbits,
+> -					  folio_size(folio));
+> +			size_t hole_offset = first_hole << blkbits;
+> +			size_t hole_len = folio_size(folio) - hole_offset;
+> +
+> +			folio_zero_segment(folio, hole_offset, folio_size(folio));
+> +			/* Verify holes too; the bio below only covers mapped blocks. */
+> +			if (vi &&
+> +			    !fsverity_verify_blocks(vi, folio, hole_len,
+> +						   hole_offset))
+> +				goto set_error_page;
+
+A few minor nits here:
+
+- Use (size_t)first_hole << blkbits rather than shifting as unsigned int.
+- Use folio_zero_range(folio, hole_offset, hole_len) since hole_len is
+  already computed.
+- When first_hole == 0 there is no bio below.  So tweak the comment to say
+  "any bio below only covers mapped blocks".
+- hole_offset)) is off by one space and aligns under '(' instead of 'vi'.
+
+Finally, we'll need a regression test in xfstests for this.  Are you interested
+in contributing that?
+
+Note that xfstest generic/574 already tests that fsverity verification
+works on a sparse file.  The problem is that it tests a fully sparse
+file, rather than mixed cases where only part of a folio contain holes:
+
+        # Sparse file.  Corrupting the Merkle tree should still cause reads to
+        # fail, i.e. the filesystem must verify holes.
+        corruption_test $block_size 200000 100 10 true true
+
+We might not need a brand new test script in xfstests; just extending
+generic/574 to test more hole/data layouts might work well.
+
+Thanks,
+
+- Eric
