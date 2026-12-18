@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575723;
-	b=nq8KORJEt7jUcCTmWVLCtNEOSSrJqUiFHu3TQ2oBi/1+YWZypk209SFVQX552b81y7o9
-	 +2SIF/W9dDxDBJ3YwRssQd/K2+U7bV4AOwynHox9jjH6eScUTz/JGErireKHtC0ekWksq
-	 mlUUAss1f3I+b93g1jCaKmc1oNH/3Gl4UKGJXSCLVCQROMoGryT977Pmys/kdvoe4Zing
-	 Yt6Ip7gl/5N96PIx2PjRr1ATsdrvJjoJlzntOdnuooqd7xj7DS7qYjk7kCfVh5msfH5C5
-	 sGrrJaAtOaWyH2Gpez2aEi23fSHAFpvolYnJKvzd6E29fcciM8Qj5R6akZ9kMs5isTQ==
+	t=1797580321;
+	b=IHvb7U+N8fJOA/Xmt5fU7A1my4Myn/3BcWicI5qeiS7IHFEFMm82b4dIHDmXJSiszHKZ
+	 kXF2vdBoPAFJhd5xeosm3BlKE2PMjfx8C2yzuG+oy4vgM4vP+0LREK9lbhYWi2qSFw0lq
+	 u27e/KSjAJkxgL7rdSKYt+fL1VpHpgtCpnaiznJ5H+K1JD8dCkkGYIdAVOvQK/I4yn8Bm
+	 +JRUfscBi8S6lgRyNKg/lV9N5WtvpA+8RRcxQpGbpUOwWJSIWrqQk/XV5kZmIqkNIwwfv
+	 t8X5lBx1pX3I4OUhyPHYh7XuvJ/2ObB/BIDNRV1mCfhZixF3KuyxyFQdJYznusBgyGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575723;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Sbw3hnwpNUv1yKlFRzGRDpBqB8Ce5f4v0kHDi8LjPqE=;
-	b=P0d9r/HA/VbyFwJnTjNKRG611R4ttmLHxrO7QyApjDZlW7vaRK3koQ2AG/g6nCo6K8rl
-	 1E+ncf5p9kOXK6JRdhfeX7Lmbo/wu8UmX2PqVCG8FGccR2w+NdcXPBd/etSaiIGlRetJz
-	 efV+pzR6eJMf633xL0Ku+2jBLoNR4aF1HuI+LVwT6kj0UobHFxJxVMF/x1aMRx97u6+J6
-	 0qOL5VF7zYloCAGoOcn6fA3+eIAPhN3U6sV21JBn+GcPPQdBmrv5a4Gi/bdYNtvlcIPg8
-	 MsaSkYP33AFz+kJbvcYLDqqH6cHtcu+lceQ6fc6NkHZI6cfW/LxEdzOOq+WotiOMOOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=piyiHwD9U0tX/NJe3LmPwj0x29d6pSvZESF+J/HrBHQ=;
+	b=MXfTvgXE1hkZul7M38xt6I2oAsfA5lPByJQSDUFyNB+4rVEuKaQK/7qc+1rpb4pkwiYF
+	 1Ust2EVXQ/4ZlLKOPkBAN93s2KYePiDQMNiqJikf4xWCmfZ1ojFFf/pBZniYbpMvr2MAY
+	 xWoYpgXT3xk2LIPZh9go/t6n+YRNW8ke9L52W7j6i6YO9AEbW91XWFCDbGWdHw9aaOxGC
+	 vAGiJewOo+Bf2n57n5ecOMHhigSm5SqJGqdcWjUSBFy8ELTvYg+TpnXlIgyMDFdWJcynz
+	 fj2QYp5y6bjh851+/wThogV30jim2U0kTrlkrdIo5M+af0CRKvVhebNRtVj54Gw0jYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MOAl3MvN;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="L/3utzkf";
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C75606A31D
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 06:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C75606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714AA606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 07:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 714AA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MOAl3MvN
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI622aO649583;
-	Fri, 18 Dec 2026 06:34:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=Sbw3hnwpNUv1yKlFRzGRDpBqB8Ce5f
-	4v0kHDi8LjPqE=; b=MOAl3MvNgP7bBJ3NYj3FeiDxxY+ykvQRkvS2/lwfM/iAEN
-	UHdVDj5J+36Yd+7Uwjh2ApJp7KUx2Gw5DVAnAdT+zje9meRo7xFOi3Fj9MB/xLvB
-	wo7HRB4u3irN/G0zq83NFthIIbzu+Bh3Vj8fZ9v3iH6mW6GNpz5Wz2GcN3PybHPf
-	B2MQG26j95SAfYQbwqYjs3NgTx0O5HBplqaJZ0FaKTyOqmE4r2ErLn/bMzVsR1nW
-	v0QNE4SrU6lnkpnGDNlGgEySbVlp4iYEAo+JM3rAh90NFYuNtHQ20UydaRzDELOi
-	8poZOj/xwmJrOEw+4Lt5BHzpEzf8msYPrfOfDQ/g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6u83cd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:34:58 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nNSr3951195;
-	Fri, 18 Dec 2026 06:34:57 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmdg63y2g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:34:57 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI6Yte141484614
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 06:34:55 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9284320043;
-	Fri, 18 Dec 2026 06:34:55 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8628620040;
-	Fri, 18 Dec 2026 06:34:53 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.17.237])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 18 Dec 2026 06:34:53 +0000 (GMT)
-Date: Fri, 18 Dec 2026 12:04:50 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Yifei Chu <yifeichu24@gmail.com>
-Cc: linux-ext4@vger.kernel.org, "Theodore Ts'o" <tytso@mit.edu>,
-        Jan Kara <jack@suse.cz>, Zhang Yi <yi.zhang@huawei.com>,
-        Baokun Li <libaokun1@huawei.com>, hongao <hongao@uniontech.com>
-Subject: Re: [PATCH v7] ext4: don't lose the split error when restoring the
- extent length
-Message-ID: <ayTUCqaYeEOAfrcf@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261218012016.1086664-1-yifeichu24@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=L/3utzkf
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f05bc71e01so9738185ad.0
+        for <linux-ext4@vger.kernel.org>; Thu, 17 Dec 2026 23:52:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797580320; x=1798185120; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=piyiHwD9U0tX/NJe3LmPwj0x29d6pSvZESF+J/HrBHQ=;
+        b=L/3utzkfk6xEhUfMCRX7qSiCVgwfiBmn0S/TgiEuwfumJEj/p7OVBGT9koo9DxR6qG
+         diDpFhEzA6e89Y8EzX3AcPTZt8335yN3bFGphSIVAeaB9byY/WioPyju6QoxoCGv18r1
+         hh3RJDOZoGYYFJdIcGd8CunP6G+hztm0t8nDVc8O9A/VIzCKpZocKamBe2LOehN8h2j7
+         Ryp8Lc+RAQxO5e30IfB6Yi8bNok+HpZ3EneoRVjy/HxB6JNkJ542YSkEsEaPaaDXazfP
+         aWFO0NiBHt+NQ4JzWF0AvMbRikCH0B57Ymg7sP+3c6EknBeG9Y4lIgfa6mMNuHz8Uz6y
+         OwoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797580320; x=1798185120;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=piyiHwD9U0tX/NJe3LmPwj0x29d6pSvZESF+J/HrBHQ=;
+        b=PSXvjA1C+vMsETXBefcN5suQ3EWjon3ptxKWmeqNxux8uLSSg4lGnrxJXkHurXwDam
+         uueGOWVFZBycOvMccF9kITfN5Q8xvSiq2t8n+dbvrj7RD1cKI1ZFyo53GMiMIrVGdCsj
+         z05tqf6DGylOzs+wMgguqPECVyvb6wcsSUpusP/UcSTGAy8TBaxGRVZaTYNK3Bwv/YBM
+         6m0eWusf6g+0UkizK8AE/14T2k8fuxMyVahr+tmigj1hdC8VwhTqBcYN96H31DV/7cbk
+         fR2iEZZHUJ/v3tLXJn38DqA2VJMvcuPTAUnIDALELwZSyV07TkFcZXK4zrSZZcfS+8KA
+         YIzA==
+X-Gm-Message-State: AB4q+uFTO1pUVA8Z1RO5zU7LRZqua6l2aaDXEiDuJQ0ifzXym84MdYJI
+	Twg1Wjir8vlYEQ5Nh88vbTzHkJV7M2eombFMx+6Zv1MjCQDt8Jld1nPoPkuRfZuuEB520YQykgP
+	8PPkNwh4=
+X-Gm-Gg: AZFdTZd6pC4AtL8IPjxGBe/W3UFiIsNXVhIXLnK6Rke1Mv63OXR+v0fu9OARKpHvalj
+	7MoGKSh0M9nCEkbeYouMYSmXBw3eqTwemRDLRqfXB5cLDl7AMJpSOG1KWWZkux0drXz2R8JFIbK
+	y1Zb6TYnoXlgLGJKYK1FSqYkKhiJzmgQ0vedvRv14vZydIHQR6N4k1ag0DdLWg+q3WMqUJIH+m9
+	5MMDz/Xz8EKwkgkjTTYkMTgYq7yxglWZjYHKhiXWtNy1q/jxWu6Kc2eDwGnKkfd6J5GViuj16Jb
+	57g3U5+jApJCN/zFy/E8X79LBlfIkY33BM0WYLiD3ZOsvX/AhdEt/jPRuJb+MspWRXDTYAjc8xN
+	q15mEQrJ66V0rN3FxN1xsSSDfLVEXu/LbEMPGsYoGKyJSXLSHOHRYkVOmFt794KkPpFcjH5TjHo
+	E0481tg4z9goIyaLwJloMt29baOcln/EUN2cbHMR8wbXzy0iKw8PRSBuiDcUmCC6zfrwgz3+dIY
+	Z7P5PAaNwXBF8/L3QS+AZbDpjhBCN/2pVAlPQMFOJac13oKLHtjDEL2cEegEnsEEM8AEK/He4E7
+	DJl9w8sJ4zhjcupYgiXn6MmOTw9aFv6SEEQJQKb9WyVRfz/4YVK1wbZ/
+X-Received: by 2002:a17:903:2350:b0:2f5:3d6:8756 with SMTP id d9443c01a7336-2f548ed8e96mr43281825ad.51.1797580319730;
+        Thu, 17 Dec 2026 23:51:59 -0800 (PST)
+Received: from localhost ([116.132.239.173])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e395fsm94338385ad.3.2026.12.17.23.51.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:51:59 -0800 (PST)
+From: Julian Sun <sunjunchao@bytedance.com>
+To: linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu,
+	adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com
+Subject: [PATCH v2] ext4: reject page_mkwrite() in emergency state
+Date: Fri, 18 Dec 2026 15:51:55 +0800
+Message-Id: <20261218075155.2338518-1-sunjunchao@bytedance.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -92,117 +98,52 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218012016.1086664-1-yifeichu24@gmail.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfXxo8+xXAvURBP
- 213sP8YaBnxKHD7jVk20QcXtYdWwmPI4jt21RYLR6d9esVLwaf8PWOC2gcceZPqx3KQqp4lLmaL
- 4FGmlYzjXWxq11T6nFCOu0iPzgIhSAtMbCwTsbNQWSR3Rejw+ijiBRch4AE+4J1IxAx4am9+B/x
- 1ec59zpk/dBJA5k1X6keq+7fUXDkqyZtJj8C7SuDMidP6RJ+ezDYCObQZhNYAj4ReHxpb09bRko
- DIcGtThexU0DZ7hF/fQEbaIyRKuGaUq9KafZPcRgsfjOdNyT/OfHnRrAgzKxZjjyeAruNekMr2g
- FPPjO4yC0VbdjEBE51gqvbWaqjNyVlG+yCGxi//U9M374iX/2iwgsVUbqaW8R7SeE+iUoupROh6
- JkYrK3FsDkniDNpWuaBEa1GNtZmQIjTnGhUH2tTAn+prxzd87Xxl55gPtpEIjQj8QhvkOEB9v/T
- BM0oui+/VRjrZFixdUA==
-X-Proofpoint-ORIG-GUID: a9ALjWD0lFH_9qNqdC_cYd5YchTRUzvS
-X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b24d413 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=pGLkceISAAAA:8
- a=VnNF1IyMAAAA:8 a=YZvvmDTqA2K6X5gKz-EA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: LLMtEGP2Jlfdld7GWqNJSq4UBLmQ4TdK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfXxR0R8Ait8qjU
- CzLmaZ5an3mboKzCx9/gxwd+jYDEH2QBYF+BzAsKCgIwl0Dx/iBKIcw42nJsT4DTfzn0J3G41iE
- HtrUG9D14pePqQXLJ/WqsunBrULkQEQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
- bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180025
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 01:20:16AM +0000, Yifei Chu wrote:
-> ext4_split_extent_at() truncates the extent and journals it before
-> inserting the second half.  When that first ext4_ext_dirty() fails, it
-> restores the extent back and calls ext4_ext_dirty() again.  Since we
-> reuse err here, a successful ext4_ext_dirty() here can overwrite the
-> original error and return success to the caller even though the extent was
-> not split.
-> 
-> Fix this by restoring the extent length inline when the first
-> ext4_ext_dirty() fails.  This keeps the original error instead of
-> overwriting it with the result of the second ext4_ext_dirty().
-> 
-> Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
-> Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+ext4_file_mmap_prepare() already rejects new writable mappings once the
+filesystem enters an emergency state (EXT4_FLAGS_SHUTDOWN or
+EXT4_FLAGS_EMERGENCY_RO), but ext4_page_mkwrite() does not check
+ext4_emergency_state().
 
-Hi Yifei, I'm happy you've decided to help improve ext4 code but your
-approach to kernel development really needs some changes. You are
-relying too much on your AI and sashiko and it seems like you are
-treating the list as your personal github repo and not doing the due
-diligence before pushing stuff here. 
+If a process already holds a writable MAP_SHARED mapping before the
+filesystem enters an emergency state, subsequent write faults can still
+dirty folios: under delalloc, block_page_mkwrite() with
+ext4_da_get_block_prep() neither checks ext4_emergency_state() nor
+starts a journal handle; under nodelalloc, the fast path for already
+mapped buffers returns VM_FAULT_LOCKED directly without starting a
+journal handle.
 
-I'll point a couple things you can improve which helps us work better as
-a community:
+Check ext4_emergency_state() right after sb_start_pagefault() in
+ext4_page_mkwrite() and return VM_FAULT_SIGBUS. Checking after
+sb_start_pagefault() also closes the race where a fault sleeps in
+sb_start_pagefault() during ext4_force_shutdown(EXT4_GOING_FLAGS_DEFAULT)
+and wakes up after EXT4_FLAGS_SHUTDOWN has been set and the filesystem
+thawed.
 
-1. Your v6 introduced a critical bug which would have easily been caught if
-you had run ext4 kunit tests in your local machine, which takes hardly 20s.
-Please take some time to go think about the patch you're about to
-submit, run tests on it. Atleast kunit tests and -g quick fstests. This
-is the bare minimum, more complex changes need more testing.
+Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+---
+Changes since v1:
+- Move the ext4_emergency_state() check after sb_start_pagefault()
+  (calling sb_end_pagefault() before returning VM_FAULT_SIGBUS) to close
+  the freeze/thaw race with ext4_force_shutdown(EXT4_GOING_FLAGS_DEFAULT).
 
-2. You are sending new revisions too fast. Yes sashiko points valid
-things but its advisable to wait a few days atleast for human
-reviews so we can ack the design. (Unless something is outright wrong
-like v6). Otherwise, you'll end up with 10 revisions in 5 days and none
-of us would be able to follow whats going on.
+ fs/ext4/inode.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Hope the above points help with your future contributiong to linux.
-
-> ---
-> Changes in v7:
->  - keep the extent length restore for the insert-error fall-through path;
->    only remove the fix_extent_len label, fixing the regression in v6
-> 
->  fs/ext4/extents.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index 125f628..73dcf58 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -3238,8 +3238,11 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
->  	 * after ext4_ext_insert_extent() returns,
->  	 */
->  	err = ext4_ext_dirty(handle, inode, path + depth);
-> -	if (err)
-> -		goto fix_extent_len;
-> +	if (err) {
-> +		ex->ee_len = orig_ex.ee_len;
-> +		ext4_ext_dirty(handle, inode, path + depth);
-> +		goto out;
-> +	}
->  
->  	ex2 = &newex;
->  	ex2->ee_block = cpu_to_le32(split);
-> @@ -3287,7 +3290,6 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
->  	if (err)
->  		goto out;
->  
-> -fix_extent_len:
->  	ex->ee_len = orig_ex.ee_len;
->  	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
->  out:
-
-Otherwise, the changes look good to me. Feel free to add:
-
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-
-Regards,
-ojaswin
-> -- 
-> 2.34.1
-> 
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..936643a8f024 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7989,6 +7989,10 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
+ 		return VM_FAULT_SIGBUS;
+ 
+ 	sb_start_pagefault(inode->i_sb);
++	if (unlikely(ext4_emergency_state(inode->i_sb))) {
++		sb_end_pagefault(inode->i_sb);
++		return VM_FAULT_SIGBUS;
++	}
+ 	file_update_time(vma->vm_file);
+ 
+ 	filemap_invalidate_lock_shared(mapping);
+-- 
+2.39.5
