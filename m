@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591436;
-	b=QGhJuxNToIEkCqxI3nQE6HUeh1GdJJXuKQYrpM713hzpv4vFui2U6mqCWKITtx9F7loY
-	 CzY5Ah//aQrtNgCJozZ3Zgn8TI12tGJXMI6qUe3opYJ1Xo78h5eLVJRwc4D8bCA/XTOAD
-	 PQjJfwM94HaZcggvK7K5ol38Th/y9T+4t62vkcosPORMFkmPkH9uQPPqtOGiTjFsCbcm2
-	 9BI1Z4tcdhVJ+nSroiRtWiNow1nFoKgTa/4LwCLwCfGhzitWVK0dmW1DXkB1XVPtuwAtk
-	 COzEOsG1DxWzIZJDwVnefGJ3dHHCtLq5+z/aJt/UbPVXLFlYvHqTU/PhDIGUbIXLzjA==
+	t=1797591458;
+	b=Z0pyrqjXUWzsTXpuMDFV3OMMSiPSLvo3hp8iDQnk6RV9v44HkP3Sh5on6iCVzMaNkWHh
+	 NzLdzYNN6yvTiES82//kJAL2xTqlTknjBJnknWRGG89jwHEBvpbqQkOAxGSG8aLXn50Wz
+	 0JVIkjydtJTf/SYtO0+lWLR1bjP4ycrUHZTKALF5q9zJdctyXV56akaq0kS1XjPd7x1OC
+	 YXHkXjeOhEyWNQ8Qwto5tKcIwYBqbBUH+UPxEKhItDILb782JYKzPA9k0QMPLEZzSBxXW
+	 zyZYoaiqAIxl1L15sk7CX7H8AmlhZmxPMKpSd1FFVsvtebNMLV39Z0sLywRve+iL+Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591458;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/LF3fOpAx7oXM9eFdUWkA3fzvzNHCPZ8S6GfBLgCI7o=;
-	b=Oz9fRRRo1WvYMpxjRU0lmlxXo860gqIgC4OlR7EYTwIyb+ZOqHuxmkTHy1wAhJ8AINKt
-	 SuDLDbj6CzZpGvDPFfB/0t2eHMZUKRTsXjf8IexshQtbQWxts2dhVMbiO/n2X7GfuKdUi
-	 I2b7r6ec/s9l16MoGbLfmr+BJldLBUvLnJZHhC9AQ8lor2mp9eFrB+BsrWQwTbYtWB/9S
-	 Cs/qfqv8w6vmj4NgWN3OLScPRoYy713vu0YIos8Ut6l+WPJ1jVwluNqGEIj//WjZqeU+Z
-	 pxPpapIBqFg5wQX+MXQ9JiUh3xqp1xRxwrGpBbWirY4NjpbXtZlCVPg28cfNW3YvdCw==
+	bh=6YA2MboJ0hVmK0kujMgpPZkN1Jlt4SzcknSjNKhNhUg=;
+	b=iN/pLui3UenECDmXBpBZf3FijVqYM8KAEYdkuA3BcSw8pJIoQTgcUAH6fyFdNYoNLQca
+	 sKZy5SmYl75fmQ+by5ilcgbj0wt2JDh/NDXV3YKBTbFayWmZntJdcAmxpEEu16DrQYjxT
+	 Vo/ZS5jLc+dahs0Fv4nA170vGMSU/KRPweZlpj1Cz+ppPJT61ndXgCSyj8m7I9930bAC2
+	 I/gWEEdz76eLb8bH1jbUI93L4Yp9aPpeB8HlQPH50YEg+/ukgG148dhPKBCtzuw/dfOB+
+	 pODXa7tALS1M9SIyMQ8Sw0hI4WEG8hvCpzKdUvV2KsDoaTR019rQCRR90zN4eP9gm/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCajlnHp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/NdOTeN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AE3606A32D;
-	Fri, 18 Dec 2026 10:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB03606A32D;
+	Fri, 18 Dec 2026 10:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCajlnHp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6171F000D9;
-	Fri, 18 Dec 2026 10:57:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/NdOTeN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969EB1F000DB;
+	Fri, 18 Dec 2026 10:57:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591436;
-	bh=/LF3fOpAx7oXM9eFdUWkA3fzvzNHCPZ8S6GfBLgCI7o=;
+	s=k20260515; t=1797591457;
+	bh=6YA2MboJ0hVmK0kujMgpPZkN1Jlt4SzcknSjNKhNhUg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kCajlnHpg8DPubgSCOXLPNoSZ+igb6xspMZBuLysjVXUbaShP6pkEkaSrocbzUAyd
-	 CRE7E1bq1DST3182plwEf4o8Bmj7aKhjVLGfgCRGvJNnIiiGb7cY6QoRinOXyAH+WK
-	 o3zBGe0R/73hGMIjjRGmPAwNRpaTjb1nNfd+9Vof0W5eHUM6KZzouCUEFfyRoliPm0
-	 UMWHKMb1pVME0EoNp1/L56MtvqFFHB/qUiz7hLuFZM3HP6wo9oisUITIWQOAxFgKsd
-	 v/KmDBRNAT/kIRxjVOMRb/ZimxQXKKj53aWkHft1iH5Hg3FmQEFj4DsZlPqbIMeERr
-	 FTC2moYK6MGEw==
-Message-ID: <sashiko-outbox-277381@kernel.org>
+	b=U/NdOTeNP9HuW6pZpxXJWt6HT15jQyLlM5rjeff06OcTfRaJw+N/IFlh6/aPCrgCB
+	 LiYPmMIJ4gexXiDNNDTxF7Uh+DjHkeZak3oFks/ufJ7jSx+SzfRtXYvEYkLiCxysYa
+	 CWw+Q9fEUU6tiepv4b2hdR7sjlvN3BSOHlkEm6OQBKo30geSDeMF5QM6xK3C8AWj5e
+	 Vs3sc27QAf9WG1I29RZFyW9tFYWdp0b+1L0WmqgHQCmNR+evhLUzTnCpKS4Q/mSH0j
+	 US2+5IcdQA7rRimcNqZP526ciBP1cPPyiLL2ItyPcnNog7OwMrsaGm/A7PjBYVX2oO
+	 6q7RHfrMZxgEg==
+Message-ID: <sashiko-outbox-277383@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/10] filelock: move nfsd's delegation bloom filters
- into file locking
+Subject: Re: [PATCH v7 03/10] filelock: block new delegations after a
+ recalled one is removed
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hungyu Lin" <dennylin0707@gmail.com>
 Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261218104355.47010-2-dennylin0707@gmail.com>
+In-Reply-To: <20261218104355.47010-4-dennylin0707@gmail.com>
 References: <20261218104355.47010-1-dennylin0707@gmail.com>
- <20261218104355.47010-2-dennylin0707@gmail.com>
+ <20261218104355.47010-4-dennylin0707@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -63,110 +63,146 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:57:15 +0000
+Date: Fri, 18 Dec 2026 10:57:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] nfsd: redundant fp->fi_lock acquisitions in
-  nfsd4_file_set_deleg_key()
-- [Low] filelock: data race on inode->i_generation via delegation_hash()
+- [Medium] filelock: downgrade and upgrade bypass delegation recall
+  blocking
+- [Medium] filelock: unprivileged F_SETDELEG recalls can saturate shared
+  bloom filter
+- [Medium] filelock: generic_add_lease() calls sleeping
+  delegation_hash() under i_rwsem
+- [Medium] filelock: bloom lock contention and duplicate nfsd work in
+  lease paths
 --
 
-commit 18b7d5224bd8014021ff2f8ba2229e5340721227
+commit 62fbba056f846ce458d81752353bc141bc42ce8d
 Author: Hungyu Lin <dennylin0707@gmail.com>
 
-filelock: move nfsd's delegation bloom filters into file locking
+filelock: block new delegations after a recalled one is removed
 
-This commit moves nfsd's recalled-delegation bloom filters into fs/locks.c
-and switches the filter key to a hash computed from exportfs_encode_fid()
-(or inode number and generation) cached on nfs4_file.
+This commit records a breaking delegation's hash in the shared bloom
+filters when it is unlocked in lease_modify(), and rejects new
+delegations in generic_add_lease() while that hash is blocked.
 
 > diff --git a/fs/locks.c b/fs/locks.c
-> index 6e4ff7fcec053..af00c9f6ccc94 100644
+> index 502d2ce2b35a4..c812316fe2072 100644
 > --- a/fs/locks.c
 > +++ b/fs/locks.c
+> @@ -1640,6 +1640,9 @@ int lease_modify(struct file_lease *fl, int arg, st=
+ruct list_head *dispose)
+> =20
+>  	if (error)
+>  		return error;
+> +	if (arg =3D=3D F_UNLCK && (fl->c.flc_flags & FL_DELEG) &&
+> +	    lease_breaking(fl))
+> +		block_delegations(fl->fl_deleg_hash);
+>  	lease_clear_pending(fl, arg);
+>  	locks_wake_up_blocks(&fl->c);
+>  	if (arg =3D=3D F_UNLCK) {
+
+[Severity: Medium]
+Can a breaking F_WRLCK delegation bypass this block by downgrading to
+F_RDLCK and then upgrading back to F_WRLCK?
+
+When a non-blocking reader such as nfsd_open_break_lease() with
+NFSD_MAY_READ breaks an F_WRLCK delegation, __break_lease() sets
+FL_DOWNGRADE_PENDING and returns -EWOULDBLOCK without holding an open
+reference.  If the holder downgrades to F_RDLCK, lease_modify() skips
+block_delegations() because arg is not F_UNLCK, and lease_clear_pending()
+clears FL_DOWNGRADE_PENDING.
+
+Before the reader retries, the holder can either upgrade via F_SETDELEG
+(which takes the my_fl !=3D NULL path in generic_add_lease() and jumps to
+out_setup before delegation_blocked() is checked) or unlock with
+lease_breaking() now false and re-acquire F_WRLCK.  The my_fl !=3D NULL
+upgrade path also skips delegation_blocked() even when the hash is already
+blocked, letting a local holder starve retrying nfsd read or getattr
+requests indefinitely.
+
+[Severity: Medium]
+Can an unprivileged local user saturate the shared blocked_delegations
+bloom filter and deny delegations to other users and nfsd?
+
+vfs_setlease() lets any file owner acquire and drop FL_DELEG delegations
+without CAP_LEASE.  By looping over short-lived self-owned files, taking
+an F_RDLCK delegation, triggering FL_UNLOCK_PENDING via open() with
+O_WRONLY | O_NONBLOCK, and closing to invoke block_delegations(), a local
+user can fill both 256-bit sets in a few hundred recalls every 25 seconds.
+
+That persistently fails F_SETDELEG with -EAGAIN for other users and causes
+nfsd to decline delegations in __alloc_init_deleg(), while also exposing
+shared filter state as a cross-user -EAGAIN oracle.
 
 [ ... ]
 
-> +u32 delegation_hash(struct inode *inode)
-> +{
-> +	u32 fh[MAX_HANDLE_SZ / 4] =3D {};
-> +	int len =3D ARRAY_SIZE(fh);
-> +	int type;
+> @@ -2055,6 +2058,9 @@ generic_add_lease(struct file *filp, int arg, struc=
+t file_lease **flp, void **pr
+>  	if (is_deleg && !inode_trylock(inode))
+>  		return -EAGAIN;
+> =20
+> +	if (is_deleg)
+> +		lease->fl_deleg_hash =3D delegation_hash(inode);
 > +
-> +	might_sleep();
-> +	type =3D exportfs_encode_fid(inode, (struct fid *)fh, &len);
-> +	if (type > 0 && type < FILEID_INVALID)
-> +		return jhash2(fh, len, inode->i_sb->s_dev);
-> +	return jhash_3words(lower_32_bits(inode->i_ino),
-> +			    upper_32_bits(inode->i_ino),
-> +			    inode->i_generation, inode->i_sb->s_dev);
-> +}
+>  	percpu_down_read(&file_rwsem);
+>  	spin_lock(&ctx->flc_lock);
+>  	time_out_leases(inode, &dispose);
 
-[Severity: Low]
-Can delegation_hash() race with FS_IOC_SETVERSION on inode->i_generation?
+[Severity: Medium]
+Should delegation_hash() run before inode_trylock() so sleeping filehandle
+encoding does not extend the exclusive inode->i_rwsem hold time?
 
-nfsd4_file_set_deleg_key() calls delegation_hash() without holding
-inode->i_rwsem, while ext2 and ext4 update inode->i_generation with a
-plain store under inode->i_rwsem during FS_IOC_SETVERSION.
+delegation_hash() calls exportfs_encode_fid(), which on overlayfs performs
+GFP_KERNEL allocation in ovl_encode_real_fh() and, on non-upper
+directories with nfs_export=3Don, can trigger copy-up I/O via
+ovl_check_encode_origin() -> ovl_connect_layer() -> ovl_copy_up().
+Running that under exclusive i_rwsem stalls concurrent writes, truncates,
+and lookups on the inode and increases spurious inode_trylock() -EAGAIN
+failures.
 
-Both generic_encode_ino32_fh() via exportfs_encode_fid() and the fallback
-here perform plain loads of inode->i_generation, causing a data race (and
-KCSAN reports) when a first delegation grant runs concurrently with
-FS_IOC_SETVERSION.
-
-[ ... ]
-
-> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-> index 45c105a1fd2b7..e383c2ceebc33 100644
-> --- a/fs/nfsd/nfs4state.c
-> +++ b/fs/nfsd/nfs4state.c
+It also recomputes the hash under i_rwsem on every nfsd delegation grant
+even though __alloc_init_deleg() already cached fp->fi_deleg_hash, as well
+as on my_fl !=3D NULL updates where lease->fl_deleg_hash is discarded.
 
 [ ... ]
 
-> +static void nfsd4_file_set_deleg_key(struct nfs4_file *fp)
->  {
-> +	bool valid;
->  	u32 hash;
-> -	struct bloom_pair *bd =3D &blocked_delegations;
+> @@ -2104,6 +2110,10 @@ generic_add_lease(struct file *filp, int arg, stru=
+ct file_lease **flp, void **pr
+>  	if (!leases_enable)
+>  		goto out;
 > =20
-> -	hash =3D jhash(&fh->fh_raw, fh->fh_size, 0);
-> +	spin_lock(&fp->fi_lock);
-> +	valid =3D fp->fi_deleg_hash_valid;
-> +	spin_unlock(&fp->fi_lock);
-> +	if (valid)
-> +		return;
-> =20
-> -	spin_lock(&blocked_delegations_lock);
-> -	__set_bit(hash&255, bd->set[bd->new]);
-> -	__set_bit((hash>>8)&255, bd->set[bd->new]);
-> -	__set_bit((hash>>16)&255, bd->set[bd->new]);
-> -	if (bd->entries =3D=3D 0)
-> -		bd->swap_time =3D ktime_get_seconds();
-> -	bd->entries +=3D 1;
-> -	spin_unlock(&blocked_delegations_lock);
-> +	hash =3D delegation_hash(fp->fi_inode);
-> +	spin_lock(&fp->fi_lock);
-> +	if (!fp->fi_deleg_hash_valid) {
-> +		fp->fi_deleg_hash =3D hash;
-> +		fp->fi_deleg_hash_valid =3D true;
-> +	}
-> +	spin_unlock(&fp->fi_lock);
->  }
+> +	error =3D -EAGAIN;
+> +	if (is_deleg && delegation_blocked(lease->fl_deleg_hash))
+> +		goto out;
+> +
+>  	locks_insert_lock_ctx(&lease->c, &ctx->flc_lease);
+>  	/*
+>  	 * The check in break_lease() is lockless. It's possible for another
 
-[Severity: Low]
-Is the initial fp->fi_lock acquisition in nfsd4_file_set_deleg_key()
-necessary on every delegation attempt?
+[Severity: Medium]
+Does calling block_delegations() in lease_modify() and
+delegation_blocked() here introduce shared spinlock contention and
+duplicate nfsd work under the lease locks?
 
-Both nfs4_set_delegation() and nfsd_get_dir_deleg() drop fp->fi_lock
-immediately before calling __alloc_init_deleg(), so this adds an extra
-lock acquisition on every new per-client delegation attempt even after
-the write-once fi_deleg_hash_valid is set (and two on the first attempt).
+lease_modify() now takes blocked_delegations_lock while holding file_rwsem
+and ctx->flc_lock, serializing recalled unlocks across unrelated inodes,
+and delegation_blocked() takes the same lock on 30-second rotations under
+exclusive i_rwsem, file_rwsem, and ctx->flc_lock.  Because the spinlock
+and counters share cachelines with set[2] in blocked_delegations, every
+recall dirties cachelines read locklessly by concurrent grants.
 
-Checking fi_deleg_hash_valid with smp_load_acquire() paired with
-smp_store_release() under fp->fi_lock would avoid the redundant locking
-on the warm path.
+For nfsd delegations, nfsd4_cb_recall_prepare() already calls
+block_delegations() before nfsd_change_deleg_cb() -> lease_modify() calls
+it a second time, doubling entries and extending blocking by up to 30
+seconds across a rotation boundary; __alloc_init_deleg() also already
+checks delegation_blocked() before generic_add_lease().
+
+For userland F_SETDELEG, checking delegation_blocked() only at this point
+means blocked requests allocate file_lease and fasync_struct, take
+inode_trylock(), compute delegation_hash(), and acquire file_rwsem and
+ctx->flc_lock before failing with -EAGAIN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218104355.4701=
-0-1-dennylin0707@gmail.com?part=3D1
+0-1-dennylin0707@gmail.com?part=3D3
