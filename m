@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601258;
-	b=v5FKIy7gwn4EGIxnOv4r3FF/qtkghmT6UO0DvStCdSuECjbH15bsqY/EG1fz0p3EEdbm
-	 TM8EpwWxF1pTQ4l6HXiYEH1kfB8bFjhQs7jXTJu3uCLNieOhijUz49sB8CipUyZ6fzBqY
-	 uMderIJlQ+Bp0lwwxW4DQgA044l76QvxhZ8f9L4Vv+h4S0sA0fYxIXoeXGhyknRWpUkGC
-	 4et5qv5jhI0CGVQwbX82lZbTOoSl/SEfwUkKM87yVoo4a90e3BDOwV/1cWAdXdgAnP4So
-	 2xWpezEztCR9iPbdzPWTpE0YItAs/cs5MIyWoCiVpePiiOZmY5XVzHQoJ5NZIrBK2EQ==
+	t=1797602060;
+	b=IMbhwl8R679AkLf0CLO2Y4PL41xJEmSluk+gbarNmZgRyR54K+Mi7b1Cz9x1tYwlShz+
+	 CQJHJfxoDowIRIH/lIR+DHN6yURrIxcaSJ+2foA4WjzsNMCaJaxnZKeyzq24FX08gqdMf
+	 W0N8l8LqNzMFflAGCtzP2WMbVysfJbXHHFVexaAMBFJO6PxGTU5sp+xhZN0QvOE26pvYU
+	 bWIL7u0lr+3kDRbALGn+wNQjcjSySAUKXbY9PZr1xFSag48ObNpqVb/sAlbCRIOnAr8ga
+	 Ve3KeYZUAMpcFxwkHmiynYvG1L6YU7dsuy4zPaWR5Pu5PYH4Cjw+AS3tKdhbkbepUAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P6ghrvP1Qm+O6zAkdVVCMLDp6R/EhIhYiqNRc7DhElM=;
-	b=NZDGDvYhEV38LC0MIOrSQVHSFuIFj9yQjgYGC9jt2wCQfKvK3fycaJRV33gl/1mc/wAq
-	 ghTZ+7Y35Lu3uO1p/Mb2Em5yup0jRDWD0IhEYWXL1r29eXAPduxA27FRRE8t7Dmn+EKSm
-	 ZdsfzV0cR2FFsp6kpcCrZ4sk80MzjAdtWBquqxl+nSO+8vG5K9tll5KwnGqtWzOIZymPX
-	 fBgRBCwWXnlm8VwPDBMwHzPidQPUSLubfrIK4FgBf3NPJgaleKllFDZJlyscXXY2P5ABD
-	 d5DpVj5eL7I7BUXwrELooY5SiPIck03dXVa4iF9TIe+rvoJn276j2VM3iaZLsO/kPYg==
+	bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
+	b=DnxFUc/NGHzG1tvJaN5xqSM5QWSG2U+S2G7dct52NDn5gppYPX6Mi8shHl9mke23suMZ
+	 U2ld4eQPZqtqaXmam3XG9HTOY6qiBtX5ZDjk0CrjYnichqt5sPTmJrpz0SGK3s5evL22M
+	 38TFQvAEiw96MjCiFuGDkrZ1RqBD/yLA8sxOPMMZLmQvkFBvriHic+QdYP6EB3ZKyPAIt
+	 MudrARL82rFdDoCxebDiZj5Aa6TpKfZ78gaifRhbVEJVtIgmHx/viW1P9Y3QUM8Vu/ctY
+	 Px4x2rkGjmv6av23Z61+9jtIkHhcF2QhDH3Cr61BLxZpLsxvIfhL82fvoKIGTa8jnJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHMS+OYU;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qz+sa8SH;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A751606A337
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 13:40:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A751606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EB8606A32D
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 13:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16EB8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHMS+OYU
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso395468b3a.1
-        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 05:40:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qz+sa8SH
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f56d1a2401so5299385ad.2
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 05:54:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601258; x=1798206058; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797602059; x=1798206859; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=P6ghrvP1Qm+O6zAkdVVCMLDp6R/EhIhYiqNRc7DhElM=;
-        b=YHMS+OYUiDlwzh2Kpa1dB4J5s/jHVrYVfW5lj5iMakd9lZw4faBtq+gv/Fx4ojYIDi
-         lSKoiyoC7kIMGhTIf0/cWvkY6GHdvtUHIwViuAaR9oAVIiyQcH492zaksVBxVha72Rms
-         3kLFY1uSi+UITZK9G8qa5zt/8Dirhosq4AO+ZEFcGTIXpw+wT7JQdNv57mKUyJHV5hmr
-         76vIqZsBfq7qD/Kw0crpRhVaRopJwBouhaXN7pCZyINPtYLfMJyrkz2HrOLJ08Fs9Zxe
-         EKv3gUtb/kOBrYOexnisKNRjKJfHRIP6tOf3TIkDfh3kmcMRQCHwFCc3T7g4QWfa9zZn
-         kTZw==
+        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
+        b=qz+sa8SHSl8Ygtb4hBJCUSl6bHHXFMuQpKkRzCC6ef0jlNMmE2mXzX7vRuC81ag6HK
+         NPvhYH2fksZ2WyK7mwWBwaHUa0Y3BwAkzvjZRkH13Xu98eVzVSQ3D+OfVVBAsnwmaSz9
+         ZZV24uwIzq2vIBb0AFpfMHYWLp550wPdRVTs6dbh+eEQXKVICbB/cga49bIpau4EZens
+         Cv6k+yQFDrkvD/Rw8XITFy2Zxm8sCmBCED8/8Ulg+lpN+kMNEFx87MQ3ngNNyXq1JlvD
+         oLnjSjyI4qAH559Zg6p6pEjhFa33Mokbe+eLyWMb7RtZPP+6EGstl3H1z9QzU7Vfkg9J
+         YHsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601258; x=1798206058;
+        d=1e100.net; s=20260707; t=1797602059; x=1798206859;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P6ghrvP1Qm+O6zAkdVVCMLDp6R/EhIhYiqNRc7DhElM=;
-        b=DyaLy/ib4mI1FlTD/2nKDuiu8+Xjimeajt8TSZBGG+gNhVJgQopPik8vfK7Po4vSHH
-         npBMuFk3Fkg2WW7YNIx8CdbTkCnaozfpFczmgKPLqTQcpLwQaVRRCiabjInCzW9x9vDf
-         NgaFKW11cvE4iLbThW5XzOCPwRtJc1e/Ortot+dRACfR594bsWfajplNqTAy7opzPoRt
-         74sHP4nYj2xCeOUI6Ym4RewkzPImrYD7hBS1KUVqA+zvk+vA2bjR5q03rWPcSNdmY9Fx
-         x7gmdx6k1/PZtC4Bj1bri8AVSmr223ejU8iHCTwTAAE19D1QV8KnOWfxWOVpBmzbIIqK
-         ueHg==
-X-Forwarded-Encrypted: i=1; AL+hErEi8Oq01wMvW234HqtbuI/e6X45VO8t/TguXlJZxGVHzZjcKkCHVowVAoknC+QyLGnwOKioH3Xb3/0l@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlVJdZGdgObX7f6ZjNsJeJmPrCjXBTdqwdI8cBEPT1+RMJT6vQ
-	H+x0y7PUXrEyRXOb5xcMWBHXCXhE39SRmHcRbJPnido8EBb/MGonN/VU
-X-Gm-Gg: AZFdTZddYyD4ndbqd8PEwqDW34IgluImdHFy8dw2p3T/JMGYhmRO5gohvyAKMEr3KNp
-	kBU/Z+ycVV/f8rb7uwAf27S2hAiZ3IklKV9ck3XnZgW6/hTmPDbqnAL4YWqSGLQZXfOlO8EXM1L
-	z+UpF0WSphBhMGYXbJk69vVvW6G6D5XCKtXSbUPKBGs0DUGVmWxR+R2HTms2arnsyGZraxjhMh3
-	moKcP1nWLHoF0lEMh62/P+8VjeLAjZKSmv3iUNAbyCvhgTSwFWJMzutUzO3Bg1PrE1Bgw/x2NcO
-	6o/61OSI4idu3J7+lz575Au3tkxUWN5+JrpRgpNYc7w1aeffAXbrMoeZA2lxFCIs0Yo4/w6d1xM
-	VhWJYCKE3V+ZBn/XFX+jTJN146WsZEUuLiCkdFV6ikz+u4+XKCr4L1PU4iRUkIwtvtwXTnYmXeZ
-	qMDnGexT04XvD7qMPt3n9RbBzp8xTa1c94My2YEawxDKnXyOrApdFB0aszHJX643b7VFVMSxZOF
-	0eKfxdact6gayxYH2rD9sH77xfJmpe5RIGqkhVod6RYIrwJ9f7DsabMbbzgXyDFFqDve8WDrv36
-	oYn2jytQfMnRjJeMH4DIp45r1RDBAY8ZMxzssfh5waJ/cAiKz7P4E0eDei+BpU5WuFk7WWweCDt
-	dEt7HUoqUDTKNtC4=
-X-Received: by 2002:a05:6a00:a90d:b0:8f2:2d23:345e with SMTP id d2e1a72fcca58-8f22d23369emr1542565b3a.44.1797601257615;
-        Fri, 18 Dec 2026 05:40:57 -0800 (PST)
-Received: from [192.168.50.131] ([101.71.39.239])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef72f71456sm10973976b3a.0.2026.12.18.05.40.54
+        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
+        b=mVwwSj47ZXd996kjDzr7SuaDRvB84mVo24NQeCr9sTObRZU86jA/bnzIPi4yNyXyPZ
+         wVUmKvMyoNJnPazO67MZOostRczS7rlGNAA1vzxTicIJCpo0CuB6AG6bui/+81tOo6vs
+         B2Fm/iEEct5pURe+mQSWM0vgtU9ByqtxQMMwRCv+zRdhBnkmMvqWT3dbrN1uQ7yBEk9C
+         O2Cw4kl+XErmAeHvYvvedMUdbhMXRL0NrbIGB8qcE+zIssfhg/qrI0CLN723NTQ7xlu9
+         Vnc4nvGgSPLywSASiQs7NXUWQxsz5KyRQnpZcj/BBasANM+Cp0BLj8rC1WMMXo6LSBNC
+         GFNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMx695Zf8PknbYfxfULW+ldxSQPlvM5kWv50wiDyxj9yncvslt+23XmiUQiWOm14AtYuvXbavXYNg3@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIrCFsQ1vjudjxvdnbI0qEEKBQIVbe6cNFgNN3sMF751zkMBxI
+	YnDeoew4lZu9f4jd8g7ymAMW2Z/9LXbOyiZJ/fwHofmo1qQDOrga5g8o
+X-Gm-Gg: AZFdTZdAtYg3Fcmn0ffj/2+caa8KTkTUQKjnK/oasE2zS5E78/xyHSIo0HlVC5NROSJ
+	UdhmS+k8AO886uXkYkNxuBwqXCOgT1t6qx679xgI09Z07R7uxuS0DSZufVFyWeN81O++fHzJlai
+	b09LYCS/LklBUFfuRLhhAph9DRWdYXbMFyiCEzlR+OAH4ObmfF/2jAVCfl8ZAgyhh9quWlwn1jV
+	kYQBCH/R5Jt3XUXhs1BWkhWCRrRm2XwjFH51Av86eOsyCdxkKoA9x8iAd/G4h87P/roTwtK4CaM
+	alUxSbDP1e3og3APK4DfH/w2EkEJbo0jQ4iq+M2H72/POPFqMgmQ4Kjb/0GT8QtaEFSjgCkVC+6
+	XqH/hkXxE3XrlvV0DZgi312Uql8F97+x+3DjG7tqtsBBOnkh0rfU3BlI7pzRj6lqvnKd+5LpYay
+	2WFloOPdnmVh0aSQxqeAULhPveI8kkMq8Gab3Txy/V5r/vYiImVfTvmAXTZDnhanOdIsN2OHp6/
+	5xOcRkVeY4fu1sWAFpb3b6+Y8OWwjG9wO46Tvmjt1qsJb4vqOI5xVl8fjwdzCaRrUXaQh8LxD1W
+	Jd7nGOgwYFUnpXCcRJ3QddcLN47yBkHKE4uKQx5erFa5bqes2g3x4+bbHQvTf/pMiMQh+A==
+X-Received: by 2002:a17:902:e5cf:b0:2f0:dbe8:bb7d with SMTP id d9443c01a7336-2f56b692d15mr26187035ad.53.1797602059267;
+        Fri, 18 Dec 2026 05:54:19 -0800 (PST)
+Received: from [192.168.50.131] ([101.71.39.207])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm97525705ad.49.2026.12.18.05.54.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:40:57 -0800 (PST)
-Message-ID: <808e9568-6326-4c5b-b313-3a16803272b0@gmail.com>
-Date: Fri, 18 Dec 2026 21:40:45 +0800
+        Fri, 18 Dec 2026 05:54:18 -0800 (PST)
+Message-ID: <8487dd75-d1d4-493d-9a75-8b5ab3c1bc99@gmail.com>
+Date: Fri, 18 Dec 2026 21:54:06 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -94,97 +93,108 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
- path
+Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
+ iomap path
 To: sashiko-reviews@lists.linux.dev
 Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org,
  linux-xfs@vger.kernel.org, tytso@mit.edu
 References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
- <sashiko-outbox-272871@kernel.org>
+ <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
+ <sashiko-outbox-272893@kernel.org>
 Content-Language: en-US
 From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <sashiko-outbox-272871@kernel.org>
+In-Reply-To: <sashiko-outbox-272893@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/16/2026 7:17 PM, sashiko-bot@kernel.org wrote:
+On 12/16/2026 7:28 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] ext4: mapping-wide AS_RELEASE_ALWAYS adds hot-path
->    reclaim/truncate cost
+> - [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
+>    corrupts freed blocks
 > --
 > 
-> commit 70e7f311bfbc62548eb00cdb1bebdde73f6df489
+> commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
 > Author: Zhang Yi <yi.zhang@huawei.com>
 > 
-> ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
+> ext4: drop the punch hole writeback drain on the iomap path
 > 
-> This patch sets AS_RELEASE_ALWAYS on non-DAX ext4 mappings when enabling
-> the iomap buffered I/O path so partial folio invalidation reaches
-> iomap_invalidate_folio(), and clears it when disabling the path.
+> This commit removes the unconditional filemap_write_and_wait_range() call in
+> ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
+> and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
 > 
 >> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->> index 07a62d8569d31..0a4793c7f71b9 100644
+>> index 0a4793c7f71b9..24bffa6534995 100644
 >> --- a/fs/ext4/inode.c
 >> +++ b/fs/ext4/inode.c
->> @@ -6260,6 +6260,16 @@ void ext4_enable_buffered_iomap(struct inode *inode)
->>   
->>   	ext4_set_inode_state(inode, EXT4_STATE_BUFFERED_IOMAP);
->>   
->> +	/*
->> +	 * Let partial invalidation of a dirty folio without an ifs reach
->> +	 * iomap_invalidate_folio(), which can create the ifs and clear the
->> +	 * dirty bits of the invalidated range, and avoid the race between
->> +	 * partial punch and writeback, which could otherwise write to freed
->> +	 * and reused blocks and corrupt data.  DAX doesn't use that path.
->> +	 */
->> +	if (!IS_DAX(inode))
->> +		mapping_set_release_always(inode->i_mapping);
+>> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+>>   	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
+>>   	if (ret)
+>>   		return ret;
+>> -	/*
+>> -	 * On the iomap path, partial invalidate of a folio without an ifs
+>> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
+>> -	 * removing extents so that any bio in flight on a partial folio
+>> -	 * completes against blocks still owned by this inode.
+>> -	 */
+>> -	if (ext4_inode_buffered_iomap(inode) ||
+>> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
+>> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
+>>   		ret = filemap_write_and_wait_range(inode->i_mapping, offset,
+>>   						   end - 1);
+>>   		if (ret)
 > 
-> [Severity: Medium]
-> Does setting AS_RELEASE_ALWAYS unconditionally on every non-DAX
-> buffered-iomap mapping add avoidable reclaim and truncation overhead on
-> clean and single-block folios?
+> [Severity: Critical]
+> Can dropping this writeback drain allow writeback to corrupt freed blocks
+> when a partially punched large folio is writably mapped?
 > 
-> With AS_RELEASE_ALWAYS set, folio_needs_release() returns true for every
-> folio in the mapping, bypassing the inline fast path for clean folios and
-> single-block folios where ifs_alloc() never allocates an ifs (e.g. without
-> CONFIG_TRANSPARENT_HUGEPAGE when s_blocksize >= PAGE_SIZE).
+> When a dirty large folio has a dirty PTE on an unpunched subpage and a
+> page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
+> mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
+> in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
 > 
-> In shrink_folio_list() and truncate_cleanup_folio(), every reclaimed or
-> truncated clean folio now takes an out-of-line indirect call into
-> iomap_release_folio() or iomap_invalidate_folio() (with
-> truncate_cleanup_folio() also calling folio_cancel_dirty() twice).
-> 
-> When buffer_heads_over_limit is set, shrink_active_list() additionally
-> performs an atomic folio_trylock()/folio_unlock() and an indirect call to
-> iomap_release_folio() on every active folio even though iomap folios hold
-> no buffer_heads.
-> 
+> Because iomap_release_folio() returns false for dirty folios, folio_split()
+> fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
+> the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
+> sets dirty bits across the entire folio and re-dirties the punched block:
 
-The extra overhead listed here does exist, but I do not think it will
-lead to a significant performance regression.
+This does look like a valid issue. It can be triggered when punching out
+part of a dirty large folio for pages that contain full blocks and then
+failing to split the folio, though the conditions are fairly strict.
 
-First, ext4 currently enables large folios by default, so a folio
-containing multiple blocks is fairly common, and when the block size is
-smaller than PAGE_SIZE, even an order-0 folio is already multi-block.
-
-Second, only in the relatively rare single-block folio case do we take
-one extra pass through iomap_release_folio() or
-iomap_invalidate_folio(). For a clean folio without an ifs, these two
-functions only do some folio state checks, and an empty private check in
-ifs_free(). There is no locking, memory allocation, or I/O involved, so
-this should not become a critical overhead on the truncate/reclaim path.
-
-I also check this with order-0 single-block folios on my machine. In a
-pure page cache release/truncate scenario, the extra overhead is about
-2%, and less than 1% on the reclaim path. In end-to-end scenarios that
-include other normal overhead, the impact should be even smaller.
-
-Therefore, I think a mapping-wide AS_RELEASE_ALWAYS is acceptable.
+However, this should be a pre-existing issue, as the traditional ext4
+buffer_head path can also trigger it. I believe it should be a problem
+in truncate_inode_partial_folio() in mm/truncate that needs to be fixed
+separately.
 
 Thanks,
 Yi.
 
+> 
+> CPU0                                CPU1
+> ext4_punch_hole()
+>    truncate_inode_partial_folio()
+>      iomap_invalidate_folio()
+>        clear punched block dirty
+>      folio_split_or_unmap()
+>        folio_split() -> -EBUSY
+>        try_to_unmap()
+>          iomap_dirty_folio()
+>            re-dirties entire folio
+>    folio_unlock()
+>                                      ext4_iomap_writepages()
+>                                        ext4_map_blocks() -> extent valid
+>                                        submit bio for punched block
+>    down_write(&i_data_sem)
+>    ext4_ext_remove_space()
+>      frees physical block
+>    [block reallocated]
+>                                      [bio writes to reallocated block]
+>                                        <-- silent data corruption
+> 
+> Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
+> it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
+> i_data_sem and removes the extent.  If the freed block is reallocated before
+> the bio completes, writeback silently overwrites another file or metadata.
+> 
 
