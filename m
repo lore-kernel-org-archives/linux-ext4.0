@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617410;
-	b=jUZJ9b4yyWWbQeIvPnWZAn4sVMGEz5bc44ss3cL96UM4PQwqc41f8+WqssppTSxYw/Az
-	 RBr1kYJOhiWLm6fyvXMVsAR+NmVbGvgN3xGYMP0aiyE/URSKXaXdM1G/gt1S21l8mPv1x
-	 5l+52+WddyyJHBLsA7dWdLCdnjFEfAFf/HZ3YpztnuGUUZCqrKQyqPk56C01LTC5INUbQ
-	 khdwW9nqAbFI00AylbEuSdgz8QNbh2l6lD0r+Q+7RNfyBhXQZUl/aYX7t1uA4x4008goJ
-	 gBM1IfkZKsvo2u7gsKz3hDhLsBixJRhKVggtlSFjxlXLeUVbgOICEGVXv7G9bwGrHNw==
+	t=1797619123;
+	b=D6tZ4mb0DsWBb0h7hQ1FOQu7DrAJqjlwuoKGnxSjRlqx5wWy6OTJ7boIuFXeBOaiXvPq
+	 wO62TQeqYSkBohHnU6sGIWG3aJq4bFNLb0XmYoa94aNcvTmpm2RQsz3/NzoAsJYV6XnOZ
+	 4RO5WZxPEnCjLWMdaM5d5qCmoiNbu5m0AV0j7vD4gk+tv/pgjv3UnGHsEfF7w4FmXEKPj
+	 TXxaTZh1ZLDgGy7oUF3rAve2Myqw6CfRbclYznA04Y5FYEEBjSTJNgrnhb2+vyLt0AHi8
+	 SooeByQt0IeSZ4Ic0QBGh7Ccav5vBjdH/i/+vZLpg74V96HCU5k5ZmgLyhln4arm3sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-	b=IkCqVYT0xVFCn9aUyEF7GvvXv9Of/ruIBMZu/u82iOH0covOtK0qEBbciJAVTyiGATYs
-	 U3kxGD1u/2vdVOFbTuz9BQ/k21Jiq0b0iQzuOmSgNuwJdmJRZRfb7Jz41ypeOVADhHdXg
-	 HyPwxY3o7GTkgqbdhbbPa+tT4v3ONUVPaamSosBJnGyj7d8lcc6FU8latH2P4UhsteAAU
-	 QQwNx7M1a847aKoM2rgI+MFQ/t0uxRS2fjjJFko/AmTQXFaFTbNM8ccUz2uhWtPCmGhHw
-	 l+scU0+ccXAumNxiWcerajHOpIu8/p5uRPpc7okcZknn/laofTRhRKVGYaGQFweHp1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619123;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
+	b=suG4QCfb73Uyyv/ym1ND9POiJ0nlqyEXAf0Jt6dRKAn4KUKTkt4mjoQ83uyKmYFb7TQU
+	 IaoEmDawQ4YX+Ri2o2c5adep8VuwpuOCxkoHbaQyBbn7xwhsfaQSqdDh6SVrGkAy1tiP1
+	 xPEwiVNliexFhChwzZuZwlCxsDiaEwjaWg5CNg83p98V0xB++HQp599gqmORQAEcV/JiW
+	 EJtE6E6IbfutdyoaT6VeeuT8nIYDJ5qy5jCXSJM36Z9zI7/q7vHd4JZGqrt9ov/lEJtUn
+	 x7jJ3QPbESohCcFY45aqWhPujb4AoKMOyjztLal2aiWDG0K+em1SZ6R8sEqtZ5u2WYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B01F6606A685
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 18:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B01F6606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21705606A6A5;
+	Fri, 18 Dec 2026 18:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1y3LrQn
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94a7badcc59so212403385a.2
-        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 10:10:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617409; x=1798222209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-        b=H1y3LrQnB1CAFATIkiqhohgSRFH7aQTx0W9AO78uRZVQ3NUNRmPd0rYAX+aG3hVe7R
-         Ke+9CHiqtT0CF2sq8wrSWWO3MyVokr9w43KQ5ukjWn1BkRBQ+d58/g2pFqzKLppjQV11
-         i0G8EVsZ3asyyc35vvVbubHWnaTmOnh9JM0d0DkDf2Hq7xpkZ7WfJgfgFYpmEzc1LEnP
-         CThNyczhbey839xS6070YiTGD1oB/gleo4rctI/wzuM8Z77bdmay/w3ARov9GEDq65+7
-         ADyCVw7Zklxo1mu5kGibD/sqBqqDV6rSUNU0Y+DqVUo6VFZZ/U/7GoAmIA3Zq8NSMoTq
-         eDrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617409; x=1798222209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gjHliXluKHeu9/fKtjTJ3j6ywKneC0gjfYjkDPIfCxE=;
-        b=bb51Inf5IH0/pYhZMDlaLDX6x43tegJfetsqRbbtnyoK0S4B/mX0E1Om6NVTxdk7/h
-         /cFQfmalgsXrp7vCtEy7UQzyR7XB7g+5KwHfiOpi49LNUR83qdF2kdrhrbnVCTxAL4g+
-         4gjwjb2bBWIbdg15cphNDFudNbE5bEfne25nt7ycKShbfKWLBefZDctIAVxUhcaDhZN1
-         DsDwQ0BmmYsTLIcSEgfaimagPeW09H6Lf6HSMelMoa7tHlqO++314MBFdSnwDYWpxhoB
-         JklSEfWS9RE28lxISlVVDhqQW3GZWVWtPFrki7FotSDalU2Bb7Fa6UNH4CXfR0+xN4+f
-         /CQw==
-X-Forwarded-Encrypted: i=1; AL+hErEhqsqCx9N5wiWDJbhvIUBMjlYIjCFypl9JxwT/YTWa8kVvI+xLsQTl4Wt39CL5+OWvHQl9Tyzxz00D@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1CUYYfRzA8IA51scKQe9f2tnGc/pHMin25DNT1Zis2A0R38pF
-	mZ/2SlNv8OlZLovzGBADLEuc7b8ZdUvz5gcS/hHAIFdAyg2TEqCw5+GL
-X-Gm-Gg: AZFdTZekgJOiLkNoBKJODQXQIvgvNiW90UTboCo/IL8P8eBU1xSSZI3NU5/6n1lDvKS
-	59MjzrSk1CbeSqSu9Jqt8iTUW+z31ik+toqX6wehzQibS5m9d3otPKo1doB6+5wnKEKYvDVpVkN
-	Z5kAudyrbxXlr7HV2VFD2VoN1Qr9IX5pwZSm9PXmbRvUktuHlN1AZlp/Vk2j0zjt4CqDjD7hk7O
-	tbp6NUEsem1g3H17i7jzAjChVU1zr0NU/Nn0L+h704PvcOCDt6i928wEishTeT3yNBnrCCm6WxO
-	Bh0l2fPZ6A8OBw+ALMAd1+iL7MufudV7A5xaLrNi6+NC7Cx1Z1C5dns8kOESq0RgbNYkiz+1ZNL
-	3E6QeBgC2AiVHNn9YF0Htgpm7DOZEnrFYUjWI+gaNxkqV4+QR/O6l/Xi3MAG1W7ZFBNfi02+Grm
-	gACbeWOhTqDCttk1LU9r291faxWg95JD72XI+v8Nr/GCHLAjQZKMrooNakFIpeSYw4yrQzUbb3M
-	qYTgCNb8VuAZUgSoLdzRcl1EG1eJarHQh2UEVqA3mCGI53lnUifcpC9y9YIZNLZAOQZA16XJIKR
-	M1MTzfr9gy+Jzqh30SlHzVpKr8vE4mbr/QY4aoiWLxuLb7Bb5GvhRwV4yyiReqhOuyPYws0rINs
-	bdAON1hfu1rpV5nqGYCzy1P3ViA==
-X-Received: by 2002:a05:620a:a90c:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94f12e8bb3emr847511785a.51.1797617408730;
-        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa986sm76541246d6.18.2026.12.18.10.10.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:10:08 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Jan Kara <jack@suse.cz>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
-Date: Fri, 18 Dec 2026 21:09:46 +0300
-Message-ID: <20261218180946.77-7-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218180946.77-1-ndokutovich@gmail.com>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A300D1F000D9;
+	Fri, 18 Dec 2026 18:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797619122;
+	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XRPZBp9E2HiK0BEiATNN1GHnOJYeniAo2vCpOIPr3K2hwE6hLMjNGDHnvTzYVYPzX
+	 PE1hbMBHLbbc0gNz39XiddbcTqJ3Srz9oAx8S6a/MYiN5bGoUrspoOk6nipxXRGQSd
+	 zW873wFjYzgXY9EILgFC87FdglbNeLIeqqH92q5gNek82WTb4thvaGRq9KX1lesIIr
+	 V6I7sxCdYLEFBCdCAGJBYWG6sPgrvrvAaItVTHGIb6uakBwWC3cnqdRyjx/zZnEWOs
+	 QH+G7sI5i54nlrj9ZGMzSjGmpTHnMIkrRSwGeYqg/Igh6dhwme87K+68a/wqwOW11H
+	 Nh41rEi+22S5w==
+Message-ID: <sashiko-outbox-278407@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] nfsd: grant timestamp delegations only where writes
+ honor FMODE_NOCMTIME
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Amir
+ Goldstein" <amir73il@gmail.com>, NeilBrown <neil@brown.name>, "Olga
+ Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom
+ Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andreas Dilger" <adilger.kernel@dilger.ca>, "Baokun
+ Li" <libaokun@linux.alibaba.com>, "Jan Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
+ =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
+ Maiolino" <cem@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
+ Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, linux-mm@kvack.org
+In-Reply-To: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
+References: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -106,55 +71,123 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 18:38:41 +0000
 
-dir_pages() computes the number of pages in a directory as:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ext4: ext4_truncate_failed_write() bypasses FMODE_NOCMTIME on
+  extending writes
+- [Medium] tmpfs: EXPORT_OP_HONOR_NOCMTIME bypassed by shmem_fallocate()
+  hole punch
+- [Medium] xfs: EXPORT_OP_HONOR_NOCMTIME bypassed by pNFS layout
+  map/commit updates
+--
 
-    return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
-                           PAGE_SHIFT;
+commit 7ea145a185cc27b5f8034aa914b85e791982add4
+Author: Jeff Layton <jlayton@kernel.org>
 
-The cast to unsigned long is applied before the shift.  On 32-bit
-kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
-directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
-count.  On filesystems supporting large directories this can cause readdir
-and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
-directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
-the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
-ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
-qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
-its 32-bit on-disk size, so that those paths are correct end to end when
-dir_pages() starts returning the real page count.  Keep the patches
-together for stable backports so that this patch never exposes those
-shifts.
+nfsd: grant timestamp delegations only where writes honor FMODE_NOCMTIME
 
-At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
-in unsigned long.
+This commit adds EXPORT_OP_HONOR_NOCMTIME so NFSD only grants timestamp
+delegations on filesystems whose writes respect FMODE_NOCMTIME, and enables
+the flag for ext4, xfs, and tmpfs.
 
-Perform the arithmetic and shift in 64 bits before converting the result
-to unsigned long.
+[ ... ]
 
-Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- include/linux/pagemap.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c04b..4a5ef30d0a10f 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_o=
+ps =3D {
+>  	.fh_to_parent =3D ext4_fh_to_parent,
+>  	.get_parent =3D ext4_get_parent,
+>  	.commit_metadata =3D ext4_nfs_commit_metadata,
+> +	.flags =3D EXPORT_OP_HONOR_NOCMTIME,
+>  };
+> =20
+>  enum {
 
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 73af18a37367..76e826cfcbe4 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
- 
- static inline unsigned long dir_pages(const struct inode *inode)
- {
--	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
--			       PAGE_SHIFT;
-+	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
-+			       PAGE_SHIFT);
- }
- 
- /**
--- 
-2.43.0
+[Severity: Medium]
+Can ext4_truncate_failed_write() still stamp server timestamps during an
+extending write under FMODE_NOCMTIME?
 
+In ext4_da_write_begin() and ext4_write_begin(), a transient -ENOSPC or
+-EAGAIN calls ext4_truncate_failed_write() before retrying, so even a write
+that succeeds can hit this path.
+
+ext4_truncate_failed_write() calls ext4_truncate(), which unconditionally
+stamps server mtime and ctime without checking FMODE_NOCMTIME or changing
+i_size.  Local observers would see timestamps jump forward and roll back wh=
+en
+the delegation is returned.
+
+[ ... ]
+
+> diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
+> index 9dd6dd8c27c88..127729bb1c21d 100644
+> --- a/fs/xfs/xfs_export.c
+> +++ b/fs/xfs/xfs_export.c
+> @@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations =
+=3D {
+>  	.fh_to_parent		=3D xfs_fs_fh_to_parent,
+>  	.get_parent		=3D xfs_fs_get_parent,
+>  	.commit_metadata	=3D xfs_fs_nfs_commit_metadata,
+> +	.flags			=3D EXPORT_OP_HONOR_NOCMTIME,
+>  #ifdef CONFIG_EXPORTFS_BLOCK_OPS
+>  	.block_ops		=3D &xfs_export_block_ops,
+>  #endif
+
+[Severity: Medium]
+Do pNFS block and SCSI layout operations on XFS bypass FMODE_NOCMTIME?
+
+NFSD allows a client holding a timestamp delegation to write through an
+IOMODE_RW pNFS layout, and nfsd4_layoutcommit() marks the delegation written
+via nfsd4_file_mark_deleg_written().  Neither xfs_fs_map_blocks() nor
+xfs_fs_commit_blocks() receives a struct file or checks FMODE_NOCMTIME.
+
+During LAYOUTGET, xfs_fs_map_blocks() -> xfs_fs_map_update_inode() stamps
+mtime and ctime via xfs_trans_ichgtime() when allocating blocks for a hole.
+During LAYOUTCOMMIT, xfs_fs_commit_blocks() unconditionally stamps atime,
+mtime, and ctime even when update_isize is false.
+
+Server timestamps will therefore advance during pNFS writes and roll back
+when the delegation is returned.
+
+[ ... ]
+
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843c..021f200b674f1 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_=
+ops =3D {
+>  	.get_parent     =3D shmem_get_parent,
+>  	.encode_fh      =3D shmem_encode_fh,
+>  	.fh_to_dentry	=3D shmem_fh_to_dentry,
+> +	.flags		=3D EXPORT_OP_HONOR_NOCMTIME,
+>  };
+> =20
+>  enum shmem_param {
+
+[Severity: Medium]
+Does shmem_fallocate() bypass FMODE_NOCMTIME when punching holes?
+
+When an NFSv4.2 client holding a timestamp delegation sends DEALLOCATE,
+nfsd4_deallocate() invokes shmem_fallocate() with FALLOC_FL_PUNCH_HOLE |
+FALLOC_FL_KEEP_SIZE through the delegation's FMODE_NOCMTIME file without
+breaking the delegation.
+
+shmem_fallocate() calls shmem_truncate_range() before jumping to
+file_modified(file), and shmem_truncate_range() unconditionally stamps mtime
+and ctime and bumps i_version without changing i_size.  This moves the file=
+'s
+timestamps to the server's clock until the delegation is returned.
+
+Calling shmem_undo_range() directly in shmem_fallocate() and letting the
+existing file_modified(file) handle the timestamps would honor
+FMODE_NOCMTIME.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-delegts-ga=
+te-v1-1-3de69649d638@kernel.org?part=3D1
