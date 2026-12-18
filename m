@@ -1,108 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588554;
-	b=oiioqJsxCkeCxZfQenK4/MmRMZwlT+2NrSpNLFF9wJYp1hO1CDljZlUU27i7UIHcPlWf
-	 Oxl/iAE6eO58IJnGG8L7112whtGZ36RGjwDyXemQqNCqvYQ68YRaRbbtP3ZcQxoDtxlD6
-	 5wETwzXi7IlCpZEuJY4W0cOx3B57LKuQppSx7R2LvNp4Ae9XI97M4nGSf3fbbZAZ6PBOK
-	 CE4nzS53RdwkW7nBuMvKC4Z2EL0T7neo2L65SrIcks38D0t9csHnJBUgO5Z/AOdV3WhBb
-	 ENXYJG2h/5ykh4gPRqR3CVYsWEDL+khYnJrLDo3dwxsEEztnUPUGNI1YDTSHxUCF/WQ==
+	t=1797588743;
+	b=W6fGCrsuZolZ7u6vp/cTPCe4MnL4uowv/r5LGTMT1ZJxer3Jikm8gndw4SmZtXyE9BjH
+	 DncMJY/sUeZPtXtF8IBDVKOsYnpG62P6B7ZojfnDEp3gRca8FZVxJJLksiIs9lFkiDslC
+	 KUKnPEyIi9u40oBiTDGQUAH+lwkyJ4u1lq1EmAEvcigaIZ5i2ABfO+xJsk50nhvXPGq+l
+	 wU7mY1Pw+W0uiJKAXv2+YRsf04nA/jq1CCPVB7JDD/A6/FSUxv1KkTm+4ET3ZLTVTROcR
+	 EChumdjYlrn/+Lf+0k8tmVcVjkVpbdBzb5iRj51mBI89hjBuiZ5PpWkZXTg6JPI6STg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588554;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=sy87U5mq2IJtNl91GQoU8D+PFKyAscrK1f4KZuf6Ib1ds+2zzoD43br0HpEpNMyukTwJ
-	 haT5Jdbon0CqKNe3kyMpq3/Okd08B2S7QnsVqzldcis5aFzp1tDye5nH/MsWW5g1iP0pX
-	 4vqDC+llgyeDB2YiIPpf6+JSK+wJ24ehrf7vVSYlXfsfzVy7yqVCSfKm/CICRMOA9cD4Q
-	 yXAYn2wUvHQoT96kL5NIqBlbpiJC+ghFPRy8HS5GcrSHDWDcV8c4n3LqJg5J1q+pXAkMj
-	 5QTRcgzZP/EnwJy/emh6kRY1Z6xXiqyu5+1tHJipEJAjOp6AKs/6dw4kyvu3xId7LAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+	b=m3AYrkSb7HjY0zkIX50mmwE7voGxQeaD01j3tRwGUAxxjFyULG3ub6SDh/NtEuP626p0
+	 KzrxE12lcGuW0kdqN9BxuUC6Xk71+zwzo9+gNwXokVxPhIBaWuIxw2U9w54vvOi+kE54j
+	 in+R8dHRXb4CTA9MGsHJJErv5LTJjN5z4j4nhCIEItIvH9PeF3ptWhJeHCu1Rk41Ffm0p
+	 vRpFP3Zt35l3BO0ZY2XROUBYyWKYz5Ri2s4SvMrngunMiglZ0H8ioFAotpifS7OrKlJEr
+	 xUODZHl3r421GyX6V+nJniv/TilvCAqwZ97hQ0obrZpHA5V4VuAi+KthBIh9F4do+6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+5RuLNn;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A34606A32E;
-	Fri, 18 Dec 2026 10:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A34606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1853E606A32F
+	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 10:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1853E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 602101F86A;
-	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
-	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
-	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
-	uB3JOwjPDUR/kYCw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
-	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
-	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
-	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
-	uB3JOwjPDUR/kYCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 24F271348F;
-	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id O16LBEgGJWsveAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:09:12 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C8A33192208; Fri, 18 Dec 2026 11:09:11 +0100 (CET)
-Date: Fri, 18 Dec 2026 11:09:11 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH v2 06/12] fs: add fiemap_ioctl()
-Message-ID: <sgo455zemucnads4wzbjta5zhmztogaehovm53jkhmdtkvptaa@loozxl7glxzq>
-References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
- <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+5RuLNn
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f2288ffb7cso26498b3a.0
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 02:12:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797588742; x=1798193542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+        b=q+5RuLNnw1IlxAuR+ZGWMJmlVv1x703gZ6HQgvS2oKs5TmSqZhRNqSzvxGW0M8iD+Y
+         JcT/CRhVFoE0LYH0L+m6lBYIHqHVYmsJzgVLehIRBfs9H4QtzhAEjyVOvyixRHd5rTkS
+         EY4xoSjBBmwAujy3NVhJ7mgXxkyd2yMt7iNVcImy5zudDUZ6F99iERQ3um5x21n5i9j2
+         2mFxMP1IUIy3HQvRL8wlZ3X4gvzt7B7PjN3RT8moHl01AzIC9RRZ+LdLCaMmNvUxgNyG
+         jZj6UrmFSM3OlEDSJEkrml0Sd8BaDPIPaxXGaXd33YZ0UB+MR54H+CWOdzTeVmpSJDXG
+         cNhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588742; x=1798193542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+        b=rv1UCieSMh0Nsz06HSWquupRD28nlIhysZ85k/ztG9KcbzHz8XRvcC4qTRT32g1Jk/
+         dTj2EfDMbOLH2Dat9RCn6uubB0qS3ASznX3u/rplDY2+A7e2btksA0hcPwxPILKFVD0p
+         aoDEAtDNpMeTcL6CKiePx1GKXaJNvzxDDmtjxW2lj1g383NdXggPk+vYj6Umx51eGAxQ
+         fLzKvr/7KIR17AMU3467bC6rFY5t+4YbCgq0/hO/wvF95933b5AbjMPee1pefU/AunJX
+         i/LSoQ2Ms3b6X4wB1h6qPLEkMsnKdYcu6Q78TpWJH9yRCumARpREy/YYAFRcTT2ABanI
+         L/lQ==
+X-Forwarded-Encrypted: i=1; AL+hErFM9kbYwbinazeqvcs47i8QMkEDErHozDNueXVD9t2+MWE3PrH37Kpd1QVCKebiX9xtos5tpI8xk0h0@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJIbwbQd71ds9edYhq1DZ72pn15pyWEvfyzOZOFbGRVfHzihl2
+	F8vNL46YKL2Z5mo/j+VYArB5pFNC8IEDGTrwvzH2Whdbr7DY7RLbxwhB
+X-Gm-Gg: AZFdTZdqDU4yprSmmhuIEHXanOeD8NDzM1RuEP5UcD0I2OqSuuAM00puLcyd+XSP6Y1
+	Ns0By7xE6XOiXa/7dK78FoaFBksuyyQIuxnr6/g8Z+LcP24Q/b9IhaTAFabyxtbh7h7S6KIe6ja
+	0iJdfKyCB7wCosf74GJceGRWcLb5u0jBNP1MqFXiymAVtjIyZGaR79D3/Tt576MaxwxY5BoxhwO
+	PTj+GgrC1tY8qlMymdTFrUSObAsPu1pTqtLyxonmmOUM9UpFIUxbHTv6z6Iv/4oS51yb5CS1g3e
+	bIk2Maof/YzhVh86cZUAKxGuKYE2pUQkA9nVs5fXuyzNmf62bBAKZe8rv8JlJF34hYPzyRqG/F4
+	orVYOmn6RM5bf7l32i3mvlHBQtsAYnNvCc13gH5lQdKhmcpa2BNSEBR+iklZV3+mAgREljqZWuN
+	SjLfrGhEyYIWkmLMECdJ4BliGFL5VQ3wW2AMrkntLck2sb5iW9WHitthxZObsESJQeJvG6+FzfY
+	RQfrWc4C8C7KVNoOFgAz1P3efskPGPlPelJ7Yue5wbTfkPRfU/QAOl21qMrqROZMxqQcO9mxKtd
+	bY/qFm+0QlGOQ2lA2JYdtVYhD+IR5WbKoqY2PlwB2U+uk/kXoj8cHGjpO/DefJcyzff3NVcE0jh
+	UIi9BYDimhEtUGNeK7whta9RdZqJje5JIyZR6
+X-Received: by 2002:a17:90b:4a50:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b96ffe48e7mr5927731a91.5.1797588742298;
+        Fri, 18 Dec 2026 02:12:22 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.12.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:12:21 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>
+Cc: Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	David Sterba <dsterba@suse.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	linux-fsdevel@vger.kernel.org,
+	exfat@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-nilfs@vger.kernel.org,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/11] fs: report the direct I/O alignment of simple block based file systems
+Date: Fri, 18 Dec 2026 18:11:51 +0800
+Message-ID: <20261218101202.241119-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -112,136 +115,106 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email]
-X-Spam-Score: -12.80
-X-Spam-Flag: NO
-X-Spam-Level: 
+Content-Transfer-Encoding: 8bit
 
-On Thu 17-12-26 11:12:40, Christian Brauner wrote:
-> Split fiemap_ioctl() out of ioctl_fiemap() and let the caller pass the
-> function that maps the extents. ext4 has a copy of ioctl_fiemap() for
-> EXT4_IOC_GET_ES_CACHE and can use the helper instead. We only export it
-> for ext4.
-> 
-> No functional changes.
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Only a few file systems report STATX_DIOALIGN. Kernel users that do
+direct I/O to a file need it: loop and zloop fall back to the limits of
+sb->s_bdev when a file system doesn't report it, and the NVMe target
+needs it to use direct I/O only for commands that meet it [1].
+Christoph asked for a generic STATX_DIOALIGN, wired up to the simple
+block based file systems, instead of another copy of that fallback [2].
 
-Looks good. Feel free to add:
+Patch 1 adds generic_fill_statx_dioalign(). It reports the limits of
+sb->s_bdev: the logical block size for file offsets, and for memory the
+DMA alignment of the device, as iomap_dio_rw() checks. Files with
+->direct_IO go through __blockdev_direct_IO(), which checks memory
+against the logical block size, so they get that for memory too.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Patches 2-11 use it in ten block based file systems that do direct I/O
+and don't report STATX_DIOALIGN yet: affs, exfat, ext2, fat, hfs,
+hfsplus, jfs, nilfs2 and udf. ntfs3 reports its own alignment instead,
+which can be larger than the logical block size. affs, hfs, jfs, nilfs2
+and udf get a ->getattr for regular files.
 
-								Honza
+loop and zloop keep their fallback for now: btrfs, gfs2, ocfs2 and
+zonefs have rules of their own and don't report STATX_DIOALIGN either.
 
-> ---
->  fs/ioctl.c             | 34 +++++++++++++++++++++++++++-------
->  include/linux/fiemap.h |  4 ++++
->  2 files changed, 31 insertions(+), 7 deletions(-)
-> 
-> diff --git a/fs/ioctl.c b/fs/ioctl.c
-> index ecc2a4cfe610..036801b57e49 100644
-> --- a/fs/ioctl.c
-> +++ b/fs/ioctl.c
-> @@ -197,16 +197,26 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  }
->  EXPORT_SYMBOL(fiemap_prep);
->  
-> -static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
-> +/**
-> + * fiemap_ioctl - handle a fiemap request from userspace
-> + * @inode:	Inode to operate on
-> + * @ufiemap:	Fiemap request of the caller
-> + * @fiemap_fn:	Function that maps the extents of @inode
-> + *
-> + * Read the request from @ufiemap, have @fiemap_fn map the extents and
-> + * write the result back to @ufiemap. @fiemap_fn is called like ->fiemap().
-> + *
-> + * Return: 0 on success, or a negative error on failure.
-> + */
-> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
-> +		 int (*fiemap_fn)(struct inode *inode,
-> +				  struct fiemap_extent_info *fieinfo,
-> +				  u64 start, u64 len))
->  {
->  	struct fiemap fiemap;
->  	struct fiemap_extent_info fieinfo = { 0, };
-> -	struct inode *inode = file_inode(filp);
->  	int error;
->  
-> -	if (!inode->i_op->fiemap)
-> -		return -EOPNOTSUPP;
-> -
->  	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
->  		return -EFAULT;
->  
-> @@ -217,8 +227,7 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
->  	fieinfo.fi_extents_max = fiemap.fm_extent_count;
->  	fieinfo.fi_extents_start = ufiemap->fm_extents;
->  
-> -	error = inode->i_op->fiemap(inode, &fieinfo, fiemap.fm_start,
-> -			fiemap.fm_length);
-> +	error = fiemap_fn(inode, &fieinfo, fiemap.fm_start, fiemap.fm_length);
->  
->  	fiemap.fm_flags = fieinfo.fi_flags;
->  	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
-> @@ -227,6 +236,17 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
->  
->  	return error;
->  }
-> +EXPORT_SYMBOL_FOR_MODULES(fiemap_ioctl, "ext4");
-> +
-> +static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
-> +{
-> +	struct inode *inode = file_inode(filp);
-> +
-> +	if (!inode->i_op->fiemap)
-> +		return -EOPNOTSUPP;
-> +
-> +	return fiemap_ioctl(inode, ufiemap, inode->i_op->fiemap);
-> +}
->  
->  static int ioctl_file_clone(struct file *dst_file, unsigned long srcfd,
->  			    u64 off, u64 olen, u64 destoff)
-> diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
-> index 966092ffa89a..7c19d09e953b 100644
-> --- a/include/linux/fiemap.h
-> +++ b/include/linux/fiemap.h
-> @@ -23,5 +23,9 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
->  		u64 start, u64 *len, u32 supported_flags);
->  int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
->  			    u64 phys, u64 len, u32 flags);
-> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
-> +		 int (*fiemap_fn)(struct inode *inode,
-> +				  struct fiemap_extent_info *fieinfo,
-> +				  u64 start, u64 len));
->  
->  #endif /* _LINUX_FIEMAP_H 1 */
-> 
-> -- 
-> 2.53.0
-> 
+Tested on arm64 in a virtme-ng guest with KASAN and lockdep, on Linus'
+master 93204efc930b with and without the series. Each file system on
+two memory backed null_blk devices with a dma_alignment of 1, one with
+512-byte and one with 4096-byte logical blocks; hfs doesn't mount on
+the second. On a 1 MiB file: statx, then an O_DIRECT write and read of
+8 KiB, each compared with a buffered read, with
+
+  A: buffer and file offset aligned to what the series reports
+  B: buffer aligned to half of dio_mem_align
+  C: file offset aligned to half of dio_offset_align
+
+Without the series no file reports STATX_DIOALIGN. With it, all 17
+report what they should:
+
+  exfat, ext2, nilfs2: 2 for memory, the logical block size for offsets
+  fat, hfs, hfsplus, jfs, ntfs3, udf: the logical block size for both
+
+Directories don't report it. A works, apart from one read below. B and
+C fail with EINVAL, except where the file system turns direct I/O into
+buffered I/O: all of B and C on ntfs3, their writes on ext2, and every
+write on nilfs2. With the page cache dropped before each I/O, fincore
+after it shows no page of the file cached for A, except the nilfs2
+writes, and cached pages for what ntfs3 and nilfs2 turned into buffered
+I/O. Each O_DIRECT result is the same with and without the series, and
+dmesg has no warnings.
+
+The read in A on nilfs2 on the 4096-byte device returns zeros in the
+last 2 bytes of each 4 KiB, with and without the series. That comes
+from null_blk: with 4096-byte blocks it marks only the first sector of
+each block it writes, and returns zeros for a read that starts at
+another sector. The same read straight from the device does the same.
+I'll look into null_blk separately.
+
+affs is only built: Ubuntu has no mkfs for it, so the OFS check in
+patch 2 is not tested.
+
+W=1 builds of the changed objects have no warnings with gcc 15.2 for
+arm64 and clang 21.1 for x86_64. The series also applies to
+next-20261217, where the arm64 W=1 build has no warnings either.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) wrote these
+patches and this cover letter, and ran the tests above, after I asked
+it to do what Christoph asked for in [2]. I reviewed them.
+
+[1] https://lore.kernel.org/r/20261217143505.401025-1-zwwe1f@gmail.com
+[2] https://lore.kernel.org/r/20261218075851.GA12127@lst.de
+
+Chung-Wei Lan (11):
+  fs: add generic_fill_statx_dioalign()
+  affs: report the direct I/O alignment
+  exfat: report the direct I/O alignment
+  ext2: report the direct I/O alignment
+  fat: report the direct I/O alignment
+  hfs: report the direct I/O alignment
+  hfsplus: report the direct I/O alignment
+  jfs: report the direct I/O alignment
+  nilfs2: report the direct I/O alignment
+  ntfs3: report the direct I/O alignment
+  udf: report the direct I/O alignment
+
+ fs/affs/file.c     | 14 ++++++++++++++
+ fs/exfat/file.c    |  1 +
+ fs/ext2/inode.c    |  1 +
+ fs/fat/file.c      |  1 +
+ fs/hfs/inode.c     | 12 ++++++++++++
+ fs/hfsplus/inode.c |  1 +
+ fs/jfs/file.c      | 12 ++++++++++++
+ fs/nilfs2/file.c   | 12 ++++++++++++
+ fs/ntfs3/file.c    | 17 +++++++++++++++++
+ fs/stat.c          | 30 ++++++++++++++++++++++++++++++
+ fs/udf/file.c      | 12 ++++++++++++
+ include/linux/fs.h |  2 ++
+ 12 files changed, 115 insertions(+)
+
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.53.0
+
