@@ -1,67 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619123;
-	b=D6tZ4mb0DsWBb0h7hQ1FOQu7DrAJqjlwuoKGnxSjRlqx5wWy6OTJ7boIuFXeBOaiXvPq
-	 wO62TQeqYSkBohHnU6sGIWG3aJq4bFNLb0XmYoa94aNcvTmpm2RQsz3/NzoAsJYV6XnOZ
-	 4RO5WZxPEnCjLWMdaM5d5qCmoiNbu5m0AV0j7vD4gk+tv/pgjv3UnGHsEfF7w4FmXEKPj
-	 TXxaTZh1ZLDgGy7oUF3rAve2Myqw6CfRbclYznA04Y5FYEEBjSTJNgrnhb2+vyLt0AHi8
-	 SooeByQt0IeSZ4Ic0QBGh7Ccav5vBjdH/i/+vZLpg74V96HCU5k5ZmgLyhln4arm3sw==
+	t=1797619450;
+	b=DSKPmWXnRRGGhfihdUGhuN6i8R08GjhGY9I0CwrQPohZCPE5vwSnQThgKgWG54f5AYdW
+	 RC8QVcEa6F3/J2ZU1A87JOcgTamQcOJAJdApLEKS8ZG+P0sTu5qffvTLdTN3214S6zpFN
+	 bFVwQXkjwPmmn9EhZT8pNvUbNjUDAI+AtW6wfhsUnAV7XIwsBlNVFVirCgMKhJBxdvmQ3
+	 oxXSDqRuqmNKzxsQ6lqCOUJXQXfU60L2F/xDefYs6OxxKvhU6rEjw9l19tvpZYWA1+ZRS
+	 SRtzNfk8T6TfW1Qkz5kz74iF0Klo20YaDaW6N8Xvrok9Is26M8WfK0He47COuJkh2pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619123;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
-	b=suG4QCfb73Uyyv/ym1ND9POiJ0nlqyEXAf0Jt6dRKAn4KUKTkt4mjoQ83uyKmYFb7TQU
-	 IaoEmDawQ4YX+Ri2o2c5adep8VuwpuOCxkoHbaQyBbn7xwhsfaQSqdDh6SVrGkAy1tiP1
-	 xPEwiVNliexFhChwzZuZwlCxsDiaEwjaWg5CNg83p98V0xB++HQp599gqmORQAEcV/JiW
-	 EJtE6E6IbfutdyoaT6VeeuT8nIYDJ5qy5jCXSJM36Z9zI7/q7vHd4JZGqrt9ov/lEJtUn
-	 x7jJ3QPbESohCcFY45aqWhPujb4AoKMOyjztLal2aiWDG0K+em1SZ6R8sEqtZ5u2WYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619450;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=e+HXxtkrkaAN1jmzZz58qPqf8mLJtSEU4UuXv+KulSIqMRG1anQlNOROp+GaFD1uPYHh
+	 gqguPKaVHeTqrIuzONHzIDfzsb/QZm5RXqa9V5Z6NeU2/IARPeISMnwxpDYuaNZfHLG5o
+	 l+PhIBLG0qjAAyquPgldbk5wwL+8PUGwlJgc0U54fnvbq3vTD4n3F0K0904NsnQNXFtoD
+	 VGCJDUtGT73hRE8ZtHYBGi7CO/Sc/w6rR21C4TfswNe2ka4A8eC85QmQ7ISGSLPNkjaaa
+	 XXFaMn03QxOrG6mFe+SCWW3u7e+m+JssxdG5lchxJ5dT6C0wCUxpXuZeS2n+BhRbvqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21705606A6A5;
-	Fri, 18 Dec 2026 18:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2397606A32E;
+	Fri, 18 Dec 2026 18:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2397606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRPZBp9E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A300D1F000D9;
-	Fri, 18 Dec 2026 18:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619122;
-	bh=xQ76l4vX36rie0iFigYiVGsk6rbGXL/wJiWCEJCRV5M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XRPZBp9E2HiK0BEiATNN1GHnOJYeniAo2vCpOIPr3K2hwE6hLMjNGDHnvTzYVYPzX
-	 PE1hbMBHLbbc0gNz39XiddbcTqJ3Srz9oAx8S6a/MYiN5bGoUrspoOk6nipxXRGQSd
-	 zW873wFjYzgXY9EILgFC87FdglbNeLIeqqH92q5gNek82WTb4thvaGRq9KX1lesIIr
-	 V6I7sxCdYLEFBCdCAGJBYWG6sPgrvrvAaItVTHGIb6uakBwWC3cnqdRyjx/zZnEWOs
-	 QH+G7sI5i54nlrj9ZGMzSjGmpTHnMIkrRSwGeYqg/Igh6dhwme87K+68a/wqwOW11H
-	 Nh41rEi+22S5w==
-Message-ID: <sashiko-outbox-278407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] nfsd: grant timestamp delegations only where writes
- honor FMODE_NOCMTIME
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Amir
- Goldstein" <amir73il@gmail.com>, NeilBrown <neil@brown.name>, "Olga
- Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom
- Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Andreas Dilger" <adilger.kernel@dilger.ca>, "Baokun
- Li" <libaokun@linux.alibaba.com>, "Jan Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
- =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
- Maiolino" <cem@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
- Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-References: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 203B41F390;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0191C134F4;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NM2LN/F+JWsPdgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:44:02 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 84B5019246B; Fri, 18 Dec 2026 19:43:57 +0100 (CET)
+Date: Fri, 18 Dec 2026 19:43:57 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
+	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
+Message-ID: <qv3n7jgpfl7h2ezehku6jgcnorydcnxbep5rh6xc3dbifgrhit@wv24euy6fo5a>
+References: <20261218180946.77-1-ndokutovich@gmail.com>
+ <20261218180946.77-4-ndokutovich@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -71,123 +115,96 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:38:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218180946.77-4-ndokutovich@gmail.com>
+X-Rspamd-Queue-Id: 203B41F390
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ext4: ext4_truncate_failed_write() bypasses FMODE_NOCMTIME on
-  extending writes
-- [Medium] tmpfs: EXPORT_OP_HONOR_NOCMTIME bypassed by shmem_fallocate()
-  hole punch
-- [Medium] xfs: EXPORT_OP_HONOR_NOCMTIME bypassed by pNFS layout
-  map/commit updates
---
+On Fri 18-12-26 21:09:43, Nikolai Dokutovich wrote:
+> ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
+> page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
+> at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
+> (n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
+> page indices at or above 2^(32 - PAGE_SHIFT).
+> 
+> Use loff_t for the last-byte calculation with a 64-bit page offset and
+> use folio_pos(folio) + offset for the readdir position.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  fs/ext2/dir.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+> index 5de32c221a83..7bb97035a895 100644
+> --- a/fs/ext2/dir.c
+> +++ b/fs/ext2/dir.c
+> @@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
+>  static unsigned
+>  ext2_last_byte(struct inode *inode, unsigned long page_nr)
+>  {
+> -	unsigned last_byte = inode->i_size;
+> +	loff_t last_byte = inode->i_size;
+>  
+> -	last_byte -= page_nr << PAGE_SHIFT;
+> +	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
+> +	if (last_byte <= 0)
+> +		return 0;
 
-commit 7ea145a185cc27b5f8034aa914b85e791982add4
-Author: Jeff Layton <jlayton@kernel.org>
+How could last_byte be < 0 here?
 
-nfsd: grant timestamp delegations only where writes honor FMODE_NOCMTIME
+>  	if (last_byte > PAGE_SIZE)
+>  		last_byte = PAGE_SIZE;
+>  	return last_byte;
+> @@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
+>  		if (unlikely(need_revalidate)) {
+>  			if (offset) {
+>  				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
+> -				ctx->pos = (n<<PAGE_SHIFT) + offset;
+> +				ctx->pos = folio_pos(folio) + offset;
 
-This commit adds EXPORT_OP_HONOR_NOCMTIME so NFSD only grants timestamp
-delegations on filesystems whose writes respect FMODE_NOCMTIME, and enables
-the flag for ext4, xfs, and tmpfs.
+folio_pos() looks really awkward here. Please just use ((loff_t)n <<
+PAGE_SHIFT.
 
-[ ... ]
+								Honza
 
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..4a5ef30d0a10f 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_o=
-ps =3D {
->  	.fh_to_parent =3D ext4_fh_to_parent,
->  	.get_parent =3D ext4_get_parent,
->  	.commit_metadata =3D ext4_nfs_commit_metadata,
-> +	.flags =3D EXPORT_OP_HONOR_NOCMTIME,
->  };
-> =20
->  enum {
-
-[Severity: Medium]
-Can ext4_truncate_failed_write() still stamp server timestamps during an
-extending write under FMODE_NOCMTIME?
-
-In ext4_da_write_begin() and ext4_write_begin(), a transient -ENOSPC or
--EAGAIN calls ext4_truncate_failed_write() before retrying, so even a write
-that succeeds can hit this path.
-
-ext4_truncate_failed_write() calls ext4_truncate(), which unconditionally
-stamps server mtime and ctime without checking FMODE_NOCMTIME or changing
-i_size.  Local observers would see timestamps jump forward and roll back wh=
-en
-the delegation is returned.
-
-[ ... ]
-
-> diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
-> index 9dd6dd8c27c88..127729bb1c21d 100644
-> --- a/fs/xfs/xfs_export.c
-> +++ b/fs/xfs/xfs_export.c
-> @@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations =
-=3D {
->  	.fh_to_parent		=3D xfs_fs_fh_to_parent,
->  	.get_parent		=3D xfs_fs_get_parent,
->  	.commit_metadata	=3D xfs_fs_nfs_commit_metadata,
-> +	.flags			=3D EXPORT_OP_HONOR_NOCMTIME,
->  #ifdef CONFIG_EXPORTFS_BLOCK_OPS
->  	.block_ops		=3D &xfs_export_block_ops,
->  #endif
-
-[Severity: Medium]
-Do pNFS block and SCSI layout operations on XFS bypass FMODE_NOCMTIME?
-
-NFSD allows a client holding a timestamp delegation to write through an
-IOMODE_RW pNFS layout, and nfsd4_layoutcommit() marks the delegation written
-via nfsd4_file_mark_deleg_written().  Neither xfs_fs_map_blocks() nor
-xfs_fs_commit_blocks() receives a struct file or checks FMODE_NOCMTIME.
-
-During LAYOUTGET, xfs_fs_map_blocks() -> xfs_fs_map_update_inode() stamps
-mtime and ctime via xfs_trans_ichgtime() when allocating blocks for a hole.
-During LAYOUTCOMMIT, xfs_fs_commit_blocks() unconditionally stamps atime,
-mtime, and ctime even when update_isize is false.
-
-Server timestamps will therefore advance during pNFS writes and roll back
-when the delegation is returned.
-
-[ ... ]
-
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843c..021f200b674f1 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_=
-ops =3D {
->  	.get_parent     =3D shmem_get_parent,
->  	.encode_fh      =3D shmem_encode_fh,
->  	.fh_to_dentry	=3D shmem_fh_to_dentry,
-> +	.flags		=3D EXPORT_OP_HONOR_NOCMTIME,
->  };
-> =20
->  enum shmem_param {
-
-[Severity: Medium]
-Does shmem_fallocate() bypass FMODE_NOCMTIME when punching holes?
-
-When an NFSv4.2 client holding a timestamp delegation sends DEALLOCATE,
-nfsd4_deallocate() invokes shmem_fallocate() with FALLOC_FL_PUNCH_HOLE |
-FALLOC_FL_KEEP_SIZE through the delegation's FMODE_NOCMTIME file without
-breaking the delegation.
-
-shmem_fallocate() calls shmem_truncate_range() before jumping to
-file_modified(file), and shmem_truncate_range() unconditionally stamps mtime
-and ctime and bumps i_version without changing i_size.  This moves the file=
-'s
-timestamps to the server's clock until the delegation is returned.
-
-Calling shmem_undo_range() directly in shmem_fallocate() and letting the
-existing file_modified(file) handle the timestamps would honor
-FMODE_NOCMTIME.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-delegts-ga=
-te-v1-1-3de69649d638@kernel.org?part=3D1
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
