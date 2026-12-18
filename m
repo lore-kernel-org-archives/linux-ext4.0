@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591278;
-	b=JQLj6ihh7Y+rsJe+7bsX/NpX6hVOT9TDWCBM818OllFm6zphuxyqUIkK5Pi3M0H9ZeWY
-	 imoLmX2NFepcyQTGAw/08VgOFeUM7fDEzMWcjw2Uau/uj4uCkG8WHbZYT+A9k4Rj/eb81
-	 p077jeSGHMTkMRvV0rqFT56zFmM2MnAW79t4EGmRc4LIRtVGAFDABodIozjh/kMMjHWoE
-	 2Mf8LQIyRFySm5PZ6sw0HPLWrE3JmIsmi5/lPUkjXXPrc5juBTzgoYHmi35inxWlEPgUI
-	 sEE6CSsh5CI7Wp44UPW+kKx+VmgAPomGWlnV29VF/fW0S07KCWpzuDBkBGJtdCzw+mA==
+	t=1797591373;
+	b=HF+O7t1RlGojWx3eJ3m+RxDyK67eE4pLf3mMquRB+1vspcIm+hjxgvf9wOB7mzUFKxg8
+	 JoN2niRAEnVFYDcNuQRo+HaZbIY5rgqvBoFmr9p3Q7+ztPYvZNqqWASR1iSpOZtBC5VT2
+	 vi0ZcmDY35LEhg1If/kdtEbg8gPKmBr7BXa970O8C1B5LavW+MfnaiYH8SN7TI4MJgcgc
+	 51QZRPkIoqt7cMpFjHs+j7IlaD0x2m3Td80N6c4xdA7QgGF5D03uBOLbV7uXQoEnKrZvM
+	 WKIqFYI1REWJF+o5KKorzEwfYHx5Wvpc0SVhC6Vhm9SFE6zaQbPEErOVXS92BMqWNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591373;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a1V8IQaWYXcBGgz8Pzfg6th1QR/dUqIdZiRpGcBR79I=;
-	b=jmOmgahPkbMaeatc/wn+i3Nr2f3Iy0fMlf0PNq28xv0MlwoL2jvomacKb85YPzUwC3AA
-	 B64y+D4atKZ7/wnXKQewnxEtxWrSVDuKFu4UKBEj9bhFlcT3o9F7H7MjpNL9xreyyt5YX
-	 hrxX+HUGR6ERy1KHy3mK+7ovjvBD2+6r+CJj+EG1UCFRCqbT0e4cquXn4cyNU0OhSgCIW
-	 crmQlc24Q9QBCG2IbWr/Kz5CTzHBMXOnw4Chv5y+T+0RCEhflLuNlM6Z+FtgjnUwNwcPy
-	 Y0RM6bJWu2xXET0K9enPF6tvmyGrgKaIgLwm8On0OpPyNImlpu2xs9XSgmwmL6biUHg==
+	bh=RRYqiDY8PD+999VU3Wp/O89cEbbursryDV6QfJPSdKs=;
+	b=qqVfeTSz7anJBsJDNdKITTjcP/L5peqI7KH7NsEDBmNT3mD8Ex2eAjhfDmZbS6G+bjCS
+	 y6NAtbdDoxKQsVXsLHdqc3KWPUrVnUUZuMDhd2r0ew0hs9L27zWCW3QldeKFcx+URccrW
+	 rwO9IFsqctzp/qJh+d3vkSQkdZmlFT7pIZkbcY0Q6FIMfx91Qcz2WdAY1e0OOW6VUDULW
+	 Rns7jREBq6t4iujlN1wDBcZdCiFao7DE2zERNSoi1zdDvLn0J9TvkkT5IDilon1OZjEiD
+	 KcZ9HF2ON9lR5hD1wTRykNNXNx5HzlgaEAOfdswhWSXV4CkNdjlzVH9SiXoaxsP2Mjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVPAY9hQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF93PTTV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5142606A32D;
-	Fri, 18 Dec 2026 10:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C9A606A32D;
+	Fri, 18 Dec 2026 10:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVPAY9hQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34991F000D9;
-	Fri, 18 Dec 2026 10:54:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF93PTTV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BA741F000D9;
+	Fri, 18 Dec 2026 10:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591278;
-	bh=a1V8IQaWYXcBGgz8Pzfg6th1QR/dUqIdZiRpGcBR79I=;
+	s=k20260515; t=1797591372;
+	bh=RRYqiDY8PD+999VU3Wp/O89cEbbursryDV6QfJPSdKs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVPAY9hQfT0WemW9qQN76PJBzpsUc1THt2ES7ff1OX53Zi5ZG3CI2EwtSJc8DKVRH
-	 UJj6agnTM6jLYgb+z/OAcKGzV4U8hm6htkxhC/SRPTPH1Gfk2vQcCzI528AcIKLNAS
-	 xSNOreMo9uggj4563AMOMcMOctnoQWyoWYh4BAGjLtiK8cbK2B0cFdWPo1DPnHCTnV
-	 HkiftmdwIlL2lKDuG34i+gSB9FPstj8gsABS6dYqfefzaka3Vvb46984iJ0U67j1/M
-	 Tq/RWJqCYkQd2oH5fghWM62I3aSBhuNznOSLJS0L2BUJtMYceUWJQ/j11ar75nU2FO
-	 g9oBxQ8CeaBTQ==
-Message-ID: <sashiko-outbox-277370@kernel.org>
+	b=aF93PTTVKX3zEDn58aJzOSqGperTKQ65zW5xSVvIu90he/iihOvD+hh9b6BKPMUEs
+	 ojTFzBdNiUoK0XmbBCrJ2988GVhshP4adgoAw+D+DzRgOHncm310RdMoRSno6E6luL
+	 acGrPliAOshGCBs9spPdKknQgmAYv7GeKMQyVQcvp8/ngGMPVJWFzIFkLkIkv99llm
+	 KA7MxZ/b7EA2s+KjV+PXXT+mZXjOAUQu20sbullnZ/IuuuD8dIp3TInBotOGpFENp9
+	 rSX6lG+mYCwtE4PKu184CChuW0SnnmdNysoLGZcqUDTBTOdV0UQGsHbGS0ccahte+9
+	 6ys5ourxHKWSg==
+Message-ID: <sashiko-outbox-277376@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/11] nilfs2: report the direct I/O alignment
+Subject: Re: [PATCH v7 06/10] filelock: add inode_set_generation() helper
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chung-Wei Lan" <zwwe1f@gmail.com>
-Cc: exfat@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261218101202.241119-10-zwwe1f@gmail.com>
-References: <20261218101202.241119-1-zwwe1f@gmail.com>
- <20261218101202.241119-10-zwwe1f@gmail.com>
+To: "Hungyu Lin" <dennylin0707@gmail.com>
+Cc: linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261218104355.47010-7-dennylin0707@gmail.com>
+References: <20261218104355.47010-1-dennylin0707@gmail.com>
+ <20261218104355.47010-7-dennylin0707@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -60,54 +62,102 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:54:36 +0000
+Date: Fri, 18 Dec 2026 10:56:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nilfs2: nilfs_getattr() reports STATX_DIOALIGN despite no DIO
-  write support
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] filelock: self-chaining bloom filter saturation via
+  inode_set_generation()
+- [Medium] filelock: inode_set_generation() leaves nfs4_file
+  fi_deleg_hash stale
 --
 
-commit 47ba9c86112adeeecc804aae75598c78cb1fb50e
-Author: Chung-Wei Lan <zwwe1f@gmail.com>
+commit 7010dad507099b35343ebcde23d1e97dbda15adc
+Author: Hungyu Lin <dennylin0707@gmail.com>
 
-nilfs2: report the direct I/O alignment
+filelock: add inode_set_generation() helper
 
-This commit adds a nilfs_getattr() callback for regular files that calls
-generic_fill_statx_dioalign() to populate STATX_DIOALIGN attributes.
+This commit adds inode_set_generation() so filesystems that let userspace
+change i_generation can update fl_deleg_hash on active delegations and carry
+over blocked delegation state to the new hash.
 
-> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
-> index d1bf52b003497..9baad1b8654f2 100644
-> --- a/fs/nilfs2/file.c
-> +++ b/fs/nilfs2/file.c
-> @@ -190,8 +190,20 @@ const struct file_operations nilfs_file_operations =
-=3D {
->  	.setlease	=3D generic_setlease,
->  };
-> =20
-> +static int nilfs_getattr(const struct mnt_idmap *idmap,
-> +			 const struct path *path, struct kstat *stat,
-> +			 u32 request_mask, unsigned int query_flags)
+> diff --git a/fs/locks.c b/fs/locks.c
+> index 34e613c249e1d..87dcb4673d73e 100644
+> --- a/fs/locks.c
+> +++ b/fs/locks.c
+> @@ -1631,6 +1631,41 @@ void block_delegations(u32 hash)
+
+[ ... ]
+
+> +void inode_set_generation(struct inode *inode, u32 generation)
 > +{
-> +	struct inode *inode =3D d_inode(path->dentry);
+> +	struct file_lock_context *ctx =3D locks_inode_context(inode);
+> +	struct file_lease *fl;
+> +	u32 old_hash, new_hash;
 > +
-> +	generic_fillattr(idmap, request_mask, inode, stat);
-> +	generic_fill_statx_dioalign(inode, stat, request_mask);
+> +	lockdep_assert_held_write(&inode->i_rwsem);
+> +	if (inode->i_generation =3D=3D generation)
+> +		return;
+> +	old_hash =3D delegation_hash(inode);
+> +	inode->i_generation =3D generation;
+> +	new_hash =3D delegation_hash(inode);
+> +	if (ctx) {
+> +		spin_lock(&ctx->flc_lock);
+> +		list_for_each_entry(fl, &ctx->flc_lease, c.flc_list)
+> +			if (fl->c.flc_flags & FL_DELEG)
+> +				fl->fl_deleg_hash =3D new_hash;
+> +		spin_unlock(&ctx->flc_lock);
+> +	}
 
 [Severity: Medium]
-Should nilfs_getattr() advertise non-zero STATX_DIOALIGN values when
-nilfs_file_write_iter() unconditionally strips IOCB_DIRECT and falls back
-to buffered writes?
+Does this leave nfs4_file->fi_deleg_hash stale when i_generation changes?
 
-STATX_DIOALIGN represents direct I/O support for both reads and writes;
-when a filesystem supports direct reads but forces buffered writes, as in
-f2fs_getattr(), it reports zeroed alignment fields instead.
+nfsd4_file_set_deleg_key() computes delegation_hash() once per nfs4_file and
+caches it in fi_deleg_hash for the lifetime of the object.
+nfsd4_cb_recall_prepare() runs asynchronously on the callback workqueue and
+records that cached hash:
 
-Advertising non-zero alignment misleads userspace callers and causes nfsd
-(nfsd_file_get_dio_attrs() -> nfsd_write_dio_iters_init()) to split
-unaligned writes into separate buffered and IOCB_DIRECT segments that
-nilfs2 then executes as buffered writes anyway.
+CPU0                              kworker
+inode_set_generation()
+  old_hash =3D H(G1)
+  inode->i_generation =3D G2
+  fl->fl_deleg_hash =3D H(G2)
+  delegation_hash_blocked(H(G1))
+    -> false
+                                  nfsd4_cb_recall_prepare()
+                                    block_delegations(fi_deleg_hash)
+                                      <-- records stale H(G1)
+
+On direct directory-delegation recalls such as nfsd_recall_all_dir_delegs(),
+nfsd_break_deleg_cb() bypasses __break_lease(), so lease_breaking(fl) is
+false and lease_modify() skips block_delegations(fl->fl_deleg_hash).  That
+leaves nfsd4_cb_recall_prepare() as the only insert, so G2 is never blocked.
+
+While struct nfs4_file remains cached, __alloc_init_deleg() also checks
+delegation_blocked() against the stale fi_deleg_hash.  In addition,
+nfsd4_file_set_deleg_key() reads inode->i_generation without inode->i_rwsem,
+so it can race with inode_set_generation() and permanently cache the old ha=
+sh.
+
+> +	if (delegation_hash_blocked(old_hash))
+> +		block_delegations(new_hash);
+
+[Severity: High]
+Can an unprivileged file owner saturate blocked_delegations by calling
+FS_IOC_SETVERSION in a loop?
+
+Once a single generation of a file is blocked (for example, by breaking and
+unlocking an F_SETDELEG delegation on the owner's own file), each
+FS_IOC_SETVERSION with a new generation sees delegation_hash_blocked(old_ha=
+sh)
+return true and inserts three fresh bits into blocked_delegations.
+
+A few hundred calls fill the 256-bit bloom filter, causing generic_add_leas=
+e()
+and __alloc_init_deleg() to reject delegations with -EAGAIN across the host.
+Because age_blocked_delegations() keeps the previous bitmap for 30 seconds
+after each swap, the same inode can re-saturate the cleared bitmap forever.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218101202.2411=
-19-1-zwwe1f@gmail.com?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218104355.4701=
+0-1-dennylin0707@gmail.com?part=3D6
