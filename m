@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594584;
-	b=hHMbXHGQL1wZssLuEnQ2cAIEVUp02wJQR1YVmUhnJsoPpfbcfPQyerYEjoaLjoSkvcpt
-	 P4raAot7sd1Ar2vdLcflwJ2TzkKNggNGWQIWkDleshPypmy3WsuT2UPcvfqhf9QKRtjKN
-	 95DQGXD5Wo3mTE84v+S8YsIPLtnSvRbFS64rB0lmMuKtkApsjJ8s01FcxZXIPNR/1DUV/
-	 8opDtpQ+bJ9Rf+EHsLxeF8US0skwnp3F6nM/ZcIQlo0dtzaOKjZOQwYjZD2qNIgkEPx34
-	 N0qPN0N6fv2K71GDFrpYG55VSOc8tScowPfQQj2gG3i4JgrqynVBT9Z1bCRQqrMgY9Q==
+	t=1797595544;
+	b=0035vjg3IpT4h88eFvcuq63pgEKSkdPUYOf4wXgLuUoehjIg9evYbcLTHtlQvRJZuK/K
+	 Hr+qyR4Cq7yswXo05rDJguf+pmFVCBLEI3BIa1EUZ8xlljUVRhR54ukX28fCTVHPQFO8l
+	 Y52NME/mYMGREDoYtSew2MTIXjsuwSo0SIGxjhRm1Xe/j3uu2qjGO9VlbbqGxh5Xixq4Q
+	 DUFJ0BR8+mcjjAJmJGG+4liz6Az4H/Y2QXhtwN+rPpm+wA45Uzivvk0W5S4fUQv+qAJ6x
+	 p0abyGjqcABMI7z9ZbgkOILZkVLPt9T+E7EwzyPHQxFqdg36t2NLyU69YFV9Yrc5JYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xrJcZqYlrq1tsen28Q3xEtoj8poW7Gu0eMLtk3nyqA4=;
-	b=mO/4oOmCjhdGGdTcuPgF5HyMDqeNwbfNjCnV/2CLUnfs7ra+33k/WT4LySAnaoTTkgxZ
-	 tshh48uT9g30yfSjVPJcQFK5mSuhyRSIeio/axPO9xOwRVZNB9mY4FbOc/09c3THhmwk+
-	 +QsLdVWTiar3sYOlOSppkz+4N5wIoUmrEeYaqHsfbSFq3eQB7ulN5h4caeEEzGLkihWv1
-	 XvhOhUAT7pCT5GkZhX2GvkTYudZjGyLVlmWjCmOI26NVai94THtS40CpDeMsR4TqnOzPO
-	 OtTCxjXdC3JelBqkZ656gFVttJkkYvHR0bE1sOLKQ2MufHGzoqAPxS4j16wjb96c9Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595544;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vrb9l9DbJbWWqALoy3DH8jCPiIL+q+Qokmo3k4TiV3w=;
+	b=2aNawjPPvceYuSVcH4vdvi5uhY1o8ay3DdDkyekD1bnIdl+HczFNvzIULhQUXjmIwTTM
+	 ykqbvmziBBhSf8m3ElDpAvJLYFleZQEBXw2m2O2het5MP8nII5BIiIlqGYjE2jLsqqymD
+	 jkobY0V/oZtDuuPU6/DAzkiOhUf9wEI3gfw+r8IYqOZDNmrCarrHw6fXdJzcUBsS2HZYu
+	 3UpRY/Yd3h4i+l0cJTla2urKeGClDdg3V0CsP62W/t7y2ne7MUYoj1DXcmf80J1an7Pcx
+	 HcP6RmvOFAgPj7OmHuObvJwkqs4jXTS93I1oKZ8c4jBgkraiUOq7zHolUddbeQGRxww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMghwn0v;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSRZdDwg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A10606A68F
-	for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 11:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A10606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4F0606A32D;
+	Fri, 18 Dec 2026 12:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMghwn0v
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f55eda5cfbso5696385ad.3
-        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 03:49:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797594583; x=1798199383; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xrJcZqYlrq1tsen28Q3xEtoj8poW7Gu0eMLtk3nyqA4=;
-        b=uMghwn0vNuOtNqS5uAXtnx3Eh+XOmcOKsGFUC3ZCeaDLEoSJ73jG38dc6q43cVBJfa
-         pYr32quL4IYwKpTgmSSOO6MTaRFv7BTPfnPmkHPhqQPjOus48kfXpCutCxjhd690pBB4
-         ANXdcCukrD1fPsODjhYyYDoQuI1W4dZu24vcI8WHy7WXH1Dkx6xCq4h4MS0Gy7yvqR+E
-         J8VSA0MiPdwt0LaiFttagHirKgwI1FLQ9RgspM8dKn6K6V1u3Wdx8RXaVw8ad/7N+XA/
-         RBB5EPLtRAo8V+27bgRQI1OjzfD+JZDGre8ZJFSie1uZT+XV/v4IHixygVFGY1468O1W
-         1cqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594583; x=1798199383;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xrJcZqYlrq1tsen28Q3xEtoj8poW7Gu0eMLtk3nyqA4=;
-        b=Y38NI0lH5FNl5Q+yDAbvxd/nRxR7UxpEhLdydl0/XF41pmnrY3Itc42bmhQHY50svg
-         KjJt7HgGrf7i3GN/bQRzFVohgFsQGayNemRy52kh+9D3o4J21i0yLJvg5Ig9HWIzXRDS
-         VPzWrRP01H1+FR2OnGGbSwJKLMWH5IFzE9yWQ3/G1X0y/T6Dz9deNRAw7DH6dB/63KEI
-         lW/PO8rs4g+9ADbZErH7zpYUa7cpwihdcK9YgQcaUz8XoXN2D0o4siFdcGI9n7vjVfSq
-         FxDylk5VlQZcgMtfk6Gm85twmz6N1eQGNcHuGVsUOckY0j7dq5oudOUaEzPyM7NA3pYJ
-         8shA==
-X-Gm-Message-State: AB4q+uGMjDEM2ka+e0Mc7sVM+KyL1yl3xYFSdmsr3Wd+Wglb1itKECy6
-	xzXizk806T4K6FOtUNdInNO5BAqJhHYivN1yFQqBDZ5eiWHdthZ6FaFq
-X-Gm-Gg: AZFdTZfkU6MAWXh9/gat/nqZ7yD34W37/zD7gbt3JFyalOv+pOvAcq2O0AS4c4pn+1d
-	Rz08yT+OtnP1hd1rSsnam9nELHsoBLPXmVdVdQK1dBuMcEFrH3cvB4KdsIJbCsF49XRmN+dw9ZP
-	AtyVh+n1zAdzGJngOmjxrjb1zf2usNCm5qPmzgdDFN27QvdNIbfiAvgTdbGz11IWqlxHXQvb5/H
-	V2OYcsQ4MWSFmQnagv5ivpncWArUA1sb3ZulrhgzQRpvfbHIWbQxY/MmteOzL2QjjbaXodYNbCr
-	zB0bI0v+LTmYnhueso57Wc/F5R4P7g9EjO1YZbYBlEFBPi1lHFwYzPDkHfB8omBe7UTc6mYghTn
-	SjuTLKh7PGKJgfceOrzwRNJr28YEGK7o3kMY37bunIlfihrKu+nqXHwboetZ5T4csPEfl1zC/0q
-	MkJmqo0TLtI7lixUE02BeAABQNe1pyfOxgsyFwByIhbjgSphCPwOcReNmNvJFkHWhZrGFe7hprN
-	cMxf0gcm2RoczUEzAEheB5sDacJuNhp/41/g8pvkzoIVNKXvXkuqaWnkt/EsawtujV8VVLSV2YY
-	PLBdaEpF2TwABk6KXC/qj/K1BjyZmAYJoQKxS897BIbg1kAQd6XOK/FWIQYNe+nvZDIsVUA=
-X-Received: by 2002:a17:903:234b:b0:2e9:821a:5527 with SMTP id d9443c01a7336-2f56b53ffdemr17324585ad.12.1797594583167;
-        Fri, 18 Dec 2026 03:49:43 -0800 (PST)
-Received: from [100.125.248.95] ([124.70.231.46])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d02sm94339805ad.32.2026.12.18.03.49.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:49:42 -0800 (PST)
-Message-ID: <c1943042-b288-4c1a-9ea4-4d4004dc7ac9@gmail.com>
-Date: Fri, 18 Dec 2026 19:49:12 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSRZdDwg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DF0F1F000D9;
+	Fri, 18 Dec 2026 12:05:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797595543;
+	bh=vrb9l9DbJbWWqALoy3DH8jCPiIL+q+Qokmo3k4TiV3w=;
+	h=From:To:Cc:Subject:Date;
+	b=CSRZdDwg2q7Rsw+2EjkNtEeUIglQFcRrXeayawOucqq782//zNUjyhrT8ZpFFqFpj
+	 1k1GPkQORqSNysvL7CjQg2fkvk0snJrWbtNH4wt3lQIUG0dKMRc2V91iR4IOz71Wmb
+	 JbuTumzsQBqQxbWOVhLYqteaTYfyTN8hRL0/gFnaRy4xRIqPw8rYApSaWJj2ERM+Yz
+	 e3BWCEY4HE6yWLVvWhBuQceP3M+EOkIppdGUQ0xWN9PHXX8hdlIMr5BEaMxPZt6ZGL
+	 NrMkPExXTLgiTKyE5qvZ0qQQKaGF66JpVwHwiwp1fyo9vL1ShV0/f8WVx1YoiJEi6M
+	 TErcjky2B0fIw==
+From: Chao Yu <chao@kernel.org>
+To: linux-fscrypt@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-mtd@lists.infradead.org,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] ceph: return -EPERM on inconsistent encryption context in ceph_atomic_open()
+Date: Fri, 18 Dec 2026 12:05:34 +0000
+Message-ID: <20261218120533.2866891-3-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -90,72 +63,37 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] ext4: don't lose the split error when restoring the
- extent length
-To: Yifei Chu <yifeichu24@gmail.com>
-Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
- Jan Kara <jack@suse.cz>, Zhang Yi <yi.zhang@huawei.com>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, Baokun Li <libaokun1@huawei.com>,
- hongao <hongao@uniontech.com>
-References: <20261218012016.1086664-1-yifeichu24@gmail.com>
-Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <20261218012016.1086664-1-yifeichu24@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/18/2026 9:20 AM, Yifei Chu wrote:
-> ext4_split_extent_at() truncates the extent and journals it before
-> inserting the second half.  When that first ext4_ext_dirty() fails, it
-> restores the extent back and calls ext4_ext_dirty() again.  Since we
-> reuse err here, a successful ext4_ext_dirty() here can overwrite the
-> original error and return success to the caller even though the extent was
-> not split.
-> 
-> Fix this by restoring the extent length inline when the first
-> ext4_ext_dirty() fails.  This keeps the original error instead of
-> overwriting it with the result of the second ext4_ext_dirty().
-> 
-> Fixes: a985e07c2645 ("ext4: refactor zeroout path and handle all cases")
-> Signed-off-by: Yifei Chu <yifeichu24@gmail.com>
+From: Chao Yu <chao@kernel.org>
 
-This makes sense to me, thanks!
+In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
+still 0, so jumping to out_req returns 0 without calling finish_open() or
+finish_no_open().  This triggers the VFS warning
+"->atomic_open() left file->f_path.dentry unset!" and returns -EIO instead
+of -EPERM.
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Set err = -EPERM before jumping to out_req.
 
-> ---
-> Changes in v7:
->   - keep the extent length restore for the insert-error fall-through path;
->     only remove the fix_extent_len label, fixing the regression in v6
-> 
->   fs/ext4/extents.c | 8 +++++---
->   1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index 125f628..73dcf58 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -3238,8 +3238,11 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
->   	 * after ext4_ext_insert_extent() returns,
->   	 */
->   	err = ext4_ext_dirty(handle, inode, path + depth);
-> -	if (err)
-> -		goto fix_extent_len;
-> +	if (err) {
-> +		ex->ee_len = orig_ex.ee_len;
-> +		ext4_ext_dirty(handle, inode, path + depth);
-> +		goto out;
-> +	}
->   
->   	ex2 = &newex;
->   	ex2->ee_block = cpu_to_le32(split);
-> @@ -3287,7 +3290,6 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
->   	if (err)
->   		goto out;
->   
-> -fix_extent_len:
->   	ex->ee_len = orig_ex.ee_len;
->   	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
->   out:
+Cc: stable@vger.kernel.org
+Fixes: 94af0470924c ("ceph: add some fscrypt guardrails")
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/ceph/file.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index bbb986781891..49b6e66d2577 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -992,6 +992,7 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 			pr_warn_client(cl,
+ 				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
+ 				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
++			err = -EPERM;
+ 			goto out_req;
+ 		}
+ 
+-- 
+2.49.0
 
