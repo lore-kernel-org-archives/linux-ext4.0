@@ -1,111 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588545;
-	b=rXwzLOVL2wISAMeHiwrJdracEYdsUy7fHUkbxkyxZi+5SVuSR8UFDZzofpbIR4Nz0NWj
-	 +fjUIOuz2rlO7nUcj8eSdBqt/Df9V/rIgrY5otXccvw3DVb+LjgkdHLE7ttvMTv4Nrr4b
-	 BfHZzdAzpE378Zrnql/s+jWbB50UFLDDMjFmDchJ3Utwnuu12nqaeTOHe7aJ3+fMtvjw4
-	 vQRgPzg3KCJ+G6X9/wLAoyFirk+WIO3tWBcg6KDxiL8dI0VHoetyNPNp3i16mCLjFah3m
-	 KrEBQGlZbTl2H0iQveCt/3rpufqvOLPmlPos6SUv3bBTAH0Jm8pnOJU1ByUVOmmJ2jA==
+	t=1797588554;
+	b=oiioqJsxCkeCxZfQenK4/MmRMZwlT+2NrSpNLFF9wJYp1hO1CDljZlUU27i7UIHcPlWf
+	 Oxl/iAE6eO58IJnGG8L7112whtGZ36RGjwDyXemQqNCqvYQ68YRaRbbtP3ZcQxoDtxlD6
+	 5wETwzXi7IlCpZEuJY4W0cOx3B57LKuQppSx7R2LvNp4Ae9XI97M4nGSf3fbbZAZ6PBOK
+	 CE4nzS53RdwkW7nBuMvKC4Z2EL0T7neo2L65SrIcks38D0t9csHnJBUgO5Z/AOdV3WhBb
+	 ENXYJG2h/5ykh4gPRqR3CVYsWEDL+khYnJrLDo3dwxsEEztnUPUGNI1YDTSHxUCF/WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588554;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=Th1xr0zCmZbKqut5WhMCNWPVAonb1LTvrnzap+qHcHQ=;
-	b=Af6AiC8knhiKCuA5em9ks/wZJaXOT8bI6X1ciQNdQoBJecav2jhEa3E5J0QYbraCzJc5
-	 n4w1SiDk78fqXfodTjbIuuH2uw3QQIATW5ryAZfy4zOYV6WK7ouurwRa5ohHMmLuLxd/H
-	 oPSIC1cRMnX7NHGvAxLR0e1Hce+VgNoJkh2oPJ2KWHveXVYwo1roDDhfO0PnTUV+ucJer
-	 vHWCiJCdheFlVa6QqPPLz8bI4ll/x1y3EB2pJsgMZFVt+GT33Nxnhz6FGWN+JdRSbHPbb
-	 sPTuowO2RLrS/9Hzmx4OObUcKC1/V6KtqwkMLESjYmQog7c84/u18hBLn/1Wjpe7krA==
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
+	b=sy87U5mq2IJtNl91GQoU8D+PFKyAscrK1f4KZuf6Ib1ds+2zzoD43br0HpEpNMyukTwJ
+	 haT5Jdbon0CqKNe3kyMpq3/Okd08B2S7QnsVqzldcis5aFzp1tDye5nH/MsWW5g1iP0pX
+	 4vqDC+llgyeDB2YiIPpf6+JSK+wJ24ehrf7vVSYlXfsfzVy7yqVCSfKm/CICRMOA9cD4Q
+	 yXAYn2wUvHQoT96kL5NIqBlbpiJC+ghFPRy8HS5GcrSHDWDcV8c4n3LqJg5J1q+pXAkMj
+	 5QTRcgzZP/EnwJy/emh6kRY1Z6xXiqyu5+1tHJipEJAjOp6AKs/6dw4kyvu3xId7LAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iXNxi+Q0;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=acNwLMRe;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iXNxi+Q0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=acNwLMRe;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D624606A32D;
-	Fri, 18 Dec 2026 10:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D624606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A34606A32E;
+	Fri, 18 Dec 2026 10:09:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A34606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iXNxi+Q0;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=acNwLMRe;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iXNxi+Q0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=acNwLMRe
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=w2uB6S3T;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iEE1WIvG
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 86E0C1F460;
-	Fri, 18 Dec 2026 10:09:03 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 602101F86A;
+	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588543; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Th1xr0zCmZbKqut5WhMCNWPVAonb1LTvrnzap+qHcHQ=;
-	b=iXNxi+Q0NFnBDchIczkekKGqlMy88fBXQWJOvktqeUDoMWrCZMuMPgELcudw+Td9qPrE05
-	Edcv6096tpsCHwutWcHKCYqem+QSA/443F4MtVmPFj4G80jcUmYPGWyNgKsbRK4n2KYD7z
-	7Kq4SaJWb+b5ONecAK9pEutP2EBPqgA=
+	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
+	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
+	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
+	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588543;
+	s=susede2_ed25519; t=1797588552;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Th1xr0zCmZbKqut5WhMCNWPVAonb1LTvrnzap+qHcHQ=;
-	b=acNwLMRe7pOYb7/+5er3rBF1W68sewEhoupVO5YBkwCuWZCQaEh9ftIh0aji2ZHp/52I1J
-	TKvwJQuHAHdlpGDg==
+	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
+	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
+	uB3JOwjPDUR/kYCw==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=iXNxi+Q0;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=acNwLMRe
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797588543; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797588552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Th1xr0zCmZbKqut5WhMCNWPVAonb1LTvrnzap+qHcHQ=;
-	b=iXNxi+Q0NFnBDchIczkekKGqlMy88fBXQWJOvktqeUDoMWrCZMuMPgELcudw+Td9qPrE05
-	Edcv6096tpsCHwutWcHKCYqem+QSA/443F4MtVmPFj4G80jcUmYPGWyNgKsbRK4n2KYD7z
-	7Kq4SaJWb+b5ONecAK9pEutP2EBPqgA=
+	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
+	b=w2uB6S3T9stFgqqBFzpGzjtUFGBbJP1Bjf7rZiBFCiKGWEJW0q8BGV47jAFfd9c7xYUmYS
+	r3OzZHsbk8xCrL9Rtw7HS1+d0YFBO2M72AZcv6THKi208mI2cTiD26aPaLc62LIpl9q6+5
+	yOwNJ/pSL1qGFc/95JjtjAZ6C7PRLsM=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797588543;
+	s=susede2_ed25519; t=1797588552;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Th1xr0zCmZbKqut5WhMCNWPVAonb1LTvrnzap+qHcHQ=;
-	b=acNwLMRe7pOYb7/+5er3rBF1W68sewEhoupVO5YBkwCuWZCQaEh9ftIh0aji2ZHp/52I1J
-	TKvwJQuHAHdlpGDg==
+	bh=R4kKTh0fRnVsusVi1PlubvJhDj5LauDhOdZcnme7B4c=;
+	b=iEE1WIvGaUA+ho8GUhz6OCdKuc1sLpSR3S4UauW+fAdnlxM9KYhp1GxIwCPllBSPNbVjZz
+	uB3JOwjPDUR/kYCw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6F3191348F;
-	Fri, 18 Dec 2026 10:09:03 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 24F271348F;
+	Fri, 18 Dec 2026 10:09:12 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id +/xaFj8GJWsmeAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:09:03 +0000
+	id O16LBEgGJWsveAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 10:09:12 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id EF5E5192206; Fri, 18 Dec 2026 11:08:54 +0100 (CET)
-Date: Fri, 18 Dec 2026 11:08:54 +0100
+	id C8A33192208; Fri, 18 Dec 2026 11:09:11 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:09:11 +0100
 From: Jan Kara <jack@suse.cz>
 To: Christian Brauner <brauner@kernel.org>
 Cc: Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
 	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
 	Josef Bacik <josef@toxicpanda.com>, linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
 	Alexander Viro <viro@zeniv.linux.org.uk>, gfs2@lists.linux.dev, ocfs2-devel@lists.linux.dev
-Subject: Re: [PATCH v2 07/12] ext4: use fiemap_ioctl() for
- EXT4_IOC_GET_ES_CACHE
-Message-ID: <eitz47rdk65lgzxzivmhqpcu3kfw3772unnoh4oh6feocnogkc@tt72iuownaqw>
+Subject: Re: [PATCH v2 06/12] fs: add fiemap_ioctl()
+Message-ID: <sgo455zemucnads4wzbjta5zhmztogaehovm53jkhmdtkvptaa@loozxl7glxzq>
 References: <20261217-work-fiemap-kbuf-v2-0-2ee947d01c84@kernel.org>
- <20261217-work-fiemap-kbuf-v2-7-2ee947d01c84@kernel.org>
+ <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -117,44 +114,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217-work-fiemap-kbuf-v2-7-2ee947d01c84@kernel.org>
-X-Rspamd-Queue-Id: 86E0C1F460
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
+In-Reply-To: <20261217-work-fiemap-kbuf-v2-6-2ee947d01c84@kernel.org>
+X-Spamd-Result: default: False [-12.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
 	ARC_NA(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
 	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email]
+X-Spam-Score: -12.80
+X-Spam-Flag: NO
 X-Spam-Level: 
-X-Spam-Score: -13.01
 
-On Thu 17-12-26 11:12:41, Christian Brauner wrote:
-> ext4_ioctl_get_es_cache() is a copy of ioctl_fiemap() that calls
-> ext4_get_es_cache() instead of ->fiemap(). Just use fiemap_ioctl().
+On Thu 17-12-26 11:12:40, Christian Brauner wrote:
+> Split fiemap_ioctl() out of ioctl_fiemap() and let the caller pass the
+> function that maps the extents. ext4 has a copy of ioctl_fiemap() for
+> EXT4_IOC_GET_ES_CACHE and can use the helper instead. We only export it
+> for ext4.
 > 
 > No functional changes.
 > 
@@ -167,51 +156,88 @@ Reviewed-by: Jan Kara <jack@suse.cz>
 								Honza
 
 > ---
->  fs/ext4/ioctl.c | 29 ++---------------------------
->  1 file changed, 2 insertions(+), 27 deletions(-)
+>  fs/ioctl.c             | 34 +++++++++++++++++++++++++++-------
+>  include/linux/fiemap.h |  4 ++++
+>  2 files changed, 31 insertions(+), 7 deletions(-)
 > 
-> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-> index 83630cd40712..94eb4125668b 100644
-> --- a/fs/ext4/ioctl.c
-> +++ b/fs/ext4/ioctl.c
-> @@ -1050,35 +1050,10 @@ int ext4_fileattr_set(const struct mnt_idmap *idmap,
+> diff --git a/fs/ioctl.c b/fs/ioctl.c
+> index ecc2a4cfe610..036801b57e49 100644
+> --- a/fs/ioctl.c
+> +++ b/fs/ioctl.c
+> @@ -197,16 +197,26 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
 >  }
->  EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fileattr_set);
+>  EXPORT_SYMBOL(fiemap_prep);
 >  
-> -/* So that the fiemap access checks can't overflow on 32 bit machines. */
-> -#define FIEMAP_MAX_EXTENTS	(UINT_MAX / sizeof(struct fiemap_extent))
-> -
->  static int ext4_ioctl_get_es_cache(struct file *filp, unsigned long arg)
+> -static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+> +/**
+> + * fiemap_ioctl - handle a fiemap request from userspace
+> + * @inode:	Inode to operate on
+> + * @ufiemap:	Fiemap request of the caller
+> + * @fiemap_fn:	Function that maps the extents of @inode
+> + *
+> + * Read the request from @ufiemap, have @fiemap_fn map the extents and
+> + * write the result back to @ufiemap. @fiemap_fn is called like ->fiemap().
+> + *
+> + * Return: 0 on success, or a negative error on failure.
+> + */
+> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
+> +		 int (*fiemap_fn)(struct inode *inode,
+> +				  struct fiemap_extent_info *fieinfo,
+> +				  u64 start, u64 len))
 >  {
-> -	struct fiemap fiemap;
-> -	struct fiemap __user *ufiemap = (struct fiemap __user *) arg;
-> -	struct fiemap_extent_info fieinfo = { 0, };
+>  	struct fiemap fiemap;
+>  	struct fiemap_extent_info fieinfo = { 0, };
 > -	struct inode *inode = file_inode(filp);
-> -	int error;
-> -
-> -	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
-> -		return -EFAULT;
-> -
-> -	if (fiemap.fm_extent_count > FIEMAP_MAX_EXTENTS)
-> -		return -EINVAL;
-> -
-> -	fieinfo.fi_flags = fiemap.fm_flags;
-> -	fieinfo.fi_extents_max = fiemap.fm_extent_count;
-> -	fieinfo.fi_extents_start = ufiemap->fm_extents;
-> -
-> -	error = ext4_get_es_cache(inode, &fieinfo, fiemap.fm_start,
-> -			fiemap.fm_length);
-> -	fiemap.fm_flags = fieinfo.fi_flags;
-> -	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
-> -	if (copy_to_user(ufiemap, &fiemap, sizeof(fiemap)))
-> -		error = -EFAULT;
-> -
-> -	return error;
-> +	return fiemap_ioctl(file_inode(filp), (struct fiemap __user *)arg,
-> +			    ext4_get_es_cache);
->  }
+>  	int error;
 >  
->  static int ext4_ioctl_checkpoint(struct file *filp, unsigned long arg)
+> -	if (!inode->i_op->fiemap)
+> -		return -EOPNOTSUPP;
+> -
+>  	if (copy_from_user(&fiemap, ufiemap, sizeof(fiemap)))
+>  		return -EFAULT;
+>  
+> @@ -217,8 +227,7 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+>  	fieinfo.fi_extents_max = fiemap.fm_extent_count;
+>  	fieinfo.fi_extents_start = ufiemap->fm_extents;
+>  
+> -	error = inode->i_op->fiemap(inode, &fieinfo, fiemap.fm_start,
+> -			fiemap.fm_length);
+> +	error = fiemap_fn(inode, &fieinfo, fiemap.fm_start, fiemap.fm_length);
+>  
+>  	fiemap.fm_flags = fieinfo.fi_flags;
+>  	fiemap.fm_mapped_extents = fieinfo.fi_extents_mapped;
+> @@ -227,6 +236,17 @@ static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+>  
+>  	return error;
+>  }
+> +EXPORT_SYMBOL_FOR_MODULES(fiemap_ioctl, "ext4");
+> +
+> +static int ioctl_fiemap(struct file *filp, struct fiemap __user *ufiemap)
+> +{
+> +	struct inode *inode = file_inode(filp);
+> +
+> +	if (!inode->i_op->fiemap)
+> +		return -EOPNOTSUPP;
+> +
+> +	return fiemap_ioctl(inode, ufiemap, inode->i_op->fiemap);
+> +}
+>  
+>  static int ioctl_file_clone(struct file *dst_file, unsigned long srcfd,
+>  			    u64 off, u64 olen, u64 destoff)
+> diff --git a/include/linux/fiemap.h b/include/linux/fiemap.h
+> index 966092ffa89a..7c19d09e953b 100644
+> --- a/include/linux/fiemap.h
+> +++ b/include/linux/fiemap.h
+> @@ -23,5 +23,9 @@ int fiemap_prep(struct inode *inode, struct fiemap_extent_info *fieinfo,
+>  		u64 start, u64 *len, u32 supported_flags);
+>  int fiemap_fill_next_extent(struct fiemap_extent_info *info, u64 logical,
+>  			    u64 phys, u64 len, u32 flags);
+> +int fiemap_ioctl(struct inode *inode, struct fiemap __user *ufiemap,
+> +		 int (*fiemap_fn)(struct inode *inode,
+> +				  struct fiemap_extent_info *fieinfo,
+> +				  u64 start, u64 len));
+>  
+>  #endif /* _LINUX_FIEMAP_H 1 */
 > 
 > -- 
 > 2.53.0
