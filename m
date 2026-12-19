@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648746;
-	b=ZeVzMonnj11NGfYazZej+8eZ6CHWQ40lZ679yBdbRmD6HyfS6RcqaGS3CiZi795nT3pk
-	 6yOa0Zq+qzRiHCLgNmjtNy4v0b7hpC5KVY2bxJl707mQWCQI7yPZ32VZokR+RuwYvL7Bg
-	 tJfCdX0jn5A4yvtMmnnF/5ThONTH1URvNonFnkhxkyFTQcS21XMTpE/Rd7sWJHwdL7Y4X
-	 tGplFRDizD1xbsvKmZ1JxZKbbl8OjG1u+zV7GavzfcQ4miwKUVz12Bop89ETyVaf/Horm
-	 IyME4FY3BYmyx8WlyiTstYHI0iPWGUgVZaIHCfBujasGr7T85Z+bDHjXYVm9nG+U54A==
+	t=1797650071;
+	b=VZ7CE5/NvArfjw57xs8/tNseiixde7XZq0/qArCIqM2ErLwjKHziPY9Wl0WBQbpc35yR
+	 EBz4HXfMy8fzeBRoYcm+sHw/zQdd/cMNvh+JaOB2OMNANbndFmXIXd0U75JbduJxP1sHM
+	 E7lV89iKc4LCYLfRawOnKotFzUpol7bal8e9B6RVdRVhtCVkkFNDZEEP4mMLLCTswCENJ
+	 8MdTIagHyYCSn4gj4HjVK6caOhIp0XlDPxjjFquGbiqVaZgdmusBLC74EBGxSmWp5iVlB
+	 prSPDGS12Eg0uAPMnlj9ABGt5BUYk1iyJLIgGTR9CFn7+AG1sjW4C/vNpc5q65+tqoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648746;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=//GXYj95lpCM7UCppcVKL1JfdWFi91qQaE3QWNnOKp4=;
-	b=m/YetHAG9johjsRzmXqIJ6naPAatE2Lzf2U6nU5yq0vwMP7J37RUq1hEgZJyPrCwrdX/
-	 x/taEwWGFq+zHJpcJ1NNKXfYhtS/tri0/t/KKoQ93lpnyrKcbDHVcQcailWmrtJXLZFFW
-	 6xPB6h3IY6Uo8/F2JMSnDrcL8BtPoWfy7WUD8sCiXF0ew8kHR0x65f+oiMp0L7tCnUtXZ
-	 Lhxm17PaBp8xnGOtM1w+J5kCN+edTvUKwy8WyO0brt71LLg3PuuG0CaL45ZD96hyK5iMf
-	 ABIk6R6d+An9TBcGPsIFV6T4Do7DTNW2aJ4kOfKleaambeH91p+0mWw7v5bGOj8Rxqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
+	b=rphYhnIt8zjJsLe45GL9b+sJaW4sIOpjiM9QrohVGOhiMXzLd5aSuBIhxkR4cl9751gy
+	 8EQSfF4eaERAb0MCqzDRFADvvR8xY7AOopf0GcAXQrHROENLxX2hGJPN6YInLUFpNuFH2
+	 iNtutQdxlBdaBDQTtukaakBSaFRuE1Yk/G1/ObefU1FIHqFTw45ktzFdEL/hRZrtZYrpA
+	 sZa0hlGEX0AN/WgXRmRIEskFjyz3pnpCn1rvpYKIlteJHa3OM9kmWdp+8nXiFb/fqPJQP
+	 m7nkLbiPr7ls+2KhJWsB7ViW8jZAK2s5mIrxZBkuyUvMEW3lrOCIopdx2NDg2Cu+8qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXubM3w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j/KX75qp";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1284B606A32D;
-	Sat, 19 Dec 2026 02:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A231606A32F
+	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 03:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A231606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXubM3w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656591F000D9;
-	Sat, 19 Dec 2026 02:52:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797648745;
-	bh=//GXYj95lpCM7UCppcVKL1JfdWFi91qQaE3QWNnOKp4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=foXubM3wBmwmwzXGFRkDC3GJ6ibg5sBwzbfVlsXbd08/IOq4Sk54Lc3ilk5VRXFEk
-	 xplIt6HK/4pONUaDoHtqQRvxtUxYJVo5yA/fppD0AT44nURAlIfOJf5sJ8kYDF7nBf
-	 FuAlwmgZkZ8++W1XYNxX4of0L6pzKVTMu5hz0B9KwxIPBVATKsxjnyt+bezC/BHe5W
-	 W4VRJ8i2cwqSZU5E2qQx+qFxRMRhHGJ2PMTNrhVF5qJ2SZX7cS2Jd89EoSIQ8ljhK5
-	 aJGOk0YyL2cBgYq+7AeZ0Gxg2JB+tBgijfKlZipj28roiB/QSVal5FymRxjHuDx0hp
-	 ys+08hkUZl53w==
-Message-ID: <sashiko-outbox-278936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] jbd2: guard j_sb_buffer in
- jbd2_journal_update_sb_errno()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
-Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu, "Mark
- Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j/KX75qp
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386ab9ab619so4465440eec.1
+        for <linux-ext4@vger.kernel.org>; Fri, 18 Dec 2026 19:14:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797650071; x=1798254871; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
+        b=j/KX75qpYuIyUhNyx+0GUEBIisFMaV0dUWELk6Di4ZpdHyaaT31OnmnCdfvR8Br76W
+         05fEOtr6kAvOXzSHnn9yXP+iFaBFB4Wl9Fh8GsLlIhgCljyKpl5BbFtuLIrg/eR9C1xC
+         2l1RHGDRuFp3B+hdvbs6RKSuZL5imekLZgYQzlCS97W/gRxaL5ATbB1JVcCNmOvnXjhG
+         /tHe9U8lecoEQj7NgjYm8ZTUi05HvtIxzRyclhdedq8NGLdejPZFS5/wfKqLTaWlB7Ch
+         ItBLe3aBCwT/7jN4aZMNmlYiRcmWXSgu1UNKv+INxocDeNAqLmNC9r6+TzFT7WFtjGjr
+         wmGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797650071; x=1798254871;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
+        b=v7BR8pmicpApAGzDG+BamJ9rQnYCCcaIYQ7aM1KUfs0PI/8f8TatLoO64nFsL7ufBJ
+         9CjPE0gveG1UenvWLXvU+CJfMePPji21NSLknaRTn96tN7anfed/7M6eftwD7M2EcKuE
+         uK4I57qma1sguyzXjLirShZ5gj5nbI0Nr4TSJHPb6BU+qji38vVhBYAQn50zY/1vXNah
+         2DV/mUsnc+1RcxbpiDEKtPWGxBQFwhvWce3lywq9hErQjP09DJh0PDDcfVjalWClj9Fq
+         6MUP4bCXpOLompgsojrwFrM4uI4HA5/SFbAr/FxE5pWYsaQ/bAFSAhHCaX3W33/NWoRh
+         eWeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIqgsioKfyqslZE4x1g0YMMRVkCCrU9sdBRwk+EdHZDWGwXVpj5OI5EoAJYIRcrEngyGgeZtBqnOiT@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFOtwDw5nnIiW9M7/kMGMlGomS0LNbOx4c9y2NWs05QjmCbAYw
+	l/ximut80HT9np+FnK4UXcVQsYNOWMy6zQaSS3q9fsE//kPBGWIpHAxe
+X-Gm-Gg: AZFdTZdRfC5cTuOc/kQ2pA74UnLXnLsXf6KMsCWi4tghkjzqphEGgwobr2Nrgfdpr0A
+	JALnRnY7LUQh6CgiR1tSv8eiEZQRonGW6bzQvnUl1C5LfzTXT9fi4ceVsTFSGGk3ZauQe916hNT
+	57d2Hfk0eOdkvHnQOk5iXDJ47FZTzXi6Zw13B71/5dn3OU2GOfG0hvR8iQIInmuIMeawwvURCtf
+	NO63aQWbc/fUouEmBCTg8eVDNFWdrbTzBduR/keZZL5XSHUJtytU5c1iKNy4rxLTuuuf0FiQIHR
+	VZY4ig70L1ipViHipa/hsTVRmw7t46iixIDZQlKZXuexNax1EVi+i7WejyZ8S5K9+eV/KPOhYdZ
+	cnY1RZSO+dHvy1hlT3+eCd5hS+9OehZLVDQk6FPMuch96kHkEnkA9Lm11icWtHXrIHe+m6hbpkN
+	j0zruhf64TRI0Ukoi7mPgAA3LQSVpYjo9jY3lvRF5ThIubYZoH9LTtGLzFLF30i2uTh2ayAFBTH
+	I23ypw3s90ZchGe2f10XBg1lM1wTE+s6A5khdhObh4tG/WkoUf9Wad4wox3T35BRs4mLU2blCWL
+	rZ91V3wHcFoFaVkGryEQd1svq+kYHEPwupYePp8lZl4DuS/fDCVmVBDplaynYXLGbDGEwJeGmLc
+	4Wh4qy7Z4VhCaC5a5VvFypXTT144=
+X-Received: by 2002:a05:7300:5381:b0:387:4ec4:82ab with SMTP id 5a478bee46e88-38a9cd890d3mr503661eec.3.1797650070486;
+        Fri, 18 Dec 2026 19:14:30 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm1507554eec.2.2026.12.18.19.14.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 19:14:29 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: sync pending zeroed EOF block before extending direct I/O
+Date: Sat, 19 Dec 2026 11:14:19 +0800
+Message-Id: <20261219031419.24008-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,75 +101,81 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 02:52:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] jbd2: Fixes trailer cites wrong introducing commit f6f50e28f0cb
---
+In the iomap buffered I/O path, zeroing an unaligned EOF partial block
+(e.g., during truncate or fallocate) sets
+EXT4_STATE_DISKSIZE_GROW_PENDING so that ext4_update_inode_size() and
+ext4_update_i_disksize() defer advancing i_disksize until the zeroed
+EOF block has been written back.  Operations that create or shift
+written extents past i_disksize (such as collapse_range and
+insert_range) must therefore flush and wait for the pending zeroed EOF
+block first via ext4_iomap_sync_zeroed_eof().
 
-commit 5210adc5a2cde9ce779a18372acc7eb75d2a55cd
-Author: Joseph Qi <joseph.qi@linux.alibaba.com>
+Extending direct I/O in ext4_dio_write_iter() currently misses this
+synchronization.  iomap_dio_rw() only writes back and waits on the DIO
+range [offset, end), so a pending zeroed EOF block outside that range
+is not awaited (even if writeback asynchronously submits it via
+ext4_iomap_wb_submit_zeroed_eof()).  The direct I/O mapping path in
+ext4_iomap_alloc() may allocate initialized extents beyond EOF, or
+ext4_dio_write_end_io() may convert unwritten extents to written.  If
+the pending EOF bio has not yet completed, ext4_handle_inode_extension()
+sees EXT4_STATE_DISKSIZE_GROW_PENDING set, leaves i_disksize unchanged,
+and still removes the inode from the orphan list.
 
-> jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
->
-> journal_fail_superblock() clears journal->j_sb_buffer when the journal
-> superblock cannot be validated or reset, so that jbd2_journal_destroy()
-> will not write back a bogus superblock.  jbd2_journal_destroy() guards
-> j_sb_buffer before writing the superblock, but it first calls
-> jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-> writeback error, and jbd2_journal_abort() -> jbd2_journal_update_sb_errno=
-()
-> dereferences j_sb_buffer unconditionally:
->
->   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->   Write of size 8 at addr 0000000000000000
->   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
->
-> This is reachable when mounting a corrupted ocfs2 image: ocfs2_journal_in=
-it()
-> marks the journal loaded, then jbd2_journal_load() -> journal_reset() fai=
-ls
-> with "Journal too short" and NULLs j_sb_buffer; the mount error path dest=
-roys
-> the journal and, if a fs-dev writeback error is recorded, aborts it and
-> dereferences the NULL j_sb_buffer.
->
-> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-> there is no superblock buffer to update in that case.  This also covers t=
-he
-> ext4 caller.
->
-> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C8=
-2A3AE@m.fudan.edu.cn/
-> Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+After a journal commit and crash recovery, the inode has an initialized
+extent beyond i_size (reported by e2fsck as an i_size mismatch), and a
+subsequent extending truncate exposes those bytes instead of zeros.  For
+O_DIRECT|O_SYNC writes, the syscall also returns before i_disksize is
+updated on disk, losing the extended file size across a crash.
 
-[Severity: Low]
-Does the Fixes: tag point to the right commit?
+Fix this by calling ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX) in
+ext4_dio_write_iter() when extend is true, before starting the orphan
+transaction.  At that point exclusive inode_lock() is already held, no
+journal handle is active, and IOCB_NOWAIT has already been rejected in
+ext4_dio_write_checks().
 
-Commit f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
-only added the too-short check in journal_reset(), before
-jbd2_journal_destroy() called jbd2_journal_abort() ahead of checking
-j_sb_buffer.
+Fixes: ee6539fc9eb0 ("ext4: defer i_disksize update while DISKSIZE_GROW_PENDING is set")
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+ fs/ext4/file.c  | 10 ++++++++++
+ fs/ext4/inode.c |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Commit fcf37549ae19 ("jbd2: ensure abort the journal if detect IO error
-when writing original buffer back") added that jbd2_journal_abort() call,
-and 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
-made the NULL pointer dereference reachable on mount failure.
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index fbe55721f..42809646e 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -661,6 +661,16 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	count = ret;
+ 
+ 	if (extend) {
++		/*
++		 * Persist any pending zeroed EOF block before allocating or
++		 * converting written extents past i_disksize, so that
++		 * ext4_handle_inode_extension() can advance i_disksize before
++		 * removing the inode from the orphan list.
++		 */
++		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
++		if (ret)
++			goto out;
++
+ 		handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+ 		if (IS_ERR(handle)) {
+ 			ret = PTR_ERR(handle);
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d856..1e43d4177 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4973,7 +4973,7 @@ static int ext4_block_zero_range(struct inode *inode,
+  *    Defer the update. The file size will be updated to i_size by the
+  *    end_io handler once the ongoing pending I/O completes.
+  *
+- *  - Insert range and collapse range operations:
++ *  - Insert range, collapse range, and extending direct I/O operations:
+  *    Wait synchronously for the relevant I/O to complete before updating
+  *    i_disksize.
+  */
+-- 
+2.53.0
 
-Citing it with Cc: <stable@vger.kernel.org> will target older stable trees
-where this crash path does not exist.  Should this instead use:
-
-  Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq=
-")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219024256.5048=
-43-1-joseph.qi@linux.alibaba.com?part=3D1
