@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654879;
-	b=eAq/EMizr0skb0KgMosTIv5Cfa94Gq0uvY3noOLNu/rCj+dNZtHCfKy2ZT/hr2yMK7Ev
-	 hxgbw+LY5uBHqbiYeREeMGny3Z8al5P0stCCmPBOf6pPHfLIWyACGkfBKAbSdXvfYO8BO
-	 yew/ogAPolU1jfPn8itCp+nyDa0C6btXQ9dzGHPsA6lfQineXhuUBwA2FdSFGDr0JVCmV
-	 2Ii1pwCQtwGnncPf5ZFnL5P17Z9OJGY4ba7YmSbFrAMzzc/MEPZU964TlNBc/5B/Netj2
-	 yetuadawkHOvybi7qeZXU+xx1fuhy8GoE0/u46LIg05S8qm0Rt8qgrsRQLkqyfM9UTw==
+	t=1797655323;
+	b=TFQxT+uk2XIT1uTLNspUedR5MA9L2ep9SDvDEfbWO50lsVEjN97scfO/ZDG7mnseeiqI
+	 I2LHSvqPCMn8X1lpcvxmWU7m+bEJYDOSj/VH8ci46HbaaJZDjciwHK7G0/PINjMPirkom
+	 OiP6wylzfsDSmCuBcFdAPM9yZWkk8VexzSqxmSEgnO4RIi+ob314+oKrYd+rq/CB664od
+	 BvBQkFbSk+14m+YqwdzxAP8eRNKJi+7RcouDRJT4EWtd0kLov0O/wnKk7IX2sd2HwEDwx
+	 8H8/y+lNnTFbtZ/Cqx9qQmsf0GPPdKnJxZ2y4L7DW0kA6NNsUiNgrEhh5ANIce1INOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655323;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yoTRqMALp6ylKXQmj/fEzOyZ3qAGU6z0VkKh7NoL/cQ=;
-	b=wkwT5ky8uV3/3uRQ2ha4cU4RdU4YZO7E2uilQNk03oMAgBorW2R2Qv/6Ja5sl3fkpjxs
-	 Q3sXeTHA8qI6qPjwBUqf75Yw8AYUs85WKs0UdIeAkdWLidVUxVyVjiszUp2WvpYtSkzfs
-	 z9tvv2lNqmARl3u/wIQMlWBS4GJnYMhW57d2LhqqRRh1GbVZsrxSVjSP+kRPvudYtgKYV
-	 +hKjN/ynsRFd0VtDHvMDKPTlmc/hw1NEQNif8+b6clzfYjuNor7nn1mnDxvhAtTVkU+Uh
-	 GC+5HyhYkudz/c4Pr7RNajGcfwV8Ay83z0dJcyBzoGtmC2CWsP6sSDW6Y0Bgof2pbPg==
+	bh=GIOued/hFkPfv+6YJl4J1PKQSzfSSZGhL4L7JcK24vQ=;
+	b=4BLMUN6GPd517hECACfZZL9HMHSnUQgNxYdhy2M1O19K4RNuPnqfd8HPOTEjGiZPdjRI
+	 mP6id7KI8mCb0GzXQp2Jx3k28SF+JHrbm3b3vT+V97njlaynNAWjxcCQsmfBJ2mz/674q
+	 Mmk5heE3gWlRUDVvrzoEYgqIFeFlHByR6kKec5aor2pKlw6pkh+xfAsnqqXcyMiM9E8ah
+	 3pVdehwguMifqATXgb1q3PoGnp4f0h9FIJ2tC4VKq2nt7r59liQVT4U77qTXqeLMoUs2L
+	 fexS2/Wvot/IKgSdcd0hivbIYdsJbsjm8OXyZnlrPA9y4DowXE3rxXRIGS4Qd9tqdag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kManRLMA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bxxo7j7l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B45606A33E
-	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 04:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4BE606A32D
+	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 04:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kManRLMA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8921F000D9;
-	Sat, 19 Dec 2026 04:34:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bxxo7j7l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E71B1F000D9;
+	Sat, 19 Dec 2026 04:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654878;
-	bh=yoTRqMALp6ylKXQmj/fEzOyZ3qAGU6z0VkKh7NoL/cQ=;
+	s=k20260515; t=1797655323;
+	bh=GIOued/hFkPfv+6YJl4J1PKQSzfSSZGhL4L7JcK24vQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kManRLMAV9QPvoa28gaYmknxswfF3Cx03FaHELyJ9+Fh3GRqrIZ+GwEzUaREjvVNm
-	 6hLwzKpgBu63+dZqIsLgtv+EpwniKU/plTu1Qv81JKAeFdiK1rAsS3XEGKKQOSyt6G
-	 u/3MSGPNyDlI5GWWy5CLDNCmm9rte6tr9NO6nLmsc7ruJL/IU0oB6NoHRrqDe5wHup
-	 kTJAjKgAykUaBotu1mpKkcU3DuV+3bUGC9JuL5dYuRz+FiigxRgLDhkljujspGQsMt
-	 Tf0KkbOYLdrOnH9CcM9r9B+EZ0fkzER6kR/2QVjvmBvceOyd5hAfX/g6pRBLl6kQaC
-	 6d61P8Inq+PSg==
-Message-ID: <sashiko-outbox-278992@kernel.org>
+	b=Bxxo7j7lcZx7N4AKRJZvpl4sYA//O8JeimPZ7gijxzwDK3drBneSZZ/MAebHVWudd
+	 RGSP/jYLstcQHqPFTY+buKHBDusMdwooe6bQuBrC0sOpNhu3H+0Y1Rv0RBl09+QaWw
+	 SGS8d/YhWQ59l+AJMzJWX4qqBf6NPe/dGd2XMDakWQ6B0Na5Uy2yk2hzsKcixkbf7X
+	 gHGUmp0eIAf+On9uIRARA8hEmowX7MOH/LlSz4TmleAXblPOLOknRdmPYT/XKp5jCj
+	 e5jtOoghLuddfuhlktZZGJ11irt6I5cB7nnWohKmsGOIPQzVCShYTG/8hWS9hpCS9E
+	 AQl6BURA5nGSw==
+Message-ID: <sashiko-outbox-278996@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] ext4: clear dirty folios in
- ext4_iomap_writepages() on shutdown
+Subject: Re: [PATCH v2 2/3] ext4: clear dirty folios in ext4_writepages() on
+ shutdown
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Julian Sun" <sunjunchao@bytedance.com>, linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu
-In-Reply-To: <20261219042308.106000-4-sunjunchao@bytedance.com>
+In-Reply-To: <20261219042308.106000-3-sunjunchao@bytedance.com>
 References: <20261219042308.106000-1-sunjunchao@bytedance.com>
- <20261219042308.106000-4-sunjunchao@bytedance.com>
+ <20261219042308.106000-3-sunjunchao@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,57 +61,178 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 04:34:38 +0000
+Date: Sat, 19 Dec 2026 04:42:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] ext4: WB_SYNC_NONE shutdown writeback aborts after 1 folio in
-  iomap
-- [Medium] ext4: shutdown discard in ext4_iomap_writepages() does NOFAIL
-  ifs_alloc()
-- [Low] ext4: missing Fixes trailer for ext4_iomap_writepages() shutdown
-  bug
-- [Low] ext4: shutdown discard in ext4_iomap_writepages() skips delalloc
-  past EOF
+- [Medium] ext4: mmap read faults return zeroes or stale data after
+  shutdown discard
+- [Medium] ext4: per-folio writeback cycling in
+  ext4_shutdown_writepages()
+- [Medium] ext4: ext4_shutdown_writepages() clears BH_Dirty before
+  JBD2_ABORT is set
+- [Low] ext4: unbatched per-folio ext4_es_remove_extent() on shutdown
+  writepages
+- [Low] ext4: missing Fixes trailer for shutdown writepages dirty folio
+  bug fix
 --
 
-commit f36e699a166f8b79346f53c0ba444d11e38c97bd
+commit 16024a5308d00fefe68ddfa7f81144fa0402b2b3
 Author: Julian Sun <sunjunchao@bytedance.com>
 
-> ext4: clear dirty folios in ext4_iomap_writepages() on shutdown
+> ext4: clear dirty folios in ext4_writepages() on shutdown
 >
-> Like ext4_writepages(), ext4_iomap_writepages() currently returns -EIO
-> immediately on EXT4_FLAGS_SHUTDOWN without clearing pre-existing dirty
-> folios, bypassing iomap's standard writeback-failure cleanup.
+> When an ext4 filesystem is shut down (EXT4_FLAGS_SHUTDOWN), read entry
+> points already return -EIO, so pre-existing dirty folios can neither be
+> written back nor read out for backup. Currently ext4_writepages()
+> returns -EIO immediately without clearing dirty state, leaving those
+> folios pinned and unreclaimable until all open file descriptors are
+> closed and the inodes are evicted, which can trigger memory pressure or
+> OOM for other workloads.
 >
-> On forced shutdown, only return early when the mapping has no dirty
-> folios, letting iomap_writepages() run its standard error path to
-> discard dirty state and delayed allocations (matching XFS).
-> EXT4_FLAGS_EMERGENCY_RO continues to return early without discarding
-> dirty folios.
+> On forced shutdown, discard dirty folios in ext4_writepages() under
+> s_writepages_rwsem before returning -EIO, clearing folio/buffer dirty
+> state and delayed allocation reservations so the folios can be
+> reclaimed cleanly. Handling this in ext4_writepages() rather than
+> ext4_do_writepages() keeps the normal writeback path and the jbd2
+> commit path (ext4_normal_submit_inode_data_buffers()) untouched.
+>
+> EXT4_FLAGS_EMERGENCY_RO is intentionally left unchanged so users can
+> still read and back up dirty pagecache without kswapd reclaiming it.
 >
 > Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
-> Reviewed-by: Jan Kara <jack@suse.cz>
 
 [Severity: Low]
-This looks like a bug fix for dirty folios remaining pinned on forced
-shutdown in the iomap writeback path.  Should this include:
+This looks like a bug fix for dirty folios staying pinned after forced
+shutdown.  Should this include:
 
-  Fixes: a2e096bf5963 ("ext4: implement writeback path using iomap")
+  Fixes: 0db1ff222d40 ("ext4: add shutdown bit and check for it")
 
 > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index d4fa1e12a8ca9..f0da4c2bc3996 100644
+> index 07a62d8569d31..d4fa1e12a8ca9 100644
 > --- a/fs/ext4/inode.c
 > +++ b/fs/ext4/inode.c
-> @@ -4648,9 +4648,18 @@ static int ext4_iomap_writepages(struct address_sp=
-ace *mapping,
->  		.ops =3D &ext4_writeback_ops,
->  	};
-> =20
+> @@ -3227,6 +3227,64 @@ static int ext4_do_writepages(struct mpage_da_data=
+ *mpd)
+
+[ ... ]
+
+> +		if (head) {
+> +			struct buffer_head *bh =3D head;
+> +
+> +			do {
+> +				clear_buffer_dirty(bh);
+> +				if (buffer_delay(bh)) {
+> +					clear_buffer_delay(bh);
+> +					clear_buffer_mapped(bh);
+> +					has_delalloc =3D true;
+> +				}
+> +				bh =3D bh->b_this_page;
+> +			} while (bh !=3D head);
+> +		}
+
+[Severity: Medium]
+Can clear_buffer_dirty(bh) race with JBD2 checkpointing in data=3Djournal m=
+ode
+and drop committed file data from the journal before it is written to disk?
+
+ext4_force_shutdown() sets EXT4_FLAGS_SHUTDOWN before calling
+jbd2_journal_abort(), which only sets JBD2_ABORT after taking j_abort_mutex
+and j_state_lock.  In that window, newly committed data=3Djournal buffers s=
+it
+on t_checkpoint_list with BH_Dirty set, and checkpointing inspects them
+without folio_lock:
+
+CPU0                 CPU1                 CPU2
+ext4_force_shutdown()
+  ext4_force_commit()
+  set_bit(SHUTDOWN)
+                     ext4_writepages()
+                       clear_buffer_dirty(bh)
+                                          jbd2_log_do_checkpoint()
+                                            !buffer_dirty(bh)
+                                            __jbd2_journal_remove_checkpoin=
+t()
+                                            jbd2_cleanup_journal_tail()
+                                            <-- advances log tail on disk
+  jbd2_journal_abort()
+    j_flags |=3D JBD2_ABORT
+
+Because jbd2_journal_update_sb_log_tail() checks only is_journal_aborted(),
+the advanced journal superblock tail is written with REQ_FUA, permanently
+losing committed data=3Djournal blocks that were never written to their home
+locations.  Skipping buffer_jbd() buffers until is_journal_aborted() is true
+(or locking the buffer and checking journal state) would close this window.
+
+> +
+> +		if (has_delalloc) {
+> +			ext4_lblk_t lblk =3D folio_pos(folio) >> inode->i_blkbits;
+> +			ext4_lblk_t len =3D folio_size(folio) >> inode->i_blkbits;
+> +
+> +			/*
+> +			 * Drop non-shrinkable EXT4_ES_DELAYED extents and
+> +			 * release delayed space reservations while the fd
+> +			 * remains open.
+> +			 */
+> +			down_write(&EXT4_I(inode)->i_data_sem);
+> +			ext4_es_remove_extent(inode, lblk, len);
+> +			up_write(&EXT4_I(inode)->i_data_sem);
+> +		}
+
+[Severity: Low]
+Can this coalesce contiguous delayed ranges instead of taking i_data_sem and
+calling ext4_es_remove_extent() once per folio?
+
+Each call acquires i_data_sem, i_es_lock, i_block_reservation_lock,
+inode->i_lock, and dquot->dq_dqb_lock, and invalidates tree->cache_es while
+holding s_writepages_rwsem for read.  Since writeback_iter() yields folios =
+in
+ascending index order, tracking a contiguous [lblk, lblk + len) run and
+flushing it on discontinuities and after the loop would match
+mpage_release_unused_pages().
+
+> +
+> +		/*
+> +		 * Record -EIO before ending writeback so concurrent waiters
+> +		 * see the error; cycle writeback state to clear xarray tags.
+> +		 */
+> +		mapping_set_error(mapping, -EIO);
+> +		__folio_start_writeback(folio, false);
+> +		folio_unlock(folio);
+> +		folio_end_writeback(folio);
+> +	}
+> +}
+
+[Severity: Medium]
+Does cycling writeback per folio cause unnecessary lock contention on the
+superblock and backing bdi?
+
+Ending writeback before starting the next folio transitions
+PAGECACHE_TAG_WRITEBACK from 0 to 1 and back to 0 on every iteration.  On
+each folio, __folio_start_writeback() and __folio_end_writeback() acquire
+sb->s_inode_wblist_lock twice, acquire wb->work_lock with IRQs disabled,
+call queue_delayed_work(), and credit discarded folios to
+__wb_writeout_add().
+
+Because sibling partitions on the same disk share bdev->bd_disk->bdi,
+discarding a large dirty pagecache contends on wb->work_lock and skews
+writeout bandwidth estimates for healthy partitions, while also calling
+mapping_set_error() on every folio.  Deferring folio_end_writeback() by one
+trailing folio (holding a reference until the next folio starts writeback)
+and hoisting mapping_set_error() out of the loop would keep the writeback
+tag set across the scan.
+
+[ ... ]
+
+> @@ -3239,9 +3297,24 @@ static int ext4_writepages(struct address_space *m=
+apping,
+
+[ ... ]
+
 > +	/*
 > +	 * On forced shutdown, reads already return -EIO so dirty folios cannot
-> +	 * be read out for backup; let iomap_writepages() discard them so they
-> +	 * can be reclaimed. Under EMERGENCY_RO, keep them pinned for recovery.
+> +	 * be read out for backup; proceed to discard them so they can be
+> +	 * reclaimed. Under EMERGENCY_RO, keep them pinned for user recovery.
 > +	 */
 >  	ret =3D ext4_emergency_state(sb);
 > -	if (unlikely(ret))
@@ -121,63 +242,27 @@ ace *mapping,
 > +		    !mapping->nrpages ||
 > +		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
 > +			return ret;
+> +
+> +		alloc_ctx =3D ext4_writepages_down_read(sb);
+> +		if (!ext4_inode_buffered_iomap(mapping->host))
+> +			ext4_shutdown_writepages(mapping, wbc);
+> +		ext4_writepages_up_read(sb, alloc_ctx);
+> +		return -EIO;
 > +	}
 
-[ ... ]
-
->  	trace_ext4_writepages(inode, wbc);
->  	ret =3D iomap_writepages(&wpc);
-> +	if (!ret)
-> +		ret =3D ext4_emergency_state(sb);
-
 [Severity: Medium]
-Does calling iomap_writepages() directly on forced shutdown cause
-WB_SYNC_NONE writeback to stop after discarding a single folio?
+Can pre-existing mmap() read faults silently return zeroes or stale data
+after ext4_shutdown_writepages() discards dirty folios?
 
-ext4_iomap_map_writeback_range() returns -EIO on the first folio, which
-iomap_writeback_folio() propagates to writeback_iter().  For WB_SYNC_NONE,
-writeback_iter() exits immediately on any non-zero error and drops the
-remaining prefetched folios in wbc->fbatch.
-
-Because wbc->nr_to_write stays positive while dirty folios remain,
-requeue_inode() calls redirty_tail_locked() instead of requeue_io().  If
-wb->b_dirty holds a newer dirty inode, redirty_tail_locked() resets
-inode->dirtied_when to jiffies.
-
-That stalls kupdate by dirty_expire_interval per folio and causes vmscan
-writeback to stop dispatching the inode once jiffies advances, leaving
-dirty folios pinned.
-
-Keeping the iterator error at zero during shutdown discard, as
-ext4_shutdown_writepages() does, would allow WB_SYNC_NONE to drain full
-batches.
-
-[Severity: Medium]
-Can delegating shutdown discard to iomap_writepages() trigger __GFP_NOFAIL
-slab allocations for multi-block dirty folios right before discarding them?
-
-Full-folio buffered writes skip ifs_alloc() in iomap_read_folio_for_write(),
-leaving multi-block dirty folios without folio->private.  On shutdown,
-iomap_writeback_folio() calls ifs_alloc(inode, folio, 0) using GFP_NOFS |
-__GFP_NOFAIL before ext4_iomap_map_writeback_range() returns -EIO.
-
-Under tight memory pressure, allocating an iomap_folio_state with
-__GFP_NOFAIL for every dirty large or sub-page-block folio just to discard
-it can stall direct reclaim or trigger OOM kills.
-
-[Severity: Low]
-Will iomap_writepages() skip punching delayed allocations for dirty folios
-past i_size on forced shutdown?
-
-If a shutdown abort fails ext4_mark_inode_dirty() in ext4_truncate_down()
-after i_size_write(), dirty folios and delalloc extents remain past i_size.
-folio_prepare_writeback() clears PG_dirty, and iomap_writeback_handle_eof()
-then returns early without calling ext4_iomap_discard_folio().
-
-Since PG_dirty is cleared, later writeback passes will not revisit those
-folios, leaving their EXTENT_STATUS_DELAYED extents and reservations pinned
-until inode eviction.
+Already-established mappings on buffer-head inodes use ext4_file_vm_ops
+(filemap_fault and filemap_map_pages), and neither ext4_read_folio(),
+ext4_readahead(), nor ext4_mpage_readpages() checks ext4_forced_shutdown().
+Once memory reclaim evicts a discarded folio, a subsequent read fault
+through that mapping enters ext4_mpage_readpages(), which zero-fills a
+discarded delayed-allocation hole and marks it uptodate instead of failing
+with -EIO/SIGBUS, or reads stale pre-write disk blocks when the device is
+still readable (as with EXT4_IOC_SHUTDOWN).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219042308.1060=
-00-1-sunjunchao@bytedance.com?part=3D3
+00-1-sunjunchao@bytedance.com?part=3D2
