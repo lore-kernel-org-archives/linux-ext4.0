@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797717861;
-	b=b2VVrXYOd3s2fZ5GbN3KKR/bXqQoJtVhRlLBJFk+2aaEahUIPJDF0ViPU4y8ZdL9oM7T
-	 2J2fHch0Se05/vZQcxMYaHt08GcpcSwxQ1GjQqM33S1ogQcfwCW1V+aK45TJ+giiZhJec
-	 3WiV3WsJZT/QDLgeUL1tJNTTZjsJfYMbbfKL31Qs1pd+cXC3a8eN2mkUFe8auipVIYH3S
-	 ZbC8+mVk0qiTnRRQK9cJVmvl3Oi1PU/aJAQZkZOt0LW+2bcVgcygqFcg9g5/SlmNz2krk
-	 IzlJlAoXnaoAEft/6WNEWYWo63UDUlmM/hjynKtsrSint5A0m0gw/MFC/nkfnQNS/YQ==
+	t=1797718895;
+	b=nDX9rn6SYoIgqy8El63xCWhGeRK++9P0PZhtEalVDZDu0OZgl80sO0Jr7Rrv8MCGvBmb
+	 2RfvczoEUGSTT4E3ZcrBMMKOVDZ25p8sfbvSDR3rsgFfdSQpDkR4sbLSgfcYXFD5w55J+
+	 cYzTNqS9gHeNJbDIfVlrZCD2RZULg15fpM6/ikwUaOisfkzvtze5uo9UBke3AOFS8l3lH
+	 6SYyB+dH1FREeQ0HDyYeGRYxkz/wZua5tN2HUxc5ofGwIpRCYv27dMEo9+0gzSEXCpAML
+	 VrSM+4B10y3yJHpOcVt5Il2ZTvJWVDXSYyBetGl+3x/QgCoesboEkue2N9+RNVmkNTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797717861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718895;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=2e2NypI429tkJD7PmWm1CZJuS7rW4OySV3bIOw2a5ks=;
-	b=xJApY9STMfGRtHLdI7Fb36VsDp7yHSFWswpT+HVnvm1I9ZB3kQ5OZIvxBYv/hBQ6AGJa
-	 Nd7csIb8TAWXnHdDhjj/XLheO1mR9HBXXBvY91T8joykpLqMvAGifljnL9xIhkP2YgXhz
-	 dkM7x9pXJsT7Y4j8jDAN6z5vMHVjsESe/K9g0/ref4peSW50na8zMHEMOV52XZMrYCzFL
-	 SO8J52INC3l80Hcs1Jl9/BBEe17eTaHPfllhu3T7SHpizhZL1GI5pvSL9K3Phxfw5FVEV
-	 6Ol+HLC/jmxRSG1az5/Ip6dJNByscGNiKareYevDh4/KJiwSzW2qHHzxDnBN2twDSUg==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
+	b=U/9kMgHR8XIwFve5COmshL/fmCSitnx+Lg1HrOyPq45DC4Pd1wS7AL0r1iDUzlvOh+sa
+	 7raBkbKUoJM9nWgW40Ox0iO9bOXWNxalEiCf5mZhgQ7oshrkle/g5rGzmP0WkW6XmCCAM
+	 jHlr4DYTkUQJRiDbcsVz01MpsoK4d69j8CrfUeoIXaAHcO0p2PH0biPa+MiwiaVhn3v0T
+	 DKlQ1QHonaDbxnx8gQakij79m1LdwsC74XWuIYLQua+wn0kA/iGVQUoXIAgTOk9n+0qq3
+	 TJLqItrmrYQg+1ZWQ5Kn/PorwM03HqmPY03HzB/7XE4DaIvSAGoiP3lFC96NauSBjOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=e2b.dev;
 	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=ekSOmB+G;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=LwUy30iP;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319A7606A332
-	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 22:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319A7606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0AA606A32F
+	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 22:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0AA606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=ekSOmB+G
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so17204045e9.1
-        for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 14:04:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=LwUy30iP
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef905a6745so123615f8f.0
+        for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 14:21:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797717859; x=1798322659; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2e2NypI429tkJD7PmWm1CZJuS7rW4OySV3bIOw2a5ks=;
-        b=ekSOmB+GRl/X7ssMOFUN+QmsrOKtVnI87GDjJMTk170nEg1JF9VzXOqGhLF5sIKR1L
-         pCl0tzM5iTALaFnE3SmQSyPnTP/2F1MBJ+sOP4laoe0VUZ+ziKqR9OrpKIsiBC7/7PVN
-         NjwJYAGgo2m9QNM5c4REpmRYL5STQwpopw/tamZ2a6BlGKFvIt7FEosp4ZciClOXmdsa
-         gSYgnvnI34DKzz09Z6zoJJtjkLpxWmzdKT6joHznOcvG01XirBV+3rOxnM7nay4F2hPK
-         I2tN8ZbS1nIXfgW8tXsQmrerCMoBkfGqEuhJtl5XkamrdmmnKrE/CdnD7ccd7yYaJrS5
-         SpuQ==
+        d=e2b.dev; s=google; t=1797718894; x=1798323694; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
+        b=LwUy30iPuZlSnwBKR+ZRNlQwNuif7QhPmKD2+o9C+EaqhqDObrpuIMgCEmRlVixInU
+         pwQP+kqAtqUN3u14r6vkKqO/AHx58mBx88TMwcbFqtSRz4781VCCwcpBAz16/ZTj9dzK
+         mo6NNXBarARnOAHy5RFoDnMoVX7AZvpCzKfcBoQKyHstOR4tOxlKg+cwOpFTTzgCiMSt
+         +dONWPid+ztWXytHJN8okNwDXW6ohqu+wvn3FtVdOTJoKiqf0wbNBo6O8P6OStccd0E8
+         YQn6nNeV6QG1UWJSls1v3slyZAtbFP7T+uYhgWJwLNJJS9rr2V98VFI3SQuGwpvuIm8Z
+         DRRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797717859; x=1798322659;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2e2NypI429tkJD7PmWm1CZJuS7rW4OySV3bIOw2a5ks=;
-        b=yGEBWHtozGhg1lvn/hAmClnc0+0FbJzq5sxC5NKHm0IcnQgPqRcyDDrRlnTfB1KpDo
-         saHLIj/zIwOjYWsQMd/mXx526t+sNYeigYVTpa6BfhhdDRqlgdhYJckZr6ftKDq0DOlV
-         5N1gk9uma5JAoHmZAwl0Ro3PJlOdCWPv22Qvg+yCjKbwWG5Mk5pf+/S0Wet/OK3Z2wzB
-         swLXhFsnUuJPIWfcxI/qtAO8ihd+5I05B4eO9y2JN3eSHhwsjWTZPB0P2WvAy6A8q9KA
-         44HNvyRx1y98mvi/91+IXwOss/mFH7tImj5ToBYuRsHVO3Tgo/XmFpSXDeNlh3jQ8Hdw
-         lvuA==
-X-Forwarded-Encrypted: i=1; AL+hErEetPa2i7U/jYnH2/kXM+bN01OLwjoyhqCbLmZUzsEsVU+JCJGJ5HcM65WDwelp9SWww9mf40+DSJYC@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2dofEa7/gb54vsmnh1SKMUw3xony8kLgk75CHWQNPVjZOn7aJ
-	VNNS+Dmy0pFd4wTThXjI0+Ee9YFRW8xcuyN5c7l5aB2RTlF2p1B2V8mmU5kMAxR1/uw=
-X-Gm-Gg: AZFdTZfKCnYnk+J4yDzL6eO7bbDnPN/PWeqc4megDRps8tN5yDq0A+hX54dPloLY/0g
-	OylaMSkgwyP7sT+5D2XLUyx2Hyxt0sqGEaQoa+WBNz/ZMfLwLi9mdXG9MUIHKEaBMv36+QgKcGo
-	Eyc24316fQ5X/Eyoa3+ec05jVzv5FURFHkpd412a4imv8WtzBDx2jy4b8PR2SFxD74S1YHdaBL1
-	v1fSyDltBRdB26LtW1Mxd44RkkF0wfQ1m4/e2xMsF+1V/gpZZE2ioJQMuH1D00B6i3xYXM8Buqw
-	J2q9Spu7YCq5wI3dDNb37O4gfJrd1O0qfCl/QU4oJ0FTzH/+5P37850R751T+0DPqMMND4rSW6E
-	ZTh5C6fDKaJsUQVn3/jwhWeR9WJEKEhQ5pugxLODtDuuGeHfRN/Kx1nx/IhoQPMnjpHVywCKaD+
-	8L/HWaiDVEIecj3jRqJHFctSkdurf3rAMoXPYIA79Spvl03zLBpAjSvfo+dcUCkHm4Yy8yFSzvd
-	jPsY9hlrkGRRSZPS5jhpW417e9zysRvp26W65SUMaiwPOtxCb5yDFbpoWGdqWptzOhbQ72tmmJ+
-	orLeLsm05X/a78QdnhULZ1Up187hg7tb+SKrFtzAYwi3
-X-Received: by 2002:a05:600c:a09:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bdb258ba00mr46053665e9.16.1797717859526;
-        Sat, 19 Dec 2026 14:04:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797718894; x=1798323694;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
+        b=1liFTnDo4A/yLs9WGDaQgzlC5Pno07aCu25gc8OT0nJUwuPsScFgEtwQ11vGfDMCYg
+         Pnh2NijfDy07qzfcTL9NWTQzazDQqx4KvN2fohlp8z/HOWkEr31pCxcNZtfLbSAKQdt8
+         JHWYvd9s351yuljoWBZfuI0KNTpsxPcl2MpT7bYjTuQvBdMcBsEczZq0RMGyxeePT0hV
+         kQYuPe4T+ynwLtGO07NaIQd5vnyAFuBoKTaj3AT527tn2Nk6WA2VMEFFrIbfsRCSpUd+
+         PC2zEX5VieRZ2/s7j8cZ0QGRrbPldF0mAnWbFCUOTyhBawprXmKVvbZBpHMDrsZjH3Uw
+         pg2w==
+X-Forwarded-Encrypted: i=1; AL+hErH8eiosYrn+3H4gBXv9OIr1Du5IH0UTonNN5fVPdklO3I4YYJ5fO4TioY5CyWgzHW3b0vLiD1jdE1SR@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2XjWBp9LkkRQKNklm0HCE7ROe8FjnSq1YxpYu31QqAaub6iyQ
+	E4wUNr69Yx1BTkBpH22n4tkprwfTGBk3hfRlkvMMkMeO0j+ePEcZpmBNbrDKesrMKmE=
+X-Gm-Gg: AZFdTZee88o0tAh9FPwUWMCEqZT3+0ul05pG7jH77gDjIW9elzRXypuyMpiDZePQ6iQ
+	eKNYiQagTunW06iTDBUAleaNcPYBRal0es+A4CyRiLBQ7trPKEqFEa0PKRwJLmVx1W8XEBiLOPc
+	VFwedyKXiXL9e5JJzHLUjXe0/XN+UKIac5N+rDYZH9yAspRU4qcmEwuz+vekQg5QnYUf9Jg0uyP
+	xtuUk5rQa+kDLZX5DhmELqWGX8l/0L9OPrqDjedHlRxrXEeQgyWnJX1VQIO67mVrWkKW4YRgVOe
+	2l0pX+EBugloiDPN0k5fsiZk+xIBdKycPPc/GvMM8vaF2TcpzVsGd1dkl7Zolyql9TMhHdWERon
+	8gVLPvSEIN/Evn/FVx/gx5yAVHU6aly6VvQgzQVgIz/j/1BR9zwA9SWhPMCZp/182VjofVdYNQK
+	axc5PO0bpH+5+v4fHVpggvb8+a7e1tI2zhgOEXGt6ztKk/bIcPeT6p2GR0+U26lUe8KRKvibNXU
+	nKx/qa4ZVz915PhqhhsNeBj/ddsfHw0qKOMEgH8op0CBx4oKTW7x8/XkxSgobRmeHHJPX0eeI2W
+	mlNFwZr8A7+Z0pA5Hhq2EX2fIDuMtjVkAE8dYbPgN/n4
+X-Received: by 2002:a05:6000:184e:b0:4e3:52f0:899b with SMTP id ffacd0b85a97d-4eee24849famr4801404f8f.44.1797718893746;
+        Sat, 19 Dec 2026 14:21:33 -0800 (PST)
 Received: from fedora ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm93790855e9.13.2026.12.19.14.04.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15324sm6418036f8f.8.2026.12.19.14.21.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:04:19 -0800 (PST)
-Date: Sat, 19 Dec 2026 23:04:15 +0100
+        Sat, 19 Dec 2026 14:21:32 -0800 (PST)
+Date: Sat, 19 Dec 2026 23:21:28 +0100
 From: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Deepanshu Kartikey <kartikey406@gmail.com>, 
-	Arbab Haider <arbabhaider649@gmail.com>, Qing Zhang <diasyzhangqing@gmail.com>, 
-	linux-ext4@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/8] ext4: convert regular file inline data through
- the page cache
-Message-ID: <20261219215414-ayb9Bl8tLbWe6ObR-petr.vanek@e2b.dev>
+To: Arbab Haider <arbabhaider649@gmail.com>
+Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, 
+	jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, kartikey406@gmail.com, diasyzhangqing@gmail.com, 
+	linux-ext4@vger.kernel.org
+Subject: Re: [PATCH v2 0/8] ext4: fix data loss in inline data conversion of
+ regular files
+Message-ID: <20261219221859-aycC03Q0xe0J1LrB-petr.vanek@e2b.dev>
 References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
- <20261214130526.1892040-6-petr.vanek@e2b.dev>
- <bdzj7l7jboug5vu2ggm2xlyeiezdrcnhay52u7pi5uxbdltuzy@vo6d7jij2x33>
+ <20261215172821.8087-2-arbabhaider649@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -106,40 +102,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bdzj7l7jboug5vu2ggm2xlyeiezdrcnhay52u7pi5uxbdltuzy@vo6d7jij2x33>
+In-Reply-To: <20261215172821.8087-2-arbabhaider649@gmail.com>
 
-On Thu, Dec 17, 2026 at 04:11:15PM +0100, Jan Kara wrote:
-> On Mon 14-12-26 14:05:23, Petr Vaněk wrote:
-> > +	ret = ext4_block_write_begin(handle, folio, from, to, ext4_get_block);
-> 
-> You cannot really do this. Sashiko outlined details of the race but
-> generally the problem is that this can race with direct IO read which would
-> expose uninitialized block contents. And also there's no good reason *not*
-> to allocate unwritten extent - it will get converted to written on
-> writeback completion.
+Hi Arbab,
 
-ok, thanks, I'll drop this part in v3. I missed the direct IO race.
+On Tue, Dec 15, 2026 at 10:28:22PM +0500, Arbab Haider wrote:
+> In patch 5, what happens if do_journal_get_write_access() fails after
+> block 0 has been mapped? Patch 3 restores the inline bytes on a
+> block_write_begin failure, but this later error seems to skip both
+> rollback and the old orphan/truncate cleanup.
 
-> Otherwise the patch looks mostly ok to me (a lot of Sashiko comments on
-> this patch look bogus because a file i_size == 0 should have
-> !ext4_has_inline_data(inode) and thus we bail early).
+Then the inline data is dropped in the handle and block 0 is mapped but
+not written. Restoring the inline data would not be enough, because
+folio 0's buffer would stay mapped to block 0.
 
-A new file has no inline data until its first write, but truncating an
-inline file to 0 keeps it, so those cases are reachable. With v2,
-fallocate(FALLOC_FL_KEEP_SIZE) on such a file exposes stale data:
+> Is journal abort guaranteed on that path?
 
-  mkfs.ext4 -O inline_data /dev/vda 64M
-  mount /dev/vda /mnt
-  xfs_io -f -c "pwrite -q -S 0x53 0 56m" -c fsync /mnt/old
-  rm /mnt/old; sync
-  xfs_io -f -c "pwrite -S 0x61 0 42" -c "truncate 0" /mnt/f
-  xfs_io -c "falloc -k 0 4096" -c fsync /mnt/f
-  xfs_io -c "truncate 4096" /mnt/f
-  echo 3 > /proc/sys/vm/drop_caches
-  xfs_io -c "pread -v 0 16" /mnt/f    # 'S' bytes instead of zeros
+Yes. Nothing failed earlier in the handle, so this call fails only when
+the journal is already aborted or when jbd2 aborts it itself. The
+transaction that dropped the inline data never commits, so the inline
+data stays on disk.
 
-I'll address it in v3.
+> Ted, Jan, would you prefer the delalloc fix separately and the
+> synchronous changes rebased on top of Petr's series?
+
+Either order works for me, I can rebase mine if needed.
 
 Thanks,
 Petr
