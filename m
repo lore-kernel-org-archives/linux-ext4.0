@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757480;
-	b=dbhZ03rlUEtTdAeEgOqMuJy+ncZyE/Z/tCW/xBfW+gx4CuvDhXQZAeVWmNLjJJ77ZKVi
-	 zQmremZfwKTJzbJSMO5C+HJWskmUskMYKv/xf1xpnA6DM21xigca5C7vE8h1k7FSr/fHX
-	 ZU8aAd1L9rvjFz4vqdrgcwsSdwLA7vAujTiFn3pz7Ct62+O0z3PNH86BGLSBWm1LlIsfd
-	 xsA/WmNh50Finj0gxuYczVGI0eroUJiZ6EGdlZVfIxhcAeFnKQ8PTZtW+N3mDRbmaKBG/
-	 HgnE4swq2VF9Cp3LUxXTf+bvoRKWSSwzy4HvRTBW3QqMrO93+X2lFhVsuQC3s25U7WA==
+	t=1797757501;
+	b=k2b9vGm+MxAGaiQB8bedFuEpAZIBdJL55/DWb0uunvGjqiWQ/tAZz9dM/CwjJgMCcKDl
+	 uLW8PPhvTH0r47paG3YMQ5bteRWBh6ncNeclS7IMj5k/XZGrgCmIDj9oMl8TdJX1dcnqX
+	 oJ2yhQGaycxoiFj+kfhVi6f9oKRtnf+jd+TtAqmQ3z26l760hIYup/kF8cK1l6K6zyg73
+	 xI6aHObN4D6FQQuHdY7x1DKiZqVLzk/nCxmLBquLZrH3ee4RI9qatr3I6ERCzqYUkbo3I
+	 E7uY1n5QLUUqbOkXobMn42NwrrCCEjQxqF7yHJ5tIB+Xifcw/cC/R/Ogfyy9MaxLTAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757501;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SUFSeX5KB29z5BxNTX20LpMdaQlRWrw46rnxTA93DZo=;
-	b=TZOhA+gIeAEUU3Tpzgn+b8nl8C8ukINJwZnplqCnm7FhQIqsR9kU/difa0nzKA45Oqmc
-	 TmMPSMBLrUttfda0rJ2D2l1ot299XHRbd9zVStsGhCAxsdICNt6g1MOP7GPt+YJeg/IYf
-	 dL6BTe1+IuyLcg8wPkKE3Rve2y4y3OgDi4yIfwW85ohq+DMHrlu1cYbeuOvUkwEgblRtV
-	 91/9XS3ND+zsvpeeP32KmM0F5jQC/zyj9ehLorRht73JZyjnrlwG3ea7iepEy4hgTYF35
-	 aAK803g1FC2oPyCH8DSIEiseqLO9dUzP4XHkO2WHgd5ACn+6rdjdj50pQtDfk3iiN4w==
+	bh=/V+BxO8lIFtCdyEhe4+dpNmjPaFPkPagqaSZ/BWVnTY=;
+	b=kyLKWyDwyh3xzynFhPonTNPTyK1zJyloN2IQnRHAFNZbuo5he3S1yobsX1hr/Wh0gxGT
+	 3StvZitEugvWY7bpiL1cO2KU1M/s3R4HRM7eCENAp+yKUw7YwuNnWYqGrQ5IqHWHHMHyH
+	 65VQFDwq10ZEJh1r5NAZ1lGkXs4GflEk6Cty/R8k6Mi16LeLaoGEIq1ZiBuINesjd//CB
+	 1A33xVfvdhggendAmccF4O7a/Xw+TmozfJHlv8KXCUWc7L00SDdONyqk3LIS1EfXUhhwT
+	 i4Py0VZ2As28qYOQxS8abfsZIUKY3DsoY2fsEzG48BsezIiZlNq9oqmF9TJF2zOL8oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgIlUsbC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpmAhn1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4FF606A31A
-	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 09:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71B8606A32F
+	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 09:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgIlUsbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCE21F000D9;
-	Sun, 20 Dec 2026 09:04:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpmAhn1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5EC1F000DC;
+	Sun, 20 Dec 2026 09:05:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797757479;
-	bh=SUFSeX5KB29z5BxNTX20LpMdaQlRWrw46rnxTA93DZo=;
+	s=k20260515; t=1797757501;
+	bh=/V+BxO8lIFtCdyEhe4+dpNmjPaFPkPagqaSZ/BWVnTY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IgIlUsbC1ZfYXyBElrYuu28hxpnFAFXqe4/bmDqZDyIpiAkJbwmXbBzwH3wVbNWJf
-	 jZ5EfppOQfFLbwxBWBBIRFL185zsjDnbtTMhTagUCvcHHVOATjk6mgKnA6JJBxp9hf
-	 ab9k/0iJdeA/Z64yRn4JWt/Af9yObUkStornx4nRA9sNcjbsU4MnXU3Fpeyvm9ymS7
-	 graPCvwDzN2PLhIF7NIgQRXwOJddPFuovNmT7SJ4QgmgLXJrAR0ZByKBXVuigqaGk9
-	 YFAIoFjiMe1SGbBgj7nojWcA1gyovTb4KstpmgoQKKG0D/VoIXxzAPX25RkZvVozOL
-	 pnMOxWdBYwk7Q==
-Message-ID: <sashiko-outbox-280193@kernel.org>
+	b=bpmAhn1IVJd5YEfSyS7k0fzyRT1Ufi/Mk2Tn2rUAZmMONXDLMeggfl2Uz5nOQrOIp
+	 JvSlm5zxRnBp71n3XsxodmAIfekereOkhx0TWR4aQfY17Umm31ZevFF9sYt67Qohrf
+	 BCX5jD+2RZCk84rXUjjR03s0k3wAXDEQFdWSEhxC81SBEr+SvsKyeRKpD5WKCNtbB1
+	 DYTgH6L4F1uD2hgbpv86d3ZkBQbxBaQSl0Umnwjiv2xDC+imjJRQ871nN+SySswMCl
+	 In7iKQJlBeKI0enIMNItcfcPD+0M4JAecTj5ZHHCfw7pUijyE7cDdU5I8dfkhIgDes
+	 YfIutqoDk3NTw==
+Message-ID: <sashiko-outbox-280194@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 07/14] ext4: add support to track convert pending
- ranges in ext4_map_blocks()
+Subject: Re: [PATCH v3 08/14] ext4: add tracking for unwritten
+ to-be-converted ranges in dio write path
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ojaswin Mujoo" <ojaswin@linux.ibm.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-8-4c55cd5fb5ae@linux.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-8-4c55cd5fb5ae@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,221 +61,198 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:04:39 +0000
+Date: Sun, 20 Dec 2026 09:05:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] ext4: double lock and ES rewrite on cache miss in
-  ext4_map_blocks()
-- [Medium] ext4: redundant ES write lock and split on CONVERT_PENDING
-  cache hits
-- [Medium] ext4: retry cascade dropping down_read(i_data_sem) in
-  ext4_map_blocks()
-- [Medium] ext4: ext4_map_blocks() clamping on CONVERT_PENDING demotes
+- [High] ext4: unprivileged CONVERT_PENDING slab pinning on failing DIO
+  writes
+- [High] ext4: unmerged CONVERT_PENDING ES entries break multi-block
   atomic DIO writes
-- [Low] ext4: EXT4_GET_BLOCKS_CONVERT_PENDING unused in
-  EXT4_EX_QUERY_FILTER
-- [Low] ext4: CONVERT_PENDING entry left pinned if
-  check_block_validity() fails
+- [High] ext4: i_data_sem to GFP_KERNEL fs_reclaim lock inversion in
+  ext4_iomap_begin()
+- [Medium] ext4: premature CONVERT_PENDING marking on partial
+  IOMAP_ATOMIC writes
+- [Medium] ext4: post-marking fscrypt_limit_io_blocks() leaves stale
+  CONVERT_PENDING
+- [Medium] ext4: IOMAP_NOWAIT DIO writes block in ext4_iomap_begin() on
+  unwritten extents
+- [Medium] ext4: lock contention and ES fragmentation on unwritten DIO
+  overwrites
 --
 
-commit f5b3bd8e334540d2ebba0a400ad68e2f1da63d6a
+commit 4a14c3fd55300a3b8c66b19a98dde3953b12bd69
 Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 
-ext4: add support to track convert pending ranges in ext4_map_blocks()
+ext4: add tracking for unwritten to-be-converted ranges in dio write path
 
-This patch adds the EXT4_GET_BLOCKS_CONVERT_PENDING flag and updates
-ext4_map_blocks() and ext4_map_create_blocks() to record unwritten extents =
-as
-EXTENT_STATUS_CONVERT_PENDING in the extent status tree under i_data_sem.
-
-> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> index dc2c181337a16..46a237decceb9 100644
-> --- a/fs/ext4/ext4.h
-> +++ b/fs/ext4/ext4.h
-
-[ ... ]
-
-> @@ -767,7 +773,8 @@ struct ext4_new_flex_group_data {
->   */
->  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
->  				 EXT4_EX_NOFAIL |\
-> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
-> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
-> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
-
-[Severity: Low]
-Is EXT4_GET_BLOCKS_CONVERT_PENDING actually used by any callee of
-ext4_map_query_blocks()?
-
-ext4_map_query_blocks() is the only user of EXT4_EX_QUERY_FILTER, and neith=
-er
-it nor ext4_ext_map_blocks() or ext4_ind_map_blocks() inspects this flag.
-ext4_map_query_blocks() still caches unwritten extents as
-EXTENT_STATUS_UNWRITTEN, while ext4_map_blocks() marks them convert-pending
-separately later.
+This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING from ext4_iomap_alloc()
+and ext4_iomap_begin() on direct I/O writes so that unwritten extents about
+to be converted are tracked in the extent status tree.
 
 > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 922ba406fdc5a..52ac425b2cffe 100644
+> index 52ac425b2cffe..ac4ee98fb6e4b 100644
 > --- a/fs/ext4/inode.c
 > +++ b/fs/ext4/inode.c
-> @@ -745,6 +745,9 @@ int ext4_map_create_blocks(handle_t *handle, struct i=
-node *inode,
+> @@ -3990,7 +3990,8 @@ static int ext4_iomap_alloc(struct inode *inode, st=
+ruct ext4_map_blocks *map,
+>  	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >=3D i_size_read(inode))
+>  		m_flags =3D EXT4_GET_BLOCKS_CREATE;
+>  	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+> -		m_flags =3D EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
+> +		m_flags =3D EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
+> +			  EXT4_GET_BLOCKS_CONVERT_PENDING;
 > =20
->  	status =3D map->m_flags & EXT4_MAP_UNWRITTEN ?
->  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
-> +	if (status =3D=3D EXTENT_STATUS_UNWRITTEN &&
-> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
-> +		status =3D EXTENT_STATUS_CONVERT_PENDING;
->  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
->  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
->  	map->m_seq =3D READ_ONCE(EXT4_I(inode)->i_es_seq);
-
-[Severity: Low]
-Can this leave an unreclaimable EXTENT_STATUS_CONVERT_PENDING entry pinned =
-in
-the extent status tree if check_block_validity() fails?
-
-After ext4_map_create_blocks() returns, ext4_map_blocks() calls
-check_block_validity() and returns -EFSCORRUPTED without clearing or
-downgrading the entry.
-
-On a corrupted filesystem mounted with errors=3Dcontinue, the caller never
-submits I/O or runs endio conversion, and ext4_es_must_keep() prevents the
-shrinker or ext4_clear_inode_es() from reclaiming the entry until the inode=
- is
-truncated or evicted.
-
-[ ... ]
-
-> @@ -821,7 +823,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *i=
-node,
->  	else
->  		ext4_check_map_extents_env(inode);
-> =20
-> -create_retry:
-> +retry:
-> +	map->m_flags =3D 0;
-> +	map->m_len =3D orig_mlen;
->  	/* Lookup extent status tree firstly */
->  	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
->  		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
+>  	if (flags & IOMAP_ATOMIC)
+>  		ret =3D ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
 
 [Severity: Medium]
-Does clamping map->m_len to a single extent_status entry here demote atomic
-direct I/O writes on contiguous unwritten extents to the slow path?
+Can passing EXT4_GET_BLOCKS_CONVERT_PENDING on IOMAP_ATOMIC writes pin
+unreclaimable EXTENT_STATUS_CONVERT_PENDING entries on partial prefixes
+when no deferred end_io conversion will happen?
 
-Marking a sub-range with ext4_es_mark_convert_pending() splits a cached
-unwritten extent in i_es_tree, because ext4_es_can_be_merged() will not mer=
-ge
-EXTENT_STATUS_CONVERT_PENDING with an adjacent EXTENT_STATUS_UNWRITTEN entr=
-y.
-ext4_map_blocks() only looks up the single entry at map->m_lblk and clamps
-retval and map->m_len to its length.
+In ext4_map_blocks_atomic_write(), ext4_map_blocks() marks a partial
+unwritten prefix as CONVERT_PENDING before checking ret =3D=3D m_len and
+falling back to ext4_map_blocks_atomic_write_slow(), which converts
+synchronously with EXT4_GET_BLOCKS_CREATE_ZERO.  If the slow path or
+ext4_force_commit() fails, that prefix stays pinned as CONVERT_PENDING.
 
-When an IOMAP_ATOMIC write spans both sub-ranges of the same contiguous
-on-disk unwritten extent, ext4_map_blocks_atomic_write() sees ret < m_len a=
-nd
-falls back to ext4_map_blocks_atomic_write_slow() with synchronous zeroout =
-and
-ext4_force_commit().
+The same happens in ext4_iomap_begin() before checking ret =3D=3D orig_mlen:
+on a mixed mapping starting with an unwritten extent, an RWF_ATOMIC |
+RWF_NOWAIT write marks the leading prefix CONVERT_PENDING and then
+immediately returns -EAGAIN from ext4_iomap_alloc() without submitting I/O.
 
-[ ... ]
+> @@ -4060,7 +4061,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t o=
+ffset, loff_t length,
+>  		 * especially in multi-threaded overwrite requests.
+>  		 */
+>  		if (offset + length <=3D i_size_read(inode)) {
+> -			ret =3D ext4_map_blocks(NULL, inode, &map, 0);
+> +			ret =3D ext4_map_blocks(NULL, inode, &map,
+> +					      (flags & IOMAP_DAX) ?
+> +					      0 :
+> +					      EXT4_GET_BLOCKS_CONVERT_PENDING);
+>  			/*
+>  			 * For DAX we convert extents to initialized ones before
+>  			 * copying the data, otherwise we do it after I/O so
 
-> @@ -898,10 +903,28 @@ int ext4_map_blocks(handle_t *handle, struct inode =
-*inode,
->  		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
->  			goto out;
->  		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
-> -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
-> -		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
-> +		    (flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
-> +			      EXT4_GET_BLOCKS_CONVERT_PENDING) &&
-> +		     !(flags & EXT4_GET_BLOCKS_CONVERT))) {
-> +			/*
-> +			 * If the extent status tree changed since the lookup,
-> +			 * the mapping is stale and must be looked up again.
-> +			 */
-> +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
-> +				down_read(&EXT4_I(inode)->i_data_sem);
-> +				if (map->m_seq !=3D
-> +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
-> +					up_read(&EXT4_I(inode)->i_data_sem);
-> +					goto retry;
-> +				}
-> +				ext4_es_mark_convert_pending(inode, map->m_lblk,
-> +						map->m_len, map->m_pblk);
-> +				up_read(&EXT4_I(inode)->i_data_sem);
-> +			}
-> +
->  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
-> -			map->m_flags |=3D EXT4_MAP_MAPPED;
-> +			if (flags & EXT4_GET_BLOCKS_CREATE)
-> +				map->m_flags |=3D EXT4_MAP_MAPPED;
->  			goto out;
->  		}
+[Severity: High]
+Does marking CONVERT_PENDING before DIO validation allow an unprivileged
+user to pin unbounded, non-reclaimable struct extent_status slab memory
+without doing any disk I/O?
+
+The commit message assumes stale CONVERT_PENDING entries only occur on rare
+I/O errors, but __iomap_dio_rw() calls ext4_iomap_begin() (and
+ext4_iomap_alloc()) before iomap_dio_bio_iter() checks DIO alignment or
+bio_iov_iter_get_pages() pins user pages.  A block-aligned O_DIRECT write
+with a PROT_NONE buffer (or a misaligned write, since ext4_should_use_dio()
+permits dio_align =3D=3D 1) marks the range CONVERT_PENDING and then fails =
+with
+-EFAULT or -EINVAL without submitting a BIO or running end_io.
+
+Issuing failing 1-block writes on alternating blocks of a preallocated
+unwritten extent prevents merging in ext4_es_can_be_merged(), splitting it
+into separate EXTENT_STATUS_CONVERT_PENDING nodes.  Because
+ext4_es_must_keep() keeps them unreclaimable and ext4_es_cachep omits
+SLAB_ACCOUNT, an unprivileged process can pin gigabytes of uncharged slab
+memory at CPU speed and bypass container memory.max limits.
+
+[Severity: High]
+Could calling ext4_map_blocks() with handle =3D=3D NULL and
+EXT4_GET_BLOCKS_CONVERT_PENDING trigger an ABBA deadlock between
+i_data_sem and fs_reclaim?
+
+Because ext4_iomap_begin() has no active journal handle and does not enter
+a NOFS scope, ext4_map_blocks() acquires down_read(&EXT4_I(inode)->i_data_s=
+em)
+and calls ext4_es_mark_convert_pending() -> __ext4_es_insert_extent().  If
+the initial GFP_ATOMIC allocation fails under memory pressure, the retry
+path calls __es_alloc_extent(true) and __alloc_pending(true) with
+GFP_KERNEL | __GFP_NOFAIL, entering direct fs_reclaim while holding
+i_data_sem and inverting ext4's transaction-start -> i_data_sem lock order:
+
+CPU0                              CPU1
+----                              ----
+down_read(&inode1->i_data_sem)
+                                  ext4_journal_start() (txn T)
+fs_reclaim -> ext4_journal_start()
+  (waits for txn T)
+                                  down_write(&inode1->i_data_sem)
+
+ *** DEADLOCK ***
+
+CPU0: ext4_iomap_begin() -> ext4_map_blocks() ->
+      ext4_es_mark_convert_pending() -> __es_alloc_extent(true) ->
+      super_cache_scan() -> iput_final() -> ext4_evict_inode()
+CPU1: ext4_dio_write_end_io() -> ext4_convert_unwritten_extents()
+
+Using GFP_NOFS | __GFP_NOFAIL in __es_alloc_extent(true) and
+__alloc_pending(true) (or wrapping with memalloc_nofs_save()) would avoid
+this lock inversion.
+
+[Severity: High]
+Will unmerged EXTENT_STATUS_CONVERT_PENDING entries split a contiguous
+unwritten extent in the extent status tree and cause multi-block
+IOMAP_ATOMIC writes to zero over an in-flight CONVERT_PENDING range?
+
+ext4_es_can_be_merged() refuses to merge adjacent
+EXTENT_STATUS_CONVERT_PENDING and EXTENT_STATUS_UNWRITTEN entries, so a
+concurrent sub-cluster DIO write (or a stale CONVERT_PENDING entry) splits
+a contiguous bigalloc unwritten extent in i_es_tree.  When a multi-block
+IOMAP_ATOMIC write queries that extent, ext4_es_lookup_extent() stops at
+the boundary and returns ret < orig_mlen, causing RWF_ATOMIC | RWF_NOWAIT
+to fail with a spurious -EAGAIN.
+
+For blocking multi-block IOMAP_ATOMIC writes,
+ext4_map_blocks_atomic_write() treats the truncated ES lookup as a mixed
+mapping and falls back to ext4_map_blocks_atomic_write_slow().  That path
+calls ext4_map_blocks() with EXT4_GET_BLOCKS_CREATE_ZERO ->
+ext4_issue_zeroout() and ext4_force_commit(), synchronously zeroing the
+CONVERT_PENDING blocks on disk and clobbering an overlapping in-flight DIO
+write.
 
 [Severity: Medium]
-On an extent status cache miss, does this double-acquire i_data_sem and
-i_es_lock and immediately rewrite the entry just cached?
+Is CONVERT_PENDING left pinned on unmapped blocks when
+fscrypt_limit_io_blocks() shrinks map.m_len afterward?
 
-ext4_map_query_blocks() runs under down_read(&i_data_sem) and caches the
-unwritten extent as EXTENT_STATUS_UNWRITTEN under write_lock(&i_es_lock).
-ext4_map_blocks() then drops i_data_sem, only to re-acquire it here, re-che=
-ck
-map->m_seq across the unlocked gap, and take write_lock(&i_es_lock) again to
-overwrite the entry with EXTENT_STATUS_CONVERT_PENDING.
+On an inline-encrypted file with FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32
+crossing a 32-bit DUN wraparound, fscrypt_limit_io_blocks() truncates
+map.m_len after ext4_map_blocks() or ext4_iomap_alloc() has already marked
+the full unclipped unwritten range as CONVERT_PENDING.  For IOMAP_ATOMIC,
+ext4_iomap_begin() then hits WARN_ON_ONCE(1) and returns -EINVAL without
+submitting I/O, leaving the whole extent pinned; for non-atomic DIO, the
+truncated tail blocks stay pinned if the shortened BIO fails.
 
-This happens on every unwritten-extent cache miss with
-EXT4_GET_BLOCKS_CONVERT_PENDING, including writeback paths that pass
-EXT4_EX_NOCACHE.  Recording EXTENT_STATUS_CONVERT_PENDING directly in
-ext4_map_query_blocks() while i_data_sem is already held would avoid the ex=
-tra
-lock round-trip and rewrite.
+Clamping map.m_len with fscrypt_limit_io_blocks() before calling
+ext4_map_blocks() or ext4_iomap_alloc() would avoid marking blocks outside
+the returned mapping.
 
 [Severity: Medium]
-Will this take down_read(&i_data_sem) and exclusive write_lock(&i_es_lock) =
-on
-every cache hit for an extent that is already EXTENT_STATUS_CONVERT_PENDING?
+Does ignoring IOMAP_NOWAIT here break the non-blocking contract for
+RWF_NOWAIT and io_uring writes to cached unwritten extents?
 
-ext4_es_is_unwritten(&es) returns true for both EXTENT_STATUS_UNWRITTEN and
-EXTENT_STATUS_CONVERT_PENDING, collapsing both into EXT4_MAP_UNWRITTEN.
-Concurrent or repeated writes into sub-ranges of an already convert-pending
-extent therefore still call ext4_es_mark_convert_pending().
-
-That acquires exclusive write_lock(&i_es_lock), invalidates tree->cache_es,
-and splits and re-merges extent_status nodes in __es_remove_extent() and
-__es_insert_extent() for a no-op status change.  Tracking whether the lookup
-already found EXTENT_STATUS_CONVERT_PENDING would let cache hits skip this
-path.
+Previously, an ES-cached unwritten extent on the overwrite fast path
+completed under read_lock(&i_es_lock) without sleeping, while
+ext4_iomap_alloc() enforced IOMAP_NOWAIT by returning -EAGAIN.  Now
+ext4_map_blocks() unconditionally blocks on
+down_read(&EXT4_I(inode)->i_data_sem) and calls
+ext4_es_mark_convert_pending(), whose retry path allocates with
+GFP_KERNEL | __GFP_NOFAIL, stalling non-blocking submission threads on lock
+waits or direct memory reclaim.
 
 [Severity: Medium]
-Why drop down_read(&i_data_sem) and jump back to an unlocked retry when
-map->m_seq is stale?
+Does unconditionally marking CONVERT_PENDING on every ES-cached unwritten
+overwrite regress multi-threaded DIO scalability on preallocated files?
 
-Under concurrent direct I/O writes to a preallocated file, every endio
-conversion on any offset of the same inode runs
-ext4_convert_unwritten_extents() -> ext4_map_blocks() under
-down_write(&i_data_sem) and bumps i_es_seq:
-
-CPU0 (write submit)               CPU1 (endio conversion)
-ext4_es_lookup_extent()
-  map->m_seq =3D S
-                                  ext4_convert_unwritten_extents()
-                                    down_write(&i_data_sem)
-down_read(&i_data_sem) [blocks]
-                                    ext4_es_insert_extent() /* i_es_seq++ */
-                                    up_write(&i_data_sem)
-  map->m_seq !=3D i_es_seq
-  up_read(&i_data_sem)
-  goto retry;                     <-- re-queues behind next writer
-
-Every submitting thread that blocks behind an endio writer is guaranteed to
-wake up with a stale map->m_seq, release i_data_sem, and loop back to an
-unlocked lookup.  Re-looking up or re-querying the extent while i_data_sem =
-is
-already held for reading would avoid this retry cascade.
+Previously, concurrent DIO writes to a preallocated unwritten file under
+inode_lock_shared() resolved ES hits under read_lock(&i_es_lock) alone.
+Now every submission (even when the range is already
+EXTENT_STATUS_CONVERT_PENDING, since ext4_map_blocks() maps both states to
+EXT4_MAP_UNWRITTEN) takes down_read(&i_data_sem) against concurrent end_io
+down_write(), retries on unrelated i_es_seq bumps, takes exclusive
+write_lock(&i_es_lock) to split the ES tree, and bounces the global
+sbi->s_es_lock when i_es_shk_nr transitions between 1 and 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-ext4-endio=
--zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3D7
+-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3D8
