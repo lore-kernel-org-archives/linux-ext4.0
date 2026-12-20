@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797809348;
-	b=Nn0sgLUQZZj3j2kwbm9v98leOMdf14x4ZHMlef2Jt9jfkB0WXVwwOjBjMuzqiBBeOK9u
-	 mSwF+f6QJJVW4KRjxwlhXFM7Ts6Wy8nwzJz5TQ6+SdMUzpYs8zNfi7xxbYosrh6mciD6i
-	 S/UMOXiqqBopcEyhLRBPv3adQ6NjwpC92jqNhRPxtVUNO07X1jMcjrLlgLHWF3X9aZD4l
-	 zqS/rMe/7fygQhDszyqZ0FI34ho9kX2jQXFbhSJbTk8BS6/iRYBZ1fla+CCieuBHotjZe
-	 Fc2s4NWjTk6W3sR4wtxpJPa/DEh9EeP4qZXhOMPaO8c7t8t3sOikjR6a6vHtFTLsSqA==
+	t=1797809500;
+	b=PCxoKgLM55q3xelB/FVa977Ff9hJ+o5i3MUu4wvqeZSD30lfFXPaB5xTmVr69ldxKf6F
+	 0keYQdXntMxdZPpUs6JxKWjb7LxV03w3LtVseutuJTfS1VEZ0NTAD/I7D1eUEgHuNXyDg
+	 QtNFyKnuAKpxcxqjK3dFz2S0TEUi0Z6etTiCF6ZnV9gromX4lbvhG0LX0TO+TmxFmkV42
+	 eES4HwlqBkbx0mEiNLeGi3/pRur+CFRI5rftdK1U/KAGXLUDzyPLtIBSbL+YX5c3x2aAa
+	 5T5qhcwacRPPqRuhAGKH3ot2Up8WIIDP/M1iE0kqFcYk30HamBINF2k5mYleGz3hbNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797809348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809500;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=F3sFMe74U53NeUec2ITB3oQa4poa+HhO1J+fW3+eoXA=;
-	b=V0jQBunIsVPrRU1IEpri3QMF3f0mBCCmQsk44wcwtFig/qZYPaVUnp0GedqGfB1byo4r
-	 3m3LPKtCSMgLyw/2EGvhBLd9Za09gXPYP2j+IP3P0HSKr8DIDQdGcMN8yPH6hPRb4g2TV
-	 S5J4s2E1G8kAh0loA2ibtTKyLz+E/eltFMd8FqaMxIPg7utyVZU32zikfC8lreOAPpj2v
-	 DJ59w91M1SxBwWGlpzIIJOMA/ga8ZD2ShjoiA7QSA+9XD9IkJkY6yvCbESA3ndfEtO/L5
-	 tP3Gi9HBt0vh3zYmGLwzmXhC12ld8tTE1/7YZ5sWMwa9iG/v4725ypx/KwuLSy0qrHQ==
+	bh=XRU76GvPpU7Ex/LOy0pGlxMFY7dBh0ko/zusezwZZAg=;
+	b=WwnHXk2T0ZfLQByGlDaomf1LjTLLgrNs95Dz/MouJP2Rd4NDFgF+MMOBiK4MElg943fx
+	 pCd6oUlDrA5XiW8FDvQDq64hqVBXUH2SJQkYcmDF2UZq5JMa+QU/ghg1T8TiDpaidifUZ
+	 0qEyd6A3oTBJgmmZKgT0Da32BDTkiODOE41YcSjrx+c/SViq3oeJZRiHOOY5P2S/uXMcI
+	 SL6i2YqK0ne9Nv00iyye5Tn5JOeTTeWxc9wC2P56X8kanmGGdgexb+Z8Xzb39jbvMz+cH
+	 tcH78eierrp30odXcjO/3wP+/ew5AvhG/AzLtSGlxNG/L7QKxzz7EAXDYNHQLtK8H6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aw70bSvk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRwlKmiV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD2F606A31A
-	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 23:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148BA606A31A
+	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 23:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aw70bSvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ED441F000D9;
-	Sun, 20 Dec 2026 23:29:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRwlKmiV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA68A1F000D9;
+	Sun, 20 Dec 2026 23:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797809347;
-	bh=F3sFMe74U53NeUec2ITB3oQa4poa+HhO1J+fW3+eoXA=;
+	s=k20260515; t=1797809499;
+	bh=XRU76GvPpU7Ex/LOy0pGlxMFY7dBh0ko/zusezwZZAg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Aw70bSvkaIKnGYglqeuaiZS4QdfOHCggT/bem5Nwd8yTAF1aEtisVKbz6GF19UJnr
-	 o53bRWtIZikX32q9gkMssm20LZmfj/To1SxdiMlyzW5AeJW4e2Ujt47fDagX655i99
-	 q9YU0Y9nNC6COCa7LCYoODdePe04W4lR3St0xUp2OPsmRZhospDlKZ/ilYglpJ2Eln
-	 LQL9dg3pw8uHMdx7OvqUaY3MZviflzA4y8RHBFbSE73hgXPFpD3ZZP3nbb00lqKjq6
-	 JRy2IixqCZjpm0erNS8OGan/5lgUL6fuMv1plRUqK8gotHfonYU9bplQjR/eRJXeZX
-	 tWy4SvB+sej8Q==
-Message-ID: <sashiko-outbox-280714@kernel.org>
+	b=HRwlKmiVdOWb/kI0rKfAw+NNPiHu2NnZBJHhp6bsdbdSwalyawwy6vso3dUX2UB37
+	 jyvegd5rGv6LopkBka7odRSQqVa/2liPeafmacU11FOG0QfE4ORg40GJghL8yZngQ5
+	 5LrBraPcZwqxLg+PZbB33tl7Ckhh8sr3I6c5RxCE0QlQnzTfUsDElmm0pPMVGnuP/E
+	 4H2J4YdMzyMIh+8Wt4TSXjf8N2Ko/pbW+Tuv2wnPHCa2SyeOlPP1Pyrcl+QbCW7P7S
+	 4bPWA0I+zYxcxBkkYAe98aR1gti5LxqUoLqM84AayP8NEq/62nW1q1ORyTHM/q2lrp
+	 ko+F9NdXSd9EQ==
+Message-ID: <sashiko-outbox-280717@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] ext4: declare the credits of namespace and
- chown handles
+Subject: Re: [RFC PATCH 1/2] ext4: add a journal credit declaration context
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Dilger" <adilger@dilger.ca>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261220230454.1130621-3-adilger@dilger.ca>
+In-Reply-To: <20261220230454.1130621-2-adilger@dilger.ca>
 References: <20261220230454.1130621-2-adilger@dilger.ca>
- <20261220230454.1130621-3-adilger@dilger.ca>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,320 +59,471 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 23:29:07 +0000
+Date: Sun, 20 Dec 2026 23:31:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issues to consider:
-- [High] ext4: ext4_tcred_new_inode() causes spurious ENOSPC in
-  ext4_xattr_set_handle()
-- [Medium] ext4: TOCTOU credit clamping and s_gdb_count race in
-  ext4_tcred_groups()
-- [Medium] ext4: unlocked root i_projid read and TOCTOU race in
+- [High] ext4: ext4_tcred_xattr_set() declares wrong quota IDs and op
+  for EA inodes
+- [Medium] ext4: ext4_tcred_xattr_set() fails ext4_xattr_set_handle()
+  check with ENOSPC
+- [Medium] ext4: ext4_tcred_groups() loses credits and races on
+  s_gdb_count during resize
+- [Medium] ext4: unchecked sb->s_root dereference in
   ext4_tcred_xattr_set()
-- [Medium] ext4: missing ext4_tcred_orphan() in creation and
-  RENAME_WHITEOUT error paths
-- [Medium] ext4: ext4_tcred_xattr_set() under-reserves EA inode project
-  quota init credits
-- [Medium] ext4: ext4_whiteout_for_rename() accumulates mutated tcred on
-  ENOSPC retry
-- [Medium] ext4: ext4_tcred_map() inflates credits on non-extent fs and
-  block 0
+- [Medium] ext4: quota deduplication and TOCTOU races in
+  ext4_tcred_quota_ids()
+- [Medium] ext4: unlocked root i_projid read in ext4_tcred_xattr_set()
+- [Medium] ext4: integer overflows in ext4_tcred_map() and
+  ext4_tcred_groups()
+- [Medium] ext4: multi-extent credit over-reservation in
+  ext4_tcred_map()
+- [Low] ext4: ext4_tcred_xattr_set() omits cloned shared xattr block
+  EA-inode credits
+- [Low] ext4: ext4_tcred_dir_add() omits directory quota and caller
+  contract
+- [Low] ext4: ext4_tcred_grow() uses raw GFP_NOFS and omits
+  sleepable-context docs
+- [Low] ext4: O(N^2) scans and redundant lookups in ext4_tcred_obj()
+  callers
+- [Low] ext4: repeated GFP_NOFS retries without latching in
+  ext4_tcred_grow()
 --
 
-commit 9a6f8e8e9576e813f9763bdf5b1ec2cdb053e881
+commit d065ee244955167cab41dbb1d207914028a3bf5c
 Author: Andreas Dilger <adilger@dilger.ca>
 
-ext4: declare the credits of namespace and chown handles
+ext4: add a journal credit declaration context
 
-This commit converts the namespace creation, unlink, rmdir, link, rename,
-and chown paths to compute JBD2 handle credits via struct ext4_tcred
-instead of sums of EXT4_*_TRANS_BLOCKS macros.
+This commit adds struct ext4_tcred and helper functions in
+fs/ext4/ext4_tcred.c to declare per-operation journal credit requirements
+before starting a jbd2 handle, deduplicating shared metadata blocks such as
+the superblock, inode table blocks, bitmaps, group descriptors, and quota
+entries.
+
+> diff --git a/fs/ext4/ext4_tcred.c b/fs/ext4/ext4_tcred.c
+> new file mode 100644
+> index 0000000000000..5b41b174217b7
+> --- /dev/null
+> +++ b/fs/ext4/ext4_tcred.c
 
 [ ... ]
 
-> diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
-> index 3f24063d50e80..7199644dc51af 100644
-> --- a/fs/ext4/ialloc.c
-> +++ b/fs/ext4/ialloc.c
-> @@ -988,6 +988,48 @@ static int ext4_xattr_credits_for_new_inode(struct i=
-node *dir, mode_t mode,
->  	return nblocks;
->  }
-> =20
-> +/*
-> + * Declare the allocation of @inode, its owner's quota and the xattrs set
-> + * at creation, as ext4_xattr_credits_for_new_inode() counts them.  The
-> + * caller names the new inode with etc_new_key in its own declarations.
-> + */
-> +static int ext4_tcred_new_inode(struct ext4_tcred *tc, struct inode *dir,
-> +				struct inode *inode, mode_t mode, bool encrypt)
+> +/* double the object table; on failure the new object is not tracked */
+> +static bool ext4_tcred_grow(struct ext4_tcred *tc)
 > +{
-> +	const void *key =3D tc->etc_new_key ?: inode;
+> +	unsigned int max =3D tc->etc_maxobjs * 2;
+> +	struct ext4_tcred_obj *objs;
 > +
-> +	ext4_tcred_inode_alloc(tc, key);
-> +	ext4_tcred_quota_inode(tc, inode, EXT4_TCRED_QUOTA_UPDATE);
+> +	if (!max || max > EXT4_TCRED_OBJS_MAX)
+> +		return false;
+> +	objs =3D kmalloc_array(max, sizeof(*objs), GFP_NOFS | __GFP_NOWARN);
+> +	if (!objs)
+> +		return false;
+
+[Severity: Low]
+Should this use memalloc_nofs_save() / memalloc_nofs_restore() with
+GFP_KERNEL | __GFP_NOWARN instead of passing raw GFP_NOFS?
+
+Also, because ext4_tcred_grow() can sleep when the object table grows past
+EXT4_TCRED_OBJS, the documentation in ext4_jbd2.h and ext4_tcred.c should
+note that object-tracking ext4_tcred_*() helpers require a sleepable contex=
+t.
+
+[ ... ]
+
+> +static unsigned int ext4_tcred_groups_sum(struct ext4_tcred *tc)
+> +{
+> +	unsigned int ngroups =3D ext4_get_groups_count(tc->etc_sb);
+> +	unsigned int gdb =3D EXT4_SB(tc->etc_sb)->s_gdb_count;
+> +
+> +	return min(tc->etc_bbitmaps, ngroups) + min(tc->etc_ibitmaps, ngroups) +
+> +	       min(tc->etc_gdescs, gdb);
+> +}
+
+[ ... ]
+
+> +unsigned int ext4_tcred_groups(struct ext4_tcred *tc, unsigned int bbitm=
+aps,
+> +			       unsigned int ibitmaps, unsigned int gdescs)
+> +{
+> +	unsigned int old =3D ext4_tcred_groups_sum(tc);
+> +
+> +	tc->etc_bbitmaps +=3D bbitmaps;
+> +	tc->etc_ibitmaps +=3D ibitmaps;
+> +	tc->etc_gdescs +=3D gdescs;
+> +
+> +	return ext4_tcred_blocks(tc, ext4_tcred_groups_sum(tc) - old);
+> +}
 
 [Severity: Medium]
-Should ext4_tcred_new_inode() also call ext4_tcred_orphan(tc, key, NULL)?
+Can ext4_tcred_groups() lose previously clamped credits if online resize
+grows the filesystem between two calls?
 
-Every caller of ext4_new_inode_start_handle_tc() invokes
-ext4_orphan_add(handle, inode) inside the running handle on error teardown
-after inode allocation (for example in ext4_add_nondir() or ext4_mkdir()
-after ext4_add_entry() fails, and in ext4_rename() for RENAME_WHITEOUT
-when new.inode is NULL).  With the orphan_file feature enabled,
-ext4_orphan_file_add() dirties an orphan file block distinct from the
-superblock.  If preceding operations already consumed the handle's credit
-slack, jbd2_journal_dirty_metadata() hits WARN_ON_ONCE and returns
--ENOSPC, aborting the journal and remounting read-only.
+CPU0                                CPU1 (EXT4_IOC_RESIZE_FS)
+ext4_tcred_groups(tc, 10, 0, 10)
+  old =3D 0, new =3D 3 (ngroups=3D2, gdb=3D1)
+  etc_credits +=3D 3
+                                    add_new_gdb(): s_gdb_count =3D 4
+                                    ext4_update_super(): s_groups_count =3D=
+ 64
+ext4_tcred_groups(tc, 1, 0, 1)
+  old =3D ext4_tcred_groups_sum(tc)   <-- computes 14, not 3 paid
+  etc_credits +=3D 15 - 14            <-- total group credits 4 instead of =
+15
 
-> +#ifdef CONFIG_EXT4_FS_POSIX_ACL
-> +	{
-> +		struct posix_acl *p =3D get_inode_acl(dir, ACL_TYPE_DEFAULT);
+Recomputing old from the live geometry drops the difference whenever
+s_groups_count or s_gdb_count increases, risking jbd2 credit exhaustion and
+ext4_abort().  Tracking the previously charged group credits in struct
+ext4_tcred instead of recomputing old avoids this.
+
+In addition, ext4_tcred_groups_sum() reads s_gdb_count with a plain load
+while add_new_gdb() and add_new_gdb_meta_bg() increment it concurrently;
+READ_ONCE() and WRITE_ONCE() would prevent that data race.
+
+[ ... ]
+
+> +	if (tc->etc_nobjs >=3D tc->etc_maxobjs && !ext4_tcred_grow(tc))
+> +		return NULL;
+
+[Severity: Low]
+Can a failed ext4_tcred_grow() cause repeated direct-reclaim stalls on every
+subsequent untracked object lookup?
+
+When kmalloc_array() fails in ext4_tcred_grow(), tc->etc_maxobjs is left
+unchanged, so every later ext4_tcred_obj() call for an untracked object
+re-enters ext4_tcred_grow() and retries the reclaiming GFP_NOFS allocation
+(up to five times in a single ext4_tcred_xattr_set() call).  Since the table
+is an optional deduplication cache whose failure is handled safely, using
+GFP_NOWAIT | __GFP_NOWARN and latching allocation failure would avoid
+repeated stalls under memory pressure.
+
+[ ... ]
+
+> +unsigned int ext4_tcred_inode(struct ext4_tcred *tc, const void *key,
+> +			      struct inode *inode)
+> +{
+> +	struct ext4_tcred_obj *to =3D ext4_tcred_obj(tc, key, inode);
+> +	int i;
 > +
-> +		if (IS_ERR(p))
-> +			return PTR_ERR(p);
-> +		if (p) {
-> +			size_t acl_size =3D p->a_count * sizeof(ext4_acl_entry);
+> +	if (!to)
+> +		return ext4_tcred_blocks(tc, 1);
+> +	if (to->eto_flags & EXT4_TCO_INODE)
+> +		return 0;
+> +	to->eto_flags |=3D EXT4_TCO_INODE;
 > +
-> +			ext4_tcred_xattr_set(tc, key, NULL, acl_size, true);
-> +			if (S_ISDIR(mode))
-> +				ext4_tcred_xattr_set(tc, key, NULL, acl_size,
-> +						     true);
-> +			posix_acl_release(p);
-> +		}
+> +	for (i =3D 0; to->eto_itb && i < tc->etc_nobjs; i++) {
+> +		struct ext4_tcred_obj *o =3D &tc->etc_objs[i];
+> +
+> +		if (o !=3D to && o->eto_itb =3D=3D to->eto_itb &&
+> +		    (o->eto_flags & EXT4_TCO_INODE))
+> +			return 0;
 > +	}
-> +#endif
+> +
+> +	return ext4_tcred_blocks(tc, 1);
+> +}
+
+[Severity: Low]
+Does the linear scanning in ext4_tcred_obj() and ext4_tcred_inode() create
+O(N^2) overhead when handles approach EXT4_TCRED_OBJS_MAX (1024)?
+
+ext4_tcred_obj() linearly scans tc->etc_objs on every lookup, and
+ext4_tcred_inode() performs a second full scan to deduplicate eto_itb.
+Higher-level helpers such as ext4_tcred_orphan(), ext4_tcred_quota_ids(),
+and ext4_tcred_xattr_set() also discard the returned struct ext4_tcred_obj
+pointer and repeat the lookup (up to six scans per ext4_tcred_xattr_set()
+call).  Passing the looked-up object into internal helpers would avoid the
+redundant scans.
+
+[ ... ]
+
+> +bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id)
+> +{
+> +	u32 cur;
+> +
+> +	switch (type) {
+> +	case USRQUOTA:
+> +		cur =3D i_uid_read(inode);
+> +		break;
+> +	case GRPQUOTA:
+> +		cur =3D i_gid_read(inode);
+> +		break;
+> +	case PRJQUOTA:
+> +		cur =3D from_kprojid(&init_user_ns, EXT4_I(inode)->i_projid);
+> +		break;
+> +	default:
+> +		return false;
+> +	}
+> +
+> +	return cur =3D=3D id && rcu_access_pointer(EXT4_I(inode)->i_dquot[type]=
+);
+> +}
+
+[ ... ]
+
+> +	for (type =3D 0; type < ARRAY_SIZE(ids); type++) {
+> +		if (ext4_tcred_quota_held(inode, type, ids[type]))
+> +			credits +=3D ext4_tcred_quota_obj(tc, key, inode, type);
+> +		else
+> +			credits +=3D ext4_tcred_quota(tc, type, ids[type], op);
+> +	}
+
+[Severity: Medium]
+Can concurrent ownership changes or quotaoff/quotaon cause
+ext4_tcred_quota_ids() to under-reserve quota credits?
+
+First, ext4_tcred_quota_ids() reads i_uid, i_gid, and i_projid into ids[]
+without READ_ONCE(), and ext4_tcred_quota_held() reads them again.  When
+i_dquot[type] is NULL or a concurrent chown/setproject changes the id
+between the two reads, ext4_tcred_quota_held() returns false and
+ext4_tcred_quota_ids() falls back to ext4_tcred_quota(), which deduplicates
+by (type, id) in tc->etc_qids.  If two inodes share an id and one is chowned
+before the handle runs, only one entry is reserved while two are dirtied.
+
+Second, ext4_tcred_quota_inode() downgrades EXT4_TCRED_QUOTA_INIT to one
+rewrite credit whenever i_dquot[type] is non-NULL, but Q_QUOTAOFF and
+Q_QUOTAON serialize on sb->s_umount rather than inode->i_rwsem:
+
+CPU0                                CPU1
+ext4_tcred_quota_inode(..., INIT)
+  ext4_tcred_quota_held() -> true
+  ext4_tcred_quota_obj() (1 credit)
+                                    Q_QUOTAOFF: drop_dquot_ref()
+                                    Q_QUOTAON: dquot_load_quota_sb()
+                                      sets DQUOT_USAGE_ENABLED
+ext4_journal_start()
+  dquot_initialize()
+    ext4_acquire_dquot()            <-- reuses handle with 1 credit
+                                      add_dquot_ref()
+
+Any caller relying on EXT4_TCRED_QUOTA_INIT that runs dquot_initialize()
+inside the handle can exhaust credits and trigger ext4_abort().
+
+[ ... ]
+
+> +	if (inode ? ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) :
+> +		    ext4_has_feature_extents(sb)) {
+> +		int depth =3D inode ? ext_depth(inode) : 0;
+> +
+> +		depth =3D min(max(depth, 1) + 1, EXT4_MAX_EXTENT_DEPTH);
+> +		if (nextents =3D=3D 1) {
+> +			idx =3D depth * 2;
+> +			newblocks =3D depth;
+> +		} else {
+> +			idx =3D depth * 3 * nextents;
+> +			newblocks =3D depth * 2 * nextents;
+> +		}
+> +	} else {
+> +		/*
+> +		 * N / addr_per_block + 1 indirect, 2 dindirect, 1 tindirect,
+> +		 * for each extent as they may be far apart
+> +		 */
+> +		newblocks =3D DIV_ROUND_UP(nblocks, EXT4_ADDR_PER_BLOCK(sb)) + 4;
+> +		newblocks *=3D nextents;
+> +		idx =3D newblocks;
+> +	}
+> +	credits +=3D ext4_tcred_blocks(tc, idx);
+> +	credits +=3D ext4_tcred_groups(tc, nextents + newblocks, 0,
+> +				     nextents + newblocks);
+
+[Severity: Medium]
+Can the 32-bit unsigned arithmetic in ext4_tcred_map() and
+ext4_tcred_groups() overflow and wrap credits to zero or above INT_MAX?
+
+In the indirect-block branch, newblocks *=3D nextents wraps 32-bit unsigned
+int on large mappings (for example, on a 4 KiB-block filesystem,
+nblocks =3D 4190208 and nextents =3D 1048576 wraps 4096U * 1048576U to 0). =
+ In
+the extent branch, depth * 3 * nextents, depth * 2 * nextents, and
+nextents + newblocks can likewise overflow for large nextents.
+
+In ext4_tcred_groups(), the unclamped counters etc_bbitmaps, etc_ibitmaps,
+and etc_gdescs can wrap below ngroups or gdb and underflow
+ext4_tcred_groups_sum(tc) - old, and ext4_tcred_groups_sum() itself
+overflows 32-bit unsigned int when ngroups >=3D 2^31.  Additionally,
+ext4_tcred_total() returns unsigned int without clamping to INT_MAX, so a
+value above INT_MAX becomes negative when passed to start_this_handle(),
+bypassing its jbd2_max_user_trans_buffers() check.
+
+[Severity: Medium]
+Does the nextents > 1 path in ext4_tcred_map() severely over-reserve credits
+compared to ext4_ext_index_trans_blocks() and ext4_ind_trans_blocks()?
+
+For extent inodes, ext4_ext_index_trans_blocks() charges
+EXT4_MAX_EXTENT_DEPTH * 3 once for the batch plus leaf blocks, whereas
+ext4_tcred_map() multiplies depth * 3 and depth * 2 by nextents.  At
+depth =3D 4 (promoted to 5) and nextents =3D 64, this reserves up to 2370
+credits (over 12x baseline), which can exceed jbd2_max_user_trans_buffers()
+on small journals and fail handle start with WARN_ON(1) and -ENOSPC.
+
+For indirect-block inodes, multiplying
+(DIV_ROUND_UP(nblocks, EXT4_ADDR_PER_BLOCK(sb)) + 4) by nextents multiplies
+the total nblocks quotient by nextents instead of only the 4 indirect-tree
+blocks per extent.
+
+[ ... ]
+
+> + * as __ext4_xattr_set_credits() assumes.  The references taken on the
+> + * EA inodes of a shared xattr block when it is cloned are not counted.
+
+[Severity: Low]
+Doesn't omitting EA-inode refcount credits here contradict the commit
+message's guarantee that no handle reserves fewer credits than its changes
+can dirty?
+
+When ext4_xattr_block_set() clones a shared external xattr block on an
+ea_inode filesystem, it calls ext4_xattr_inode_inc_ref_all(), dirtying one
+inode table block per referenced EA inode.  __ext4_xattr_set_credits()
+iterates block_bh and adds 1 credit per entry->e_value_inum; any caller
+passing an existing inode with a shared xattr block to
+ext4_tcred_xattr_set() will under-reserve those credits.
+
+> +unsigned int ext4_tcred_xattr_set(struct ext4_tcred *tc, const void *key,
+> +				  struct inode *inode, size_t value_len,
+> +				  bool is_create)
+> +{
+> +	struct super_block *sb =3D tc->etc_sb;
+> +	struct ext4_tcred_obj *to =3D ext4_tcred_obj(tc, key, inode);
+> +	unsigned int credits =3D ext4_tcred_inode(tc, key, inode);
+> +
+> +	if (!to || !(to->eto_flags & EXT4_TCO_XATTR_OLD)) {
+> +		if (to)
+> +			to->eto_flags |=3D EXT4_TCO_XATTR_OLD;
+> +		credits +=3D ext4_tcred_blocks(tc, 1) +
+> +			   ext4_tcred_groups(tc, 1, 0, 1);
+> +	}
+> +	credits +=3D ext4_tcred_blocks(tc, 1) + ext4_tcred_groups(tc, 1, 0, 1);
+
+[Severity: Medium]
+Will handles sized with ext4_tcred_xattr_set() fail ext4_xattr_set_handle()
+with spurious -ENOSPC?
+
+ext4_xattr_set_handle() rejects the handle with -ENOSPC whenever
+jbd2_handle_buffer_credits(handle) is less than the un-deduplicated,
+unclamped __ext4_xattr_set_credits() total.  Because ext4_tcred_xattr_set()
+deduplicates inode, EXT4_TCO_XATTR_OLD, and quota credits and clamps bitmap
+and group-descriptor credits to ngroups and s_gdb_count, handles on small or
+medium filesystems (such as a 1-group filesystem, or a 1 GiB ea_inode
+filesystem with s_gdb_count =3D 1 and a large default ACL) fall below the
+__ext4_xattr_set_credits() check and fail permanently with -ENOSPC.
+
+[ ... ]
+
+> +	if (ext4_has_feature_ea_inode(sb)) {
+> +		/* value blocks and one extent tree block */
+> +		unsigned int blocks =3D DIV_ROUND_UP(value_len,
+> +						   sb->s_blocksize) + 1;
+> +		struct inode *root =3D d_inode(sb->s_root);
+
+[Severity: Medium]
+Can this trigger a NULL pointer dereference if sb->s_root is NULL?
+
+During unmount, shrink_dcache_for_umount() clears sb->s_root before
+SB_ACTIVE is cleared, which is why ext4_xattr_inode_create() and
+ext4_expand_extra_isize() guard against !sb->s_root.  Here
+d_inode(sb->s_root) and EXT4_I(root)->i_projid are evaluated unconditionally
+whenever ea_inode is enabled, even when CONFIG_QUOTA is disabled or quotas
+are inactive.
+
+> +		/*
+> +		 * Until its quota is moved to @inode, the new EA inode is
+> +		 * charged to the caller's ids and to the project that it
+> +		 * inherits from the root directory.
+> +		 */
+> +		credits +=3D ext4_tcred_quota(tc, USRQUOTA,
+> +				from_kuid(&init_user_ns, current_fsuid()),
+> +				EXT4_TCRED_QUOTA_UPDATE) +
+> +			   ext4_tcred_quota(tc, GRPQUOTA,
+> +				from_kgid(&init_user_ns, current_fsgid()),
+> +				EXT4_TCRED_QUOTA_UPDATE) +
+> +			   ext4_tcred_quota(tc, PRJQUOTA,
+> +				from_kprojid(&init_user_ns,
+> +					     EXT4_I(root)->i_projid),
+> +				EXT4_TCRED_QUOTA_UPDATE);
 
 [Severity: High]
-Can ext4_tcred_new_inode() reserve fewer credits than
-ext4_xattr_set_handle() requires, causing permanent spurious -ENOSPC on
-inode creation?
+Does ext4_tcred_xattr_set() declare the wrong quota IDs and operation for
+newly created EA inodes, under-reserving jbd2 handle credits?
 
-ext4_tcred_xattr_set() deduplicates the inode, old xattr block, and quota
-entries across the handle, omits sizeof(ext4_acl_header) from acl_size,
-and caps bitmap and group-descriptor credits to ngroups and s_gdb_count in
-ext4_tcred_groups_sum().  Because the xattr path is not yet converted,
-ext4_xattr_set_handle() still enforces the uncapped, un-deduplicated
-__ext4_xattr_set_credits():
+There are three mismatches with ext4_xattr_inode_create() and
+__ext4_new_inode():
 
-fs/ext4/xattr.c:ext4_xattr_set_handle() {
-    ...
-		credits =3D __ext4_xattr_set_credits(inode->i_sb, inode, bh,
-						   value_len,
-						   flags & XATTR_CREATE);
-		brelse(bh);
+- Wrong UID/GID: ext4_xattr_inode_create() passes
+  owner =3D { i_uid_read(inode), i_gid_read(inode) } to ext4_new_inode(), so
+  the EA inode gets the target inode's uid/gid rather than
+  current_fsuid()/current_fsgid() (which differ in setgid/grpid directories
+  or on files owned by another user).
 
-		if (jbd2_handle_buffer_credits(handle) < credits) {
-			error =3D -ENOSPC;
-			goto cleanup;
-		}
-    ...
-}
+- Wrong PROJID: __ext4_new_inode() only inherits root's i_projid when
+  ext4_has_feature_project(sb) and EXT4_INODE_PROJINHERIT is set on root,
+  and otherwise assigns EXT4_DEF_PROJID (0).  Declaring root->i_projid
+  unconditionally can falsely deduplicate to 0 credits against an already
+  declared ID.
 
-On a 4GiB 4KiB-block 64-bit extents filesystem (s_gdb_count =3D=3D 1) with
-ea_inode enabled, no quotas, CONFIG_SECURITY=3Dn, and a 60KiB default ACL,
-ext4_create() reserves 59 credits (at most 57 left after dirtying the
-inode bitmap and group descriptor), while ext4_init_acl() passes 61444
-bytes including ext4_acl_header and __ext4_xattr_set_credits() demands 62.
-Every open(O_CREAT) in that directory then fails with -ENOSPC even on an
-empty filesystem.
-
-> +#ifdef CONFIG_SECURITY
-> +	/* security xattrs are assumed to be at most 1KiB */
-> +	ext4_tcred_xattr_set(tc, key, NULL, 1024, true);
-> +#ifdef CONFIG_INTEGRITY
-> +	ext4_tcred_xattr_set(tc, key, NULL, 1024, true);
-> +#endif
-> +#endif
+- Wrong quota op: __ext4_new_inode() calls dquot_initialize(ea_inode) inside
+  the active handle.  Because ext4_xattr_inode_create() drops the EA inode's
+  dquot afterward, EXT4_DEF_PROJID or root->i_projid may not have an on-disk
+  quota entry; ext4_acquire_dquot() then joins the running handle without
+  adding EXT4_QUOTA_INIT_BLOCKS(sb), consuming quota tree allocation credits
+  from the caller's handle.  Passing EXT4_TCRED_QUOTA_UPDATE instead of
+  EXT4_TCRED_QUOTA_INIT can exhaust handle credits and trigger ext4_abort().
 
 [Severity: Medium]
-Can concurrent FS_IOC_FSSETXATTR on the root directory race with
-ext4_tcred_xattr_set()'s unlocked read of EXT4_I(root)->i_projid and
-under-reserve PRJQUOTA credits?
+Can reading EXT4_I(root)->i_projid without root->i_rwsem or READ_ONCE() race
+with FS_IOC_FSSETXATTR on the root directory?
 
-With ea_inode and project quotas enabled, ext4_tcred_xattr_set() reads
-EXT4_I(d_inode(sb->s_root))->i_projid without holding inode_lock(root) and
-deduplicates all PRJQUOTA declarations in tc->etc_qids[] onto that value:
-
-CPU0 (ext4_create in subdir)      CPU1 (FS_IOC_FSSETXATTR on root)
-ext4_tcred_new_inode()
-  ext4_tcred_xattr_set() -> P1
-  ext4_tcred_xattr_set() -> P1
-    (deduplicated to 1 credit)
-ext4_init_acl()
-  ext4_xattr_inode_create()
-    inherits P1, dirties P1 dquot
-                                  ext4_ioctl_setproject()
+CPU0 (file create in subdir)        CPU1 (FS_IOC_FSSETXATTR on root)
+ext4_tcred_xattr_set()
+  reads EXT4_I(root)->i_projid
+  deduplicates (PRJQUOTA, old_id)
                                     inode_lock(root)
-                                    root->i_projid =3D P2  <-- data race
+                                    ext4_ioctl_setproject()
+                                      EXT4_I(root)->i_projid =3D new_id
                                     inode_unlock(root)
-ext4_init_security()
-  ext4_xattr_inode_create()
-    inherits P2, dirties P2 dquot <-- exceeds reserved PRJQUOTA credit
+ext4_xattr_inode_create()
+  ext4_new_inode(handle, root, ...) <-- inherits new_id, unreserved entry
 
-Dirtying a second project quota block inside the handle can exhaust handle
-credits in jbd2_journal_dirty_metadata() and abort the journal.
-
-> +	if (encrypt)
-> +		ext4_tcred_xattr_set(tc, key, NULL,
-> +				     FSCRYPT_SET_CONTEXT_MAX_SIZE, true);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does ext4_tcred_xattr_set() under-reserve EA inode quota credits when
-dquot_initialize() has to allocate a project dquot inside the handle?
-
-ext4_tcred_xattr_set() declares only EXT4_TCRED_QUOTA_UPDATE (1 credit)
-for current_fsuid(), current_fsgid(), and EXT4_I(root)->i_projid.  When
-ext4_xattr_inode_create() calls ext4_new_inode(handle, root, ...,
-EXT4_EA_INODE_FL) inside the active handle, __ext4_new_inode() assigns
-EXT4_DEF_PROJID (not root->i_projid) whenever root lacks
-EXT4_INODE_PROJINHERIT, and uses the parent inode's uid/gid rather than
-current_fsuid()/current_fsgid() (which can differ on setgid directories).
-
-If that project ID has no on-disk dquot yet, dquot_initialize(ea_inode) ->
-ext4_acquire_dquot() nests into the active handle (where
-jbd2__journal_start() only bumps h_ref without adding credits) and
-dquot_acquire() -> commit_dqblk() allocates up to DQUOT_INIT_ALLOC (4)
-quota tree blocks, which can exhaust handle credits and abort the journal.
+Because ext4_ioctl_setproject() writes EXT4_I(root)->i_projid under
+root->i_rwsem without WRITE_ONCE(), this is both a data race and a credit
+under-reservation when tc already deduplicated old_id (or when
+EXT4_INODE_PROJINHERIT is concurrently toggled on root), risking handle
+credit exhaustion and ext4_abort().
 
 [ ... ]
 
-> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-> index b2753daad49f4..a939eaf1e9b35 100644
-> --- a/fs/ext4/namei.c
-> +++ b/fs/ext4/namei.c
-> @@ -2664,22 +2664,38 @@ static int ext4_add_nondir(handle_t *handle,
->   * If the create succeeds, we fill in the inode information
->   * with d_instantiate().
->   */
-> +/*
-> + * Declare the credits to add a new inode named @dentry to @dir: the new
-> + * directory entry and its quota charge.  __ext4_new_inode() declares the
-> + * inode itself, its quota and its initial xattrs, under @dentry as key.
+> +/**
+> + * ext4_tcred_dir_add() - declare adding a directory entry
+> + * @tc: declaration context
+> + * @key: object identity, or NULL to use @dir
+> + * @dir: the directory, or NULL if it is created in this handle
+> + *
+> + * Counts a new directory block with its mapping and, for an htree
+> + * directory, the split of every index level (old and new index block,
+> + * bitmap and descriptor, as EXT4_INDEX_EXTRA_TRANS_BLOCKS).
+> + *
+> + * Return: credits added
 > + */
-> +static void ext4_tcred_new_entry(struct ext4_tcred *tc, struct inode *di=
-r,
-> +				 struct dentry *dentry)
+> +unsigned int ext4_tcred_dir_add(struct ext4_tcred *tc, const void *key,
+> +				struct inode *dir)
 > +{
-> +	ext4_tcred_init(tc, dir->i_sb);
-> +	tc->etc_new_key =3D dentry;
-> +	ext4_tcred_dir_add(tc, NULL, dir);
-> +	ext4_tcred_quota_inode(tc, dir, EXT4_TCRED_QUOTA_UPDATE);
+> +	unsigned int levels =3D ext4_dir_htree_level(tc->etc_sb);
+> +
+> +	return ext4_tcred_map(tc, key, dir, 1, 1, 1) +
+> +	       ext4_tcred_blocks(tc, 2 * levels) +
+> +	       ext4_tcred_groups(tc, levels, 0, levels);
 > +}
 
-[Severity: Medium]
-Can online resize race with ext4_tcred_groups_sum() clamping bitmap and
-GDT credits to pre-resize counts?
+[Severity: Low]
+Should ext4_tcred_dir_add() either declare dir's quota or document that
+callers must do so?
 
-ext4_tcred_groups_sum() reads s_groups_count and performs an unlocked load
-of sbi->s_gdb_count, clamping etc_bbitmaps/etc_ibitmaps to ngroups and
-etc_gdescs to s_gdb_count.  Online resize via EXT4_IOC_RESIZE_FS does not
-block concurrent namespace or chown handles:
-
-CPU0 (ext4_mkdir on 1-group fs)   CPU1 (EXT4_IOC_RESIZE_FS)
-ext4_tcred_groups_sum()
-  ngroups =3D 1, gdb =3D 1
-  clamps bitmap & GDT credits to 1
-__ext4_journal_start_sb()
-                                  add_new_gdb()
-                                    sbi->s_gdb_count++   <-- data race
-                                  ext4_update_super()
-                                    smp_store_release(&s_groups_count, ...)
-allocates across new groups/GDTs
-  jbd2_journal_dirty_metadata()   <-- credits exhausted, -ENOSPC
-
-Exhausting handle credits emits WARN_ON_ONCE and triggers
-ext4_journal_abort(), remounting the filesystem read-only.
-
-[ ... ]
-
-> @@ -2862,12 +2881,14 @@ static struct dentry *ext4_mkdir(const struct mnt=
-_idmap *idmap, struct inode *di
->  	if (err)
->  		return ERR_PTR(err);
-> =20
-> -	credits =3D (EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
-> -		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 3);
->  retry:
-> -	inode =3D ext4_new_inode_start_handle(idmap, dir, mode,
-> -					    &dentry->d_name,
-> -					    0, NULL, EXT4_HT_DIR, credits);
-> +	ext4_tcred_new_entry(&tc, dir, dentry);
-> +	/* the new directory's first block */
-> +	ext4_tcred_map(&tc, dentry, NULL, 1, 1, 1);
-> +	inode =3D ext4_new_inode_start_handle_tc(idmap, dir, mode,
-> +					       &dentry->d_name,
-> +					       EXT4_HT_DIR, &tc);
-> +	ext4_tcred_fini(&tc);
-
-[Severity: Medium]
-Does passing inode=3DNULL to ext4_tcred_map() here (and in slow
-ext4_symlink()) over-reserve credits for logical block 0 of a new inode?
-
-Block 0 of a brand-new directory or symlink always fits directly in i_data
-and needs only 3 credits (1 data block, 1 block bitmap, 1 group
-descriptor).  ext4_tcred_map() instead forces depth =3D 2 on extent
-filesystems (charging 11 net credits, 8 wasted) and charges 5 indirect
-blocks plus 6 bitmap/gdesc pairs on non-extent filesystems (18 net
-credits, 15 wasted).
-
-On non-extent filesystems, ext4_tcred_map() also charges 19 credits for a
-single block (versus 8 in EXT4_SINGLEDATA_TRANS_BLOCKS()), increasing
-per-handle reservations by 14% to 85% across create, mknod, mkdir,
-symlink, and link.  Larger handle reservations hit
-journal->j_max_transaction_buffers sooner in add_transaction_credits(),
-reducing concurrent namespace batching per transaction.
-
-[ ... ]
-
-> @@ -3613,23 +3654,19 @@ static void ext4_update_dir_count(handle_t *handl=
-e, struct ext4_renament *ent)
-> =20
->  static struct inode *ext4_whiteout_for_rename(const struct mnt_idmap *id=
-map,
->  					      struct ext4_renament *ent,
-> -					      int credits, handle_t **h)
-> +					      handle_t **h,
-> +					      struct ext4_tcred *tc)
->  {
->  	struct inode *wh;
->  	handle_t *handle;
->  	int retries =3D 0;
-> =20
-> -	/*
-> -	 * for inode block, sb block, group summaries,
-> -	 * and inode bitmap
-> -	 */
-> -	credits +=3D (EXT4_MAXQUOTAS_TRANS_BLOCKS(ent->dir->i_sb) +
-> -		    EXT4_XATTR_TRANS_BLOCKS + 4);
->  retry:
-> -	wh =3D ext4_new_inode_start_handle(idmap, ent->dir,
-> -					 S_IFCHR | WHITEOUT_MODE,
-> -					 &ent->dentry->d_name, 0, NULL,
-> -					 EXT4_HT_DIR, credits);
-> +	/* __ext4_new_inode() declares the whiteout inode itself */
-> +	wh =3D ext4_new_inode_start_handle_tc(idmap, ent->dir,
-> +					    S_IFCHR | WHITEOUT_MODE,
-> +					    &ent->dentry->d_name,
-> +					    EXT4_HT_DIR, tc);
-
-[Severity: Medium]
-Does retrying on -ENOSPC here keep accumulating credits into the same
-mutated struct ext4_tcred?
-
-ext4_rename() initializes tc once (with etc_new_key left NULL) before
-calling ext4_whiteout_for_rename().  On each -ENOSPC retry,
-__ext4_new_inode() allocates a fresh struct inode and calls
-ext4_tcred_new_inode(tc, ...), which keys on the transient inode pointer,
-appends a new entry to tc->etc_objs, and re-adds inode, xattr, and group
-credits.  On small journals or ea_inode filesystems with initial xattrs,
-the growing credit total can exceed jbd2_max_user_trans_buffers(journal)
-in start_this_handle(), triggering WARN_ON(1) and persistent -ENOSPC.
-Resetting or copying tc inside the retry loop (as ext4_create() does)
-would avoid accumulating credits across retries.
+Adding a directory entry can allocate new leaf and htree index blocks
+charged to dir's user, group, and project quotas.  Unlike
+ext4_tcred_xattr_set() (which declares the inode's quotas internally) and
+ext4_tcred_map() (whose kernel-doc instructs callers to declare the owner's
+quota), ext4_tcred_dir_add() neither declares dir's quota nor documents the
+caller requirement.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220230454.1130=
-621-2-adilger@dilger.ca?part=3D2
+621-2-adilger@dilger.ca?part=3D1
