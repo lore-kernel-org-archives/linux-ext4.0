@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797754882;
-	b=oGRRBqVECMjua+7xn5ihPaz7H81rxTiJDON/PmlOh9Tu2EFXT4oy/hn6JW9UFj1pm8un
-	 q5rZeOLZQUHmrFjBWWnXugLVTGMRu9BIm7xdky4Cw6cnaXiP14t66NQ99k0aCg/bBJEW2
-	 02NZRUeou/inWAUkGPZzrQnVeb8G46ORt5qXxtR57AyBzZ66Oa0dLh9rhpouUpygn3mf5
-	 KzPRVlEfA8yi19RNy3I9NQ5id6ohCPGVmu5rVAwkpUCJ1+x8TG06y9LqUcQYgZnzZlueA
-	 qbuihlf/KFy8sjvNTskUFUhciAZQQ6H7EzbhmbGYEnkFxv1zDnK8ZPupTZ3EKbcPGFg==
+	t=1797754885;
+	b=RaB5fi76tkkef+UZP52ULox6ErFEZeen8W+RX8Fu9L2cgwlEhgBvWNgddzoCuO1NygyL
+	 0T4tEJWLUkltQ4l5BB+LTvn/j/hml1fiykoPPIXPQo7BU89Fl1bbMa/273+ccPWhEVzrn
+	 1Vil5C4LYIrORP5QktmESs6PHZjSnZQFSWppyono/JfWYi1A2YpRQyhdoq0Tkl+sH2EWC
+	 UkuJba7rHvP9XyGBzw76O8j9ZU5txzD7mGEFOplesA93M8afnN4ZRCkT2yEJ4ipDVycty
+	 NA6G0ojD3wvxVTaxE77lA4db9XdwmntrczXCwlzYomsuczDBCnnLPwILgyvw+TjpUbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797754882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754885;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bewEBfIXxHGco0Z60YKcgcCCRJF1EhuqD8VagkWqXb0=;
-	b=kmkgmGWGmobblZG6vavG3h4sSNtn6TnrF/4IvQ2CzkU2cPhHtvhGAHezN04tpvaVEvUX
-	 IgQBBCd0YnYMoU/W7mQV06gxPpnFkQr9WHNGUjDeXFIN/tVjer+yqAa+snrxVms+HjMV1
-	 Fawi9nVoGZw+ra1byRhNkmtA34hjNvczlsHewfzdHtfTdHq+BQOSHtClFLZQnSmQf0cNA
-	 ZfiymWbg1OEuY+PacmVAEuCnjV1ZIbyoenArzvbwkGDkRDHz/GgS45ZScHNlX9xKsbppw
-	 FKkyIOQFgOblXttpO/kem76pi0MEmRgzKrOybKJA8h1hwG7/ypBV1E8Ims+MczOwx7A==
+	bh=58r2svA8GnmdWuo+og6YIMUd0KnYABY8Vmv+uFk82XE=;
+	b=AmIXO/emJWokToHJrjjW6uNVkoW+nqfB35DqvtxOKBUwkRiXhRVtpGlJVpy1PUmWlfc+
+	 7HdJKp9vvySDEo1p51fDQ6GElxTcXAiwF5ACLitQAJgpJg0jxpeJQXVMRVr9t3Sqq5IpW
+	 mI/POB9gDFxMpSPbvVuXEW7yacHN9qFavnrSpiJaI7OYupDFekkPniDlPydzDeF/ZXdvi
+	 dvUEIyH7LZr6NicXnvLOhqA/HutEd47m1PHo++FnfBY9Nb9xg4h17nFel70CczmX4q/+B
+	 113roVPZ9+dtBO2ezIIYlUtSmA/CXIy2n/aQEzvylVRh+V5BiRjsPzGC/rz++nbnoFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YzBTXgqW;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ggu/aB2/";
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25983606A31A;
-	Sun, 20 Dec 2026 08:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25983606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D286606A689;
+	Sun, 20 Dec 2026 08:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D286606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YzBTXgqW
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6ULqH2034644;
-	Sun, 20 Dec 2026 08:21:11 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ggu/aB2/
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6UKPf2181258;
+	Sun, 20 Dec 2026 08:21:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=bewEBf
-	IXxHGco0Z60YKcgcCCRJF1EhuqD8VagkWqXb0=; b=YzBTXgqWriZqH2LQJ2xkXR
-	piKmusw0ffluCQCSPdsLMFvsDteI1iTtk9iQGbkzBKHhxBC6T0JIpq51pwBovZjm
-	9A6/T1ZPQxaElJ+tzFenvDeIm0xPPQxhDDzZa1GijjrOLM4j8FA0wW1+aMwBRL5e
-	OLOFxyI/gASB292EzVvPM6n6R7rXWXp8VXbdhpXKMVPNDM9840Y5a8wBn7QKZ5c7
-	tXi4TTAVRU2d2ZWwYEY8O4KknnsjPxHR+vVPejUyT1y+SS1gbXWnEFhL3rMyZovs
-	9uOQOsf8GjrST+HxmH3K9vohOBiqXqrw4lorvBLRCay9nQAcXDQ0SoMGXxMsJv0w
+	:message-id:mime-version:references:subject:to; s=pp1; bh=58r2sv
+	A8GnmdWuo+og6YIMUd0KnYABY8Vmv+uFk82XE=; b=ggu/aB2/Vo7kBpFQpfmOMV
+	dHkhDzA719bAXuVJ+K91iGZbt9Rp3cAJyj8Wxns7A4JIgLM7Y/df1tqwKqvnK8G4
+	7f1xI0gfYU4QWb/9zJWw4+u23hkPgyFlAn2w8TFWNe5S4asYp/U4k5ZmCPdDQ3RJ
+	4VaZcT6N3qlS7lEC6KkZpMK80bXgChm9alCyQbXZFfrqpGPmdj/FHLLIPfGlvxXl
+	UGA5Ug6I+YV9LdQFcCh5F9NXvHVMCDU2g+ob129yaH7Eer/o0I6jfuLfqHAg5Xb2
+	oM2IYdNMv6r/Xy2BQFln+FgSsC+YljHc3wKxsbcF9WgCQkvJa5Za0aP4FJTpOA9Q
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusku62-1
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4uua7-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 08:21:10 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YU9h2649171;
-	Sun, 20 Dec 2026 08:21:09 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgrt8w-1
+	Sun, 20 Dec 2026 08:21:14 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YeVQ794767;
+	Sun, 20 Dec 2026 08:21:13 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mv8y05-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 08:21:09 +0000 (GMT)
+	Sun, 20 Dec 2026 08:21:13 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8L9ED14942916
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8LC9r40305374
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 20 Dec 2026 08:21:09 GMT
+	Sun, 20 Dec 2026 08:21:12 GMT
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 16B2858083;
-	Sun, 20 Dec 2026 08:21:09 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 41A905807F;
+	Sun, 20 Dec 2026 08:21:12 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8FAF25807F;
-	Sun, 20 Dec 2026 08:21:04 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id F10AA58086;
+	Sun, 20 Dec 2026 08:21:08 +0000 (GMT)
 Received: from localhost.localdomain (unknown [9.39.19.149])
 	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun, 20 Dec 2026 08:21:04 +0000 (GMT)
+	Sun, 20 Dec 2026 08:21:08 +0000 (GMT)
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Date: Sun, 20 Dec 2026 13:50:20 +0530
-Subject: [PATCH v3 08/14] ext4: add tracking for unwritten to-be-converted
- ranges in dio write path
+Date: Sun, 20 Dec 2026 13:50:21 +0530
+Subject: [PATCH v3 09/14] ext4: add tracking for unwritten to-be-converted
+ ranges in non iomap buffered path
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -89,7 +89,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-ext4-endio-zero-bug-v3-8-4c55cd5fb5ae@linux.ibm.com>
+Message-Id: <20261220-ext4-endio-zero-bug-v3-9-4c55cd5fb5ae@linux.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
 In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
 To: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
@@ -100,90 +100,111 @@ Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX06J2FNr8TJKP
- 2nHrkODwEF8aL4nF7869WYG8MzDca0qnFKyoeK+DJwXgGiRcHD3ZrkEI50UEDzQ0Xig2a+HsSZn
- MUVjWdmnJW2CWMIDl/DQoqEZiggf71b3Z3mCemDkpiuSzvxl5VTGpYxN7xzgnPRmoPOzRm7mh06
- 9XMenrinfTkf3v7MBfvAE0c4RQU/B/sK11D3pL7F4fnlTWuXc+13MP9JVTvs3c6tqAkvzJU3IFN
- iCwUR+ss/cCNIbZnLoz/J6Sb7/4bZ8WRPeauaeBWW5FALWqZSx+9h4MBsPLTPYo8D7/tOHhPwVc
- FfQS5DNh1Z8C6s6q0YGFkAzD7RQ/sdv94kipsNOkmvEkhaqO8klHJEzs0EqUy7De+6l/WSuuQqy
- MaNYk2Yu68CRcopxXDwLWcjbdq+s0M+Q0XaJzx5eSy8KDqhCvn6Fz4XAXZ+p9Ty+Zeo6EGns4Ie
- pWHt+RJn7cJcM78Nadg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX4YN+WJAwmcx+
- PRizpnCf2sQ4bLVFAYwM7sP8brZU3BGiWmJyo3CsyB3BZpD4eTxSUPwtc+1ZBdquTCNxpNNJY+r
- TjJkMcFnuxVFoSymXdL0C3MgNtHM51A=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b278ff7 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX5JNKS8F07AZe
+ AO3Ik+6LRLEpA8oMhFYZnmFvNs1GVh2os0y3G/PfOAMkiwxvJCZpWTwN4UQayPgFqZwKftbBW5J
+ YHDy0jfwXzomcsw7B38ctqimInOWFgs=
+X-Proofpoint-GUID: kuytzlKZt2u4gnNPoEGvRNuxrBSli19J
+X-Proofpoint-ORIG-GUID: OgIGZ0kbhNSJUYqIEQOEs4KmOsA8vucy
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b278ffa cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=ec3QARzr2DIZ3TiO7H0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: CMti-zdp6ke3lBuVKFdJZL_rnLHa9Hka
-X-Proofpoint-GUID: wgoFYjm44ag4Q699qvEjBj6Fi36Vddmm
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=bAwhdEqwVh5Rvk-plIMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX9zF2tXN8mu6f
+ v/bdv1KIJ0mq2BWIFGwa+MaXe1PY2qhrg6CdQap6A87Za6amkoH+cOpEgtWLLrGAhovNvOsA/t6
+ x7U6BKV7fVzG5yH2SzCLAlg4MSf0K2DvKzQIFsOhust2Nd/1rNPVVxFYd0+esp7lXOcGRnPGEop
+ nqma2+gGD400vG8ikDiX0nm1R4rjztmEMCwx/7/1qeg4rJzUS1GcJDdjHv/I9gVBRkuhWa7/02U
+ LKIBLa6zk+4P540N5ZSJTj4lm5Y4vt/78OgHARGfEkgeaiWyq6lC/VYj8qQGZQQemAW4zCr2Jld
+ +Ytkcu433M8mD6tOKbDw21PDAIou/5IVSzps1DLejNZKnkRHlUHaNQK5FBLBjgyKRLWBd+jrtp3
+ jawotlmSNgsp6UQdUssUeW6VF2QqEJJRLOoQ07iP/jZceI8lPuDSqU6aSDoTHK9IKWH3IJL/l2L
+ SxucR4I3hXNGABU2Shw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-20_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200024
 
-Make sure dio write paths pass the EXT4_GET_BLOCKS_CONVERT_PENDING flag to
-track unwritten ranges that are about to be converted. This enables
-tracking such ranges in extent status. This avoids data corruption by
-allowing endio extent zeroout code to avoid zeroing over such ranges.
+Make sure non iomap buffered write paths pass the
+EXT4_GET_BLOCKS_CONVERT_PENDING flag to track unwritten ranges that are
+about to be converted. This enables tracking such ranges in extent status.
+This avoids data corruption by allowing endio extent zeroout code to avoid
+zeroing over such ranges.
 
-Error note:
+Note that CONVERT_PENDING and folio writeback state will always exist
+together (serialised by folio_lock()). This ensures paths like
+ext4_move_extents() won't silently drop CONVERT_PENDING state (as it drops
+es cache).
 
-Ideally, on an IO error we should clear the CONVERT_PENDING bits since they
-will not be converted, however, this is not straight forward in dio. This is
-because nothing stops parallel overlapping dios to mark the same range as
-CONVERT_PENDING. If one of those fails, clearing CONVERT_PENDING would be
-wrong because the other dio is still depending on it.
-
-For simplicity, we just don't clear it at all on dio errors because:
-
-1. Clearing unconditionally exposes the range for zeroout corruption that
-CONVERT_PENDING was designed to solve. Not clearing it is much more
-forgiving because it just disables zeroout fallback on such ranges.
-
-2. One side effect is that we would end up leaving these stale unreclaimable
-CONVERT_PENDING es entries but this would be rare and hopefully future IOs
-would consume the stale CONVERT_PENDING ranges if this happens.
-
-3. Solving it would require much more intrusive changes to refcount track
-each CONVERT_PENDING extent status.
+In case of an error, we discard the CONVERT_PENDING ranges by punching the
+es cache in the whole range, which should be safe as there should not be
+any delalloc extents there.
 
 Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 ---
- fs/ext4/inode.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/ext4/inode.c   |  3 ++-
+ fs/ext4/page-io.c | 25 +++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 52ac425b2cff..ac4ee98fb6e4 100644
+index ac4ee98fb6e4..7650c02cba67 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -3990,7 +3990,8 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
- 	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
- 		m_flags = EXT4_GET_BLOCKS_CREATE;
- 	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
--		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
-+		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
-+			  EXT4_GET_BLOCKS_CONVERT_PENDING;
+@@ -2580,7 +2580,8 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
  
- 	if (flags & IOMAP_ATOMIC)
- 		ret = ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
-@@ -4060,7 +4061,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 		 * especially in multi-threaded overwrite requests.
- 		 */
- 		if (offset + length <= i_size_read(inode)) {
--			ret = ext4_map_blocks(NULL, inode, &map, 0);
-+			ret = ext4_map_blocks(NULL, inode, &map,
-+					      (flags & IOMAP_DAX) ?
-+					      0 :
-+					      EXT4_GET_BLOCKS_CONVERT_PENDING);
- 			/*
- 			 * For DAX we convert extents to initialized ones before
- 			 * copying the data, otherwise we do it after I/O so
+ 	dioread_nolock = ext4_should_dioread_nolock(inode);
+ 	if (dioread_nolock)
+-		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT;
++		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT |
++				    EXT4_GET_BLOCKS_CONVERT_PENDING;
+ 
+ 	err = ext4_map_blocks(handle, inode, map, get_blocks_flags);
+ 	if (err < 0)
+diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+index 059827b961ec..1d1cd1362c46 100644
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -158,6 +158,29 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
+ 	kmem_cache_free(io_end_cachep, io_end);
+ }
+ 
++/*
++ * The unwritten ranges of a failed io_end were marked convert pending in
++ * mpage_map_one_extent() before the IO was submitted but will not be
++ * converted, so drop the cached state. For simplicity, we just drop every
++ * extent status entry in the range rather than hand picking only the convert
++ * pending ones. This is safe because no delalloc extent can exist here since
++ * the range is under folio writeback.
++ */
++static void ext4_io_end_clear_convert_pending(ext4_io_end_t *io_end)
++{
++	struct inode *inode = io_end->inode;
++	u8 blkbits = inode->i_blkbits;
++	struct ext4_io_end_vec *io_end_vec;
++
++	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
++		down_read(&EXT4_I(inode)->i_data_sem);
++		ext4_es_remove_extent(inode, io_end_vec->offset >> blkbits,
++				EXT4_MAX_BLOCKS(io_end_vec->size,
++						io_end_vec->offset, blkbits));
++		up_read(&EXT4_I(inode)->i_data_sem);
++	}
++}
++
+ /*
+  * On successful IO, check a range of space and convert unwritten extents to
+  * written. On IO failure, check if journal abort is needed. Note that
+@@ -195,6 +218,8 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
+ 		if (ret < 0)
+ 			mapping_set_error(inode->i_mapping, ret);
+ 	}
++	if (ret < 0 && io_end->flag & EXT4_IO_END_UNWRITTEN)
++		ext4_io_end_clear_convert_pending(io_end);
+ 	if (ret < 0 && !ext4_emergency_state(sb) &&
+ 	    io_end->flag & EXT4_IO_END_UNWRITTEN) {
+ 		ext4_msg(sb, KERN_EMERG,
 
 -- 
 2.55.0
