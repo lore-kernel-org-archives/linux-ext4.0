@@ -1,96 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718895;
-	b=nDX9rn6SYoIgqy8El63xCWhGeRK++9P0PZhtEalVDZDu0OZgl80sO0Jr7Rrv8MCGvBmb
-	 2RfvczoEUGSTT4E3ZcrBMMKOVDZ25p8sfbvSDR3rsgFfdSQpDkR4sbLSgfcYXFD5w55J+
-	 cYzTNqS9gHeNJbDIfVlrZCD2RZULg15fpM6/ikwUaOisfkzvtze5uo9UBke3AOFS8l3lH
-	 6SYyB+dH1FREeQ0HDyYeGRYxkz/wZua5tN2HUxc5ofGwIpRCYv27dMEo9+0gzSEXCpAML
-	 VrSM+4B10y3yJHpOcVt5Il2ZTvJWVDXSYyBetGl+3x/QgCoesboEkue2N9+RNVmkNTw==
+	t=1797754854;
+	b=Norev3YGj1SSHL4mz7JIFU0dlVx+62SGdu0hVk8jJQb36LRjFze09DNWTdKqHzUT7LBk
+	 zQ/ADzS2164z5rkXgfrArIR4EnyQmPma6QVpp82z3p/J+9DiixD3fyFPnILOlI33vEc5c
+	 I1hhGzoEwSq8Kco1XJjSDLbHrExXJFSNCtSS54XxOUYEgIJCqtK2ul1a25koENzmGf5Qn
+	 0BBDHoWxuQvEkl5Evh/bHDK8WPnkjQZkzH8L8hAkuOsQlRZRp2GF4ZMosNdszNhcpYNtK
+	 1FsfQ2Ed6NaeLjgGJUn6tbsslAMLLCwIVFt3sbZ8Y38lHowQl7uGNfJFUte8BVmbQJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
-	b=U/9kMgHR8XIwFve5COmshL/fmCSitnx+Lg1HrOyPq45DC4Pd1wS7AL0r1iDUzlvOh+sa
-	 7raBkbKUoJM9nWgW40Ox0iO9bOXWNxalEiCf5mZhgQ7oshrkle/g5rGzmP0WkW6XmCCAM
-	 jHlr4DYTkUQJRiDbcsVz01MpsoK4d69j8CrfUeoIXaAHcO0p2PH0biPa+MiwiaVhn3v0T
-	 DKlQ1QHonaDbxnx8gQakij79m1LdwsC74XWuIYLQua+wn0kA/iGVQUoXIAgTOk9n+0qq3
-	 TJLqItrmrYQg+1ZWQ5Kn/PorwM03HqmPY03HzB/7XE4DaIvSAGoiP3lFC96NauSBjOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754854;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=m59GK0hU536YHUS4a11HQqklVp6O0ZWuptmg0lDoD1c=;
+	b=eHzLv8rmCJYUQhWLfl9cM8MGwHOcGlJqW6GgXYtUhw4qu2cbkBmzEVkQGfQDX3uF8lRe
+	 5/YgH2KyYLh/mhHhm2nD52XMP9zcZlEPd2U15KF7QCv1/OeLVSqB2UX2Psgq/cRvBJorL
+	 44fAIBYQz2e2UP4zvq7bOHDHML3+Aj/reKORq2u/x+2auZJ/DUD204+gdeRlDEUZxort7
+	 pGQ8ulO+MQT2+AfLhA96jKpQyx5ijROybxUwl5VKP2qBhzcsfPcFwfkC8a85Cc981e75o
+	 Nw5On295OQL1l2Lb+VQR26kAc5mB80gKgkKcnWTWTNSp4H8+ol72E3TOSwAnjGyb5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=e2b.dev;
-	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=LwUy30iP;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FAYzhZSY;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0AA606A32F
-	for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 22:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0AA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B11E606A31A;
+	Sun, 20 Dec 2026 08:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B11E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=LwUy30iP
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef905a6745so123615f8f.0
-        for <linux-ext4@vger.kernel.org>; Sat, 19 Dec 2026 14:21:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797718894; x=1798323694; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
-        b=LwUy30iPuZlSnwBKR+ZRNlQwNuif7QhPmKD2+o9C+EaqhqDObrpuIMgCEmRlVixInU
-         pwQP+kqAtqUN3u14r6vkKqO/AHx58mBx88TMwcbFqtSRz4781VCCwcpBAz16/ZTj9dzK
-         mo6NNXBarARnOAHy5RFoDnMoVX7AZvpCzKfcBoQKyHstOR4tOxlKg+cwOpFTTzgCiMSt
-         +dONWPid+ztWXytHJN8okNwDXW6ohqu+wvn3FtVdOTJoKiqf0wbNBo6O8P6OStccd0E8
-         YQn6nNeV6QG1UWJSls1v3slyZAtbFP7T+uYhgWJwLNJJS9rr2V98VFI3SQuGwpvuIm8Z
-         DRRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797718894; x=1798323694;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=spxywnpDF1M2Abxs/VLAEdbV22PNtC9tXDiaBfLTxNw=;
-        b=1liFTnDo4A/yLs9WGDaQgzlC5Pno07aCu25gc8OT0nJUwuPsScFgEtwQ11vGfDMCYg
-         Pnh2NijfDy07qzfcTL9NWTQzazDQqx4KvN2fohlp8z/HOWkEr31pCxcNZtfLbSAKQdt8
-         JHWYvd9s351yuljoWBZfuI0KNTpsxPcl2MpT7bYjTuQvBdMcBsEczZq0RMGyxeePT0hV
-         kQYuPe4T+ynwLtGO07NaIQd5vnyAFuBoKTaj3AT527tn2Nk6WA2VMEFFrIbfsRCSpUd+
-         PC2zEX5VieRZ2/s7j8cZ0QGRrbPldF0mAnWbFCUOTyhBawprXmKVvbZBpHMDrsZjH3Uw
-         pg2w==
-X-Forwarded-Encrypted: i=1; AL+hErH8eiosYrn+3H4gBXv9OIr1Du5IH0UTonNN5fVPdklO3I4YYJ5fO4TioY5CyWgzHW3b0vLiD1jdE1SR@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2XjWBp9LkkRQKNklm0HCE7ROe8FjnSq1YxpYu31QqAaub6iyQ
-	E4wUNr69Yx1BTkBpH22n4tkprwfTGBk3hfRlkvMMkMeO0j+ePEcZpmBNbrDKesrMKmE=
-X-Gm-Gg: AZFdTZee88o0tAh9FPwUWMCEqZT3+0ul05pG7jH77gDjIW9elzRXypuyMpiDZePQ6iQ
-	eKNYiQagTunW06iTDBUAleaNcPYBRal0es+A4CyRiLBQ7trPKEqFEa0PKRwJLmVx1W8XEBiLOPc
-	VFwedyKXiXL9e5JJzHLUjXe0/XN+UKIac5N+rDYZH9yAspRU4qcmEwuz+vekQg5QnYUf9Jg0uyP
-	xtuUk5rQa+kDLZX5DhmELqWGX8l/0L9OPrqDjedHlRxrXEeQgyWnJX1VQIO67mVrWkKW4YRgVOe
-	2l0pX+EBugloiDPN0k5fsiZk+xIBdKycPPc/GvMM8vaF2TcpzVsGd1dkl7Zolyql9TMhHdWERon
-	8gVLPvSEIN/Evn/FVx/gx5yAVHU6aly6VvQgzQVgIz/j/1BR9zwA9SWhPMCZp/182VjofVdYNQK
-	axc5PO0bpH+5+v4fHVpggvb8+a7e1tI2zhgOEXGt6ztKk/bIcPeT6p2GR0+U26lUe8KRKvibNXU
-	nKx/qa4ZVz915PhqhhsNeBj/ddsfHw0qKOMEgH8op0CBx4oKTW7x8/XkxSgobRmeHHJPX0eeI2W
-	mlNFwZr8A7+Z0pA5Hhq2EX2fIDuMtjVkAE8dYbPgN/n4
-X-Received: by 2002:a05:6000:184e:b0:4e3:52f0:899b with SMTP id ffacd0b85a97d-4eee24849famr4801404f8f.44.1797718893746;
-        Sat, 19 Dec 2026 14:21:33 -0800 (PST)
-Received: from fedora ([2a02:8308:397:e200:f9e9:8bad:f8cc:87a3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15324sm6418036f8f.8.2026.12.19.14.21.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:21:32 -0800 (PST)
-Date: Sat, 19 Dec 2026 23:21:28 +0100
-From: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
-To: Arbab Haider <arbabhaider649@gmail.com>
-Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, 
-	jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, kartikey406@gmail.com, diasyzhangqing@gmail.com, 
-	linux-ext4@vger.kernel.org
-Subject: Re: [PATCH v2 0/8] ext4: fix data loss in inline data conversion of
- regular files
-Message-ID: <20261219221859-aycC03Q0xe0J1LrB-petr.vanek@e2b.dev>
-References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
- <20261215172821.8087-2-arbabhaider649@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FAYzhZSY
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6VErS2035969;
+	Sun, 20 Dec 2026 08:20:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=m59GK0
+	hU536YHUS4a11HQqklVp6O0ZWuptmg0lDoD1c=; b=FAYzhZSYAZqOytdLNdaj6/
+	+ecdby5Yf4npOi0d/qn1r5yLg6S3O5X5Zq7JOK7B0ivEwxlAom96FQyDVgRZNPjw
+	Z3ZdJR7I4Z7M2gnXE+MQXm3/hG1XzvzU6I3eLlp2XOJ5dL7mZpfw5wi35FDthsV6
+	u/O9yDy6Y2+Mu0eL9/auWXWvrACAS+d0oci/ORv6bYKLP4AfHJBdBlPGOHXmpL9S
+	NwKkSveDOTRY4nwZkRn2kL12otHYILIZLfvZ+A65yvbg3h3csxNKab/3ve+qHkIV
+	MSeh2uqIaMk/5kd6t/Ce9waNg9GDurM3vvfJsclyVQnlyfL00bjPzejZDJJFKpvA
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusku59-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 08:20:40 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YLRw1517691;
+	Sun, 20 Dec 2026 08:20:39 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xy8md4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 08:20:39 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8KdUg64422222
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 20 Dec 2026 08:20:39 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 694D458087;
+	Sun, 20 Dec 2026 08:20:39 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 364275807F;
+	Sun, 20 Dec 2026 08:20:36 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.19.149])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 20 Dec 2026 08:20:35 +0000 (GMT)
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Date: Sun, 20 Dec 2026 13:50:13 +0530
+Subject: [PATCH v3 01/14] ext4: disable zeroout fallback in
+ ext4_split_extent()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -100,33 +87,81 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215172821.8087-2-arbabhaider649@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-ext4-endio-zero-bug-v3-1-4c55cd5fb5ae@linux.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Zhang Yi <yi.zhang@huawei.com>
+Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX2PivEYhewLyx
+ o2uIaOzQ9NcIb1msQz/rOOor8F+BGkq3hDv+I1JZcdt6cAGBQrnkaPZYv8YXUwtDzt1I86Jp+R1
+ VppTahdtcmlrAUnwLe07aYNua6fOo66tNqZOOF0S8uh+nHwrdmRZeXYHVYs3A6Y5LEo0phT0qPw
+ 0DAd3++Us+Gs0Pk3oy1LCQI/+YhdBy1KPLrQxifWsFWeG/lUumQXvWm/UL/tn2LosnDA5wELIlJ
+ OyNgGYVZqU25BebJfPUMILcNgr/sqzJZWG8tmWyi/79K1hDbq+yd5wAiMsbwl8j09m01uIl19t9
+ VcrMwCjoFo+mebgs2NeR92uPTO43nFXXWjl5SxsqzyBnJuG4xCRbmmFYxeY81Ev+iu2JlN9opy9
+ 872OrDd2gMVh58/T/pPze2TT0lKcDRFoQtaNRc8kKnHtkaDG35gsMc6omMeX5sFAVS8vy9D7WNp
+ TIFL1WPZaq2FoRR24ZA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX4kNJyNWiN/1k
+ CG/f5Ejp27jZ7vHhJmjFHdrs7G4VU3HpQVtiuI3HdP3Gb9D2Ln3eXr+RcOfZ/oppI/evI0lMoNl
+ dSDlaNu9ROGbTt6m2En8RWKv1s5fdBg=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b278fd8 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=GbNiBhjgiue702D6AfcA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: -NWi_9Dvn72t6F231uC5JIZA-Bw4NFLI
+X-Proofpoint-GUID: TrQhv2EvvZyCs5Y1bndLcYWsOg11bW9x
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-20_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200024
 
-Hi Arbab,
+The zeroout fallback can race with in-flight endio conversion of unwritten
+extents and zero out valid data. Just disable it for now with a plan to fix
+the race and re-enable it in future patches.
 
-On Tue, Dec 15, 2026 at 10:28:22PM +0500, Arbab Haider wrote:
-> In patch 5, what happens if do_journal_get_write_access() fails after
-> block 0 has been mapped? Patch 3 restores the inline bytes on a
-> block_write_begin failure, but this later error seems to skip both
-> rollback and the old orphan/truncate cleanup.
+Fixes: ea96cb5c4ae3 ("ext4: don't split extent before submitting I/O")
+Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+---
+ fs/ext4/extents.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Then the inline data is dropped in the handle and block 0 is mapped but
-not written. Restoring the inline data would not be enough, because
-folio 0's buffer would stay mapped to block 0.
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..a8d0a0aa1d11 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -3512,6 +3512,9 @@ static struct ext4_ext_path *ext4_split_extent(handle_t *handle,
+ 	if (orig_err != -ENOSPC && orig_err != -EDQUOT && orig_err != -ENOMEM)
+ 		goto out_orig_err;
+ 
++	/* zeroout fallback disabled temporarily, return the original err */
++	goto out_orig_err;
++
+ 	/* we can't zeroout? just return the original err */
+ 	if (!(split_flag & EXT4_EXT_MAY_ZEROOUT))
+ 		goto out_orig_err;
+@@ -3766,6 +3769,9 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
+ 	split_map.m_lblk = map->m_lblk;
+ 	split_map.m_len = map->m_len;
+ 
++	/* zeroout disabled temporarily */
++	max_zeroout = 0;
++
+ 	if (max_zeroout && (*allocated > split_map.m_len)) {
+ 		if (*allocated <= max_zeroout) {
+ 			/* case 3 or 5 */
 
-> Is journal abort guaranteed on that path?
+-- 
+2.55.0
 
-Yes. Nothing failed earlier in the handle, so this call fails only when
-the journal is already aborted or when jbd2 aborts it itself. The
-transaction that dropped the inline data never commits, so the inline
-data stays on disk.
-
-> Ted, Jan, would you prefer the delalloc fix separately and the
-> synchronous changes rebased on top of Petr's series?
-
-Either order works for me, I can rebase mine if needed.
-
-Thanks,
-Petr
