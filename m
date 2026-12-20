@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807914;
-	b=wD7YmIO57vr44s/f1SZJefweyitOVoL5StkhzYEZsYIwAkfNx+iAk/mDQEAKrVsSpQfo
-	 Zxo9KdqGORhjdRVVV8fsM7wkrxyzHHTWHtNObZ4lhPviGyCM1kc1GlnyXtTzPtYxjtS8B
-	 +HlSFKYrpngimoGpGoNDMnUZEsWJTAlw4Nh6ai6Doj1jx656RETlXvmBXnV1YdUq9Gkub
-	 VUHwrWt98wNNMQrExY9fGb6z8RlhOTyVnJfd3eP01Dl4xRG5b47QjuU2jl4O7PnZEhbqL
-	 VT4VzXoyRjTiddyT3IOdoCp1AuZO8uTIqfFf4yhVU265aVoOcMxZgMNBLnPkK0v/KVA==
+	t=1797807921;
+	b=UjZ2luunJASkMUxfYhnTB9ow5Gx5bMaXhifrMv5pVZlt5IbJMkKC6l9limnO74r81O3f
+	 CtN3Dl3k9200fKsKr1W7GFA+FFZQutq8SG92sVBtBqk90UkpJqU5LXhetcXo/dLcXeIzE
+	 EiRDJuEenoeevm4JUPP/4FLRFq0Wc6ZgopAErpPgYqzLePZ0rF2JEg0+bmcazBQ/H08XR
+	 KJA9fOeg/FlgfoOA2d5XJAfjwrWqkWf1WC6AGZwSpHZNAXkf13LcGpY5bieVGTsR4Juek
+	 LEJJjM+VpTpTryiBY2MUKZkUfanGeqAlXag4Fv8ZiobFvcSD8YRjfNv9ifHzQpfzVoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4toYJvl8ls0MKSY50C3gjTyVkhKHvzY0KWy8/XkuI68=;
-	b=RGxVlD6lBlui3SkRpvN3zEnYetIPPHPtxLdK4Z4beBiipmMN4AJmWGb6Q54DMXxecJcQ
-	 DsMd+MUXJtd0Iie+YvqmVeYd6w2TP1Ar2cUpFabFV+MI+mkfYgJsSUXbCoZz5VKheUBJ8
-	 yndA1DzlUEhH7Q1EbvJbn0Cr47oSGBB71y0poNur4N5HJUVUPAbRMbgXPgZiOYhF0sLXv
-	 mcYFj/Oja0NNCtNh0CCtMxCHAeL0pLnXcdanxGx8YfSMlGkp3zrfRiwU2HNXncvaIo9jL
-	 RjOAIoFP8YDnCsXSCBx7JKl/jDmot30zX116U8TR+Kk5mdQI0lmXwnF5NGHxRTSF6JQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UkBXfpJh9skCQxmyCrVmly2dSKLd87UsPN+vv8xdmIk=;
+	b=FLTeiMxRqWrAp1s9FQ4b688V8h5NZG8lDQCOxoU3Heho4Zp4NpaJIc9Zp+KDEFiMTgYq
+	 Gz+QUQsCFhRy8iR+hVeZn3yV2X5cbtFhec3qMhExXdrutVpbnvS2kYhoIFK8K5RVf9dmI
+	 zSvOr6hrrTy0JEAcSAGeqSpLDu0NaiQ/YR2INjyi5BCl85u79QAtkpBjTh8ijE6RBbZHL
+	 JoI9hgkir+yYLkCpQ4QLlf9imAQQajiHixK3gWsVVrzQ9IsXlykAcfXkUNUe/RqrjRg4l
+	 ayCm9X787aZWli/JdGQPPhpqFls3iocRyR9VdVRka0xLLbShi8//weY1+HXLgemTa3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dilger.ca;
 	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rkQ4MYw6;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jSfNRCjX;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C23606A31A
-	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 23:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C23606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679DC606A31A
+	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 23:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 679DC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rkQ4MYw6
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f717c96531so3963935ad.3
-        for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 15:05:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jSfNRCjX
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71d900664so4008155ad.0
+        for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 15:05:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797807913; x=1798412713; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4toYJvl8ls0MKSY50C3gjTyVkhKHvzY0KWy8/XkuI68=;
-        b=rkQ4MYw6oRF5J3J3p9wpo7dQ7Ye3VcqRR6jr6rPiyycMlD0B5CTBuolC1LVMpi+NQQ
-         OakK+CVLsvDviB9ZHD+cowJYAb60uUaDlUCOtZFTxsBj2O2GtwJJCpdMN7TXTzUMuVJP
-         5nJJaBHRCdl5Qjl0KKrA0GVmCESFs8lAJYMZ2sg6jOH3qWRulIxqLxcSaKz4MSOKiUcH
-         zeTbXp8YC6YjgovHUPnf/HtHijOVs0B7QnzcCRK0P5SIaM4eGcyvsHyl+UalJ4IrVKHb
-         1i0rPvZgOTnhhB8z6DvwpPqlqyn2Wfum2YHf4azcfLg+oNlipeKcRXkEkAYSGiZLfwZf
-         Bj+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797807913; x=1798412713;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797807920; x=1798412720; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4toYJvl8ls0MKSY50C3gjTyVkhKHvzY0KWy8/XkuI68=;
-        b=SKyhH3u8fCRENA+6rWw3CA9GajvYqaxNAdBmRkqlSjvc7noE0IhaXa9FQP7YmvQb8L
-         IG/a0lMPZtH9kXVBbTW5tFIYGloFFie3XQuxY/IbgU0qEE3Fs2uv2k4oy5ZFqK5qDPwG
-         gnfDcMbdrPXrCRgX5IasxIaLUtVolsvfOSwkUWjaXXtzqfKI0dBDJGcLsCGO+yw0/fcr
-         i5O5Q6eRQ4MZwtra+rJ7fZdqipG5LDTaHNLvVvdwZgQ2nezQhs1HgUgOSj+dZpnJUlMb
-         6zePUTlx9+xUGqT8VqwkA7r371ZcXn9L0CVJUk+bFg89Ys+EaJmmmqiW+7oNADScmZxS
-         jJrQ==
-X-Gm-Message-State: AB4q+uH0gSn3koniwh5zBPq5V5lq79/+hmZH0GSzBlWl5MZw63nTjs4K
-	V5PrUmnBwkSV7MyxX/DtHK0oeAyDAToX4pLzUW0EnFEhbL+oVDtka9fDMIDnXLj/86c=
-X-Gm-Gg: AZFdTZfHcfQuxGoO7HtPjXxJaaY0Rm1hiqb8/fSH1ZVtQGsF4LJaNpEdRXeIvTFaQBo
-	hM35qelej+4saa/el+W1EncySl1/gQVX+fuMRRwSAdS1yYytc1VeC/eTcLo05EvXkpGjjo0rTjw
-	FDOrbwZ5DzlYvSx+cUZYXpdwd5WobWDwWDnzLXYWT/SYaUp9yTx59xl8YWGYCZzJgN9hVnpZfRx
-	W5mxOqKMdSnlOk8b+OsJnrOwof7R4X3vw2n6A8Cq1tlgZ8S7XGlJmKFymYjICnqkdiwXPAhnfaW
-	ogHvyfPpqHUHppNo0zqImlcsQ7n9pcBGLbtfC7FOdBiMSQxQ/a5kbgzovfQfgVtQZJFjK4edQhA
-	EntiG0iwsFVKnu8Egbhyn2csQmwJQvAopCWIC0VpCtTYSHvOMsJrX5PQz1ePhdUy8OCXVT7ooqf
-	dpsqQ0RdClGHOCivNerIE+vqyTQh6YJVU3P6hsNpxVWwb+chWsnZhRTGJk0qbVfmS3C5hA1R8v4
-	m3hB5Fc2YN6MCrwvYf9ob+eTVAd+WeZBpZeUQrw7jUf8MaAWYoD2SWabI2Zz6hKfdKe6VRsqMhB
-	dbBh94oBpy3xqWeZ6UOe/avsjlFopmyRszUayQXsfr5EfuEJBFhLyp5RQU/ycOezAqTdHXx67AO
-	khi1KtAPt8ybq1VPgkMoc+zGdhm631H+NiYaa
-X-Received: by 2002:a17:903:32c6:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f58ccc5779mr42324715ad.31.1797807913102;
-        Sun, 20 Dec 2026 15:05:13 -0800 (PST)
+        bh=UkBXfpJh9skCQxmyCrVmly2dSKLd87UsPN+vv8xdmIk=;
+        b=jSfNRCjXrL1ohybZMdAG2NtvFmlgA1hbDT+MMGtWOxqMjEif5g0az1md8GF9qCzv0E
+         5TLQaXBE3Qw4hgblYx+6TLUjCrqowBXSJcfURFPMophcig5Nc2uL8PzjDvHCa+rZXota
+         kXeMG21x4BT0eY/a1KfoEtwa1tH/wx7rgLNO//QTtQLvGQL4U8vYVNA2j6G+cmtHLSjo
+         DTaEp7r2bg6qPeHEnfBpfWFBhT7mXaUHagY1on3SvCHoXc2GRPS/ies7s4mzaRMGe/yj
+         bGXxCUeKrdvfauwQhE9q/H/dYwNW2n6KVY62vo5Zm8tj869h/dAKPA7USil5r8IaIBF5
+         o5kA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797807920; x=1798412720;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UkBXfpJh9skCQxmyCrVmly2dSKLd87UsPN+vv8xdmIk=;
+        b=uZ5JSutBYGDOLGJ9Hh+EP2Xwh+bh9pykUA0QE9kpD9J6q5DqNUkwoYPQ7bGOS3bM6N
+         1/dCzJcFhIy6y+pIiU371kwOpk68X0l/DAtPd8R2Vvj1cy2TNcy2JOumXrvCjjOSPmpt
+         xYNBM+Xmjd1/sKYuGuv0C6ZqlyYhN6oj9BmShaG7HmHivuTKsdVxmxBsiPEeUgR3JZU1
+         POpE1AFDQMCtoj0dlt9f9fBIlP3Cca3UWgd+oVz9R52mI4JFPmfytoOcdeGaUdKX7mR1
+         UpTlktGVQQk7anc1FyInoRarIBBrN8bZBsRVsuNP+kycbrQ5Tee6qU594eMoue7haFnE
+         BJ0A==
+X-Gm-Message-State: AB4q+uHxab/7K5AnfNHUCgo7WLzWzyr6dKyEMVnjXcy8j6FkbT/x9m+v
+	35ji/hcoOVB6f3zGyg7r1KK0BSFowB7G0VhwEcNhEhbWcP1Ys0CAhjIGrVQFetNTK8w=
+X-Gm-Gg: AZFdTZfvwrM/Ga4RZN29EFJ30K9r2xac+2PD/J9vWYjc4ocGX0CilmnOrGnJSq0hWug
+	WkrCMGdAxeEAv2oOhXD8yz3UaI+M9azwI0FTLlkGi7oUcUyWcuFeitpjh4XJc0P/R5LND7sLS/R
+	9IfkAVBk5KsE9jxeY/S+1UQ8y8Y1QD+zbzX2GQyxdKzlsZKfM0flzzn/2YyhyLI1vaPPAt7gAe5
+	jDWlCqn0MSs8/C8oklZ1MPCnNEDuBBmvEKYVqADGY8vZPRXy2Dz9m1c3tru3dXzS9AE0UKYq3V5
+	1K0WkSd3X3etEfGMzBYZMnjp9wbUXPbCKsqvfcyWv7f+4ORLHYA+kTTM5RzsHNfb6/GZAgHeFQZ
+	frpK5a7kRgpGTSaeYguvNE3W8MLYmBPvqqLL29wm/oFVoS41FK40b36W2hbaLPvhvsTnQeGW5L0
+	pGOAQksksYIf1iC7HrFImjIuXg5QsYuh4VGKl6dR4bOcQiF3RKnjBvz8RxWGYne837iOvZkADmK
+	PKQqfFz835L2+XxQYDtzdwOJBMdUQXr3GRSHgk8JZHdQ9g9H2eovIjrWvT7Lmd54VLcwugXm011
+	XykuemEtTnsJdcJdsKptzOjudxLoe/1DD5H2p0LDSggZ3w2dboyD/WoIKXbeGfwGAgbyMhv698B
+	GMkBadKGlBxvUMvs=
+X-Received: by 2002:a17:903:324d:b0:2f5:34d5:54ee with SMTP id d9443c01a7336-2f58cffc11bmr40279625ad.36.1797807919710;
+        Sun, 20 Dec 2026 15:05:19 -0800 (PST)
 Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a072dd7sm32055835ad.0.2026.12.20.15.05.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a072dd7sm32055835ad.0.2026.12.20.15.05.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 15:05:12 -0800 (PST)
+        Sun, 20 Dec 2026 15:05:18 -0800 (PST)
 From: Andreas Dilger <adilger@dilger.ca>
 To: Theodore Ts'o <tytso@mit.edu>
 Cc: linux-ext4@vger.kernel.org,
@@ -85,10 +87,12 @@ Cc: linux-ext4@vger.kernel.org,
 	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Zhang Yi <yi.zhang@huawei.com>
-Subject: [RFC PATCH 1/2] ext4: add a journal credit declaration context
-Date: Sun, 20 Dec 2026 16:04:40 -0700
-Message-ID: <20261220230454.1130621-2-adilger@dilger.ca>
+Subject: [RFC PATCH 2/2] ext4: declare the credits of namespace and chown handles
+Date: Sun, 20 Dec 2026 16:04:41 -0700
+Message-ID: <20261220230454.1130621-3-adilger@dilger.ca>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220230454.1130621-2-adilger@dilger.ca>
+References: <20261220230454.1130621-2-adilger@dilger.ca>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -100,869 +104,563 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The credits of a handle are estimated per operation with fixed
-macros (EXT4_DATA_TRANS_BLOCKS(), EXT4_INDEX_EXTRA_TRANS_BLOCKS,
-EXT4_MAXQUOTAS_*_BLOCKS()) that are added up.  Each macro counts the
-superblock, the inode, the quota entries, bitmaps and group
-descriptors again, although jbd2 charges a buffer only the first
-time it is dirtied in a transaction.  A rename reserves 69 credits
-and dirties 3 blocks, a chown reserves 250 and dirties 3.
+Start the create, mknod, mkdir, symlink, link, unlink, rmdir and
+rename handles and the chown quota transfer handle with credits
+declared through struct ext4_tcred instead of sums of the
+EXT4_*_TRANS_BLOCKS macros.
 
-Add struct ext4_tcred, a context that a caller fills before it
-starts a handle by declaring each change the handle will make:
-ext4_tcred_inode(), ext4_tcred_inode_alloc(), ext4_tcred_map(),
-ext4_tcred_xattr_set(), ext4_tcred_dir_add(), ext4_tcred_dir_del(),
-ext4_tcred_orphan(), ext4_tcred_quota() and, for anything else,
-ext4_tcred_groups() and ext4_tcred_blocks().  The context remembers
-what was counted, so that blocks shared between the changes are
-reserved once:
+__ext4_new_inode() takes the caller's context and declares the new
+inode itself, once its owner is known: the inode allocation, the
+owner's quota entries and the ACL, security and encryption xattrs
+that ext4_xattr_credits_for_new_inode() counted at 10 credits each.
+The caller names the new inode with etc_new_key for its own
+declarations on it (the first block of a new directory or of a slow
+symlink).
 
-- the superblock, once per handle
-- an inode table block, once per object and per table block
-- block and inode bitmaps and group descriptors, at most once per
-  group and per descriptor block of the filesystem
-- the old external xattr block of an inode, once
-- a quota entry, once per (type, id) at the largest change declared,
-  and the quota file inode once per quota type.  Only an entry that
-  may be allocated is counted in full.  An entry that an inode
-  holds already (ext4_tcred_quota_held()) is only rewritten, and is
-  counted for each object (ext4_tcred_quota_obj()), as another thread
-  may change the id of one of them.  An entry whose usage drops to
-  zero is released by quota_release_workfn() in its own handle since
-  commit dabc8b207566 ("quota: fix dqput() to follow the guarantees
-  dquot_srcu should provide")
+chown declares only the quota types that change: the new entry may
+be allocated and the old one is updated, with the quota file inode
+counted once per type.
 
-Objects are named by a key, normally the inode, so that an inode
-allocated in the same handle can be declared before it exists.
-ext4_tcred_once() tells a caller whether a change was already
-declared for an object.  Each call returns the credits it added, and
-ext4_tcred_total() is the number of credits to start the handle with.
+Credits requested and blocks dirtied (jbd2_handle_stats on v7.4-rc7,
+4KiB blocks, 1TiB filesystem with the quota and project features,
+10 runs of each, largest number of actually dirtied blocks):
 
-The context holds 8 objects and 12 quota ids, small enough for the
-stack.  The object table is reallocated, up to 1024 entries, for a
-handle that changes more objects, and ext4_tcred_fini() frees it.
-An object or quota id that cannot be tracked is counted in full.
+  handle                 before   after   dirtied
+  ------                 ------   -----   -------
+  create                     63      41         8
+  mknod                      63      41         8
+  mkdir                      63      52         9
+  symlink                    63      41         8
+  symlink, 200 bytes         63      52        10
+  link                       41      26         3
+  unlink, other links        28       5         3
+  unlink, last link          28       6         4
+  rmdir                      28       5         3
+  rename                     69      27         3
+  rename to another dir      69      27         4
+  rename over a file         69      29         2
+  chown uid                 250      77         2
+  chown uid and gid         250     151         3
 
-The code is in a new file that isn't used yet, ext4_tcred.c.
-
-The per-change estimates are the existing ones, split into blocks
-that only one change modifies and the shared ones: no handle may
-reserve fewer credits than its changes can dirty.
+RENAME_EXCHANGE, tmpfile, truncate, the write and fallocate paths and
+setxattr are not yet converted.
 
 Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 ---
- fs/ext4/Makefile     |   3 +-
- fs/ext4/ext4_jbd2.h  | 108 +++++++
- fs/ext4/ext4_tcred.c | 669 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 779 insertions(+), 1 deletion(-)
- create mode 100644 fs/ext4/ext4_tcred.c
+ fs/ext4/ext4.h         |  11 +++-
+ fs/ext4/ext4_jbd2.h    |   1 +
+ fs/ext4/ialloc.c       |  59 +++++++++++++++--
+ fs/ext4/inode.c        |  32 +++++++--
+ fs/ext4/migrate-test.c |   3 +-
+ fs/ext4/namei.c        | 144 +++++++++++++++++++++++++++--------------
+ fs/ext4/xattr-test.c   |   3 +-
+ 7 files changed, 192 insertions(+), 61 deletions(-)
 
-diff --git a/fs/ext4/Makefile b/fs/ext4/Makefile
-index a427f6f361..9f52e3e7e9 100644
---- a/fs/ext4/Makefile
-+++ b/fs/ext4/Makefile
-@@ -5,7 +5,8 @@
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337..04f9a39524 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -3088,20 +3088,25 @@ extern int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
  
- obj-$(CONFIG_EXT4_FS) += ext4.o
+ /* ialloc.c */
+ extern int ext4_mark_inode_used(struct super_block *sb, int ino);
++struct ext4_tcred;
+ extern struct inode *__ext4_new_inode(const struct mnt_idmap *, handle_t *,
+ 				      struct inode *, umode_t,
+ 				      const struct qstr *qstr, __u32 goal,
+ 				      uid_t *owner, __u32 i_flags,
+ 				      int handle_type, unsigned int line_no,
+-				      int nblocks);
++				      int nblocks, struct ext4_tcred *tc);
  
--ext4-y	:= balloc.o bitmap.o block_validity.o dir.o ext4_jbd2.o extents.o \
-+ext4-y	:= balloc.o bitmap.o block_validity.o dir.o ext4_jbd2.o \
-+		ext4_tcred.o extents.o \
- 		extents_status.o file.o fsmap.o fsync.o hash.o ialloc.o \
- 		indirect.o inline.o inode.o ioctl.o mballoc.o migrate.o \
- 		mmp.o move_extent.o namei.o page-io.o readpage.o resize.o \
+ #define ext4_new_inode(handle, dir, mode, qstr, goal, owner, i_flags)          \
+ 	__ext4_new_inode(&nop_mnt_idmap, (handle), (dir), (mode), (qstr),      \
+-			 (goal), (owner), i_flags, 0, 0, 0)
++			 (goal), (owner), i_flags, 0, 0, 0, NULL)
+ #define ext4_new_inode_start_handle(idmap, dir, mode, qstr, goal, owner, \
+ 				    type, nblocks)		    \
+ 	__ext4_new_inode((idmap), NULL, (dir), (mode), (qstr), (goal), (owner), \
+-			 0, (type), __LINE__, (nblocks))
++			 0, (type), __LINE__, (nblocks), NULL)
++/* start the handle with the credits declared in @tc plus the new inode */
++#define ext4_new_inode_start_handle_tc(idmap, dir, mode, qstr, type, tc)   \
++	__ext4_new_inode((idmap), NULL, (dir), (mode), (qstr), 0, NULL,      \
++			 0, (type), __LINE__, 0, (tc))
+ 
+ 
+ extern void ext4_free_inode(handle_t *, struct inode *);
 diff --git a/fs/ext4/ext4_jbd2.h b/fs/ext4/ext4_jbd2.h
-index be54e93bde..b3b550c1ab 100644
+index b3b550c1ab..f4e8987c6b 100644
 --- a/fs/ext4/ext4_jbd2.h
 +++ b/fs/ext4/ext4_jbd2.h
-@@ -459,4 +459,112 @@ static inline int ext4_journal_destroy(struct ext4_sb_info *sbi, journal_t *jour
- 	return err;
+@@ -527,6 +527,7 @@ struct ext4_tcred {
+ 	unsigned short		 etc_maxobjs;
+ 	struct ext4_tcred_obj	*etc_objs;	/* etc_iobjs or allocated */
+ 	unsigned short		 etc_nqids;
++	const void		*etc_new_key;	/* key of inode being created */
+ 	struct ext4_tcred_obj	 etc_iobjs[EXT4_TCRED_OBJS];
+ 	struct ext4_tcred_qid	 etc_qids[EXT4_TCRED_QIDS];
+ };
+diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
+index 3f24063d50..7199644dc5 100644
+--- a/fs/ext4/ialloc.c
++++ b/fs/ext4/ialloc.c
+@@ -988,6 +988,48 @@ static int ext4_xattr_credits_for_new_inode(struct inode *dir, mode_t mode,
+ 	return nblocks;
  }
  
 +/*
-+ * Journal credit declaration.
-+ *
-+ * A caller that knows every change a handle will make declares them
-+ * one by one into a struct ext4_tcred before it starts the handle, then
-+ * starts the handle with ext4_tcred_total() credits.  The context
-+ * remembers which shared metadata blocks have already been counted, so
-+ * that a block modified by several declared operations is reserved
-+ * once, as jbd2 will charge it only once:
-+ *
-+ * - the superblock, once per handle;
-+ * - an inode table block, once per object and once per table block;
-+ * - a quota entry, once per (type, id) at the largest change declared,
-+ *   and the quota file inode once per quota type;
-+ * - block and inode bitmaps and group descriptors, at most once per
-+ *   group and once per descriptor block in the filesystem;
-+ * - the old block of an inode's external xattr block, once per inode.
-+ *
-+ * Objects are named by a caller-supplied key, normally the inode, so
-+ * that an inode that does not exist yet (being created in the same
-+ * handle) can be declared before it is allocated.  Each ext4_tcred_*()
-+ * call returns the credits it added, so callers can track them per
-+ * operation.
-+ *
-+ * The object table starts in the context and is reallocated when a
-+ * handle changes more objects than fit, up to EXT4_TCRED_OBJS_MAX; a
-+ * caller that may declare that many calls ext4_tcred_fini() once it has
-+ * the total.  An object that cannot be tracked is counted in full.
++ * Declare the allocation of @inode, its owner's quota and the xattrs set
++ * at creation, as ext4_xattr_credits_for_new_inode() counts them.  The
++ * caller names the new inode with etc_new_key in its own declarations.
 + */
-+#define EXT4_TCRED_OBJS		8
-+#define EXT4_TCRED_OBJS_MAX	1024
-+#define EXT4_TCRED_QIDS		12
-+
-+enum ext4_tcred_qop {
-+	EXT4_TCRED_QUOTA_UPDATE	= 1,	/* change an existing quota entry */
-+	EXT4_TCRED_QUOTA_DEL	= 2,	/* usage may drop to zero, as UPDATE */
-+	EXT4_TCRED_QUOTA_INIT	= 3,	/* entry may have to be allocated */
-+};
-+
-+struct ext4_tcred_obj {
-+	const void	*eto_key;
-+	u32		 eto_itb;	/* inode table block + 1, 0 if new */
-+	u32		 eto_flags;	/* EXT4_TCO_* */
-+};
-+
-+#define EXT4_TCO_INODE		0x01	/* inode table block counted */
-+#define EXT4_TCO_XATTR_OLD	0x02	/* old xattr block counted */
-+#define EXT4_TCO_ORPHAN		0x04	/* orphan list update counted */
-+#define EXT4_TCO_QUOTA(type)	(0x10 << (type)) /* held entry counted */
-+#define EXT4_TCO_USER		0x100	/* first flag for ext4_tcred_once() */
-+
-+struct ext4_tcred_qid {
-+	u32	etq_id;
-+	u8	etq_type;
-+	u8	etq_op;
-+};
-+
-+struct ext4_tcred {
-+	struct super_block	*etc_sb;
-+	unsigned int		 etc_credits;	/* deduplicated total */
-+	unsigned int		 etc_bbitmaps;	/* block bitmap changes */
-+	unsigned int		 etc_ibitmaps;	/* inode bitmap changes */
-+	unsigned int		 etc_gdescs;	/* group descriptor changes */
-+	unsigned int		 etc_qfiles;	/* quota file inodes counted */
-+	unsigned short		 etc_nobjs;
-+	unsigned short		 etc_maxobjs;
-+	struct ext4_tcred_obj	*etc_objs;	/* etc_iobjs or allocated */
-+	unsigned short		 etc_nqids;
-+	struct ext4_tcred_obj	 etc_iobjs[EXT4_TCRED_OBJS];
-+	struct ext4_tcred_qid	 etc_qids[EXT4_TCRED_QIDS];
-+};
-+
-+void ext4_tcred_init(struct ext4_tcred *tc, struct super_block *sb);
-+void ext4_tcred_fini(struct ext4_tcred *tc);
-+unsigned int ext4_tcred_blocks(struct ext4_tcred *tc, unsigned int blocks);
-+unsigned int ext4_tcred_groups(struct ext4_tcred *tc, unsigned int bbitmaps,
-+			       unsigned int ibitmaps, unsigned int gdescs);
-+unsigned int ext4_tcred_inode(struct ext4_tcred *tc, const void *key,
-+			      struct inode *inode);
-+bool ext4_tcred_once(struct ext4_tcred *tc, const void *key,
-+		     struct inode *inode, unsigned int flag);
-+unsigned int ext4_tcred_inode_alloc(struct ext4_tcred *tc, const void *key);
-+unsigned int ext4_tcred_orphan(struct ext4_tcred *tc, const void *key,
-+			       struct inode *inode);
-+unsigned int ext4_tcred_quota(struct ext4_tcred *tc, int type, u32 id,
-+			      enum ext4_tcred_qop op);
-+bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id);
-+unsigned int ext4_tcred_quota_obj(struct ext4_tcred *tc, const void *key,
-+				  struct inode *inode, int type);
-+unsigned int ext4_tcred_quota_inode(struct ext4_tcred *tc,
-+				    struct inode *inode,
-+				    enum ext4_tcred_qop op);
-+unsigned int ext4_tcred_map(struct ext4_tcred *tc, const void *key,
-+			    struct inode *inode, unsigned int nblocks,
-+			    unsigned int nextents, unsigned int jblocks);
-+unsigned int ext4_tcred_xattr_set(struct ext4_tcred *tc, const void *key,
-+				  struct inode *inode, size_t value_len,
-+				  bool is_create);
-+unsigned int ext4_tcred_dir_add(struct ext4_tcred *tc, const void *key,
-+				struct inode *dir);
-+unsigned int ext4_tcred_dir_del(struct ext4_tcred *tc, const void *key,
-+				struct inode *dir);
-+
-+static inline unsigned int ext4_tcred_total(const struct ext4_tcred *tc)
++static int ext4_tcred_new_inode(struct ext4_tcred *tc, struct inode *dir,
++				struct inode *inode, mode_t mode, bool encrypt)
 +{
-+	return tc->etc_credits;
-+}
++	const void *key = tc->etc_new_key ?: inode;
 +
- #endif	/* _EXT4_JBD2_H */
-diff --git a/fs/ext4/ext4_tcred.c b/fs/ext4/ext4_tcred.c
-new file mode 100644
-index 0000000000..5b41b17421
---- /dev/null
-+++ b/fs/ext4/ext4_tcred.c
-@@ -0,0 +1,669 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Journal credit declaration, see the comment above struct ext4_tcred.
-+ *
-+ * The caller declares the changes that a handle will make, and the
-+ * credits of blocks that several changes modify are counted once.
-+ */
++	ext4_tcred_inode_alloc(tc, key);
++	ext4_tcred_quota_inode(tc, inode, EXT4_TCRED_QUOTA_UPDATE);
++#ifdef CONFIG_EXT4_FS_POSIX_ACL
++	{
++		struct posix_acl *p = get_inode_acl(dir, ACL_TYPE_DEFAULT);
 +
-+#include <linux/slab.h>
-+#include <linux/quotaops.h>
++		if (IS_ERR(p))
++			return PTR_ERR(p);
++		if (p) {
++			size_t acl_size = p->a_count * sizeof(ext4_acl_entry);
 +
-+#include "ext4.h"
-+#include "ext4_jbd2.h"
-+#include "ext4_extents.h"
-+#include "xattr.h"
-+
-+/**
-+ * ext4_tcred_init() - start declaring the changes of a new handle
-+ * @tc: declaration context, normally in the caller's transaction
-+ *	structure
-+ * @sb: filesystem the handle will be started on
-+ *
-+ * The superblock is counted here, once for the whole handle.
-+ */
-+void ext4_tcred_init(struct ext4_tcred *tc, struct super_block *sb)
-+{
-+	memset(tc, 0, offsetof(struct ext4_tcred, etc_iobjs));
-+	tc->etc_sb = sb;
-+	tc->etc_credits = 1;
-+	tc->etc_objs = tc->etc_iobjs;
-+	tc->etc_maxobjs = EXT4_TCRED_OBJS;
-+}
-+
-+/**
-+ * ext4_tcred_fini() - release the object table of a context
-+ * @tc: declaration context
-+ *
-+ * To be called when nothing more will be declared, if the context may
-+ * have tracked more than EXT4_TCRED_OBJS objects.  The total and the
-+ * counters stay valid.
-+ */
-+void ext4_tcred_fini(struct ext4_tcred *tc)
-+{
-+	if (tc->etc_objs != tc->etc_iobjs)
-+		kfree(tc->etc_objs);
-+	tc->etc_objs = tc->etc_iobjs;
-+	tc->etc_maxobjs = 0;
-+	tc->etc_nobjs = 0;
-+}
-+
-+/* double the object table; on failure the new object is not tracked */
-+static bool ext4_tcred_grow(struct ext4_tcred *tc)
-+{
-+	unsigned int max = tc->etc_maxobjs * 2;
-+	struct ext4_tcred_obj *objs;
-+
-+	if (!max || max > EXT4_TCRED_OBJS_MAX)
-+		return false;
-+	objs = kmalloc_array(max, sizeof(*objs), GFP_NOFS | __GFP_NOWARN);
-+	if (!objs)
-+		return false;
-+	memcpy(objs, tc->etc_objs, tc->etc_nobjs * sizeof(*objs));
-+	if (tc->etc_objs != tc->etc_iobjs)
-+		kfree(tc->etc_objs);
-+	tc->etc_objs = objs;
-+	tc->etc_maxobjs = max;
-+
-+	return true;
-+}
-+
-+/**
-+ * ext4_tcred_blocks() - declare blocks that only this operation changes
-+ * @tc: declaration context
-+ * @blocks: number of blocks
-+ *
-+ * Return: credits added, always @blocks
-+ */
-+unsigned int ext4_tcred_blocks(struct ext4_tcred *tc, unsigned int blocks)
-+{
-+	tc->etc_credits += blocks;
-+	return blocks;
-+}
-+
-+static unsigned int ext4_tcred_groups_sum(struct ext4_tcred *tc)
-+{
-+	unsigned int ngroups = ext4_get_groups_count(tc->etc_sb);
-+	unsigned int gdb = EXT4_SB(tc->etc_sb)->s_gdb_count;
-+
-+	return min(tc->etc_bbitmaps, ngroups) + min(tc->etc_ibitmaps, ngroups) +
-+	       min(tc->etc_gdescs, gdb);
-+}
-+
-+/**
-+ * ext4_tcred_groups() - declare bitmap and group descriptor changes
-+ * @tc: declaration context
-+ * @bbitmaps: block allocations or frees, each maybe in another group
-+ * @ibitmaps: inode allocations or frees, each maybe in another group
-+ * @gdescs: group descriptor changes
-+ *
-+ * Every change may be in a different group, but a handle can never
-+ * change more bitmaps than there are groups, nor more descriptor
-+ * blocks than the filesystem has, whatever the number of operations.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_groups(struct ext4_tcred *tc, unsigned int bbitmaps,
-+			       unsigned int ibitmaps, unsigned int gdescs)
-+{
-+	unsigned int old = ext4_tcred_groups_sum(tc);
-+
-+	tc->etc_bbitmaps += bbitmaps;
-+	tc->etc_ibitmaps += ibitmaps;
-+	tc->etc_gdescs += gdescs;
-+
-+	return ext4_tcred_blocks(tc, ext4_tcred_groups_sum(tc) - old);
-+}
-+
-+/*
-+ * Find or add the object @key (@inode if @key is NULL).  Returns NULL
-+ * when it cannot be tracked, and the caller must then count everything.
-+ */
-+static struct ext4_tcred_obj *ext4_tcred_obj(struct ext4_tcred *tc,
-+					     const void *key,
-+					     struct inode *inode)
-+{
-+	unsigned long ipb = EXT4_SB(tc->etc_sb)->s_inodes_per_block;
-+	struct ext4_tcred_obj *to;
-+	u32 itb = 0;
-+	int i;
-+
-+	if (!key)
-+		key = inode;
-+	if (!key)
-+		return NULL;
-+	/*
-+	 * An inode that is being allocated has no table block yet.  The
-+	 * inode number names the table block only if every group holds
-+	 * whole table blocks.
-+	 */
-+	if (inode && inode->i_ino && ipb &&
-+	    EXT4_INODES_PER_GROUP(tc->etc_sb) % ipb == 0)
-+		itb = (inode->i_ino - 1) / ipb + 1;
-+
-+	for (i = 0; i < tc->etc_nobjs; i++) {
-+		to = &tc->etc_objs[i];
-+		if (to->eto_key == key) {
-+			if (!to->eto_itb)
-+				to->eto_itb = itb;
-+			return to;
++			ext4_tcred_xattr_set(tc, key, NULL, acl_size, true);
++			if (S_ISDIR(mode))
++				ext4_tcred_xattr_set(tc, key, NULL, acl_size,
++						     true);
++			posix_acl_release(p);
 +		}
 +	}
-+	if (tc->etc_nobjs >= tc->etc_maxobjs && !ext4_tcred_grow(tc))
-+		return NULL;
-+
-+	to = &tc->etc_objs[tc->etc_nobjs++];
-+	to->eto_key = key;
-+	to->eto_itb = itb;
-+	to->eto_flags = 0;
-+
-+	return to;
-+}
-+
-+/**
-+ * ext4_tcred_inode() - declare a change of an inode
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode, or NULL if it is allocated in this handle
-+ *
-+ * The inode table block is counted once per object, and once for all
-+ * objects whose inodes share a table block.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_inode(struct ext4_tcred *tc, const void *key,
-+			      struct inode *inode)
-+{
-+	struct ext4_tcred_obj *to = ext4_tcred_obj(tc, key, inode);
-+	int i;
-+
-+	if (!to)
-+		return ext4_tcred_blocks(tc, 1);
-+	if (to->eto_flags & EXT4_TCO_INODE)
-+		return 0;
-+	to->eto_flags |= EXT4_TCO_INODE;
-+
-+	for (i = 0; to->eto_itb && i < tc->etc_nobjs; i++) {
-+		struct ext4_tcred_obj *o = &tc->etc_objs[i];
-+
-+		if (o != to && o->eto_itb == to->eto_itb &&
-+		    (o->eto_flags & EXT4_TCO_INODE))
-+			return 0;
-+	}
-+
-+	return ext4_tcred_blocks(tc, 1);
-+}
-+
-+/**
-+ * ext4_tcred_once() - check for a repeated declaration on an object
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode, or NULL if it is allocated in this handle
-+ * @flag: caller's flag for the change, EXT4_TCO_USER or above
-+ *
-+ * For a change that modifies the same blocks however often it is made
-+ * to an object in one handle, so that the caller declares it only the
-+ * first time.
-+ *
-+ * Return: true the first time @flag is seen for the object, and always
-+ * if the object cannot be tracked
-+ */
-+bool ext4_tcred_once(struct ext4_tcred *tc, const void *key,
-+		     struct inode *inode, unsigned int flag)
-+{
-+	struct ext4_tcred_obj *to = ext4_tcred_obj(tc, key, inode);
-+
-+	if (!to)
-+		return true;
-+	if (to->eto_flags & flag)
-+		return false;
-+	to->eto_flags |= flag;
-+
-+	return true;
-+}
-+
-+/**
-+ * ext4_tcred_inode_alloc() - declare the allocation of a new inode
-+ * @tc: declaration context
-+ * @key: identity of the new object, used by later declarations on it
-+ *
-+ * Counts the inode table block, the inode bitmap, the block bitmap
-+ * (initialized if the group is BLOCK_UNINIT) and the group descriptor.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_inode_alloc(struct ext4_tcred *tc, const void *key)
-+{
-+	return ext4_tcred_inode(tc, key, NULL) +
-+	       ext4_tcred_groups(tc, 1, 1, 1);
-+}
-+
-+/**
-+ * ext4_tcred_orphan() - declare adding an inode to the orphan list
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode
-+ *
-+ * Counts the inode and the orphan file block, or the previous inode on
-+ * the orphan list when it is removed again, once per object.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_orphan(struct ext4_tcred *tc, const void *key,
-+			       struct inode *inode)
-+{
-+	struct ext4_tcred_obj *to = ext4_tcred_obj(tc, key, inode);
-+	unsigned int credits = ext4_tcred_inode(tc, key, inode);
-+
-+	if (to && (to->eto_flags & EXT4_TCO_ORPHAN))
-+		return credits;
-+	if (to)
-+		to->eto_flags |= EXT4_TCO_ORPHAN;
-+
-+	return credits + ext4_tcred_blocks(tc, 1);
-+}
-+
-+#ifdef CONFIG_QUOTA
-+/*
-+ * Blocks changed for one quota entry, beyond the quota inode and groups.
-+ *
-+ * An entry whose usage drops to zero is not deleted in this handle:
-+ * since v6.6 (commit dabc8b207566 "quota: fix dqput() to follow the
-+ * guarantees dquot_srcu should provide") dqput() leaves the release to
-+ * quota_release_workfn(), and ext4_release_dquot() starts its own handle
-+ * there.  So EXT4_TCRED_QUOTA_DEL only rewrites the entry, which exists
-+ * as long as the quota file agrees with the usage of the inodes.
-+ */
-+static unsigned int ext4_tcred_qop_blocks(struct super_block *sb,
-+					  enum ext4_tcred_qop op)
-+{
-+	switch (op) {
-+	case EXT4_TCRED_QUOTA_INIT:
-+		return DQUOT_INIT_ALLOC *
-+		       (EXT4_SINGLEDATA_TRANS_BLOCKS(sb) - 3) +
-+		       DQUOT_INIT_REWRITE;
-+	case EXT4_TCRED_QUOTA_DEL:
-+	case EXT4_TCRED_QUOTA_UPDATE:
-+		return 1;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * ext4_tcred_quota() - declare a change of a quota entry
-+ * @tc: declaration context
-+ * @type: quota type (USRQUOTA, GRPQUOTA, PRJQUOTA)
-+ * @id: quota id
-+ * @op: how much the entry may change
-+ *
-+ * Each (@type, @id) is counted once, for the largest @op declared.  An
-+ * entry that may be allocated also changes the quota file inode and a
-+ * block bitmap and group descriptor, counted once per type as
-+ * EXT4_QUOTA_INIT_BLOCKS() assumes.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_quota(struct ext4_tcred *tc, int type, u32 id,
-+			      enum ext4_tcred_qop op)
-+{
-+	struct super_block *sb = tc->etc_sb;
-+	struct ext4_tcred_qid *tq = NULL;
-+	unsigned int credits;
-+	int i;
-+
-+	if (!ext4_quota_capable(sb))
-+		return 0;
-+
-+	for (i = 0; i < tc->etc_nqids; i++) {
-+		if (tc->etc_qids[i].etq_type == type &&
-+		    tc->etc_qids[i].etq_id == id) {
-+			tq = &tc->etc_qids[i];
-+			break;
-+		}
-+	}
-+
-+	if (tq) {
-+		if (tq->etq_op >= op)
-+			return 0;
-+		credits = ext4_tcred_qop_blocks(sb, op) -
-+			  ext4_tcred_qop_blocks(sb, tq->etq_op);
-+		tq->etq_op = op;
-+	} else {
-+		credits = ext4_tcred_qop_blocks(sb, op);
-+		if (tc->etc_nqids < EXT4_TCRED_QIDS) {
-+			tq = &tc->etc_qids[tc->etc_nqids++];
-+			tq->etq_type = type;
-+			tq->etq_id = id;
-+			tq->etq_op = op;
-+		}
-+	}
-+	credits = ext4_tcred_blocks(tc, credits);
-+
-+	if (op == EXT4_TCRED_QUOTA_INIT &&
-+	    (!tq || !(tc->etc_qfiles & BIT(type)))) {
-+		tc->etc_qfiles |= BIT(type);
-+		credits += ext4_tcred_blocks(tc, 1) +
-+			   ext4_tcred_groups(tc, 1, 0, 1);
-+	}
-+
-+	return credits;
-+}
-+
-+/**
-+ * ext4_tcred_quota_held() - check if an inode holds a quota entry
-+ * @inode: the inode
-+ * @type: quota type (USRQUOTA, GRPQUOTA, PRJQUOTA)
-+ * @id: quota id
-+ *
-+ * An inode with initialized dquots holds a reference on the entry of
-+ * each of its ids, which keeps the entry allocated in the quota file.
-+ * A change of the inode's usage then only rewrites the entry, and the
-+ * caller can declare EXT4_TCRED_QUOTA_UPDATE for it.  If another thread
-+ * changes the inode's id before the handle runs, that thread allocates
-+ * the entry of the new id in its own handle and the inode holds it the
-+ * same way, so the handle still rewrites one entry of this @type for
-+ * this inode.  That is why ext4_tcred_quota_obj() counts such an entry
-+ * for each inode, even if several inodes of the handle have the same id.
-+ *
-+ * Return: true if @id is the inode's id of @type and its entry is held
-+ */
-+bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id)
-+{
-+	u32 cur;
-+
-+	switch (type) {
-+	case USRQUOTA:
-+		cur = i_uid_read(inode);
-+		break;
-+	case GRPQUOTA:
-+		cur = i_gid_read(inode);
-+		break;
-+	case PRJQUOTA:
-+		cur = from_kprojid(&init_user_ns, EXT4_I(inode)->i_projid);
-+		break;
-+	default:
-+		return false;
-+	}
-+
-+	return cur == id && rcu_access_pointer(EXT4_I(inode)->i_dquot[type]);
-+}
-+
-+/**
-+ * ext4_tcred_quota_obj() - declare a rewrite of a quota entry an inode holds
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode, for which ext4_tcred_quota_held() is true
-+ * @type: quota type (USRQUOTA, GRPQUOTA, PRJQUOTA)
-+ *
-+ * The entry is counted once per object and @type, see
-+ * ext4_tcred_quota_held().
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_quota_obj(struct ext4_tcred *tc, const void *key,
-+				  struct inode *inode, int type)
-+{
-+	struct ext4_tcred_obj *to = ext4_tcred_obj(tc, key, inode);
-+
-+	if (to && (to->eto_flags & EXT4_TCO_QUOTA(type)))
-+		return 0;
-+	if (to)
-+		to->eto_flags |= EXT4_TCO_QUOTA(type);
-+
-+	return ext4_tcred_blocks(tc, 1);
-+}
-+
-+static unsigned int ext4_tcred_quota_ids(struct ext4_tcred *tc,
-+					 const void *key, struct inode *inode,
-+					 enum ext4_tcred_qop op)
-+{
-+	u32 ids[] = {
-+		[USRQUOTA] = i_uid_read(inode),
-+		[GRPQUOTA] = i_gid_read(inode),
-+		[PRJQUOTA] = from_kprojid(&init_user_ns,
-+					  EXT4_I(inode)->i_projid),
-+	};
-+	unsigned int credits = 0;
-+	int type;
-+
-+	if (!ext4_quota_capable(tc->etc_sb))
-+		return 0;
-+
-+	for (type = 0; type < ARRAY_SIZE(ids); type++) {
-+		if (ext4_tcred_quota_held(inode, type, ids[type]))
-+			credits += ext4_tcred_quota_obj(tc, key, inode, type);
-+		else
-+			credits += ext4_tcred_quota(tc, type, ids[type], op);
-+	}
-+
-+	return credits;
-+}
-+
-+/**
-+ * ext4_tcred_quota_inode() - declare a change of an inode's quota usage
-+ * @tc: declaration context
-+ * @inode: the inode, whose user, group and project ids are charged
-+ * @op: how much the entries may change
-+ *
-+ * An entry that the inode holds is only rewritten, whatever the @op,
-+ * see ext4_tcred_quota_obj().
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_quota_inode(struct ext4_tcred *tc,
-+				    struct inode *inode,
-+				    enum ext4_tcred_qop op)
-+{
-+	return ext4_tcred_quota_ids(tc, NULL, inode, op);
-+}
-+#else
-+bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id)
-+{
-+	return false;
-+}
-+
-+unsigned int ext4_tcred_quota_obj(struct ext4_tcred *tc, const void *key,
-+				  struct inode *inode, int type)
-+{
-+	return 0;
-+}
-+
-+static unsigned int ext4_tcred_quota_ids(struct ext4_tcred *tc,
-+					 const void *key, struct inode *inode,
-+					 enum ext4_tcred_qop op)
-+{
-+	return 0;
-+}
-+
-+unsigned int ext4_tcred_quota(struct ext4_tcred *tc, int type, u32 id,
-+			      enum ext4_tcred_qop op)
-+{
-+	return 0;
-+}
-+
-+unsigned int ext4_tcred_quota_inode(struct ext4_tcred *tc,
-+				    struct inode *inode,
-+				    enum ext4_tcred_qop op)
-+{
-+	return 0;
-+}
 +#endif
++#ifdef CONFIG_SECURITY
++	/* security xattrs are assumed to be at most 1KiB */
++	ext4_tcred_xattr_set(tc, key, NULL, 1024, true);
++#ifdef CONFIG_INTEGRITY
++	ext4_tcred_xattr_set(tc, key, NULL, 1024, true);
++#endif
++#endif
++	if (encrypt)
++		ext4_tcred_xattr_set(tc, key, NULL,
++				     FSCRYPT_SET_CONTEXT_MAX_SIZE, true);
++	return 0;
++}
 +
-+/**
-+ * ext4_tcred_map() - declare a block mapping change of an inode
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode, or NULL if it is allocated in this handle
-+ * @nblocks: blocks that may be allocated, 0 if all are mapped already
-+ * @nextents: number of discontiguous extents of the @nblocks
-+ * @jblocks: data blocks written through the journal
-+ *
-+ * Counts the inode, the journaled data blocks, the extent tree (or
-+ * indirect) blocks that may be changed or allocated, and the bitmaps
-+ * and descriptors of the allocated blocks.  The extent tree is taken
-+ * to be at most one level deeper than it is now when the handle starts
-+ * (ext4_ext_index_trans_blocks() assumes the full depth), so the caller
-+ * must keep it from growing further.  The caller also declares the
-+ * owner's quota for the allocated blocks.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_map(struct ext4_tcred *tc, const void *key,
-+			    struct inode *inode, unsigned int nblocks,
-+			    unsigned int nextents, unsigned int jblocks)
-+{
-+	struct super_block *sb = tc->etc_sb;
-+	unsigned int credits, idx, newblocks;
-+
-+	credits = ext4_tcred_inode(tc, key, inode);
-+	credits += ext4_tcred_blocks(tc, jblocks);
-+	if (!nblocks)
-+		return credits;
-+	if (!nextents)
-+		nextents = 1;
-+
-+	if (inode ? ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) :
-+		    ext4_has_feature_extents(sb)) {
-+		int depth = inode ? ext_depth(inode) : 0;
-+
-+		depth = min(max(depth, 1) + 1, EXT4_MAX_EXTENT_DEPTH);
-+		if (nextents == 1) {
-+			idx = depth * 2;
-+			newblocks = depth;
-+		} else {
-+			idx = depth * 3 * nextents;
-+			newblocks = depth * 2 * nextents;
+ /*
+  * There are two policies for allocating an inode.  If the new inode is
+  * a directory, then a forward search is made for a block group with both
+@@ -1003,7 +1045,7 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
+ 			       umode_t mode, const struct qstr *qstr,
+ 			       __u32 goal, uid_t *owner, __u32 i_flags,
+ 			       int handle_type, unsigned int line_no,
+-			       int nblocks)
++			       int nblocks, struct ext4_tcred *tc)
+ {
+ 	struct super_block *sb;
+ 	struct buffer_head *inode_bitmap_bh = NULL;
+@@ -1023,7 +1065,7 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
+ 
+ 	KUNIT_STATIC_STUB_REDIRECT(__ext4_new_inode, idmap, handle, dir, mode,
+ 				   qstr, goal, owner, i_flags, handle_type,
+-				   line_no, nblocks);
++				   line_no, nblocks, tc);
+ 
+ 	/* Cannot create files in a deleted directory */
+ 	if (!dir || !dir->i_nlink)
+@@ -1078,13 +1120,22 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
+ 		goto out;
+ 
+ 	if (!handle && sbi->s_journal && !(i_flags & EXT4_EA_INODE_FL)) {
+-		ret2 = ext4_xattr_credits_for_new_inode(dir, mode, encrypt);
++		if (tc)
++			ret2 = ext4_tcred_new_inode(tc, dir, inode, mode,
++						    encrypt);
++		else
++			ret2 = ext4_xattr_credits_for_new_inode(dir, mode,
++								encrypt);
+ 		if (ret2 < 0) {
+ 			err = ret2;
+ 			goto out;
+ 		}
+-		nblocks += ret2;
++		if (!tc)
++			nblocks += ret2;
+ 	}
++	/* also without a journal, where the handle needs a nonzero count */
++	if (tc && !handle)
++		nblocks = ext4_tcred_total(tc);
+ 
+ 	if (!goal)
+ 		goal = sbi->s_inode_goal;
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569..2818462ced 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7179,13 +7179,37 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 
+ 	if (i_uid_needs_update(idmap, attr, inode) ||
+ 	    i_gid_needs_update(idmap, attr, inode)) {
++		struct ext4_tcred tc;
+ 		handle_t *handle;
+ 
+-		/* (user+group)*(old+new) structure, inode write (sb,
+-		 * inode block, ? - but truncate inode update has it) */
++		/* only the ids that change: new entry, old entry */
++		ext4_tcred_init(&tc, inode->i_sb);
++		ext4_tcred_inode(&tc, NULL, inode);
++		if (i_uid_needs_update(idmap, attr, inode)) {
++			ext4_tcred_quota(&tc, USRQUOTA,
++				from_kuid(&init_user_ns,
++					  from_vfsuid(idmap,
++						      i_user_ns(inode),
++						      attr->ia_vfsuid)),
++				EXT4_TCRED_QUOTA_INIT);
++			ext4_tcred_quota(&tc, USRQUOTA,
++					 i_uid_read(inode),
++					 EXT4_TCRED_QUOTA_DEL);
 +		}
-+	} else {
-+		/*
-+		 * N / addr_per_block + 1 indirect, 2 dindirect, 1 tindirect,
-+		 * for each extent as they may be far apart
-+		 */
-+		newblocks = DIV_ROUND_UP(nblocks, EXT4_ADDR_PER_BLOCK(sb)) + 4;
-+		newblocks *= nextents;
-+		idx = newblocks;
-+	}
-+	credits += ext4_tcred_blocks(tc, idx);
-+	credits += ext4_tcred_groups(tc, nextents + newblocks, 0,
-+				     nextents + newblocks);
-+
-+	return credits;
-+}
-+
-+/**
-+ * ext4_tcred_xattr_set() - declare setting or removing an xattr
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @inode
-+ * @inode: the inode, or NULL if it is allocated in this handle
-+ * @value_len: length of the new value
-+ * @is_create: no old value is replaced
-+ *
-+ * As __ext4_xattr_set_credits(), an xattr change may clone the shared
-+ * external xattr block: the old block changes its reference count or
-+ * is freed, and a new block is allocated, each with its bitmap and
-+ * group descriptor.  The old block of an inode is counted once per
-+ * handle: after the first change the inode's block is either unchanged
-+ * or one already in this handle.  The quota of a new block is charged
-+ * to the inode's owner; for a new inode the caller declares it.  With
-+ * the ea_inode feature, the value may be stored in a new EA inode, and
-+ * unless @is_create the old value may be in an EA inode that is freed,
-+ * as __ext4_xattr_set_credits() assumes.  The references taken on the
-+ * EA inodes of a shared xattr block when it is cloned are not counted.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_xattr_set(struct ext4_tcred *tc, const void *key,
-+				  struct inode *inode, size_t value_len,
-+				  bool is_create)
-+{
-+	struct super_block *sb = tc->etc_sb;
-+	struct ext4_tcred_obj *to = ext4_tcred_obj(tc, key, inode);
-+	unsigned int credits = ext4_tcred_inode(tc, key, inode);
-+
-+	if (!to || !(to->eto_flags & EXT4_TCO_XATTR_OLD)) {
-+		if (to)
-+			to->eto_flags |= EXT4_TCO_XATTR_OLD;
-+		credits += ext4_tcred_blocks(tc, 1) +
-+			   ext4_tcred_groups(tc, 1, 0, 1);
-+	}
-+	credits += ext4_tcred_blocks(tc, 1) + ext4_tcred_groups(tc, 1, 0, 1);
-+
-+	if (inode)
-+		credits += ext4_tcred_quota_ids(tc, key, inode,
-+						EXT4_TCRED_QUOTA_UPDATE);
-+	if (inode && ext4_has_inline_data(inode))
-+		credits += ext4_tcred_blocks(tc,
-+				ext4_chunk_trans_extent(inode, 1) + 1);
-+	if (ext4_has_feature_ea_inode(sb)) {
-+		/* value blocks and one extent tree block */
-+		unsigned int blocks = DIV_ROUND_UP(value_len,
-+						   sb->s_blocksize) + 1;
-+		struct inode *root = d_inode(sb->s_root);
-+
-+		/*
-+		 * Until its quota is moved to @inode, the new EA inode is
-+		 * charged to the caller's ids and to the project that it
-+		 * inherits from the root directory.
-+		 */
-+		credits += ext4_tcred_quota(tc, USRQUOTA,
-+				from_kuid(&init_user_ns, current_fsuid()),
-+				EXT4_TCRED_QUOTA_UPDATE) +
-+			   ext4_tcred_quota(tc, GRPQUOTA,
-+				from_kgid(&init_user_ns, current_fsgid()),
-+				EXT4_TCRED_QUOTA_UPDATE) +
-+			   ext4_tcred_quota(tc, PRJQUOTA,
-+				from_kprojid(&init_user_ns,
-+					     EXT4_I(root)->i_projid),
-+				EXT4_TCRED_QUOTA_UPDATE);
-+		credits += ext4_tcred_inode_alloc(tc, NULL) +
-+			   ext4_tcred_blocks(tc, blocks) +
-+			   ext4_tcred_groups(tc, blocks, 0, blocks);
-+		if (!is_create) {
-+			/* old EA inode and its blocks are freed */
-+			blocks = (XATTR_SIZE_MAX >> sb->s_blocksize_bits) + 1;
-+			credits += ext4_tcred_blocks(tc, 1) +
-+				   ext4_tcred_groups(tc, blocks + 1, 1,
-+						     blocks + 1);
++		if (i_gid_needs_update(idmap, attr, inode)) {
++			ext4_tcred_quota(&tc, GRPQUOTA,
++				from_kgid(&init_user_ns,
++					  from_vfsgid(idmap,
++						      i_user_ns(inode),
++						      attr->ia_vfsgid)),
++				EXT4_TCRED_QUOTA_INIT);
++			ext4_tcred_quota(&tc, GRPQUOTA,
++					 i_gid_read(inode),
++					 EXT4_TCRED_QUOTA_DEL);
 +		}
-+	}
-+
-+	return credits;
-+}
-+
-+/**
-+ * ext4_tcred_dir_add() - declare adding a directory entry
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @dir
-+ * @dir: the directory, or NULL if it is created in this handle
-+ *
-+ * Counts a new directory block with its mapping and, for an htree
-+ * directory, the split of every index level (old and new index block,
-+ * bitmap and descriptor, as EXT4_INDEX_EXTRA_TRANS_BLOCKS).
-+ *
-+ * Return: credits added
+ 		handle = ext4_journal_start(inode, EXT4_HT_QUOTA,
+-			(EXT4_MAXQUOTAS_INIT_BLOCKS(inode->i_sb) +
+-			 EXT4_MAXQUOTAS_DEL_BLOCKS(inode->i_sb)) + 3);
++					    ext4_tcred_total(&tc));
++		ext4_tcred_fini(&tc);
+ 		if (IS_ERR(handle)) {
+ 			error = PTR_ERR(handle);
+ 			goto err_out;
+diff --git a/fs/ext4/migrate-test.c b/fs/ext4/migrate-test.c
+index 5a616827e7..26585260c4 100644
+--- a/fs/ext4/migrate-test.c
++++ b/fs/ext4/migrate-test.c
+@@ -329,7 +329,8 @@ static struct inode *migrate_new_inode_stub(const struct mnt_idmap *idmap,
+ 					    const struct qstr *qstr,
+ 					    __u32 goal, uid_t *owner,
+ 					    __u32 i_flags, int handle_type,
+-					    unsigned int line_no, int nblocks)
++					    unsigned int line_no, int nblocks,
++					    struct ext4_tcred *tc)
+ {
+ 	struct kunit *test = active_migrate_test;
+ 	struct migrate_test_ctx *ctx;
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad4..a939eaf1e9 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -2664,22 +2664,38 @@ static int ext4_add_nondir(handle_t *handle,
+  * If the create succeeds, we fill in the inode information
+  * with d_instantiate().
+  */
++/*
++ * Declare the credits to add a new inode named @dentry to @dir: the new
++ * directory entry and its quota charge.  __ext4_new_inode() declares the
++ * inode itself, its quota and its initial xattrs, under @dentry as key.
 + */
-+unsigned int ext4_tcred_dir_add(struct ext4_tcred *tc, const void *key,
-+				struct inode *dir)
++static void ext4_tcred_new_entry(struct ext4_tcred *tc, struct inode *dir,
++				 struct dentry *dentry)
 +{
-+	unsigned int levels = ext4_dir_htree_level(tc->etc_sb);
-+
-+	return ext4_tcred_map(tc, key, dir, 1, 1, 1) +
-+	       ext4_tcred_blocks(tc, 2 * levels) +
-+	       ext4_tcred_groups(tc, levels, 0, levels);
++	ext4_tcred_init(tc, dir->i_sb);
++	tc->etc_new_key = dentry;
++	ext4_tcred_dir_add(tc, NULL, dir);
++	ext4_tcred_quota_inode(tc, dir, EXT4_TCRED_QUOTA_UPDATE);
 +}
 +
-+/**
-+ * ext4_tcred_dir_del() - declare removing a directory entry
-+ * @tc: declaration context
-+ * @key: object identity, or NULL to use @dir
-+ * @dir: the directory
-+ *
-+ * Counts the directory inode and the block holding the entry.
-+ *
-+ * Return: credits added
-+ */
-+unsigned int ext4_tcred_dir_del(struct ext4_tcred *tc, const void *key,
-+				struct inode *dir)
-+{
-+	return ext4_tcred_inode(tc, key, dir) + ext4_tcred_blocks(tc, 1);
-+}
+ static int ext4_create(const struct mnt_idmap *idmap, struct inode *dir,
+ 		       struct dentry *dentry, umode_t mode)
+ {
++	struct ext4_tcred tc;
+ 	handle_t *handle;
+ 	struct inode *inode;
+-	int err, credits, retries = 0;
++	int err, retries = 0;
+ 
+ 	err = dquot_initialize(dir);
+ 	if (err)
+ 		return err;
+ 
+-	credits = (EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
+-		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 3);
+ retry:
+-	inode = ext4_new_inode_start_handle(idmap, dir, mode, &dentry->d_name,
+-					    0, NULL, EXT4_HT_DIR, credits);
++	ext4_tcred_new_entry(&tc, dir, dentry);
++	inode = ext4_new_inode_start_handle_tc(idmap, dir, mode,
++					       &dentry->d_name,
++					       EXT4_HT_DIR, &tc);
++	ext4_tcred_fini(&tc);
+ 	handle = ext4_journal_current_handle();
+ 	err = PTR_ERR(inode);
+ 	if (!IS_ERR(inode)) {
+@@ -2702,19 +2718,21 @@ static int ext4_create(const struct mnt_idmap *idmap, struct inode *dir,
+ static int ext4_mknod(const struct mnt_idmap *idmap, struct inode *dir,
+ 		      struct dentry *dentry, umode_t mode, dev_t rdev)
+ {
++	struct ext4_tcred tc;
+ 	handle_t *handle;
+ 	struct inode *inode;
+-	int err, credits, retries = 0;
++	int err, retries = 0;
+ 
+ 	err = dquot_initialize(dir);
+ 	if (err)
+ 		return err;
+ 
+-	credits = (EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
+-		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 3);
+ retry:
+-	inode = ext4_new_inode_start_handle(idmap, dir, mode, &dentry->d_name,
+-					    0, NULL, EXT4_HT_DIR, credits);
++	ext4_tcred_new_entry(&tc, dir, dentry);
++	inode = ext4_new_inode_start_handle_tc(idmap, dir, mode,
++					       &dentry->d_name,
++					       EXT4_HT_DIR, &tc);
++	ext4_tcred_fini(&tc);
+ 	handle = ext4_journal_current_handle();
+ 	err = PTR_ERR(inode);
+ 	if (!IS_ERR(inode)) {
+@@ -2851,9 +2869,10 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_init_new_dir);
+ static struct dentry *ext4_mkdir(const struct mnt_idmap *idmap, struct inode *dir,
+ 				 struct dentry *dentry, umode_t mode)
+ {
++	struct ext4_tcred tc;
+ 	handle_t *handle;
+ 	struct inode *inode;
+-	int err, err2 = 0, credits, retries = 0;
++	int err, err2 = 0, retries = 0;
+ 
+ 	if (EXT4_DIR_LINK_MAX(dir))
+ 		return ERR_PTR(-EMLINK);
+@@ -2862,12 +2881,14 @@ static struct dentry *ext4_mkdir(const struct mnt_idmap *idmap, struct inode *di
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+-	credits = (EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
+-		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 3);
+ retry:
+-	inode = ext4_new_inode_start_handle(idmap, dir, mode,
+-					    &dentry->d_name,
+-					    0, NULL, EXT4_HT_DIR, credits);
++	ext4_tcred_new_entry(&tc, dir, dentry);
++	/* the new directory's first block */
++	ext4_tcred_map(&tc, dentry, NULL, 1, 1, 1);
++	inode = ext4_new_inode_start_handle_tc(idmap, dir, mode,
++					       &dentry->d_name,
++					       EXT4_HT_DIR, &tc);
++	ext4_tcred_fini(&tc);
+ 	handle = ext4_journal_current_handle();
+ 	err = PTR_ERR(inode);
+ 	if (IS_ERR(inode))
+@@ -2992,6 +3013,7 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_empty_dir);
+ 
+ static int ext4_rmdir(struct inode *dir, struct dentry *dentry)
+ {
++	struct ext4_tcred tc;
+ 	int retval;
+ 	struct inode *inode;
+ 	struct buffer_head *bh;
+@@ -3028,8 +3050,12 @@ static int ext4_rmdir(struct inode *dir, struct dentry *dentry)
+ 	if (!ext4_empty_dir(inode))
+ 		goto end_rmdir;
+ 
++	ext4_tcred_init(&tc, dir->i_sb);
++	ext4_tcred_dir_del(&tc, NULL, dir);
++	ext4_tcred_orphan(&tc, NULL, inode);
+ 	handle = ext4_journal_start(dir, EXT4_HT_DIR,
+-				    EXT4_DATA_TRANS_BLOCKS(dir->i_sb));
++				    ext4_tcred_total(&tc));
++	ext4_tcred_fini(&tc);
+ 	if (IS_ERR(handle)) {
+ 		retval = PTR_ERR(handle);
+ 		handle = NULL;
+@@ -3085,6 +3111,7 @@ int __ext4_unlink(struct inode *dir, const struct qstr *d_name,
+ 		  struct inode *inode,
+ 		  struct dentry *dentry /* NULL during fast_commit recovery */)
+ {
++	struct ext4_tcred tc;
+ 	int retval = -ENOENT;
+ 	struct buffer_head *bh;
+ 	struct ext4_dir_entry_2 *de = NULL;
+@@ -3114,8 +3141,15 @@ int __ext4_unlink(struct inode *dir, const struct qstr *d_name,
+ 			goto out_bh;
+ 	}
+ 
++	ext4_tcred_init(&tc, dir->i_sb);
++	ext4_tcred_dir_del(&tc, NULL, dir);
++	if (inode->i_nlink <= 1)
++		ext4_tcred_orphan(&tc, NULL, inode);
++	else
++		ext4_tcred_inode(&tc, NULL, inode);
+ 	handle = ext4_journal_start(dir, EXT4_HT_DIR,
+-				    EXT4_DATA_TRANS_BLOCKS(dir->i_sb));
++				    ext4_tcred_total(&tc));
++	ext4_tcred_fini(&tc);
+ 	if (IS_ERR(handle)) {
+ 		retval = PTR_ERR(handle);
+ 		goto out_bh;
+@@ -3220,10 +3254,10 @@ static int ext4_init_symlink_block(handle_t *handle, struct inode *inode,
+ static int ext4_symlink(const struct mnt_idmap *idmap, struct inode *dir,
+ 			struct dentry *dentry, const char *symname)
+ {
++	struct ext4_tcred tc;
+ 	handle_t *handle;
+ 	struct inode *inode;
+ 	int err, len = strlen(symname);
+-	int credits;
+ 	struct fscrypt_str disk_link;
+ 	int retries = 0;
+ 
+@@ -3240,18 +3274,16 @@ static int ext4_symlink(const struct mnt_idmap *idmap, struct inode *dir,
+ 	if (err)
+ 		return err;
+ 
+-	/*
+-	 * EXT4_INDEX_EXTRA_TRANS_BLOCKS for addition of entry into the
+-	 * directory. +3 for inode, inode bitmap, group descriptor allocation.
+-	 * EXT4_DATA_TRANS_BLOCKS for the data block allocation and
+-	 * modification.
+-	 */
+-	credits = EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
+-		  EXT4_INDEX_EXTRA_TRANS_BLOCKS + 3;
+ retry:
+-	inode = ext4_new_inode_start_handle(idmap, dir, S_IFLNK|S_IRWXUGO,
+-					    &dentry->d_name, 0, NULL,
+-					    EXT4_HT_DIR, credits);
++	ext4_tcred_new_entry(&tc, dir, dentry);
++	/* the block of a slow symlink */
++	if (disk_link.len > EXT4_N_BLOCKS * 4)
++		ext4_tcred_map(&tc, dentry, NULL, 1, 1, 1);
++	inode = ext4_new_inode_start_handle_tc(idmap, dir,
++					       S_IFLNK | S_IRWXUGO,
++					       &dentry->d_name,
++					       EXT4_HT_DIR, &tc);
++	ext4_tcred_fini(&tc);
+ 	handle = ext4_journal_current_handle();
+ 	if (IS_ERR(inode)) {
+ 		if (handle)
+@@ -3314,12 +3346,21 @@ static int ext4_symlink(const struct mnt_idmap *idmap, struct inode *dir,
+ int __ext4_link(struct inode *dir, struct inode *inode,
+ 		const struct qstr *d_name, struct dentry *dentry)
+ {
++	struct ext4_tcred tc;
+ 	handle_t *handle;
+ 	int err, retries = 0;
+ retry:
++	ext4_tcred_init(&tc, dir->i_sb);
++	ext4_tcred_dir_add(&tc, NULL, dir);
++	ext4_tcred_quota_inode(&tc, dir, EXT4_TCRED_QUOTA_UPDATE);
++	/* linking an O_TMPFILE inode takes it off the orphan list */
++	if (inode->i_nlink == 0)
++		ext4_tcred_orphan(&tc, NULL, inode);
++	else
++		ext4_tcred_inode(&tc, NULL, inode);
+ 	handle = ext4_journal_start(dir, EXT4_HT_DIR,
+-		(EXT4_DATA_TRANS_BLOCKS(dir->i_sb) +
+-		 EXT4_INDEX_EXTRA_TRANS_BLOCKS) + 1);
++				    ext4_tcred_total(&tc));
++	ext4_tcred_fini(&tc);
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 
+@@ -3613,23 +3654,19 @@ static void ext4_update_dir_count(handle_t *handle, struct ext4_renament *ent)
+ 
+ static struct inode *ext4_whiteout_for_rename(const struct mnt_idmap *idmap,
+ 					      struct ext4_renament *ent,
+-					      int credits, handle_t **h)
++					      handle_t **h,
++					      struct ext4_tcred *tc)
+ {
+ 	struct inode *wh;
+ 	handle_t *handle;
+ 	int retries = 0;
+ 
+-	/*
+-	 * for inode block, sb block, group summaries,
+-	 * and inode bitmap
+-	 */
+-	credits += (EXT4_MAXQUOTAS_TRANS_BLOCKS(ent->dir->i_sb) +
+-		    EXT4_XATTR_TRANS_BLOCKS + 4);
+ retry:
+-	wh = ext4_new_inode_start_handle(idmap, ent->dir,
+-					 S_IFCHR | WHITEOUT_MODE,
+-					 &ent->dentry->d_name, 0, NULL,
+-					 EXT4_HT_DIR, credits);
++	/* __ext4_new_inode() declares the whiteout inode itself */
++	wh = ext4_new_inode_start_handle_tc(idmap, ent->dir,
++					    S_IFCHR | WHITEOUT_MODE,
++					    &ent->dentry->d_name,
++					    EXT4_HT_DIR, tc);
+ 
+ 	handle = ext4_journal_current_handle();
+ 	if (IS_ERR(wh)) {
+@@ -3672,7 +3709,7 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	int force_reread;
+ 	int retval;
+ 	struct inode *whiteout = NULL;
+-	int credits;
++	struct ext4_tcred tc;
+ 	u8 old_file_type;
+ 
+ 	if (new.inode && new.inode->i_nlink == 0) {
+@@ -3735,16 +3772,27 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	if (new.inode && !test_opt(new.dir->i_sb, NO_AUTO_DA_ALLOC))
+ 		ext4_alloc_da_blocks(old.inode);
+ 
+-	credits = (2 * EXT4_DATA_TRANS_BLOCKS(old.dir->i_sb) +
+-		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 2);
++	ext4_tcred_init(&tc, old.dir->i_sb);
++	ext4_tcred_dir_del(&tc, NULL, old.dir);
++	ext4_tcred_dir_add(&tc, NULL, new.dir);
++	ext4_tcred_quota_inode(&tc, new.dir, EXT4_TCRED_QUOTA_UPDATE);
++	ext4_tcred_inode(&tc, NULL, old.inode);
++	/* ".." of a directory moved to another parent */
++	if (S_ISDIR(old.inode->i_mode))
++		ext4_tcred_map(&tc, NULL, old.inode, 0, 0, 1);
++	if (new.inode)
++		ext4_tcred_orphan(&tc, NULL, new.inode);
+ 	if (!(flags & RENAME_WHITEOUT)) {
+-		handle = ext4_journal_start(old.dir, EXT4_HT_DIR, credits);
++		handle = ext4_journal_start(old.dir, EXT4_HT_DIR,
++					    ext4_tcred_total(&tc));
++		ext4_tcred_fini(&tc);
+ 		if (IS_ERR(handle)) {
+ 			retval = PTR_ERR(handle);
+ 			goto release_bh;
+ 		}
+ 	} else {
+-		whiteout = ext4_whiteout_for_rename(idmap, &old, credits, &handle);
++		whiteout = ext4_whiteout_for_rename(idmap, &old, &handle, &tc);
++		ext4_tcred_fini(&tc);
+ 		if (IS_ERR(whiteout)) {
+ 			retval = PTR_ERR(whiteout);
+ 			goto release_bh;
+diff --git a/fs/ext4/xattr-test.c b/fs/ext4/xattr-test.c
+index 480bb4ac19..639ba50f89 100644
+--- a/fs/ext4/xattr-test.c
++++ b/fs/ext4/xattr-test.c
+@@ -405,7 +405,8 @@ static struct inode *__ext4_new_inode_stub(const struct mnt_idmap *idmap,
+ 					   const struct qstr *qstr,
+ 					   __u32 goal, uid_t *owner,
+ 					   __u32 i_flags, int handle_type,
+-					   unsigned int line_no, int nblocks)
++					   unsigned int line_no, int nblocks,
++					   struct ext4_tcred *tc)
+ {
+ 	struct kunit *test = kunit_get_current_test();
+ 	struct xattr_test_ctx *ctx = test->priv;
 -- 
 2.43.0
 
