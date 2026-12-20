@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797754860;
-	b=OP8R0CM/nUWCqcpazevyG2PCY2RxYnt4xBgWN+k5Mw+UODNmLl87dwK6XJVyrfiqu7W8
-	 n1B2ixdgCVsl5wajhrxPKfUHUaVIAlPcm2pGcT+2YFwvJ3LF2VihoUVhClx+aKZDOx9uV
-	 4ZXqcYoguRAAKN78OOu+Om8OZF/IeUYbrGtj94MsAV7+CwpK+qbIL2H+O0IcMiSqAXa2G
-	 8ShAukb2bpErdCeYy3FfJx9k2ibRDW0Be1MPqiMHfsVHQwTXPqFAM7JmB3tOrKzYP8PDW
-	 k0tseTMRk/u9xHYG05W4X+tD1qw73vgPxjI6BJdmKdws/z00zcYIymklSuvsc06QAYg==
+	t=1797754870;
+	b=A8g8h+hFgc2a9fnTGNKlLHvrRBoBcP280UhqDl2XITHGotV4P1N3JdBjv482ARgU/jzo
+	 Zy7lbCQMuay/Nz6PrUPz9CCEo88dAy/08dix6Pp0J0K2flj5MPIxqBx+ww3SzSRPYISJY
+	 W7qxlZA8xssQ+DD53EInidtSG8NgLOJA011Hpv86+rXiBgfT+OaedyHK//xrgCrO2J0c6
+	 Utsgz8V7DQyI9saVMa9mtDY1c/qct6flykCu+OeS6rFTWim22vw1qZOTrn8DBSIsfGvfO
+	 XJ7+Fvi6nS/WCpIjPJFOyorklAR6ko6Hhqq+E5cjD/4tEMImWSUMKisPmrwU++8UVQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797754860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754870;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xlDEOqvoIze/DeaaX59SudwYNz4V6vVb785J9PpvY3E=;
-	b=GpQCno5ChYWMOtQ7eFTlATA1ZK8BVkyde0e7SgU00ef5UPOU/IBpPP7jv+C7c+iPLGro
-	 xYCiOzza5F7oXHN/3kixR6vrd2hlkAmrEFINV+rodGArCtMvn5+u7h9Vc9nBJ3sDjwIsj
-	 +1l4Rv8tIAWHMp7Ols7YD/MrNAEYo8Va4LICvFnp16NSBdPRJk7hhBgmm6CcX0qmZqggv
-	 B8HFMp9hE8hG/oioWTJt4wdW7rE7ReV07g9PTAy1C3EVb9OtlCQ27Hy8No+AKYqYcvEuS
-	 T40f6lJ6OIhmIntH6QXHk1Na1VzGvrCrUj89CofI3WSTEg5m5H6+WB34ycmaqdHlLvw==
+	bh=518oVk9vutb+u89nXyEjreOuevlmOBXttaqbrvAnixU=;
+	b=tp81zeDEDUCMRhlwS3AaYWNViw0UN1AaDtUFqJ8Oj2DMp4+8HHA/o8VBlGfVXy0NeKCd
+	 Odh7Txeeyvpda4B2u+/ZEVm81brSN2xKa/hVzrJjTIFMZI8+Gm2S42P8Z3jwMAy9hZbhk
+	 qBcmVzPbQN1rcn1ZaV+FDaV/UM+DPAwwVX4FJzUmv67mDtivQmiahpeXMJeQ0kCgMPj31
+	 caFTEUxfBJz6MuiD/cdgbqS6CuYfGpNNCas+RKzRCvYB6vNMmXRo3c2FtUDuZQdYBxPJa
+	 OaP27JDc0y8YybYZynCtzmGRxBM82oaW9FgZ+NQmDs/6g/RheCl9Lc3av2uNbvbKo3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dXdB3SVv;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SilxgnhO;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1B9606A683;
-	Sun, 20 Dec 2026 08:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1B9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5219606A31A;
+	Sun, 20 Dec 2026 08:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5219606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dXdB3SVv
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6UWo42054797;
-	Sun, 20 Dec 2026 08:20:38 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SilxgnhO
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6UhJp792366;
+	Sun, 20 Dec 2026 08:20:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pp1; bh=xlDEOqvoIze/DeaaX59SudwYNz4V
-	6vVb785J9PpvY3E=; b=dXdB3SVvJ6O24gw8fEBLJx2WMGDywG7vikqVmJjIXXc6
-	pqCx+6Z/saPOAUVYWF0gdDp51gnKZp+nXSxd4y6GKsPURHZ12u2SCO/ChjLsFS3r
-	TUjMz/DkZMWoiHMStcvsNmOK/SCF2MK6xcXaTCF9MyaNeaVE99mNH6G93rOcnau0
-	M/yNzAUUACfB8qUxe7Yk5mJcw54ccCJqmDOW43k9SaboJRvu4U33DcTb5YiAoD/x
-	Gm9rTdYQW7NpthpHhavs+wnlTCyEykj43jXh5XwcKJQpl2LsRflwbkJjVpdxmpaM
-	tq/ej/QhGQURM0ndCp9rR/q66Qc4lERGwnSY+6cSVw==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk3tw3-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=518oVk
+	9vutb+u89nXyEjreOuevlmOBXttaqbrvAnixU=; b=SilxgnhOotzz7oY+QHZwiX
+	JN9iE/HrdBZE5NpxXKD4GDBlujiBnNKIP3NHjVU10beyXB58Gc9Up0oy6SGugk24
+	unTjucqsEG27NfQYE7f0WFJycCiVK8aZqOBjhISQp4VDR6p3nx2lalu9HUfNY7Az
+	hUV7Qa5tVgMAVxTe0nrzThBxLAX421Mv5r/lJliBPrDnq2iiWTC+lw4k6OWeyDkg
+	3qrnoelPDEN9Xq2Mktq4YXAnIK7mqtGxIrFkLl23buQDIpT8XUFs5ej2x/cTNvEN
+	3rCVqEkPBFuFq+jxQxymz1VBG+g2KnuogpUvVVwJhkD0TrykWwWU5rsUso/iEfnQ
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfh6p9-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 08:20:37 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YKBE1517675;
-	Sun, 20 Dec 2026 08:20:36 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xy8mcy-1
+	Sun, 20 Dec 2026 08:20:56 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK6YJNc410500;
+	Sun, 20 Dec 2026 08:20:55 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffrphs-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 08:20:36 +0000 (GMT)
+	Sun, 20 Dec 2026 08:20:55 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8KZL621889550
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK8KstK31130184
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 20 Dec 2026 08:20:36 GMT
+	Sun, 20 Dec 2026 08:20:55 GMT
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 84D8E58083;
-	Sun, 20 Dec 2026 08:20:35 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 8EE1058084;
+	Sun, 20 Dec 2026 08:20:54 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B0A065807F;
-	Sun, 20 Dec 2026 08:20:31 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 32E145807F;
+	Sun, 20 Dec 2026 08:20:51 +0000 (GMT)
 Received: from localhost.localdomain (unknown [9.39.19.149])
 	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun, 20 Dec 2026 08:20:31 +0000 (GMT)
+	Sun, 20 Dec 2026 08:20:50 +0000 (GMT)
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Subject: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking
- to-be-converted unwritten IOs
-Date: Sun, 20 Dec 2026 13:50:12 +0530
-Message-Id: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+Date: Sun, 20 Dec 2026 13:50:17 +0530
+Subject: [PATCH v3 05/14] ext4: add es helper to convert unwrit to convert
+ pending without changing i_es_seq
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -89,235 +89,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwQ6CMBBEf8X0bAm74Cqe/A/jgbYrbKLUFCUo4
- d8tJMbEyHEmeW9mUC0H4VbtV4MK3EkrvokhW6+UrcumYi0uZoUpEqSYae7vuebGidcvDl6bR6X
- ZEm5LJjhnhYrkLfBZ+tl6PMVcS3v34TmPdDC1H9/2r68DnWpndg4IcrLoDhdpHn0i5ppYf50mZ
- j4KlnkkcmhMweTsDz996vD7A5Z+YPTkkFJBO84dbH494zi+ARdazQxCAQAA
-X-Change-ID: 20261023-ext4-endio-zero-bug-ec627ae61f39
+Message-Id: <20261220-ext4-endio-zero-bug-v3-5-4c55cd5fb5ae@linux.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
 To: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
         Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
         "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
         Zhang Yi <yi.zhang@huawei.com>
-Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: uID0TkPv_lqRk67p0b9hfe4ZMO5UUMYP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX3HA4GnuTMLwA
- 4rlXtyDehY6o9LzauIr2hBGYkbhM2wCVhhY1yYcgDxji9T9/hwlzAUM8vrSyvdP6eTYtQFIXWZ0
- IcfuRRCX/XSgdYFIZcIWCGhR/4y1zwM=
-X-Proofpoint-ORIG-GUID: 0qDpCgqNx9cJnlnhFQZyTMlvdbw-nKxC
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b278fd6 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8 a=RPJ6JBhKAAAA:8 a=SRrdq9N9AAAA:8
- a=pGLkceISAAAA:8 a=i0EeH86SAAAA:8 a=yLD_M905c_j36c5rc3gA:9 a=QEXdDO2ut3YA:10
- a=fa_un-3J20JGBB2Tu-mn:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX9GyDSoXY1Hty
- mv9T30ZrIV0MOwU/mQ3CC1AxfuYWz//YJByj+WYL01nYyedoqPtM7efVMz1T6d2PNG1UJspQ17m
- NyVlfEwbPg0sraTdhI6JZnf4tUsaVnZc+SstI5TSbQspPtzM0YorouxYUOXh0iYoWUFaDAysNeP
- vbI0bPyel+SRnFghnHuP7YLrW2BYLZn9wDu5G3oZ/grH/gEnRM6J0skmxTYldi75HAwEJuRnnSq
- pq4e/029dySjPrG4H0FkeyJ2EavIiZA/FkXM9gTzHkBf+CrEbcsDSDNpXnOLsk+zMqdWHeuIXoP
- 4vCF739bcb96NaJRAYwrda6UrnXFstT4nWEnuqOdtqptG2r7GALTD1z9+eV208wxa/uGRI8s9Zl
- XJAroxreV5HyokxzWrqMEWwkbvtXSSfAWwyzcJ1gWPamaZ2snjBBWs3VwTa0eh0b1bSZitbY8cR
- Ckna4eLDwFD38kAUP/g==
+X-Proofpoint-ORIG-GUID: BfJrdIwkjj27rSqW41bt1VZLbFi2bjlR
+X-Proofpoint-GUID: 1UiNKeDvSnx_TWiJ_ezpbnL-7gPD14aQ
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b278fe8 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=_N9tQ_OlymrJwtHD:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
+ a=VnNF1IyMAAAA:8 a=qvwghpmINBYWP2Bb2_AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfX6YJsW4uCFUQw
+ MHQbOc2F4F/kMjZbGoQy5Ixp7EOC/Z481p/46bnfpEPCKe7ie9Ye04TR7LZCZZHjmmrUfu9pgvw
+ DoRa+YEXrvH2E4vuWK61WQXzxzm92n4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyNCBTYWx0ZWRfXzTEencJEZuCu
+ zdSPyJZeulcl6ij1T5pvn2hrbkkCGVxJVJl7WEokFzr0WMgB4GHqSa3efl2gL9zBIfeXAPAK8fP
+ aJC/XlEOra65DidKJUrNCQx0pPY1izoYrEOUWUS0R3CGnZ8Ry6je5srVi/seW2cKwhr+Ow/Q6nI
+ vjsM2l4o3KKSKRyw6IQsw3hB9qweRQWzOrTMIu6d2l12+nNG8dD5C10DQLUW/pVfkXiXh9y/ILX
+ a+g9IRHF3hHdKlVIawlfviI3CPbnrn9X3xnHoZa6Z3ZGpAkVcTNWdEWZlMkcPx8ctrI/OD9uwaY
+ CI+tPO6a+wI+9UZNBlBBhS5DZhmznxZ9K4bwBHjF4NQl0ZUeV1o/hWe8PShS4KeCgfbXrfawYGR
+ bBm3dAPC3y9cWo0esNI2T02BJ6e7wOAIpJAtgYu2AmxeLSAQ4WH5a/NdRrYcpSeaRp5o28lE046
+ YTGgqRgoxr/CB4QVOvw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-20_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200024
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612200024
 
-** Changes since v2 **
-
-v2: https://lore.kernel.org/linux-ext4/20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com
-
-* Allow merging of CONVERT_PENDING extents 
-* Drop patch to preserve convert pending when adding unwritten ex as that 
-  shouldn't happen
-* Refactor CONVERT_PENDING marking logic (Code borrowed from Zhang, thanks!)
-* Simplify buffered IO writeback cleanup of convert pending extents
-* Also take care of zeroout corruption in ext4_ext_convert_to_initialized()
-* Cleanup tracing code
-* Instead of adding written extents on zeroout, drop the range from es
-  cache. This is to avoid racing with collapse range etc.
-* In ext4 split extent at, only drop extent when es cache goes out of
-  sync.
-* Address sashiko fixes. 
-* Testing: Ran -g auto in 1k, 4k, 64k bs w and w/o iomap and with and
-  without bigalloc, with no regressions from baseline
-
-** Changes since v1 **
-
-v1: https://lore.kernel.org/all/20261102-ext4-endio-zero-bug-v1-0-266d2bb9e6dc@linux.ibm.com
-
-* The design to fix has completely changed from v1. Instead of tracking 
-  inflight IOs, we track to-be-converted ranges in the extent status
-  cache. This gives us much more accurate accounting
-
-* Most of the details regarding the design are in subsequent patches
-  arranged as follows:
-
-  Patch 1: disable zeroout, this can be backported by distros as a quick fix
-  Patch 2-4: introduce convert pending es type and helpers to handle it
-  Patch 5: introduce get block flags that can be used to add such extents
-  Patch 6-8: onboard IO paths to use conv pending tracking
-  Patch 9: don't zeroout if conv pending blocks are present in the extent
-  Patch 10: add some useful tracepoints
-  Patch 11-12: misc fixes
-  Patch 13: re enable zeroout fallback
-
-* Testing: this passes my targeted testing for endio corruption (failing before
-  this patch), -g quick tests for 1k, 4k and 64k bs (4k pagesize) and all ext4 
-  kunit tests (incl the newly added ones). I plan to run more auto group and
-  stress testing parallely.
-
-** Original Cover (Fix design is outdated) **
-
-There is a data corruption in the zeroout fallback
-ext4_split_extent_zeroout() when we encounter an error like ENOSPC
-while trying to perform endio extent splitting.
-
-The issue was discovered by Fedora coreos community while using 1kb
-blocks size on a 64kb pagesize arch like powerpc or aarch64 and the
-discussion can be found at [1].
-
-** The Issue **
-
-The issue can be encountered as follows:
-
-1. Make an FS with no reserved to root reserved blocks and fill it
-   completely.
-2. Delete a file so that ext4_sb_info thinks there is free space but
-   mballoc doesnt have any (until txn is committed).
-3. Now when endio kicks in it eventually reaches:
-
-ext4_handle_unwritten_extents
-  ext4_split_convert_extents
-    ext4_split_extent
-      ext4_split_extent_at
-        ext4_ext_insert_extent
-          ext4_new_meta_blocks  // extent tree split/grow needs a block
-            ext4_mb_new_blocks
-              ext4_claim_free_clusters  // thinks we have free space but mballoc
-                                           has none until txn commit frees it
-              ext4_mb_regular_allocator
-                // return -ENOSPC
-    // ext4_split_extent falls back to zeroout
-    ext4_split_extent_zeroout
-      // We try to zeroout surrounding unwritten ranges. This code has a bug
-         where we zero an unwritten extent which could have valid data on disk 
-         whose endio has not yet converted it
-
-The main issue is that zeroout assumes any unwritten extent is valid to
-zeroout but it could actually be a soon-to-be-converted extent holding
-valid data.
-
-** The fix **
-
-The way this series fixes it is by per-inode tracking the no. of
-unwritten IOs that are submitted but not yet converted
-(ei->i_conv_pending_ios). If we end up in the zeroout fallback and see
-there are such IOs existing in the inode, then we don't zeroout and just
-return back the original error. More design notes can be found in
-subsequent patches.
-
-For direct IO, ext4_iomap_begin() is called once per mapping and has no
-way to account something only once per dio. So we first fix it in a
-simple way by relying on inode->i_dio_count which is already
-incremented/decremented once per dio. The last patch optimizes this by
-moving dio accounting to i_conv_pending_ios as well, by using a custom
-ext4_iomap_next() (needed because we want to increment once per
-dio). Since iomap_next() infra was added in 7.2+ this can't be
-backported so kept this approach separate.
-
-There are other approaches considered like completely disabling zeroout
-(not ideal as it's a useful fallback) or tracking the conv_pending ranges
-in extent cache (this is an intrusive change) however the current
-approach was chosen as a middle ground to balance complexity vs
-accuracy of accounting.
-
-** Backport Notes **
-
-This issue seems to have existed ever since we had the zeroout logic
-however this was never encountered until we moved extent splitting from
-writeback time to endio time in commit:
-
-ea96cb5c4ae3 ("ext4: don't split extent before submitting I/O") (merged
-in 7.0)
-
-which changed the dioread_nolock writeback/dio path to submit I/O
-without pre-splitting extents, deferring the split to endio. This means
-multiple concurrent writes can share a single unwritten extent, and a
-failed split on one of them could zeroout data belonging to another,
-which exposes this issue in the zeroout logic. 
-
-Note that the issue in zeroout was always present but the above patch
-just uncovered it. However, for the purpose of backports, I've used this
-patch. Seeing how we never saw this issue before this, hopefully just
-backporting it till 7.0 should be fine.
-
-** Testing **
-
-I've tested -g quick for various configurations to catch any obvious
-issues or counter leaks, saw no regressions. I'll continue to test for
-auto group. I've also added some new tests to hit this regression which
-I'll post soon.
-
-[1] https://github.com/coreos/fedora-coreos-tracker/issues/2234
-
-Thoughts and suggestions welcome.
-
-Regards,
-ojaswin
+Upcoming codepaths would often want to convert an existing unwritten extent
+to convert pending in extent status cache. This is essentially not an
+operation that needs to bump the i_es_seq because both of these types mean
+the same thing for most of the code paths that care about the sequence
+counter. Hence, introduce a new helper to change the extent status without
+having to bump i_es_seq
 
 Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 ---
-To: Theodore Ts'o <tytso@mit.edu>
-To: Andreas Dilger <adilger.kernel@dilger.ca>
-To: Baokun Li <libaokun@linux.alibaba.com>
-To: Jan Kara <jack@suse.cz>
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Zhang Yi <yi.zhang@huawei.com>
-Cc: linux-ext4@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
+ fs/ext4/extents_status.c | 45 ++++++++++++++++++++++++++++++++++++---------
+ fs/ext4/extents_status.h |  2 ++
+ 2 files changed, 38 insertions(+), 9 deletions(-)
 
----
-Ojaswin Mujoo (14):
-      ext4: disable zeroout fallback in ext4_split_extent()
-      ext4: only drop es cache if extent changed during split
-      ext4: introduce CONVERT_PENDING extent status type
-      ext4: reset resv_used and pending variables on retry in es insertion
-      ext4: add es helper to convert unwrit to convert pending without changing i_es_seq
-      ext4: refactor create=0 early exit in ext4_map_blocks
-      ext4: add support to track convert pending ranges in ext4_map_blocks()
-      ext4: add tracking for unwritten to-be-converted ranges in dio write path
-      ext4: add tracking for unwritten to-be-converted ranges in non iomap buffered path
-      ext4: add tracking for unwritten to-be-converted ranges in iomap buffered path
-      ext4: don't zeroout if conv pending ranges are present
-      ext4: add tracepoints for extent split and convert
-      ext4: drop extent status cache when zeroing extents
-      ext4: re-enable zeroout fallback
+diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+index 7b3a04db32dc..d2d08afe97e5 100644
+--- a/fs/ext4/extents_status.c
++++ b/fs/ext4/extents_status.c
+@@ -900,14 +900,10 @@ static int __es_insert_extent(struct inode *inode, struct extent_status *newes,
+ 	return 0;
+ }
+ 
+-/*
+- * ext4_es_insert_extent() adds information to an inode's extent
+- * status tree. This interface is used for modifying extents. To cache
+- * on-disk extents, use ext4_es_cache_extent() instead.
+- */
+-void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+-			   ext4_lblk_t len, ext4_fsblk_t pblk,
+-			   unsigned int status, bool delalloc_reserve_used)
++static void __ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
++				    ext4_lblk_t len, ext4_fsblk_t pblk,
++				    unsigned int status,
++				    bool delalloc_reserve_used, bool inc_seq)
+ {
+ 	struct extent_status newes;
+ 	ext4_lblk_t end = lblk + len - 1;
+@@ -983,7 +979,8 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+ 		}
+ 		pending = err3;
+ 	}
+-	ext4_es_inc_seq(inode);
++	if (inc_seq)
++		ext4_es_inc_seq(inode);
+ error:
+ 	write_unlock(&EXT4_I(inode)->i_es_lock);
+ 	/*
+@@ -1018,6 +1015,35 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+ 	return;
+ }
+ 
++/*
++ * ext4_es_insert_extent() adds information to an inode's extent
++ * status tree. This interface is used for modifying extents. To cache
++ * on-disk extents, use ext4_es_cache_extent() instead.
++ */
++void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
++			   ext4_lblk_t len, ext4_fsblk_t pblk,
++			   unsigned int status, bool delalloc_reserve_used)
++{
++	__ext4_es_insert_extent(inode, lblk, len, pblk, status,
++				delalloc_reserve_used, true);
++}
++
++/*
++ * ext4_es_mark_convert_pending() marks an already unwritten range as
++ * CONVERT_PENDING. For most of the codepaths CONVERT_PENDING is treated as
++ * unwritten everywhere (except the endio zeroout path, which is already
++ * serialized with i_data_sem) hence we don't bump the i_es_seq here.
++ *
++ * The caller must hold i_data_sem in shared (at least) and must have made sure
++ * that the range is unwritten.
++ */
++void ext4_es_mark_convert_pending(struct inode *inode, ext4_lblk_t lblk,
++				  ext4_lblk_t len, ext4_fsblk_t pblk)
++{
++	__ext4_es_insert_extent(inode, lblk, len, pblk,
++				EXTENT_STATUS_CONVERT_PENDING, false, false);
++}
++
+ /*
+  * ext4_es_cache_extent() inserts information into the extent status tree
+  * only if there is no existing information about the specified range or
+@@ -2439,6 +2465,7 @@ static int __revise_pending(struct inode *inode, ext4_lblk_t lblk,
+ #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_init_tree);
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_insert_extent);
++EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_mark_convert_pending);
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_cache_extent);
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_remove_extent);
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_es_find_extent_range);
+diff --git a/fs/ext4/extents_status.h b/fs/ext4/extents_status.h
+index 2247f811f6c3..b1bc34af786f 100644
+--- a/fs/ext4/extents_status.h
++++ b/fs/ext4/extents_status.h
+@@ -140,6 +140,8 @@ extern void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+ 				  ext4_lblk_t len, ext4_fsblk_t pblk,
+ 				  unsigned int status,
+ 				  bool delalloc_reserve_used);
++extern void ext4_es_mark_convert_pending(struct inode *inode, ext4_lblk_t lblk,
++					 ext4_lblk_t len, ext4_fsblk_t pblk);
+ extern void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
+ 				 ext4_lblk_t len, ext4_fsblk_t pblk,
+ 				 unsigned int status);
 
- fs/ext4/ext4.h                |   9 +-
- fs/ext4/extents.c             |  73 +++++++++++++++-
- fs/ext4/extents_status-test.c |   8 +-
- fs/ext4/extents_status.c      |  67 ++++++++++++---
- fs/ext4/extents_status.h      |  13 ++-
- fs/ext4/inode.c               | 107 ++++++++++++++++++-----
- fs/ext4/page-io.c             |  52 +++++++++++
- include/trace/events/ext4.h   | 194 +++++++++++++++++++++++++++++++++++++++++-
- 8 files changed, 481 insertions(+), 42 deletions(-)
----
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
-change-id: 20261023-ext4-endio-zero-bug-ec627ae61f39
-
-Best regards,
 -- 
-Ojaswin Mujoo <ojaswin@linux.ibm.com>
+2.55.0
 
