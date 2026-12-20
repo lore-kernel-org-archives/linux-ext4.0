@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757128;
-	b=E1wPtq/v4D9Jun3IjmWPr5O2yfbIjQEeMW4SEbJnJ0dP7FMrI5t6/FRDGTWEmwzc3sJ0
-	 yfZCMISTtvDXkymnKoee5Yr69RHLpvvzeylPCc28SafbAVdNkIqcF+CP3iJn/2BH6CxRP
-	 L3UgonStthaW0RmjnKUprFkTE3SJOs56ZZ76wxROpi5A+BYU2xCaMS5xfDCiCp6en3hGa
-	 zcxm0wL7n5jNGwiGsD6t7SLLMQLwN456JJVG8YT2+hUUEK6zYSgs32KNFnlowFgq1bbYv
-	 aMIOyhWuYRJ6mmFLkL+jtSKrEaPVCUCTjfMkfJbnMsBNBoTOGHcvre+e6SCPSk8BtVQ==
+	t=1797757254;
+	b=W2GtdN4Dws13lV25z3gLRKLX3bq4/qo589F9btP6YbxoRmhv0v8L/TGlDoECMPI+Fe17
+	 6ROx3CNOVorfcsKF6I06evEHrmHLu/SHavOJxeC3CQ72T8uA9RU43JfmQFh3rXjhLtWfU
+	 cntzz4eSjPNMzE7BNDjsZEBS/uFEHQZ2jq55ImbBdAwgIenz/5Ln3nWHHrnd8LWnDKg9j
+	 bhW4JTb04wIqwQIPY8b9hPNY5rOXW36R2jch5E0deRIW1MSrejLdKhzDxcwwFdXWIE34k
+	 lBgM0W8gkZdVFD9StO2Kl76lG52slJCkqxk/iQO5JQ9kB0JYiyWqBWcCWkPbvV+QdpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757254;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tCz/kRyrdMFbX4Mxatg7yYKnv/ZCuekwp8H8T1X4SJw=;
-	b=sepXB8YLZrSjeYeFlNqyi+s+NDeSZ4UVQPPzy1xE9cz/8gifz7unUhsH/FHgBshamB/+
-	 kmFnOKeb+FD+/TYoGJN9KsrmTIZ1QPe1hs7DA4DgodCvQ0Wlv0tx76l6VqCPTAOCUh9sY
-	 0CmP0R87HDUmaXVXwxCKUVDajVHign2TESszxvux4DdU05AzH1O2VKh15J2Cb2lhvFDjn
-	 phkqQ1f8MJtMyRjQ9Wprnny+NwLA7rYqmMT6s1FKqqQ+MVd+ExOU8Oy+cnUyas9rI8Yva
-	 HYVQle2MLwI09hMQSxD36gaJH/4ISsm1Q4WZeLFs5coDUyPHG1Fuj5S3ADfzzDdUP+w==
+	bh=Nq2zZoByA6FA/5fCqzvt0Vpewr1miN6DaJvWQJNySz8=;
+	b=0AhZrv/5vAhmDBJPk5oqNPjNQZXmObknn41nJXZNZzO8CR/jYJaGmMi1A2yG9GiP6phz
+	 8C81saXeJriOEbiW97Da9U5/2J+HWhwHiN50yXjePks4pXVpGj3SjZEM7rgB7LODmAPN6
+	 sGY+bVWJ303m7olwfA75QfBfETQejB56vSeIdgq3OP/3TciIF/w/UD8gP/fPrMUVaT+/T
+	 tw7FNTFiZUQtEqrxf+BX3i9VUys+R6Gfv9kAUSYMlw0oP6/7BO4CFT8anD64ni7j11Yxz
+	 xqPCbXONMsBcRKIJlIa7n0ZZcRAKTUk8dsj/JdoH6bitg+B7wDsv/OYHgQRXi7VqVIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zh55/UAd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6C8mr4k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB04606A31A
-	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 08:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038D2606A31A
+	for <linux-ext4@vger.kernel.org>; Sun, 20 Dec 2026 09:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zh55/UAd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900FF1F000D9;
-	Sun, 20 Dec 2026 08:58:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6C8mr4k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35CA1F000D9;
+	Sun, 20 Dec 2026 09:00:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797757127;
-	bh=tCz/kRyrdMFbX4Mxatg7yYKnv/ZCuekwp8H8T1X4SJw=;
+	s=k20260515; t=1797757253;
+	bh=Nq2zZoByA6FA/5fCqzvt0Vpewr1miN6DaJvWQJNySz8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zh55/UAd78M+NtNSp/q3Xzc2PIB+7PdpOQp+q7I3/yU11RUXrZFZweEK/E+yvaE7J
-	 P9HKffZJdRaQLcAU3IGPp6+DIQpqH9/UNvBB3+yG/g9HNo29jooLGx/EJRytVTL+hC
-	 NhtqXflOPn9p3iIbaYkGGBxA9FjjO3RBTip/QUC/BYHOXg7SfNequZh2J6fS6Mk2YQ
-	 s5o5XkzIYmdmNkekxcXR4CZ3ft6aCwOAAP1/Xubs+xks3zNnBJoyPFviUbIj+IJDdB
-	 Qun1HpWu5CDzPskSZVI6FZZWcECqN3ON9Tq0Pu3lmY6HcSETG9ldfPQQYCrhxV9OYJ
-	 ia6+1q5M4LPMA==
-Message-ID: <sashiko-outbox-280189@kernel.org>
+	b=N6C8mr4ki+h9QAd+6gVW7vITq+qQtPfwwN/fq5p6hkSEXWAcwGRgbD5EDTGEHr/LF
+	 Y62Hjg4DpaBg1CRSM3QzF+hcc7vSE/T+H+7VkLvzgmfHzGZxzqitOT57mpNDo8nA1l
+	 0qfUpEYVRNk22uqPQ6dExkgxSDQ4bgq+cDxQv7XOikAxuf9aQEGJoGBRaQpZZDVfCU
+	 do0c980PyA3Zzbaw7/5us+NGm6xeoxFn4HQIYqw+1QZEtcbmUYgMnfUshFQLXYirNz
+	 3+0uyHDIOiCqO2opWtMiTvHTFHtrxpbkvg6SP5W+fo/6+jr9X+QuXFPV782E6nkrX7
+	 DLvEhLOJwemJA==
+Message-ID: <sashiko-outbox-280191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 03/14] ext4: introduce CONVERT_PENDING extent status
- type
+Subject: Re: [PATCH v3 01/14] ext4: disable zeroout fallback in
+ ext4_split_extent()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ojaswin Mujoo" <ojaswin@linux.ibm.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261220-ext4-endio-zero-bug-v3-3-4c55cd5fb5ae@linux.ibm.com>
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-1-4c55cd5fb5ae@linux.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-3-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-1-4c55cd5fb5ae@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,69 +61,67 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 08:58:47 +0000
+Date: Sun, 20 Dec 2026 09:00:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] ext4: ext4_es_cache_extent() evicts unwritten extents on
-  CONVERT_PENDING
+- [Low] ext4: disabling zeroout breaks 15 KUnit zeroout tests in
+  extents-test.c
 --
 
-commit 05c41f5fba64f793567e835052afb91965f7ddb7
+commit 079e0f2def65b8bafc2a1b3734b946fe91ddc60f
 Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 
-ext4: introduce CONVERT_PENDING extent status type
+ext4: disable zeroout fallback in ext4_split_extent()
 
-This commit adds the EXTENT_STATUS_CONVERT_PENDING extent status type to
-track unwritten extents with in-flight I/O awaiting endio conversion,
-keeping them in the extent status tree under memory pressure and allowing
-them to conflict with on-disk unwritten extents during caching.
+This commit temporarily disables the zeroout fallback in ext4_split_extent()
+and proactive zeroout in ext4_ext_convert_to_initialized() to avoid a race
+with in-flight endio conversion of unwritten extents.
 
-> diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-> index b7fb8502f9d46..ac9ba117c64ca 100644
-> --- a/fs/ext4/extents_status.c
-> +++ b/fs/ext4/extents_status.c
-
-[ ... ]
-
-> @@ -1076,6 +1080,15 @@ void ext4_es_cache_extent(struct inode *inode, ext=
-4_lblk_t lblk,
->  	    ext4_es_type(&chkes) =3D=3D EXTENT_STATUS_DELAYED)
->  		return;
+> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> index b65b0261ee5c3..a8d0a0aa1d11a 100644
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+> @@ -3512,6 +3512,9 @@ static struct ext4_ext_path *ext4_split_extent(hand=
+le_t *handle,
+>  	if (orig_err !=3D -ENOSPC && orig_err !=3D -EDQUOT && orig_err !=3D -EN=
+OMEM)
+>  		goto out_orig_err;
 > =20
-> +	/*
-> +	 * An ondisk unwritten extent is allowed to conflict with
-> +	 * convert_pending since the latter signifies an ondisk unwritten extent
-> +	 * about to be converted to written due to endio.
-> +	 */
-> +	if (status =3D=3D EXTENT_STATUS_UNWRITTEN &&
-> +	    ext4_es_type(&chkes) =3D=3D EXTENT_STATUS_CONVERT_PENDING)
-> +		return;
+> +	/* zeroout fallback disabled temporarily, return the original err */
+> +	goto out_orig_err;
 > +
->  	ext4_warning_inode(inode,
->  			   "ES cache extent failed: add [%d,%d,%llu,0x%x] conflict with exist=
-ing [%d,%d,%llu,0x%x]\n",
->  			   lblk, len, pblk, status, chkes.es_lblk, chkes.es_len,
+>  	/* we can't zeroout? just return the original err */
+>  	if (!(split_flag & EXT4_EXT_MAY_ZEROOUT))
+>  		goto out_orig_err;
+> @@ -3766,6 +3769,9 @@ ext4_ext_convert_to_initialized(handle_t *handle, s=
+truct inode *inode,
+>  	split_map.m_lblk =3D map->m_lblk;
+>  	split_map.m_len =3D map->m_len;
+> =20
+> +	/* zeroout disabled temporarily */
+> +	max_zeroout =3D 0;
+> +
+>  	if (max_zeroout && (*allocated > split_map.m_len)) {
+>  		if (*allocated <=3D max_zeroout) {
+>  			/* case 3 or 5 */
 
-[Severity: Medium]
-Can this silent return leave preceding unwritten extents evicted from the
-extent status tree?
+[Severity: Low]
+Does disabling both zeroout paths break the 15 zeroout KUnit tests in
+fs/ext4/extents-test.c?
 
-Suppose an on-disk unwritten extent [0, 1000) is split in the extent status
-tree into [0, 500) unwritten, [500, 10) EXTENT_STATUS_CONVERT_PENDING, and
-[510, 490) unwritten.  When ext4_cache_extents() caches [0, 1000),
-ext4_es_cache_extent() calls __es_remove_extent().
+test_split_convert() injects -ENOSPC via ext4_ext_insert_extent_stub for
+each is_zeroout_test case and asserts that the extent is zeroed and
+converted, so running CONFIG_EXT4_KUNIT_TESTS fails all 15 cases.
 
-Because __es_remove_extent() removes entries incrementally, it erases the
-matching [0, 500) unwritten entry before returning -EINVAL on the
-EXTENT_STATUS_CONVERT_PENDING entry.  ext4_es_cache_extent() then skips
-__es_insert_extent() and returns silently here.
+Although commit "ext4: re-enable zeroout fallback" later in this series
+re-enables zeroout, this breaks KUnit bisectability across the intermediate
+commits and would permanently break those tests if backported standalone to
+stable via the Fixes: tag.
 
-The [0, 500) range stays uncached until endio clears the pending conversion,
-causing repeated extent status misses and EXT4_FC_SNAP_ERR_ES_MISS fallbacks
-in ext4_fc_snapshot_data_ranges().  Stopping at the first pending entry also
-masks any genuine status conflict after it.
+Calling kunit_skip() for is_zeroout_test cases while zeroout is disabled
+would keep the KUnit suite green.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-ext4-endio=
--zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3D3
+-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3D1
