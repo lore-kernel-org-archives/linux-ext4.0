@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843750;
-	b=V6O4vyGjtpZKJs7WVOK9dNZhadHJhkSvxZiikzy+kMOJPvtJGSffOKaTYk/XZpjRY9Dh
-	 KU9AWwbSKOYrUj/ouR/2C65kHSGP8p5CvDwdEp/fM5fyR9jhNagI6byJp67HUyCnyrWTr
-	 XKo6ekN5YC9Hf0RJClDbwEVcYQaAJq6aKxSwn5o9jWRLD65giTd1kDNFA3pn4KTkSjdVg
-	 BG1Rxu6sh4YVM3IZnv0rzeQWCVi45wiCpr9byAK4owSySXmL8huT9w61L3Z1joSr9LD4N
-	 Yd28HoObUKKHlRiaKN9bZtvDPPNP9OKYVLcbmksHKBLv5EOepnNnhDF5k8nslk3sG/Q==
+	t=1797843829;
+	b=3AvWnA3tDtYsqZA+M2Kq5LcyttN2/wrFBlUIiDhSxCsz6te3UKr3BfqhMCEqSyIQQQRL
+	 gWakRm2Zynm15w0Py75fBiXsIHzKl7VLcILrAjFn5IAAnYIf4aLkMud+CjMcmaoHZrDU0
+	 vw9RtqJGBWMgw0ogLX1qvt4AfYGtW1CbREZpcyIvVCQknQNC8TjahGXHOhWmoOODtXgjA
+	 O8GhFyBW8AfoYclK1UIFPbgAvpDkipRNJcAHqbzkB0isxJZVPM2ttoS3X3epnamDW1xeY
+	 XJtudJUFGwQ50woAoxckywU7dJqf79C1mzs/FLi/Tz4OlWzWmoxkBTJcPPOYj13XwUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843750;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=h7TGX4hXo8b2IXqmjQ6Q1qTR/rgas5jhFmK3nvZqIRk=;
-	b=k4o824KsGgOzSMl2Jh3Cp8oL1xKgqp3/YuRH3KWXsmycoOVMBEua2BrFTCbhI5hVp28Z
-	 ngPGm5C8d2P4xc1T/aBB+gKoSThYzEeNu/0+uXBU+8QaZeou+XHjLe7GHbejbkGqGqIW3
-	 vP53egP7V5awQtsIhpQDDjfNhzG6mT34Fve5fa/uwFIusornEznJwWkaq6sVPdT0s3rtl
-	 8JYkvUjFiU0YR98NNUTLsjrPuVh4+tEftTp2dtc6F7b/asHzgmgN8sdfUgRzUEzktN/Is
-	 +GXhxGKU41z7csGEjcXvXt22RB2yXtlVEVSI9yy97qvmJlmqIFXcH+YTiISOdmk94Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843829;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n7UxhHK2keAjoWoKc93w/Q9SC90ynSfTGrNw2frQqBg=;
+	b=5aqFxO2f/ffMP9nc4RFcAfVWfcxF0Vhwd5zv5GHT4RD/UZXu9/b8wSnO9xkreCTO4tcb
+	 aoib2Y64UPX/6F48GA7EsBfwY+8aQw4WpzJP6FyI7ZXKwAdPeew6W0ldG+HN7njhJ04Xz
+	 LI+RVJJHDh/jGZ64++vNSG3CQjEIq1omCh8nChXSVN72TgnKbOSFNZnclOfmSJMVt089F
+	 yscFZ1wyqMgEmkxSLU+/FGCY7cPlVDZRw9jDnjQzXHUwAymN7uqEP2ZU4j2VKqYo0uoHZ
+	 1Sa7OuvKwXLsw9J2vQcAuDrQCPMGXf9xm4w1FQ86uaScmOSuyIdTfrGTlyRYd7/Ucew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qdyhCECY;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JPjwVcDN;
+	arc=none smtp.remote-ip=95.215.58.209
+Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE652606A31A
-	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 09:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE652606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A197606A31A
+	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 09:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A197606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qdyhCECY
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80SIB924834;
-	Mon, 21 Dec 2026 09:02:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=h7TGX4
-	hXo8b2IXqmjQ6Q1qTR/rgas5jhFmK3nvZqIRk=; b=qdyhCECYA9s+B2eNeKW7VU
-	KjP7EJo/35u2Gb58A6t8IW8tlfh3GHN9mZa+NgwAc6R2M7imgKtSrmcfmfT4E5Y8
-	9O/7u2WkeXUWtjo2TyCST3CrM6XqjL3H6MfOPcbBIMiCAenXLi6vXbvm3tvb7vf4
-	h7W0UPdn0unb2XHyRxUU7PAbAEd4K81bW2H9S3okQCkIPUR/hjHDSChaDBs2s9ir
-	73Nluw47lXe9EDwcjxooB/7kx5Mq9CYcz2VzxkiNv/Siq4jASjgoObTpE9oHCkZs
-	ELLo0ai1eyzNftqeyx8yDRBX52BgTztZM/ZlpNDxiT5jmUAhEBxPQBcTqrXQDGDg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqthy-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 09:02:17 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oXem1985828;
-	Mon, 21 Dec 2026 09:02:16 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffux4p-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 09:02:16 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL92Fxg29163908
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 09:02:15 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0E34A2004B;
-	Mon, 21 Dec 2026 09:02:15 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A70A720040;
-	Mon, 21 Dec 2026 09:02:13 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 21 Dec 2026 09:02:13 +0000 (GMT)
-Date: Mon, 21 Dec 2026 14:32:10 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 07/14] ext4: add support to track convert pending
- ranges in ext4_map_blocks()
-Message-ID: <ayjrEj_Q61IrUkrj@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280193@kernel.org>
- <ayjpBjd-u30SIRmR@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JPjwVcDN
+X-Envelope-To: linux-ext4@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=qB3LbJPRPfp1+XcQ9mVsIRG3FsYVb8CGBhoW0MEUrMM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797843826; v=1; x=1798448626;
+ b=JPjwVcDNnz7Tc06RCGsku6j62M8dYCoIXAn7a0U1tz9gQdFACcdNecjp6A5kcXs2+0D4Prf2
+ aTWwmLtlvHwFIOer4nnxDlEj/gPCxFpczQ3KLRXqn8bll48lrfH4WfjfGQHLXOyskEyhgf41hfV
+ CiYn90sHs/ZW+vTduvvZLWew=
+X-Envelope-To: linux-ext4@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a58c27b4a126f4c9;
+	Mon, 21 Dec 2026 09:03:46 +0000
+X-Mizu-Trace-ID: a58c27b4a126f4c9
+X-Migadu-Flow: FLOW_OUT
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v6] ext4: reject fast commits for non-extent inodes
+Date: Mon, 21 Dec 2026 09:03:35 +0000
+Message-Id: <20261221090335.1467049-1-lingxing.guo@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -94,280 +79,580 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayjpBjd-u30SIRmR@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX+Y01zfP3EJQB
- nkaySp412dWRSFfvTm8k6nEs7FwOxwJxNeDl5Su0T9PthuouhSOQHyztEkZc44f0plFy2x/L2T2
- o1leArR2aFTk1K6MR5GSKFKH9VX/fAWKKZSKlp/i1gf2gWp9HZTcmlAAu+xnJD9KZMRdu5Wuea7
- zNQcMEt31gs1lGn00nuZ/T17hQDgILeonWHDr4SxcylebSr/RBf5L2kWWoc3wgiCdQZQ7PtEYJB
- kE2YUrs/WG8FhnTMZrRcJBkyBxoXFg72WkxD5bqFsgpz3m+HIdnp0CMrE8jLpmR0vZkUMwbK8Xc
- NavPPoMsW5eJG0P91Yf7COm+/g5+GJ3Xb7gzXwZo7tKYlRUNd1RoA3sDSllqImtorroWQ5j0+a2
- ufULsVdgnZUVFgNlGbToSJtupu08ThlngmvVlJ4ReFY/ZAIjcJTBe/S2xKH84ZAJzx8QL5+rfDF
- YSsd61pNeGGTARZN6GQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX0mKT9rB6nz/B
- xSe2zIANpgsBGZ1UdpYqAUl4RWtoqLXTdImhU6ObIa1FDMy+zO3SEPGro2viHbAJU0+dzrFvTAl
- A7DWESvxY+ZEO1rI4kWTPKpsvf5pP9g=
-X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28eb19 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=ibAtLXz2frBvSFup6YAA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: xFX0zhHpRMjxC78cMM41jYb3f9J4HnPa
-X-Proofpoint-GUID: xFX0zhHpRMjxC78cMM41jYb3f9J4HnPa
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
- malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210024
 
-On Mon, Dec 21, 2026 at 02:23:26PM +0530, Ojaswin Mujoo wrote:
-> On Sun, Dec 20, 2026 at 09:04:39AM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 6 potential
-> > issues to consider:
-> > - [Medium] ext4: double lock and ES rewrite on cache miss in
-> >   ext4_map_blocks()
-> > - [Medium] ext4: redundant ES write lock and split on CONVERT_PENDING
-> >   cache hits
-> > - [Medium] ext4: retry cascade dropping down_read(i_data_sem) in
-> >   ext4_map_blocks()
-> > - [Medium] ext4: ext4_map_blocks() clamping on CONVERT_PENDING demotes
-> >   atomic DIO writes
-> > - [Low] ext4: EXT4_GET_BLOCKS_CONVERT_PENDING unused in
-> >   EXT4_EX_QUERY_FILTER
-> > - [Low] ext4: CONVERT_PENDING entry left pinned if
-> >   check_block_validity() fails
-> > --
-> > 
-> > commit f5b3bd8e334540d2ebba0a400ad68e2f1da63d6a
-> > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> > 
-> > ext4: add support to track convert pending ranges in ext4_map_blocks()
-> > 
-> > This patch adds the EXT4_GET_BLOCKS_CONVERT_PENDING flag and updates
-> > ext4_map_blocks() and ext4_map_create_blocks() to record unwritten extents as
-> > EXTENT_STATUS_CONVERT_PENDING in the extent status tree under i_data_sem.
-> > 
-> > > diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> > > index dc2c181337a16..46a237decceb9 100644
-> > > --- a/fs/ext4/ext4.h
-> > > +++ b/fs/ext4/ext4.h
-> > 
-> > [ ... ]
-> > 
-> > > @@ -767,7 +773,8 @@ struct ext4_new_flex_group_data {
-> > >   */
-> > >  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
-> > >  				 EXT4_EX_NOFAIL |\
-> > > -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
-> > > +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
-> > > +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
-> > 
-> > [Severity: Low]
-> > Is EXT4_GET_BLOCKS_CONVERT_PENDING actually used by any callee of
-> > ext4_map_query_blocks()?
-> > 
-> > ext4_map_query_blocks() is the only user of EXT4_EX_QUERY_FILTER, and neither
-> > it nor ext4_ext_map_blocks() or ext4_ind_map_blocks() inspects this flag.
-> > ext4_map_query_blocks() still caches unwritten extents as
-> > EXTENT_STATUS_UNWRITTEN, while ext4_map_blocks() marks them convert-pending
-> > separately later.
-> 
-> Ahh, seems like this is left in FILTER from an older design and might
-> not be needed anymore.
-> 
-> > 
-> > > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> > > index 922ba406fdc5a..52ac425b2cffe 100644
-> > > --- a/fs/ext4/inode.c
-> > > +++ b/fs/ext4/inode.c
-> > > @@ -745,6 +745,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
-> > >  
-> > >  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
-> > >  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
-> > > +	if (status == EXTENT_STATUS_UNWRITTEN &&
-> > > +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
-> > > +		status = EXTENT_STATUS_CONVERT_PENDING;
-> > >  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
-> > >  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
-> > >  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
-> > 
-> > [Severity: Low]
-> > Can this leave an unreclaimable EXTENT_STATUS_CONVERT_PENDING entry pinned in
-> > the extent status tree if check_block_validity() fails?
-> > 
-> > After ext4_map_create_blocks() returns, ext4_map_blocks() calls
-> > check_block_validity() and returns -EFSCORRUPTED without clearing or
-> > downgrading the entry.
-> > 
-> > On a corrupted filesystem mounted with errors=continue, the caller never
-> > submits I/O or runs endio conversion, and ext4_es_must_keep() prevents the
-> > shrinker or ext4_clear_inode_es() from reclaiming the entry until the inode is
-> > truncated or evicted.
-> 
-> Hmm, well leaving a convert pending entry here leads to zeroout fallback
-> being disbaled and es cache being fragmented untill we do an io on this
-> range which shall clear it. This should be least of the worries if we
-> want to continue over a corrupted FS :) 
-> 
-> > 
-> > [ ... ]
-> > 
-> > > @@ -821,7 +823,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
-> > >  	else
-> > >  		ext4_check_map_extents_env(inode);
-> > >  
-> > > -create_retry:
-> > > +retry:
-> > > +	map->m_flags = 0;
-> > > +	map->m_len = orig_mlen;
-> > >  	/* Lookup extent status tree firstly */
-> > >  	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
-> > >  		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
-> > 
-> > [Severity: Medium]
-> > Does clamping map->m_len to a single extent_status entry here demote atomic
-> > direct I/O writes on contiguous unwritten extents to the slow path?
-> > 
-> > Marking a sub-range with ext4_es_mark_convert_pending() splits a cached
-> > unwritten extent in i_es_tree, because ext4_es_can_be_merged() will not merge
-> > EXTENT_STATUS_CONVERT_PENDING with an adjacent EXTENT_STATUS_UNWRITTEN entry.
-> > ext4_map_blocks() only looks up the single entry at map->m_lblk and clamps
-> > retval and map->m_len to its length.
-> > 
-> > When an IOMAP_ATOMIC write spans both sub-ranges of the same contiguous
-> > on-disk unwritten extent, ext4_map_blocks_atomic_write() sees ret < m_len and
-> > falls back to ext4_map_blocks_atomic_write_slow() with synchronous zeroout and
-> > ext4_force_commit().
-> 
-> Hmm, this means we are mixing dio atomic writes with buffered writes on
-> the same range. Users should ideally not be doing this, but even if they
-> do a performance degradation should be fine.
+On a filesystem with fast commits enabled but without extents, journal
+recovery can fail after a successful fsync(). Fast commit replay can
+interpret indirect block pointers in i_block as an extent tree.
 
-Minor correction that this can happen when doing overlapping atomic
-writes with any other write not just buffered. This is still not the
-fastest way of using atomic writes so it's okay to have some performance
-penalty.
-> 
-> > 
-> > [ ... ]
-> > 
-> > > @@ -898,10 +903,28 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
-> > >  		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
-> > >  			goto out;
-> > >  		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
-> > > -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
-> > > -		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
-> > > +		    (flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
-> > > +			      EXT4_GET_BLOCKS_CONVERT_PENDING) &&
-> > > +		     !(flags & EXT4_GET_BLOCKS_CONVERT))) {
-> > > +			/*
-> > > +			 * If the extent status tree changed since the lookup,
-> > > +			 * the mapping is stale and must be looked up again.
-> > > +			 */
-> > > +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
-> > > +				down_read(&EXT4_I(inode)->i_data_sem);
-> > > +				if (map->m_seq !=
-> > > +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
-> > > +					up_read(&EXT4_I(inode)->i_data_sem);
-> > > +					goto retry;
-> > > +				}
-> > > +				ext4_es_mark_convert_pending(inode, map->m_lblk,
-> > > +						map->m_len, map->m_pblk);
-> > > +				up_read(&EXT4_I(inode)->i_data_sem);
-> > > +			}
-> > > +
-> > >  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
-> > > -			map->m_flags |= EXT4_MAP_MAPPED;
-> > > +			if (flags & EXT4_GET_BLOCKS_CREATE)
-> > > +				map->m_flags |= EXT4_MAP_MAPPED;
-> > >  			goto out;
-> > >  		}
-> > 
-> > [Severity: Medium]
-> > On an extent status cache miss, does this double-acquire i_data_sem and
-> > i_es_lock and immediately rewrite the entry just cached?
-> > 
-> > ext4_map_query_blocks() runs under down_read(&i_data_sem) and caches the
-> > unwritten extent as EXTENT_STATUS_UNWRITTEN under write_lock(&i_es_lock).
-> > ext4_map_blocks() then drops i_data_sem, only to re-acquire it here, re-check
-> > map->m_seq across the unlocked gap, and take write_lock(&i_es_lock) again to
-> > overwrite the entry with EXTENT_STATUS_CONVERT_PENDING.
-> > 
-> > This happens on every unwritten-extent cache miss with
-> > EXT4_GET_BLOCKS_CONVERT_PENDING, including writeback paths that pass
-> > EXT4_EX_NOCACHE.  Recording EXTENT_STATUS_CONVERT_PENDING directly in
-> > ext4_map_query_blocks() while i_data_sem is already held would avoid the extra
-> > lock round-trip and rewrite.
-> 
-> Yes but ext4_map_qeury_blocks() is only called on cache miss and since
-> unwrit blcoks is already present, chances are high that it'd be cached so
-> the performance benfits of the suggestion here would be minimal. Keeping
-> it the way it is right now is also a bit cleaner so I think we can
-> let it be.
-> 
-> > 
-> > [Severity: Medium]
-> > Will this take down_read(&i_data_sem) and exclusive write_lock(&i_es_lock) on
-> > every cache hit for an extent that is already EXTENT_STATUS_CONVERT_PENDING?
-> > 
-> > ext4_es_is_unwritten(&es) returns true for both EXTENT_STATUS_UNWRITTEN and
-> > EXTENT_STATUS_CONVERT_PENDING, collapsing both into EXT4_MAP_UNWRITTEN.
-> > Concurrent or repeated writes into sub-ranges of an already convert-pending
-> > extent therefore still call ext4_es_mark_convert_pending().
-> > 
-> > That acquires exclusive write_lock(&i_es_lock), invalidates tree->cache_es,
-> > and splits and re-merges extent_status nodes in __es_remove_extent() and
-> > __es_insert_extent() for a no-op status change.  Tracking whether the lookup
-> > already found EXTENT_STATUS_CONVERT_PENDING would let cache hits skip this
-> > path.
-> 
-> Yeahh, i didn't want to add a new EXT4_MAP_CONVERT_PENDING status wiht
-> all the handling around it that's why it's kept this way. I think it
-> should be okay, if in future we feel it's regressing the performance, we
-> can fix it.
-> 
-> > 
-> > [Severity: Medium]
-> > Why drop down_read(&i_data_sem) and jump back to an unlocked retry when
-> > map->m_seq is stale?
-> > 
-> > Under concurrent direct I/O writes to a preallocated file, every endio
-> > conversion on any offset of the same inode runs
-> > ext4_convert_unwritten_extents() -> ext4_map_blocks() under
-> > down_write(&i_data_sem) and bumps i_es_seq:
-> > 
-> > CPU0 (write submit)               CPU1 (endio conversion)
-> > ext4_es_lookup_extent()
-> >   map->m_seq = S
-> >                                   ext4_convert_unwritten_extents()
-> >                                     down_write(&i_data_sem)
-> > down_read(&i_data_sem) [blocks]
-> >                                     ext4_es_insert_extent() /* i_es_seq++ */
-> >                                     up_write(&i_data_sem)
-> >   map->m_seq != i_es_seq
-> >   up_read(&i_data_sem)
-> >   goto retry;                     <-- re-queues behind next writer
-> > 
-> > Every submitting thread that blocks behind an endio writer is guaranteed to
-> > wake up with a stale map->m_seq, release i_data_sem, and loop back to an
-> > unlocked lookup.  Re-looking up or re-querying the extent while i_data_sem is
-> > already held for reading would avoid this retry cascade.
-> 
-> I guess this describes the starvation issue which is known. This is
-> something we also have in the iomap paths but I don't think we've seen
-> the starvation in real life workloads yet. It can be ignored for now
-> imo.
-> 
-> 
-> Regards,
-> ojaswin
-> > 
-> > -- 
-> > Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=7
+Even a metadata-only update can trigger this. Replaying an INODE
+record for a non-inline inode calls ext4_ext_replay_set_iblocks()
+to recompute i_blocks by walking the extent tree. This happens even
+when there is no ADD_RANGE record.
+
+Require a full JBD2 commit for inodes that use neither extents nor
+inline data. Check the format in the inode, range and create tracking
+paths before testing global fast commit eligibility. This allows a
+newer transaction to advance s_fc_ineligible_tid while an older one
+is still ineligible.
+
+Check directories before skipping inode and range tracking. A new
+directory can be inline when queued for CREAT and switch to indirect
+blocks before the snapshot. Fast commit writes an INODE record for
+the new directory before CREAT even if it is off the inode queue.
+
+Check the inode passed to __ext4_fc_track_create() directly. During
+RENAME_WHITEOUT the old dentry still refers to the file being renamed,
+while the inode passed to the helper is the whiteout.
+
+For mapped overwrites, use the JBD2 commit sequence to decide whether
+datasync is needed if the inode lacks extents or fast commit is
+ineligible. An empty fast commit list cannot establish that the
+metadata is durable in either case.
+
+Reject ADD_RANGE and DEL_RANGE records with -EFSCORRUPTED if the
+target inode lacks EXT4_INODE_EXTENTS. ext4_fc_replay_add_range()
+updates the extent tree directly and ext4_fc_replay_del_range() calls
+ext4_ext_remove_space(). Both require extent-based mappings even
+though inline data is supported for INODE records.
+
+Report the NON_EXTENT reason and the missing counters in the fast
+commit statistics tracepoint. Add KUnit coverage for tracking, range
+replay and iomap datasync decisions.
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
+---
+Changes since v5:
+- Rename ext4_fc_is_non_extent_inode() to
+  ext4_fc_inode_format_supported().
+- Check EXT4_INODE_EXTENTS when replaying ADD_RANGE and DEL_RANGE
+  records and return -EFSCORRUPTED for non-extent inodes.
+- Add a KUnit regression test for replaying range records on
+  non-extent inodes.
+- Explain why replaying an INODE record alone can require
+  extent-based block mappings.
+
+Testing:
+- x86_64 QEMU KUnit: ext4_fast_commit_test (15/15) and
+  ext4_inode_test (42/42).
+- test_fc_replay_non_extent_ranges fails on v5 and passes on v6.
+
+ fs/ext4/fast_commit-test.c  | 154 +++++++++++++++++++++++++++++++++++-
+ fs/ext4/fast_commit.c       |  61 ++++++++++++--
+ fs/ext4/fast_commit.h       |   1 +
+ fs/ext4/inode-test.c        |  55 +++++++++++++
+ fs/ext4/inode.c             |  13 ++-
+ include/trace/events/ext4.h |  10 ++-
+ 6 files changed, 280 insertions(+), 14 deletions(-)
+
+diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
+index 07cb9c043cd2..7c79d7322757 100644
+--- a/fs/ext4/fast_commit-test.c
++++ b/fs/ext4/fast_commit-test.c
+@@ -44,6 +44,7 @@
+ #define TEST_FILE1_INO		13
+ #define TEST_FILE2_INO		14
+ #define TEST_SUBDIR_INO		15
++#define TEST_WHITEOUT_INO	16
+ #define TEST_CSUM_SEED		0x12345678U
+ 
+ struct fc_mock_block {
+@@ -302,7 +303,7 @@ static void init_mock_inode_slot(struct fc_test_ctx *ctx,
+ 	raw_inode->i_mode = cpu_to_le16(mode);
+ 	raw_inode->i_links_count = cpu_to_le16(inode->i_nlink);
+ 	raw_inode->i_extra_isize = cpu_to_le16(TEST_EXTRA_ISIZE);
+-	if (S_ISREG(mode)) {
++	if (S_ISREG(mode) || S_ISDIR(mode)) {
+ 		ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
+ 		ext4_ext_tree_init(NULL, inode);
+ 		raw_inode->i_flags = cpu_to_le32(EXT4_EXTENTS_FL);
+@@ -1096,6 +1097,8 @@ static int fast_commit_test_init(struct kunit *test)
+ 			     S_IFREG | 0644);
+ 	init_mock_inode_slot(ctx, &ctx->inodes[4], TEST_SUBDIR_INO,
+ 			     S_IFDIR | 0755);
++	init_mock_inode_slot(ctx, &ctx->inodes[5], TEST_WHITEOUT_INO,
++			     S_IFCHR | WHITEOUT_MODE);
+ 
+ 	return 0;
+ }
+@@ -1288,6 +1291,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+ 	sbi->s_fc_ineligible_tid = 0;
+ 
+ 	/* 3) Inline data inode marks fs ineligible on track_range */
++	ext4_clear_inode_flag(file1, EXT4_INODE_EXTENTS);
+ 	ext4_set_inode_flag(file1, EXT4_INODE_INLINE_DATA);
+ 	ext4_set_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
+ 	ei1->i_inline_off = 164;
+@@ -1300,6 +1304,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+ 	ext4_clear_inode_flag(file1, EXT4_INODE_INLINE_DATA);
+ 	ext4_clear_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
+ 	ei1->i_inline_off = 0;
++	ext4_set_inode_flag(file1, EXT4_INODE_EXTENTS);
+ 	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+ 	sbi->s_fc_ineligible_tid = 0;
+ 
+@@ -1377,6 +1382,110 @@ static void test_fc_track_inode_and_range(struct kunit *test)
+ 	ctx->journal.j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
+ }
+ 
++static void test_fc_non_extent_directory(struct kunit *test)
++{
++	struct fc_test_ctx *ctx = test->priv;
++	struct super_block *sb = ctx->sb;
++	struct ext4_sb_info *sbi = ctx->sbi;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct ext4_inode_info *ei = EXT4_I(dir);
++
++	/* Extent directories remain eligible even in journal-data mode. */
++	ctx->running_txn.t_tid = 10;
++	ctx->journal_mode = EXT4_INODE_JOURNAL_DATA_MODE;
++	ext4_fc_track_inode(&ctx->handle, dir);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++
++	/* Inline directories retain their existing tracking behavior. */
++	ext4_clear_inode_flag(dir, EXT4_INODE_EXTENTS);
++	ext4_set_inode_flag(dir, EXT4_INODE_INLINE_DATA);
++	ext4_set_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
++	ei->i_inline_off = 164;
++	ext4_fc_track_inode(&ctx->handle, dir);
++	ext4_fc_track_range(&ctx->handle, dir, 0, 1);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++
++	/* After inline data is removed, an indirect directory is ineligible. */
++	ext4_clear_inode_flag(dir, EXT4_INODE_INLINE_DATA);
++	ext4_clear_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
++	ei->i_inline_off = 0;
++	ext4_fc_track_inode(&ctx->handle, dir);
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++	KUNIT_EXPECT_EQ(test,
++			sbi->s_fc_stats.fc_ineligible_reason_count
++				[EXT4_FC_REASON_NON_EXTENT],
++				1U);
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 10U);
++
++	/* A later range update must advance the recorded ineligible TID. */
++	ctx->running_txn.t_tid = 11;
++	ext4_fc_track_range(&ctx->handle, dir, 2, 3);
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
++
++	/* Cleanup of the older TID must preserve the newer ineligible state. */
++	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
++
++	ext4_fc_cleanup_test(&ctx->journal, 1, 11);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
++
++	ext4_set_inode_flag(dir, EXT4_INODE_EXTENTS);
++}
++
++static void test_fc_non_extent_create(struct kunit *test)
++{
++	struct fc_test_ctx *ctx = test->priv;
++	struct super_block *sb = ctx->sb;
++	struct ext4_sb_info *sbi = ctx->sbi;
++	struct inode *file = get_mock_inode(ctx, TEST_FILE2_INO);
++	struct dentry dentry;
++
++	ext4_clear_inode_flag(file, EXT4_INODE_EXTENTS);
++	init_mock_dentry(&dentry, NULL, "create-only", file, sb);
++
++	ext4_fc_track_create(&ctx->handle, &dentry);
++
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++	KUNIT_EXPECT_EQ(test,
++			sbi->s_fc_stats.fc_ineligible_reason_count
++				[EXT4_FC_REASON_NON_EXTENT],
++				1U);
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
++	KUNIT_EXPECT_TRUE(test,
++			  list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
++}
++
++static void test_fc_whiteout_create(struct kunit *test)
++{
++	struct fc_test_ctx *ctx = test->priv;
++	struct ext4_sb_info *sbi = ctx->sbi;
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	struct inode *file = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct inode *whiteout = get_mock_inode(ctx, TEST_WHITEOUT_INO);
++	struct dentry parent, old;
++
++	/* The old dentry still names the regular file during a whiteout rename. */
++	init_mock_dentry(&parent, NULL, "dir", dir, ctx->sb);
++	init_mock_dentry(&old, &parent, "old", file, ctx->sb);
++	__ext4_fc_track_create(&ctx->handle, whiteout, &old);
++
++	KUNIT_EXPECT_TRUE(test,
++			  ext4_test_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE));
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, ctx->running_txn.t_tid);
++	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_reason_count
++			[EXT4_FC_REASON_NON_EXTENT], 1U);
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
++}
++
+ /* =========================================================================
+  * 4. Dentry Update Tracking and Inode Deletion (ext4_fc_del)
+  * =========================================================================
+@@ -2458,6 +2567,45 @@ static void test_fc_replay_inode_and_dentries(struct kunit *test)
+  * =========================================================================
+  */
+ 
++static void test_fc_replay_non_extent_ranges(struct kunit *test)
++{
++	struct fc_test_ctx *ctx = test->priv;
++	struct ext4_sb_info *sbi = ctx->sbi;
++	struct ext4_fc_replay_state *state = &sbi->s_fc_replay_state;
++	struct inode *inode = get_mock_inode(ctx, TEST_FILE1_INO);
++	struct ext4_fc_add_range add = { .fc_ino = cpu_to_le32(TEST_FILE1_INO) };
++	struct ext4_fc_del_range del = {
++		.fc_ino = cpu_to_le32(TEST_FILE1_INO),
++		.fc_len = cpu_to_le32(1),
++	};
++	struct ext4_extent *ex = (struct ext4_extent *)add.fc_ex;
++	u32 crc = 0;
++
++	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
++	sync_inode_to_raw(find_slot(ctx, inode));
++
++	/* Reject both tags before recording the inode or looking up blocks. */
++	ctx->fail_map_blocks = -EIO;
++	ex->ee_len = cpu_to_le16(1);
++	ext4_ext_store_pblock(ex, 300);
++	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_ADD_RANGE,
++						    sizeof(add), (u8 *)&add, &crc));
++	state->fc_replay_num_tags = 1;
++	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
++						  PASS_REPLAY, 0, 10),
++			-EFSCORRUPTED);
++	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
++
++	sbi->s_fc_bytes = 0;
++	KUNIT_ASSERT_TRUE(test, ext4_fc_add_tlv_test(ctx->sb, EXT4_FC_TAG_DEL_RANGE,
++						    sizeof(del), (u8 *)&del, &crc));
++	state->fc_replay_num_tags = 1;
++	KUNIT_EXPECT_EQ(test, ext4_fc_replay_test(&ctx->journal, &ctx->fc_bhs[0],
++						  PASS_REPLAY, 0, 10),
++			-EFSCORRUPTED);
++	KUNIT_EXPECT_EQ(test, state->fc_modified_inodes_used, 0);
++}
++
+ static void test_fc_replay_ranges_and_end_to_end(struct kunit *test)
+ {
+ 	struct fc_test_ctx *ctx = test->priv;
+@@ -2692,6 +2840,9 @@ static struct kunit_case fast_commit_test_cases[] = {
+ 	KUNIT_CASE(test_fc_init_and_eligibility),
+ 	KUNIT_CASE(test_fc_mark_ineligible),
+ 	KUNIT_CASE(test_fc_track_inode_and_range),
++	KUNIT_CASE(test_fc_non_extent_directory),
++	KUNIT_CASE(test_fc_non_extent_create),
++	KUNIT_CASE(test_fc_whiteout_create),
+ 	KUNIT_CASE(test_fc_track_dentry_and_del),
+ 	KUNIT_CASE(test_fc_reserve_space_and_tlv_writing),
+ 	KUNIT_CASE(test_fc_snapshot_inode_and_ranges),
+@@ -2699,6 +2850,7 @@ static struct kunit_case fast_commit_test_cases[] = {
+ 	KUNIT_CASE(test_fc_commit_paths),
+ 	KUNIT_CASE(test_fc_replay_regions_and_scan),
+ 	KUNIT_CASE(test_fc_replay_inode_and_dentries),
++	KUNIT_CASE(test_fc_replay_non_extent_ranges),
+ 	KUNIT_CASE(test_fc_replay_ranges_and_end_to_end),
+ 	{}
+ };
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f..e1152fc3c0e3 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
+ 		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+ }
+ 
++/*
++ * Fast commit replay requires extent-based block mappings, except for
++ * inline-data inodes, which have dedicated replay handling.
++ */
++static bool ext4_fc_inode_format_supported(struct inode *inode)
++{
++	return ext4_has_inline_data(inode) ||
++	       ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
++}
++
+ /*
+  * Wait for an inode fast-commit state bit to clear while dropping the
+  * fast-commit lock around schedule().
+@@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+ 	struct __track_dentry_update_args args;
+ 	int ret;
+ 
++	if (!ext4_fc_inode_format_supported(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
++		return;
++	}
++
++	if (!ext4_fc_eligible(inode->i_sb))
++		return;
++
+ 	args.dentry = dentry;
+ 	args.op = EXT4_FC_TAG_CREAT;
+ 
+@@ -554,10 +573,7 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
+ 
+ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
+ {
+-	struct inode *inode = d_inode(dentry);
+-
+-	if (ext4_fc_eligible(inode->i_sb))
+-		__ext4_fc_track_create(handle, inode, dentry);
++	__ext4_fc_track_create(handle, d_inode(dentry), dentry);
+ }
+ 
+ /* __track_fn for inode tracking */
+@@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+ {
+ 	int ret;
+ 
+-	if (S_ISDIR(inode->i_mode))
++	if (S_ISDIR(inode->i_mode)) {
++		if (!ext4_fc_inode_format_supported(inode))
++			ext4_fc_mark_ineligible(inode->i_sb,
++						EXT4_FC_REASON_NON_EXTENT,
++						handle);
+ 		return;
++	}
+ 
+ 	if (ext4_should_journal_data(inode)) {
+ 		ext4_fc_mark_ineligible(inode->i_sb,
+-					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
++					EXT4_FC_REASON_INODE_JOURNAL_DATA,
++					handle);
++		return;
++	}
++
++	if (!ext4_fc_inode_format_supported(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
+ 		return;
+ 	}
+ 
+@@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 	struct __track_range_args args;
+ 	int ret;
+ 
+-	if (S_ISDIR(inode->i_mode))
++	if (!ext4_fc_inode_format_supported(inode)) {
++		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
++					handle);
+ 		return;
++	}
+ 
+-	if (!ext4_fc_eligible(inode->i_sb))
++	if (S_ISDIR(inode->i_mode))
+ 		return;
+ 
+ 	if (ext4_has_inline_data(inode)) {
+@@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 		return;
+ 	}
+ 
++	if (!ext4_fc_eligible(inode->i_sb))
++		return;
++
+ 	args.start = start;
+ 	args.end = end;
+ 
+@@ -2176,6 +2210,11 @@ static int ext4_fc_replay_add_range(struct super_block *sb, u8 *val)
+ 		return 0;
+ 	}
+ 
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
++		ret = -EFSCORRUPTED;
++		goto out;
++	}
++
+ 	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
+ 	if (ret)
+ 		goto out;
+@@ -2299,6 +2338,11 @@ ext4_fc_replay_del_range(struct super_block *sb, u8 *val)
+ 		return 0;
+ 	}
+ 
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
++		ret = -EFSCORRUPTED;
++		goto out;
++	}
++
+ 	ret = ext4_fc_record_modified_inode(sb, inode->i_ino);
+ 	if (ret)
+ 		goto out;
+@@ -2726,6 +2770,7 @@ static const char * const fc_ineligible_reasons[] = {
+ 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+ 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+ 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
++	[EXT4_FC_REASON_NON_EXTENT] = "Unsupported non-extent inode format",
+ };
+ 
+ int ext4_fc_info_show(struct seq_file *seq, void *v)
+diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+index 2f77a37fb101..2e13c17a4a59 100644
+--- a/fs/ext4/fast_commit.h
++++ b/fs/ext4/fast_commit.h
+@@ -100,6 +100,7 @@ enum {
+ 	EXT4_FC_REASON_MIGRATE,
+ 	EXT4_FC_REASON_VERITY,
+ 	EXT4_FC_REASON_MOVE_EXT,
++	EXT4_FC_REASON_NON_EXTENT,
+ 	EXT4_FC_REASON_MAX
+ };
+ 
+diff --git a/fs/ext4/inode-test.c b/fs/ext4/inode-test.c
+index 529cab24db48..4fd214014a60 100644
+--- a/fs/ext4/inode-test.c
++++ b/fs/ext4/inode-test.c
+@@ -2899,6 +2899,60 @@ static void inode_test_get_block_bread_and_walk_buffers(struct kunit *test)
+  * -------------------------------------------------------------------------
+  */
+ 
++static void inode_test_fc_iomap_datasync(struct kunit *test)
++{
++	static const struct {
++		bool extents;
++		bool ineligible;
++		tid_t committed;
++		bool dirty;
++	} cases[] = {
++		/* i_datasync_tid is 11 and the inode is off the FC list. */
++		{ true,  false, 10, false },
++		{ true,  true,  10, true  },
++		{ false, true,  10, true  },
++		{ false, false, 10, true  },
++		{ false, true,  11, false },
++	};
++	struct inode_test_ctx *ctx = inode_test_setup(test);
++	struct inode *inode = &ctx->ei.vfs_inode;
++	struct iomap iomap = {}, srcmap = {};
++	unsigned int flags = IOMAP_WRITE | IOMAP_DIRECT;
++	journal_t *journal;
++	int i, err;
++
++	journal = kunit_kzalloc(test, sizeof(*journal), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, journal);
++	set_opt2(ctx->sb, JOURNAL_FAST_COMMIT);
++	i_size_write(inode, 4096);
++	ctx->ei.i_disksize = 4096;
++	down_write(&ctx->ei.i_data_sem);
++	ext4_es_insert_extent(inode, 0, 1, INODE_TEST_DATA_BLK0,
++			      EXTENT_STATUS_WRITTEN, 0);
++	up_write(&ctx->ei.i_data_sem);
++	ctx->sbi.s_journal = journal;
++	ctx->ei.i_datasync_tid = 11;
++	KUNIT_ASSERT_TRUE(test, list_empty(&ctx->ei.i_fc_list));
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		if (cases[i].extents)
++			ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
++		else
++			ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
++		if (cases[i].ineligible)
++			ext4_set_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
++		else
++			ext4_clear_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE);
++		journal->j_commit_sequence = cases[i].committed;
++
++		err = ext4_iomap_begin(inode, 0, 4096, flags, &iomap, &srcmap);
++		KUNIT_ASSERT_EQ(test, err, 0);
++		KUNIT_EXPECT_EQ(test, iomap.type, (u16)IOMAP_MAPPED);
++		KUNIT_EXPECT_EQ_MSG(test, !!(iomap.flags & IOMAP_F_DIRTY),
++				    cases[i].dirty, "case %d", i);
++	}
++	ctx->sbi.s_journal = NULL;
++}
++
+ static void inode_test_iomap_and_atomic_writes(struct kunit *test)
+ {
+ 	struct inode_test_ctx *ctx = inode_test_setup(test);
+@@ -3762,6 +3816,7 @@ static struct kunit_case ext4_inode_test_cases[] = {
+ 	KUNIT_CASE(inode_test_da_bigalloc_clusters),
+ 	KUNIT_CASE(inode_test_map_blocks_paths),
+ 	KUNIT_CASE(inode_test_get_block_bread_and_walk_buffers),
++	KUNIT_CASE(inode_test_fc_iomap_datasync),
+ 	KUNIT_CASE(inode_test_iomap_and_atomic_writes),
+ 	KUNIT_CASE(inode_test_trans_credits_and_disksize),
+ 	KUNIT_CASE(inode_test_zero_partial_and_eof),
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..6fe96724167d 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -3684,9 +3684,16 @@ static bool ext4_inode_datasync_dirty(struct inode *inode)
+ 		if (jbd2_transaction_committed(journal,
+ 			EXT4_I(inode)->i_datasync_tid))
+ 			return false;
+-		if (test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT))
+-			return !list_empty(&EXT4_I(inode)->i_fc_list);
+-		return true;
++		/*
++		 * Indirect mappings are never fast committed. Other inodes
++		 * can also skip FC tracking while the filesystem is ineligible.
++		 * Neither case can use an empty FC list as proof of durability.
++		 */
++		if (!test_opt2(inode->i_sb, JOURNAL_FAST_COMMIT) ||
++		    !ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) ||
++		    ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE))
++			return true;
++		return !list_empty(&EXT4_I(inode)->i_fc_list);
+ 	}
+ 
+ 	mmb = ext4_i_metadata_bhs(inode);
+diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+index 92048da9dae4..0afa482580b7 100644
+--- a/include/trace/events/ext4.h
++++ b/include/trace/events/ext4.h
+@@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
++TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+ 
+ #undef EM
+@@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+ 		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+ 		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+ 		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+-		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
++		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
++		{ EXT4_FC_REASON_NON_EXTENT,		"NON_EXTENT"})
+ 
+ TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+ TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
+@@ -2911,7 +2913,7 @@ TRACE_EVENT(ext4_fc_stats,
+ 	),
+ 
+ 	TP_printk("dev %d,%d fc ineligible reasons:\n"
+-		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u"
++		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
+ 		  "num_commits:%lu, ineligible: %lu, numblks: %lu",
+ 		  MAJOR(__entry->dev), MINOR(__entry->dev),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_XATTR),
+@@ -2924,6 +2926,10 @@ TRACE_EVENT(ext4_fc_stats,
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_FALLOC_RANGE),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_INODE_JOURNAL_DATA),
+ 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_ENCRYPTED_FILENAME),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MIGRATE),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_VERITY),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MOVE_EXT),
++		  FC_REASON_NAME_STAT(EXT4_FC_REASON_NON_EXTENT),
+ 		  __entry->fc_commits, __entry->fc_ineligible_commits,
+ 		  __entry->fc_numblks)
+ );
+-- 
+2.34.1
+
