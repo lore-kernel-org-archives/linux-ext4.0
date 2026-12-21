@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873281;
-	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
-	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
-	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
-	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
-	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
+	t=1797873466;
+	b=PU18cSsEq0NnLAGCNXXGrgY5VrPeUSdiY94spfyiS1XpmvZGPibzfCKpvCtQKQ1mhwoC
+	 v0sYQAkaOiuH+1Hjx7IRlLpajxS46qQrGaTEKOCzAljwWPtB0A5NbUrSss7R7AG5KzOe/
+	 QhJJWrvzKz0Lpnqus6OtgEgYazc6kqCRcICqorWT/nbBO35BfnOhRsmsUol5CgaWSN9mt
+	 3qRwZN9ROrlXMuGbOaCaHqRAPZ676wN7ygp1TOt77F5gX1r6dmamdHYSHMCxKNOXm5yfd
+	 S88yKmIZdVYQWdCEl2dpCnmNJqfTdJQbHfmMbA7JSqXL1G2Z8eSxR3xkwaU4Fs4Mxhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
-	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
-	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
-	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
-	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
-	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
+	bh=7tr+/Jr/Lyo5SVlkoDP64gz6pXxG5Tf5KLHqdR11CkA=;
+	b=WQJZJzL1N7xQTuVp4gGrjmTSsUijifWXeETcsEKBzY+knP5S8GcRp+qd+Io9AS70zGVZ
+	 /cn2fwz8/aKx6AeK9/fPxrLby90KaSpEQAOmn3T1tJTk1whiP+P3ZcFsHbHeippBl0/9y
+	 figXjHpfmcFnnEHhmRjuvq2k64py2ljAONAw7MXBHtq0EviFa5XuXgxf2m8h9ONsBnmca
+	 nG7XT//azfAHPk/irq8m7bLKkWOvoRgX8GLF3OAH1jdIhSGlw/3nm3Sl03rOol0xlf2dY
+	 4PQvve2JhXw7LSVmx7CaVioqV7lNte1SVM6Jqb0PJB5a6dHis3bIKs5lK1jT060FdgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy09Gvho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
-	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4414606F9C2;
+	Mon, 21 Dec 2026 17:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
-	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dy09Gvho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216EA1F000DA;
+	Mon, 21 Dec 2026 17:17:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873281;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	s=k20260515; t=1797873466;
+	bh=7tr+/Jr/Lyo5SVlkoDP64gz6pXxG5Tf5KLHqdR11CkA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
-	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
-	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
-	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
-	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
-	 kWu83v5R05Vzg==
+	b=dy09GvhoUIvcb2ggo5BVr64BDdDw4LglcowTvbYLi/9aHJxXjgK1oaRhckamj2A0x
+	 OuZ22shnJVBo5JIvwla+6iMVtFhOJP750GlbTT6KQmmObLyCV6vXKWPrPiaS4OW3nn
+	 SCki3aNF3ehmrHx4j11X3SmJaV0LmHbfXTtaaLbQ4eSsQvvEZfalg2oP2YO7URGfS4
+	 QrNwJFPC4xi2XZim3qcyD3HAzUK+BMLtnWIqJ/3ERleGukcrO1UxOStW/bTY1zk5/b
+	 O4CNdg/04KQLVMd4tBTp0XzGlvcBsxOIIF3P0/N6bXFX8jOsUFr1jEkOe8UIxhzDdN
+	 KDaALSUs1i7Bw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+Cc: Stephen Kitt <steve@sk2.org>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
 	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>,
 	adilger.kernel@dilger.ca,
+	corbet@lwn.net,
 	linux-ext4@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
-Date: Mon, 21 Dec 2026 11:49:20 -0500
-Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: ext4 filesystems can be converted to 64-bit
+Date: Mon, 21 Dec 2026 11:50:59 -0500
+Message-ID: <20261221171316.1184659-144-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,317 +73,250 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kaixuan Li <kaixuanli0131@gmail.com>
+From: Stephen Kitt <steve@sk2.org>
 
-[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
+[ Upstream commit ed2c4b549a7191938f14fc0b5cef8d0c821dd75c ]
 
-verify_reserved_gdb() walks the backup group list, reading one __le32 from
-the reserved GDT block per iteration, and bounds the walk after the read:
+Since commit fe12931 ("resize2fs: convert fs to and from 64bit mode")
+in e2fsprogs, which shipped in version 1.43, resize2fs can convert
+filesystems from 32-bit to 64-bit and back, so the mention in the
+checksum documentation that this is impossible is obsolete. This fixes
+that.
 
-	if (le32_to_cpu(*p++) !=
-	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
-		...
-		return -EINVAL;
-	}
-	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-		return -EFBIG;
-
-The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
-reaches that value the test is false, the loop runs once more, and *p++
-reads one entry past the block before -EFBIG is returned. The same value is
-also the largest gdbackups the function can return, and
-reserve_backup_gdb() then uses it as an index into a block of exactly that
-many entries:
-
-	data = (__le32 *)primary[i]->b_data;
-	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
-
-which writes one entry past. Comparing with >= stops the walk before the
-read and caps the return value one lower, which closes both.
-
-The walk enumerates the groups ext4_list_backups() produces -- the powers
-of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
-them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
-group number. The entry the old bound went on to read was therefore never a
-real backup.
-
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
+Signed-off-by: Stephen Kitt <steve@sk2.org>
+Reviewed-by: Daniel Pereira <danielmaraboo@gmail.com>
+Link: https://patch.msgid.link/20261014162921.450235-1-steve@sk2.org
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
-original submission reports a KASAN-detected out-of-bounds write during
-an ext4 resize that returned success. The patch rejected that resize
-with `-EFBIG`, also prevented a separately observed out-of-bounds read,
-and passed an ordinary resize control. The three relevant functions in
-this checkout are byte-identical to the versions in the author’s tested
-kernel. The one-line fix applies cleanly and compiles locally. [Original
-submission and test results](https://patch.msgid.link/20260919113940.182
-3559-1-kaixuanli0131@gmail.com)
+Backport `ed2c4b549a71` to the checked-out **Linux v7.3.6** tree. Its
+ext4 checksum guide tells administrators that converting an existing
+filesystem to 64-bit requires experimental patches. Released e2fsprogs
+has supported that operation since 1.43. The correction applies cleanly,
+and I verified both conversion directions on a temporary ext4 image.
+[Local checksum guide](/home/sasha/linux-
+cve/Documentation/filesystems/ext4/checksums.rst:13) · [e2fsprogs 1.43
+release notes](https://github.com/tytso/e2fsprogs/blob/v1.43/RELEASE-
+NOTES)
 
 ## Verification
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
-  action as *stop*, and the intent as keeping reserved group descriptor
-  table (GDT) verification within one block.
-- **1.2 Record:** The complete commit trailers, in order, are `Signed-
-  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
-  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
-  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
-  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
-  in the submission below the commit-message separator. [Upstream commit
-  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
-  3eca72747d85cc0ac3e7d8044bba77080a3f1)
-- **1.3 Record:** The body describes two consequences of accepting a
-  full block. The verifier can read one more entry, and its caller can
-  use the full count as an array index. The body gives no affected
-  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
-  layout. The local iterator also has a branch that returns every
-  consecutive group. [Backup-group iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:732)
-- **1.4 Record:** This is an explicit memory-safety fix. The commit
-  identifies both the invalid read and the subsequent use of the count
-  for a write.
+- **1.1 Record:** `git show` confirmed the subject prefix is `docs`. The
+  operative phrase is “can be converted.” The intent is to correct the
+  ext4 checksum guide.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Stephen Kitt
+  <steve@sk2.org>`, `Reviewed-by: Daniel Pereira
+  <danielmaraboo@gmail.com>`, `Link:
+  https://patch.msgid.link/20261014162921.450235-1-steve@sk2.org`, and
+  `Signed-off-by: Theodore Ts'o <tytso@mit.edu>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Commit](htt
+  ps://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux/+/ed
+  2c4b549a7191938f14fc0b5cef8d0c821dd75c)
+- **1.3 Record:** The body identifies e2fsprogs commit `fe12931` as the
+  change that made the warning obsolete. The version given is
+  **e2fsprogs 1.43**. The symptom is incorrect administrative guidance.
+  The message reports no kernel failure or affected kernel version.
+  [e2fsprogs commit](https://github.com/tytso/e2fsprogs/commit/fe12931f8
+  fa1f896d576c9a3065d1050956a2e04)
+- **1.4 Record:** The diff confirms an explicit factual correction. It
+  contains no hidden runtime fix.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat --patch` found one hunk, one
-  insertion, and one deletion, all in `verify_reserved_gdb()` in
-  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
-  divided by four. After validating entry `N - 1`, the old code
-  increments the count to `N` and continues. If iteration ends there, it
-  returns `N`. If another group follows, it first reads entry `N`. The
-  patch returns `-EFBIG` immediately after validating entry `N - 1`.
-  Every successful return is therefore a valid append index. [Capacity
-  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
-  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
-- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
-  before requesting journal write access. On success, it writes one
-  `__le32` at `data[gdbackups]`. That connects the old equality case
-  directly to a four-byte write past the block. [Error
-  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
-  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
-- **2.4 Record:** The fix is surgical and introduces no API, allocation,
-  locking, or disk-format change. Its behavioral cost is precise. Both
-  callers now reject a completely full list, including `add_new_gdb()`,
-  which uses the count for accounting. The author’s ordinary resize
-  control succeeded with the same resulting size before and after the
-  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
-  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
-  kaixuanli0131@gmail.com)
+- **2.1 Record:** `git show --stat --patch` found one hunk in
+  `Documentation/filesystems/ext4/checksums.rst`, with three lines added
+  and three removed. It changes no function.
+- **2.2 Record:** The old paragraph says conversion requires
+  experimental `resize2fs` patches. The replacement identifies the
+  released tool, its minimum version, and the options: `-b` enables
+  `64bit` and `-s` disables it. [Version 1.43 manual](https://github.com
+  /tytso/e2fsprogs/blob/v1.43/resize/resize2fs.8.in)
+- **2.3 Record:** The bug is stale documentation. I checked the tagged
+  option parser: v1.43 maps `-b` and `-s` to the enable and disable
+  flags respectively. v1.42.13 has neither option case. [v1.43
+  source](https://github.com/tytso/e2fsprogs/blob/v1.43/resize/main.c) ·
+  [v1.42.13 source](https://github.com/tytso/e2fsprogs/blob/v1.42.13/res
+  ize/main.c)
+- **2.4 Record:** The release notes, manual, and implementation agree
+  with the replacement. `git diff --check` passed. The qualification
+  worth retaining in this assessment is that v1.43 rejects conversion on
+  a mounted filesystem and requires extents when enabling `64bit`.
+  [v1.43
+  source](https://github.com/tytso/e2fsprogs/blob/v1.43/resize/main.c)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Range-limited `git blame` attributed the current
-  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
-  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
-  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
-  and both lines are present in `v2.6.19`. The initial ext4 commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
-  and historical file checks independently established the origin in
-  ext4.
-- **3.3 Record:** The path-limited file history identified
-  `c72df9f928efd`, which passed the group limit into the verifier, and
-  `b1489186cc839`, which rejects online resize with `sparse_super2`.
-  Both changes are reflected in the local source. Neither corrects the
-  full-block comparison. The candidate is a standalone patch.
-- **3.4 Record:** Author-filtered `fs/ext4` history identified another
-  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
-  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
-  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
-- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
-  found differences elsewhere in `resize.c`. Hashing the complete bodies
-  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
-  `reserve_backup_gdb()` found all three identical across local `HEAD`,
-  the candidate’s parent, and the author’s tested `v7.2.4` source. No
-  prerequisite is needed.
+- **3.1 Record:** `git blame -L 9,15` traced the warning to
+  `c09f3bac6d8c8`, Darrick J. Wong’s import of the ext4 design
+  documentation from the wiki. The imported page is absent at v4.18 and
+  contains the warning at v4.19, its first released appearance in this
+  file. `git merge-base --is-ancestor` confirmed the import is in local
+  `HEAD`.
+- **3.2 Record:** There is no kernel `Fixes` target to follow. I checked
+  the body’s `fe12931` reference directly in the e2fsprogs repository.
+  It implements conversion in the userspace utility.
+- **3.3 Record:** Path-limited `git log --follow` found the import,
+  table-formatting work, the documentation move (`8a98ec7c7b390`), and
+  an escaping cleanup (`3103084afcf23`). Blame confirms the warning
+  survived those edits.
+- **3.4 Record:** The Stephen Kitt author search over `fs/ext4` and
+  `Documentation/filesystems/ext4` found only this candidate through its
+  upstream commit and no match through local `HEAD`. The local
+  `MAINTAINERS` entry names Theodore Ts’o as ext4 maintainer.
+  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:9852)
+- **3.5 Record:** The file-scoped `resize2fs` and `64bit` history search
+  found no kernel prerequisite. The userspace version qualifies the
+  documented operation. The text change applies independently.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
-  by author and subject after its patch-ID lookup returned a server
-  error. `b4 dig -a` found one revision, v1. Applying the posted and
-  committed patches separately to copies of the local file produced
-  byte-identical results. Jan Kara gave his review on October 21. The
-  five-message thread contained no NAK, requested code change, or
-  explicit stable nomination. [Original
-  thread](https://lore.kernel.org/linux-
-  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
-  Kara’s review](https://lore.kernel.org/linux-
-  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
-- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
-  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
-  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
-  kernel` were copied.
-- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
-  author’s stock-versus-patched results. The stock kernel reported a
-  KASAN fault on the write while returning resize success. A separate
-  test reported a KASAN fault on the read. The patched kernel returned
-  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
-  report came from the author. Separately, Syzbot CI recorded successful
-  patched build, boot, and fuzz checks. The number of affected
-  production users is unknown. [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
-  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
-  f14aa2d58ca5)
-- **4.4 Record:** The submission and maintainer reply identify a single
-  patch. The November follow-up was a reminder referring to the existing
-  reviewed change. No companion patch was requested. [Author follow-
-  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
-- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
-  including on retry. The archive mirror returned “No results found” for
-  the subject and for the verifier name over the submission-to-review
-  period. A control search on the mirror found the five ext4 messages.
-  No separate stable discussion was verified.
+- **4.1 Record:** `b4 dig -c ed2c4b549a71` matched the submitted patch
+  by patch ID. `-a` found one revision, v1, dated October 14, 2026. I
+  read the thread saved with `-m`. Pereira verified the flags and
+  release history, built the patched documentation with no new warnings,
+  and suggested optionally saying “unmounted.” He retained his review.
+  The retrieved thread contains no NAK or stable nomination. [Original s
+  ubmission](https://patch.msgid.link/20261014162921.450235-1-
+  steve@sk2.org) · [Pereira’s review](https://lists.openwall.net/linux-
+  kernel/2026/10/25/545)
+- **4.2 Record:** `b4 dig -w` listed Stephen Kitt, Theodore Ts’o,
+  Andreas Dilger, Jonathan Corbet, and the `linux-ext4`, `linux-doc`,
+  and `linux-kernel` lists. `MAINTAINERS` confirms the ext4 maintainer,
+  ext4 reviewer, and documentation maintainer were included. Pereira
+  supplied the human `Reviewed-by`. [Original
+  recipients](https://lists.openwall.net/linux-kernel/2026/10/14/2492)
+- **4.3 Record:** The `Link` leads to the patch submission. The thread
+  and a wording search of the ext4 archive identified no separate user
+  incident. The number of readers affected is **unverified**.
+- **4.4 Record:** `b4 dig -a` and the maintainer’s `[1/1]` reply confirm
+  a standalone patch. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/11/19/2067)
+- **4.5 Record:** Direct stable-archive requests returned HTTP 403.
+  Using b4’s lore search backend, I searched the stable list by subject
+  and by the obsolete wording. Neither returned a match. A control query
+  for the local release returned seven messages. I found no stable-
+  specific nomination or objection in those searches.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
-  Semcode was unavailable, so I used scoped `git grep` and read the
-  function bodies.
-- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
-  verifies a reserved block before consuming it as a descriptor block.
-  `reserve_backup_gdb()` verifies reserved blocks before appending
-  backup addresses. Both run during online group addition. [Descriptor-
-  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
-  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
-- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
-  endian-converts each stored address, and calls `ext4_warning()` on
-  mismatch. Its error results distinguish an address mismatch
-  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
-  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
-- **5.4 Record:** Tracing the resize and group-add ioctls showed that
-  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
-  which selects the appropriate caller. Both ioctl routes require a
-  writable mount and pass through `ext4_resize_begin()`, which enforces
-  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
-  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
-  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
-  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
-- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
-  `resize.c`. The nearby double-indirect pointer walk already wraps on
-  `++data >= end`. That check bounds a different pointer and does not
-  protect the append. [Adjacent boundary check](/home/sasha/linux-
-  cve/fs/ext4/resize.c:1072)
+- **5.1 Record:** Semcode was unavailable. The full diff identifies zero
+  modified or added functions.
+- **5.2 Record:** There are no kernel callers. The documentation
+  reference is the `checksums` entry in the ext4 overview.
+  [Overview](/home/sasha/linux-
+  cve/Documentation/filesystems/ext4/overview.rst:25)
+- **5.3 Record:** There are no callees. The option names are
+  reStructuredText literals.
+- **5.4 Record:** I traced the reader’s path from the filesystems index
+  through the ext4 index and overview to the checksum page. Reading the
+  erroneous advice requires no privilege or kernel operation.
+  [Filesystems index](/home/sasha/linux-
+  cve/Documentation/filesystems/index.rst:92) · [ext4
+  index](/home/sasha/linux-
+  cve/Documentation/filesystems/ext4/index.rst:12)
+- **5.5 Record:** `git grep` found the obsolete experimental-patch
+  wording only in this paragraph under `Documentation/filesystems/ext4`.
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile independently identifies version 7.3.6.
-  The checked-out source contains both the old comparison and the
-  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
-  line offset and no edits required. I also applied the actual diff to a
-  temporary copy of the local file and compiled it with this checkout’s
-  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
-  or runtime-test the patched v7.3.6 kernel.
-- **6.3 Record:** Scoped history searches and source inspection found no
-  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
-  blocks when the resize-inode feature is missing. It does not bound the
-  count returned by the verifier. [Existing guard](/home/sasha/linux-
-  cve/fs/ext4/resize.c:54)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms `7.3.6`. Lines 13–15 of the
+  checked-out page contain the warning. [Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Affected paragraph](/home/sasha/linux-
+  cve/Documentation/filesystems/ext4/checksums.rst:13)
+- **6.2 Record:** The local `HEAD` file and the candidate’s parent have
+  the identical blob `e232749daf5f3`. `git apply --check --verbose`
+  passed against the checkout. No backport adjustment is required.
+- **6.3 Record:** The local file history and direct inspection establish
+  that the paragraph still needs correction. `git diff HEAD --
+  Documentation/filesystems/ext4/checksums.rst` was empty.
 
-### Phase 7 — Subsystem and maintainer context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
-  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
-  local configuration enables `CONFIG_EXT4_FS=y`. [Build
-  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
-- **7.2 Record:** The last 20 local `fs/ext4` commits show active
-  maintenance, including bounds, locking, and mount fixes. The narrower
-  `resize.c` history and blame establish that this particular comparison
-  dates to ext4’s introduction.
+- **7.1 Record:** **IMPORTANT** subsystem, ext4. The affected artifact
+  is its administrator-facing filesystem documentation.
+- **7.2 Record:** A path-limited 20-commit log shows recent ext4 work,
+  including block mapping and mount handling. The checksum page itself
+  has had little churn, as shown by its file history.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to privileged online growth of an
-  ext4 filesystem using reserved GDT blocks. The author demonstrated the
-  fault with a specially prepared non-sparse layout. The `mke2fs` source
-  rejects enabling the resize inode without sparse superblocks, which
-  explains why an ordinary newly formatted filesystem is unlikely to
-  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
-  b/master/misc/mke2fs.c#L2775-L2781)
-- **8.2 Record:** The trigger is a full backup-address list during
-  growth. The local non-sparse iterator enumerates consecutive groups,
-  so the commit body’s sparse-layout argument cannot establish
-  unreachability. The author observed the fault through privileged
-  resize. No timing race is required. [Iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:750) · [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
-- **8.3 Record:** **High severity.** The evidence establishes an invalid
-  kernel-memory read and write. The write case matters particularly
-  because the operation reported success. Production data loss and
-  privilege escalation are unverified and do not factor into the
-  recommendation.
-- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
-  corruption in a narrow administrative path. Regression risk is low.
-  The change affects the full-block boundary, both callers already
-  propagate the error, and the ordinary resize control passed.
+- **8.1 Record:** The affected population is readers assessing
+  conversion of an existing ext4 filesystem while consulting the
+  checksum guide.
+- **8.2 Record:** The guidance is wrong whenever a reader with a capable
+  tool consults that paragraph. I tested `resize2fs` 1.47.4 as an
+  unprivileged user on an owned, unmounted 64 MiB ext4 image. `dumpe2fs`
+  showed `64bit` absent initially, present after `-b`, and absent again
+  after `-s`. `e2fsck -fn` exited 0 after each conversion.
+- **8.3 Record:** **LOW** severity. The verified failure is that the
+  guide presents a supported operation as experimental. The submission
+  and review document no crash, corruption, or failed conversion caused
+  by the wording.
+- **8.4 Record:** The benefit is concrete for readers deciding whether
+  conversion is available. Backport risk is very low: the patch changes
+  one paragraph, the options were verified, and the exact diff applies
+  cleanly.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the author’s KASAN
-  results, identical relevant code in this checkout, subsystem review,
-  clean application, and successful local compilation. The limiting
-  factors are the unusual filesystem layout and the lack of a local
-  runtime test. Production incidence remains unknown.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6):
+- **9.1 Record:** Evidence for backporting includes the false statement
+  in local `HEAD`, the tagged e2fsprogs sources, the successful
+  conversion test, independent documentation review, and exact
+  applicability. The limiting factors are low severity and the omitted
+  offline qualification. Reader incidence remains unverified and carries
+  no weight in the decision.
+- **9.2 Record:** I checked the six requested criteria against the local
+  rules and the evidence above. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | The bound preserves a valid
-  append index. The author tested both failures and a successful
-  control. |
-  | Fixes a real bug affecting users | PASS | A privileged userspace
-  resize completed after an invalid kernel write. |
-  | Fixes an important issue | PASS | KASAN independently identified the
-  read and write cases in the author’s tests. |
-  | Small and contained | PASS | One comparison in one private helper,
-  `+1/-1`. |
-  | No new feature or API | PASS | The existing error return handles the
-  full-block case. |
-  | Applies to this tree | PASS | Clean dry run and successful build of
-  the patched local translation unit. |
+  | Obviously correct and tested | PASS | Tagged sources, reviewer’s
+  documentation build, local conversion in both directions |
+  | Fixes a real user-facing bug | PASS | The checked-out guide gives
+  demonstrably incorrect advice |
+  | Fixes a serious runtime issue | FAIL | Low-severity documentation
+  error |
+  | Small and contained | PASS | One paragraph, +3/−3 |
+  | No new features or APIs | PASS | Documentation-only diff |
+  | Applies to the local tree | PASS | Identical preimage and successful
+  apply check |
 
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a tested memory-safety correction.
-- **9.4 Record:** The demonstrated write past the block, including a
-  successful return to userspace, warrants the one-line correction in
-  v7.3.6.
+- **9.3 Record:** The documentation-correction exception in the review
+  criteria applies. The local stable rules exclude trivial edits without
+  user benefit. This edit corrects an administrator’s understanding of
+  an available filesystem operation.
+- **9.4 Record:** The verified documentation benefit and clean
+  application justify the backport to v7.3.6.
 
 **YES**
 
- fs/ext4/resize.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/filesystems/ext4/checksums.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-index 2c5b851c552a6..229623eb6092a 100644
---- a/fs/ext4/resize.c
-+++ b/fs/ext4/resize.c
-@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
- 				     blk);
- 			return -EINVAL;
- 		}
--		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-+		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
- 			return -EFBIG;
- 	}
+diff --git a/Documentation/filesystems/ext4/checksums.rst b/Documentation/filesystems/ext4/checksums.rst
+index e232749daf5f3..51a2150a1bf8d 100644
+--- a/Documentation/filesystems/ext4/checksums.rst
++++ b/Documentation/filesystems/ext4/checksums.rst
+@@ -10,9 +10,9 @@ of October 2012 the only supported algorithm is crc32c. Some data
+ structures did not have space to fit a full 32-bit checksum, so only the
+ lower 16 bits are stored. Enabling the 64bit feature increases the data
+ structure size so that full 32-bit checksums can be stored for many data
+-structures. However, existing 32-bit filesystems cannot be extended to
+-enable 64bit mode, at least not without the experimental resize2fs
+-patches to do so.
++structures. ``resize2fs`` in ``e2fsprogs`` 1.43 or later can be used to
++convert filesystems from 32-bit to 64-bit and back (using the ``-b``
++and ``-s`` options).
  
+ Existing filesystems can have checksumming added by running
+ ``tune2fs -O metadata_csum`` against the underlying device. If tune2fs
 -- 
 2.53.0
 
