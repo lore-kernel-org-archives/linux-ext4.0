@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857515;
-	b=i6yuOeBHvglVAH0FFUPXEDWY3v8tNtVPNPttAaltUBaFbrPlIEjM0ONjqYEl1vMbN7Tg
-	 sRWn+z9YyWjBnoTo0rl5CWJlo7o0KTZUHjtHGH9uWIXoXVrvjOE5SO3JJGj01s4XkaN8H
-	 CfXx8OOeXgmwDR7/dr+wzk78p4/Pq15xkV1RRwZSR8y3Vxa827Nv3Sh2ltGVmkJWIRbRl
-	 CDZwDFRU16lJzqvQLcZGhBTBS4OhT5mnTSAl+64yI75IVPT/X4HpDyTL8OeqxOZemqSqv
-	 UUCMHiN3BYnD4Q+0PRoUJkCZ7W1cL2PAQp6l9LZNEIXyw6SSjcjMI0wjF/XZ9t893OA==
+	t=1797858522;
+	b=OFh5xkaD2NAx7FEBmFQSNVzhrKYN2isGXB4dyEZaDPqLJ8SbomZts/s21AGvEMT+L6oq
+	 r+4sHOZ5uWWvUlFOz1zYLLtcesh4Beir/xJi19jgqivWhsJGMDqSMk4+2puHfKDgAPuQR
+	 Q+8qvRIF5gWGB6+Go9MXiBc6f0BFAyc0p+IPYcnrKKukUvsbjJrgjLI9SNhZz0Z0HcwFw
+	 2+UeoXv2Vsh/5S9trUqdnj3o28JYTKogqS43AihPEdNpeTbmxa6tPjJepuh9kOFyFsH+n
+	 ccYmko3FPCcgh3/K8d2sbDko8cN4QGokeD4PiWc5BRL2CZzzXRvMVxaTw4L5SicVusA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857515;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EGGU3tKCR+qiKVcnzfXtDmrnUf0JWkhjBisrvFnDeO8=;
-	b=MStM70LIfTiY6QhofX96FeWvPTkLNYd9KgTn5cm8PFEUdIc+x5Hlg3ORzJ7rPgkL/B1v
-	 BYlGlBcLJsGEY+nPD5CkqIgHROYQcR3cgr1ybJjsbrzPxsFtkP3g9/j9d3MGy04mXGO49
-	 PKmEbO6vHWnS3QRAUpl2MQmI4ug+IdhNoNiWUmD8Wqi2/nwe54Bw7SiJqvTRsc6TfApho
-	 rIZIFVhZCLRh2BHeIwBELyTkW38NDxiasJoyESjjGkP/Y4yqRzjxzuiR/y0hJEP6hSTOT
-	 p59HvzoV6D1N5UTqfIlxMh7a8l5w4vRexyQ+ODKkcYvr++B2hafaXCbnXx2RrE7b6UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+	b=g1KUOT4SVkBgstIn+DboVPUdmKAwnjr401s5gHmxQTgNf4WAJQxkq5Q/IdbpECNgKMSD
+	 Nx2aEGMPT7FX2rnJwhDVOGCnApLUUHY2KWkFFDDWndpy1sq+jvjM3OvCG46UBs5xDyRWK
+	 OrqkEEKTk7D587g2vm20uWHvsyyqE+h4xR/uYuyxGIJipeVIAV3ZdsevgLkFqwuiY38c4
+	 5csZwa5iLKSoO46zGbAaFsLbdHHnJa0pxrxxztfkuBSr8Q/qsGNDfA+HPk4nD5iDeAQCB
+	 j1RjR8x9dNd4F6gmyz5Y3hfaChrBehZG8Aww5EQRWMhOXUNKt6B/UqFRpiJlZoXhwzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YCgtZABJ;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A290606A31A;
-	Mon, 21 Dec 2026 12:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A290606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jtJ5n0S2mz1rqc1;
-	Mon, 21 Dec 2026 20:50:53 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 4CA5C4056B;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npXdIClrTDPPBw--.35109S3;
-	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
-Message-ID: <f1dc9688-c01a-415f-99c1-60b2c2429d44@huaweicloud.com>
-Date: Mon, 21 Dec 2026 20:51:41 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C4D606A336
+	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 13:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C4D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YCgtZABJ
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso26588175e9.2
+        for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 05:08:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797858520; x=1798463320; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+        b=YCgtZABJIWGLI39z2wIdMzBRL9VFOVZS1iUx+Yx+wdotQg2zMkGBO0Q72zQz3LM9wW
+         /AdLotvW4NG5m2d8wZm+Y43+424rw6nxEmAZ1gj55+ukpgMq2zt6ZljyEEiJ/3FM+WsA
+         f9ImtwJwFFh3UtwCJgoRZlOzXO8K+ez7msrFdDzHrWujZ8JCzvPwmPsBysdqw1RNY0Ph
+         IRNT8mo74SmsJeX/beOswFSw353Z+6Tz0RRWBKe5E0v9bI21+jfVCcavw86p/DuUe6BS
+         oyXjBEN53A0slLTjSBaYAA5teU6RdGMzsErSZP80x83DVkXP4po9KptQTPuplAXNNx0v
+         weqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858520; x=1798463320;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zSGNULJ2/NRJTpTVYtuXPQCezB9MDLEYs/byvdCu9JY=;
+        b=IzzxyQR2gyHf14gCJnZ6lDGbAA7saL++IDor/hASwxNMNrL4RUi+tNyOhSAr0te1Rw
+         WUll6buoNOn/lfOWDtClLMBOtNa+gvFwhTyHKch2+lpV0cPsV6TBBs/AAs/Mpio8iTxm
+         MZZpFhUd8gVqGR7s1BHZTx3VjaUvXbQGKdAzGqRLZdRAlwRpK2KeT31eEbrFfW3tworK
+         K3plMfkIIViYrzQHNlB+GueyOEoE3JQEZAkxWIjp67DbBL15WaMN3iI0k4Q8w0nzqkP3
+         Mqzjgs/cACrNZz3tpes+73PkhAq7eGkkmbKI8YCH/9z3CQMEeCLOC4PuNZ/1EmJEyFxH
+         MUiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGPLiVBi/8o0zzrlA6TBa07c1F85qp1z5jnCBzcX8jYtisqpzMbDDWar775+ZvHRG2hPspQVtIgKWfQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQcIose619nRGf7Xp4cnwllkIHlmobp++FdYmG9vkOahtjqFF3
+	88Dqvs4nUepHXxUFDt+ijpo1V0b3E1jv1iRWOA5Labc5AT31MzV5H843gFJarlHc7og=
+X-Gm-Gg: AZFdTZdRlf0N2dDp53lIA1BEErXMckMqyb90pkpVp9RDGdiGQp5ruODycZrT2c1ORXk
+	rmhy4qAZnVCsloXiPbKas6vYdR3/x5SD1i3C+iAn4tNfC/r3apaTDca2cYAfNDn/d1EwqfRK832
+	N6phYRODktaSZJoLag58F5hvrnmSIjjThXS017Zky6ukZrDBFVJHQthUah84KN2TTw0di/D7da2
+	6nUWwrn3v8xkPTvmcHwYEI+WrwKUNyVV8EfqEJ5wfPIYTkLEOsxlErHte7kMult1+m+8mC/hXAe
+	jF/po0xnxhCK2ovLn4Wsj6NREoIbkk45aapl/pclndNFD8Brg+BWTQpcW2d1RU8gpIpt7fWHdz5
+	uzePmQuhUeRsJdC9l2mo46X/A5QTDZHr75kZvpq1rercz2PUMh8mRe/+IwOM/RAQUFSLzxHtFO8
+	hnvx6+shAb5rRWIMJxbPgBUc9gq2yDIF+l8q4GqyXIJPSPkPT9sBmFprFnxv/wc4tENwBB4CTBN
+	6fKx0OVs+wG9CzH0iBnNWiO1hrB9QpSo95WRSAr78j5RZLuWowtzcU32ZT2ifUAgkAwgHsWpnaU
+	6bshstmu+l2XPuxmLMMC3x9by1LmPWvHcJpBgZu+km1wBcp+BNgd1Dx1AZdA624b0mC9nPOYXcu
+	iFvpZwC6AA5HJuq5dg9VLc/F1zs6H0DevlX3wfeTKNcDplZW7+poLQqsJ5ACDqIqB9kyOp8QH0/
+	/0NueQgMY=
+X-Received: by 2002:a05:600c:c088:b0:4bd:b54d:318e with SMTP id 5b1f17b1804b1-4bdb54d367amr88297365e9.21.1797858520054;
+        Mon, 21 Dec 2026 05:08:40 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm46191985ad.32.2026.12.21.05.08.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:08:37 -0800 (PST)
+Message-ID: <57c614be-21e0-4f39-abb3-1aa9942734c4@clyso.com>
+Date: Mon, 21 Dec 2026 14:08:27 +0100
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -52,116 +95,95 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
- path
-To: Andreas Gruenbacher <agruenba@redhat.com>,
- Christoph Hellwig <hch@infradead.org>
-Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, tytso@mit.edu,
- adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz,
- ojaswin@linux.ibm.com, ritesh.list@gmail.com, brauner@kernel.org,
- yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
- yangerkun@huawei.com, yukuai@fnnas.com
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
- <ayjMBh8kQxruweoW@infradead.org>
- <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
+ permitted context check
+To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261218120533.2866891-3-chao@kernel.org>
+ <20261218120533.2866891-4-chao@kernel.org>
+ <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+ <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
 Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgC3npXdIClrTDPPBw--.35109S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kJrykArykWw1UJw4Utwb_yoW5AF47pF
-	WUK3yYgrWkJa1a9rn7Aw4xX3WFkr1jqF45Aasag3yfAFn8Gry2gF18K3ZIkFZxJr1kJw40
-	va10gFy3Wa4YvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
-	0PDUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 12/21/2026 4:00 PM, Andreas Gruenbacher wrote:
-> On Mon, 21 Dec 2026 at 07:49, Christoph Hellwig <hch@infradead.org> wrote:
->> On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
->>> From: Zhang Yi <yi.zhang@huawei.com>
->>>
->>> iomap can now materialize the ifs when partially invalidating a dirty
->>> folio, but a folio without private data is skipped by
->>> truncate_inode_partial_folio() before ->invalidate_folio() is called.
->>>
->>> Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
->>> so that iomap_invalidate_folio() is invoked and can clear the invalidated
->>> range. Clear the flag in ext4_disable_buffered_iomap() when the inode
->>> leaves the iomap path.
-> 
-> gfs2 will need pretty much the same change.
-> 
->> Should we do this for all iomap users and have a clearly documented
->> helper for that?
-> 
-> I guess xfs doesn't really need this, so it may not want to pay the
-> extra overhead.
-> 
-> A helper would be nice; it would allow us to document this corner case
-> in one place.
+On Mon, Dec 21, 2026 at 08:15:07PM +0800, Chao Yu wrote:
+ > Seems even w/o patch 2/2, previously, open() may return ENOBUFS when 
+dentry
+ > cache exists, then after patch 2/2, it becomes more consistent for 
+all error
+ > paths now.
 
-Yeah, providing a helper from iomap to set and clear AS_RELEASE_ALWAYS
-would be more appropriate. But I'm just having a bit of trouble naming
-the helper. What about just adding an interface like the following?
+Yes.  -ENOBUFS has been there since 2d332d5bc424 ("ceph: fscrypt_auth
+handling for ceph"), it is not something this series adds.  2/2 only
+lets it reach the first open(), link() and rename() too.
 
-/*
- * Filesystems using the iomap buffered I/O path with multi-block
- * folios and that should support partial folio invalidates should
- * call this, so that a dirty folio without an attached
- * iomap_folio_state (folio->private) still gets
- * iomap_invalidate_folio() called during partial invalidation.
- * It will allocate iomap_folio_state and clear the dirty bits in
- * the invalidating range.
- */
-void iomap_mapping_set_release_always(struct inode *inode)
-{
-	mapping_set_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_set_release_always);
+One small note: the cached open() gives -ENOBUFS for regular files
+only.  ceph_open() calls fscrypt_file_open() only for S_ISREG, so a
+cached open() of a directory with a broken context still succeeds.
+That is the separate ceph issue from the end of my last mail.
 
-void iomap_mapping_clear_release_always(struct inode *inode)
-{
-	mapping_clear_release_always(inode->i_mapping);
-}
-EXPORT_SYMBOL_GPL(iomap_mapping_clear_release_always);
+ > For the log, we can return -EPERM from ceph_crypt_get_context() to 
+keep caller
+ > to print "Inconsistent encryption context" message, or maybe we can 
+print more
+ > details in below error path inside ceph_crypt_get_context()? Do you 
+have any
+ > suggestion on this? :)
 
-> 
->> (or even better do it implicitly, but I can't think of a good place for that)
-> 
-> I don't see how, and without implicit clearing, we would be left with
-> some awkward code.
-> 
->>> dirty and calls ifs_free() otherwise. One side effect is that a dirty
->>> folio without an ifs can therefore no longer be split, though this is
->>> also consistent with the traditional buffer_head path, so it should not
->>> be much of a problem.
->>
->> This is a bit annoying.  Where in the MM is this encoded?  Can we come
->> up with a way to not prevent this?
-> 
-The main reason is that MM does not know how to split a folio with
-private data, so it can only call a_ops->release_folio() before
-splitting to release the private data. But for a dirty folio, ifs cannot
-be released directly, so it can only give up splitting with EBUSY.
-AFAIU, supporting splitting may require iomap and mm to work together to
-add some interfaces that support splitting folio->private (ifs).
+I would do neither, and leave ceph_crypt_get_context() alone in this
+series.
+
+-EPERM from ->get_context() does not look right to me:
+
+- ->get_context() is not only called for the permitted context check.
+   Every fscrypt_get_encryption_info() caller gets its return value, so
+   open() and truncate (through fscrypt_require_key()), readdir() and
+   so on would fail with -EPERM, with no "Inconsistent encryption
+   context" message there.
+
+- After 2/2, -EPERM from fscrypt_check_permitted_context() means "the
+   two policies differ".  If a filesystem returns -EPERM for a context
+   it cannot read, the two cases are mixed again, only one level down,
+   and link/rename map it back to -EXDEV.
+
+The ceph case is the same question as the ext4 one in 2): the inode is
+marked encrypted, but there is no context that can be read.  ext4
+reports it as -ENODATA, ceph as -ENOBUFS.  The MDS stores fscrypt_auth
+as an opaque blob and does not check it, so for ceph this is the
+"somebody else wrote a bad context" case as well.  I think both should
+get the same answer.  If Eric wants them to stay a policy violation,
+the place for that is fscrypt_check_permitted_context(), which can map
+the ->get_context() error for every filesystem, not ceph's
+->get_context().  If the error is returned as is, as Eric suggested to
+you before, that is fine for ceph too.
+
+For the log, I don't think ceph needs more. 
+fscrypt_get_encryption_info() already prints
+
+   fscrypt (ceph, inode ...): Error -105 getting encryption context
+
+which has the inode and the reason, and it is rate limited.  Losing the
+"Inconsistent encryption context" line for this case is OK, since that
+message is now for a real policy mismatch only.
+
+-ENOBUFS itself is an odd errno to return to userspace, I agree, but
+that is for ceph to sort out and not for a fix that goes to fs/crypto.
+If we change it, I will send it as a separate ceph patch.
+
+
+ > Either way, I'll update the commit message table to not imply only
+ > transient errors will be propagated.
+
+Thanks.  Maybe name the two cases there, a missing context (-ENODATA,
+seen on ext4) and a context that ceph cannot parse (-ENOBUFS), so the
+errno change is easy to find later.
 
 Thanks,
-Yi.
-
-
+- Xiubo
