@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855312;
-	b=GSmxLgtMeiyR+aMgLnrTM0O08osZt+obdG9mGutlcLimWmM5Ia7DEvvRcQh/u7k3vVta
-	 +Ai8ipSlr5glBAJx4sOoAF7VqJiIoAz6Xeie0YFDaQPg7OqY8GpBNf93yEV7bFeLEr+/G
-	 R7cNJ51UYq6J10+xr5bSNLGUeRGfpCkjMAQN7TzNczNU9vvOjvXULw284ubTGUu4RLoaK
-	 hh/Q909mhxHgyC4wJABqApbIfCdglYgu2chpQU1jkfCh39xX5g6tXSKQG+tvgcIe68XiD
-	 a974Fn7ubYaZn0s1oSnns2kEcI6tIl8/8FeTq86q/WujiqHI4Rtag7kSzNlZRKkc7cA==
+	t=1797857515;
+	b=i6yuOeBHvglVAH0FFUPXEDWY3v8tNtVPNPttAaltUBaFbrPlIEjM0ONjqYEl1vMbN7Tg
+	 sRWn+z9YyWjBnoTo0rl5CWJlo7o0KTZUHjtHGH9uWIXoXVrvjOE5SO3JJGj01s4XkaN8H
+	 CfXx8OOeXgmwDR7/dr+wzk78p4/Pq15xkV1RRwZSR8y3Vxa827Nv3Sh2ltGVmkJWIRbRl
+	 CDZwDFRU16lJzqvQLcZGhBTBS4OhT5mnTSAl+64yI75IVPT/X4HpDyTL8OeqxOZemqSqv
+	 UUCMHiN3BYnD4Q+0PRoUJkCZ7W1cL2PAQp6l9LZNEIXyw6SSjcjMI0wjF/XZ9t893OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855312;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	b=ZdtMUBe65FObTv+fCL8LdJyABGm295tu8jtn7UqrZfVQ6xDqUw6aMsDe3uEDWCHK8oMR
-	 hXKgNIlqaTLmjmwtExkQqqUbduFEowsApMZ4ApSw9UIw19tXsuamBadNGSwo5N8tKIwvR
-	 YdlqY7qhj1fR2kqbSYRr3cB2U73sajRwWt1Uh+l4xaUW+sxw3OM/N+jv+/NIca3K+nyVp
-	 2hp7WLeBbQw/oS8NnDXhQ60kIrbb77GfB6VGYyE2T34TIJH6KEfOOtEEdmSV3kvpOfI76
-	 Z+TcDNzJvFXt3cuheQH8jyWvjVQISMo03JFjMgte3cs0Y1509cXmDXqxJc0TdQ9nOcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857515;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=EGGU3tKCR+qiKVcnzfXtDmrnUf0JWkhjBisrvFnDeO8=;
+	b=MStM70LIfTiY6QhofX96FeWvPTkLNYd9KgTn5cm8PFEUdIc+x5Hlg3ORzJ7rPgkL/B1v
+	 BYlGlBcLJsGEY+nPD5CkqIgHROYQcR3cgr1ybJjsbrzPxsFtkP3g9/j9d3MGy04mXGO49
+	 PKmEbO6vHWnS3QRAUpl2MQmI4ug+IdhNoNiWUmD8Wqi2/nwe54Bw7SiJqvTRsc6TfApho
+	 rIZIFVhZCLRh2BHeIwBELyTkW38NDxiasJoyESjjGkP/Y4yqRzjxzuiR/y0hJEP6hSTOT
+	 p59HvzoV6D1N5UTqfIlxMh7a8l5w4vRexyQ+ODKkcYvr++B2hafaXCbnXx2RrE7b6UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A5A606A332;
-	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
-	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855312;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
-	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
-	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
-	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
-	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
-	 eQm6iZozqaxRQ==
-Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Date: Mon, 21 Dec 2026 20:15:07 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A290606A31A;
+	Mon, 21 Dec 2026 12:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A290606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jtJ5n0S2mz1rqc1;
+	Mon, 21 Dec 2026 20:50:53 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 4CA5C4056B;
+	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgC3npXdIClrTDPPBw--.35109S3;
+	Mon, 21 Dec 2026 20:51:43 +0800 (CST)
+Message-ID: <f1dc9688-c01a-415f-99c1-60b2c2429d44@huaweicloud.com>
+Date: Mon, 21 Dec 2026 20:51:41 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -52,164 +52,116 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
- permitted context check
-To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
- Eric Biggers <ebiggers@kernel.org>
-References: <20261218120533.2866891-3-chao@kernel.org>
- <20261218120533.2866891-4-chao@kernel.org>
- <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
+ path
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+ Christoph Hellwig <hch@infradead.org>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, tytso@mit.edu,
+ adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz,
+ ojaswin@linux.ibm.com, ritesh.list@gmail.com, brauner@kernel.org,
+ yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+ yangerkun@huawei.com, yukuai@fnnas.com
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
+ <ayjMBh8kQxruweoW@infradead.org>
+ <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
 Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgC3npXdIClrTDPPBw--.35109S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kJrykArykWw1UJw4Utwb_yoW5AF47pF
+	WUK3yYgrWkJa1a9rn7Aw4xX3WFkr1jqF45Aasag3yfAFn8Gry2gF18K3ZIkFZxJr1kJw40
+	va10gFy3Wa4YvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUIa
+	0PDUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Xiubo,
-
-Thanks for the review.
-
-On 12/19/26 14:41, Xiubo Li wrote:
-> On Fri, Dec 18, 2026 at 12:05:35PM +0000, Chao Yu wrote:
->> Let's introduce fscrypt_check_permitted_context() which returns 0 if
->> permitted, -EPERM if forbidden, or another -errno code on error, and
->> convert all callers to it, so that they only warn on and report a real
->> policy violation, and propagate the real error otherwise.
+On 12/21/2026 4:00 PM, Andreas Gruenbacher wrote:
+> On Mon, 21 Dec 2026 at 07:49, Christoph Hellwig <hch@infradead.org> wrote:
+>> On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
+>>> From: Zhang Yi <yi.zhang@huawei.com>
+>>>
+>>> iomap can now materialize the ifs when partially invalidating a dirty
+>>> folio, but a folio without private data is skipped by
+>>> truncate_inode_partial_folio() before ->invalidate_folio() is called.
+>>>
+>>> Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
+>>> so that iomap_invalidate_folio() is invoked and can clear the invalidated
+>>> range. Clear the flag in ext4_disable_buffered_iomap() when the inode
+>>> leaves the iomap path.
 > 
-> I tested this on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN),
-> with a full kernel built with and without the series.  The test
-> injected -ENOMEM with failslab, limited to stacks through
-> fscrypt_get_encryption_info():
+> gfs2 will need pretty much the same change.
 > 
->   ceph open, uncached child:  before 1/2: EIO + WARNING
->                               1/2 only:   EPERM
->                               1/2 + 2/2:  ENOMEM
->   ceph rename into subdir:    EXDEV -> ENOMEM
->   ext4/f2fs lookup of subdir: EPERM + "Inconsistent encryption
->                               contexts" -> ENOMEM, no warning
->   ext4/f2fs rename and link:  EXDEV -> ENOMEM
+>> Should we do this for all iomap users and have a clearly documented
+>> helper for that?
 > 
-> A real policy mismatch (another key, or an unencrypted child) still
-> gives EPERM on open and EXDEV on link/rename, on ceph.  There was no
-> KASAN report in any run.  fs/{crypto,ceph,ext4,f2fs,ubifs} also build
-> with W=1 and no new warnings, with UBIFS enabled and with
-> CONFIG_FS_ENCRYPTION=n.
+> I guess xfs doesn't really need this, so it may not want to pay the
+> extra overhead.
 > 
-> Two other changes are not in the table in the commit message:
-> 
-> 1) ceph: if the MDS sends an fscrypt_auth that ceph_crypt_get_context()
->    cannot parse, it returns -ENOBUFS.  I set such a value from libcephfs:
->    1 byte long in one test, an unknown cfa_version in the other.  On the
->    first open(), link() and rename(), the error changes:
-> 
->      open:         EPERM -> ENOBUFS
->      link/rename:  EXDEV -> ENOBUFS
-> 
->    The "Inconsistent encryption context" message is gone; only
->    "fscrypt (ceph, inode ...): Error -105 getting encryption context"
->    is left.  To be fair, a second open() of the same file already
->    failed with ENOBUFS before this patch, through
->    fscrypt_file_open() -> fscrypt_require_key().  Is ENOBUFS what we
->    want to return to userspace for a broken context?
+> A helper would be nice; it would allow us to document this corner case
+> in one place.
 
-Seems even w/o patch 2/2, previously, open() may return ENOBUFS when dentry
-cache exists, then after patch 2/2, it becomes more consistent for all error
-paths now.
+Yeah, providing a helper from iomap to set and clear AS_RELEASE_ALWAYS
+would be more appropriate. But I'm just having a bit of trouble naming
+the helper. What about just adding an interface like the following?
 
-openat()
-  -> path_openat()
-    -> vfs_open()
-      -> ceph_open()                              [fs/ceph/file.c:386]
-        -> fscrypt_file_open()                    [fs/crypto/hooks.c:47]
-          -> fscrypt_require_key()                [fs/crypto/keysetup.c]
-            -> fscrypt_get_encryption_info(inode, false)
-              -> ceph_crypt_get_context()         [fs/ceph/crypto.c] => -ENOBUFS
-
-And ENOBUFS comes directly from ceph_crypt_get_context(), fscrypt_require_key()
-and fscrypt_get_encryption_info() just propagate it to caller, I guess if it's
-not appropriate to indicate the error ceph suffers in ceph_crypt_get_context(),
-yeah, we can change it.
-
-For the log, we can return -EPERM from ceph_crypt_get_context() to keep caller
-to print "Inconsistent encryption context" message, or maybe we can print more
-details in below error path inside ceph_crypt_get_context()? Do you have any
-suggestion on this? :)
-
-static int ceph_crypt_get_context(struct inode *inode, void *ctx, size_t len)
+/*
+ * Filesystems using the iomap buffered I/O path with multi-block
+ * folios and that should support partial folio invalidates should
+ * call this, so that a dirty folio without an attached
+ * iomap_folio_state (folio->private) still gets
+ * iomap_invalidate_folio() called during partial invalidation.
+ * It will allocate iomap_folio_state and clear the dirty bits in
+ * the invalidating range.
+ */
+void iomap_mapping_set_release_always(struct inode *inode)
 {
-	struct ceph_inode_info *ci = ceph_inode(inode);
-	struct ceph_fscrypt_auth *cfa = (struct ceph_fscrypt_auth *)ci->fscrypt_auth;
-	u32 ctxlen;
+	mapping_set_release_always(inode->i_mapping);
+}
+EXPORT_SYMBOL_GPL(iomap_mapping_set_release_always);
 
-	/* Non existent or too short? */
-	if (!cfa || (ci->fscrypt_auth_len < (offsetof(struct ceph_fscrypt_auth, cfa_blob) + 1)))
-		return -ENOBUFS;
-
-	/* Some format we don't recognize? */
-	if (le32_to_cpu(cfa->cfa_version) != CEPH_FSCRYPT_AUTH_VERSION)
-		return -ENOBUFS;
-
-	ctxlen = le32_to_cpu(cfa->cfa_blob_len);
-	if (ctxlen > ci->fscrypt_auth_len -
-		     offsetof(struct ceph_fscrypt_auth, cfa_blob))
-		return -ENOBUFS;
+void iomap_mapping_clear_release_always(struct inode *inode)
+{
+	mapping_clear_release_always(inode->i_mapping);
+}
+EXPORT_SYMBOL_GPL(iomap_mapping_clear_release_always);
 
 > 
-> 2) ext4: I removed the encryption xattr of a subdirectory offline with
->    "debugfs -w -R 'ea_rm <ino> c'" and kept the encrypt flag. Lookup
->    now fails with ENODATA instead of EPERM, and the "Inconsistent
->    encryption contexts" warning is gone; only "Error -61 getting
->    encryption context" is left.  The kernel-doc says the lookup/open
->    check is there for "malicious offline violations".  Eric, should a
->    missing context on an inode that has the encrypt flag still be
->    treated as a violation?  Either way, the row "error getting
->    context/policy, e.g. -ENOMEM" reads as if only transient errors
->    change.
-
-In an earlier version I mapped -ENODATA to -EPERM, and Eric suggested
-returning err directly since IS_ENCRYPTED() is already true for both
-inodes, making -ENODATA an unexpected error, let's see what Eric thinks.
-
-Either way, I'll update the commit message table to not imply only
-transient errors will be propagated.
-
+>> (or even better do it implicitly, but I can't think of a good place for that)
 > 
->> -EXPORT_SYMBOL(fscrypt_has_permitted_context);
->> +EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
+> I don't see how, and without implicit clearing, we would be left with
+> some awkward code.
 > 
-> The export change is not mentioned in the commit message.
+>>> dirty and calls ifs_free() otherwise. One side effect is that a dirty
+>>> folio without an ifs can therefore no longer be split, though this is
+>>> also consistent with the traditional buffer_head path, so it should not
+>>> be much of a problem.
+>>
+>> This is a bit annoying.  Where in the MM is this encoded?  Can we come
+>> up with a way to not prevent this?
 > 
->> Cc: stable@vger.kernel.org
-> 
-> This does not apply to v6.12 or v6.18: fs/crypto/hooks.c and
-> fs/ext4/namei.c conflict there, even with 1/2 applied.  Together with
-> the errno changes above, maybe it is better without Cc: stable.  1/2
-> alone already fixes the ceph WARNING/EIO, and it applies to v6.12 and
-> v6.18 as is.
-> 
-> Nit: checkpatch --strict reports 6 "Alignment should match open
-> parenthesis" checks: fs/ceph/file.c:994,998, fs/crypto/hooks.c:118,125,
-> fs/ext4/namei.c:1801 and fs/f2fs/namei.c:546.
-> 
-> Not caused by this series, but I noticed it while testing:
-> ceph_atomic_open() is the only place where ceph does this check.
-> ceph_lookup() does not do it (ext4, f2fs and ubifs do it in lookup).
-> So for a directory with a mismatched or missing context, only the
-> first uncached open() fails.  The second open() of the same directory
-> succeeds, and so does stat() followed by open().  This happens without
-> the series, with 1/2 alone, and with both.  Regular files are still
-> refused by fscrypt_file_open().  That is a separate ceph issue.
-
-Thanks for catching that, I will update them in v2.
+The main reason is that MM does not know how to split a folio with
+private data, so it can only call a_ops->release_folio() before
+splitting to release the private data. But for a dirty folio, ifs cannot
+be released directly, so it can only give up splitting with EBUSY.
+AFAIU, supporting splitting may require iomap and mm to work together to
+add some interfaces that support splitting folio->private (ifs).
 
 Thanks,
+Yi.
 
-> 
-> Thanks,
-> - Xiubo
-> 
 
