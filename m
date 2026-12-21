@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822654;
-	b=Isf9TGNIDmwmEgjDGFgSifhel23WtWWKPWvmIis34SBL0AFO46Rb3VrVmJjQydhQlkeO
-	 +mHaW6kVNyiDl+RoLdXT/aTC1Iv66lpgbJO5WPpnZ5NtvCvLftDsUgwfRh2+ssiYieGl7
-	 oadpMN4n6W3tEERyhK90Pv2xH/5fIliadbceBTA14jIGjErNcOsQU/MIxtqwT3xVKL4UZ
-	 Qqg+qfVHag0Kt9iM/zCRgNePbovvCq1dWLnNqiOjv6Gr+TAzyOPoetHbjp4gKaEP1g96a
-	 eOw/DVdmV65Fvn78o3o0ve9OzdaT8sb0rARFn9q/IYVcYPoW/DEpg94kPuLcTCBtJeg==
+	t=1797831721;
+	b=qh3ztKts64nmz3mNGSna+xh5WBXz8jrFfCvrGOLui+amALIrsZQKMxjOaU7VWCofTDXT
+	 /rV+iYRy0+t3nBPZ4C9DA397K8D7EzfBFlOdzX6MumV2Dp8ehCk4GGLJgokW0JGmIQHQE
+	 fToMO3yBuR2Q4i8qxAYvXIqNnmqmcvG5AhrsitP0C+1IgOaU0Z1yvm4Y3g+PQXFg32EkH
+	 5ENHQ6Ch77c+rFZJOogqWJ51aWwCq05PKHclEGCj9u7jjEii9ZSRHe5bhQymKA7lRexa/
+	 ImPKAuwaPkFgznsqzD/IE4Iww/DnZZsAF7jTrrPjIj3zaTCLJ6e6RCC9Ix0CcBwc6MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822654;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F5vH6Swd+NLpit2hXgOSUjFIzG8g2rHwPw0Ud1aBUAs=;
-	b=tEmxApaVzLS3xgJgKcORUP+iNbisggkDrWwyRdyWYhg/P0SLFmEkyp/n3eDz4MDaUbe/
-	 KJ/N0sBFZSkVfRnNqzRAiG0HjhUHHWb3YR6u+u94qOkC/vc7WEJa7VR/DRwYPp3Tm7NUx
-	 iRv2nhE+W0p7OynqM1smO6vyX5E8rjQ/fc0jB9moOCKEXT2cmCTC8YxJtkRvS3BAxmrHn
-	 JZw7PxzP8FhJs9vWAnDwSUZ45It/7rdBd2pEhm577vqhW5eROt9ajVaY6rdXEYezj3YB8
-	 luPjtOv4U/a4qc4/lzhIM2Oaw8he49p4YgNsPzTUra+DiDDaLDjb4m0WGM2Ov5Kbb/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831721;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=LRhqUFbMvgTit+sJJ3ecli7ga0c5m2VCeaZ2ewLqpMBXJbTyZekxcqge2TipJub6tjPa
+	 sy5ZX6YW+iD4n+M9Loo4AwuS/i/ndHjlOm4NEpqUyyn4Pc8UXb+Fr/3xIXcqASt0ugMi0
+	 iM1GEtlSKaDThNEpEw/dR577AtRkqpOCa87V5N/oE7RMNCk1F84q266mCIIXlkaxdm4lu
+	 3e5g2UrlEkqRKs9fYWpO/YEt0LiPgqDTuWTaEsl+pDzJozPm/RL6Z1fQcWslIflsGn4tt
+	 8+P4Ztuk2/bT64iIDBS/sfp3C1FymN+GNK+bmbhw5twfJPnNfR+NNo9VSYvl6MLj9Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUykAjma;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9EcBk4i;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFED2606A31A
-	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 03:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E99606A31A;
+	Mon, 21 Dec 2026 05:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E99606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUykAjma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33F4F1F000D9;
-	Mon, 21 Dec 2026 03:10:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797822654;
-	bh=F5vH6Swd+NLpit2hXgOSUjFIzG8g2rHwPw0Ud1aBUAs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bUykAjmabn5mTWKf6XupSec5WgpKf2bL6numOq4CR8BZmrnKsf4C7ofCh0RuijU3S
-	 YFXFXzdof/2KgTUGy53lJWMDKgF1mthP9Z2lPTnCAFk8cMfWruIdGxX02DbIorB1Tt
-	 CxI8aMLOpgSA1Wm0q00YBP3HuMEkyzKMyll9Zro9FM02YLN01Y4RRE0IryEipoP03Q
-	 QX7rbw+Vq5s2JuB0g6GpYytsVorC1ZL8U271jAyDfEX2b4eUbX2fq+JCP2Q5VTlrs0
-	 0jt99u6ZRyuLjAA6zehk4cfxA4Qf5kKYpgF67BMVVCCx+K6Zs7ezxU9ojCGBCiXven
-	 Cp/fuubDhmmKA==
-Message-ID: <sashiko-outbox-280889@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] jbd2: reduce contention on the transaction counters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pan Deng" <pan.deng@intel.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261221030232.2031714-1-pan.deng@intel.com>
-References: <20261221030232.2031714-1-pan.deng@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9EcBk4i
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=u9EcBk4i4/eaVHkgp6g9gcN2Wd
+	kxupUi2VTO5SA4IN/1ZHaRZk3PmEeb7hfC0OkvJNpKeofwIlFXjySe+zqpbFEOOcV5v/mBReeadUG
+	pxepjAUjH84fqr6EJBhNgZkEOoQ4mH2JJdEswGLVyoOWEF4qyxhJ7aMa7k9ByX0fh9nVFTp/yV+9i
+	ciMYgTrtXd00/g6+GBZN71snJQ7DmUkSRQk9KVqG8ueO6itLDCs8jmT2ztfOJV6AjHNVE2wO5pzkL
+	RmZX0e4IUWv0/35qxlT0ElpJWsJZNGZ97fvAcPDQ7hAqOm7jVz9jjO2R5jMGazzDDcc6SmOHnxwci
+	KrKkTEpw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfW9l-00000007Dm8-0BkC;
+	Mon, 21 Dec 2026 05:41:57 +0000
+Date: Sun, 20 Dec 2026 21:41:57 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
+	yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+	yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 1/3] iomap: materialize ifs when partially invalidating a
+ dirty folio
+Message-ID: <ayi8JVfDPWUxU1oE@infradead.org>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,10 +70,12 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 03:10:53 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216103911.3301249-2-yi.zhang@huaweicloud.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Sashiko has reviewed this 2-patch series and found no issues.
+Looks good:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221030232.2031=
-714-1-pan.deng@intel.com
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+
