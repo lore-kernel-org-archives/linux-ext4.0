@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832232;
-	b=iYQG+pH8ywN+MgHAkE9N7ySzKabg6bpjAnLHKGTHtIOnvyKaZnO3DkAIixTUaJVUa/9O
-	 /46ee61gMxJ+vDQe/MIGX2KnHWaPWs0lb1hUhSPot0ynUSfJPyHkl2armcXgeIt5PQ5ZG
-	 61sBis7kTfR4tPmhK6cF3AdOF9Cm/HOwh2coPrlqZjSBzBjdQxJKCXrw2+DRGP5ZFiOYc
-	 1XwCtIDImGqV8kIAfBDjUFqyRs8U/91kNFkB0pe7LQIP8vZw98N4gupQ/4Qvlo1Iqq+fp
-	 rP7gp3IWK8itffJZurzC2Kp4F4GRQWJABwxCWmNrzXPb5yWxViSvob8b4osFff4QBwA==
+	t=1797835785;
+	b=bIp9/p2zar27zsi83ZLUxHRDHBHgJm20HbVcMElcXL0Lwsxmf4hDTPvIJ18mkefTjB/g
+	 lDK9U6fVALYG0dfxJpnDGLKHZlhgLcewxf8zkChl4qIWsy9zJb6ef3gncBSRVgpRh0jNO
+	 Naylh0kLiFJivu2aIVcOp/QUJju2iWpc+BmBnbIsPklG0wnSlaw+NVggsoKCCX5xT55si
+	 V5qXaO/kAuODwLBqIZgDWUXQgbDbinN4GoMuyn3Y2DUYOr1pxDk33lMTDjjzcGx63as5w
+	 PNtTfsnu4zWgQ8xEOgXYmODdMU1qg9VfgWepvUyaBGrF2JpRuiZO/oywj594QJ+STIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835785;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-SRS-Rewrite;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=mcvXy4ktBPyIUMxskwef2+Fd+gK3A8eytVkC3tnQzyOGDN0t6KrVFOZfhDBPBtTzI4Q8
-	 /zzVvP6NWuSe+t1gEiQUDsPKarJSYAeBrQ0IKaWRHAqUDSa7U7IdaqhPsIBErw71Qo+jk
-	 frl4o6EeCXqPgafljk98WdzTNJvAKlRDFZlR9wpItgifchB2Fk+01IoQR8MxbPSxrlTI6
-	 hpAyv0IOy2Q1vzsKPPFH3rxIjESgE5ti+A45Y9O5M/uzPnx36K/pzr81TELchsbkQTQtB
-	 rYyoyUopnXimqSAkxfYmDfH8UypX/mbE+ybTcHYLnLHa8ujeI64lftToZpgl2TgYSdA==
+	bh=pBxVg5/kcqlFqMteesi0+JlNn+ZOaHGA6NqJ9OboXOw=;
+	b=t6nS0DUlyGh7njmLM4lmWgVOFPgZIkSAVYcWm5sys2JgsQaZWbLVFTnukykYyWVg3D6H
+	 9W9aA5KKRCuTz87VJIfG90hciFWdjeg7vmXp66SiWncsN9kLYYvCQovdoS35/VqUuKvx/
+	 NaLLiQnRIvZDsE7ma+Qd+dpj1BLjou8lVgG67nQhd6phajCijczAkyRwKi7lp07RMsn06
+	 /dcRcNJBkQBc1P/4svHxCQwr8eNLILaUO9Anr/PFI86ivPv9jwzaKxxO+siD01zK7ICVj
+	 qZHgAlE5uxWvTLzHxwLNYSDeiMc6e1QqJy10ACQ8lHDsyNl2pLTanyLf0rdgvGu1nXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PUE5Ii4f;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IjcSCL6X;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF60606A31A;
-	Mon, 21 Dec 2026 05:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF60606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61112606A31A;
+	Mon, 21 Dec 2026 06:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61112606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PUE5Ii4f
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IjcSCL6X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=PUE5Ii4fklCmATxkFB0t5aD1zy
-	cva6UyynrBJ3piNBsyIVuWGFCts51/4mI15rzQFoaS0+ME6tCQxMDtg2BR6XexXdmYH56VMd8vtmP
-	FH0uBqCdoity5rrwHikSBCv6x2+s8+87Gq485AXsOlT5WQ6cwvWw2MrQeD7ocQGtHWE09SZGUNAXW
-	ZHUGNZP+fpA6O3vQBp4tsyFAxD25d3P+8hD4wt2KsgwhnTQsMufcqtnPolfc9fMbykhJpwpflT7gG
-	vE4qI3iFu0HMEfb55rFAzf0KoT8O/v5QGASkUHrsqTeIHVC4Ul6FwLhFh3Ua/1UhhilXSRSAF+2PT
-	UU9UcYjg==;
+	bh=pBxVg5/kcqlFqMteesi0+JlNn+ZOaHGA6NqJ9OboXOw=; b=IjcSCL6X5abO1vAUitgiDRwYDt
+	UELVQtYmCSxiHs4zpTBQ80dNROmjcgtsfaQg5Tl/07CEviHLTCe8K7vCsjq62yybT9LUTkK3vNroC
+	5UEtPM02lniUpqUPp5g48MhZf/JRGqVFe7YBjvgOceialuiWD30NOv3lh/Ux2NtvV0hM0wbFa+IAG
+	Ygzr2wF0qmcJdowN9BiX//pkgmZoyPA4ajNZCovfv+HbwxQ/fEFSuOHC89zm3JYNWJz1KK+81CaZu
+	/D/uD2RUfE0NNKmD6qLn+QGLhradV8g2a7LDxeBqtotTF40vA7RP1B9e0mxIOJBmYmg9moZp46a89
+	6hI8pw3g==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWI2-00000007E59-3QUI;
-	Mon, 21 Dec 2026 05:50:30 +0000
-Date: Sun, 20 Dec 2026 21:50:30 -0800
+	id 1xfXDK-00000007Ik8-3aQs;
+	Mon, 21 Dec 2026 06:49:42 +0000
+Date: Sun, 20 Dec 2026 22:49:42 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: Julian Sun <sunjunchao@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca,
-	jack@suse.cz, yi.zhang@huawei.com, brauner@kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org
-Subject: Re: [PATCH 1/3] iomap: check ret < 0 before comparing with rlen in
- iomap_writeback_range()
-Message-ID: <ayi-JsO3hqq6OEsE@infradead.org>
-References: <20261218102353.2641547-1-sunjunchao@bytedance.com>
- <20261218102353.2641547-2-sunjunchao@bytedance.com>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	agruenba@redhat.com, tytso@mit.edu, adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com, hch@infradead.org, brauner@kernel.org,
+	yi.zhang@huawei.com, yizhang089@gmail.com, chengzhihao1@huawei.com,
+	yangerkun@huawei.com, yukuai@fnnas.com
+Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered
+ path
+Message-ID: <ayjMBh8kQxruweoW@infradead.org>
+References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
+ <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -68,10 +72,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218102353.2641547-2-sunjunchao@bytedance.com>
+In-Reply-To: <20261216103911.3301249-3-yi.zhang@huaweicloud.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Looks good:
+On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
+> From: Zhang Yi <yi.zhang@huawei.com>
+> 
+> iomap can now materialize the ifs when partially invalidating a dirty
+> folio, but a folio without private data is skipped by
+> truncate_inode_partial_folio() before ->invalidate_folio() is called.
+> 
+> Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
+> so that iomap_invalidate_folio() is invoked and can clear the invalidated
+> range. Clear the flag in ext4_disable_buffered_iomap() when the inode
+> leaves the iomap path.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Should we do this for all iomap users and have a clearly documented
+helper for that? (or even better do it implicitly, but I can't think
+of a good place for that)
+
+> dirty and calls ifs_free() otherwise. One side effect is that a dirty
+> folio without an ifs can therefore no longer be split, though this is
+> also consistent with the traditional buffer_head path, so it should not
+> be much of a problem.
+
+This is a bit annoying.  Where in the MM is this encoded?  Can we come
+up with a way to not prevent this?
 
