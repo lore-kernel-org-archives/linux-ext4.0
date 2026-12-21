@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875245;
-	b=2Ta2IOHfWKtskFJm+ZGkz2j1m2IdxbGD26CDHhu9rXMdZKu7KqykIA9F1Mbq3u3RGs4D
-	 mDkGklgexGZhAUsyHXWTVw48wbSDMl5ePgWQvtsBMIuj3DwvxnxzJom8uCXz7klU/F9w0
-	 cOPI4RQDnSzAaPwoXSeNyz7sL7Ed2yU5mhxygJN8eq8Q+8sLhLr+YmcUYrtpo4fJ4ccJ8
-	 0Qk7Fs4JLbsELm2+BBkK90x1ByFovvbNtWtl1/w707+lGwuIobMHq8QhC9+oDFVEqp+mH
-	 LRGTkT+XdoOXcT1H0zejWnZVVKYSfIqAa38DlVSDMernPoNPw6ZcSvd11XOmxhTO/uQ==
+	t=1797875248;
+	b=Qttfg6VZxRAHo+aByQNfmlrK2vmpfAPP17rMLOEEb4vPwqGm0rv7obWwWF4MhZygMvQE
+	 HJPIZ9QQQdCCqB1sTIXz13lOpBMB8uUulI2GuDiv4R43Iwmp+3Uc9l8d1ADyda35H+ttX
+	 ruvQLHToTt2XMsI0k9L7rtb9NE6XmsWx9jVSVK8TZsijiZgaE9EudyjqBTKEhnVK1EBrp
+	 YX4TOEZxoeeTFvHzAE6wanpXwTQ/xkzMzWAAZHW8sjVRD1A2jBbaX/TerNy53uK+0roK6
+	 fGW5MTIGjfkamS6lYTd4TPbCAt0TGD4hwY6ZhZYmqEj3/EeNwxQPFLZ21ub5uH7EfQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=C2bpIvZZhRU1sN92Gr5GzGvSTRkECjyygYf2xiQ+CQo=;
-	b=kG96BlHxSjzeO4PYcoFYzpGdKX4x+XusKfuYZ/X+dZ6V8dtgbOaKOGicO/Wm5PPWJ2BK
-	 LPXAwR0rvKiPckf4zYTdaG6u06N3n1GV0CqvCurIfFj/xJSx10t9d7Qk0/wU3rm5c0EUa
-	 zkF6rE4L0bNbOb5Uh8teymtlZeyyg7xDbWo4cnwcpCZhzZZcp7y2j6YkpQ4FegcZKOgb3
-	 bsUv/FpXmbpe/BqdRYppy+nbvvzXOJG4kYzTCS/XvTE9CtsbEjPi7U8j52t3PqI6GeEVy
-	 tU2425ddgHt+TTx1XCtt8tiRrIk3aeS0VIkpruXHZV1s2RyZW6O8OgLffyvogHD+0/w==
+	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
+	b=xvznJ2vK2d+lI7OihGe9heRdLKhU8WVelfs2fV8wbiijhxZreuh/eh5A8z0lzpSPDKb0
+	 tw9i6WGkOEAdynZr6cOLmkOquxfvrzSRrOk0tfCQWxg3oGvCUnEo9cYeyci8QcGmPbqI2
+	 m2+nkuziDurlfNSTiZ8N950p8Qu+uvEPSxnskZ8TKVQSQoZpkgnDAb8m5rbkYI1yS8dqH
+	 abuSSEfmN8GstaYqOKmHMs0Koe4ZH/4hYBtMVrOGzvH5V9nlLRlkBhrkiXl41CK3LUVOj
+	 hngD5uNE2SFArSuwP1HosqMXS1DrCmB9Je03IoFobaQPYLSjXxvEDKBIGO/sXu8xDSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFnddxhz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD1C6074DA7;
-	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FA1608BA66;
+	Mon, 21 Dec 2026 17:47:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFnddxhz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90661F008B4;
-	Mon, 21 Dec 2026 17:47:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD681F000E4;
+	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875245;
-	bh=C2bpIvZZhRU1sN92Gr5GzGvSTRkECjyygYf2xiQ+CQo=;
+	s=k20260515; t=1797875248;
+	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QFnddxhzqdgJTrPykSw6Aq1Dv8gfYFR7XXfXj6mWqccTsFbuZf0sfAxoXRt1zCgmb
-	 Ji0NADAe34qNCWqQoUflFyfo9356II7KQMOGsMFDL6QAcNQIxy45Y7wvXeD0xyp6FX
-	 rHeT00RnU+oZ/8LzFuJ5gP5xpTzu/z/vqaG4rCtPdLoL7H0dFBGqnwivGBnwqFVU0d
-	 puLNEyXNYPjC3CTBaksDQ5txf6ioi054TMAP/g5UuE1DfGqVfgs/+9yyi3KrSIlrYV
-	 ujRSDv1CIKEm4IqBR4cnEppSvw+XkbPJEP8IFu4AC51nXfxEVBsgX7/LrCCP1ldEYc
-	 9elTrpRhSs+qg==
+	b=ZGACbXxA9gOSx+bZj1z2OA9JpJXbSeBq30QP9dbk3HHO1D1tTat+2Ryv+E/mpynCn
+	 6QrY8OUfvP6jE4Rx4WUThN85Zfzy+PA4TAOV6oNoA0oJoTd2K/z5VYkt9DiQVqhkAX
+	 l8QEWn5G5kHdmNr9gMxqvqWANhkf/LUjvWqLjoKN79hvDPLTS76wB++5g7yVD7NkaR
+	 S6P6nCH24MFUZ2MRBOGp4WvTJHW0SS1U/AeAiH12aN61l24mtedgFkR6kXpjgRH423
+	 q/xQmPAdko8vvQu10c/TuJGKlSjYclqFfnv+Y7/ZH1b/yRb8a7WMbGJ56L6dEj/6Kw
+	 N0dBBnnXKYV2w==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -52,9 +52,9 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
 	david@fromorbit.com
-Subject: [PATCH v23 10/27] fsverity: measure i_size under i_rwsem
-Date: Mon, 21 Dec 2026 18:46:28 +0100
-Message-ID: <20261221174645.47242-11-aalbersh@kernel.org>
+Subject: [PATCH v23 11/27] xfs: don't read-modify inode flags
+Date: Mon, 21 Dec 2026 18:46:29 +0100
+Message-ID: <20261221174645.47242-12-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -69,68 +69,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Sample the file size only after taking i_lock.  deny_write_access()
-prevents writes through the pagecache, but it doesn't exclude every
-operation that can change i_size.  For example, a pNFS client can commit
-a larger size to a file that it holds a layout for, without the server
-having a writable file open.
+The read-modify without lock and inode_set_flags() is racy. Other
+threads can modify flags in between.
 
-The Merkle tree parameters must be computed from the same i_size, so
-do that here too.
-
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Fixes: 840d493dff1a ("fs/xfs: Combine xfs_diflags_to_linux() and xfs_diflags_to_iflags()")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/verity/enable.c | 30 ++++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ fs/xfs/xfs_iops.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index 4f6bc8a2b57e..01f3e47a1658 100644
---- a/fs/verity/enable.c
-+++ b/fs/verity/enable.c
-@@ -239,18 +239,6 @@ static int enable_verity(struct file *filp,
- 	}
- 	desc->sig_size = cpu_to_le32(arg->sig_size);
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index e04b7d9d212d..8e387b748fdb 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
+ 	struct inode            *inode = VFS_I(ip);
+ 	unsigned int            xflags = xfs_ip2xflags(ip);
+ 	unsigned int            flags = 0;
++	unsigned int            mask =
++		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
  
--	desc->data_size = cpu_to_le64(inode->i_size);
--
--	/* Prepare the Merkle tree parameters */
--	err = fsverity_init_merkle_tree_params(&params, inode,
--					       arg->hash_algorithm,
--					       desc->log_blocksize,
--					       desc->salt, desc->salt_size);
--	if (err)
--		goto out;
--
--	trace_fsverity_enable(inode, &params);
--
+ 	ASSERT(!(IS_DAX(inode) && init));
+ 
+@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
+ 		flags |= S_SYNC;
+ 	if (xflags & FS_XFLAG_NOATIME)
+ 		flags |= S_NOATIME;
+-	if (init && xfs_inode_should_enable_dax(ip))
+-		flags |= S_DAX;
++	if (init) {
++		mask |= S_DAX;
++		if (xfs_inode_should_enable_dax(ip))
++			flags |= S_DAX;
++	}
+ 
  	/*
- 	 * Fail fast with -EBUSY if verity is already being enabled, instead of
- 	 * blocking on the inode lock for the whole Merkle tree build.  This
-@@ -279,6 +267,24 @@ static int enable_verity(struct file *filp,
- 		err = -EEXIST;
- 		goto out_unlock;
- 	}
-+
-+	/*
-+	 * Sample the file size now that i_rwsem is held.  deny_write_access()
-+	 * prevents writes through the pagecache, but it doesn't exclude every
-+	 * operation that can change i_size.
-+	 */
-+	desc->data_size = cpu_to_le64(inode->i_size);
-+
-+	/* Prepare the Merkle tree parameters */
-+	err = fsverity_init_merkle_tree_params(&params, inode,
-+					       arg->hash_algorithm,
-+					       desc->log_blocksize,
-+					       desc->salt, desc->salt_size);
-+	if (err)
-+		goto out_unlock;
-+
-+	trace_fsverity_enable(inode, &params);
-+
- 	err = vops->begin_enable_verity(filp);
- 	if (err)
- 		goto out_unlock;
+ 	 * S_DAX can only be set during inode initialization and is never set by
+ 	 * the VFS, so we cannot mask off S_DAX in i_flags.
+ 	 */
+-	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
+-	inode->i_flags |= flags;
++	inode_set_flags(inode, flags, mask);
+ }
+ 
+ /*
 -- 
 2.54.0
 
