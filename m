@@ -1,119 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797840022;
-	b=ViFwi2qf3BfJDYghtmpRU3PN8DGFo89Y0ozmb0zwiLKkdTl+XKbLwHoQDrmw3Ijgs39o
-	 Y7aG4VXhELsNSo3vWZbJypHmhlbUAJKyJhVFxr3KTffs/QzyRG9k1x1lgOVkwopTTEOes
-	 HBa24mQ25weAsGJG3cMPju7zyrQnR5RpYHyQIGxwkxidJAYSejYtD8TGL/hw558gSPlmD
-	 Vuj+dpBntqUj318xI3Fz+YgoisD5kpCdPFQeAdRK+x+wAnfGGwz/GeDLPuWnDepye0Oud
-	 tQLR31U7F6mslm+xSP547VTl70YWCY6/HyJdis9HNi55iUyCWSJ0G3vwDXXD/IQrMzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840022;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=+qmTVHFsWfndIrNwpj54GaxpDvS5zbQiq5A5/VqVeac=;
-	b=ceNCGGun8U+S7H4gjr+4G0vYbJYu53QQo4j+2dV5cg8rSdK+XqExRpU+wBWPC8go/a1U
-	 zqTmJd4t6KjSx1uMEj4E7Vo/d0GRrw4yeqxGWr4UHDUwLz6bssVTwYvyety1YHEPSIfWo
-	 reHAsE9OwpWha6MldE29knMKOlTbZ1uOOdnPYtssIK7tdt9tidZCWePqa31PsAH6ktF4s
-	 GMxIlTPG6CCp3MSK6y+/QWXKP0LPBS2LtzJqAnjCoZSGn8UpqG/p27ukINDLeCa0QcLl1
-	 ay9FG+otaAG2BBgFREGN/Nuyug8O3614/lnHkJgup+xuYvTLpiyO0qxtyZlAWDMTA2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CkMAfS56;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R27YqZ2e;
-	arc=fail smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797840054;
+	b=Soc+niXmXvdrdCProDBsHtFJPNDzXds31CyYhdaanjh0+dvzBXvLnTKBGg7iTgsd8tD1
+	 OWLPbrMHpHb8Kw7HW+ucscUJMqtqqSbS001LOQvjiyOrKXzWcXFOsPAg0mlnD16k4wZpG
+	 7aU1lYPgiJz1nKWhmm/wUXmp8jFcgH/Yf0a+uPbTnDq2hnfs3NIwDoOqr/YnaCNFVfaaz
+	 SAJgUiX3rQoLRympuPvWWvRMWe1ZhXTpIH+4lv3ctkULh4ysxGyIa+BKV7uxE4ATy1rvr
+	 trerXgmBd17EA53oPDQBksqtJD1Ocdkeq696BRMrv4BARQ0EsjpOpadUbcLs2AqM3tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840054;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SBvPVyXbiQNJNbs9NMOgqUnLOskg62oLeqpact4Ilxw=;
+	b=jPCvk2TVOYPXO6BKhM6jkw1tzpEFUn2CaTQcaV6CZw9Xq0Qty/Mg9XCH38fHEKJ/TGsX
+	 Yx9gw8XcH/KBtiGAtPrTmofF9z0XDOPRdxU5mkF8b+y66G+ysmdyW9lLx+Ps1/TxeyO8P
+	 FJCMo2+JTgjH30sgPFoolgjR+4eJ4w/6R6+zvOqKIdrUPtVnzSvYYCs6NG/+3VTNr8fUB
+	 eSB2JgiUhB7kSLFbkZe7PbYiglLlQpSvleG4C+nQrc7r0yqGk3buRdbSGD0LpRUMixUd/
+	 Q37jbb7MPyVI2u1F2iAd4BArJxymnpYC8FA1+vRvabkUZLShIOCQR9W/2cJU++hEHWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iuy6smUL;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EAA606A336
-	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 08:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EAA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D320E606A31A
+	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 08:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D320E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CkMAfS56;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=R27YqZ2e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797840021;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+qmTVHFsWfndIrNwpj54GaxpDvS5zbQiq5A5/VqVeac=;
-	b=CkMAfS56QBx31jaKkT1Rkv7lkap8DRVzt6lMaWoEuGcKE4Pct7cnlZAwlYEhaQSaY2JFw1
-	UiodIDBWldssD+mkQn2t/SKRxYSe3DTyjRcPU2OgKgNQG/Ow6pNm1upu1I8qb/VHx5k8Na
-	LS58xd+WFbHSd3D4uI4kIHwUSggzmp0=
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
- [74.125.224.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-607-Tq20gW7mOfWSQvICAVsXoA-1; Mon, 21 Dec 2026 08:00:18 +0000
-X-MC-Unique: Tq20gW7mOfWSQvICAVsXoA-1
-X-Mimecast-MFC-AGG-ID: Tq20gW7mOfWSQvICAVsXoA_1797840018
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-681e2b79a91so1967739d50.3
-        for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 00:00:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797840018; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h3GAgsoFCUSc5gPPCJzLYq7d4uBq0wSpflwLhHgfFKuOlxFXtFlcNEUxf+V3fjpVJx
-         egCjJ9jbCwA2vBtBf0kIAwg61/eDiyCSRT9Xp/VxJFqaB5QPAvGAEXwfYl5+OKnwhEU+
-         jqJfgl5X/4RTen/Q1hTzWHQsK5OGTU5tmEI0Umy1qlJAY06CMR57US7KpBE7NhArSRYb
-         zGLhJHMJfpK3oxl8BBQhytpiyzOU30vmSbHHpKg6YTD2dXO0lVWnTtdZ0+ZVfF8bYbaq
-         JMlCbVo86O7Y3+lQCZovPln4BMdhwfecqvsOTT8sIv+vhLK2iWTvM5FdTPVf6UmtG1aq
-         QU5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+qmTVHFsWfndIrNwpj54GaxpDvS5zbQiq5A5/VqVeac=;
-        fh=uostDZ0H5WYMxjl9XGRAA2uK3eg0w0T5OdKrK9W7bUY=;
-        b=lliM+AWB8/vxhb4E79dcrhCTzUDaRArrtjvZ0FfWnc/WLAdVP0BcuTFi6fh2x23lhH
-         m3i8BZO0hY408bpEogXuKURiPz2L5uewfc0X+91oDKeVJdXdeT2XIqjujimVJbBenJYb
-         cuXz6gHCDmUKjvGJzxtNCyl2/XbDavTI5z3GW59teqEjyBni70PKeRQPF7HRRCvj5dNi
-         KHB8p0oRjwAnR+R4KB3+a9IKC/Ns1b8eQyCT+jqqz8n+sP3qOJCWop9q30Es+cEJVd0h
-         lvqt5H7lAh74nIJX9tKfzkeSRxQSamMV/LFGigBd8hG3pnI1wfPXZGt1h5yFH1stkY3l
-         iOrA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797840018; x=1798444818; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+qmTVHFsWfndIrNwpj54GaxpDvS5zbQiq5A5/VqVeac=;
-        b=R27YqZ2eVFm06KWF78aKG7NpSwHjeKQsRdep1coqIw2YzO9JVDpuT/ICaG5Ii7FHV3
-         43SX8A4lgULJpAy2bP61hgMttxftfKMAsea09vwclrpQ24uTZcksCBeQdurHDMJsSdM5
-         cPVifSi8sl1U5woHZREztLIwqk2sMatcukZCalCFeoZapdYj2LG3Z0Bfr/PCBhMhOi+r
-         tEp9fXYZetvq3K9WgBuxbOPbK2S4dmCK6JRnRemUwHp81RwywSzJhXaowy6Fv++kZjR1
-         SFb4b4Kpi5gGWmqtR+zG+fY7QoHCXPXbLSGNQdd6ERJr27JDuAHcWYuoGAPSxuqqz9wj
-         uyUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840018; x=1798444818;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+qmTVHFsWfndIrNwpj54GaxpDvS5zbQiq5A5/VqVeac=;
-        b=L7XFjTV+abHGc/sGBVLx+bMseIZUa7NpZR+rejQMs6wX6o5vvQ9Arq/20FStEvqSNc
-         wEub2yxktJ2TU56q4ItmEF7PBM/w8Oidm2rRgvnukrA00K8IPq8gs6xtxQV7oRsla0v1
-         NTWnK8QpNrN9VYxW00Di64jmUIrhO+3YCGt13D7QnbQHTztmf7aFq29bYe+NuBV4KtMC
-         zP6JZqu4ZfAGLz2YOO1mU/Wa/6pwCKYd0raJyp9UxeLpv81wTZ1tIFSnLT2sS0rg3yCC
-         wQB0Wtp0G4r0k8ipX7gZ+wYTA10dmJfnJAvIg7/XLZEmx/O6k+eKxk8rFIvPayf62hCg
-         HW9A==
-X-Forwarded-Encrypted: i=1; AL+hErFMgBC5JxR6aMAgvzgooo3hMPbRaACPzxlmaDPqQzZ6R0qt037KEFz/JNUiyVyoHQ9RuuxQxhQ461xE@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmUpEWA9yv0Q/HAwP3/bqBM7QXSLTAP0QbnZt0BE4N9UFp48RF
-	GTL+e9EmFrsq5WZAajwinpG4P9pc7xr1BpQGAgSX9n9pvfMKW/q6e2nbPHSzZ3WXCEwz22jDTKf
-	h0t+1koSMjiCMkOmBebUqdr3psslboJNx6/1bNpq0KjVvx+4KCKYI5frFIWekRBvEx2MUkwy//U
-	UVoBVyRoQHju7xi6vUiBMmV7JwMOcSHzNF/7CI+A==
-X-Gm-Gg: AZFdTZc3+k4OMzBCINUUljESboIYTU16iLHXFOqiZ3xUyhBqwWulnv/rGVRz6+XNP0l
-	BAS0255BpSpsCM7FIs4LIRlmlKodq69drQRYj+UJ0jFr2ypZERgJYcJ4YBz4miCarK+NAS9Rvy7
-	n+mUzmF2QDQCabH5hxI1+Cp5JIbx251u+ATOYWKBNJ9/S4zKHea2WMHsIy1+LHsR4p574bQC2bt
-	gccSb6gwKZWpo+156oYABSiYqN8w6UXYgmcZqR4apteY6WMqsjqIK9omdvK0am0OvKl/qNJYQ97
-	XCzfCw0uHrYKgcEZ
-X-Received: by 2002:a05:690e:4882:20b0:67e:599:a710 with SMTP id 956f58d0204a3-681d97263bamr1429855d50.10.1797840018094;
-        Mon, 21 Dec 2026 00:00:18 -0800 (PST)
-X-Received: by 2002:a05:690e:4882:20b0:67e:599:a710 with SMTP id
- 956f58d0204a3-681d97263bamr1429834d50.10.1797840017412; Mon, 21 Dec 2026
- 00:00:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iuy6smUL
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80IqJ924456;
+	Mon, 21 Dec 2026 08:00:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=SBvPVy
+	XbiQNJNbs9NMOgqUnLOskg62oLeqpact4Ilxw=; b=iuy6smULtj9eFIibRTPXX4
+	EOXh3fNHkzQcEyvi7b9ww985nVDjGgrxIqkKgUzvZmLvdwynnknhXQJilh3wk7fM
+	EytUs+QMe3KoyBUh+H+50JVPHYoARCX2RPCfcoYKdlOZPumF8mm5VdV4oJJW/vHg
+	n92RYgMssEaF0NTjw24WuXu2FIvrCIy990lDWf95Bhv+beGgT5K+tRQYMOSi0SxK
+	jikG2T4ppYgMrI5WixXY6LxCEUdzYGR0pnPwQ1JgXELc2IspFNFP68xpMjA2N44d
+	/TOXYKU3GD6X+ZaeFOszR99s+uTHO2NGdnB3daOP1amm/CDGQbEvkIMXHcOpev0Q
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqm7c-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 08:00:51 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oKIt2975403;
+	Mon, 21 Dec 2026 08:00:50 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pv2sh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 08:00:50 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL80mxX45875704
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 08:00:48 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A989020043;
+	Mon, 21 Dec 2026 08:00:48 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 77E1620040;
+	Mon, 21 Dec 2026 08:00:47 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 21 Dec 2026 08:00:47 +0000 (GMT)
+Date: Mon, 21 Dec 2026 13:30:44 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v3 03/14] ext4: introduce CONVERT_PENDING extent status
+ type
+Message-ID: <ayjcrAgbuY9OQqZO@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-3-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280189@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -123,60 +93,121 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-3-yi.zhang@huaweicloud.com> <ayjMBh8kQxruweoW@infradead.org>
-In-Reply-To: <ayjMBh8kQxruweoW@infradead.org>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Mon, 21 Dec 2026 09:00:06 +0100
-X-Gm-Features: Aa3M54p7u-KFEogWSewpdTrV66lFHJKW366YQiikAbOn1U7-hLUh9pyQwO1NtCE
-Message-ID: <CAHc6FU5tRze4srinrTqqqQM1426ae7Dk5n91g7G6LB-mdt=5UA@mail.gmail.com>
-Subject: Re: [PATCH 2/3] ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, brauner@kernel.org, yi.zhang@huawei.com, 
-	yizhang089@gmail.com, chengzhihao1@huawei.com, yangerkun@huawei.com, 
-	yukuai@fnnas.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-280189@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX7Gn+1uqlTNwS
+ MMWQGe8IUvhgsiFTfOXbL4gmFfCJaxlPKDNh/J0FBEVNHjC443cSzE9jET0qPLDGGctgDsgqxTJ
+ 2K8hVUnjZuUi00x+mnu/StD/Uq5ByAuQ4Pspp4r0NrUiqowj2q9qldXZnKPSvNGhiKO4pBEr447
+ yowp3f6v/Qy7gBJqbQc+WQGJJu++flT8R+v6c9ftgaveF4TjmfRzVg5V0W9wHxiKf9XytPgQ0AV
+ 2mOd+ggGwcjgF4vw4JnR2SlbMxfdqP86Yc/eMmb9W4UeovjnQssZ+QIZLYRwziGxNzgD4eiC9FE
+ sUlxCyZmmWDRyMMga8pLmUZmSy5OeDjHvUuHrQugqQFV784lisYPHc+OO8iYLnq9VaXeqoRmwMt
+ r6a/tcQAE4xgO+M5cgLrQrNtEKXoXcCFVtLFtUrMdDjrOh7Ea42q7qdqWgiw8QVssevodQ9AMYE
+ 0f507o5sy8sMulOTL1g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX9EQX049xVFhQ
+ h9qYxQd4aa7CbbXZ20LPU28F8fD2HRMjlWPkcKIXHEal6JwWlIRARI1+wf7O/6PnLoUHlnAo57Y
+ PvOlWHvn6lMxS5PKQdhDdJVTQQxX+3I=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28dcb3 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=Eoft9CNJZOMfurRiK3cA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: FDcujpB7Kdju-qHXUGMQKfQrq0Aua0BC
+X-Proofpoint-GUID: FDcujpB7Kdju-qHXUGMQKfQrq0Aua0BC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210022
 
-On Mon, 21 Dec 2026 at 07:49, Christoph Hellwig <hch@infradead.org> wrote:
-> On Wed, Dec 16, 2026 at 06:39:10PM +0800, Zhang Yi wrote:
-> > From: Zhang Yi <yi.zhang@huawei.com>
-> >
-> > iomap can now materialize the ifs when partially invalidating a dirty
-> > folio, but a folio without private data is skipped by
-> > truncate_inode_partial_folio() before ->invalidate_folio() is called.
-> >
-> > Set AS_RELEASE_ALWAYS on mappings that use the iomap buffered I/O path
-> > so that iomap_invalidate_folio() is invoked and can clear the invalidated
-> > range. Clear the flag in ext4_disable_buffered_iomap() when the inode
-> > leaves the iomap path.
+On Sun, Dec 20, 2026 at 08:58:47AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ext4: ext4_es_cache_extent() evicts unwritten extents on
+>   CONVERT_PENDING
+> --
+> 
+> commit 05c41f5fba64f793567e835052afb91965f7ddb7
+> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> 
+> ext4: introduce CONVERT_PENDING extent status type
+> 
+> This commit adds the EXTENT_STATUS_CONVERT_PENDING extent status type to
+> track unwritten extents with in-flight I/O awaiting endio conversion,
+> keeping them in the extent status tree under memory pressure and allowing
+> them to conflict with on-disk unwritten extents during caching.
+> 
+> > diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+> > index b7fb8502f9d46..ac9ba117c64ca 100644
+> > --- a/fs/ext4/extents_status.c
+> > +++ b/fs/ext4/extents_status.c
+> 
+> [ ... ]
+> 
+> > @@ -1076,6 +1080,15 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	    ext4_es_type(&chkes) == EXTENT_STATUS_DELAYED)
+> >  		return;
+> >  
+> > +	/*
+> > +	 * An ondisk unwritten extent is allowed to conflict with
+> > +	 * convert_pending since the latter signifies an ondisk unwritten extent
+> > +	 * about to be converted to written due to endio.
+> > +	 */
+> > +	if (status == EXTENT_STATUS_UNWRITTEN &&
+> > +	    ext4_es_type(&chkes) == EXTENT_STATUS_CONVERT_PENDING)
+> > +		return;
+> > +
+> >  	ext4_warning_inode(inode,
+> >  			   "ES cache extent failed: add [%d,%d,%llu,0x%x] conflict with existing [%d,%d,%llu,0x%x]\n",
+> >  			   lblk, len, pblk, status, chkes.es_lblk, chkes.es_len,
+> 
+> [Severity: Medium]
+> Can this silent return leave preceding unwritten extents evicted from the
+> extent status tree?
+> 
+> Suppose an on-disk unwritten extent [0, 1000) is split in the extent status
+> tree into [0, 500) unwritten, [500, 10) EXTENT_STATUS_CONVERT_PENDING, and
+> [510, 490) unwritten.  When ext4_cache_extents() caches [0, 1000),
+> ext4_es_cache_extent() calls __es_remove_extent().
+> 
+> Because __es_remove_extent() removes entries incrementally, it erases the
+> matching [0, 500) unwritten entry before returning -EINVAL on the
+> EXTENT_STATUS_CONVERT_PENDING entry.  ext4_es_cache_extent() then skips
+> __es_insert_extent() and returns silently here.
+> 
+> The [0, 500) range stays uncached until endio clears the pending conversion,
+> causing repeated extent status misses and EXT4_FC_SNAP_ERR_ES_MISS fallbacks
+> in ext4_fc_snapshot_data_ranges().  Stopping at the first pending entry also
+> masks any genuine status conflict after it.
 
-gfs2 will need pretty much the same change.
+Hmm so I've been thinking a bit about this and yes it's unfortunate to
+have the entry dropped when caching but there are a few things that make
+it not that big of a problem:
 
-> Should we do this for all iomap users and have a clearly documented
-> helper for that?
+1. The fact that we have this state implies the write/falloc paths would
+already have read the leaf extents from disk and cached them in the es
+cache. Which means chances of ext4_es_cache_extent() running are pretty
+low for this leaf/range and will mostly show up when the es cache is
+reclaimed or when the leaf ex bh is reclaimed or becomes unverified.
+This means we are probably in memory pressure scenario which is not a very
+fast path anyways.
 
-I guess xfs doesn't really need this, so it may not want to pay the
-extra overhead.
+2. CONVERT_PENDING entries are short lived, they shouldn't exist for too
+long and we should eventually be able to cache the extent back.
 
-A helper would be nice; it would allow us to document this corner case
-in one place.
+Although we can do some smart caching around here, I think its okay to
+let it be for now because of the above 2 reasons. In case we do see this
+affecting performance in real world scenarios, we can revisit. Thoughts?
 
-> (or even better do it implicitly, but I can't think of a good place for that)
+Regards,
+ojaswin
 
-I don't see how, and without implicit clearing, we would be left with
-some awkward code.
-
-> > dirty and calls ifs_free() otherwise. One side effect is that a dirty
-> > folio without an ifs can therefore no longer be split, though this is
-> > also consistent with the traditional buffer_head path, so it should not
-> > be much of a problem.
->
-> This is a bit annoying.  Where in the MM is this encoded?  Can we come
-> up with a way to not prevent this?
-
-Thanks,
-Andreas
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3
