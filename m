@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840252;
-	b=4wCblTbjKpitLvyGbH+O3bYTPq2ufo+b0+OhR5NWPlu6QOSLy/koh1ft2MX4QHKeVDeC
-	 7KqT9a0xF8BMQJbx6/ltTDGpjjKf+l6iqUhOVrJBpFWcwUUMsYBGSzqxCy29uavvC2nI5
-	 UJo82ok8YPXlNf3EAGntp8mMXqWiGe217R/QV5XMOTKb7KmI4CE8TdeU6ij8v9lF/73te
-	 9iQ8RmaQ7zZp1N+Jo5qfkuuARJPhlkaSeHudxzqApEuIYmWIMP7SUH72Fq/63fC4Alphg
-	 O1QS5ciRqMhDhe5j/nOje0HWIbpUoVPeUaVFCsPcw5MNCPJDJgTJTZ64lFKblQhQxXw==
+	t=1797840268;
+	b=iUeJ3oIawSQz8wR+kHi6o5b3YPl3cSiUeSL1c9keM7os9RET+MqmsQjVXN+jEt5+QKEU
+	 ybLl5Jh6BTlJC70vrdPWxxtsVByBR0tbrM36cv8naVVOfYaPa0Df59eJ1YMnx5MeEgMSM
+	 aFD8eaRCOWWEjDXdnEbiE03YENOf01SC9LRTDfo8tOzu+gb4KLrtvAUsaGa7s9DhvQR1N
+	 SbR9kH5+wiKcmIZ+zBdWhKM2c8qLNWmaMGOkFfeAwRlNpNOQCTZZuWOgVI/d2oVjN45Xo
+	 l2CkLFPGTCNgAudgBbn0B+pFwrWKGWhYqnt1+Pnp5anCODG8EGNsfnBIx/0Kc5AgMSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840252;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Uh+4Ex0EDu5muG2wuCuYp5waGjTM4GEPVerN57x/lyc=;
-	b=BUinXq7oQU5gUCEE1o9KrOyiV9j+er1UqZummw1n+G80QUtG2vmsmC5fQKyxYW+2bs1t
-	 ALMn3tsDHlOb13XeYTrU1CoaPT1Wh/ZV/e35YZfkziSlwugT78y/Fszg+WMgmYaBAwsWb
-	 hmwv6qmBMcGzaCmlnVuIdxoxvBRZGH/4b5lS3sEkUZ3KG5PSYycAlGmNGhTHik7fvf05t
-	 RGz9o/QPO35qu+Kcy95UlPpnsQWOzf9TzibRLFLpnUeLNRMzocSqqeq798q3Fxn1YXSWT
-	 Ga/e2k5vdU8+BlFeBy0QqkjduVya8ryWei+Ypx1NbL5ISEAlj4JqprFIVmyHgALRoYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=trC9jXk8ci6FAriVGnBut+rmly+BZwQYSdxNZg6VKHY=;
+	b=wqdDoRNNA9XqkzxctijQMQT0PjAeHpw48j3LI2vFayhSRp8lVLLs8yV1V53GoJOCtSkX
+	 5YVG+MjEHv5PQkTSheESvWEzuQIXOOgf0DbQ8usCDCaYntY2TJOSfctYRVu8d/iwq4uS1
+	 Q5upU83Azm96+MaTcDnqlajcq2R+PwEQg45/AXlrNzgTqz8IUp0xW8EJg0/0nrsZeDIJI
+	 rRUOjJDcbw2Gtw51ZeQ6zv5k9h8GPuBxEhia1qhzXg4i9csuCz/GCEzp3gr8N9tAofsAK
+	 fl4KhPwLzRpWnbEQXVS6N2ss9CL0f15SIE5paHlTowYnovNU60ESISSP1iugPk6ZXSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JCiuaZPP;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Vf86GYg4;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36186606A31A
-	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 08:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36186606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7861606A31A
+	for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 08:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7861606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JCiuaZPP
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80HVD3876759;
-	Mon, 21 Dec 2026 08:04:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Uh+4Ex
-	0EDu5muG2wuCuYp5waGjTM4GEPVerN57x/lyc=; b=JCiuaZPP3RtVi5IUX8dzJ8
-	alWxlVCV0kM0tKdB6GZJhq3LPhhZk6mf1o6PGm5O8tkccWZGAdYKBhlhk9tMMS+s
-	szbeVqj02w7QinfApitmhm2Ogb98KuZIDhhqDpl2Nb+2QDiEpYti94+Zy5UW4Tgy
-	tKNvkXsvpeqtC3HPRoBF9NSatgm1nykLFwc0kjKUo6iIjQXkaHk0lK21cQmuAwtT
-	zVtkOvJBsTbht2IOPj8Dl/RG2SlMatX8ipr90IBIlobnECUROS3ojMzOHzk5I6bA
-	8vkg8hpUlcF1BB6FdzHQcN2pOdRDPAgPRvHHH5Qk71WsjeT/P8Xrh8Acw8oJrxWg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfmvcp-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:04:08 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oLbd3088980;
-	Mon, 21 Dec 2026 08:04:08 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybpk1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:04:07 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL846MY46465364
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 08:04:06 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2827C20043;
-	Mon, 21 Dec 2026 08:04:06 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E286320040;
-	Mon, 21 Dec 2026 08:04:04 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 21 Dec 2026 08:04:04 +0000 (GMT)
-Date: Mon, 21 Dec 2026 13:34:02 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 04/14] ext4: reset resv_used and pending variables on
- retry in es insertion
-Message-ID: <ayjdcieSVLbAJFoV@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-4-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280184@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Vf86GYg4
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so2234315a12.1
+        for <linux-ext4@vger.kernel.org>; Mon, 21 Dec 2026 00:04:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797840267; x=1798445067; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=trC9jXk8ci6FAriVGnBut+rmly+BZwQYSdxNZg6VKHY=;
+        b=Vf86GYg4cohhG911dvAmyZBIoFjHF1slArKt0hlqUM204NVNYoFsOoiYby5aDhO5im
+         IMOggzPwAs0npucVJAOs+nSVVg+N/AM+pwhD3qNifirFawWFxiXonuggPOBoT4KqAdAj
+         6pfD4tcfb+DW6mpTZxpyaxst6JNAHHmM0w6PdD2MLNEYwMu7ioU6fS8hdVFaxHuuNMnd
+         DL//w/XkNxuxnF9Iwyx7CjQVkX8Rju6iVMVIjrJG3yRAUW/1BHdE1q9ldiI+gO35DaBM
+         n1vVTPQwcHlxW1qJoORYoWTf7vigvyfpskEKGW6n0Lo1cUQQI6ZvKWE+GOYyUdysDI9w
+         x7+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840267; x=1798445067;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=trC9jXk8ci6FAriVGnBut+rmly+BZwQYSdxNZg6VKHY=;
+        b=UhaJW3TaMIRgOyQ12Cr8GAj2wSlUpnk/SroF1AULX1DSv6xD80s+uJAv2EJerIemv3
+         juIV8Ds9WyNTYFW6e5QawXiyrsdhPbXUI0yS9qJ03MLcLT8II9iYv1YeVmH/skqeXohe
+         WMsbxcfQBCJdG01aAJqfdiAVux+A5FhnNms/lSeZP7Q7dXW4m4IkKGUdLFSAu/13DQzN
+         NtVsnL5l1d62jgNbdtQ+iujNZX+WUQIXpmkL4FQf9R1A2pg7SDSrx+VyX5TCbIsz3jo1
+         ICRKSML2CL6C6vnki7hrUckLZElGmq+Qz3YaB8Yi4dmSjlFDizbQ7xhfWbAgJmS4Kpkv
+         JQQA==
+X-Forwarded-Encrypted: i=1; AL+hErHxcwmxW4u9E3MzDvFhfYr7UJQN4+0q+uGA6K40XXv73DD07c2T/V0pQucKF7NLAcbBPJmNO2DJHwYr@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4RDK/9fsBmor+HxZB7MewyL8IRqigo+IlZaUpIoy9nLQT7n9y
+	e8A0e8qaHH8UxyNy+wFl5ZTd4rxWs2ZPU5AEkCdNW3yq2AT+f0fFmwBvSHIDyBeu5Iw=
+X-Gm-Gg: AZFdTZeCb9oc0rvjLLjQLXOJE7blVNVzZkJVWV3v81DHoN0mFgpggThmDR4SXV352M5
+	FSXxNDThJ7Bm1X8PNMov2EGanQL7JuJo52qnehHYjgwK+cmxKiJ1pnYAEQShZB8f1kWW5cfFuya
+	SfP2vs/6zTtRBOc+ZeOIqijNIK/97C2P6dgTPd72EauOwBXSLSB0C2PKd9hv8TuT2o8+Y1uV8C6
+	E+KobhFgcvHGcAEIzZZkzuc26R/+5ihG/bcsiCcjv9VcjB1KJUChaLqMj4yoi339GojgIis0gva
+	U0KS8UIhTCYMVbAkdLULS86gABBlijABy6kpMsvlWy5I21wd2D38Q5zsQIhWDf//Lslfy+3Gu6D
+	2wkRIi0pDT+r5f/U7/9fVWWhg8992WGfnJpVKRir6ftjqAYHAUU2+aC33HAuvDS0w43hmQyqzfr
+	92nZsj78HpPfHPtU/OOx/brL57JzuDRS64QTfNEhlfGFTJxm6SbiDlbQkJizY7BSvVnNwXCZg2E
+	yZZ0B0UjJpu4UhXACeuPBVUJOH+S7BGZzjMQRAN7DGc4uEaOt3wpMpCJQS9cryZZEeEECzgkAGx
+	KN4N4Z6LSlVk9YNdxQjQ4BEHH+yxW2AYVCLGUH6yl1vplnGEqAmOGnBD8MO5zvyjuHPkgQA6Ibi
+	0stgsyx62MgcYKSUnSg==
+X-Received: by 2002:a17:90b:1d43:b0:3bb:7551:85ce with SMTP id 98e67ed59e1d1-3bb75518a0fmr1980769a91.23.1797840266670;
+        Mon, 21 Dec 2026 00:04:26 -0800 (PST)
+Received: from [100.81.23.93] ([61.213.176.59])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db565easm7539697a91.3.2026.12.21.00.04.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 00:04:25 -0800 (PST)
+Message-ID: <462ac3e1-287b-4c67-abfb-ddd0080200e8@bytedance.com>
+Date: Mon, 21 Dec 2026 16:04:22 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -93,84 +91,112 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] ext4: clear dirty folios in
+ ext4_iomap_writepages() on shutdown
+To: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org
+Cc: ritesh.list@gmail.com, ojaswin@linux.ibm.com, jack@suse.cz,
+ libaokun@linux.alibaba.com, adilger.kernel@dilger.ca, tytso@mit.edu
+References: <20261219042308.106000-1-sunjunchao@bytedance.com>
+ <20261219042308.106000-4-sunjunchao@bytedance.com>
+ <38787286-8a0b-4cef-a79d-6e4d8e5e0928@huaweicloud.com>
+From: Julian Sun <sunjunchao@bytedance.com>
+In-Reply-To: <38787286-8a0b-4cef-a79d-6e4d8e5e0928@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280184@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: DseAUJ6ut6QKOfOIuB2Oybx4FFa2B3Rz
-X-Proofpoint-GUID: DseAUJ6ut6QKOfOIuB2Oybx4FFa2B3Rz
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b28dd78 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=N4EQYLsB1hmJWgtvkFwA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfXxr+WgSaEYfvV
- r0tkLvhoLIUy08augs/6X6hTRzNlvGJ06VbgG3WJJuUxNTtck5d4K2oIY+PWX+1NRqrJHb3QAg5
- Rs4Sp0LnoonT+BtcBuyjC0uYEo7vmtY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX7C11jr4hJU0+
- ThJe/LD1V7tWYrkvnW4y/DDeUNBE8q76AVWRu8681zQaxk3awfbrWfpm9lmj/RJoiGwfS0UI17u
- UW0YgyokmZIzAQunZMMxt9YBdrUbVXMJV60oHbzRxebOlTEBuMOBX7lqLd75BKvs2P8TgruPGRC
- BV/7KdWOe57/5tOwoqEeqBeGSteJbRFs5ZSly/fI/84DXJ1ehRML3xeTyQV9V7gwfrrEccfhcla
- OtJB50LWjvNkqqcQFOhoSLJvDwsT1VhIAS+cRc5+S9LlTjUKsJkaC3Kwf2hw1xyKNGjmkef4paa
- r/soQXOLmqS9EUB5JgNPcsYSn9tKVUnDjgaGUOYxxrb1oExd7qze95MP9WXvJ31QYGmg8zIM3aj
- 7v0mFjJO9+6g0p+EaPdcsdBUiCRmC+rSe+iNa663bq6sPP6RxTHgc8Pz0uPR3V8tNGvMDbYfUjk
- z9taVJeVB0r4YyoQjPA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210022
 
-On Sun, Dec 20, 2026 at 08:56:39AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] ext4: missing Fixes tag for c543e2429640 in
->   ext4_es_insert_extent() retry fix
-> --
+On 12/21/26 3:51 PM, Zhang Yi wrote:
+> On 12/19/2026 12:23 PM, Julian Sun wrote:
+>> Like ext4_writepages(), ext4_iomap_writepages() currently returns -EIO
+>> immediately on EXT4_FLAGS_SHUTDOWN without clearing pre-existing dirty
+>> folios, bypassing iomap's standard writeback-failure cleanup.
+>>
+>> On forced shutdown, only return early when the mapping has no dirty
+>> folios, letting iomap_writepages() run its standard error path to
+>> discard dirty state and delayed allocations (matching XFS).
+>> EXT4_FLAGS_EMERGENCY_RO continues to return early without discarding
+>> dirty folios.
+>>
+>> Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+>> Reviewed-by: Jan Kara <jack@suse.cz>
 > 
-> commit f62377ff1d9db998afa3220f8521141b5d8d50e5
-> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> Hi Julian,
 > 
-> > ext4: reset resv_used and pending variables on retry in es insertion
-> >
-> > With ext4_es_must_keep() returning true for convert pending extents, we can
-> > wrongly double deduct reserved blocks in ext4_es_insert_extent() as
-> > follows:
-> >
-> >  __ext4_es_insert_extent()
-> >    __es_remove_extent()             # sets resv_used > 0
-> >    __es_insert_extent()             # fails with -ENOMEM,
-> >                                       jumps to error: due to must_keep
-> >    ext4_da_update_reserve_space()   # 1st reservation deduction (resv_used)
-> >    goto retry;
-> >      __es_alloc_extent()            # preallocates with GFP_NOFS
-> >      __es_remove_extent()           # returns 0, leaves resv_used stale
-> >      ...
-> >      ext4_da_update_reserve_space() # underflow
-> >
-> > To prevent this, reset the resv_used and pending values before trying to
-> > retry.
-> >
-> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> This overall looks good to me. I just have one question.
 > 
-> [Severity: Low]
-> This double deduction was already reachable before this series on bigalloc
-> with delalloc.  If __es_remove_extent() sets resv_used > 0,
-> __es_insert_extent() ignores -ENOMEM, and __revise_pending() fails with
-> -ENOMEM, the retry leaves resv_used stale and deducts it again.
+>> ---
+>>  fs/ext4/inode.c | 17 ++++++++++++++---
+>>  1 file changed, 14 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>> index d4fa1e12a8ca..f0da4c2bc399 100644
+>> --- a/fs/ext4/inode.c
+>> +++ b/fs/ext4/inode.c
+>> @@ -4648,9 +4648,18 @@ static int ext4_iomap_writepages(struct address_space *mapping,
+>>  		.ops = &ext4_writeback_ops,
+>>  	};
+>>  
+>> +	/*
+>> +	 * On forced shutdown, reads already return -EIO so dirty folios cannot
+>> +	 * be read out for backup; let iomap_writepages() discard them so they
+>> +	 * can be reclaimed. Under EMERGENCY_RO, keep them pinned for recovery.
+>> +	 */
+>>  	ret = ext4_emergency_state(sb);
+>> -	if (unlikely(ret))
+>> -		return ret;
+>> +	if (unlikely(ret)) {
+>> +		if (!ext4_forced_shutdown(sb) ||
+>> +		    !mapping->nrpages ||
+>> +		    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY))
+>> +			return ret;
+>> +	}
+>>  
+>>  	/*
+>>  	 * Submit the pending zeroed EOF block range if the entire
+>> @@ -4665,11 +4674,13 @@ static int ext4_iomap_writepages(struct address_space *mapping,
+>>  	 */
+>>  	if (!ext4_inode_buffered_iomap(inode)) {
+>>  		ext4_writepages_up_read(sb, alloc_ctx);
+>> -		return 0;
+>> +		return ret;
+>>  	}
+>>  
+>>  	trace_ext4_writepages(inode, wbc);
+>>  	ret = iomap_writepages(&wpc);
+>> +	if (!ret)
+>> +		ret = ext4_emergency_state(sb);
 > 
-> Should this include:
+> Why do we need this change? As I understand it, if
+> ext4_iomap_writeback_range() encounters a dirty folio and the filesystem
+> has already been forcibly shut down, the EIO error code can be
+> propagated out. If iomap_writepages() does not actually process the
+> dirty folio for various reasons, returning 0 here should also be fine.
 > 
->   Fixes: c543e2429640 ("ext4: update delalloc data reserve spcae in ext4_es_insert_extent()")
+> It seems there is no requirement that the writeback interface must
+> return an error code once the filesystem enters emergency mode. Am I
+> missing something?
 
-Makes sense, I can keep this as a fix in the beginning of the series.
+Hi Yi,
 
+Thanks for your review. You're right, there's no such requirement.
+
+I only added that check to keep returning -EIO when
+mapping_tagged(mapping, PAGECACHE_TAG_DIRTY) is true at entry but
+iomap_writepages() ends up skipping or finding no dirty folios in
+range. That's unnecessary â€” returning 0 when nothing is processed is
+fine, and dropping it avoids an extra check on the normal path.
+
+I'll drop those two lines (and keep `return 0` in the
+!ext4_inode_buffered_iomap() branch) in v3.
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=4
+> Thanks,
+> Yi.
+> 
+>>  	trace_ext4_writepages_result(inode, wbc, ret, nr - wbc->nr_to_write);
+>>  	ext4_writepages_up_read(sb, alloc_ctx);
+>>  
+> 
+
+Thanks,
+-- 
+Julian Sun <sunjunchao@bytedance.com>
