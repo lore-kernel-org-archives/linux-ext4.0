@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875248;
-	b=Qttfg6VZxRAHo+aByQNfmlrK2vmpfAPP17rMLOEEb4vPwqGm0rv7obWwWF4MhZygMvQE
-	 HJPIZ9QQQdCCqB1sTIXz13lOpBMB8uUulI2GuDiv4R43Iwmp+3Uc9l8d1ADyda35H+ttX
-	 ruvQLHToTt2XMsI0k9L7rtb9NE6XmsWx9jVSVK8TZsijiZgaE9EudyjqBTKEhnVK1EBrp
-	 YX4TOEZxoeeTFvHzAE6wanpXwTQ/xkzMzWAAZHW8sjVRD1A2jBbaX/TerNy53uK+0roK6
-	 fGW5MTIGjfkamS6lYTd4TPbCAt0TGD4hwY6ZhZYmqEj3/EeNwxQPFLZ21ub5uH7EfQQ==
+	t=1797875255;
+	b=pkbouNjDVMXR7LqgL8yJBRMi5TpSjZory00jlQTrRQK6GxHJ2b9ooDQ++0MIyxSblwOM
+	 HG4BwZTs4P3fHd5udf3+cvGfGWI2cwm1Irq5FxGwZyxU+AvDN72K31vl7h6B3vKCG+Wxk
+	 ROHef4RUeUpogOeIT2lIr5w6KbL+AcgaJTTMEX36j6MQoi2g5v2+if5KwP1v40i0XHpEc
+	 lobyv+aQsv65VCzTODd4v5zTvPSSIAFVXz97ObUUPa0bCZeWTin9iPUmTp8a/I8vzJ08y
+	 eOtrpIwlMYeJIAL0wAmBkKb7pEwtLuk6BbCWxiz1SMgWtxXdrks/OAySEd7oeC2s+Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875255;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
-	b=xvznJ2vK2d+lI7OihGe9heRdLKhU8WVelfs2fV8wbiijhxZreuh/eh5A8z0lzpSPDKb0
-	 tw9i6WGkOEAdynZr6cOLmkOquxfvrzSRrOk0tfCQWxg3oGvCUnEo9cYeyci8QcGmPbqI2
-	 m2+nkuziDurlfNSTiZ8N950p8Qu+uvEPSxnskZ8TKVQSQoZpkgnDAb8m5rbkYI1yS8dqH
-	 abuSSEfmN8GstaYqOKmHMs0Koe4ZH/4hYBtMVrOGzvH5V9nlLRlkBhrkiXl41CK3LUVOj
-	 hngD5uNE2SFArSuwP1HosqMXS1DrCmB9Je03IoFobaQPYLSjXxvEDKBIGO/sXu8xDSw==
+	bh=ieRE3pQ5czgNSBJJG0e2Jc+17wTYROerpEwmIFh8+NU=;
+	b=H1ib7ty3L83jIr0YxxwB/49fnPSOduVKroC0OdKrvww6DlqXPqCT6T2JLxeg1SewhgyC
+	 cyV1NBiLnw3KdsMiRGBMLhU/3Ybsk8vaHrz3+Jp1Vo0cEM6O/6d4dmAeIsYz68adOoCiA
+	 DWuva7NLpV2+Ay0Qh5vna9of1/TKLs6Fr2RFDrB7NBfACevUsgaennLPUs4/b3CVG77Y+
+	 4ccEotdVa8S3ljDax2+3ZxDidwZYdAt6CyLE3Q3KgnACgZoQXi25fPFZzfK2lQQZEZPaT
+	 9cWkPVoZza8JmWgRAJJlUnSvaVjFgVQckEOoHJiSTsnz509rR+m1dwkJPBDcY5bXawA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzXjBhZ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FA1608BA66;
-	Mon, 21 Dec 2026 17:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114CB60D3359;
+	Mon, 21 Dec 2026 17:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGACbXxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD681F000E4;
-	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzXjBhZ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205361F000D9;
+	Mon, 21 Dec 2026 17:47:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875248;
-	bh=ofXBM7nnjfag5tEpRd7QiV9p1CIXYkxy8cOL5UjiyPY=;
+	s=k20260515; t=1797875254;
+	bh=ieRE3pQ5czgNSBJJG0e2Jc+17wTYROerpEwmIFh8+NU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZGACbXxA9gOSx+bZj1z2OA9JpJXbSeBq30QP9dbk3HHO1D1tTat+2Ryv+E/mpynCn
-	 6QrY8OUfvP6jE4Rx4WUThN85Zfzy+PA4TAOV6oNoA0oJoTd2K/z5VYkt9DiQVqhkAX
-	 l8QEWn5G5kHdmNr9gMxqvqWANhkf/LUjvWqLjoKN79hvDPLTS76wB++5g7yVD7NkaR
-	 S6P6nCH24MFUZ2MRBOGp4WvTJHW0SS1U/AeAiH12aN61l24mtedgFkR6kXpjgRH423
-	 q/xQmPAdko8vvQu10c/TuJGKlSjYclqFfnv+Y7/ZH1b/yRb8a7WMbGJ56L6dEj/6Kw
-	 N0dBBnnXKYV2w==
+	b=NzXjBhZ3h7sZACda55x4s/VlcwnYRKjCNNbuGhWhkW3IKnbkvkNZSCIlvRZZz9HEQ
+	 ToVk/Rnh9EWsjXItpQw2YHE2tUcTgGx0oQA5tTtyoUMjb7w6F5jpk0PX6y/Hl0rKwM
+	 w7DujWfRbcjhdZUwsysjF0mPXFW6RGKq2CVVU99yZoeLSA4iTpxMbljh50Bt+IOEt4
+	 7VY/T/Moz95LPDd+im9TXytORXNo9EBHpEXy2axvYH8jGdxhops9ApGznGXUzY/w7e
+	 FEDvoOdtSncAFRvCHSaqxmJCNYew8RjcFXyvI2eG9OivYk4jMcdeb4igY2eJu6gDXJ
+	 yD8neNIGVs+kg==
 From: Andrey Albershteyn <aalbersh@kernel.org>
 To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-ext4" <linux-ext4@vger.kernel.org>,
@@ -51,10 +51,11 @@ To: "fsdevel" <linux-fsdevel@vger.kernel.org>,
 	"linux-xfs" <linux-xfs@vger.kernel.org>
 Cc: "Christian Brauner" <brauner@kernel.org>,
 	Andrey Albershteyn <aalbersh@kernel.org>,
-	david@fromorbit.com
-Subject: [PATCH v23 11/27] xfs: don't read-modify inode flags
-Date: Mon, 21 Dec 2026 18:46:29 +0100
-Message-ID: <20261221174645.47242-12-aalbersh@kernel.org>
+	david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>
+Subject: [PATCH v23 13/27] xfs: don't allow to enable DAX on fs-verity sealed inode
+Date: Mon, 21 Dec 2026 18:46:31 +0100
+Message-ID: <20261221174645.47242-14-aalbersh@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221174645.47242-1-aalbersh@kernel.org>
 References: <20261221174645.47242-1-aalbersh@kernel.org>
@@ -69,51 +70,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The read-modify without lock and inode_set_flags() is racy. Other
-threads can modify flags in between.
+fs-verity doesn't support DAX. Forbid filesystem to enable DAX on
+inodes which already have fs-verity enabled. The opposite is checked
+when fs-verity is enabled, it won't be enabled if DAX is.
 
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Fixes: 840d493dff1a ("fs/xfs: Combine xfs_diflags_to_linux() and xfs_diflags_to_iflags()")
 Signed-off-by: Andrey Albershteyn <aalbersh@kernel.org>
 ---
- fs/xfs/xfs_iops.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/xfs/xfs_iops.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
-index e04b7d9d212d..8e387b748fdb 100644
+index 65943c2f2a4a..362afa4c33d9 100644
 --- a/fs/xfs/xfs_iops.c
 +++ b/fs/xfs/xfs_iops.c
-@@ -1406,6 +1406,8 @@ xfs_diflags_to_iflags(
- 	struct inode            *inode = VFS_I(ip);
- 	unsigned int            xflags = xfs_ip2xflags(ip);
- 	unsigned int            flags = 0;
-+	unsigned int            mask =
-+		S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME;
- 
- 	ASSERT(!(IS_DAX(inode) && init));
- 
-@@ -1417,15 +1419,17 @@ xfs_diflags_to_iflags(
- 		flags |= S_SYNC;
- 	if (xflags & FS_XFLAG_NOATIME)
- 		flags |= S_NOATIME;
--	if (init && xfs_inode_should_enable_dax(ip))
--		flags |= S_DAX;
-+	if (init) {
-+		mask |= S_DAX;
-+		if (xfs_inode_should_enable_dax(ip))
-+			flags |= S_DAX;
-+	}
- 
- 	/*
- 	 * S_DAX can only be set during inode initialization and is never set by
- 	 * the VFS, so we cannot mask off S_DAX in i_flags.
- 	 */
--	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
--	inode->i_flags |= flags;
-+	inode_set_flags(inode, flags, mask);
- }
- 
- /*
+@@ -1391,6 +1391,8 @@ xfs_inode_should_enable_dax(
+ 		return false;
+ 	if (!xfs_inode_supports_dax(ip))
+ 		return false;
++	if (ip->i_diflags2 & XFS_DIFLAG2_VERITY)
++		return false;
+ 	if (xfs_has_dax_always(ip->i_mount))
+ 		return true;
+ 	if (ip->i_diflags2 & XFS_DIFLAG2_DAX)
 -- 
 2.54.0
 
