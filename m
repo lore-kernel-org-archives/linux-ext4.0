@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937746;
-	b=3KravV9xU2fAXIqe+5JSECNuAmX4qve+g7Qse6kk1DprA1cKbo/dEdzXTzgrwRVzp1It
-	 2Yis9RmpJlZY4X2eRa9G5bHMICz87AP0EZlvNTJo4ET9YmPiVt1fGDioc2att1BCJvBdf
-	 TTGHL2YNgp7VM8jUyd4UmLRfL9AiLFs27T/cin+ALoa5vTutWS5OZ3vZvlMaQrmA3gSER
-	 MYv9u6Lwy7+MJtQsQA482NDy76coX73GQZWxImJ0HsutPRxfIMYaykEU+A2FTbPz5ijjG
-	 6tKvLq8lSxoB0k+mX+wd7RCVLfaUDSQrgKFECz9n9rjaOF/vgP0Iu9D16Yp1LwEkHzw==
+	t=1797938145;
+	b=PLPdYDg0k3F3KDFl07435XznyTYIabE3jOabrYdqOf36qzKuDe6L92ngqXuqkKdlDkp6
+	 GNp4CuSMAuLFkfsffN61ge7XUgjqQt0EcnC+cKrTskkeKp5R9LBvqmErIzSzG9melJyzC
+	 upLPGgroC0QJ7Hm4eiDvijfd4A/94NA4U2e2OPYANHTGuagPXV5W829xMcUNdkU+tWz2H
+	 b3346Rr9tc4SfeyMM52L6t0XqolEAwOKHummwt0HrlYP9app9pvPUkI+V9wwRxSWvR4Vb
+	 FJ4BX00XFrM/eNc5I5loJMSA2eFsDR/rhI4CYIQyJKr9G/sStbKQ8NCBM95NqYSx2ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937746;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=r4moSRRp0BXwKlfo9QEC3DgEJ2OxZCMX2nU6aKvAjFB610wBYnImMTtdSoa6iiVrx87h
-	 StTikxNC9AM/PH2J83buEfhHTqz4BoTI/MrWJh+8NZBsR4gzLGFdJzEUNuljNT+ZJxDwT
-	 mPsr8xuYzU+YdaBEWXAyepwl0cJhQZwGk6xrgVkJDRTUHB3eoe7HTXRtHJtp5I6KP5FnJ
-	 B4Usmyy2UNqb1rqmLJeMAzzfN0EiYT5YvjgqgTgG/qJdg4B6xhLUgU5upyP23KT9evjYM
-	 s3oeQvmR5g/U59pHeOWUqdp8DGbkEzcFBlx2GJgXaTFTn6t6opw4SRmEPxNw24cD98w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938145;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/XoMO39g0Yk2c0WUCmfrll0ECzD0+7yoaFwhocSPp48=;
+	b=vgrBtgnlbqhkN5eLrCyt+oX4ecAAXACCSuVfthcIsC4CXfPFDfoKC19WpvjzV8kt7PfL
+	 qcBl8doyU5zC22PikNsUsESxBtedY43NMqMXldsHIoEfgAqX1uopj/yoMJm+nZ3wJ7/zh
+	 U8XxWjBy/3SqhaEkaQYKT1j8O7o/Z286kFQZy0IFysTWr2YjFqq5oGB/VZzT4X7H9+kNh
+	 nHhB7WaI+uHfFC+sJPUommSkFVA8uFK/Ugwm8i6MEP01ueOQo6+FgGT8Su84sXkbPFg1F
+	 XTI7HE241RXlLHy6bgSnETkB+g62TII0El1Curqz2+X0TntYEHRJohHzPh5Q/2ZNp+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gDYcz3Hl;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5115606A338;
-	Tue, 22 Dec 2026 11:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5115606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92C0606A31A;
+	Tue, 22 Dec 2026 11:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A92C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qCiw2HxI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797937736; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=x3DzaSckw0oubzVqvCXHlB/wIADd2NLaCm1DZiP2WM0=;
-	b=qCiw2HxINa5ANxv6NbprPTNudawLbRBH6XayPmcHuhrSNex03bN4kwx7QN/5EZYR/nCYVvjUrcO2Ysc7ZFLhDb2HxvKMDncIvuNw5CeNNTXxRVXZaS3j0XDOuKMaErl59MPcyIQpFR0MHZHybr1MjytVAoTLwPx7xNubKP+OD2A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XI4rWBV_1797937734;
-Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rWBV_1797937734 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 19:08:55 +0800
-Message-ID: <7474c47e-1eb9-4d02-a7eb-d128e97eb349@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 19:08:54 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gDYcz3Hl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=/X
+	oMO39g0Yk2c0WUCmfrll0ECzD0+7yoaFwhocSPp48=; b=gDYcz3HlJA2ih5nv37
+	fkD59he38BM11ldDERTGOLFQyKijbNEf4ZlUyFnI9eIx0PwgGdaH2QZWEIW46nb0
+	PROLg8JBo6v8g8yxIG110gMlbnh06hKgw6XEy0PRjCZMfeHaiFGu+815mlkU2OQM
+	z0uNZ7w5UfspgIqpY3VShWYEA=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4S2WyprXtQWQw--.36138S2;
+	Tue, 22 Dec 2026 19:15:02 +0800 (CST)
+From: shaos <shawnq1@163.com>
+To: linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Cc: Shawn Shao <shawnq1@163.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Jan Kara <jack@suse.cz>,
+	Eric Biggers <ebiggers@kernel.org>,
+	fsverity@lists.linux.dev
+Subject: [PATCH v2 0/2] fs: verify holes in block-backed fs-verity reads
+Date: Tue, 22 Dec 2026 11:15:00 +0000
+Message-Id: <20261222111501.216609-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -53,84 +66,32 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andrew Morton <akpm@linux-foundation.org>,
- Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- Kun Hu <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
- <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <ur7g5iyb7t4xncncyid4j75mikxfg5n5grb6datds5rg2fjqbd@esgioknac2bb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnr4S2WyprXtQWQw--.36138S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XF48Cw47Jw4fZFy5uw18AFb_yoWkJrcE9r
+	9YvrnFgr1rtFWxGw4UGrnxXrWfWFW3Gr13Ja1YqrnFyw18KrWfGanYyrn8ZryrKrs0kF98
+	Kw4qqFyruw12gjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRMfOzDUUUUU==
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0Bdpd2sqW7fGLQAA3f
 
+From: Shawn Shao <shawnq1@163.com>
 
+fs-verity requires filesystems to verify hole blocks. Two read paths can
+currently return zero-filled holes without verifying them: the generic
+synchronous hole-buffer path in block_read_full_folio(), and ext4's
+mapped-prefix fast path in ext4_mpage_readpages().
 
-On 12/21/26 10:26 PM, Jan Kara wrote:
-> On Sat 19-12-26 15:29:58, Joseph Qi wrote:
->> journal_fail_superblock() clears journal->j_sb_buffer when the journal
->> superblock cannot be validated or reset, so that jbd2_journal_destroy()
->> will not write back a bogus superblock.  Two problems remain on that
->> path.
->>
->> First, jbd2_journal_destroy() calls jbd2_journal_abort() when
->> jbd2_check_fs_dev_write_error() reports a writeback error, before it
->> checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
->> dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
->>
->>   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->>   Write of size 8 at addr 0000000000000000
->>   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->>   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->>   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->>   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->>   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
->>
->> This is reachable when mounting a corrupted ocfs2 image:
->> ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
->> -> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
->> the mount error path destroys the journal and aborts it on a recorded
->> fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
->> than the checkpoint IO error flag, is what lets it fire on mount failure.
->>
->> Second, that writeback error is passed to jbd2_journal_abort() but not
->> to the return value, and the only other place setting err (-EIO) is
->> inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
->> jbd2_journal_destroy() returns 0 even though it aborted the journal.
->> ocfs2_journal_shutdown() then treats the destroy as successful and calls
->> ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
->> next mount skips recovery that should have run.
->>
->> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
->> NULL (there is no superblock buffer to update; this also covers the
->> ext4 caller), and propagate the writeback error to
->> jbd2_journal_destroy()'s return value so the caller does not mark the
->> journal clean after a failed writeback.
->>
->> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
->> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
->> Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> Yeah, even better. Still feel free to add:
-> 
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> 
-> but my comment regarding BH_Verified still holds :)
-> 
-Thanks for your proposal.
+This series verifies holes before completing the folio. The generic fix
+keeps the folio locked until all hole ranges have been checked; the ext4
+fast path submits any pending bio before synchronous verification.
 
-Yes, it is better for mainline, and jbd2_journal_update_sb_errno,
-jbd2_journal_update_sb_log_tail and jbd2_mark_journal_empty are all
-protected in a centralized guard.
+Eric, I split the fix by file and added the requested Fixes tags and
+stable Cc. I also prepared a generic/574 regression for tail-hole and
+interior-hole layouts as a separate xfstests patch.
 
-I'll draft a patch based on your proposal once this is picked.
+Tested: Full x86_64 KUnit-enabled bzImage build. Five-image QEMU run:
+clean and valid sparse files read successfully; tampered tail-hole and
+interior-hole files returned EIO; mapped-data corruption also returned
+EIO. The corresponding xfstests script passed bash -n; the xfstests
+harness itself was unavailable because this host has no loop device.
 
-Thanks,
-Joseph
