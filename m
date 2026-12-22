@@ -1,52 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962171;
-	b=S48fhyC1XP1WyXKwuBFDZZJ+U9kke+MfPwL/RY88x4dnufc9Vweo8c9PtJsvpvHT/Dwm
-	 EAwo9XLyanvfKUVBPwlPfHZHiKVhrh5DcSsSYyiRGxRuRmcP6Vzvt74DSs6aL0tMeLlxZ
-	 vg7AnCzy+rRF/Tdn8GRytEAayPToVZmwcgPI8018SfqQQ5FDLhjebsNrPcZXEnKjnyzbr
-	 g9mA9Ly2xSJg7cpsBGWxRYkjzWywALvPVcniZnX9Omfc2NI3A+jMp2w5ZMmlEEyTAq1rB
-	 zrVykQhvL79kuH65eKz5v2yp4OFB/c2TjZhgGtA1OMDZZfhWBGv62HEAykXfAMxq7Pg==
+	t=1797962730;
+	b=gZji9SaPRoegx8XXIpLbCf28Yo2bwBu9LlRFXt4IacN1TqGmn1rvRGLFpdzrLDFpZPrt
+	 1jRGpvypH7E24jvybm2RL9EhdPfPWkuBD7KC6TCObKURpp+c209xxc0MwVe+V08HSvxPh
+	 Q8YIbxlOwsvm4Zw6G90ejwBTSlscGDUwjTw5GFioFwmtAUO4O6kwu4STPEHhpKSJ9knLH
+	 +fBQhNiHPqGDEznXaayvW8LWiIlo/GizZ19j36T64FKUIN6p3/sQWaaQl87omAI4NZccy
+	 dy46X9bpOaxjmjWpKdYhi73yd6uvBUDE7l4JIy7GSoxBr7U73sj+0mJjam0Wur0XbaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oWv7g9b91fYbttch0l3eS63RgTfHHqUl4AE1G05daKE=;
-	b=dS1tcaq05Q5162T8+v4pIHBj+X8VSOX48HY7jXQAHtK4kMXtNbEkXbESAfymb0PefYbO
-	 MXQzwvqe2gWnQ9RNquzy/+CVJLR26IMb9aElY3aM8PcsL31JkIhJ8DBnqSO4hrJxW4nLK
-	 KdS/AySTDaubEe/E85mJPNsgkoRp7ElrjABpdnaACst4A5a3tnjxvwcqh6guIlv4p+gX/
-	 JNAxcBDt82yUg+VRSTq3kpfJ+s8O8LrpiPFoV+ZlKUdnNRrtYhwqLzqhIhVB2ImOiK64m
-	 BpOg75C06WzK+MSXWCmo/pyu6VorEDcnAqNNLY0ZA9vDxlZX7bhzI9sOf4Xr3pVhYvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962730;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=8h/dr+AjNOVIs17AXEzojPNTDOsq5afK4m1yKVuvcsA=;
+	b=YZ7FtbnrZG+BLKG6O65kSL25eTo0aDryyIHbCQbQKyseuspanSKPR9rO1kvzXXE7QKLJ
+	 2vAZtdkpj3izOwQiMI6UeMj29s1DpUc+xDvhidRTlQmvkQcE5erc08BR0/Y1VgfHX9S0I
+	 CnPmLwccSzm3TB45F6CzG90nDq/3lbb/BoJI+/L+05qEkiiqSHBI3EfCVgcsPz7/EGhn8
+	 D7HPoX1WGuYh0xVdNuAg4MrftOMVOzADkTPexHWYcuJL81n1SFGcHv+avyBFXQ83laOjo
+	 IZ8NchXB7OYXExVFfxgo/g+RcsjywsoXfF13+5ccUMg2FlZyDnmeLFULZ0Fe3ZwtHrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LsVD/OqJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c51BPrnP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0293606A31A;
-	Tue, 22 Dec 2026 17:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E57A606A31A;
+	Tue, 22 Dec 2026 18:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsVD/OqJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499A41F000D9;
-	Tue, 22 Dec 2026 17:56:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c51BPrnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD441F000D9;
+	Tue, 22 Dec 2026 18:05:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797962170;
-	bh=oWv7g9b91fYbttch0l3eS63RgTfHHqUl4AE1G05daKE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LsVD/OqJj5fk8lWQoHSIhilbxevGADL9Oknz5BnBgaFM+KXyCaR8U9lw0Agno565u
-	 Lu6H35PCwZ9WoknWI84mrhkFmHCRBikyWP6003H1O1eLGyhT7MPE7C3KJpn6TQxCM6
-	 gLYyqkUPUyIJyOOg54AtflC6S9ZboFpke4UzTGmReMzv6Ltnni6DfxmiKqFggHtE0D
-	 v2DrXfhqpMSUIATky6qe9srUtlMUOIPfnQ05IakyaMAMVtfZIweD+NkqiPTcoddwNF
-	 PXvEvCsMbMEHFGr7u9IwzKa+5ZQtZAY1Zs0AZSFycbR7Gd2ObxqdUHqP6C9dyki3m1
-	 qv7sgna2Sqhbw==
-Date: Tue, 22 Dec 2026 17:56:08 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: shaos <shawnq1@163.com>
-Cc: fstests@vger.kernel.org, linux-ext4@vger.kernel.org,
-	fsverity@lists.linux.dev
-Subject: Re: [PATCH] generic/574: test mixed sparse-hole fs-verity reads
-Message-ID: <20261222175608.GB817903@google.com>
-References: <20261222111536.216666-1-shawnq1@163.com>
+	s=k20260515; t=1797962730;
+	bh=8h/dr+AjNOVIs17AXEzojPNTDOsq5afK4m1yKVuvcsA=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=c51BPrnPh+VgqeLelSd3MQPU+oMBETRfKvdYF7oQhWG9U0Oaz44ofn3aG1KmJ8Ywr
+	 rEAU3igfaSLk6XxmVZZgOnLjHb0x+Ep4w3k7RmGivsfVwcR/d4AMKeEvR27y6JoOA/
+	 DKCgp6wr5qAXM+rhCmFp6jow5kBbsqyJ6IPD9Mrme+d0ITVZhprkiftIxyxNr2X5rX
+	 lcVDT83b7sm+FhpjGaBMZv/dMzDrYHZT2HAA0VCIqZSF2Nf8uqV8bgQc5uDDM8mPYD
+	 xog3yonrpcAT4A5xz1p8Xa2YrIoANiJsRf8x0brE6cb7lX6ElqcnZw5n03hWBi5YUy
+	 ln+4lxPRsBodA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32A283808236;
+	Tue, 22 Dec 2026 18:05:30 +0000 (UTC)
+Subject: Re: [GIT PULL] udf, ext2 isofs fixes for 7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <coco42p2txooobr56vm6fyqs7jegq3t3tg5pafugvs54ubxccn@c22vqspsy7la>
+References: <coco42p2txooobr56vm6fyqs7jegq3t3tg5pafugvs54ubxccn@c22vqspsy7la>
+X-PR-Tracked-List-Id: <linux-ext4.vger.kernel.org>
+X-PR-Tracked-Message-Id: <coco42p2txooobr56vm6fyqs7jegq3t3tg5pafugvs54ubxccn@c22vqspsy7la>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs.git fs_for_v7.5-rc1
+X-PR-Tracked-Commit-Id: acf32cdf5058be25f8d3e45be268b6a9518458e0
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: a423c71ee1bd2ae117a71146e4ce3cb1f24ad191
+Message-Id: <179796272867.1050280.2612731907521666517.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 18:05:28 +0000
+To: Jan Kara <jack@suse.cz>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-fsdevel@vger.kernel.org, linux-ext4@vger.kernel.org
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -55,18 +67,16 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222111536.216666-1-shawnq1@163.com>
 
-On Tue, Dec 22, 2026 at 11:15:36AM +0000, shaos wrote:
-> +if [[ $FSTYP == ext4 ]] &&
-> +	(( $(_get_block_size "$SCRATCH_MNT") < $(_get_page_size) )); then
-> +	mixed_sparse_hole_test "$(_get_block_size "$SCRATCH_MNT")"
-> +fi
+The pull request you sent on Mon, 21 Dec 2026 16:56:04 +0100:
 
-I think we should run this regardless of the filesystem type and page
-size.  It's still a valid test either way.
+> git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs.git fs_for_v7.5-rc1
 
-- Eric
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/a423c71ee1bd2ae117a71146e4ce3cb1f24ad191
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
