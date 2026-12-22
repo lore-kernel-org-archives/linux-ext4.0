@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911526;
-	b=wqQ01WlBYqIqSch+64OvrNNQr3v7SEzS4CwbhbVh5Zy/9WmrkFMqtFRLKtyp6OSPBPlr
-	 eNKOi5CdDUc5eqTi9bYum8MbvuVR+9MHBKsjntc4EnjH3y9Y7VflZniWkR/H7wjyu5kMG
-	 0Kc+HJnIaDIBQCMbH0CQUBrWwhYZ2+cLc2cgNcdKseM5iVT7Oo4Y9zdKHWjJUrSNjepdk
-	 KQImQCF+KW4hdCFC3kkcYpqQzY6HuuwMXilM0OBPTXYOae0HimuPiU0gAixF/EdpcW6Kq
-	 YAOZmBQhuGRXhFrXUk3khDM10IBf2LqD5lWXLDM3S49aWCw138Kl862G2HhuaKi67aA==
+	t=1797911653;
+	b=hzlUhhELN5wLm/SEgaBcAlzm5Fw8nYLR+tPBWX6lcrOFjvaQMtEFR2ke+2PG3D91b643
+	 kwhngclTnP5sswJqhwx24Vj/35aMszs5K1i5l8XQq5oGZ9IsnS5JqqZ6KG4g9GJgMHZnS
+	 5HNDZtlKxRzyzXOcNAXVpSJdwjsQED+1VR4kvlOEu9HZDYQr9Panqwk2JrIqodRxLfhK1
+	 UxnfEmjyAcmRRK6KH1t6M+8xjFBA/FNMY/+820QxtIQUDoKQ0wYajohpQDwXxbRLXYJWl
+	 pOGXGQDH3X7NV8eh+iXmYbU4DYOI6tSdu2YjqTBY9L6I5rSixIeRiINJoTta1lrCBVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911653;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5kgPCg7QX83axoEBGM+OqDmhgTS1TC5m+R3kKmOsD1M=;
-	b=ROw18nAD0C/84dvLcvzXnava7FpbLsrDb2K0fIh1WmqZ956kvB1igGsgjXgc39y1l9/u
-	 Qp1lHG8Sv7esvu+aqEe84zNdODp+7kyDh5vGzyB9ZW+j0wK1UjEexTxzXNKEHi6sc2K2N
-	 Xr+l3plUET6ee1Kd6NAKRGk9eklLT1ksPVGapIbHjAo265+ZvFl2W3mrj92ffnPqh69pe
-	 BTZ1wVpc6KbSSCc1HrlWJyZ6lCG1UdJhKh8mQjSlElxh5YtsBrzeQ15ZR+BTHrOPIR9Vz
-	 shS2N9v7LDKjY9BrwDlPgab6fclWX8o4Qyjs06po5HO0of4MRJtuDG7lEn48BTPAxVg==
+	bh=dlMMiLNhER38N5VVdafWv5WZblg2/mQiiCufko+zkpM=;
+	b=R5UqmNhtxZ00weXPtP7flKTNf3qlocVla+EZ6tHF+GTFKyL9TfuY5ruRrvc8pSwyApD2
+	 klBrc1wq7SWCEvYiqdhl3tsp5XXLY2Byu2rq9krdfHl3A8+HelStRrfCvKbuHyYbwr1h/
+	 /+318v+2/CGLXZwmJ2ZvknWeDOUI2Twwp22YBtvkWVXg6H3dc0DZ05BvTGwNOC95eV4NR
+	 pOnJU0MukcYMdjTCr76v1K1NIDTSQ/F1yyL4by3lgQbEiFbo1W2eNAPBc5ygrQ3AUQGGy
+	 +CnT02pyzgzQuIVPgPbSe702AljTQwgITM71wANQbUmqP3wPupIzZoTsCGsxHmmRbCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IRA/s1ly";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+U7b1Nx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD30606A31A
-	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1347C606A31A
+	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRA/s1ly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D271F000D9;
-	Tue, 22 Dec 2026 03:52:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+U7b1Nx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30BC1F000D9;
+	Tue, 22 Dec 2026 03:54:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797911526;
-	bh=5kgPCg7QX83axoEBGM+OqDmhgTS1TC5m+R3kKmOsD1M=;
+	s=k20260515; t=1797911652;
+	bh=dlMMiLNhER38N5VVdafWv5WZblg2/mQiiCufko+zkpM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IRA/s1ly/zeeaSwcE2+mmKx3wj9dWbPZ3UYhGokasGhPy7Pb6Dr/hOfdR42PNXjap
-	 jVpK4aBjuQKDMKhVUj2mG/dsZmJkE08yUj7a2gjGh3Oc+9xpqck9B+yUYnIES0Wj7D
-	 rsq/p8469VXkDituKUJ5qhF96zGkA+P8YOqM+pXdJxX03iKhwW3UMgndnwXr3nUDrL
-	 z7Pat79jYhxtYZ9XzxDFI9jsllvtgRphGS0U3RpuAPc48T9zPqTWoaQk13VboNlQQ1
-	 efWpNlUwV+7GJI71mR3Fsk+6e1faRHKUT0MTaT+O7V4t4zSwZeE8Dx5QJD2Ulu2Vd9
-	 crqwdXgJbugSQ==
-Message-ID: <sashiko-outbox-283727@kernel.org>
+	b=O+U7b1Nx33IwDn3dbcMaQSDBEHrP7yiRh783mrozEOS5VpGA91Eir++kp22uPshDS
+	 OWNsJ1gltOMSYR3KiVLoLL6iz1DXVHCdVuvUuBnsrysB7MO0OIZcmVkEDkJYpudkOM
+	 G7plOMaWwgv5YpmpyhlBBUrlyr7hqaZb61o4Dm5SwiMkzjb1Zh+tsoCKKNMUSIPLRQ
+	 Xn2n0+I0mlyyEW4qy5gioVYfRn8jqPX3W4l40s5HEeKEmse66L0gTHWQaEZBitlagv
+	 uaJnG/qlq2vE1PQvUv+vZH8iqoHksLRjyRrXe1FagwTc244j6KQ0iiftENOqtG59LB
+	 vMMz/a2yFy4Bw==
+Message-ID: <sashiko-outbox-283730@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] jbd2, ext4: track fast commit tids to preserve
- staging updates
+Subject: Re: [PATCH v4 3/4] jbd2, ext4: track fast commit ineligibility on
+ jbd2 transactions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Xing Ma" <maxing.lan@bytedance.com>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261222113706.1478467-3-maxing.lan@bytedance.com>
+In-Reply-To: <20261222113706.1478467-4-maxing.lan@bytedance.com>
 References: <20261222113706.1478467-1-maxing.lan@bytedance.com>
- <20261222113706.1478467-3-maxing.lan@bytedance.com>
+ <20261222113706.1478467-4-maxing.lan@bytedance.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,106 +61,133 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:52:05 +0000
+Date: Tue, 22 Dec 2026 03:54:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] jbd2: write_lock thundering herd on j_fc_wait wakeup in
-  jbd2_fc_begin_commit()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ext4: O(N) staging scan and redundant i_fc_lock in
+  ext4_fc_cleanup()
+- [Medium] jbd2: exclusive j_state_lock write_lock in
+  jbd2_fc_mark_ineligible()
 --
 
-commit d99b768b85da5ac51720b223125dc9c73d9ce295
+commit c365dda01cc503a73a00df36587c8b14529cdadc
 Author: Xing Ma <maxing.lan@bytedance.com>
 
-jbd2, ext4: track fast commit tids to preserve staging updates
+jbd2, ext4: track fast commit ineligibility on jbd2 transactions
 
-This commit replaces ext4's s_fc_subtid counter with monotonic 64-bit
-j_fc_running_tid and j_fc_committed_tid counters in jbd2 and loops in
-jbd2_fc_begin_commit() until the sampled batch is committed or a new fast
-commit is started.  It also wakes j_fc_wait on journal abort and propagates
--EIO across the fast commit paths.
-
-> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-> index 26dd55c243042..6220a9afff7fb 100644
-> --- a/fs/jbd2/journal.c
-> +++ b/fs/jbd2/journal.c
+This commit moves fast commit ineligibility tracking from ext4's superblock
+flags onto jbd2's transaction_t and handles, filters stale staging queue
+entries during full-commit cleanup, and marks linked-inode eviction ineligi=
+ble
+under s_fc_lock.
 
 [ ... ]
 
-> @@ -715,34 +736,30 @@ int jbd2_fc_begin_commit(journal_t *journal, tid_t =
-tid)
->  		return -EINVAL;
-> =20
->  	write_lock(&journal->j_state_lock);
-> -	if (tid_geq(journal->j_commit_sequence, tid)) {
-> -		write_unlock(&journal->j_state_lock);
-> -		return -EALREADY;
-> -	}
-> -
-> -	/*
-> -	 * The log was emptied and the superblock on disk says so, which makes
-> -	 * recovery skip the fast commit area as well. Only a full commit
-> -	 * records the log tail again.
-> -	 */
-> -	if (journal->j_flags & JBD2_FLUSHED) {
-> -		write_unlock(&journal->j_state_lock);
-> -		return -EINVAL;
-> -	}
-> -
-> -	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
-> -	    (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)) {
-> -		DEFINE_WAIT(wait);
-> +	fc_tid =3D journal->j_fc_running_tid;
-> +	while (1) {
-> +		ret =3D jbd2_fc_check_state(journal, tid, fc_tid);
-> +		if (ret) {
-> +			write_unlock(&journal->j_state_lock);
-> +			return ret;
-> +		}
-> +		if (journal->j_flags &
-> +		    (JBD2_FULL_COMMIT_ONGOING | JBD2_FAST_COMMIT_ONGOING)) {
-> +			DEFINE_WAIT(wait);
-> =20
-> -		prepare_to_wait(&journal->j_fc_wait, &wait,
-> -				TASK_UNINTERRUPTIBLE);
-> -		write_unlock(&journal->j_state_lock);
-> -		schedule();
-> -		finish_wait(&journal->j_fc_wait, &wait);
-> -		return -EALREADY;
-> +			prepare_to_wait(&journal->j_fc_wait, &wait,
-> +					TASK_UNINTERRUPTIBLE);
-> +			write_unlock(&journal->j_state_lock);
-> +			schedule();
-> +			finish_wait(&journal->j_fc_wait, &wait);
-> +			write_lock(&journal->j_state_lock);
-> +			continue;
-> +		}
-> +		break;
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 83d53b871e6db..bf2d1b07b03a9 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+
+[ ... ]
+
+> @@ -1763,19 +1791,56 @@ static void ext4_fc_cleanup(journal_t *journal, i=
+nt full, tid_t tid)
+>  		kmem_cache_free(ext4_fc_dentry_cachep, fc_dentry);
 >  	}
+> =20
+> +	if (full) {
+> +		struct ext4_fc_dentry_update *tmp_dentry;
+> +		struct ext4_inode_info *tmp_ei;
+
+[ ... ]
+
+> +		list_for_each_entry_safe(fc_dentry, tmp_dentry,
+> +					 &sbi->s_fc_dentry_q[FC_Q_STAGING],
+> +					 fcd_list) {
+> +			if (!tid_geq(tid, fc_dentry->fcd_tid))
+> +				continue;
+> +			list_del_init(&fc_dentry->fcd_list);
+> +			list_del_init(&fc_dentry->fcd_dilist);
+> +			release_dentry_name_snapshot(&fc_dentry->fcd_name);
+> +			kmem_cache_free(ext4_fc_dentry_cachep, fc_dentry);
+> +		}
+> +		list_for_each_entry_safe(ei, tmp_ei, &sbi->s_fc_q[FC_Q_STAGING],
+> +					 i_fc_list) {
+> +			bool drop;
+> +
+> +			spin_lock(&ei->i_fc_lock);
+> +			/* i_sync_tid only advances monotonically; see above. */
+> +			drop =3D tid_geq(tid, data_race(READ_ONCE(ei->i_sync_tid)));
+> +			if (drop)
+> +				ext4_fc_reset_inode(&ei->vfs_inode);
+> +			spin_unlock(&ei->i_fc_lock);
+> +			if (drop)
+> +				list_del_init(&ei->i_fc_list);
+> +		}
+> +		sbi->s_fc_bytes =3D 0;
+> +	}
 
 [Severity: Medium]
-Can re-acquiring write_lock(&journal->j_state_lock) on every j_fc_wait wake=
-up
-cause a writer convoy that stalls concurrent start_this_handle() callers?
+Can these two staging-queue loops do unnecessary work and add lock contenti=
+on
+under s_fc_lock during every full commit?
 
-Waiters register non-exclusively via prepare_to_wait(), so wake_up() in
-__jbd2_fc_end_commit() wakes all of them at once.  One waiter starts the ne=
-xt
-fast commit while the rest serialize on write_lock() just to sleep again, t=
-hen
-serialize a second time on the next wakeup only to return -EALREADY.
+__track_dentry_update() appends to s_fc_dentry_q[FC_Q_STAGING] under an act=
+ive
+handle, and tid + 1 handles only start after jbd2_journal_wait_updates()
+drains tid.  Using continue instead of break therefore walks every tid + 1
+dentry update accumulated during the full commit under the global s_fc_lock.
 
-Previously, woken waiters returned -EALREADY without retaking j_state_lock =
-and
-checked s_fc_subtid locklessly.  Because queued writers set _QW_WAITING on
-j_state_lock, this regression stalls read_lock(&journal->j_state_lock) in
-start_this_handle() across all CPUs until the writer convoy drains.
+The s_fc_q[FC_Q_STAGING] loop also rescans newer-transaction inodes just
+requeued from FC_Q_MAIN and unconditionally takes ei->i_fc_lock on each one.
+Filtering s_fc_q[FC_Q_STAGING] before requeuing FC_Q_MAIN inodes and checki=
+ng
+ei->i_sync_tid locklessly first would avoid contending with tid + 1 writers.
 
-Re-checking jbd2_fc_check_state() and re-queueing under read_lock() after
-wakeup, and taking write_lock() only when starting a fast commit, would avo=
-id
-the unnecessary exclusive lock acquisitions.
+[ ... ]
+
+> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+> index 6220a9afff7fb..868f0b8f9a439 100644
+> --- a/fs/jbd2/journal.c
+> +++ b/fs/jbd2/journal.c
+> @@ -792,6 +792,55 @@ void jbd2_fc_clear_commit_ongoing(journal_t *journal=
+, int full)
+>  }
+>  EXPORT_SYMBOL(jbd2_fc_clear_commit_ongoing);
+> =20
+> +void jbd2_fc_mark_ineligible(journal_t *journal, handle_t *handle)
+> +{
+
+[ ... ]
+
+> +	write_lock(&journal->j_state_lock);
+> +	if (journal->j_running_transaction)
+> +		WRITE_ONCE(journal->j_running_transaction->t_fc_ineligible,
+> +			   true);
+> +	else
+> +		WRITE_ONCE(journal->j_flags,
+> +			   journal->j_flags |
+> +			   JBD2_FAST_COMMIT_INELIGIBLE_NEXT);
+> +	write_unlock(&journal->j_state_lock);
+> +}
+
+[Severity: Medium]
+Does taking exclusive write_lock(&journal->j_state_lock) here stall concurr=
+ent
+handle starts during inode reclaim bursts?
+
+Linked-inode eviction now calls __ext4_fc_del() -> ext4_fc_mark_ineligible()
+with a NULL handle under s_fc_lock for every evicted inode with pending
+i_fc_list or i_fc_dilist state.  Each call blocks new read_lock() handle
+starts in start_this_handle() across CPUs even when t_fc_ineligible is set.
+
+Because t_fc_ineligible is a monotonic latch and start_this_handle() already
+sets it under read_lock(&journal->j_state_lock), taking read_lock() first a=
+nd
+falling back to write_lock() only when !j_running_transaction and
+JBD2_FAST_COMMIT_INELIGIBLE_NEXT is unset would avoid the contention.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222113706.1478=
-467-1-maxing.lan@bytedance.com?part=3D2
+467-1-maxing.lan@bytedance.com?part=3D3
