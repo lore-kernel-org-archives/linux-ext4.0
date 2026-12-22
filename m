@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797909896;
-	b=E1sxwcRVDONv9hiQ0eoZVZheC82i4sRMivncsUTnte1jfxqaWvPYPXWh7ltLElaSYcrv
-	 ud7O+Rlm3rZxtgLMetibvbLgEY8R7J+8cTb6BhG0cgWNu5eAK2r+qfHA3sUqyKGSd05H/
-	 8uLQCGp8vtc88zczxAwsbTH1WuB6ccfgfXzG7Dy2k4PhMd+DrwMs6Xog4Z+z/ZVNxAcn0
-	 OGotlmKjMkWYN4H2EB8H1KSQ1OOeiHrgX5+sdInYjdb8PnxDKyqoDvvQtpAGsRyZYNfym
-	 L321B3tUGNtyeXoqJnlmTKlrWZp/EXGH1nwdBekFQL5M+A3XaGpxU4dzaReX8LVVJHw==
+	t=1797910081;
+	b=qx/3dJJU4jz9KGQI5HX5nUp9gVm5wIAdr84easIjTA+cVNqI/RuHC94XtuPEfj2TVN5F
+	 mVbd4Qzv678cPPjBLnQKlbuDyraI4uTUOt8UylVEwXXSUUETcmqjC1pclu28GpcLiZNd7
+	 axaO2i7kXD7E12Uc71O3hcw1rMK4Fo1XPzzV/JiYmTgSJrqW8FsHO1lS9bu1adWb4aK+a
+	 Ur1neL8SCI8x0XWBguv9ATrYNGpfDMo7hC3F0f+GASBCKlKb9hK/7dBspF4hIVbLxo4lz
+	 froxegxmLlcK/lV1Il+t1cfYNEmFdVosaJNd67QS6ysPmC9Qw79kqEa63778AsjF+mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797909896;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:In-Reply-To:To:Cc:Subject:
-	 Date:X-Original-From:From:X-Lms-Return-Path:Content-Transfer-Encoding:
-	 Message-Id:Mime-Version:References;
-	bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
-	b=lUkxoWW3wReEwb8lPDgD5u9s1GP2Z+XMaDzfDesc47jf9rGfkbEHV6ZtvE7TPySvLtXj
-	 tJxojSVjXxCm4wdHiZcFWoF25u3hVbxmzLs0mB1DTo/IvTH6vhZwLINbExCZs4LwywGbE
-	 96DNKvCsN9m+qLk7qkRxEedCgKRkaunhsaP+zPsMCBc1WXTnOVCOdJXi2O1OEQjPaRZH5
-	 VJISOxe/EGURd1liZkt6AaCmMVouWSjiGOIzR9bvp6ruSLhAPIgYvM0fJOSRVXZPybcoM
-	 escRZK+WqiKOVzXoFAY1zRmzYkwvtfOsTqcEuhqRFC+4vF6GXwP0bW1gD9vEDUA1h0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910081;
+	h=DMARC-Filter:DKIM-Signature:Cc:From:Subject:
+	 Content-Transfer-Encoding:Message-Id:Mime-Version:Content-Type:To:
+	 Date:X-Original-From:X-Lms-Return-Path;
+	bh=J592Vsk9fuoNOv6hk+jFzxxGSqVDZbSyUjwqo8PEbc0=;
+	b=F8EH4fv34YNO26u8allIeGYj3iNto5OWmMo5RiwFG8nl42UG2KMusSJa2TBHUWG4SZ2v
+	 n7nr3MvPBRRDoBLclgUY6IWXaNyaXON38TbFQ8MWb9RxbM1JLk3C5IBs85d3p64GAnHOT
+	 POHvdYHj3/f8GzLPCzCWcCcRCMr5vROn/5+QGRsiFkD88aUS0pEHTa7yJK+lpT8fHK0rw
+	 mRM5AjEeioGxjL9PmSSYTeK43nc/1aZvpN0H7Bji+PrnQ066DkOA/96W6qnWOkRPSRshm
+	 VuRm5rDnM8wVEDhJgdLte+6tXGEImBbGg1ik+qRkvuzq+aEPE83WvznNdiGZVFTgVcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qTazTeTH;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5C6606A333
-	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D5C6606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54736606A31A
+	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54736606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FArg09Tj
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qTazTeTH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797909892; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797910075; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=yWFz5Af29rE6A+9Zw0+nsVXCyPW+fxajWE0sZejt+4I=;
- b=FArg09TjKaEMjB17oYDLu1LDj4CDHLkupb+PEzhX004uAJLx0cTDDeuweadw1OrKJZqqgH
- NJjpY9W100vKj+1cwFcxwuyOmOhGF+47DlJQQiz+bB+ZOThYL6hZBYE5XfS9Yk3LVHAUub
- +3bTRiPDac0FqtLoDfN0OwktOanLfyhco1YfoQw39PuVA5iebi0MxEEjTgv6rv5z9/YlNR
- Zu57e2YU6w6zLaOows+nQ9BLNv0YEm/6UJ+4ACFNLFWIBhvXjmgQkQ2diwhyXMCJ2AV6OP
- u/YJCXbQpblKXO+4UzU6EO1fdw2eYvdwV3n/SpG7O/eqlvQRzL7DfkeSwQRzfw==
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <20261222112403.1344614-1-maxing.lan@bytedance.com>
-To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
-Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
+ bh=J592Vsk9fuoNOv6hk+jFzxxGSqVDZbSyUjwqo8PEbc0=;
+ b=qTazTeTHqwCFjqF5U6phJmIEoXwc2Of3FHjHHN/1aQkH77wIXor2tOzxz543IRsvwjvzXL
+ CsUBGhOb94GDtUGcA2w7vHWjVey67RbeR5YHPlf8TsKUmJk5tB0LLFUWbkqJpov9M9/bZ0
+ bizdfso3nEaHD0As6J9iuTwIDCEjCVRjYZzeCpvgpyxQeItnQhXOW3yueXrQgGL+ceczIg
+ zRT6itzRe2IUy50XDjS8SpV8XMROMw8pVdz4qbyxqhQkfmvDQrqywxOKDlBt4QYdW4W31X
+ pT0K48LiTFDgZADkbvreLIL/Fh/BY5sr42Qd2pjUYgfVQsnDjcZ5zNWa2Ulz0A==
+Cc: "Jan Kara" <jack@suse.cz>, "Zhang Yi" <yi.zhang@huawei.com>, 
 	"Baokun Li" <libaokun@linux.alibaba.com>, 
 	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
 	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH 3/3] ext4: commit transaction on block-aligned O_SYNC ext4_zero_range()
-Date: Tue, 22 Dec 2026 11:24:06 +0800
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+	<linux-kernel@vger.kernel.org>
 From: "Xing Ma" <maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b29ed82+917a5d+vger.kernel.org+maxing.lan@bytedance.com>
+Subject: [PATCH] ext4: preserve cache_es unless reclaimed during shrink
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222112403.1344614-4-maxing.lan@bytedance.com>
+Message-Id: <20261222112741.1386496-1-maxing.lan@bytedance.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,167 +61,146 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261222112403.1344614-1-maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Theodore Ts'o" <tytso@mit.edu>
+Date: Tue, 22 Dec 2026 11:27:41 +0800
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b29ee3a+18f061+vger.kernel.org+maxing.lan@bytedance.com>
 
-Commit c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate
-and ext_zero_range") added an early return in ext4_zero_range() when
-neither end of the range has a partial block, because
-ext4_alloc_file_blocks() already updates i_size, i_disksize, and
-i_sync_tid.  While that change added jbd2_complete_transaction() for
-O_SYNC in ext4_fallocate() (later converted to ext4_fc_commit()), it
-omitted waiting for transaction commit on the aligned early-return path
-of ext4_zero_range().
+es_reclaim_extents() unconditionally clears ei->i_es_tree.cache_es at
+the end of each inode scan, even when nr_shrunk is 0 (for example, all
+scanned extents were still marked REFERENCED) or when the reclaimed
+extents did not include tree->cache_es.
 
-As a result, on journaled ext4 filesystems, block-aligned
-FALLOC_FL_ZERO_RANGE and FALLOC_FL_WRITE_ZEROES calls on synchronous
-files return success while extent conversions and i_size updates remain
-uncommitted in the journal, and direct zeroout writes on external
-journals lack a data-device flush barrier.
+Because ext4_es_lookup_extent() does not update tree->cache_es on an
+rb-tree hit (unlike __es_insert_extent() and __es_find_extent_range()),
+clearing tree->cache_es when the cached extent survives forces
+subsequent ext4_es_lookup_extent() calls targeting that extent to walk
+the rb-tree instead of skipping the tree search via cache_es, until a
+later insert or range-find repopulates it.
 
-Record EXT4_I(inode)->i_sync_tid in ext4_zero_range() under
-inode_lock() and filemap_invalidate_lock() when ret == 0 and O_SYNC
-(which includes O_DSYNC) or IS_SYNC(inode) is set on a journaled
-filesystem, then wait for completion in ext4_fallocate() after
-releasing both locks (matching ext4_sync_file()'s unlocked commit
-context).  Check jbd2_trans_will_send_data_barrier(journal, sync_tid)
-when JBD2_BARRIER is set before calling
-jbd2_complete_transaction(journal, sync_tid), and issue
-blkdev_issue_flush(inode->i_sb->s_bdev) if needs_barrier is set and the
-commit succeeded (skipping the device flush when commit already failed
-with an error).  This avoids an extra flush in the common
-internal-journal running-transaction case while ensuring direct
-data-device writes (ext4_iomap_sync_zeroed_eof(),
-ext4_split_extent_zeroout(), and FALLOC_FL_WRITE_ZEROES) are flushed on
-external journals before fallocate() returns.
+Clear tree->cache_es inside es_do_reclaim_extents() right before
+rb_erase() and ext4_es_free_extent(), and only when it matches the
+extent being freed.  Because es_do_reclaim_extents() is the sole shrink
+reclaim path under the ei->i_es_lock write lock held by __es_shrink(),
+this avoids unnecessary invalidation without allowing tree->cache_es to
+dangle.
 
-Use jbd2_complete_transaction() rather than ext4_fc_commit(): in
-addition to matching the full-commit semantics of the unaligned
-ext4_zero_range() path, ext4_fc_commit() can currently return 0
-(EXT4_FC_STATUS_SKIPPED) if a concurrent fast commit advances
-s_fc_subtid while this inode's update is still in FC_Q_STAGING (or
-after a concurrent aborted full commit advances j_commit_sequence),
-which would also invalidate jbd2_trans_will_send_data_barrier().
-Aborted journals return -EIO via the preceding
-jbd2_complete_transaction() fix.
+Add a KUnit test verifying that cache_es is preserved when the cached
+extent is scanned while REFERENCED (nr_shrunk == 0) and when an
+unrelated extent is reclaimed, and is cleared when the cached extent
+itself is reclaimed on wrap-around while another shrinkable extent
+remains in the tree.
 
-Note for stable backports: external-journal data-device flushing via
-jbd2_trans_will_send_data_barrier() relies on commit aac45075f6d7
-("jbd2: add a missing data flush during file and fs synchronization"),
-commit b8e62a68c59f ("jbd2: check return value of blkdev_issue_flush()
-when committing"), and (for journal_async_commit) commit 9e3cb03d3933
-("jbd2: check return value of blkdev_issue_flush() for async commits").
-Pre-existing nojournal O_SYNC durability across ext4_fallocate()
-(matching ext4_do_fallocate()), unaligned external-journal
-direct-zeroout flushing, and mid-block old-EOF writeback under
-nobuffered_iomap (shared with ext4_do_fallocate(), including
-data=ordered with data_err=ignore) are outside the scope of this
-change.
-
-Verified in KVM (CONFIG_PROVE_LOCKING=y, 0 lockdep warnings):
-- On scsi_debug (lbpws=1, write-back cache) with an external journal
-  and block:block_rq_issue tracing during aligned O_SYNC
-  FALLOC_FL_WRITE_ZEROES on an existing written 8192B file: unpatched
-  issues WZS on the data device with no data-device flush and no
-  journal commit; patched issues WZS on the data device, then FF
-  (FLUSH) on the data device (via jbd2_trans_will_send_data_barrier()
-  setting t_need_data_flush on the running transaction), then journal
-  metadata/commit writes and flushes on the external journal before
-  fallocate() returns.  When sync_tid has already passed
-  T_COMMIT_DFLUSH, the post-commit blkdev_issue_flush() fallback
-  ensures the data device is flushed before fallocate() returns.
-- With dm-flakey drop_writes enabled after fallocate() returns,
-  followed by unmount, reload without drop_writes, and remount (testing
-  post-return metadata commit persistence across simulated crash),
-  across data=ordered (^fast_commit and +fast_commit), data=journal,
-  and external-journal data=ordered mounts:
-  - In-place aligned O_SYNC ZERO_RANGE (0..8192 on an 8192B file):
-    unpatched reverts all 8192 bytes; patched preserves st_size=8192
-    and 8192 zeroed bytes.
-  - EOF-extending aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file,
-    isolated mount): unpatched reverts st_size to 8192 with 8192 old
-    non-zero bytes; patched preserves st_size=16384 and 16384 zero
-    bytes.
-  - KEEP_SIZE aligned O_SYNC ZERO_RANGE (0..16384 on an 8192B file):
-    patched preserves st_size=8192, 8192 zeroed bytes within EOF, and
-    the 8192..16384 FIEMAP_EXTENT_UNWRITTEN extent beyond EOF (verified
-    via FS_IOC_FIEMAP).
-  - O_DSYNC, IS_SYNC (chattr +S), unaligned, and partial-block cases
-    all pass byte-level readback and e2fsck -fn clean after remount.
-- With dm-flakey error_writes enabled before block-aligned O_SYNC
-  ZERO_RANGE, unpatched returns 0 whereas patched returns -EIO across
-  both ^fast_commit and +fast_commit mounts.
-
-Fixes: c174e6d6979a ("ext4: fix transaction issues for ext4_fallocate and ext_zero_range")
-Cc: stable@vger.kernel.org
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- fs/ext4/extents.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ fs/ext4/extents_status-test.c | 63 +++++++++++++++++++++++++++++++++++
+ fs/ext4/extents_status.c      |  3 +-
+ 2 files changed, 65 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 4a4c95602b6b..de3c647c700a 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4840,7 +4840,8 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len);
- static int ext4_insert_range(struct file *file, loff_t offset, loff_t len);
- 
- static long ext4_zero_range(struct file *file, loff_t offset,
--			    loff_t len, int mode)
-+			    loff_t len, int mode, tid_t *sync_tid,
-+			    bool *need_sync)
- {
- 	struct inode *inode = file_inode(file);
- 	handle_t *handle = NULL;
-@@ -4931,8 +4932,14 @@ static long ext4_zero_range(struct file *file, loff_t offset,
- 	}
- 
- 	/* Finish zeroing out if it doesn't contain partial block */
--	if (IS_ALIGNED(offset | end, blocksize))
-+	if (IS_ALIGNED(offset | end, blocksize)) {
-+		if (!ret && ((file->f_flags & O_SYNC) || IS_SYNC(inode)) &&
-+		    EXT4_JOURNAL(inode)) {
-+			*sync_tid = EXT4_I(inode)->i_sync_tid;
-+			*need_sync = true;
-+		}
- 		return ret;
-+	}
- 
- 	/*
- 	 * In FALLOC_FL_WRITE_ZEROES mode, edges that have been partially
-@@ -5035,6 +5042,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- {
- 	struct inode *inode = file_inode(file);
- 	struct address_space *mapping = file->f_mapping;
-+	bool need_sync = false;
-+	tid_t sync_tid = 0;
- 	int ret;
- 
- 	/*
-@@ -5100,7 +5109,8 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 		break;
- 	case FALLOC_FL_ZERO_RANGE:
- 	case FALLOC_FL_WRITE_ZEROES:
--		ret = ext4_zero_range(file, offset, len, mode);
-+		ret = ext4_zero_range(file, offset, len, mode,
-+				      &sync_tid, &need_sync);
- 		break;
- 	default:
- 		ret = -EOPNOTSUPP;
-@@ -5110,6 +5120,15 @@ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
- 	filemap_invalidate_unlock(mapping);
- out_inode_lock:
- 	inode_unlock(inode);
-+	if (!ret && need_sync) {
-+		journal_t *journal = EXT4_JOURNAL(inode);
-+		bool needs_barrier = (journal->j_flags & JBD2_BARRIER) &&
-+			!jbd2_trans_will_send_data_barrier(journal, sync_tid);
-+
-+		ret = jbd2_complete_transaction(journal, sync_tid);
-+		if (!ret && needs_barrier)
-+			ret = blkdev_issue_flush(inode->i_sb->s_bdev);
-+	}
- 	return ret;
+diff --git a/fs/ext4/extents_status-test.c b/fs/ext4/extents_status-test.c
+index 825d12513e4a..2aea84c41712 100644
+--- a/fs/ext4/extents_status-test.c
++++ b/fs/ext4/extents_status-test.c
+@@ -1575,6 +1575,68 @@ test_es_shrinker_skips_precached_inode_until_last_resort(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 0U);
  }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fallocate);
+ 
++static void test_es_shrinker_preserves_unreclaimed_cache_es(struct kunit *test)
++{
++	struct es_test_ctx *ctx = test->priv;
++	struct inode *inode = &ctx->ei->vfs_inode;
++	struct shrink_control sc;
++	struct extent_status es;
++	struct extent_status *cached;
++	unsigned long shrunk;
++	static const struct expected_es remaining[] = {
++		{ .lblk = 30, .len = 2, .pblk = 300,
++		  .type = EXTENT_STATUS_WRITTEN },
++	};
++
++	/*
++	 * Insert [20, 22), [30, 32), and [10, 12) last so cache_es points to
++	 * [10, 12).  Mark [30, 32) and [10, 12) as REFERENCED right after each
++	 * insert so both survive their first scan.
++	 */
++	es_insert_extent(inode, 20, 2, 200, EXTENT_STATUS_WRITTEN, false);
++	es_insert_extent(inode, 30, 2, 300, EXTENT_STATUS_WRITTEN, false);
++	KUNIT_ASSERT_EQ(test,
++			ext4_es_lookup_extent(inode, 30, NULL, &es, NULL), 1);
++	es_insert_extent(inode, 10, 2, 100, EXTENT_STATUS_WRITTEN, false);
++	KUNIT_ASSERT_EQ(test,
++			ext4_es_lookup_extent(inode, 10, NULL, &es, NULL), 1);
++
++	cached = ctx->ei->i_es_tree.cache_es;
++	KUNIT_ASSERT_NOT_NULL(test, cached);
++	KUNIT_ASSERT_EQ(test, cached->es_lblk, 10U);
++	KUNIT_ASSERT_TRUE(test, ext4_es_is_referenced(cached));
++
++	/*
++	 * Scan 1: visits [10, 12) (cache_es itself), clears REFERENCED without
++	 * reclaiming it (nr_shrunk == 0). cache_es must be preserved.
++	 */
++	sc = (struct shrink_control){ .nr_to_scan = 1 };
++	shrunk = es_shrinker_scan(ctx, &sc);
++	KUNIT_EXPECT_EQ(test, shrunk, 0UL);
++	KUNIT_EXPECT_PTR_EQ(test, ctx->ei->i_es_tree.cache_es, cached);
++
++	/*
++	 * Scan 2: reclaims unrelated cold [20, 22). cache_es must survive.
++	 */
++	sc = (struct shrink_control){ .nr_to_scan = 1 };
++	shrunk = es_shrinker_scan(ctx, &sc);
++	KUNIT_EXPECT_EQ(test, shrunk, 1UL);
++	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 2U);
++	KUNIT_EXPECT_PTR_EQ(test, ctx->ei->i_es_tree.cache_es, cached);
++
++	/*
++	 * Scan 3: ages [30, 32) and wraps around to reclaim [10, 12).
++	 * cache_es must be cleared even while shrinkable [30, 32) remains
++	 * in the tree (i_es_shk_nr == 1).
++	 */
++	sc = (struct shrink_control){ .nr_to_scan = 2 };
++	shrunk = es_shrinker_scan(ctx, &sc);
++	KUNIT_EXPECT_EQ(test, shrunk, 1UL);
++	KUNIT_EXPECT_NULL(test, ctx->ei->i_es_tree.cache_es);
++	KUNIT_EXPECT_EQ(test, ctx->ei->i_es_shk_nr, 1U);
++	assert_es_tree(test, inode, remaining, ARRAY_SIZE(remaining));
++}
++
+ static void test_es_seq_shrinker_info_show_formats_stats(struct kunit *test)
+ {
+ 	struct es_test_ctx *ctx = test->priv;
+@@ -1630,6 +1692,7 @@ static struct kunit_case extents_status_test_cases[] = {
+ 	KUNIT_CASE(test_es_shrinker_ages_referenced_and_keeps_delayed),
+ 	KUNIT_CASE(test_es_shrinker_cursor_advances_and_wraps_around),
+ 	KUNIT_CASE(test_es_shrinker_skips_precached_inode_until_last_resort),
++	KUNIT_CASE(test_es_shrinker_preserves_unreclaimed_cache_es),
+ 	KUNIT_CASE(test_es_seq_shrinker_info_show_formats_stats),
+ 	{}
+ };
+diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+index b7fb8502f9d4..76560fed8881 100644
+--- a/fs/ext4/extents_status.c
++++ b/fs/ext4/extents_status.c
+@@ -1954,6 +1954,8 @@ static int es_do_reclaim_extents(struct ext4_inode_info *ei, ext4_lblk_t end,
+ 			goto next;
+ 		}
+ 
++		if (tree->cache_es == es)
++			tree->cache_es = NULL;
+ 		rb_erase(&es->rb_node, &tree->root);
+ 		ext4_es_free_extent(inode, es);
+ 		(*nr_shrunk)++;
+@@ -1988,7 +1990,6 @@ static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan)
+ 	    start != 0)
+ 		es_do_reclaim_extents(ei, start - 1, nr_to_scan, &nr_shrunk);
+ 
+-	ei->i_es_tree.cache_es = NULL;
+ 	return nr_shrunk;
+ }
+ 
+
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
 -- 
 2.39.5
