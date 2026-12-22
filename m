@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952521;
-	b=1mgdwEIhPEsQuMiyo/1RqJIqY+adFGbZ+/BM0k6UZ+QV509HqrsYb1Jd4yoEcmiO3Hlc
-	 z2fKzivAsNtfZ4Pi2lxMeT5eFmc+yBXpi3yPsHx3tPm2HUISbslI/9DfvOd2G5iP1f86q
-	 ivhzeY35pcEung14NPjaNKSpzwdHBk7388NF05WMokLpGIrG5Fg8sa7uGso2J4e8LwXjU
-	 fflsVU9sWcFghcvAwqKtSZdhTpqNKIBx6QHOg2ZiwsaXTCSRuyOx20hS4OEPlCUizVErd
-	 Oto1XUhy5Nk/okTgBKR+QNwqR5j5ZW8AweGkjoOV06nGmpJZd6jDydWDw96p9kNsMgQ==
+	t=1797957691;
+	b=kYbACQ6QzHy8XiKjy6P2qMSj5lsA85yZliJrGebvru1HLcleVlehQRyW0RG/N4OfKX7U
+	 4LjwCDUJIr3JLvXN8B+/BxmTrqv9nD2T4Ouw4MvFgVZpW32Y5n1If8IknPhXSQpNfDLCr
+	 DRlyHbySmobPC9lU/13ZTaco7vUaeHfRG5eEWBl0G4UTWXLipj9koXb1UmOfMzRGGpDiJ
+	 EFmXe1vWMaCzusq4gaBcUsyVTNB4dC6mTUANxZ0a3o51VZLAKVMS8UKPoubX0csmpc/bd
+	 9FUnrj89blYfNWY1e3Itg2Fp19SJ8tcM1LhmK1YLxcyp0R+pmpxuBWI4aVqy+6CZyfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957691;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 Mail-Followup-To:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=;
-	b=htKtkPJzQ3c9wzx/m1FXMK2Do+OwNPsortvFhTenbZqdVOYrDWhVKOixcWu20eTvfV55
-	 /pIJi9DWVHaVZozV5Y5V3nLfWkwLgYHvUr13u4OsKl/iUmf1ur6gkBt0APvSEB78Y0FGa
-	 d6+b8FfkbvXuFU7j+o4ThzZnCwsDmi0nqzh3QJAf/G9pqlLRZBDuuKhW3m2aiRDaGM/t2
-	 0SCfxeYegU+TKcvMrGIgS3JUWgnrbiGGhJ4mb6rnN/qUApsU0J6q2mHMmlCghVL2R+ku0
-	 NEBZUGtfold1Wg4lwNuicWSwnmQIZjowZLu7vl1iye6E+Gtv25LGMcIB3xXKP7G1FVA==
+	bh=Cgg7xTi7Vsx7LbTqb9znl3FQW/o+UVFiWFeEhlFrKs4=;
+	b=u3CDyscgCe6mhtABASHxEl25eXb83YBMk0pzPYoPV0jf5WHrPwxKiQNOCaDtwUyScPJ2
+	 /FuUUz37NaatfcedHC6KqaaibovTL414xHhBQmu8H+gc5PMJvojP3EIBlolVYBzxwT8B7
+	 X/U3cjfdxQSc7NYHFqJkP2S6wflzA5XEfFyfE5RaW2kFMcQvFphHqLUMJW6PLyRnqRQxD
+	 65dr8NGVWWIDo4wyEt6ODUMUlC1eY98Nxg+hxFfRrbOa956VtkzS2zGndbvUyKM7NsSW4
+	 ICn8dHn05Ue971W5L49HVH7ysH94d1IUGVzTPzCjIKU/vensHRdutWL9AiO3O84h80A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzukBpQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvGv62Da;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40338606A681;
-	Tue, 22 Dec 2026 15:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86BE606A334;
+	Tue, 22 Dec 2026 16:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUzukBpQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE511F000D9;
-	Tue, 22 Dec 2026 15:15:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvGv62Da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3930B1F000D9;
+	Tue, 22 Dec 2026 16:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952521;
-	bh=sb3OrDxwtsm4i4/N0RokPRUvpg/fwTtKO4ILtWJf9gw=;
+	s=k20260515; t=1797957690;
+	bh=Cgg7xTi7Vsx7LbTqb9znl3FQW/o+UVFiWFeEhlFrKs4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CUzukBpQcMvH7NoeSriIZIwEXtgxOPofmy8B4UySpo5PbIjSCBnkNj06iVuPGluEA
-	 c8w1Kp0nOOb94JKVoJ0n7OdVIH4V4TF2srYuIUL3ehv9fli67Fm/1FpgobZR4+FgHQ
-	 rMCEq5pizSN8kou2z4BK9VwCACsbmvvLJ9uPCyc0cj6fSpsSlAYcy/LzXUSh8Ecnax
-	 lm2Br8gD2g98l3ig1eKI3gzzO3b7l0vs4w44xMEXVE77PqvskalPZmb6v7IBJOIaOG
-	 xyrxDHAj1lLrnASmGzlwFfDwbDBpGrmTkWg35TsaazA+q6bxYt4jA0F8VX9nT1ANrr
-	 0PobxjCx+NRNA==
-Date: Tue, 22 Dec 2026 23:15:15 +0800
+	b=nvGv62DaQwn0DABYPYmfHWf6UwD3cLOoUAkCNOWNBfYtsN0LGV5v8Fmp3rhZqJjuZ
+	 bpRls0dxN2r6swA74NAGafHroaIw3pG5NaN00jUtOhmb5wOgvcP2m49SNtKi7zAwDt
+	 ehCuHL6k+yoVublGsIPjfuHit8eIV2/Kj7BCm1R/e1hlf9PbQLbkOjxFx2CWQ4u0KY
+	 xv77yHkwRendmF1QCIuVIrrfXjf09X2fs+YPb++2T4nlUtcpYpVwawYHjDS7lJjvcW
+	 bQ7oOwlZ3t1xGMpCZ63JNbvsgPq+oazkHaMxpuGyaakiZO1+dslWeUo+yimm0KlnXe
+	 HC6UWJ23cw3Vg==
+Date: Wed, 23 Dec 2026 00:41:26 +0800
 From: Zorro Lang <zlang@kernel.org>
 To: Anand Jain <asj@kernel.org>
 Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
 	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
 	linux-f2fs-devel@lists.sourceforge.net
-Subject: Re: [PATCH v3 05/20] fstests: add _require_fanotify_fid
-Message-ID: <ayqPSjDrKj8nIzvB@zlang-mailbox>
+Subject: Re: [PATCH v3 08/20] fstests: verify fanotify isolation on cloned
+ filesystems
+Message-ID: <ayqXqT7vOmRtL-GW@zlang-mailbox>
 Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
 	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
 	linux-f2fs-devel@lists.sourceforge.net
 References: <20261213-f_fsid-v3-0-528f214bf54b@kernel.org>
- <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
+ <20261213-f_fsid-v3-8-528f214bf54b@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -64,198 +65,215 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-f_fsid-v3-5-528f214bf54b@kernel.org>
+In-Reply-To: <20261213-f_fsid-v3-8-528f214bf54b@kernel.org>
 
-On Sun, Dec 13, 2026 at 11:20:08PM +0530, Anand Jain wrote:
-> fanotify fid support may not be compiled into the kernel or older
-> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
-> fid is disabled / unsupported.
+On Sun, Dec 13, 2026 at 11:20:11PM +0530, Anand Jain wrote:
+> Verify that fanotify events are correctly routed to the appropriate
+> watcher when cloned filesystems are mounted.
+> Helps verify kernel's event notification distinguishes between devices
+> sharing the same FSID/UUID.
 > 
 > Signed-off-by: Anand Jain <asj@kernel.org>
 > ---
-
-I think this patch should unify its semantics, is the series ultimately
-aiming to require "fanotify" or "fanotify fid" ? For example ...
-
->  common/rc     | 16 ++++++++++++++++
->  src/Makefile  |  1 +
->  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  3 files changed, 60 insertions(+), 3 deletions(-)
+>  tests/generic/901     | 143 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>  tests/generic/901.out |   7 +++
+>  2 files changed, 150 insertions(+)
 > 
-> diff --git a/common/rc b/common/rc
-> index 83a371fd7f48..7380572f4d54 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
->  	esac
->  }
->  
-> +# this test requires that the kernel supports fanotify
+> diff --git a/tests/generic/901 b/tests/generic/901
+> new file mode 100644
+> index 000000000000..b2ff92bd3248
+> --- /dev/null
+> +++ b/tests/generic/901
+> @@ -0,0 +1,143 @@
+> +#! /bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (c) 2026 Anand Jain <asj@kernel.org>.  All Rights Reserved.
+> +#
+> +# FS QA Test No. 901
+> +# Verify fanotify FID functionality on cloned filesystems by setting up
+> +# watchers and making sure notifications are in the correct logs files.
+> +
+> +. ./common/preamble
+> +
+> +_begin_fstest auto quick mount tempfsid
+> +
+> +_require_test
+> +_require_loop
+> +_require_command "$SEMANAGE_PROG" semanage
 
-This comment ^^ require fanotify
+There's an interesting catch here: you need this command to handle SELinux
+in enforcing mode, yet if a system doesn't have the SELinux tools, it probably
+doesn't have SELinux enabled either :-D
 
-
-> +_require_fanotify_fid()
-
-then this function name require fanotify fid
-
+> +_require_command "$FSNOTIFYWAIT_PROG" fsnotifywait
+> +_require_fanotify_fid
+> +_require_unique_f_fsid
+> +
+> +_cleanup()
 > +{
-> +	$here/src/feature -F
-> +	case $? in
-> +	0)
-> +		;;
-> +	1)
-> +		_notrun "fanotify FID not supported"
-> +		;;
-> +	*)
-> +		_fail "unexpected error testing for fanotify support"
-> +		;;
-> +	esac
+> +	cd /
+> +	[[ -n $pid1 ]] && { kill -TERM "$pid1" 2> /dev/null; wait $pid1; }
+> +	[[ -n $pid2 ]] && { kill -TERM "$pid2" 2> /dev/null; wait $pid2; }
+> +
+> +	if [ "$semanage_added" = "yes" ]; then
+> +		$SEMANAGE_PROG permissive -d unconfined_t >/dev/null 2>&1 || true
+> +	fi
+> +
+> +	_unmount $mnt1 $mnt2 >/dev/null 2>&1
+> +	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
+> +	rm -r -f $tmp.*
 > +}
 > +
->  _require_fanotify_ioerrors()
->  {
->  	local x
-> diff --git a/src/Makefile b/src/Makefile
-> index a1fc38d88b8a..a6cfafd57878 100644
-> --- a/src/Makefile
-> +++ b/src/Makefile
-> @@ -108,6 +108,7 @@ endif
->  
->  ifeq ($(HAVE_FANOTIFY_FID),yes)
->       LINUX_TARGETS += fs-monitor
-> +     LCFLAGS += -DHAVE_FANOTIFY_FID
-
-This definition is "fanotify fid" related
-
->  endif
->  
->  ifeq ($(HAVE_LIBBTRFSUTIL), true)
-> diff --git a/src/feature.c b/src/feature.c
-> index 7df36acf4caf..ac546d408cb0 100644
-> --- a/src/feature.c
-> +++ b/src/feature.c
-> @@ -19,6 +19,7 @@
->   *
->   * Test for machine features
->   *   -A  test whether AIO syscalls are available
-> + *   -F  test whether fanotify FID syscalls are available
-
-this option is "fanotify fid" related
-
->   *   -r  test whether mount_setattr syscall is supported
->   *   -R  test whether IO_URING syscalls are available
->   *   -o  report a number of online cpus
-> @@ -46,6 +47,10 @@
->  #include <liburing.h>
->  #endif
->  
-> +#ifdef HAVE_FANOTIFY_FID
-> +#include <sys/fanotify.h>
-> +#endif
-> +
->  #include "vfs/missing.h"
->  
->  #ifndef USRQUOTA
-> @@ -68,7 +73,7 @@ usage(void)
->  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
->  	fprintf(stderr, "       feature [-v] -c <file>\n");
->  	fprintf(stderr, "       feature [-v] -t <file>\n");
-> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
-> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
->  	exit(1);
->  }
->  
-> @@ -224,6 +229,34 @@ check_aio_support(void)
->  #endif
->  }
->  
-> +static int
-> +check_fanotify_support(void)
-
-this function calls "fanotify" support
-
+> +# Run fsnotifywait in unbuffered mode to watch filesystem-wide create events
+> +monitor_fanotify()
 > +{
-> +#ifdef HAVE_FANOTIFY_FID
-> +	int fd;
+> +	local mmnt=$1
+> +	exec stdbuf -oL $FSNOTIFYWAIT_PROG -m -F -S -e create "$mmnt" 2>&1
+> +}
 > +
-> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
+> +# Transform f_fsid into the hi.lo format used in fanotify FID logs
+> +fsid_to_fid_parts()
+> +{
+> +	local fsid=$1
+> +	# Pad to 16 hex chars (64-bit), then split into two 32-bit halves
+> +	local padded=$(printf '%016x' "0x${fsid}")
+> +	local hi=$(printf '%x' "0x${padded:0:8}")   # strips leading zeros
+> +	local lo=$(printf '%x' "0x${padded:8:8}")   # strips leading zeros
+> +	echo "${hi}.${lo}"
+> +}
+> +
+> +rm -rf $TEST_DIR/$seq 2>/dev/null
+> +mkdir -p $TEST_DIR/$seq
+> +# Create base loop device and its clone
+> +devs=()
+> +_create_cloned_loop_devs devs
+> +mnt1=$TEST_DIR/$seq/mnt1
+> +mnt2=$TEST_DIR/$seq/mnt2
+> +mkdir -p $mnt1
+> +mkdir -p $mnt2
+> +
+> +# Mount both base and clone filesystems using required clone mount options
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1 || \
+> +						_fail "Failed to mount dev1"
+> +_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 || \
+> +						_fail "Failed to mount dev2"
+> +
+> +# Fetch filesystem IDs to verify the kernel can differentiate between them
+> +fsid1=$(stat -f -c "%i" $mnt1)
+> +fsid2=$(stat -f -c "%i" $mnt2)
+> +
+> +log1=$tmp.fanotify1
+> +log2=$tmp.fanotify2
+> +
+> +pid1=""
+> +pid2=""
+> +echo "Setup FID fanotify watchers on both mnt1 and mnt2"
+> +
+> +# Permit unconfined_t domains when SELinux is enforcing to prevent fanotify
+> +# blockages
+> +semanage_added="no"
+> +if [ "$(getenforce 2>/dev/null)" = "Enforcing" ]; then
+> +	if ! $SEMANAGE_PROG permissive -l | grep -q "unconfined_t"; then
+> +		$SEMANAGE_PROG permissive -a unconfined_t >/dev/null 2>&1 && \
+> +							semanage_added="yes"
 
-but it checks "FAN_REPORT_FID".
+In fstests, modifying global SELinux state inside a single test is generally
+discouraged because it can cause side effects, is there a less intrusive
+approach? Also, we can't assume SELinux is present or configured a certain way
+in users' test environments.
 
-So overall, this patch mixes fanotify with the narrower fanotify_fid
-concept, I think it should be unified in one direction.
+Maybe just _notrun if getenforce gets Enforcing?
+  grep -q "Enforcing" <(getenforce 2>/dev/null) && _notrun "..."
+
+> +	fi
+> +fi
+> +
+> +# Start asynchronous fanotify monitors
+> +( monitor_fanotify "$mnt1" > "$log1" ) &
+> +pid1=$!
+
+pid1=$! captures the subshell PID of ( monitor_fanotify ... ) &, so killing
+$pid1 does not guarantee that fsnotifywait won't be left behind.
+
+> +( monitor_fanotify "$mnt2" > "$log2" ) &
+
+same
+
+> +pid2=$!
+> +sleep 2
+> +
+> +if ! kill -0 "$pid1" 2>/dev/null || ! kill -0 "$pid2" 2>/dev/null; then
+
+Even if kill -0 says $pid1 and $pid2 are alive, that doesn't guarantee
+fsnotifywait has already set up its fanotify watch.
+
+If you don't want this patch to block the whole patchset, we can group it
+with the previous high-risk one for follow-up review. Once you update
+patch 05/20 and rebase, we can merge this series right away. It's already
+pretty big and has been sitting around long enough. What do you think?
 
 Thanks,
 Zorro
 
-> +	if (fd >= 0) {
-> +		close(fd);
-> +		return 0;
-> +	}
+> +	cat "$log1"
+> +	cat "$log2"
+> +	_fail "$FSNOTIFYWAIT_PROG setup failed"
+> +fi
 > +
-> +	/*
-> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
-> +	 * is not supported.
-> +	 */
-> +	if (errno == ENOSYS || errno == EINVAL)
-> +		return 1;
+> +echo "Trigger file creation on mnt1"
+> +touch $mnt1/file_on_mnt1
+> +sync
+> +sleep 1
 > +
-> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
-> +		strerror(errno));
-> +	return 2;
-> +#else
-> +	/* fanotify support was unavailable at build time */
-> +	return 1;
-> +#endif
-> +}
+> +echo "Trigger file creation on mnt2"
+> +touch $mnt2/file_on_mnt2
+> +sync
+> +sleep 1
 > +
->  static int
->  check_uring_support(void)
->  {
-> @@ -279,6 +312,7 @@ main(int argc, char **argv)
->  {
->  	int	c;
->  	int	Aflag = 0;
-> +	int	Fflag = 0;
->  	int	cflag = 0;
->  	int	tflag = 0;
->  	int	gflag = 0;
-> @@ -295,11 +329,14 @@ main(int argc, char **argv)
->  	int	oflag = 0;
->  	char	*fs = NULL;
->  
-> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
-> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
->  		switch (c) {
->  		case 'A':
->  			Aflag++;
->  			break;
-> +		case 'F':
-> +			Fflag++;
-> +			break;
->  		case 'c':
->  			cflag++;
->  			break;
-> @@ -355,7 +392,7 @@ main(int argc, char **argv)
->  		if (optind != argc-1)	/* need a device */
->  			usage();
->  		fs = argv[argc-1];
-> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
-> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
->  		if (optind != argc)
->  			usage();
->  	} else
-> @@ -383,6 +420,9 @@ main(int argc, char **argv)
->  	if (Aflag)
->  		return(check_aio_support());
->  
-> +	if (Fflag)
-> +		return(check_fanotify_support());
+> +echo "Verify fsid in the fanotify"
+> +kill $pid1 $pid2
+> +wait $pid1 $pid2 2>/dev/null
+> +pid1=""
+> +pid2=""
 > +
->  	if (rflag)
->  		return(check_mount_setattr_support());
->  
+> +e_fsid1=$(fsid_to_fid_parts "$fsid1")
+> +e_fsid2=$(fsid_to_fid_parts "$fsid2")
+> +
+> +# Dump debug details to the full log
+> +echo $fsid1 $e_fsid1 $fsid2 $e_fsid2 >> $seqres.full
+> +cat $log1 >> $seqres.full
+> +cat $log2 >> $seqres.full
+> +
+> +# Ensure monitor 1 only captured events belonging to mnt 1 and fsid 1
+> +if grep -qF "$e_fsid1" "$log1" && ! grep -qF "$e_fsid2" "$log1"; then
+> +	echo "SUCCESS: mnt1 events found"
+> +else
+> +	[ ! -s "$log1" ] && echo "  - mnt1 received no events."
+> +	grep -qF "$e_fsid2" "$log1" && echo "  - mnt1 received event from mnt2."
+> +fi
+> +
+> +# Ensure monitor 2 only captured events belonging to mnt 2 and fsid 2
+> +if grep -qF "$e_fsid2" "$log2" && ! grep -qF "$e_fsid1" "$log2"; then
+> +	echo "SUCCESS: mnt2 events found"
+> +else
+> +	[ ! -s "$log2" ] && echo "  - mnt2 received no events."
+> +	grep -qF "$e_fsid1" "$log2" && echo "  - mnt2 received event from mnt1."
+> +fi
+> +
+> +_exit 0
+> diff --git a/tests/generic/901.out b/tests/generic/901.out
+> new file mode 100644
+> index 000000000000..414e12d10b27
+> --- /dev/null
+> +++ b/tests/generic/901.out
+> @@ -0,0 +1,7 @@
+> +QA output created by 901
+> +Setup FID fanotify watchers on both mnt1 and mnt2
+> +Trigger file creation on mnt1
+> +Trigger file creation on mnt2
+> +Verify fsid in the fanotify
+> +SUCCESS: mnt1 events found
+> +SUCCESS: mnt2 events found
 > 
 > -- 
 > 2.43.0
