@@ -1,62 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924827;
-	b=cyosBJ+NRaj36clrHuGcdyFclp9d8uHQvHr45tFg6zjgLYVKB0olQ+5Yxnwj4/tGPruw
-	 /3WxgHg3b1b0KF+JhjPRjznPU4PBnSnQOP47rMAlOPltClXes1naT7sRnPyqmYvSmpXJQ
-	 odVKqaJAto6kOwhM6Wg/IXfFT/AZrGZNbt2HcmrI1Brv5Cgn8CkSdMRjz//lZUvIgcTpU
-	 I8WbrNFB/MYBfHNp0Hfx4NfbD09qz2iw1G8VYW+XW6Lz1Q+jBWOCtCAv9NiHj6XM+1tua
-	 QLlM25Ew3KG3l1GYzUpEcqgLAyh8O+Cuxn0dHu7eQcxegqFcrDV0Ldv3bGp+Qt1SOTg==
+	t=1797927564;
+	b=RCv1X9aKh2sfGjovRcOsZFQo4xSPt0loRyZP3E+hXkG1hOzLrOsrEg/YPyFPVjeiING1
+	 N/Ngq3i8/f1zqWmdy1QT4kz7bLiuw61/ZnxH2l3c6qpDhkF8KxWAwxjucQeAK8jnG+Av2
+	 mWF/r3BWXEYoDznzOX1uWDhwLveQQ2VqZzGPoUcXyLoqioGWvY5si7fJnI5yVEa2jfyka
+	 INePOvLW4HoAYb/awLbLsTMTwuxZqBt1ek8a0d8E4ZsHvhQF5KRqpwZmKrjs9XO2EbtNE
+	 /Gr+sMcc9Tf3Ze5zr22bItnsAQ7Pg98cEGUeYjMsSFz7543VL6SEIEjlCEFnOjnxtpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924827;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=t5Xlh9pn7rhW8pKa82uGxFNmF6ryo1gcLdKpKKulLJM=;
-	b=qFHS4yar8vyoDQmPKkzhPwdVMLqRYaonpBDoKKmySJCrT/HJLySd5Dxl8SulKNaKN8vg
-	 oaX4ZCg2ePFM0CXz6CQJJXrmkykWMTkS2XpbxGtrIDX5rlKdJ1UslKCPCaa7QXlSXp2Ml
-	 du0oN+G/Dd+W4XqpiUAmReVK+PILou61CKfpnmaAOul0k61YR7Wy5kY/VGX/0FsWedIzg
-	 Vd4pdOeg4z6kFdLSUI7CPE8VcGI8V72Sax/qOIuZtS6zO8FaPtaGRg821onw19WSbH4ZC
-	 teD0et/y1+6aTyzTFmPzzxpdLN8Fp36NweeMSTTRmzzCRiuIxVvoSj2kZ/c75vS7IcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927564;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=6eRDtpiWLfCo9T1wBovW+X3oAteR4R7eaKb1pv/ib4o=;
+	b=rQALGzDSMUAaUnEmS7mcVoZdrI1c6s73g8m7YZEJZFlRLB8S+lDZ+o4dwSuVd/LCWu39
+	 QTqq+bZdOjqgFpTK8gJv6VSaS2MaRG5F4C+6Tq3U93FsjRhqmlImFd5V464Xgy4gKvQZB
+	 /UGol8SV2Rxc7UQ648LG9yqg62UbexokSIBazcmlLdvWnCgul2bPvGi2RJ/ryP3qjYjac
+	 uEbkFdBF6b5r53NyjHUOpyEqDQLCkWtcVgahzqjfGBEbvl3Y7nfr+VjGuSrMgFIrvnyt1
+	 w8m0in8nOTDpFpPRHW5GPTGBFWceAPYPjAGESXbVhjsklq8Hbhihv+uOcGQYNjvTWkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQsJzC3E;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2171606A31A;
-	Tue, 22 Dec 2026 07:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2171606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qQsJzC3E
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=t5Xlh9pn7rhW8pKa82uGxFNmF6ryo1gcLdKpKKulLJM=; b=qQsJzC3EAGbGxT2tCc+LaWOYXt
-	LYMOl3bOVaeb/oUNs7/dbOcrJcWFPgBZ+xeUySLsgZgLS3BjVvaRikYq0lS4aCdTGiZsZb705dbnC
-	sIWnkzGUYjx001R03+yn709r4VVPS3BcsvOWmkTliUgdxvLNrCbfciLO3zC8dMLOQjTDW3i1pjvQl
-	VBf3VLGOm9M7aA9QJdnCg1l4YjY7zULaw9HyZSW3KgIitrOys/IfLOIims/yVnn5aRlIldvz+OmMY
-	32wVS3ZZPGDmIdqR0Jdb+0a2ZleR2i3xLdae4kK7iqtJ6j5EIp8OMozidKabmpsnf05G4s+B8BK0Z
-	gCDYhe/Q==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfuNW-00000009xa9-0zaZ;
-	Tue, 22 Dec 2026 07:33:46 +0000
-Date: Mon, 21 Dec 2026 23:33:46 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org,
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	Christoph Hellwig <hch@infradead.org>,
-	Zhang Yi <yi.zhang@huawei.com>
-Subject: Re: [PATCH v3] generic: kill a truncate just before it zeroes the
- EOF block
-Message-ID: <ayon2kfYZOvmY_kz@infradead.org>
-References: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D23B606A333;
+	Tue, 22 Dec 2026 08:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D23B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 71A8768D4E; Tue, 22 Dec 2026 09:19:20 +0100 (CET)
+Date: Tue, 22 Dec 2026 09:19:20 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: fsdevel <linux-fsdevel@vger.kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	linux-btrfs <linux-btrfs@vger.kernel.org>,
+	linux-f2fs <linux-f2fs-devel@lists.sourceforge.net>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	linux-xfs <linux-xfs@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com
+Subject: Re: [PATCH v23 11/27] xfs: don't read-modify inode flags
+Message-ID: <20261222081920.GA12315@lst.de>
+References: <20261221174645.47242-1-aalbersh@kernel.org> <20261221174645.47242-12-aalbersh@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -68,12 +56,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221-generic-kill-zeroing-v3-1-b916184ef4cd@northecho.dev>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261221174645.47242-12-aalbersh@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Looks good.  While the Sashiko comment is technically correct, I don't
-see any good way how we could cater for random background writeback
-to come in here.  The solution is to not run xfstests concurrently
-with other page cache intensive work..
+I think this should go into the xfs tree ASAP as a bug fix.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
