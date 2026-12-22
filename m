@@ -1,63 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797910680;
-	b=C/6/9svY+ER67zRTy0JmJt1TbEUjlJmjqcdVVFIcb+PKf9gYeN1WzCM8MVWqV88jIjKr
-	 t1ApBssxAtGNmNZnrSnFV9ntLVu8zKFAZH8owJSydRbw13gUara4kbjPJcIjJowYaI4M4
-	 i1nLnWClS6IaZDSwoQxkyO0u11qFTELBEvFYK9HxJZ5taXp+jBIPvGL8M9xztxp7UEJZ1
-	 /mrIiat6n4K1BP6oEFJVLzHgpJUXbmIBacDjsUx1m4I8bFwTTvxxSqKiEtS+pm3Wgnb3O
-	 bcg8gjoJGxjONDY9QsllmHb/y+NhQNB+63IJsvHRgHCreX9xQ2cZ3K7zdpGN3jLGQaA==
+	t=1797910692;
+	b=cU6EJklsi7m0yhkCdlJDb1kcHvIdkRHPir0xdsXcJkVfgIJ57xIsV/tNXjsTKAiOm7NH
+	 OtKtLnM+LKN34Hh0iqrVl3geupPvmznjqWp75CGnzc3YLf9knIcUSduFgQCCAnWOVu0Jp
+	 EJ6zQPkN+R/aqzJLvnovpSjDGX1X2c+/yIvKA2Arkt2heGoYilHLcap4/tP3e/+FyeJzb
+	 JAYew1KIG3CyKBOb0tnt3qFhc64E7kGCS/24JzGHIGKcyj/kCBtHRIpqYq9nTVKey9PMH
+	 lG7UdDFByUlhh64EcCbN2cyZH7Fj4mnsVP31ui4Z0cpVRKi7NiNaa6fAYi6SsJqy67w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797910680;
-	h=DMARC-Filter:DKIM-Signature:To:Subject:X-Original-From:Date:
-	 In-Reply-To:X-Lms-Return-Path:References:Cc:Message-Id:Content-Type:
-	 From:Mime-Version:Content-Transfer-Encoding;
-	bh=vzwMQhFPWZUJLLx2a1z1onT2ohqNc1nw90wPBhpFqNw=;
-	b=wVBKkNp0/nw7sdfjIOr1ZMAQAkdlKkYiF1vKb0bJNKte52BknbC5bCkyZiim7jn2jiQ8
-	 qmwbx8ey2kT6Xn7m2cMmDn27tVAUIRR/Hr4Jvv9UteigV/xo2z8W9FzjHNtcoTcRzGbuF
-	 wgw7pU30+3IRQ6wt1oOS8clGdpvazdASxXrVhq362j6j7uRKq5dYO1ElkEdgTpTPXnB99
-	 LCVgnJ8LMvPHqAxOhE/pLbsoloUA2UOkBe/wd+fuIlEJnivqBdbXniIKw76nAI7jOKflT
-	 Nqd4FhLoC0C5LJXNJMuc9PfugHC/DAF3GB/9k3A2aW+eik49GG8HDDRXX2o/OebATJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910692;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Mime-Version:
+	 X-Lms-Return-Path:Cc:In-Reply-To:Content-Transfer-Encoding:Message-Id:
+	 X-Original-From:Content-Type:References:To;
+	bh=7tvAqHHEWPFR+uRy5mRA9h1O0q66zP7PrvQbXS9NM2I=;
+	b=FdyL2aSl+dYtRy9FNx1IogPn2+isyDW6A0WmHCI2DDPtSF1gGVgzguA5XPsAz0P8bBzp
+	 FrA5E/jfMc1ArM8lIIB/S2VPhpcBVi5q525at2pgPp7HnfD5sjkWJhogChwlGmIg70hsV
+	 dzE1zpWwDzKZzGQkwVQFp+pwX78379wGJVGoNK4p7fa3lETYWIjjY4LeQ2t+7YiSPAMrg
+	 5rk1Vb75iFqwYdJuLQ87pMapZw8O0SnJjpit7Wu3rNiv2ycVWePLWmlkMW0J9WFMheHam
+	 qccF+dvdzEZNevRzvYrrM0WWi7CCKdXA1sHf6lH4XoQVLZwq4dJ0uesSHJmG3+0vHKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qr27YlpP;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bRhm5rhd;
+	arc=none smtp.remote-ip=209.127.231.113
+Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0939606A333
-	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0939606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684AB606A334
+	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 03:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 684AB606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qr27YlpP
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=bRhm5rhd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797910674; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1797910686; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=vzwMQhFPWZUJLLx2a1z1onT2ohqNc1nw90wPBhpFqNw=;
- b=qr27YlpPEo2a7defUXOzNVwORpP2u+jcLtrth/qxXFenHjF7x8nXvoFgxSLRqZ3Dci0nHO
- sods4goi4fwEczUITcX6H53fBJdOODM/cBX9fxtcegoEco2SHgfxlVh4+BeWCmCZcUwGVk
- ekod7BRqLmlhbBxxRfSSS8ZwPAax1K4WVTnFdy40CT8Tc6fyB/83S7D/dDZfesBwD25ODi
- gK7gLKcb6ANXKY/y7+RqIvABDs71JXHF1Ok/bfcbq17+RlGqhcxVG3OTucwysf8ckvkMmA
- Ttf3/tSoO0XLWfK3lIG2/jb+nfYTYtpe9rjduuqR/H2zWc30pmEBWS21qdcIug==
-To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
-Subject: [PATCH v4 3/4] jbd2, ext4: track fast commit ineligibility on jbd2 transactions
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-Date: Tue, 22 Dec 2026 11:37:09 +0800
-In-Reply-To: <20261222113706.1478467-1-maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b29f090+41b96d+vger.kernel.org+maxing.lan@bytedance.com>
-References: <20261222113706.1478467-1-maxing.lan@bytedance.com>
-Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Message-Id: <20261222113706.1478467-4-maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+ bh=7tvAqHHEWPFR+uRy5mRA9h1O0q66zP7PrvQbXS9NM2I=;
+ b=bRhm5rhdZYariAd8rnWkpScEIV+SfBx/qHotEOHotdvvrhK48dcfRRMS3FMKREYiDy0Mbb
+ jTAOfyUGH3P4UeZ+EjNAdkv78kIhIZ7uAZHeX40Qesp+0XVVJe9rpIeGcvfB/qSpvoSa3e
+ naiwzwLaESddLMWz2rYHu8mzeB/JiUsSMkRyAhV/8v7xQzZBezV7qoFThG+A9Eeb93OSE+
+ qXUNi0gcWHbai0ihV0aodJX0LIFUPU8WgFp49hJX0n8+M5GVGPw5DRTbpspaVST/4AElBi
+ 4FOe5NY2M/uPF3gM65L1PfZFNP3aUmwT/nHN3MbFpsA4NPd1xJiJ30MHWQL1bg==
 From: "Xing Ma" <maxing.lan@bytedance.com>
+Subject: [PATCH v4 4/4] ext4: add KUnit coverage for fast commit tracking races
+Date: Tue, 22 Dec 2026 11:37:10 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -67,1272 +55,1115 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b29f09c+56857d+vger.kernel.org+maxing.lan@bytedance.com>
+Cc: "Zhang Yi" <yi.zhang@huawei.com>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, <linux-ext4@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261222113706.1478467-1-maxing.lan@bytedance.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261222113706.1478467-5-maxing.lan@bytedance.com>
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+References: <20261222113706.1478467-1-maxing.lan@bytedance.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
 
-Storing fast commit ineligibility on the superblock causes two races:
-an ineligible committing transaction suppresses tracking for a newer
-transaction, and cleanup clears the flag before a fallback full commit
-completes, leaving untracked updates eligible for fast commit.
+Add KUnit regression tests in fs/ext4/fast_commit-test.c covering the
+races and invariants introduced by the preceding three commits using
+mocked journal cleanup callbacks and existing KUnit static stubs:
 
-Move fast commit ineligibility onto jbd2's transaction_t and never
-clear it during a transaction's lifetime:
+- Verify ext4_fc_cleanup() clears ongoing commit flags while draining
+  both inode and dentry FC_Q_STAGING queues so subsequent tracking lands
+  on FC_Q_MAIN, and full-commit cleanup drops stale staging dentry and
+  inode updates covered by the committed tid while promoting newer ones.
+- Exercise concurrent leader and waiter ext4_fc_commit() threads so
+  updates staged during an in-flight fast commit are committed by a
+  follow-up fast commit with valid TLV payloads and CRCs.
+- Verify 64-bit batch counters do not wrap past 2^31 fallbacks or
+  truncate across U32_MAX, and full-commit completion of an older
+  transaction returns -EALREADY for that transaction's waiter without
+  letting a newer transaction's waiter skip committing.
+- Verify fallback cleanup without leaking ongoing flags or advancing
+  j_fc_committed_tid, -EIO propagation on aborted journals, and
+  jbd2_journal_abort() waking a waiter sleeping on j_fc_wait.
+- Verify per-transaction ineligibility isolation, reserved-handle
+  propagation via jbd2_journal_start_reserved(), detached-handle
+  fallback, mixed-queue CREAT -EAGAIN fallback, and handleless
+  create-only inode eviction racing with data flush.
 
-- Mark the handle's transaction via jbd2_fc_mark_ineligible() and carry
-  h_fc_ineligible across handle restarts and reserved-handle attachment;
-  place t_fc_ineligible with transaction_t's read-mostly tail fields.
-- For handleless or detached-handle callers, mark j_running_transaction
-  under j_state_lock or set JBD2_FAST_COMMIT_INELIGIBLE_NEXT so the next
-  transaction starts ineligible; clear JBD2_FAST_COMMIT_INELIGIBLE_NEXT
-  in jbd2_journal_flush() once the journal is emptied and JBD2_FLUSHED
-  is set.
-- Convert fc_ineligible_reason_count[] to atomic_t to avoid racy
-  concurrent increments outside s_fc_lock.
-- Tag dentry updates with fcd_tid so full-commit cleanup drops stale
-  staging dentry and inode updates already covered by the committed tid
-  before splicing newer staging updates into FC_Q_MAIN.
-- In ext4_fc_snapshot_inodes(), recheck jbd2_fc_journal_ineligible()
-  under s_fc_lock before pinning main and create-only inodes with
-  EXT4_STATE_FC_COMMITTING in one pass (falling back with -EAGAIN if a
-  CREAT entry's inode is on FC_Q_STAGING and missed ordered data flush),
-  and route linked-inode eviction through __ext4_clear_inode(inode,
-  true) -> ext4_fc_del_evict() under a single s_fc_lock acquisition.
-- Mark resize, migrate, and xattr handles (including inode-body EA inode
-  references and i_extra_isize EA expansion) before mutations or credit
-  extensions can restart them onto a new transaction, while preserving
-  the pre-flush ioctl fallback when a resize returns before starting a
-  handle.
-
-Adapt existing KUnit tests to the transaction-owned state; new race
-coverage follows in the next patch.
-
-Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
-Suggested-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- fs/ext4/ext4.h              |   6 +-
- fs/ext4/fast_commit-test.c  | 138 +++++++++++--------------
- fs/ext4/fast_commit.c       | 198 +++++++++++++++++++++++-------------
- fs/ext4/fast_commit.h       |   3 +-
- fs/ext4/inode.c             |   5 +-
- fs/ext4/ioctl.c             |  15 ++-
- fs/ext4/migrate.c           |   1 +
- fs/ext4/namei.c             |   4 +-
- fs/ext4/resize.c            |   5 +
- fs/ext4/super.c             |  14 ++-
- fs/ext4/xattr.c             |  48 ++++++---
- fs/jbd2/journal.c           |  51 ++++++++++
- fs/jbd2/transaction.c       |  10 ++
- include/linux/jbd2.h        |  22 ++++
- include/trace/events/ext4.h |  10 +-
- 15 files changed, 344 insertions(+), 186 deletions(-)
+Changes in v4:
+- Remove stub_fc_clear_commit_ongoing() and its static-stub counters
+  after dropping the production wrapper in Patch 1.
+- Assert observable post-cleanup invariants directly in
+  test_fc_cleanup_and_stats() (jbd2_fc_commit_ongoing() cleared,
+  FC_Q_STAGING drained, and subsequent tracking landing on FC_Q_MAIN)
+  and count cleanups via atomic_t fc_cleanup_calls in
+  test_j_fc_cleanup_cb().
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 27728802159c6..03aa3ee2d910d 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -1882,7 +1882,6 @@ struct ext4_sb_info {
- 	struct buffer_head *s_fc_bh;
- 	struct ext4_fc_stats s_fc_stats;
- 	struct ext4_fc_snap_stats s_fc_snap_stats;
--	tid_t s_fc_ineligible_tid;
- #ifdef CONFIG_EXT4_DEBUG
- 	int s_fc_debug_max_replay;
- #endif
-@@ -1975,7 +1974,6 @@ static inline int ext4_get_resgid(struct ext4_super_block *es)
-  */
- enum {
- 	EXT4_MF_MNTDIR_SAMPLED,
--	EXT4_MF_FC_INELIGIBLE,	/* Fast commit ineligible */
- 	EXT4_MF_JOURNAL_DESTROY	/* Journal is in process of destroying */
- };
- 
-@@ -3140,6 +3138,7 @@ void ext4_fc_init(struct super_block *sb, journal_t *journal);
- void ext4_fc_init_inode(struct inode *inode);
- void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t start,
- 			 ext4_lblk_t end);
-+bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle);
- void __ext4_fc_track_unlink(handle_t *handle, struct inode *inode,
- 	struct dentry *dentry);
- void __ext4_fc_track_link(handle_t *handle, struct inode *inode,
-@@ -3153,6 +3152,7 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry);
- void ext4_fc_track_inode(handle_t *handle, struct inode *inode);
- void ext4_fc_mark_ineligible(struct super_block *sb, int reason, handle_t *handle);
- void ext4_fc_del(struct inode *inode);
-+void ext4_fc_del_evict(struct inode *inode);
- bool ext4_fc_replay_check_excluded(struct super_block *sb, ext4_fsblk_t block);
- void ext4_fc_replay_cleanup(struct super_block *sb);
- int ext4_fc_commit(journal_t *journal, tid_t commit_tid);
-@@ -3164,7 +3164,6 @@ int ext4_fc_record_regions(struct super_block *sb, int ino,
- #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
- void ext4_fc_set_snap_err_test(int *snap_err, int err);
- bool ext4_fc_disabled_test(struct super_block *sb);
--bool ext4_fc_eligible_test(struct super_block *sb);
- void ext4_fc_snap_stats_update_max_test(atomic64_t *stat, u64 value);
- void ext4_fc_wake_inode_state_test(struct inode *inode, int bit);
- u8 *ext4_fc_reserve_space_test(struct super_block *sb, int len, u32 *crc);
-@@ -3284,6 +3283,7 @@ extern u32  ext4_dio_alignment(struct inode *inode);
- extern int  ext4_getattr(const struct mnt_idmap *, const struct path *,
- 			 struct kstat *, u32, unsigned int);
- extern void ext4_evict_inode(struct inode *);
-+void __ext4_clear_inode(struct inode *inode, bool mark_fc_ineligible);
- extern void ext4_clear_inode(struct inode *);
- extern int  ext4_file_getattr(const struct mnt_idmap *, const struct path *,
- 			      struct kstat *, u32, unsigned int);
+ fs/ext4/fast_commit-test.c | 871 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 850 insertions(+), 21 deletions(-)
+
 diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
-index 57e93c1887fa6..f1ae2bde37ee7 100644
+index f1ae2bde37ee7..84738e0b26b98 100644
 --- a/fs/ext4/fast_commit-test.c
 +++ b/fs/ext4/fast_commit-test.c
-@@ -1147,23 +1147,23 @@ static void test_fc_init_and_eligibility(struct kunit *test)
- 	KUNIT_EXPECT_TRUE(test, list_empty(&ei->i_fc_dilist));
- 	KUNIT_EXPECT_NULL(test, ei->i_fc_snap);
+@@ -8,7 +8,9 @@
+ #include <linux/backing-dev.h>
+ #include <linux/blkdev.h>
+ #include <linux/buffer_head.h>
++#include <linux/completion.h>
+ #include <linux/dcache.h>
++#include <linux/delay.h>
+ #include <linux/fs.h>
+ #include <linux/fs_context.h>
+ #include <linux/iversion.h>
+@@ -17,6 +19,7 @@
+ #include <linux/mm.h>
+ #include <linux/pagemap.h>
+ #include <linux/quotaops.h>
++#include <linux/sched/task.h>
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+@@ -118,10 +121,18 @@ struct fc_test_ctx {
+ 	int fc_get_buf_calls;
+ 	bool fail_fc_wait_bufs;
+ 	int submit_inode_data_err;
++	struct inode *evict_on_submit_data;
  
--	/* 3) ext4_fc_disabled and ext4_fc_eligible transitions */
-+	/* 3) ext4_fc_disabled and ext4_fc_handle_eligible transitions */
- 	KUNIT_EXPECT_FALSE(test, ext4_fc_disabled_test(sb));
--	KUNIT_EXPECT_TRUE(test, ext4_fc_eligible_test(sb));
-+	KUNIT_EXPECT_TRUE(test, ext4_fc_handle_eligible(sb, &ctx->handle));
- 
- 	ctx->sbi->s_mount_state |= EXT4_FC_REPLAY;
- 	KUNIT_EXPECT_TRUE(test, ext4_fc_disabled_test(sb));
--	KUNIT_EXPECT_FALSE(test, ext4_fc_eligible_test(sb));
-+	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, &ctx->handle));
- 	ctx->sbi->s_mount_state &= ~EXT4_FC_REPLAY;
- 
--	ext4_set_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-+	ctx->running_txn.t_fc_ineligible = true;
- 	KUNIT_EXPECT_FALSE(test, ext4_fc_disabled_test(sb));
--	KUNIT_EXPECT_FALSE(test, ext4_fc_eligible_test(sb));
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-+	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, &ctx->handle));
-+	ctx->running_txn.t_fc_ineligible = false;
- 
- 	clear_opt2(sb, JOURNAL_FAST_COMMIT);
- 	KUNIT_EXPECT_TRUE(test, ext4_fc_disabled_test(sb));
--	KUNIT_EXPECT_FALSE(test, ext4_fc_eligible_test(sb));
-+	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, &ctx->handle));
- 	set_opt2(sb, JOURNAL_FAST_COMMIT);
- 
- 	/* 4) ext4_fc_set_snap_err preserves first error */
-@@ -1186,6 +1186,11 @@ static void test_fc_init_and_eligibility(struct kunit *test)
-  * =========================================================================
-  */
- 
-+static int fc_reason_count(struct ext4_sb_info *sbi, int reason)
-+{
-+	return atomic_read(&sbi->s_fc_stats.fc_ineligible_reason_count[reason]);
-+}
-+
- static void test_fc_mark_ineligible(struct kunit *test)
- {
+ 	unsigned int fc_submit_bh_calls;
+ 	unsigned int fc_submit_tail_calls;
+ 	unsigned int fc_flush_calls;
++	bool gate_flush;
++	struct completion flush_entered;
++	struct completion allow_flush;
++	unsigned int fallback_cleanup_calls;
++	unsigned int fallback_tid_mismatches;
++	unsigned int fallback_missing_full_flag;
++	atomic_t fc_cleanup_calls;
+ 	struct block_device *last_flushed_bdev;
+ 	unsigned int mark_inode_used_calls;
+ 	int last_marked_ino;
+@@ -792,6 +803,11 @@ static int stub_fc_issue_flush(struct block_device *bdev)
+ 	struct kunit *test = kunit_get_current_test();
  	struct fc_test_ctx *ctx = test->priv;
-@@ -1195,61 +1200,43 @@ static void test_fc_mark_ineligible(struct kunit *test)
- 	/* 1) No-op when fast commit is disabled */
- 	clear_opt2(sb, JOURNAL_FAST_COMMIT);
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
--	KUNIT_EXPECT_FALSE(test,
--			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_FALSE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_XATTR],
--			0U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_XATTR),
-+			0);
- 	set_opt2(sb, JOURNAL_FAST_COMMIT);
  
--	/* 2) Valid handle records t_tid and sets EXT4_MF_FC_INELIGIBLE */
-+	/* 2) Valid handle marks its transaction ineligible */
- 	ctx->running_txn.t_tid = 10;
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
--	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 10U);
--	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_XATTR],
--			1U);
--
--	/* 3) Higher TID advances s_fc_ineligible_tid; lower TID does not */
--	ctx->running_txn.t_tid = 15;
--	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, &ctx->handle);
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 15U);
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_RESIZE],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_XATTR),
-+			1);
++	if (READ_ONCE(ctx->gate_flush)) {
++		complete(&ctx->flush_entered);
++		if (!wait_for_completion_timeout(&ctx->allow_flush, 15 * HZ))
++			return -ETIMEDOUT;
++	}
+ 	ctx->fc_flush_calls++;
+ 	ctx->last_flushed_bdev = bdev;
+ 	return 0;
+@@ -803,20 +819,46 @@ static int mock_submit_inode_data_buffers(struct jbd2_inode *jinode)
+ 	struct ext4_sb_info *sbi = EXT4_SB(inode->i_sb);
+ 	struct fc_test_ctx *ctx = container_of(sbi->s_es, struct fc_test_ctx, es);
  
--	ctx->running_txn.t_tid = 12;
--	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, &ctx->handle);
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 15U);
--	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_RESIZE],
--			2U);
--
--	/* 4) NULL handle uses journal->j_running_transaction when present */
--	ctx->running_txn.t_tid = 20;
-+	/* 3) NULL handle marks the running transaction when present */
-+	ctx->running_txn.t_fc_ineligible = false;
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_NOMEM, NULL);
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 20U);
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_NOMEM],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_NOMEM),
-+			1);
- 
--	/* 5) NULL handle with no running transaction sets flag without tid update */
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
-+	/* 4) No running transaction leaves ineligibility for the next one */
- 	ctx->journal.j_running_transaction = NULL;
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RENAME_DIR, NULL);
- 	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
-+			  (ctx->journal.j_flags &
-+			   JBD2_FAST_COMMIT_INELIGIBLE_NEXT) != 0);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_RENAME_DIR],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_RENAME_DIR),
-+			1);
- 
-+	ctx->journal.j_flags &= ~JBD2_FAST_COMMIT_INELIGIBLE_NEXT;
- 	ctx->journal.j_running_transaction = &ctx->running_txn;
- 	ctx->running_txn.t_tid = 10;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
++	if (ctx->evict_on_submit_data) {
++		struct inode *evict = ctx->evict_on_submit_data;
++
++		ctx->evict_on_submit_data = NULL;
++		ext4_fc_del_evict(evict);
++	}
+ 	return ctx->submit_inode_data_err;
  }
  
- /* =========================================================================
-@@ -1260,7 +1247,6 @@ static void test_fc_mark_ineligible(struct kunit *test)
- static void test_fc_track_inode_and_range(struct kunit *test)
+ /*
+  * Wrapper for journal->j_fc_cleanup_callback used during ext4_fc_commit() tests.
+- * Calls the real ext4_fc_cleanup() and, on fallback commits (tid != 0), marks
+- * the mock transaction as committed so jbd2_complete_transaction() returns
++ * Calls the real ext4_fc_cleanup() and, on fallback commits (indicated by
++ * JBD2_FULL_COMMIT_ONGOING remaining set after fast-commit cleanup), marks the
++ * mock transaction as committed so jbd2_complete_transaction() returns
+  * immediately without waiting for a kjournald2 thread.
+  */
+ static void test_j_fc_cleanup_cb(journal_t *journal, int full, tid_t tid)
  {
++	struct super_block *sb = journal->j_private;
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	struct fc_test_ctx *ctx = container_of(sbi->s_es, struct fc_test_ctx, es);
++	bool expect_full = false;
++	u64 committed;
++
++	read_lock(&journal->j_state_lock);
++	committed = journal->j_fc_committed_tid;
++	if (!full && (journal->j_flags & JBD2_FAST_COMMIT_FALLBACK) &&
++	    (journal->j_flags & JBD2_FULL_COMMIT_ONGOING))
++		expect_full = true;
++	read_unlock(&journal->j_state_lock);
++
+ 	ext4_fc_cleanup_test(journal, full, tid);
+-	if (!full && tid != 0) {
++	atomic_inc(&ctx->fc_cleanup_calls);
++	if (expect_full) {
+ 		write_lock(&journal->j_state_lock);
++		ctx->fallback_cleanup_calls++;
++		if (journal->j_fc_committed_tid != committed)
++			ctx->fallback_tid_mismatches++;
++		if (!(journal->j_flags & JBD2_FULL_COMMIT_ONGOING))
++			ctx->fallback_missing_full_flag++;
+ 		journal->j_commit_request = tid;
+ 		journal->j_commit_sequence = tid;
+ 		write_unlock(&journal->j_state_lock);
+@@ -824,6 +866,62 @@ static void test_j_fc_cleanup_cb(journal_t *journal, int full, tid_t tid)
+ 	}
+ }
+ 
++struct fc_waiter_ctx {
++	struct kunit *test;
++	journal_t *journal;
++	tid_t tid;
++	u64 committed;
++	int ret;
++	struct completion done;
++};
++
++static int fc_commit_waiter(void *arg)
++{
++	struct fc_waiter_ctx *w = arg;
++
++	if (kthread_should_stop()) {
++		complete(&w->done);
++		return 0;
++	}
++
++	/* Propagate KUnit test context so static stubs apply in this kthread */
++	current->kunit_test = w->test;
++	w->ret = ext4_fc_commit(w->journal, w->tid);
++	read_lock(&w->journal->j_state_lock);
++	w->committed = w->journal->j_fc_committed_tid;
++	read_unlock(&w->journal->j_state_lock);
++	current->kunit_test = NULL;
++	complete(&w->done);
++	return 0;
++}
++
++static int fc_begin_waiter(void *arg)
++{
++	struct fc_waiter_ctx *w = arg;
++
++	if (kthread_should_stop()) {
++		complete(&w->done);
++		return 0;
++	}
++
++	w->ret = jbd2_fc_begin_commit(w->journal, w->tid);
++	complete(&w->done);
++	return 0;
++}
++
++static int fc_waitq_count(wait_queue_head_t *wq)
++{
++	struct wait_queue_entry *entry;
++	unsigned long flags;
++	int count = 0;
++
++	spin_lock_irqsave(&wq->lock, flags);
++	list_for_each_entry(entry, &wq->head, entry)
++		count++;
++	spin_unlock_irqrestore(&wq->lock, flags);
++	return count;
++}
++
+ /* --- Suite Setup & Teardown --- */
+ 
+ static void fc_cleanup_all(void *priv)
+@@ -975,6 +1073,7 @@ static int fast_commit_test_init(struct kunit *test)
+ 	rwlock_init(&ctx->journal.j_state_lock);
+ 	spin_lock_init(&ctx->journal.j_list_lock);
+ 	mutex_init(&ctx->journal.j_barrier);
++	mutex_init(&ctx->journal.j_abort_mutex);
+ 	lockdep_init_map(&ctx->journal.j_trans_commit_map, "jbd2_handle",
+ 			 &fc_test_commit_key, 0);
+ 	init_waitqueue_head(&ctx->journal.j_wait_transaction_locked);
+@@ -986,6 +1085,10 @@ static int fast_commit_test_init(struct kunit *test)
+ 	atomic_set(&ctx->journal.j_reserved_credits, 0);
+ 	ctx->journal.j_private = sb;
+ 	ctx->journal.j_blocksize = TEST_BLK_SIZE;
++	ctx->journal.j_max_transaction_buffers = 64;
++	ctx->journal.j_revoke_records_per_block = 64;
++	ctx->journal.j_total_len = 256;
++	ctx->journal.j_free = 128;
+ 	ctx->journal.j_dev = &ctx->bdev;
+ 	ctx->journal.j_fs_dev = &ctx->bdev;
+ 	ctx->journal.j_flags = JBD2_BARRIER;
+@@ -1196,6 +1299,13 @@ static void test_fc_mark_ineligible(struct kunit *test)
  	struct fc_test_ctx *ctx = test->priv;
--	struct super_block *sb = ctx->sb;
+ 	struct super_block *sb = ctx->sb;
  	struct ext4_sb_info *sbi = ctx->sbi;
- 	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++	transaction_t *next_txn;
++	handle_t next_handle = {};
++
++	next_txn = kunit_kzalloc(test, sizeof(*next_txn), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, next_txn);
++	next_txn->t_tid = 11;
++	next_handle.h_transaction = next_txn;
+ 
+ 	/* 1) No-op when fast commit is disabled */
+ 	clear_opt2(sb, JOURNAL_FAST_COMMIT);
+@@ -1206,28 +1316,97 @@ static void test_fc_mark_ineligible(struct kunit *test)
+ 			0);
+ 	set_opt2(sb, JOURNAL_FAST_COMMIT);
+ 
+-	/* 2) Valid handle marks its transaction ineligible */
++	/*
++	 * 2) Valid handle marks only its own transaction ineligible (and
++	 *    records h_fc_ineligible on the handle for restart propagation);
++	 *    a handle belonging to a newer transaction remains eligible.
++	 */
+ 	ctx->running_txn.t_tid = 10;
+ 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
+ 	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
++	KUNIT_EXPECT_TRUE(test, ctx->handle.h_fc_ineligible);
++	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, &ctx->handle));
++	KUNIT_EXPECT_TRUE(test, ext4_fc_handle_eligible(sb, &next_handle));
++	KUNIT_EXPECT_TRUE(test, jbd2_fc_journal_ineligible(&ctx->journal));
+ 	KUNIT_EXPECT_EQ(test,
+ 			fc_reason_count(sbi, EXT4_FC_REASON_XATTR),
+ 			1);
+ 
+-	/* 3) NULL handle marks the running transaction when present */
+-	ctx->running_txn.t_fc_ineligible = false;
++	/* Switching running transaction to next_txn restores eligibility */
++	ctx->journal.j_running_transaction = next_txn;
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_journal_ineligible(&ctx->journal));
++
++	/*
++	 * 3) Reserved handles record h_fc_ineligible without touching
++	 *    next_txn (h_transaction aliases h_journal), and attaching the
++	 *    reserved handle via jbd2_journal_start_reserved() propagates
++	 *    h_fc_ineligible onto the target transaction; detached handles
++	 *    conservatively mark j_running_transaction rather than dropping
++	 *    the mark.
++	 */
++	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, NULL));
++	KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, ERR_PTR(-ENOMEM)));
++	{
++		handle_t *parent, *rsv;
++		handle_t detached_handle = {};
++
++		next_txn->t_journal = &ctx->journal;
++		next_txn->t_state = T_RUNNING;
++		next_txn->t_expires = jiffies + HZ * 60;
++		atomic_set(&next_txn->t_updates, 0);
++		atomic_set(&next_txn->t_outstanding_credits, 0);
++		atomic_set(&next_txn->t_outstanding_revokes, 0);
++		atomic_set(&next_txn->t_handle_count, 0);
++
++		parent = jbd2__journal_start(&ctx->journal, 1, 2, 0,
++					     GFP_NOFS, 0, 0);
++		KUNIT_ASSERT_FALSE(test, IS_ERR(parent));
++		rsv = parent->h_rsv_handle;
++		parent->h_rsv_handle = NULL;
++		KUNIT_ASSERT_EQ(test, jbd2_journal_stop(parent), 0);
++		KUNIT_ASSERT_NOT_NULL(test, rsv);
++
++		KUNIT_EXPECT_FALSE(test, ext4_fc_handle_eligible(sb, rsv));
++		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, rsv);
++		KUNIT_EXPECT_TRUE(test, rsv->h_fc_ineligible);
++		KUNIT_EXPECT_FALSE(test, next_txn->t_fc_ineligible);
++
++		KUNIT_ASSERT_EQ(test, jbd2_journal_start_reserved(rsv, 0, 0),
++				0);
++		KUNIT_EXPECT_PTR_EQ(test, rsv->h_transaction, next_txn);
++		KUNIT_EXPECT_TRUE(test, next_txn->t_fc_ineligible);
++		KUNIT_ASSERT_EQ(test, jbd2_journal_stop(rsv), 0);
++		next_txn->t_fc_ineligible = false;
++
++		KUNIT_EXPECT_FALSE(test,
++				   ext4_fc_handle_eligible(sb, &detached_handle));
++		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR,
++					&detached_handle);
++		KUNIT_EXPECT_TRUE(test, detached_handle.h_fc_ineligible);
++		KUNIT_EXPECT_TRUE(test, next_txn->t_fc_ineligible);
++		next_txn->t_fc_ineligible = false;
++	}
++
++	/* 4) NULL handle marks journal->j_running_transaction when present */
+ 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_NOMEM, NULL);
+-	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
++	KUNIT_EXPECT_TRUE(test, next_txn->t_fc_ineligible);
++	KUNIT_EXPECT_TRUE(test, jbd2_fc_journal_ineligible(&ctx->journal));
+ 	KUNIT_EXPECT_EQ(test,
+ 			fc_reason_count(sbi, EXT4_FC_REASON_NOMEM),
+ 			1);
+ 
+-	/* 4) No running transaction leaves ineligibility for the next one */
++	/*
++	 * 5) NULL handle with no running transaction sets sticky
++	 *    JBD2_FAST_COMMIT_INELIGIBLE_NEXT so ineligibility is never
++	 *    dropped.
++	 */
+ 	ctx->journal.j_running_transaction = NULL;
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_journal_ineligible(&ctx->journal));
+ 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RENAME_DIR, NULL);
+ 	KUNIT_EXPECT_TRUE(test,
+ 			  (ctx->journal.j_flags &
+ 			   JBD2_FAST_COMMIT_INELIGIBLE_NEXT) != 0);
++	KUNIT_EXPECT_TRUE(test, jbd2_fc_journal_ineligible(&ctx->journal));
+ 	KUNIT_EXPECT_EQ(test,
+ 			fc_reason_count(sbi, EXT4_FC_REASON_RENAME_DIR),
+ 			1);
+@@ -1733,6 +1912,34 @@ static void test_fc_snapshot_inode_and_ranges(struct kunit *test)
+ 	KUNIT_EXPECT_TRUE(test,
+ 			  ext4_test_inode_state(file2, EXT4_STATE_FC_COMMITTING));
+ 	KUNIT_EXPECT_NOT_NULL(test, EXT4_I(file2)->i_fc_snap);
++
++	/*
++	 * 8) Mixed-queue CREAT inode: file2's CREAT is on s_fc_dentry_q[MAIN]
++	 *    while file2->i_fc_list is on s_fc_q[STAGING] (so ordered data
++	 *    flush did not cover file2).  ext4_fc_snapshot_inodes() must fall
++	 *    back with -EAGAIN and clear EXT4_STATE_FC_COMMITTING on earlier
++	 *    inodes rather than skipping pinning or committing unflushed data.
++	 */
++	ext4_clear_inode_state(file1, EXT4_STATE_FC_COMMITTING);
++	ext4_clear_inode_state(file2, EXT4_STATE_FC_COMMITTING);
++	ext4_fc_free_inode_snap_test(file1);
++	ext4_fc_free_inode_snap_test(file2);
++	list_add_tail(&EXT4_I(file2)->i_fc_list, &sbi->s_fc_q[FC_Q_STAGING]);
++
++	snap_err = EXT4_FC_SNAP_ERR_NONE;
++	KUNIT_EXPECT_EQ(test,
++			ext4_fc_snapshot_inodes_test(&ctx->journal, inodes, 2,
++						     &nr_inodes, &nr_ranges,
++						     &snap_err),
++			-EAGAIN);
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_test_inode_state(file1,
++						 EXT4_STATE_FC_COMMITTING));
++	KUNIT_EXPECT_FALSE(test,
++			   ext4_test_inode_state(file2,
++						 EXT4_STATE_FC_COMMITTING));
++	KUNIT_EXPECT_NULL(test, EXT4_I(file2)->i_fc_snap);
++	list_del_init(&EXT4_I(file2)->i_fc_list);
+ 	kvfree(inodes);
+ }
+ 
+@@ -1748,8 +1955,10 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
+ 	struct ext4_sb_info *sbi = ctx->sbi;
  	struct inode *file1 = get_mock_inode(ctx, TEST_FILE1_INO);
-@@ -1273,34 +1259,32 @@ static void test_fc_track_inode_and_range(struct kunit *test)
- 	ext4_fc_track_range(&ctx->handle, dir, 0, 5);
- 	KUNIT_EXPECT_TRUE(test, list_empty(&EXT4_I(dir)->i_fc_list));
+ 	struct inode *file2 = get_mock_inode(ctx, TEST_FILE2_INO);
++	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
+ 	struct ext4_inode_info *ei1 = EXT4_I(file1);
+ 	struct ext4_inode_info *ei2 = EXT4_I(file2);
++	struct dentry d_parent, d_staged;
+ 	struct seq_file seq = {};
+ 	char *buf;
  
--	/* 2) Data journalling inode marks fs ineligible */
-+	/* 2) Data journalling inode marks transaction ineligible */
- 	ctx->journal_mode = EXT4_INODE_JOURNAL_DATA_MODE;
- 	ext4_fc_track_inode(&ctx->handle, file1);
--	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_INODE_JOURNAL_DATA],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_INODE_JOURNAL_DATA),
-+			1);
+@@ -1757,6 +1966,9 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
+ 	 * 1) Fast commit cleanup (full = 0):
+ 	 *    - file1 (no FC_REQUEUE) is removed from FC_Q_MAIN and reset.
+ 	 *    - file2 (FC_REQUEUE set) is requeued and preserves its range.
++	 *    - Ongoing flags are cleared inside ext4_fc_cleanup() after
++	 *      draining FC_Q_STAGING, so subsequent tracking lands on
++	 *      FC_Q_MAIN rather than stranding on FC_Q_STAGING.
+ 	 */
+ 	ctx->running_txn.t_tid = 10;
+ 	ext4_fc_track_range(&ctx->handle, file1, 2, 5);
+@@ -1766,7 +1978,17 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
+ 	ext4_set_inode_state(file2, EXT4_STATE_FC_REQUEUE);
+ 	sbi->s_fc_bytes = 512;
+ 
++	ctx->journal.j_flags |= JBD2_FAST_COMMIT_ONGOING;
++	init_mock_dentry(&d_parent, NULL, "dir", dir, sb);
++	init_mock_dentry(&d_staged, &d_parent, "staged", file2, sb);
++	ext4_fc_track_link(&ctx->handle, file2, &d_staged);
++	KUNIT_EXPECT_FALSE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
++
+ 	ext4_fc_cleanup_test(&ctx->journal, 0, 10);
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_q[FC_Q_STAGING]));
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
++	KUNIT_EXPECT_FALSE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
  	KUNIT_EXPECT_TRUE(test, list_empty(&ei1->i_fc_list));
- 	ctx->journal_mode = EXT4_INODE_ORDERED_DATA_MODE;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
- 
--	/* 3) Inline data inode marks fs ineligible on track_range */
-+	/* 3) Inline data inode marks transaction ineligible on track_range */
- 	ext4_set_inode_flag(file1, EXT4_INODE_INLINE_DATA);
- 	ext4_set_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
- 	ei1->i_inline_off = 164;
- 	ext4_fc_track_range(&ctx->handle, file1, 0, 1);
--	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_XATTR],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_XATTR),
-+			1);
- 	ext4_clear_inode_flag(file1, EXT4_INODE_INLINE_DATA);
- 	ext4_clear_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
- 	ei1->i_inline_off = 0;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
- 
- 	/* 4) Special inode (< EXT4_FIRST_INO) does not record range */
- 	file1->i_ino = EXT4_ROOT_INO;
-@@ -1435,18 +1419,17 @@ static void test_fc_track_dentry_and_del(struct kunit *test)
- 	init_mock_dentry(d_f1_link, d_parent, "file1_ln", file1, sb);
- 	init_mock_dentry(d_f2, d_parent, "file2", file2, sb);
- 
--	/* 1) Encrypted parent directory marks fs ineligible */
-+	/* 1) Encrypted parent directory marks transaction ineligible */
- 	dir->i_flags |= S_ENCRYPTED;
- 	ext4_fc_track_create(&ctx->handle, d_f1);
--	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test,
--			sbi->s_fc_stats.fc_ineligible_reason_count[EXT4_FC_REASON_ENCRYPTED_FILENAME],
--			1U);
-+			fc_reason_count(sbi, EXT4_FC_REASON_ENCRYPTED_FILENAME),
-+			1);
- 	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
- 	dir->i_flags &= ~S_ENCRYPTED;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
- 
- 	/* 2) Track create, link, and unlink onto MAIN and STAGING queues */
- 	ext4_fc_track_create(&ctx->handle, d_f1);
-@@ -1800,28 +1783,26 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ei1->i_fc_lblk_len, 0U);
+ 	KUNIT_EXPECT_FALSE(test, list_empty(&ei2->i_fc_list));
+@@ -1783,23 +2005,77 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
  	 * 2) Full commit cleanup (full = 1):
  	 *    - Inodes with i_sync_tid > tid are requeued; inodes with
  	 *      i_sync_tid <= tid are removed and reset.
--	 *    - s_fc_ineligible_tid is cleared only when tid >= s_fc_ineligible_tid.
-+	 *    - Cleanup never clears t_fc_ineligible on the running transaction.
++	 *    - Staging dentry and inode updates with tid <= committed tid are
++	 *      dropped while newer staging updates (> tid) are promoted to
++	 *      FC_Q_MAIN.
+ 	 *    - Cleanup never clears t_fc_ineligible on the running transaction.
  	 *    - s_fc_bytes is reset to 0.
  	 */
  	ctx->running_txn.t_tid = 15;
  	ext4_fc_track_range(&ctx->handle, file1, 1, 3);
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 15U);
- 
- 	/* Full commit of TID 10: file2 (tid 10) removed, file1 (tid 15) kept */
- 	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
- 	KUNIT_EXPECT_TRUE(test, list_empty(&ei2->i_fc_list));
+-	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
+-
+-	/* Full commit of TID 10: file2 (tid 10) removed, file1 (tid 15) kept */
+-	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
+-	KUNIT_EXPECT_TRUE(test, list_empty(&ei2->i_fc_list));
++	/* Cleanup cleared ongoing flags, so file1 lands on FC_Q_MAIN. */
++	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_q[FC_Q_STAGING]));
  	KUNIT_EXPECT_FALSE(test, list_empty(&ei1->i_fc_list));
--	KUNIT_EXPECT_TRUE(test,
--			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
- 	KUNIT_EXPECT_EQ(test, sbi->s_fc_bytes, 0U);
+-	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
+-	KUNIT_EXPECT_EQ(test, sbi->s_fc_bytes, 0U);
  
--	/* Full commit of TID 15: file1 removed and ineligibility cleared */
-+	/* Full commit of TID 15 removes file1 and keeps t_fc_ineligible */
- 	ext4_fc_cleanup_test(&ctx->journal, 1, 15);
- 	KUNIT_EXPECT_TRUE(test, list_empty(&ei1->i_fc_list));
--	KUNIT_EXPECT_FALSE(test,
--			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
--	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
-+	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
+-	/* Full commit of TID 15 removes file1 and keeps t_fc_ineligible */
+-	ext4_fc_cleanup_test(&ctx->journal, 1, 15);
+-	KUNIT_EXPECT_TRUE(test, list_empty(&ei1->i_fc_list));
++	/*
++	 * Stage stale (TID 10) and newer (TID 15) dentry and inode updates
++	 * while JBD2_FULL_COMMIT_ONGOING is set.
++	 */
++	ctx->journal.j_flags |= JBD2_FULL_COMMIT_ONGOING;
++	{
++		struct inode *stale_file, *newer_file;
++		struct ext4_fc_dentry_update *fc_dentry;
++
++		init_mock_inode_slot(ctx, &ctx->inodes[5], 16, S_IFREG | 0644);
++		init_mock_inode_slot(ctx, &ctx->inodes[6], 17, S_IFREG | 0644);
++		stale_file = &ctx->inodes[5].ei.vfs_inode;
++		newer_file = &ctx->inodes[6].ei.vfs_inode;
++
++		init_mock_dentry(&d_staged, &d_parent, "stale_link", file2, sb);
++		ctx->running_txn.t_tid = 10;
++		ext4_fc_track_link(&ctx->handle, file2, &d_staged);
++		ext4_fc_track_range(&ctx->handle, stale_file, 4, 6);
++		init_mock_dentry(&d_staged, &d_parent, "newer_link", file1, sb);
++		ctx->running_txn.t_tid = 15;
++		ext4_fc_track_link(&ctx->handle, file1, &d_staged);
++		ext4_fc_track_range(&ctx->handle, newer_file, 7, 9);
++		KUNIT_EXPECT_FALSE(test, list_empty(&sbi->s_fc_q[FC_Q_STAGING]));
++		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
++
++		/* Full commit of TID 10: stale main/staging dropped, newer kept */
++		ext4_fc_cleanup_test(&ctx->journal, 1, 10);
++		KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		KUNIT_EXPECT_TRUE(test, list_empty(&ei2->i_fc_list));
++		KUNIT_EXPECT_FALSE(test, list_empty(&ei1->i_fc_list));
++		KUNIT_EXPECT_TRUE(test,
++				  list_empty(&EXT4_I(stale_file)->i_fc_list));
++		KUNIT_EXPECT_EQ(test, EXT4_I(stale_file)->i_fc_lblk_len, 0U);
++		KUNIT_EXPECT_FALSE(test,
++				   list_empty(&EXT4_I(newer_file)->i_fc_list));
++		KUNIT_EXPECT_EQ(test, EXT4_I(newer_file)->i_fc_lblk_start, 7U);
++		KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_q[FC_Q_STAGING]));
++		KUNIT_EXPECT_TRUE(test,
++				  list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
++		KUNIT_ASSERT_FALSE(test,
++				   list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
++		fc_dentry = list_first_entry(&sbi->s_fc_dentry_q[FC_Q_MAIN],
++					     struct ext4_fc_dentry_update,
++					     fcd_list);
++		KUNIT_EXPECT_EQ(test, fc_dentry->fcd_tid, 15U);
++		KUNIT_EXPECT_TRUE(test,
++				  list_is_singular(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
++		KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
++		KUNIT_EXPECT_EQ(test, sbi->s_fc_bytes, 0U);
++
++		/* Full commit of TID 15: remaining newer inodes removed */
++		ext4_fc_cleanup_test(&ctx->journal, 1, 15);
++		KUNIT_EXPECT_TRUE(test, list_empty(&ei1->i_fc_list));
++		KUNIT_EXPECT_TRUE(test,
++				  list_empty(&EXT4_I(newer_file)->i_fc_list));
++	}
++
++	/* Fast commit cleanup also keeps t_fc_ineligible */
++	ext4_fc_cleanup_test(&ctx->journal, 0, 15);
+ 	KUNIT_EXPECT_TRUE(test, ctx->running_txn.t_fc_ineligible);
+ 	ctx->running_txn.t_fc_ineligible = false;
+ 	ctx->handle.h_fc_ineligible = 0;
+@@ -1854,6 +2130,229 @@ static void test_fc_cleanup_and_stats(struct kunit *test)
+  * =========================================================================
+  */
  
- 	/*
- 	 * 3) ext4_fc_update_stats and ext4_fc_info_show formatting
-@@ -1906,16 +1887,15 @@ static void test_fc_commit_paths(struct kunit *test)
- 	sbi->s_fc_stats.fc_failed_commits = 0;
- 	sbi->s_fc_stats.fc_ineligible_commits = 0;
- 
--	/* 2) Ineligible filesystem falls back to full commit */
-+	/* 2) Ineligible transaction falls back to full commit */
- 	ctx->journal.j_commit_sequence = 9;
- 	ctx->journal.j_commit_request = 9;
- 	ctx->running_txn.t_tid = 10;
- 	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_XATTR, &ctx->handle);
- 	KUNIT_EXPECT_EQ(test, ext4_fc_commit(&ctx->journal, 10), 0);
- 	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_commits, 1UL);
++static noinline void test_fc_commit_waiter_edges(struct kunit *test,
++						 struct fc_test_ctx *ctx)
++{
++	/*
++	 * 64-bit fast commit batch counters must neither wrap past 2^31
++	 * consecutive fallbacks nor truncate across U32_MAX.
++	 */
++	{
++		u64 saved_run = ctx->journal.j_fc_running_tid;
++		u64 saved_com = ctx->journal.j_fc_committed_tid;
++
++		write_lock(&ctx->journal.j_state_lock);
++		ctx->journal.j_fc_committed_tid = 0;
++		ctx->journal.j_fc_running_tid = (1ULL << 31) + 1;
++		write_unlock(&ctx->journal.j_state_lock);
++
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10),
++				0);
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit(&ctx->journal), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				(1ULL << 31) + 2);
++
++		write_lock(&ctx->journal.j_state_lock);
++		ctx->journal.j_fc_committed_tid = (u64)U32_MAX;
++		ctx->journal.j_fc_running_tid = (u64)U32_MAX + 1;
++		write_unlock(&ctx->journal.j_state_lock);
++
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10),
++				0);
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit(&ctx->journal), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				(u64)U32_MAX + 2);
++
++		write_lock(&ctx->journal.j_state_lock);
++		ctx->journal.j_fc_running_tid = saved_run;
++		ctx->journal.j_fc_committed_tid = saved_com;
++		write_unlock(&ctx->journal.j_state_lock);
++	}
++
++	/*
++	 * Full commit of an older transaction (tid 10) must satisfy a waiter
++	 * for tid 10 (-EALREADY) without allowing a waiter for a newer
++	 * transaction (tid 11) to skip committing.
++	 */
++	{
++		struct fc_waiter_ctx *w;
++		struct task_struct *t[2] = {};
++		unsigned long deadline;
++		bool created_ok = true, wq_ok, done[2] = {}, done_ok = true;
++		int i, end_ret = 0;
++
++		w = kunit_kcalloc(test, 2, sizeof(*w), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, w);
++		for (i = 0; i < 2; i++) {
++			w[i].test = test;
++			w[i].journal = &ctx->journal;
++			w[i].tid = (i == 0) ? 10 : 11;
++			init_completion(&w[i].done);
++		}
++
++		write_lock(&ctx->journal.j_state_lock);
++		ctx->journal.j_commit_sequence = 9;
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags | JBD2_FULL_COMMIT_ONGOING);
++		write_unlock(&ctx->journal.j_state_lock);
++
++		t[0] = kthread_create(fc_begin_waiter, &w[0], "fc_old_txn");
++		if (IS_ERR(t[0])) {
++			created_ok = false;
++			t[0] = NULL;
++		} else {
++			get_task_struct(t[0]);
++		}
++		if (created_ok) {
++			t[1] = kthread_create(fc_begin_waiter, &w[1],
++					      "fc_new_txn");
++			if (IS_ERR(t[1])) {
++				created_ok = false;
++				t[1] = NULL;
++			} else {
++				get_task_struct(t[1]);
++			}
++		}
++
++		if (created_ok) {
++			wake_up_process(t[0]);
++			wake_up_process(t[1]);
++
++			deadline = jiffies + msecs_to_jiffies(5000);
++			while (fc_waitq_count(&ctx->journal.j_fc_wait) < 2 &&
++			       time_before(jiffies, deadline))
++				usleep_range(500, 1000);
++			wq_ok = (fc_waitq_count(&ctx->journal.j_fc_wait) == 2);
++
++			write_lock(&ctx->journal.j_state_lock);
++			ctx->journal.j_commit_sequence = 10;
++			write_unlock(&ctx->journal.j_state_lock);
++			jbd2_fc_clear_commit_ongoing(&ctx->journal, 1);
++			wake_up(&ctx->journal.j_fc_wait);
++
++			for (i = 0; i < 2; i++) {
++				done[i] = wait_for_completion_timeout(&w[i].done,
++								      msecs_to_jiffies(5000)) > 0;
++				if (!done[i])
++					done_ok = false;
++			}
++			if (!done_ok) {
++				write_lock(&ctx->journal.j_state_lock);
++				ctx->journal.j_commit_sequence = 11;
++				write_unlock(&ctx->journal.j_state_lock);
++				jbd2_fc_clear_commit_ongoing(&ctx->journal, 1);
++				wake_up(&ctx->journal.j_fc_wait);
++				for (i = 0; i < 2; i++) {
++					if (!done[i])
++						wait_for_completion_timeout(&w[i].done,
++									    msecs_to_jiffies(5000));
++				}
++			}
++		} else {
++			wq_ok = false;
++			jbd2_fc_clear_commit_ongoing(&ctx->journal, 1);
++			wake_up(&ctx->journal.j_fc_wait);
++		}
++
++		for (i = 0; i < 2; i++) {
++			if (t[i])
++				kthread_stop_put(t[i]);
++		}
++		if (created_ok && done_ok && w[1].ret == 0)
++			end_ret = jbd2_fc_end_commit(&ctx->journal);
++		else
++			jbd2_fc_clear_commit_ongoing(&ctx->journal, 1);
++		write_lock(&ctx->journal.j_state_lock);
++		ctx->journal.j_commit_sequence = 9;
++		write_unlock(&ctx->journal.j_state_lock);
++
++		KUNIT_ASSERT_TRUE(test, created_ok);
++		KUNIT_ASSERT_TRUE(test, wq_ok);
++		KUNIT_ASSERT_TRUE(test, done_ok);
++		KUNIT_EXPECT_EQ(test, w[0].ret, -EALREADY);
++		KUNIT_EXPECT_EQ(test, w[1].ret, 0);
++		KUNIT_EXPECT_EQ(test, end_ret, 0);
++	}
++
++	/*
++	 * jbd2_journal_abort() must wake a waiter sleeping on j_fc_wait while
++	 * an ongoing fast commit has not yet finished.
++	 */
++	{
++		struct fc_waiter_ctx *abort_w;
++		struct buffer_head *jsb_bh;
++		journal_superblock_t *jsb;
++		struct task_struct *t_abort = NULL;
++		unsigned long deadline;
++		bool created_ok = false, wq_ok = false, done_ok = false;
++		int fallback_ret;
++
++		abort_w = kunit_kzalloc(test, sizeof(*abort_w), GFP_KERNEL);
++		jsb_bh = kunit_kzalloc(test, sizeof(*jsb_bh), GFP_KERNEL);
++		jsb = kunit_kzalloc(test, sizeof(*jsb), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, abort_w);
++		KUNIT_ASSERT_NOT_NULL(test, jsb_bh);
++		KUNIT_ASSERT_NOT_NULL(test, jsb);
++
++		abort_w->test = test;
++		abort_w->journal = &ctx->journal;
++		abort_w->tid = 10;
++		init_completion(&abort_w->done);
++
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10),
++				0);
++		t_abort = kthread_create(fc_begin_waiter, abort_w,
++					 "fc_abort_wait");
++		if (!IS_ERR(t_abort)) {
++			created_ok = true;
++			get_task_struct(t_abort);
++			wake_up_process(t_abort);
++
++			deadline = jiffies + msecs_to_jiffies(5000);
++			while (fc_waitq_count(&ctx->journal.j_fc_wait) < 1 &&
++			       time_before(jiffies, deadline))
++				usleep_range(500, 1000);
++			wq_ok = (fc_waitq_count(&ctx->journal.j_fc_wait) == 1);
++
++			/* Unmapped j_sb_buffer makes jbd2_write_superblock() a no-op */
++			ctx->journal.j_sb_buffer = jsb_bh;
++			ctx->journal.j_superblock = jsb;
++			jbd2_journal_abort(&ctx->journal, -EIO);
++
++			/* Waiter must wake and return -EIO before leader finishes */
++			done_ok = wait_for_completion_timeout(&abort_w->done,
++							      msecs_to_jiffies(5000)) > 0;
++		} else {
++			t_abort = NULL;
++		}
++
++		fallback_ret = jbd2_fc_end_commit_fallback(&ctx->journal);
++		if (t_abort) {
++			if (!done_ok) {
++				wake_up(&ctx->journal.j_fc_wait);
++				wait_for_completion_timeout(&abort_w->done,
++							    msecs_to_jiffies(5000));
++			}
++			kthread_stop_put(t_abort);
++		}
++
++		ctx->journal.j_sb_buffer = NULL;
++		ctx->journal.j_superblock = NULL;
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags & ~JBD2_ABORT);
++		ctx->journal.j_errno = 0;
++		ctx->journal.j_commit_request = 9;
++		write_unlock(&ctx->journal.j_state_lock);
++
++		KUNIT_ASSERT_TRUE(test, created_ok);
++		KUNIT_ASSERT_TRUE(test, wq_ok);
++		KUNIT_ASSERT_TRUE(test, done_ok);
++		KUNIT_EXPECT_EQ(test, abort_w->ret, -EIO);
++		KUNIT_EXPECT_EQ(test, fallback_ret, -EIO);
++	}
++}
++
+ static void test_fc_commit_paths(struct kunit *test)
+ {
+ 	struct fc_test_ctx *ctx = test->priv;
+@@ -1908,7 +2407,7 @@ static void test_fc_commit_paths(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test,
+ 			   ext4_test_inode_state(file1, EXT4_STATE_FC_FLUSHING_DATA));
+ 	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_failed_commits, 1UL);
 -	ctx->journal.j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
-+	ctx->running_txn.t_fc_ineligible = false;
-+	ctx->handle.h_fc_ineligible = 0;
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
+ 	WRITE_ONCE(ei1->jinode->i_flags, 0);
+ 	ctx->submit_inode_data_err = 0;
  
- 	/* 3) Data flush failure (-EIO) clears FLUSHING_DATA and falls back */
+@@ -1921,7 +2420,7 @@ static void test_fc_commit_paths(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_commits, 3UL);
+ 	/* Failed commits count does not increment on -EAGAIN */
+ 	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_failed_commits, 1UL);
+-	ctx->journal.j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
+ 
+ 	/* 5) jbd2_fc_wait_bufs I/O failure (-EIO) records FAILED status */
  	ctx->journal.j_commit_sequence = 9;
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 83d53b871e6db..bf2d1b07b03a9 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -229,11 +229,11 @@ static bool ext4_fc_disabled(struct super_block *sb)
- 		(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY));
- }
- 
--static bool ext4_fc_eligible(struct super_block *sb)
-+bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle)
- {
--	return !ext4_fc_disabled(sb) &&
--		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	return !ext4_fc_disabled(sb) && !jbd2_fc_handle_ineligible(handle);
- }
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_handle_eligible);
- 
- /*
-  * Wait for an inode fast-commit state bit to clear while dropping the
-@@ -283,7 +283,7 @@ static void ext4_fc_snap_stats_update_max(atomic64_t *stat, u64 value)
-  * Remove inode from fast commit list. If the inode is being committed
-  * we wait until inode commit is done.
-  */
--void ext4_fc_del(struct inode *inode)
-+static void __ext4_fc_del(struct inode *inode, bool mark_ineligible)
- {
- 	struct ext4_inode_info *ei = EXT4_I(inode);
- 	struct ext4_fc_dentry_update *fc_dentry;
-@@ -316,6 +316,22 @@ void ext4_fc_del(struct inode *inode)
- 					 &alloc_ctx);
- 	}
- 
-+	/*
-+	 * Re-check after waiting: the completed commit may already have
-+	 * removed this inode from both queues.  When dropping a linked inode
-+	 * that still has pending fast commit state, mark the journal
-+	 * ineligible under s_fc_lock before unlinking so a concurrent fast
-+	 * commit rechecking under s_fc_lock cannot miss the mark.
-+	 */
-+	if (list_empty(&ei->i_fc_list) && list_empty(&ei->i_fc_dilist)) {
-+		ext4_fc_free_inode_snap(inode);
-+		ext4_fc_unlock(inode->i_sb, alloc_ctx);
-+		return;
-+	}
-+	if (mark_ineligible)
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NOMEM,
-+					NULL);
-+
- 	ext4_fc_free_inode_snap(inode);
- 	list_del_init(&ei->i_fc_list);
- 
-@@ -342,40 +358,34 @@ void ext4_fc_del(struct inode *inode)
- 	kmem_cache_free(ext4_fc_dentry_cachep, fc_dentry);
- }
- 
-+void ext4_fc_del(struct inode *inode)
-+{
-+	__ext4_fc_del(inode, false);
-+}
-+
-+void ext4_fc_del_evict(struct inode *inode)
-+{
-+	__ext4_fc_del(inode, true);
-+}
-+
- /*
-- * Mark file system as fast commit ineligible, and record latest
-- * ineligible transaction tid. This means until the recorded
-- * transaction, commit operation would result in a full jbd2 commit.
-+ * Mark the handle's transaction (or the running/next transaction if handle is
-+ * NULL) as fast commit ineligible.  Ineligibility is stored on the jbd2
-+ * transaction and never cleared, so subsequent transactions remain eligible
-+ * while an older ineligible transaction commits.
-  */
- void ext4_fc_mark_ineligible(struct super_block *sb, int reason, handle_t *handle)
- {
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
--	tid_t tid;
--	bool has_transaction = true;
--	bool is_ineligible;
--	int alloc_ctx;
- 
- 	if (ext4_fc_disabled(sb))
- 		return;
-+	if (!IS_ERR_OR_NULL(handle) && unlikely(handle->h_invalid))
-+		return;
- 
--	if (!IS_ERR_OR_NULL(handle))
--		tid = handle->h_transaction->t_tid;
--	else {
--		read_lock(&sbi->s_journal->j_state_lock);
--		if (sbi->s_journal->j_running_transaction)
--			tid = sbi->s_journal->j_running_transaction->t_tid;
--		else
--			has_transaction = false;
--		read_unlock(&sbi->s_journal->j_state_lock);
--	}
--	alloc_ctx = ext4_fc_lock(sb);
--	is_ineligible = ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	if (has_transaction && (!is_ineligible || tid_gt(tid, sbi->s_fc_ineligible_tid)))
--		sbi->s_fc_ineligible_tid = tid;
--	ext4_set_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	ext4_fc_unlock(sb, alloc_ctx);
--	WARN_ON(reason >= EXT4_FC_REASON_MAX);
--	sbi->s_fc_stats.fc_ineligible_reason_count[reason]++;
-+	jbd2_fc_mark_ineligible(sbi->s_journal, handle);
-+	if (!WARN_ON_ONCE((unsigned int)reason >= EXT4_FC_REASON_MAX))
-+		atomic_inc(&sbi->s_fc_stats.fc_ineligible_reason_count[reason]);
- }
- 
- /*
-@@ -464,6 +474,7 @@ static int __track_dentry_update(handle_t *handle, struct inode *inode,
- 	node->fcd_op = dentry_update->op;
- 	node->fcd_parent = dir->i_ino;
- 	node->fcd_ino = inode->i_ino;
-+	node->fcd_tid = handle->h_transaction->t_tid;
- 	take_dentry_name_snapshot(&node->fcd_name, dentry);
- 	INIT_LIST_HEAD(&node->fcd_dilist);
- 	INIT_LIST_HEAD(&node->fcd_list);
-@@ -511,7 +522,7 @@ void ext4_fc_track_unlink(handle_t *handle, struct dentry *dentry)
- {
- 	struct inode *inode = d_inode(dentry);
- 
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_unlink(handle, inode, dentry);
- }
- 
-@@ -532,7 +543,7 @@ void __ext4_fc_track_link(handle_t *handle,
- void ext4_fc_track_link(handle_t *handle, struct inode *inode,
- 			struct dentry *dentry)
- {
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_link(handle, inode, dentry);
- }
- 
-@@ -554,7 +565,7 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
- {
- 	struct inode *inode = d_inode(dentry);
- 
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_create(handle, inode, dentry);
- }
- 
-@@ -583,7 +594,7 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
- 		return;
- 	}
- 
--	if (!ext4_fc_eligible(inode->i_sb))
-+	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
- 		return;
+@@ -1933,8 +2432,11 @@ static void test_fc_commit_paths(struct kunit *test)
+ 	ctx->fail_fc_wait_bufs = true;
+ 	KUNIT_EXPECT_EQ(test, ext4_fc_commit(&ctx->journal, 10), 0);
+ 	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_failed_commits, 2UL);
+-	ctx->journal.j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
++	KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
+ 	ctx->fail_fc_wait_bufs = false;
++	KUNIT_EXPECT_EQ(test, ctx->fallback_cleanup_calls, 4U);
++	KUNIT_EXPECT_EQ(test, ctx->fallback_tid_mismatches, 0U);
++	KUNIT_EXPECT_EQ(test, ctx->fallback_missing_full_flag, 0U);
  
  	/*
-@@ -643,7 +654,7 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
- 	if (S_ISDIR(inode->i_mode))
- 		return;
+ 	 * 6) Two consecutive successful fast commits in the same TID, with an
+@@ -1973,6 +2475,333 @@ static void test_fc_commit_paths(struct kunit *test)
+ 	memcpy(&tl, ctx->fc_buf_data[1], EXT4_FC_TAG_BASE_LEN);
+ 	KUNIT_EXPECT_EQ(test, le16_to_cpu(tl.fc_tag), (u16)EXT4_FC_TAG_INODE);
  
--	if (!ext4_fc_eligible(inode->i_sb))
-+	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
- 		return;
- 
- 	if (ext4_has_inline_data(inode)) {
-@@ -1262,14 +1273,28 @@ static int ext4_fc_snapshot_inodes(journal_t *journal, struct inode **inodes,
- 	int alloc_ctx;
- 
- 	alloc_ctx = ext4_fc_lock(sb);
 +	/*
-+	 * Recheck ineligibility under s_fc_lock before setting
-+	 * EXT4_STATE_FC_COMMITTING.  Handleless eviction calls
-+	 * ext4_fc_del_evict(), which marks the journal ineligible and unlinks
-+	 * pending inode / create-only entries under s_fc_lock; sharing
-+	 * s_fc_lock ensures either we observe the mark and cancel, or
-+	 * ext4_fc_del_evict() sees EXT4_STATE_FC_COMMITTING and waits.
++	 * 7) Real leader ext4_fc_commit() concurrent with two waiters:
++	 *    - A leader thread enters ext4_fc_commit() for file1 and pauses in
++	 *      ext4_fc_issue_flush(); while ongoing, file2 is tracked onto
++	 *      FC_Q_STAGING and two waiters block in jbd2_fc_begin_commit().
++	 *    - When the leader completes, neither waiter skips; one runs a
++	 *      follow-up fast commit writing file2's INODE/TAIL/CRC, and the
++	 *      second skips with -EALREADY only after that follow-up finishes.
 +	 */
-+	if (jbd2_fc_journal_ineligible(journal)) {
-+		ret = -ECANCELED;
-+		goto unlock;
-+	}
- 	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
- 		if (i >= inodes_size) {
- 			atomic64_inc(&sbi->s_fc_snap_stats.snap_fail_inodes_cap);
- 			ext4_fc_set_snap_err(snap_err,
- 					     EXT4_FC_SNAP_ERR_INODES_CAP);
- 			ret = -E2BIG;
--			goto unlock;
-+			goto clear_committing;
- 		}
-+		ext4_set_inode_state(&iter->vfs_inode,
-+				     EXT4_STATE_FC_COMMITTING);
- 		inodes[i++] = &iter->vfs_inode;
- 	}
- 
-@@ -1286,27 +1311,37 @@ static int ext4_fc_snapshot_inodes(journal_t *journal, struct inode **inodes,
- 		ei = list_first_entry(&fc_dentry->fcd_dilist,
- 				      struct ext4_inode_info, i_fc_dilist);
- 		inode = &ei->vfs_inode;
--		if (!list_empty(&ei->i_fc_list))
-+		/*
-+		 * Inodes already on s_fc_q[FC_Q_MAIN] were marked
-+		 * EXT4_STATE_FC_COMMITTING above.  If an inode is not marked
-+		 * yet but still has a non-empty i_fc_list, it is queued on
-+		 * s_fc_q[FC_Q_STAGING], so ext4_fc_flush_data() did not flush
-+		 * its ordered data; fall back to a full commit rather than
-+		 * skipping pinning or committing unflushed data ranges.
-+		 */
-+		if (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING))
- 			continue;
-+		if (!list_empty(&ei->i_fc_list)) {
-+			ret = -EAGAIN;
-+			goto clear_committing;
++	{
++		struct inode *file2 = get_mock_inode(ctx, TEST_FILE2_INO);
++		struct fc_waiter_ctx *workers;
++		struct task_struct *t[3] = {};
++		int cleanup_before = atomic_read(&ctx->fc_cleanup_calls);
++		unsigned int bytes_before = sbi->s_fc_bytes;
++		unsigned int followup_blk = ctx->journal.j_fc_off + 1;
++		u64 base_tid = ctx->journal.j_fc_running_tid;
++		struct ext4_fc_tl tail_tl;
++		struct ext4_fc_tail tail;
++		__le32 fc_ino;
++		u32 crc;
++		size_t tail_off;
++		unsigned long deadline;
++		int i;
++		bool leader_flushed, ready = false, followup_flushed = false;
++		bool timed_out = false;
++
++		workers = kunit_kcalloc(test, 3, sizeof(*workers), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, workers);
++
++		init_completion(&ctx->flush_entered);
++		init_completion(&ctx->allow_flush);
++		ext4_fc_track_inode(&ctx->handle, file1);
++
++		for (i = 0; i < 3; i++) {
++			workers[i].test = test;
++			workers[i].journal = &ctx->journal;
++			workers[i].tid = 10;
++			workers[i].ret = -EINVAL;
++			init_completion(&workers[i].done);
++			t[i] = kthread_create(fc_commit_waiter,
++					      &workers[i], "fc_work_%d", i);
++			if (IS_ERR(t[i])) {
++				while (--i >= 0)
++					kthread_stop_put(t[i]);
++				KUNIT_ASSERT_FALSE(test, true);
++			}
++			get_task_struct(t[i]);
 +		}
- 
- 		if (i >= inodes_size) {
- 			atomic64_inc(&sbi->s_fc_snap_stats.snap_fail_inodes_cap);
- 			ext4_fc_set_snap_err(snap_err,
- 					     EXT4_FC_SNAP_ERR_INODES_CAP);
- 			ret = -E2BIG;
--			goto unlock;
-+			goto clear_committing;
- 		}
--		/*
--		 * Create-only inodes may only be referenced via fcd_dilist and
--		 * not appear on s_fc_q[MAIN]. They may hit the last iput while
--		 * we are snapshotting, but inode eviction calls ext4_fc_del(),
--		 * which waits for FC_COMMITTING to clear. Mark them FC_COMMITTING
--		 * so the inode stays pinned and the snapshot stays valid until
--		 * ext4_fc_cleanup().
--		 */
- 		ext4_set_inode_state(inode, EXT4_STATE_FC_COMMITTING);
- 		inodes[i++] = inode;
- 	}
-+	goto unlock;
 +
-+clear_committing:
-+	/* s_fc_lock was never dropped, so no waiter observed FC_COMMITTING. */
-+	for (idx = 0; idx < i; idx++)
-+		ext4_clear_inode_state(inodes[idx], EXT4_STATE_FC_COMMITTING);
- unlock:
- 	ext4_fc_unlock(sb, alloc_ctx);
- 
-@@ -1402,7 +1437,7 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
- 		return ret;
- 	}
- 
--	/* Step 4: Mark all inodes as being committed. */
-+	/* Step 4: Mark all inodes as being committed and snapshot them. */
- 	jbd2_journal_lock_updates(journal);
- 	lock_start = ktime_get();
- 	/*
-@@ -1411,13 +1446,6 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
- 	 * window so log writing can consume only stable snapshots without
- 	 * doing logical-to-physical mapping.
- 	 */
--	alloc_ctx = ext4_fc_lock(sb);
--	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
--		ext4_set_inode_state(&iter->vfs_inode,
--				     EXT4_STATE_FC_COMMITTING);
--	}
--	ext4_fc_unlock(sb, alloc_ctx);
--
- 	ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
- 				      &snap_inodes, &snap_ranges, &snap_err);
- 	jbd2_journal_unlock_updates(journal);
-@@ -1624,7 +1652,7 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
- 	 * After establishing journal barrier via jbd2_fc_begin_commit(), check
- 	 * if we are fast commit ineligible.
- 	 */
--	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
-+	if (jbd2_fc_journal_ineligible(journal)) {
- 		status = EXT4_FC_STATUS_INELIGIBLE;
- 		goto fallback;
- 	}
-@@ -1763,19 +1791,56 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
- 		kmem_cache_free(ext4_fc_dentry_cachep, fc_dentry);
- 	}
- 
-+	if (full) {
-+		struct ext4_fc_dentry_update *tmp_dentry;
-+		struct ext4_inode_info *tmp_ei;
++		WRITE_ONCE(ctx->gate_flush, true);
++		wake_up_process(t[0]);
++		leader_flushed = wait_for_completion_timeout(&ctx->flush_entered,
++							     5 * HZ);
++		if (leader_flushed) {
++			/* Queue file2 onto FC_Q_STAGING during leader FC */
++			ext4_fc_track_inode(&ctx->handle, file2);
++			KUNIT_EXPECT_FALSE(test,
++					   list_empty(&sbi->s_fc_q[FC_Q_STAGING]));
++			wake_up_process(t[1]);
++			wake_up_process(t[2]);
 +
-+		/*
-+		 * Drop staging dentry and inode updates belonging to
-+		 * transactions already covered by this full commit (queued
-+		 * after JBD2_FULL_COMMIT_ONGOING was set, before handles
-+		 * drained) so a later eligible fast commit cannot replay stale
-+		 * updates from an ineligible transaction.
-+		 *
-+		 * Filtering s_fc_q[FC_Q_STAGING] by ei->i_sync_tid matches the
-+		 * FC_Q_MAIN loop above: ext4_fc_track_template() writes
-+		 * ei->i_sync_tid under ei->i_fc_lock before enqueueing, and
-+		 * ext4_update_inode_fsync_trans() only advances it
-+		 * monotonically to newer transactions after
-+		 * jbd2_journal_wait_updates() drains the committing one, so a
-+		 * newer transaction's update is never dropped.
-+		 */
-+		list_for_each_entry_safe(fc_dentry, tmp_dentry,
-+					 &sbi->s_fc_dentry_q[FC_Q_STAGING],
-+					 fcd_list) {
-+			if (!tid_geq(tid, fc_dentry->fcd_tid))
-+				continue;
-+			list_del_init(&fc_dentry->fcd_list);
-+			list_del_init(&fc_dentry->fcd_dilist);
-+			release_dentry_name_snapshot(&fc_dentry->fcd_name);
-+			kmem_cache_free(ext4_fc_dentry_cachep, fc_dentry);
++			deadline = jiffies + 5 * HZ;
++			while (fc_waitq_count(&ctx->journal.j_fc_wait) < 2 &&
++			       time_before(jiffies, deadline))
++				usleep_range(500, 1000);
++			ready = fc_waitq_count(&ctx->journal.j_fc_wait) == 2;
++
++			/* Release only the leader so the follow-up pauses too */
++			reinit_completion(&ctx->flush_entered);
++			complete(&ctx->allow_flush);
++		} else {
++			WRITE_ONCE(ctx->gate_flush, false);
++			complete_all(&ctx->allow_flush);
 +		}
-+		list_for_each_entry_safe(ei, tmp_ei, &sbi->s_fc_q[FC_Q_STAGING],
-+					 i_fc_list) {
-+			bool drop;
 +
-+			spin_lock(&ei->i_fc_lock);
-+			/* i_sync_tid only advances monotonically; see above. */
-+			drop = tid_geq(tid, data_race(READ_ONCE(ei->i_sync_tid)));
-+			if (drop)
-+				ext4_fc_reset_inode(&ei->vfs_inode);
-+			spin_unlock(&ei->i_fc_lock);
-+			if (drop)
-+				list_del_init(&ei->i_fc_list);
++		if (leader_flushed && ready) {
++			followup_flushed =
++				wait_for_completion_timeout(&ctx->flush_entered,
++							    5 * HZ);
++			deadline = jiffies + 5 * HZ;
++			while (followup_flushed &&
++			       !fc_waitq_count(&ctx->journal.j_fc_wait) &&
++			       !completion_done(&workers[1].done) &&
++			       !completion_done(&workers[2].done) &&
++			       time_before(jiffies, deadline))
++				usleep_range(500, 1000);
++			KUNIT_EXPECT_EQ(test,
++					fc_waitq_count(&ctx->journal.j_fc_wait), 1);
++			KUNIT_EXPECT_FALSE(test,
++					   completion_done(&workers[1].done));
++			KUNIT_EXPECT_FALSE(test,
++					   completion_done(&workers[2].done));
 +		}
-+		sbi->s_fc_bytes = 0;
-+	}
++		complete_all(&ctx->allow_flush);
 +
- 	list_splice_init(&sbi->s_fc_dentry_q[FC_Q_STAGING],
- 				&sbi->s_fc_dentry_q[FC_Q_MAIN]);
- 	list_splice_init(&sbi->s_fc_q[FC_Q_STAGING],
- 				&sbi->s_fc_q[FC_Q_MAIN]);
- 
--	if (tid_geq(tid, sbi->s_fc_ineligible_tid)) {
--		sbi->s_fc_ineligible_tid = 0;
--		ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	}
--
--	if (full)
--		sbi->s_fc_bytes = 0;
--
- 	/*
- 	 * Clear the ongoing commit flag while still holding s_fc_lock so no
- 	 * concurrent tracking call can observe the flag set and land on
-@@ -2773,7 +2838,7 @@ int ext4_fc_info_show(struct seq_file *seq, void *v)
- 	seq_puts(seq, "Ineligible reasons:\n");
- 	for (i = 0; i < EXT4_FC_REASON_MAX; i++)
- 		seq_printf(seq, "\"%s\":\t%d\n", fc_ineligible_reasons[i],
--			stats->fc_ineligible_reason_count[i]);
-+			atomic_read(&stats->fc_ineligible_reason_count[i]));
- 
- 	seq_printf(seq,
- 		   "Snapshot stats:\n%llu inodes\n%llu ranges\n%lluus lock_updates_avg\n%lluus lock_updates_max\n",
-@@ -2831,12 +2896,6 @@ bool ext4_fc_disabled_test(struct super_block *sb)
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_disabled_test);
- 
--bool ext4_fc_eligible_test(struct super_block *sb)
--{
--	return ext4_fc_eligible(sb);
--}
--EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_eligible_test);
--
- void ext4_fc_snap_stats_update_max_test(atomic64_t *stat, u64 value)
- {
- 	ext4_fc_snap_stats_update_max(stat, value);
-@@ -2956,6 +3015,7 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_submit_bh);
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_issue_flush);
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_init_inode);
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_del);
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_del_evict);
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_mark_ineligible);
- EXPORT_SYMBOL_FOR_EXT4_TEST(__ext4_fc_track_unlink);
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_track_unlink);
-diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
-index 2f77a37fb1018..813581f526902 100644
---- a/fs/ext4/fast_commit.h
-+++ b/fs/ext4/fast_commit.h
-@@ -112,13 +112,14 @@ struct ext4_fc_dentry_update {
- 	int fcd_op;		/* Type of update create / unlink / link */
- 	int fcd_parent;		/* Parent inode number */
- 	int fcd_ino;		/* Inode number */
-+	tid_t fcd_tid;		/* Transaction ID that queued this update */
- 	struct name_snapshot fcd_name;	/* Dirent name */
- 	struct list_head fcd_list;
- 	struct list_head fcd_dilist;
- };
- 
- struct ext4_fc_stats {
--	unsigned int fc_ineligible_reason_count[EXT4_FC_REASON_MAX];
-+	atomic_t fc_ineligible_reason_count[EXT4_FC_REASON_MAX];
- 	unsigned long fc_num_commits;
- 	unsigned long fc_ineligible_commits;
- 	unsigned long fc_failed_commits;
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..1b68ba00dc3da 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -393,9 +393,8 @@ void ext4_evict_inode(struct inode *inode)
- 	 */
- 	WARN_ON_ONCE(!list_empty_careful(&inode->i_io_list));
- 
--	if (!list_empty(&EXT4_I(inode)->i_fc_list))
--		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NOMEM, NULL);
--	ext4_clear_inode(inode);	/* We must guarantee clearing of inode... */
-+	/* We must guarantee clearing of inode... */
-+	__ext4_clear_inode(inode, true);
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_evict_inode);
- 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712c..c05f5075a1c08 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -984,7 +984,9 @@ static long ext4_ioctl_group_add(struct file *file,
- 
- 	err = ext4_group_add(sb, input);
- 	if (EXT4_SB(sb)->s_journal) {
--		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, NULL);
-+		if (!jbd2_fc_journal_ineligible(EXT4_SB(sb)->s_journal))
-+			ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE,
-+						NULL);
- 		jbd2_journal_lock_updates(EXT4_SB(sb)->s_journal);
- 		err2 = jbd2_journal_flush(EXT4_SB(sb)->s_journal, 0);
- 		jbd2_journal_unlock_updates(EXT4_SB(sb)->s_journal);
-@@ -1648,8 +1650,10 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 
- 		err = ext4_group_extend(sb, EXT4_SB(sb)->s_es, n_blocks_count);
- 		if (EXT4_SB(sb)->s_journal) {
--			ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE,
--						NULL);
-+			if (!jbd2_fc_journal_ineligible(EXT4_SB(sb)->s_journal))
-+				ext4_fc_mark_ineligible(sb,
-+							EXT4_FC_REASON_RESIZE,
-+							NULL);
- 			jbd2_journal_lock_updates(EXT4_SB(sb)->s_journal);
- 			err2 = jbd2_journal_flush(EXT4_SB(sb)->s_journal, 0);
- 			jbd2_journal_unlock_updates(EXT4_SB(sb)->s_journal);
-@@ -1780,7 +1784,10 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
- 
- 		err = ext4_resize_fs(sb, n_blocks_count);
- 		if (EXT4_SB(sb)->s_journal) {
--			ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, NULL);
-+			if (!jbd2_fc_journal_ineligible(EXT4_SB(sb)->s_journal))
-+				ext4_fc_mark_ineligible(sb,
-+							EXT4_FC_REASON_RESIZE,
-+							NULL);
- 			jbd2_journal_lock_updates(EXT4_SB(sb)->s_journal);
- 			err2 = jbd2_journal_flush(EXT4_SB(sb)->s_journal, 0);
- 			jbd2_journal_unlock_updates(EXT4_SB(sb)->s_journal);
-diff --git a/fs/ext4/migrate.c b/fs/ext4/migrate.c
-index 807bd30341e68..3b9017736b171 100644
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -523,6 +523,7 @@ int ext4_ext_migrate(struct inode *inode)
- 		retval = PTR_ERR(handle);
- 		goto out_tmp_inode;
- 	}
-+	ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_MIGRATE, handle);
- 
- 	i_data = ei->i_data;
- 	memset(&lb, 0, sizeof(lb));
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index b2753daad49f4..85942dde3421a 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -3865,9 +3865,7 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 
- 		if (new.inode)
- 			ext4_fc_track_unlink(handle, new.dentry);
--		if (test_opt2(sb, JOURNAL_FAST_COMMIT) &&
--		    !(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&
--		    !(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
-+		if (ext4_fc_handle_eligible(sb, handle)) {
- 			__ext4_fc_track_link(handle, old.inode, new.dentry);
- 			__ext4_fc_track_unlink(handle, old.inode, old.dentry);
- 			if (whiteout)
-diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-index 8bc79819ef160..1f081a3523c56 100644
---- a/fs/ext4/resize.c
-+++ b/fs/ext4/resize.c
-@@ -550,6 +550,7 @@ static int setup_new_flex_group_blocks(struct super_block *sb,
- 	handle = ext4_journal_start_sb(sb, EXT4_HT_RESIZE, EXT4_MAX_TRANS_DATA);
- 	if (IS_ERR(handle))
- 		return PTR_ERR(handle);
-+	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, handle);
- 
- 	group = group_data[0].group;
- 	for (i = 0; i < flex_gd->count; i++, group++) {
-@@ -1155,6 +1156,7 @@ static void update_backups(struct super_block *sb, sector_t blk_off, char *data,
- 		err = PTR_ERR(handle);
- 		goto exit_err;
- 	}
-+	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, handle);
- 
- 	if (meta_bg == 0) {
- 		group = ext4_list_backups(sb, &three, &five, &seven);
-@@ -1572,6 +1574,7 @@ static int ext4_flex_group_add(struct super_block *sb,
- 		err = PTR_ERR(handle);
- 		goto exit;
- 	}
-+	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, handle);
- 
- 	BUFFER_TRACE(sbi->s_sbh, "get_write_access");
- 	err = ext4_journal_get_write_access(handle, sb, sbi->s_sbh,
-@@ -1785,6 +1788,7 @@ static int ext4_group_extend_no_check(struct super_block *sb,
- 		ext4_warning(sb, "error %d on journal start", err);
- 		return err;
- 	}
-+	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, handle);
- 
- 	BUFFER_TRACE(EXT4_SB(sb)->s_sbh, "get_write_access");
- 	err = ext4_journal_get_write_access(handle, sb, EXT4_SB(sb)->s_sbh,
-@@ -1947,6 +1951,7 @@ static int ext4_convert_meta_bg(struct super_block *sb, struct inode *inode)
- 	handle = ext4_journal_start_sb(sb, EXT4_HT_RESIZE, credits);
- 	if (IS_ERR(handle))
- 		return PTR_ERR(handle);
-+	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_RESIZE, handle);
- 
- 	BUFFER_TRACE(sbi->s_sbh, "get_write_access");
- 	err = ext4_journal_get_write_access(handle, sb, sbi->s_sbh,
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index c71fd23868f97..aa2bbb34eb2f9 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -1606,11 +1606,14 @@ static void destroy_inodecache(void)
- 	kmem_cache_destroy(ext4_inode_cachep);
- }
- 
--void ext4_clear_inode(struct inode *inode)
-+void __ext4_clear_inode(struct inode *inode, bool mark_fc_ineligible)
- {
- 	struct mapping_metadata_bhs *mmb = ext4_i_metadata_bhs(inode);
- 
--	ext4_fc_del(inode);
-+	if (mark_fc_ineligible)
-+		ext4_fc_del_evict(inode);
-+	else
-+		ext4_fc_del(inode);
- 	if (mmb)
- 		mmb_invalidate(mmb);
- 	clear_inode(inode);
-@@ -1646,6 +1649,11 @@ void ext4_clear_inode(struct inode *inode)
- 	}
- 	fscrypt_put_encryption_info(inode);
- }
-+
-+void ext4_clear_inode(struct inode *inode)
-+{
-+	__ext4_clear_inode(inode, false);
-+}
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_clear_inode);
- 
- static struct inode *ext4_nfs_get_inode(struct super_block *sb,
-@@ -4649,8 +4657,6 @@ static void ext4_fast_commit_init(struct super_block *sb)
- 	INIT_LIST_HEAD(&sbi->s_fc_dentry_q[FC_Q_MAIN]);
- 	INIT_LIST_HEAD(&sbi->s_fc_dentry_q[FC_Q_STAGING]);
- 	sbi->s_fc_bytes = 0;
--	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
--	sbi->s_fc_ineligible_tid = 0;
- 	mutex_init(&sbi->s_fc_lock);
- 	memset(&sbi->s_fc_stats, 0, sizeof(sbi->s_fc_stats));
- 	memset(&sbi->s_fc_snap_stats, 0, sizeof(sbi->s_fc_snap_stats));
-diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 277731c424a09..d618f4d7f1222 100644
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -1193,7 +1193,7 @@ ext4_xattr_inode_dec_ref_all(handle_t *handle, struct inode *parent,
- 	struct inode *ea_inode;
- 	struct ext4_xattr_entry *entry;
- 	struct ext4_iloc iloc = { .bh = NULL };
--	bool dirty = false;
-+	bool dirty = false, fc_marked = false;
- 	unsigned int ea_ino;
- 	int err;
- 	int credits;
-@@ -1224,6 +1224,12 @@ ext4_xattr_inode_dec_ref_all(handle_t *handle, struct inode *parent,
- 		if (err)
- 			continue;
- 
-+		/* Mark before EA inode ref updates can restart the handle. */
-+		if (!fc_marked) {
-+			ext4_fc_mark_ineligible(parent->i_sb,
-+						EXT4_FC_REASON_XATTR, handle);
-+			fc_marked = true;
++		for (i = 0; i < 3; i++) {
++			if ((i == 0 || leader_flushed) &&
++			    !wait_for_completion_timeout(&workers[i].done,
++							 5 * HZ)) {
++				timed_out = true;
++				write_lock(&ctx->journal.j_state_lock);
++				WRITE_ONCE(ctx->journal.j_flags,
++					   ctx->journal.j_flags | JBD2_ABORT);
++				write_unlock(&ctx->journal.j_state_lock);
++				wake_up(&ctx->journal.j_fc_wait);
++			}
++			kthread_stop_put(t[i]);
 +		}
- 		err = ext4_journal_ensure_credits_fn(handle, credits, credits,
- 			ext4_free_metadata_revoke_credits(parent->i_sb, 1),
- 			ext4_xattr_restart_fn(handle, parent, bh, block_csum,
-@@ -2485,19 +2491,20 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 			goto cleanup;
- 	}
- 
-+	if (value && ((!is.s.not_found && ext4_xattr_value_same(&is.s, &i)) ||
-+		      (!bs.s.not_found && ext4_xattr_value_same(&bs.s, &i)))) {
-+		error = 0;
-+		goto cleanup;
-+	}
-+
-+	/* Mark before the first mutation can restart the handle. */
-+	ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
- 	if (!value) {
- 		if (!is.s.not_found)
- 			error = ext4_xattr_ibody_set(handle, inode, &i, &is);
- 		else if (!bs.s.not_found)
- 			error = ext4_xattr_block_set(handle, inode, &i, &bs);
- 	} else {
--		error = 0;
--		/* Xattr value did not change? Save us some work and bail out */
--		if (!is.s.not_found && ext4_xattr_value_same(&is.s, &i))
--			goto cleanup;
--		if (!bs.s.not_found && ext4_xattr_value_same(&bs.s, &i))
--			goto cleanup;
--
- 		if (ext4_has_feature_ea_inode(inode->i_sb) &&
- 		    (EXT4_XATTR_SIZE(i.value_len) >
- 			EXT4_XATTR_MIN_LARGE_EA_SIZE(inode->i_sb->s_blocksize)))
-@@ -2548,8 +2555,6 @@ ext4_xattr_set_handle(handle_t *handle, struct inode *inode, int name_index,
- 		if (IS_SYNC(inode))
- 			ext4_handle_sync(handle);
- 	}
--	ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
--
- cleanup:
- 	brelse(is.iloc.bh);
- 	brelse(bs.bh);
-@@ -2621,8 +2626,6 @@ ext4_xattr_set(struct inode *inode, int name_index, const char *name,
- 
- 		error = ext4_xattr_set_handle(handle, inode, name_index, name,
- 					      value, value_len, flags);
--		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
--					handle);
- 		error2 = ext4_journal_stop(handle);
- 		if (error == -ENOSPC &&
- 		    ext4_should_retry_alloc(sb, &retries))
-@@ -2756,7 +2759,8 @@ static int ext4_xattr_move_to_block(handle_t *handle, struct inode *inode,
- static int ext4_xattr_make_inode_space(handle_t *handle, struct inode *inode,
- 				       struct ext4_inode *raw_inode,
- 				       int isize_diff, size_t ifree,
--				       size_t bfree, int *total_ino)
-+				       size_t bfree, int *total_ino,
-+				       bool *fc_marked)
- {
- 	struct ext4_xattr_ibody_header *header = IHDR(inode, raw_inode);
- 	struct ext4_xattr_entry *small_entry;
-@@ -2805,6 +2809,11 @@ static int ext4_xattr_make_inode_space(handle_t *handle, struct inode *inode,
- 		if (!entry->e_value_inum)
- 			total_size += EXT4_XATTR_SIZE(
- 					      le32_to_cpu(entry->e_value_size));
-+		if (!*fc_marked) {
-+			ext4_fc_mark_ineligible(inode->i_sb,
-+						EXT4_FC_REASON_XATTR, handle);
-+			*fc_marked = true;
++		WRITE_ONCE(ctx->gate_flush, false);
++		if (timed_out) {
++			write_lock(&ctx->journal.j_state_lock);
++			WRITE_ONCE(ctx->journal.j_flags,
++				   ctx->journal.j_flags & ~JBD2_ABORT);
++			write_unlock(&ctx->journal.j_state_lock);
 +		}
- 		error = ext4_xattr_move_to_block(handle, inode, raw_inode,
- 						 entry);
- 		if (error)
-@@ -2835,6 +2844,7 @@ int ext4_expand_extra_isize_ea(struct inode *inode, int new_extra_isize,
- 	int error = 0, tried_min_extra_isize = 0;
- 	int s_min_extra_isize = le16_to_cpu(sbi->s_es->s_min_extra_isize);
- 	int isize_diff;	/* How much do we need to grow i_extra_isize */
-+	bool fc_marked = false;
- 
- retry:
- 	isize_diff = new_extra_isize - EXT4_I(inode)->i_extra_isize;
-@@ -2895,7 +2905,7 @@ int ext4_expand_extra_isize_ea(struct inode *inode, int new_extra_isize,
- 
- 	error = ext4_xattr_make_inode_space(handle, inode, raw_inode,
- 					    isize_diff, ifree, bfree,
--					    &total_ino);
-+					    &total_ino, &fc_marked);
- 	if (error) {
- 		if (error == -ENOSPC && !tried_min_extra_isize &&
- 		    s_min_extra_isize) {
-@@ -2907,6 +2917,11 @@ int ext4_expand_extra_isize_ea(struct inode *inode, int new_extra_isize,
- 		goto cleanup;
- 	}
- shift:
-+	if (!fc_marked) {
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR,
-+					handle);
-+		fc_marked = true;
++		KUNIT_ASSERT_TRUE(test, leader_flushed);
++		KUNIT_ASSERT_TRUE(test, ready);
++		KUNIT_ASSERT_TRUE(test, followup_flushed);
++		KUNIT_ASSERT_FALSE(test, timed_out);
++		KUNIT_EXPECT_EQ(test, workers[0].ret, 0);
++		KUNIT_EXPECT_EQ(test, workers[1].ret, 0);
++		KUNIT_EXPECT_EQ(test, workers[2].ret, 0);
++		KUNIT_EXPECT_EQ(test, workers[1].committed, base_tid + 2);
++		KUNIT_EXPECT_EQ(test, workers[2].committed, base_tid + 2);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_running_tid,
++				base_tid + 2);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				base_tid + 2);
++		KUNIT_EXPECT_EQ(test, atomic_read(&ctx->fc_cleanup_calls),
++				cleanup_before + 2);
++		KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		KUNIT_EXPECT_EQ(test, sbi->s_fc_bytes,
++				bytes_before + 2 * TEST_BLK_SIZE);
++		KUNIT_EXPECT_TRUE(test, list_empty(&EXT4_I(file2)->i_fc_list));
++
++		/* Verify follow-up block carries file2's INODE and TAIL TLVs */
++		KUNIT_ASSERT_LT(test, followup_blk,
++				(unsigned int)TEST_MAX_FC_BUFS);
++		memcpy(&tl, ctx->fc_buf_data[followup_blk],
++		       EXT4_FC_TAG_BASE_LEN);
++		KUNIT_EXPECT_EQ(test, le16_to_cpu(tl.fc_tag),
++				(u16)EXT4_FC_TAG_INODE);
++		KUNIT_ASSERT_LE(test,
++				(size_t)(2 * EXT4_FC_TAG_BASE_LEN +
++					 le16_to_cpu(tl.fc_len) +
++					 sizeof(tail)),
++				(size_t)TEST_BLK_SIZE);
++		KUNIT_ASSERT_EQ(test, le16_to_cpu(tl.fc_len),
++				sizeof(fc_ino) + EXT4_GOOD_OLD_INODE_SIZE +
++				TEST_EXTRA_ISIZE);
++		memcpy(&fc_ino,
++		       ctx->fc_buf_data[followup_blk] + EXT4_FC_TAG_BASE_LEN,
++		       sizeof(fc_ino));
++		KUNIT_EXPECT_EQ(test, le32_to_cpu(fc_ino),
++				(u32)TEST_FILE2_INO);
++		memcpy(&tail_tl,
++		       ctx->fc_buf_data[followup_blk] + EXT4_FC_TAG_BASE_LEN +
++		       le16_to_cpu(tl.fc_len),
++		       EXT4_FC_TAG_BASE_LEN);
++		KUNIT_EXPECT_EQ(test, le16_to_cpu(tail_tl.fc_tag),
++				(u16)EXT4_FC_TAG_TAIL);
++		KUNIT_ASSERT_GE(test, (size_t)le16_to_cpu(tail_tl.fc_len),
++				sizeof(tail));
++		tail_off = 2 * EXT4_FC_TAG_BASE_LEN + le16_to_cpu(tl.fc_len);
++		KUNIT_ASSERT_EQ(test, tail_off + le16_to_cpu(tail_tl.fc_len),
++				(size_t)TEST_BLK_SIZE);
++		memcpy(&tail, ctx->fc_buf_data[followup_blk] + tail_off,
++		       sizeof(tail));
++		crc = ext4_chksum(0, ctx->fc_buf_data[followup_blk],
++				  tail_off + offsetof(struct ext4_fc_tail, fc_crc));
++		KUNIT_EXPECT_EQ(test, le32_to_cpu(tail.fc_crc), crc);
++		KUNIT_EXPECT_EQ(test, le32_to_cpu(tail.fc_tid), 10U);
 +	}
- 	/* Adjust the offsets and shift the remaining entries ahead */
- 	ext4_xattr_shift_entries(IFIRST(header), EXT4_I(inode)->i_extra_isize
- 			- new_extra_isize, (void *)raw_inode +
-@@ -2946,6 +2961,10 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
- 	struct inode *ea_inode;
- 	int error;
- 
-+	/* Mark before credit extension can detach this transaction. */
-+	if (EXT4_I(inode)->i_file_acl)
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
-+
- 	error = ext4_journal_ensure_credits(handle, extra_credits,
- 			ext4_free_metadata_revoke_credits(inode->i_sb, 1));
- 	if (error < 0) {
-@@ -3026,7 +3045,6 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
- 					 error);
- 			goto cleanup;
- 		}
--		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
- 	}
- 	error = 0;
- cleanup:
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 6220a9afff7fb..868f0b8f9a439 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -792,6 +792,55 @@ void jbd2_fc_clear_commit_ongoing(journal_t *journal, int full)
- }
- EXPORT_SYMBOL(jbd2_fc_clear_commit_ongoing);
- 
-+void jbd2_fc_mark_ineligible(journal_t *journal, handle_t *handle)
-+{
-+	if (!IS_ERR_OR_NULL(handle)) {
-+		if (handle->h_invalid)
-+			return;
-+		handle->h_fc_ineligible = 1;
-+		/*
-+		 * For reserved handles, h_transaction shares a union with
-+		 * h_journal; h_fc_ineligible will propagate to the target
-+		 * transaction when start_this_handle() attaches it.
-+		 */
-+		if (handle->h_reserved)
-+			return;
-+		if (handle->h_transaction) {
-+			WRITE_ONCE(handle->h_transaction->t_fc_ineligible,
-+				   true);
-+			return;
-+		}
-+		/*
-+		 * Detached handle (e.g. after a failed restart): mark the
-+		 * running/next transaction conservatively rather than
-+		 * silently dropping the ineligibility request.
-+		 */
-+	}
-+	write_lock(&journal->j_state_lock);
-+	if (journal->j_running_transaction)
-+		WRITE_ONCE(journal->j_running_transaction->t_fc_ineligible,
-+			   true);
-+	else
-+		WRITE_ONCE(journal->j_flags,
-+			   journal->j_flags |
-+			   JBD2_FAST_COMMIT_INELIGIBLE_NEXT);
-+	write_unlock(&journal->j_state_lock);
-+}
-+EXPORT_SYMBOL(jbd2_fc_mark_ineligible);
-+
-+bool jbd2_fc_journal_ineligible(journal_t *journal)
-+{
-+	bool ineligible;
-+
-+	read_lock(&journal->j_state_lock);
-+	ineligible = (journal->j_flags & JBD2_FAST_COMMIT_INELIGIBLE_NEXT) ||
-+		(journal->j_running_transaction &&
-+		 READ_ONCE(journal->j_running_transaction->t_fc_ineligible));
-+	read_unlock(&journal->j_state_lock);
-+	return ineligible;
-+}
-+EXPORT_SYMBOL(jbd2_fc_journal_ineligible);
-+
- /*
-  * Stop a fast commit. If fallback is set, this function starts commit of
-  * the running transaction before any other fast commit can start.
-@@ -2570,6 +2619,8 @@ int jbd2_journal_flush(journal_t *journal, unsigned int flags)
- 	J_ASSERT(!journal->j_checkpoint_transactions);
- 	J_ASSERT(journal->j_head == journal->j_tail);
- 	J_ASSERT(journal->j_tail_sequence == journal->j_transaction_sequence);
-+	WRITE_ONCE(journal->j_flags,
-+		   journal->j_flags & ~JBD2_FAST_COMMIT_INELIGIBLE_NEXT);
- 	write_unlock(&journal->j_state_lock);
- out:
- 	return err;
-diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index 85d84d909f785..4c9d8e330ed66 100644
---- a/fs/jbd2/transaction.c
-+++ b/fs/jbd2/transaction.c
-@@ -102,6 +102,14 @@ static void jbd2_get_transaction(journal_t *journal,
- 	transaction->t_max_wait = 0;
- 	transaction->t_start = jiffies;
- 	transaction->t_requested = 0;
-+	if (journal->j_flags & JBD2_FAST_COMMIT_INELIGIBLE_NEXT) {
-+		transaction->t_fc_ineligible = true;
-+		WRITE_ONCE(journal->j_flags,
-+			   journal->j_flags &
-+			   ~JBD2_FAST_COMMIT_INELIGIBLE_NEXT);
-+	} else {
-+		transaction->t_fc_ineligible = false;
-+	}
- }
- 
- /*
-@@ -429,6 +437,8 @@ static int start_this_handle(journal_t *journal, handle_t *handle,
- 	 */
- 	update_t_max_wait(transaction, ts);
- 	handle->h_transaction = transaction;
-+	if (handle->h_fc_ineligible)
-+		WRITE_ONCE(transaction->t_fc_ineligible, true);
- 	handle->h_requested_credits = blocks;
- 	handle->h_revoke_credits_requested = handle->h_revoke_credits;
- 	handle->h_start_jiffies = jiffies;
-diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
-index 85446c25bc1cf..4ea22adc038e4 100644
---- a/include/linux/jbd2.h
-+++ b/include/linux/jbd2.h
-@@ -483,6 +483,8 @@ struct jbd2_revoke_table_s;
-  * @h_reserved: Flag for handle for reserved credits.
-  * @h_aborted: Flag indicating fatal error on handle.
-  * @h_invalid: Flag for a handle not attached to a journal (ext4 nojournal mode).
-+ * @h_fc_ineligible: Flag indicating transactions touched by this handle are
-+ *	ineligible for fast commit.
-  * @h_type: For handle statistics.
-  * @h_line_no: For handle statistics.
-  * @h_start_jiffies: Handle Start time.
-@@ -515,6 +517,7 @@ struct jbd2_journal_handle
- 	unsigned char	h_reserved:	1;
- 	unsigned char	h_aborted:	1;
- 	unsigned char	h_invalid:	1;
-+	unsigned char	h_fc_ineligible:1;
- 	unsigned char	h_type;
- 	unsigned short	h_line_no;
- 
-@@ -721,6 +724,13 @@ struct transaction_s
- 
- 	/* Disk flush needs to be sent to fs partition [no locking] */
- 	int			t_need_data_flush;
 +
 +	/*
-+	 * Set if this transaction is ineligible for fast commit.  Once set on
-+	 * a transaction, it is never cleared.  Placed with read-mostly fields
-+	 * to avoid false sharing with hot buffer-list counters.
++	 * 8) Fallback edge cases:
++	 *    - Already-committed journal with no running transaction returns 0
++	 *      without advancing j_fc_committed_tid or leaking ongoing flags.
++	 *    - Aborted journal propagates -EIO without leaving ONGOING set,
++	 *      both with j_running_transaction present and when it is NULL.
 +	 */
-+	bool			t_fc_ineligible;
- };
- 
- struct transaction_run_stats_s {
-@@ -1443,6 +1453,7 @@ JBD2_FEATURE_INCOMPAT_FUNCS(fast_commit,	FAST_COMMIT)
- #define JBD2_FAST_COMMIT_ONGOING	0x100	/* Fast commit is ongoing */
- #define JBD2_FULL_COMMIT_ONGOING	0x200	/* Full commit is ongoing */
- #define JBD2_FAST_COMMIT_FALLBACK	0x400	/* Fast commit fell back to full */
-+#define JBD2_FAST_COMMIT_INELIGIBLE_NEXT 0x800	/* Next txn is FC ineligible */
- #define JBD2_JOURNAL_FLUSH_DISCARD	0x0001
- #define JBD2_JOURNAL_FLUSH_ZEROOUT	0x0002
- #define JBD2_JOURNAL_FLUSH_VALID	(JBD2_JOURNAL_FLUSH_DISCARD | \
-@@ -1720,6 +1731,8 @@ void jbd2_fc_release_bufs(journal_t *journal);
- /* Internal jbd2 helper; caller must hold j_state_lock for writing. */
- void __jbd2_fc_clear_commit_ongoing(journal_t *journal, int full);
- void jbd2_fc_clear_commit_ongoing(journal_t *journal, int full);
-+void jbd2_fc_mark_ineligible(journal_t *journal, handle_t *handle);
-+bool jbd2_fc_journal_ineligible(journal_t *journal);
- 
- static inline bool jbd2_fc_commit_ongoing(journal_t *journal)
- {
-@@ -1734,6 +1747,15 @@ static inline bool jbd2_fc_commit_ongoing(journal_t *journal)
- 		(JBD2_FULL_COMMIT_ONGOING | JBD2_FAST_COMMIT_ONGOING);
++	{
++		u64 committed_before = ctx->journal.j_fc_committed_tid;
++		u64 running_before = ctx->journal.j_fc_running_tid;
++
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_running_tid,
++				running_before + 1);
++		ctx->journal.j_commit_sequence = 10;
++		ctx->journal.j_running_transaction = NULL;
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit_fallback(&ctx->journal), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				committed_before);
++		KUNIT_ASSERT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		KUNIT_ASSERT_EQ(test,
++				ctx->journal.j_flags & JBD2_FAST_COMMIT_FALLBACK,
++				0UL);
++
++		/* Aborted fallback with running transaction still present */
++		ctx->journal.j_commit_sequence = 9;
++		ctx->journal.j_running_transaction = &ctx->running_txn;
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_running_tid,
++				running_before + 2);
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags | JBD2_ABORT);
++		write_unlock(&ctx->journal.j_state_lock);
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit_fallback(&ctx->journal),
++				-EIO);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				committed_before);
++		KUNIT_ASSERT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		KUNIT_ASSERT_EQ(test,
++				ctx->journal.j_flags & JBD2_FAST_COMMIT_FALLBACK,
++				0UL);
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags & ~JBD2_ABORT);
++		write_unlock(&ctx->journal.j_state_lock);
++
++		/* Aborted fallback with j_running_transaction == NULL */
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_running_tid,
++				running_before + 3);
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags | JBD2_ABORT);
++		write_unlock(&ctx->journal.j_state_lock);
++		ctx->journal.j_running_transaction = NULL;
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit_fallback(&ctx->journal),
++				-EIO);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				committed_before);
++		KUNIT_ASSERT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		KUNIT_ASSERT_EQ(test,
++				ctx->journal.j_flags & JBD2_FAST_COMMIT_FALLBACK,
++				0UL);
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags & ~JBD2_ABORT);
++		write_unlock(&ctx->journal.j_state_lock);
++		ctx->journal.j_running_transaction = &ctx->running_txn;
++
++		/*
++		 * Normal FC ending while a full commit is already pending
++		 * (JBD2_FULL_COMMIT_ONGOING set without FALLBACK): clears only
++		 * FAST_COMMIT_ONGOING, advances j_fc_committed_tid, and keeps
++		 * JBD2_FULL_COMMIT_ONGOING set for the waiting full commit.
++		 */
++		KUNIT_ASSERT_EQ(test, jbd2_fc_begin_commit(&ctx->journal, 10), 0);
++		write_lock(&ctx->journal.j_state_lock);
++		WRITE_ONCE(ctx->journal.j_flags,
++			   ctx->journal.j_flags | JBD2_FULL_COMMIT_ONGOING);
++		write_unlock(&ctx->journal.j_state_lock);
++		KUNIT_EXPECT_EQ(test, jbd2_fc_end_commit(&ctx->journal), 0);
++		KUNIT_EXPECT_EQ(test, ctx->journal.j_fc_committed_tid,
++				ctx->journal.j_fc_running_tid);
++		KUNIT_EXPECT_EQ(test,
++				ctx->journal.j_flags & JBD2_FAST_COMMIT_ONGOING,
++				0UL);
++		KUNIT_EXPECT_NE(test,
++				ctx->journal.j_flags & JBD2_FULL_COMMIT_ONGOING,
++				0UL);
++		jbd2_fc_clear_commit_ongoing(&ctx->journal, 1);
++		KUNIT_ASSERT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++	}
++
++	/*
++	 * 9) Aborted journal propagates -EIO directly from ext4_fc_commit()
++	 *    even when j_running_transaction is NULL, and concurrent waiters
++	 *    handle full-commit tid boundaries and journal abort wakeups.
++	 */
++	write_lock(&ctx->journal.j_state_lock);
++	WRITE_ONCE(ctx->journal.j_flags, ctx->journal.j_flags | JBD2_ABORT);
++	write_unlock(&ctx->journal.j_state_lock);
++	ctx->journal.j_running_transaction = NULL;
++	KUNIT_EXPECT_EQ(test, ext4_fc_commit(&ctx->journal, 10), -EIO);
++	write_lock(&ctx->journal.j_state_lock);
++	WRITE_ONCE(ctx->journal.j_flags, ctx->journal.j_flags & ~JBD2_ABORT);
++	write_unlock(&ctx->journal.j_state_lock);
++	ctx->journal.j_running_transaction = &ctx->running_txn;
++	test_fc_commit_waiter_edges(test, ctx);
++
++	/*
++	 * 10) Handleless eviction via ext4_fc_del_evict() on a create-only
++	 *     inode (tracked solely on i_fc_dilist) racing during data flush
++	 *     marks the transaction ineligible under s_fc_lock and cancels
++	 *     fast commit as INELIGIBLE before snapshotting.
++	 */
++	{
++		struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
++		struct inode *subdir = get_mock_inode(ctx, TEST_SUBDIR_INO);
++		struct dentry d_parent, d_sub;
++		unsigned long commits_before = sbi->s_fc_stats.fc_num_commits;
++		unsigned long inelig_before = sbi->s_fc_stats.fc_ineligible_commits;
++		unsigned long failed_before = sbi->s_fc_stats.fc_failed_commits;
++
++		ctx->journal.j_commit_sequence = 9;
++		ctx->journal.j_commit_request = 9;
++		ctx->running_txn.t_tid = 10;
++		ctx->running_txn.t_fc_ineligible = false;
++		init_mock_dentry(&d_parent, NULL, "dir", dir, sb);
++		init_mock_dentry(&d_sub, &d_parent, "evicted_dir", subdir, sb);
++		ext4_fc_track_create(&ctx->handle, &d_sub);
++		KUNIT_EXPECT_TRUE(test, list_empty(&EXT4_I(subdir)->i_fc_list));
++		KUNIT_EXPECT_FALSE(test,
++				   list_empty(&EXT4_I(subdir)->i_fc_dilist));
++
++		ext4_fc_track_inode(&ctx->handle, file1);
++		WRITE_ONCE(ei1->jinode->i_flags, JI_WRITE_DATA);
++		ctx->evict_on_submit_data = subdir;
++		KUNIT_EXPECT_EQ(test, ext4_fc_commit(&ctx->journal, 10), 0);
++		KUNIT_EXPECT_TRUE(test,
++				  list_empty(&EXT4_I(subdir)->i_fc_dilist));
++		KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_num_commits,
++				commits_before);
++		KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_commits,
++				inelig_before + 1);
++		KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_failed_commits,
++				failed_before);
++		KUNIT_EXPECT_FALSE(test, jbd2_fc_commit_ongoing(&ctx->journal));
++		WRITE_ONCE(ei1->jinode->i_flags, 0);
++		ctx->running_txn.t_fc_ineligible = false;
++	}
++
+ 	ctx->journal.j_fs_dev = &ctx->bdev;
  }
  
-+static inline bool jbd2_fc_handle_ineligible(handle_t *handle)
-+{
-+	if (IS_ERR_OR_NULL(handle) ||
-+	    unlikely(handle->h_reserved || handle->h_invalid ||
-+		     !handle->h_transaction))
-+		return true;
-+	return READ_ONCE(handle->h_transaction->t_fc_ineligible);
-+}
-+
- /*
-  * is_journal_abort
-  *
-diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-index 92048da9dae43..2416f6a5a446a 100644
---- a/include/trace/events/ext4.h
-+++ b/include/trace/events/ext4.h
-@@ -2897,17 +2897,17 @@ TRACE_EVENT(ext4_fc_stats,
- 	),
- 
- 	TP_fast_assign(
-+		struct ext4_fc_stats *stats = &EXT4_SB(sb)->s_fc_stats;
- 		int i;
- 
- 		__entry->dev = sb->s_dev;
- 		for (i = 0; i < EXT4_FC_REASON_MAX; i++) {
- 			__entry->fc_ineligible_rc[i] =
--				EXT4_SB(sb)->s_fc_stats.fc_ineligible_reason_count[i];
-+				atomic_read(&stats->fc_ineligible_reason_count[i]);
- 		}
--		__entry->fc_commits = EXT4_SB(sb)->s_fc_stats.fc_num_commits;
--		__entry->fc_ineligible_commits =
--			EXT4_SB(sb)->s_fc_stats.fc_ineligible_commits;
--		__entry->fc_numblks = EXT4_SB(sb)->s_fc_stats.fc_numblks;
-+		__entry->fc_commits = stats->fc_num_commits;
-+		__entry->fc_ineligible_commits = stats->fc_ineligible_commits;
-+		__entry->fc_numblks = stats->fc_numblks;
- 	),
- 
- 	TP_printk("dev %d,%d fc ineligible reasons:\n"
 -- 
 2.39.5
