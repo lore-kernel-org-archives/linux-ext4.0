@@ -1,68 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938166;
-	b=2nX3dm6m5xZVzpmV6/0LvpMfx1vtf+kADFbRKsQJfwOJPy416tnNi4XTTyBcbfvl+axF
-	 7wrImwku1FeenwZ2r6zp4rb0ujIcQ13yMvwRcCzVYWla/V+qJ4Z5Rh6NknV4wstkfxMZJ
-	 6oqTJkhlrNIeiTL6SOkhlhuXO3J0HnJ8kjBkhl8n6V/NCZPQYMcSowt/M1OPVqsT3Jgtr
-	 UZJgk2h1Woh3CY8gL73TOgev6AQrEPaX0WdGTCm5AO9vhDcI36ayLjNj3YW/C3UoXoJlN
-	 YSz+bUrbAxUrwofLv7FimPdobHD1A9RhWfVNjCVqyTKj+3xxh8AueP3+i9PIhneBazw==
+	t=1797938526;
+	b=binTUaoBhIFVQEWaB8PCAXzuqJ4mT/OvpyMw26IlJvXzV+6VmVPaSdjWSEE6md+OmJUP
+	 6gTroRDoc8bUnZ93aNZWO6WRdJ49btY+/N2oAPwruurfMM7eLkamW7BIzoFdqve5Dlqlo
+	 LJD5dUFp6Gj08DJDHkVOhDE6tiPIrxkyp2qzvg3IpWgRIfDMav/kTAf4qGHnaNrBtlPvj
+	 CNRI26Mf7qm5izyNL9YPhFNIialPcskrf8IbwrOJ73yXQOSOa1/K+aVLKaK0BWbR0HiaF
+	 aAvgE7UZ82X3UB3LtJjGYGSHVnubzqGhoetpdAeVTsas82XG8P7vaEMC6KcEDM/LRgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938166;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dpRBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=;
-	b=CRzoLnjhRZYu7eM7/zoEemwQnp1W9B6lLlWh7Y2LWwg2XHaIw+2uMmo0hCU84J8nnDyb
-	 8a7lxOtfVSzq40G91N9axyS8oCEcAPSq5vmBRtsaTjHi8jf9yB3+M/mr6ZkHzilPmdwlS
-	 KdTrkv0K15lGAs5e7ZxbgvZ8nCbbtrkPHPP1wR3JFWV+X2rukhcQfsAu9W9wwOBFwvtkA
-	 TLbIWKY9wWV2N0POU0T2TfWgfRtZeJadCZBG+PWkyHnjPrsDfUsIVw6L6srhw7MV+X82x
-	 tG7a1dChoWa7YAf1U9zfwublIIJkoCpZfei3xlKkpk2LO+9wNKomOthR5X6ZKfZ+tuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938526;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=IZzsgq1EuasnjalJr+aPpv73zG2GHUF7cn1dOlbYtZQ=;
+	b=rrTvgtyp5yKKe/nLbi37bJSvSxtFoOdp2ELAY22gtANVfBUnLRHlJtt0wO0MUIh8hSUR
+	 2a3UGtPTOS9f+Lv1HzrNg1LAZdHyUnlLMv/BQFHjwLEngw1RHSGPoCydokS3u1GmticVe
+	 RnRJpZ5hAsevBRLi7m+l6u/9QevC6h/Zo0XSfhoetmKN5wa0gooEN62UJ2Ndx5YObkkDb
+	 +FLTDWYIBrKPDxjKtlH/7FHu9m+E4i7nkiGnqk/zKgUStAuGmerSSRKCUR/V8SDrrltfS
+	 i4JwZEIA/EwWlyN3tGfXWoVcG7TcaLFrbPdl3Ey0iqrmCRNFnBTfY5ilkuGzBOugf5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OxXARVJP;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+aHERaxq;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rrIEusPD;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2YtSgyB9;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40300606A334;
-	Tue, 22 Dec 2026 11:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40300606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4535606A31A;
+	Tue, 22 Dec 2026 11:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4535606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hKm0ZJGB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dp
-	RBLYTqmDoe9trbb6Yyxo3cOThtKAsSe+9d+C7fqSQ=; b=hKm0ZJGBn8cGIAGfgi
-	NOCZEdMhqUsrc3DgLYhKQ8UOFtWjV7e+58exjjFsXsWMH6jVQcLUgklknV+6QVx2
-	MuuOego2jSkHGNwV11LRTveQ0YxZ2ZD0GNjNNbFQxfeBpja3TTfXlOETMt1XJD0d
-	aZKtnTnzY4dS3QTdGuL5nzghU=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wB3VRHGWyprC8oMQg--.63098S2;
-	Tue, 22 Dec 2026 19:15:18 +0800 (CST)
-From: shaos <shawnq1@163.com>
-To: linux-ext4@vger.kernel.org
-Cc: Shawn Shao <shawnq1@163.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-fsdevel@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>,
-	fsverity@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OxXARVJP;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+aHERaxq;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rrIEusPD;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2YtSgyB9
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 8BAEA21E6B;
+	Tue, 22 Dec 2026 11:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797938523; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IZzsgq1EuasnjalJr+aPpv73zG2GHUF7cn1dOlbYtZQ=;
+	b=OxXARVJP170tS4O7Tr7PH3jvUEhY8t5zRs61cNrOaMRuWSios6PJH/e6m6I4kn94v4FnhX
+	uDX9GsVgOLJgDJCg9TAmm/Mx6xcv+QRi0KtbbYAhJGzw19j0r3O/RrEvQJ5IsjvxNeL58A
+	nlF2DtrpKwlcHy5ZTm2lPWkljlphrq8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797938523;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IZzsgq1EuasnjalJr+aPpv73zG2GHUF7cn1dOlbYtZQ=;
+	b=+aHERaxqojz6xg7xd3y7KrabnYYsZJc+mrSM6A+hAqHOtBhGv4k9nUl+en9+Xy0v3f/ICx
+	ff+rPIYW/GVHxpBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rrIEusPD;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=2YtSgyB9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797938522; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IZzsgq1EuasnjalJr+aPpv73zG2GHUF7cn1dOlbYtZQ=;
+	b=rrIEusPDGUbYoWmtrS3irDv8Ia0app1eJxurRR4B8q9BEv1NUFVKLBOKqUQTV67fTw60ZY
+	ghwHTQrXUu01hBBuq5n55JaKrzAVZWYc/CE8uK9ye5JvNfJntSC6cvDXbkxGz4a8MWNZnP
+	DMbjChfT0Sa/EI7uYNnulYs7PLjHttE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797938522;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IZzsgq1EuasnjalJr+aPpv73zG2GHUF7cn1dOlbYtZQ=;
+	b=2YtSgyB9MGM3bnYDppw334gLRHUBH6WbT8wv+0NhWpcDhjRjz8uBuQdPj85JrJGYvKe517
+	ZfkZun3SBWnNC/CA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 50B7213637;
+	Tue, 22 Dec 2026 11:22:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 0BkiD1pdKmvqCAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 22 Dec 2026 11:22:02 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D1C271C0F17; Tue, 22 Dec 2026 12:21:57 +0100 (CET)
+Date: Tue, 22 Dec 2026 12:21:57 +0100
+From: Jan Kara <jack@suse.cz>
+To: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Deepanshu Kartikey <kartikey406@gmail.com>, 
+	Arbab Haider <arbabhaider649@gmail.com>, Qing Zhang <diasyzhangqing@gmail.com>, 
+	Lingxing Guo <lingxing.guo@linux.dev>, linux-ext4@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ext4: verify hole ranges in mpage reads
-Date: Tue, 22 Dec 2026 11:15:17 +0000
-Message-Id: <20261222111517.216640-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222111501.216609-1-shawnq1@163.com>
-References: <20261222111501.216609-1-shawnq1@163.com>
+Subject: Re: [PATCH v3 3/8] ext4: restore inline data when converting it to
+ an extent fails
+Message-ID: <iwgz57mteyqy75xe24wa2musacr4n2k7bjrj3n7t6b6u6g7qxc@36ihw43ffvmy>
+References: <20261222082857.734341-1-petr.vanek@e2b.dev>
+ <20261222082857.734341-4-petr.vanek@e2b.dev>
+ <5tegzfynstvpreh7zg55ejzhvqb4pijlar5x7ais4ijq5pc5ca@qftb6pmq73fs>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -72,67 +124,130 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB3VRHGWyprC8oMQg--.63098S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AryrGFWrWF1xZr1rGrWrAFb_yoW8Zw1rpa
-	9Ygas3GFZ5W34xCws7XF1vvryrGa4rCr4UGF97Xw13ZFy3Xa18GasFga4Y9F4jqrZ7Xa4S
-	qrs8tFy7XF1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piNzVUUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwdte2sqW8fW-QAA3o
+In-Reply-To: <5tegzfynstvpreh7zg55ejzhvqb4pijlar5x7ais4ijq5pc5ca@qftb6pmq73fs>
+X-Rspamd-Queue-Id: 8BAEA21E6B
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,linux.dev,vger.kernel.org,kernel.org];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,e2b.dev:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:email,suse.cz:dkim]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-From: Shawn Shao <shawnq1@163.com>
+On Tue 22-12-26 11:52:55, Jan Kara wrote:
+> On Tue 22-12-26 09:28:52, Petr Vaněk wrote:
+> > ext4_convert_inline_data_to_extent() drops the inline data before it
+> > maps block 0.  If mapping fails, it truncates the file, but by then the
+> > old bytes are only in the clean folio 0.  A write that starts past
+> > block 0 never maps or dirties block 0, so once the folio is reclaimed
+> > the file's old data is gone.
+> > 
+> > On a nodelalloc mount this happens whenever such a write fails with
+> > -ENOSPC on a full filesystem:
+> > 
+> >   mkfs.ext4 -O inline_data /dev/vdb 64M
+> >   mount -o nodelalloc /dev/vdb /mnt
+> >   xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/small
+> >   xfs_io -f -c "falloc 0 64m" /mnt/fill            # ENOSPC, fs is full
+> >   xfs_io -c "pwrite -S 0x62 4096 4096" /mnt/small  # ENOSPC
+> >   umount /mnt; mount -o nodelalloc /dev/vdb /mnt
+> >   od -c /mnt/small                                 # 42 zero bytes, not 'a'
+> > 
+> > Restore the inline data from folio 0 when mapping block 0 fails.  The
+> > folio is up to date and locked, and a failed mapping leaves it intact.
+> > The -ENOSPC retry then finds the inline data again and converts it
+> > properly, and the truncate that follows has no block to remove.
+> > 
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-240817@kernel.org/
+> > Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
+> 
+> Looks good. Feel free to add:
+> 
+> Reviewed-by: Jan Kara <jack@suse.cz>
 
-ext4_mpage_readpages() zero-fills the suffix of a folio after finding a
-hole. When mapped data precedes the hole, the bio covers only the mapped
-prefix and the zero-filled suffix is not verified against the fs-verity
-Merkle tree. This affects ext4 when the filesystem block size is smaller
-than PAGE_SIZE (supported since v6.3), or when large folios are enabled
-(new in v6.19).
+Hrm, but I can see Sashiko found a race with ext4_page_mkwrite(). I think
+we need to properly synchronize ext4_convert_inline_data() against an
+already running conversion in ext4_convert_inline_data_to_extent() so that
+it rechecks & returns only once that is finished. Maybe we'll need a new
+inode state for that so that we don't have to grab xattr_sem on each
+ext4_page_mkwrite() call.
 
-Submit a pending bio before synchronous verification, then verify the
-zero-filled suffix before completing the folio. This also keeps the
-all-hole case covered by the same range check.
-
-Fixes: db85d14dc5c5 ("ext4: allow verity with fs block size < PAGE_SIZE")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Changes in v2:
-- Verify the exact hole range and submit the pending bio before the
-  synchronous verification.
-
-Tested: Five-image x86_64 QEMU run with 1 KiB ext4 blocks. A tampered
-tail-hole read returned EIO; clean and valid sparse controls succeeded.
-
- fs/ext4/readpage.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
-index c7b6cdb2e1243..06db84ceccd09 100644
---- a/fs/ext4/readpage.c
-+++ b/fs/ext4/readpage.c
-@@ -252,11 +252,19 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
- 			}
- 		}
- 		if (first_hole != blocks_per_folio) {
--			folio_zero_segment(folio, first_hole << blkbits,
--					  folio_size(folio));
-+			size_t hole_offset = (size_t)first_hole << blkbits;
-+			size_t hole_len = folio_size(folio) - hole_offset;
-+
-+			/* Any bio below only covers mapped blocks. */
-+			if (vi && bio) {
-+				blk_crypto_submit_bio(bio);
-+				bio = NULL;
-+			}
-+			folio_zero_range(folio, hole_offset, hole_len);
-+			if (vi && !fsverity_verify_blocks(vi, folio, hole_len,
-+							  hole_offset))
-+				goto set_error_page;
- 			if (first_hole == 0) {
--				if (vi && !fsverity_verify_folio(vi, folio))
--					goto set_error_page;
- 				folio_end_read(folio, true);
- 				continue;
- 			}
-
+ 								Honza
+> 
+> > ---
+> >  fs/ext4/inline.c | 14 ++++++++++++++
+> >  1 file changed, 14 insertions(+)
+> > 
+> > diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+> > index 360c06441c8f..29ddd1654d07 100644
+> > --- a/fs/ext4/inline.c
+> > +++ b/fs/ext4/inline.c
+> > @@ -24,6 +24,9 @@
+> >  
+> >  static int ext4_da_convert_inline_data_to_extent(struct address_space *mapping,
+> >  						 struct inode *inode);
+> > +static void ext4_restore_inline_data(handle_t *handle, struct inode *inode,
+> > +				     struct ext4_iloc *iloc,
+> > +				     void *buf, int inline_size);
+> >  
+> >  static int ext4_get_inline_size(struct inode *inode)
+> >  {
+> > @@ -654,6 +657,17 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+> >  	} else
+> >  		ret = ext4_block_write_begin(handle, folio, from, to,
+> >  					     ext4_get_block);
+> > +	/*
+> > +	 * Block 0 is not mapped, so put the inline data back from the folio:
+> > +	 * a retry would find nothing to convert, and the data would survive
+> > +	 * only in the clean folio.
+> > +	 */
+> > +	if (ret) {
+> > +		void *kaddr = kmap_local_folio(folio, 0);
+> > +
+> > +		ext4_restore_inline_data(handle, inode, &iloc, kaddr, to);
+> > +		kunmap_local(kaddr);
+> > +	}
+> >  	clear_buffer_new(folio_buffers(folio));
+> >  
+> >  	if (!ret && ext4_should_journal_data(inode)) {
+> > -- 
+> > 2.56.1
+> > 
+> -- 
+> Jan Kara <jack@suse.com>
+> SUSE Labs, CR
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
