@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963521;
-	b=OpaI9um4DCUYk6xETtye6gsvNxZPSZRLE+Va17zFHHWYUZn7uieMugDz3zxHytT5q4SO
-	 INYMXK6SL7ik13OxYZGyESqzlMgJcvtZCl/ucYrzKCzvKiwC2JArbWke90JZQGJhLSpSD
-	 wLIDXNKV9BokRSdE2qJ9ga1WBPmyjJsq3d+2hEizm5GCEQpcruLFmiE0hL8M3l9NHSiak
-	 JW8MVkmZL7N0nk/M1LFFxufXKKlcEGSKj/MfkB/x9w67mh5JYHew1+D6UISMc0KxP4iT4
-	 NfPZH7eiAJsNkedQVLHicAXZ+5mjJtL1EM+HzLlibSAGf8UYMPg672rMQQBZqAmbFFw==
+	t=1797964482;
+	b=yr25+HYiTYtDlE8MN0x/yUDNBNNgcYoP7S5wj9HZ+6c5RnWswUaUk9PZfICwK/FWx707
+	 pQowY9d+UMVro5dRQ6MztYhbzNkdlOeeBjX4T7LugVCJ01Aq72DBJ3odvZbVQGPmDyZRJ
+	 SNmly4dJwmMlcc+eE3vm5N8bQTA6dQuV8xQ5YLq3meteChUuRlQ0hQOXKNqhe+iX3Wrh4
+	 mihI7v4zwLpeC9zEOVHxciNHbPxSPLuZlvtyhZQIyWAKZjVlnuF9+T4606VNQw5MNvTfU
+	 GVOxpul8lNgq9pFeB5/BKvaEwewA2BkcPjqi2p1qII5QEqG7AcejImMao0YlC4VfA5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963521;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=qzFOWbViy89yeuNd7jYlQ+EId5dVvNpfZ5Sj2S7jl1o=;
-	b=cMGgMg9cp2MK/GzJ4id+PVTfxQ4KeBFaRY6+cDlKS4V1JhYj2Cs2hdgBgkZQalNmAuxJ
-	 tDQyX7ndN4p5Q8HQetjWpZFewtHMEYr7b1CYStVeCruML8ZUDo49L8EcQrfm8iUyR1+Gr
-	 xVzzrZu4CECuX4ovAEPvBNmBKxOkVBETNwN2yAlKU/b38L9QQbccwf1K1d3FDS+sZFqkr
-	 FFG2QX4aZMTs3Fx4A52esa9TF1DYc7u15mjBmqNxqsDnm24wDlQVjD4Vjn+m+yNOZs5rS
-	 aX0cXmF7IeQhAHdJHiT2Dn6DSqlERbAaZcJCV3bIFtW4JQxuht5bVCgLDDy0QdnecAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RO54puCQdPhiUYzuzp936l4Pu1dOc3JBOeO0Yx4ub+M=;
+	b=z+1C/wxKBBK9ca3s18/pVVEINcZ6ugXjdc+H0w1WVI2rKy5bi1HPbqo+4neqYMBgoTAf
+	 xaY4gCX+GvbTMr0+BY0D+Fgy10CqNhXcaW8uPRjWhbjwYxdOkUYAWudkeiL0Vm5b1Ioda
+	 sYTpgTGRGlVlHtK2Pb0i6Is34TJpGwhMEO35kF8yyhDfVZELPmu2SBVTqrfaf39laTRYV
+	 bHcLjzEWDudRxyuyV3lV+05LpkiWOr0hdt+GoukDBoB3SPAMy0PQV3X8PDqBtqIdtusch
+	 uY4RND9d9alDF01G2+ZWahLz/D+55WVZ659X7uaE0FahKPwdxvAPmZz0l/dV7QDygpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hIkAZjcy;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF9F606A31A
-	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 18:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5804a635d4eso1206086b6e.2
-        for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 10:18:41 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1FC606A333
+	for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 18:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1FC606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hIkAZjcy
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso853238c88.1
+        for <linux-ext4@vger.kernel.org>; Tue, 22 Dec 2026 10:34:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797964481; x=1798569281; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RO54puCQdPhiUYzuzp936l4Pu1dOc3JBOeO0Yx4ub+M=;
+        b=hIkAZjcyZ9tngUgSm30jyqxwyZo6XU+DzWqWkhEofpXwbztks8ORTLkMkcHagu4pQo
+         JUjrC7jhuD/VqeOUBiCuiU36StfLR9IJ6OnJQUob7y5IcXqasShZHnwk3wFSa8OXFDft
+         0pSCT5JUzuNuM4wkWcleLmIl8SGf+YUEjVMpI+Mw2qAu4WNBaIFevvrINEEkEXaaPmoB
+         OmIfnOqYK+Vcaf4ZC0iLviicQ9bQFSeVQB8G4ZkZHYuEuFn+exVWeIWIHpChwTQdzVzI
+         xx01I2pPTPSrhOKwQAAqiJFr8pge4IyNEcH26rNhLjJWZEDV+c14362tz4Bjg47urFHu
+         1B4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797963520; x=1798568320;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qzFOWbViy89yeuNd7jYlQ+EId5dVvNpfZ5Sj2S7jl1o=;
-        b=TITRDBXHmJ13cE2Do3jw1SEr3M3/pg2bGIm96Xil7TxEsnnXexg3/JeZ919CSFM81w
-         SJhGEOlwOmpQXv0NEStCr8sMtA1MMd2Y6hsxo9ejZyM13kwnG+0xbrGs6YKsWiDoxBmP
-         lyGJd89SsDwbMqWGrpLJJU/8QQYgA+OwLw+niZ9LyzLUh2CRpZIFhhZBh3s/7Zw4pbSV
-         XZpKv7f5clSNUg0Cnl6asijwIA45/5FnADAJ97Xc21Vuf+jTWCpea7j9Yyc0It9HPlrA
-         daiiUFFIHN4/fLroLFVn3e4DYuRPhQcQeg97gNTtk6mlxyaantHn1NRBLvPlH4OrF/U+
-         uVPQ==
-X-Forwarded-Encrypted: i=1; AL+hErE7OGRxEhFO5YvrB607W1P62wWE19SBfOAfwCDPBouOTxMPMkCv+nCHcUNnjBqalffLhuDmfCzgtOgg@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOST2MJbz9lGWyyHw7EMh9RfBiVk6i7kEc2uyNHcMHRfzi86fa
-	oeZrYz/a8QXkYy+yb8KH7W3I91V4iq1pxI+iahsY6urSpGF5GcwbPFFWcCzwxkrf3QmWcrQB3Du
-	9TcT3dpRBWx2GoVhdqnxgjRvRrdXaAO+Kx8EnOH7r7b/WnuxGzN57PxRtIPU=
+        d=1e100.net; s=20260707; t=1797964481; x=1798569281;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RO54puCQdPhiUYzuzp936l4Pu1dOc3JBOeO0Yx4ub+M=;
+        b=MmVJ0jhN5k6R/kbp1rV6t6nnvRrF1cisUYlovDvyAsKPE/UcE9RBnpK3qkrsBnpIms
+         6idNjj9mZ13PzWBl+/BrkyFs2ogRbsWaAn5KzsoB1gjA4iyR4pns7Nd63hsrIwoUlL5R
+         UcTosxMDF4HZb892Z17tJxBSvqCDh2qqPZRnxd/3XGbIzjmanlTXeRP4FS3URkIt5hRq
+         HFnGTfVA+NeVoqg5matWuwD74egf2FQFRE/pwGCy536c4eDheWfgE/uV9ekr5pLPxtvb
+         9hWo9S6Kg8IzOqbAFDvpTrR+tvJGSIbf3R1WwhKOb/S53daACX9FhUH/6/IYzfwcWXLV
+         ogzQ==
+X-Forwarded-Encrypted: i=1; AL+hErElikbf9YafKRr2cKiOgm1ReNylhIbQbQHYUYOgTYV3+6SIAIxcB6RqwO847FY2RnbXb7g6tIROeoyy@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3ldE2TXjb61n1pXVm3UkPzmZgtIHavYAsOp9DQ1EHLgie7L83
+	OahT82dPuhw8rWa/IEPTdub8CC3hNwG2K3HzGUFaXVhfX0+wdTkvdZUw
+X-Gm-Gg: AZFdTZd71f7+aBZaiYdr7szzreJEES43WUVDeezNQSIbVl1JS5keAjP3tAfw943UW0j
+	ao8zVyNzpqEL/SJmywA4mwo3hYV4Jx+yVr/OTGk5dvikT6eyufRbrRuvOvymUxz0bT7MaV96Rm3
+	VghXuzU8aYdYgcFG5K+WRBuE73WimcoG4cOVpTR+wysJYKciEPuGSRp6+WBpojQpAO6jATAqzuF
+	LZFgrQv6HQu1XowuboVP2vhxsOoVg9oJsF5L7OrD/2jxW0xaz13ZqlGAL/dO6rkMW/wsVdrZPRh
+	rfQbcwBL1MTLfyKJ5XSUOyQt1pFgdVp3Ihu7pGhugxWbI7VwoEfErMjcmdP+k9Zyd2Be6ThpLxJ
+	SmtJAJNA+8fSyFTVlumLe+RS4g0nlhN0gwcROSrCjfk//Z6olqaptdM2kS8SV3Qlk8TpN7gzeu6
+	5SsOFm7VS+Ldo8aWJFAXhJQpEpCzqwdgPDeEa9JE+r0EG0fuQ0ODS+dq5xuvL7jjJqAnFoxVrmS
+	G3pYvwKd12jpIRIU/GXjp6GMlmRCXrjEvaKuD5xDM2ZGIUhc4Pn7vzA3T4Jm7booSnhwr+J5YaV
+	EY4e8LNXTLi6tgxhgMgtJnv58pEfmMQqeMeNFf4xtYfztIK6yyBfBQ+g1S352J7xbqXEB1k7Hbl
+	TPCA=
+X-Received: by 2002:a05:7301:9f04:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38b1829d674mr4052768eec.13.1797964480498;
+        Tue, 22 Dec 2026 10:34:40 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm34953468eec.16.2026.12.22.10.34.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:34:40 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Wenqing Liu <wenqingl277@gmail.com>,
+	linux-ext4@vger.kernel.org
+Subject: [PATCH] ext4: destroy percpu counters after their last user on failed mount
+Date: Tue, 22 Dec 2026 18:34:23 +0000
+Message-ID: <20261222183423.701621-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,137 +102,103 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fd4:b0:583:79d7:8386 with SMTP id
- 5614622812f47-589a3ea34afmr2245606b6e.11.1797963520576; Tue, 22 Dec 2026
- 10:18:40 -0800 (PST)
-Date: Tue, 22 Dec 2026 10:18:40 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2abf00.2b5b5d80.356c7.0a1a.GAE@google.com>
-Subject: [syzbot] [ext4?] WARNING in __jbd2_log_wait_for_space (2)
-From: syzbot <syzbot+75bcfdd857ead34e1dea@syzkaller.appspotmail.com>
-To: akpm@osdl.org, jack@suse.cz, linux-ext4@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, shaggy@austin.ibm.com, 
-	syzkaller-bugs@googlegroups.com, torvalds@osdl.org, tytso@mit.edu
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+An error during a mount can schedule s_sb_upd_work. If the mount then
+fails, __ext4_fill_super() destroys the percpu counters at
+failed_mount5, but flushes the work only later, in ext4_journal_destroy()
+and again at failed_mount3. The work can still be using the counters:
 
-syzbot found the following issue on:
+  mount                              update_super_work()
+  -----                              -------------------
+                                     ext4_update_super()
+                                       percpu_counter_initialized()
+  failed_mount5:
+    ext4_percpu_param_destroy()
+                                       percpu_counter_sum_positive()
 
-HEAD commit:    9e74372f2d5d Merge tag 'fsverity-fix-for-linus' of git://g..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=10b6b36d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
-dashboard link: https://syzkaller.appspot.com/bug?extid=75bcfdd857ead34e1dea
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1205837d580000
+The counters pointer is NULL by then and the sum takes a page fault:
 
-The issue was bisected by AI to:
+  BUG: unable to handle page fault
+  RIP: __percpu_counter_sum
+   ext4_update_super
+   update_super_work
+   process_scheduled_works
 
-commit 470decc613ab2048b619a01028072d932d9086ee
-Author: Dave Kleikamp <shaggy@austin.ibm.com>
-Date:   Wed Oct 11 08:20:57 2006 +0000
+The check in ext4_update_super() is there for counters that are not set
+up yet. It does not protect against a destroy that runs at the same
+time.
 
-    [PATCH] jbd2: initial copy of files from jbd
+kmmpd is another user, and its race is older than the work. When it cannot
+write the MMP block it calls ext4_error_err(). Without errors=continue, or
+without a journal, ext4_handle_error() then updates the superblock
+directly, with the same check and sum. kmmpd runs until ext4_stop_mmpd().
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=ab736513-d8bf-42d6-8666-15e76223322e
+Destroy the counters after s_sb_upd_work is flushed and kmmpd is
+stopped. Only flushing the work earlier would leave the kmmpd case.
+Paths that get to failed_mount3 before the counters are set up are fine,
+because destroying a zeroed counter does nothing.
 
-AI-generated root cause summary:
-JBD2 computes journal->j_max_transaction_buffers in
-jbd2_journal_get_max_txn_bufs() from journal->j_total_len (capped by
-sb->s_maxlen) without accounting for sb->s_first, and neither
-journal_check_superblock() nor journal_reset() verifies that the usable log
-space (j_last - j_first - 32) is at least j_max_transaction_buffers. On a
-crafted or corrupted journal superblock with a large sb->s_first (e.g., s_maxlen
-~ 8193 giving j_max_transaction_buffers = 2731, and s_first = s_maxlen - 1793
-leaving j_free = 1793), journal_reset() succeeds as long as j_last - j_first >=
-1023. Because jbd2_log_space_left() returns 1761 (< 2731) even when the journal
-is completely empty, the very first transaction in add_transaction_credits()
-calls __jbd2_log_wait_for_space(), finds no transactions to checkpoint or
-reclaim, triggers WARN_ON(1) at fs/jbd2/checkpoint.c:115, and aborts the journal
-with -ENOSPC.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=75bcfdd857ead34e1dea
-
-AI patch candidate, your feedback is welcome:
-jbd2: account for s_first in transaction limits and size checks
-https://lore.kernel.org/all/d71a5e01-fb80-4961-85d7-23b55eba9c5a@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+75bcfdd857ead34e1dea@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 470decc613ab ("[PATCH] jbd2: initial copy of files from jbd")
-
-__jbd2_log_wait_for_space: needed 2731 blocks and only had 1761 space available
-__jbd2_log_wait_for_space: no way to get more journal space in loop0-8
-------------[ cut here ]------------
-1
-WARNING: fs/jbd2/checkpoint.c:115 at __jbd2_log_wait_for_space+0x404/0x4d0 fs/jbd2/checkpoint.c:115, CPU#0: syz-executor171/5667
-Modules linked in:
-CPU: 0 UID: 0 PID: 5667 Comm: syz-executor171 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:__jbd2_log_wait_for_space+0x404/0x4d0 fs/jbd2/checkpoint.c:115
-Code: 48 c7 c6 a6 30 72 8e 44 89 fa 89 e9 e8 e5 39 72 fe 48 c7 c7 00 a0 48 8c 48 c7 c6 a6 30 72 8e 48 8b 54 24 38 e8 cd 39 72 fe 90 <0f> 0b 90 4c 8b 34 24 4c 89 f7 be e4 ff ff ff e8 38 4d 01 00 e9 38
-RSP: 0000:ffffc90003b1f410 EFLAGS: 00010246
-RAX: 0000000000000046 RBX: 0000000000000000 RCX: 8d91bf12dc320c00
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffffffff90033ec0
-RBP: 00000000000006e1 R08: ffffffff90ab16e3 R09: 1ffffffff21562dc
-R10: dffffc0000000000 R11: fffffbfff21562dd R12: 0000000000000000
-R13: ffff8880436ee198 R14: 0000000000000001 R15: 0000000000000aab
-FS:  000055556b7b2400(0000) GS:ffff88808a9d9000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fded5b13150 CR3: 000000003fc58000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- add_transaction_credits fs/jbd2/transaction.c:279 [inline]
- start_this_handle+0x1231/0x21f0 fs/jbd2/transaction.c:403
- jbd2__journal_start+0x2c0/0x5d0 fs/jbd2/transaction.c:502
- __ext4_journal_start_sb+0x205/0x780 fs/ext4/ext4_jbd2.c:129
- ext4_update_superblocks_fn+0x1a6/0xe30 fs/ext4/ioctl.c:223
- ext4_fill_super+0x2c4e/0x66a0 fs/ext4/super.c:5978
- get_tree_bdev_flags+0x436/0x500 fs/super.c:1821
- vfs_get_tree+0x92/0x2a0 fs/super.c:1881
- fc_mount fs/namespace.c:1282 [inline]
- do_new_mount_fc fs/namespace.c:3941 [inline]
- do_new_mount+0x325/0xb00 fs/namespace.c:4017
- do_mount fs/namespace.c:4381 [inline]
- __do_sys_mount fs/namespace.c:4608 [inline]
- __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f35c1ab961a
-Code: 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 49 89 ca b8 a5 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffe72315f18 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
-RAX: ffffffffffffffda RBX: 00007f35c1b15e50 RCX: 00007f35c1ab961a
-RDX: 00007f35c1b15e59 RSI: 00007f35c1b15e50 RDI: 00007ffe72315f20
-RBP: 0000000000000004 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe72315f20
-R13: 00007f35c1b15dd6 R14: 0000000000000076 R15: 0000000000000002
- </TASK>
-
-
+Fixes: c92dc856848f ("ext4: defer saving error info from atomic context")
+Reported-by: Wenqing Liu <wenqingl277@gmail.com>
+Closes: https://lore.kernel.org/all/CAOxCwqnNNLNhWL8EYqJT3pt=Y+OsUnAEPmE+4RuRYGacGoez1g@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+The report has no reproducer: a fuzzer hit this five times in five days
+on an instrumented 6.19.11 build.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Tested on 7.4-rc6 with KASAN and lockdep, in QEMU. The image has a
+journal and an orphan file with a wrong magic number, so every mount with
+errors=continue schedules s_sb_upd_work and then fails. The race window
+is small, so the test kernels had three test-only delays: 100 ms at the
+start of the work, 500 ms before failed_mount5, and once 3 s between the
+check and the sum.
+  without this patch: page fault in __percpu_counter_sum() on the first
+                      mount
+  with this patch:    86 failed mounts, no report. In the first one the
+                      work was between the check and the sum when the
+                      unpatched kernel would have destroyed the counters.
+Also tested with this patch: 91 failed mounts of the same image with the
+mmp feature, and 36744 mounts of an image with a bad group descriptor,
+which fail before the counters are set up. No report.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+The kmmpd case was found by reading the code and was not reproduced.
+ext4_put_super() also destroys the counters before ext4_stop_mmpd(). That
+is not changed here.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+AI tools assisted with the analysis, the code and the changelog.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+ fs/ext4/super.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-If you want to undo deduplication, reply with:
-#syz undup
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664..a91734d 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5879,7 +5879,6 @@ failed_mount6:
+ 	ext4_mb_release(sb);
+ 	ext4_flex_groups_free(sbi);
+ failed_mount5:
+-	ext4_percpu_param_destroy(sbi);
+ 	ext4_ext_release(sb);
+ 	ext4_release_system_zone(sb);
+ failed_mount4a:
+@@ -5912,6 +5911,12 @@ failed_mount3:
+ 	flush_work(&sbi->s_sb_upd_work);
+ 	ext4_stop_mmpd(sbi);
+ 	timer_delete_sync(&sbi->s_err_report);
++	/*
++	 * Destroy percpu counters only after s_sb_upd_work is flushed and
++	 * kmmpd is stopped, since both can call ext4_update_super() and
++	 * access s_freeclusters_counter / s_freeinodes_counter.
++	 */
++	ext4_percpu_param_destroy(sbi);
+ 	ext4_group_desc_free(sbi);
+ failed_mount:
+ #if IS_ENABLED(CONFIG_UNICODE)
+-- 
+2.53.0
+
