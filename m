@@ -1,44 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027011;
-	b=c7cIQdzngH5EFHtsF0NQoTPaIoMNDX+geQiwuo7erkLqc0nF6e7PVcd40Oe0QbouqPQE
-	 6MOtXFAHjCwKyEtrCGnVmaKBvxgjFOS6SMC5oN/Sjtb/YsBfJZObuWYhUYBSzzVWvX5C1
-	 bv+/juDeSTbgMoI8urtJXGk9gmTHChBoNDomPIbMI5DHI5E4fpXPuQfQTmTXdulOqS+1U
-	 jcBcKGB2H40BVnkZ/LXSOAJCqx9/DWAOyciq6BcJrsl7dcGtd3wCXwY6G785bhnL/q4+v
-	 t3KGTfAVND5asVnrQN7ZJZp6Pk44ToVsH1onvXKObXeSF/Js1u1LQXdkAVjobRTToGg==
+	t=1798027012;
+	b=47P1TVrPxA0Gdic0Jl0DxsdlEXgC8rZ2FDUEqkAv2MKeKLQ+gsSQFmGI1hWBdsuCNb32
+	 edgy3dGvFz6P8r8mRNs+rQod+A3HaunrDtQ6fo9eekrTBG8lfdFcNk7LlCdsski4TAAnY
+	 XFqrDiknW+swPrxRehkP0O+hnu3UAh2jAYG+Q62K05G3MTVljQwSt8ignsEKvm2CpTO8e
+	 aKczCllO6qebDI7RjJXBsEnqhU/cJOgGvSKUI16CylwkLiKsW40NewDg6Vn4YN1o21/fc
+	 1P0qfZMvQBXxRcssYl+TqVOkSuF6jDEl4hRG0q9W2hiBzcWDpeXRi/JHPBahug8lyJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027012;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=BN6HUK7VB0q5IZUCPcqC7Iod6r84sNpsm0iu025/Kms=;
-	b=cR6QwK99xcjvR/MV4zHkS8biySp99cFJf3f5t5E/XjzQ4aZY4LpyGKJy39cfMXvtrSO0
-	 shH4JzIC4FrqaDqgu0DgS6xjy4VJomFr6/z3Ig292zSU+aK8Aqb+T5X9pIJHLYOAwC+2B
-	 CgpAC+6NUPkEtfHKVcHaAnuJXo5ZkAlKmmdS784L3D+mhdqtibXd6DceHlITbHIkS0yT8
-	 81Zj5B4xGdbf8Txluy24qFd4GSKLZTop3UXeCVqbbnQJ7HIWhBXNIJGiLUsAVLCoXzcJG
-	 /sQ2TbS6hp+zYf2kYxAtwWFWwG39sUiLSM4yavvFYf+LT/9sPL75ly1feuipP+Clvzw==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=R/QivKj1Nb7VKaOVd0NsWoHK7cA3bWCAWBxsBmsVUSQ=;
+	b=PKBkQnUBUnD5cogCEld/yrgmhdHaf5XWsvr9pi2I9GkcdLtCFWvTAKirAyBdn/x9fwwU
+	 rT8jW+1XEhYZCRRhPQk84OQvnEZvmWM/2PTYBYXweKNxPlx2HrYZ8WJF+2hPlwjbYQaN+
+	 vDZsmy0KuT4BlYmlLw2C+c8LQIcmcZ+a7mzgfjD0abQK6MfEvphdvm4+HpiRFISSIbhti
+	 C54p6WfGF20kNLOJGAjSSRm652q0EyGNOavMUdDRAXbaZkuG4nTJ+C7URALuQaXmOKaru
+	 A20Z7OcpJzNIMZLPJggH/+Ia2/kVAnCKbJJfKse8i+JjrsaLC5Y7sAozFetE3vV7Etg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAEB3606A33E;
-	Wed, 23 Dec 2026 11:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAEB3606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C155460A262C;
+	Wed, 23 Dec 2026 11:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C155460A262C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jvVnD6xv4z1rr3x;
-	Wed, 23 Dec 2026 19:55:44 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF5CJzz20dJ;
+	Wed, 23 Dec 2026 19:55:45 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id BD11E409FA;
-	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id CA8F74056B;
+	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S4;
-	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S14;
+	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
 	Theodore Ts'o <tytso@mit.edu>,
@@ -64,10 +65,12 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 00/12] quota: fix dquot lookup and acquisition against freezing
-Date: Wed, 23 Dec 2026 19:56:24 +0800
-Message-Id: <20261223115636.275396-1-yebin@huaweicloud.com>
+Subject: [PATCH v4 10/12] quota: use read-only dquot lookup for quota queries
+Date: Wed, 23 Dec 2026 19:56:34 +0800
+Message-Id: <20261223115636.275396-11-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
+References: <20261223115636.275396-1-yebin@huaweicloud.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -78,97 +81,102 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF1UZF4rGFWUKF4kGrWktFb_yoW5KF1fpF
-	ZxC3W3Ja48Jryxur4fJa1fAw1rXF48ua47Jr97CryUXFyDXF1rtFyIy3WFqry8ZrZxtwn8
-	WF47t3s3Wr47ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvYb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
-	j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
-	kEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kK
-	e7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
-	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_
-	WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
-	j7l19UUUUU=
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S14
+X-Coremail-Antispam: 1UD129KBjvJXoWxArW3ArWxCrWrXF15Xr43KFg_yoW5Aw4rpr
+	4kCFsYgayrGF1q939rJa15Xa4Fvws7uFWDGry0kr1jvryDJr4rGFy2kas0yryjvrZxArn0
+	qFWI9as7tw43WrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
+	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
+	rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267
+	AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E
+	14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7
+	xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Y
+	z7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2
+	AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAq
+	x4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6r
+	W5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
+	7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
+	v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUxrcTDUUUU
 X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
 From: Ye Bin <yebin10@huawei.com>
 
-This series fixes deadlocks, freeze-snapshot violations and concurrent
-dq_dqb initialization races in quota paths that write to the filesystem
-while holding s_umount for reading or while the filesystem is frozen.
+Q_GETQUOTA and Q_GETNEXTQUOTA are read-only queries, but they had to be
+treated as write commands because dqget() instantiates a not-yet-cached
+dquot, which may allocate a new quota structure and start a transaction.
+On a frozen filesystem this deadlocks with thaw_super(): quotactl holds
+s_umount for reading while ext4_acquire_dquot() waits for the freeze
+protection, which thaw_super() can only drop after taking s_umount for
+writing.  The write classification also made quotactl_fd() reject them
+with -EROFS on a read-only mount.
 
-Patch 1 adds a read-only flag to ->acquire_dquot() and dqget_readonly()
-so a dquot can be read without instantiating it on disk.  Patch 2 updates
-shmem to report the mount default limits without inserting an rb-tree entry
-for read-only lookups.  Patches 3-4 use dqget_readonly() in
-ext4_statfs_project() and f2fs_statfs_project(), which can be reached from
-ustat(2) with s_umount held for reading.  Patch 7 implements the OCFS2
-read-only lookup path and patch 10 uses read-only lookups for quota queries
-so all Q_GET* and Q_XGET* commands are truly read-only.  Patch 6 serializes
-dq_dqb initialization in qtree_read_dquot(), a race exposed by inactive
-read-only dquots.
-
-Patches 5, 8, 9 and 12 protect writable dquot acquisition with
-sb_start_intwrite() in f2fs, jfs, ext2 and ext4, since dquot_initialize()
-from a writable open is not covered by freeze protection.  Read-only
-lookups return before taking it, avoiding a deadlock with thaw_super().
-Patch 11 classifies Q_SYNC as a write command and skips frozen superblocks
-in quota_sync_all() to prevent a similar freeze deadlock.
-
-Changes in v4:
-- Rework read-only dquot lookup to pass a read-only flag to
-  ->acquire_dquot(), replacing the format ->read_dqblk() path and
-  dqget_cached() helper; build dqget_readonly() on __dqget() and implement
-  the OCFS2 read-only path in ocfs2_acquire_dquot().
-- Keep Q_GETQUOTA/Q_GETNEXTQUOTA/Q_XGETQUOTA/Q_XGETNEXTQUOTA read-only and
-  serve them via read-only lookup instead of forbidding Q_XGETQUOTA and
-  Q_XGETNEXTQUOTA on frozen filesystems.
-- Add freeze protection for f2fs, jfs and ext2 dquot acquisition.
-- Serialize dq_dqb initialization in qtree_read_dquot() and wait for thaw
-  for Q_SYNC.
-
-Changes in v3:
-- Rework the quota patch to simply forbid Q_XGETQUOTA/Q_XGETNEXTQUOTA on
-  a frozen filesystem like Q_GETQUOTA/Q_GETNEXTQUOTA, as suggested by
-  Jan Kara, instead of only waiting for the filesystem to thaw.
-- Document in the ext4 patch that it depends on the preceding quota
-  patch.
+Now that dqget_readonly() reads a dquot without instantiating it, use it
+for ->get_dqblk() and ->get_nextdqblk() and classify Q_GETQUOTA and
+Q_GETNEXTQUOTA as read-only, alongside the Q_XGETQUOTA/Q_XGETNEXTQUOTA
+commands that were already handled as reads.  They can be served on a
+frozen filesystem without taking write access, and on a read-only
+filesystem where quota remains active, matching their documented read-only
+semantics.  Filesystems that suspend quotas on remount-ro keep returning
+-ESRCH as before.
 
 Signed-off-by: Ye Bin <yebin10@huawei.com>
+---
+ fs/quota/dquot.c | 9 +++++++--
+ fs/quota/quota.c | 8 +++++---
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-Ye Bin (12):
-  quota: pass read-only flag to ->acquire_dquot()
-  shmem: support read-only dquot lookup
-  ext4: use read-only dquot lookup in ext4_statfs_project()
-  f2fs: use read-only dquot lookup in f2fs_statfs_project()
-  f2fs: protect dquot acquisition against freezing
-  quota: serialize dq_dqb initialization in qtree_read_dquot()
-  ocfs2: support read-only dquot lookup in ->acquire_dquot()
-  jfs: protect dquot acquisition against freezing
-  ext2: protect dquot acquisition against freezing
-  quota: use read-only dquot lookup for quota queries
-  quota: wait for thaw for Q_SYNC
-  ext4: protect ext4_acquire_dquot against freezing
-
- fs/ext2/super.c          | 31 ++++++++++++++++++-
- fs/ext4/super.c          | 39 ++++++++++++++++++++----
- fs/f2fs/super.c          | 22 +++++++++++---
- fs/jfs/super.c           | 35 +++++++++++++++++++++-
- fs/ocfs2/quota_global.c  | 33 +++++++++++++++++++--
- fs/quota/dquot.c         | 57 ++++++++++++++++++++++++++++++-----
- fs/quota/quota.c         | 16 +++++++---
- fs/quota/quota_tree.c    |  4 +++
- include/linux/quota.h    |  2 +-
- include/linux/quotaops.h |  3 +-
- mm/shmem_quota.c         | 64 +++++++++++++++++++++++++---------------
- 11 files changed, 256 insertions(+), 50 deletions(-)
-
+diff --git a/fs/quota/dquot.c b/fs/quota/dquot.c
+index 9be4206c9271..6c5983924305 100644
+--- a/fs/quota/dquot.c
++++ b/fs/quota/dquot.c
+@@ -2705,7 +2705,12 @@ int dquot_get_dqblk(struct super_block *sb, struct kqid qid,
+ {
+ 	struct dquot *dquot;
+ 
+-	dquot = dqget(sb, qid);
++	/*
++	 * Queries are read-only operations and may be issued while the
++	 * filesystem is frozen and s_umount is held for reading (quotactl
++	 * holds it), so they must not instantiate the dquot on disk.
++	 */
++	dquot = dqget_readonly(sb, qid);
+ 	if (IS_ERR(dquot))
+ 		return PTR_ERR(dquot);
+ 	do_get_dqblk(dquot, di);
+@@ -2726,7 +2731,7 @@ int dquot_get_next_dqblk(struct super_block *sb, struct kqid *qid,
+ 	err = sb->dq_op->get_next_id(sb, qid);
+ 	if (err < 0)
+ 		return err;
+-	dquot = dqget(sb, *qid);
++	dquot = dqget_readonly(sb, *qid);
+ 	if (IS_ERR(dquot))
+ 		return PTR_ERR(dquot);
+ 	do_get_dqblk(dquot, di);
+diff --git a/fs/quota/quota.c b/fs/quota/quota.c
+index 89c3f9f5bb7b..791cb0f766d3 100644
+--- a/fs/quota/quota.c
++++ b/fs/quota/quota.c
+@@ -767,13 +767,15 @@ static int quota_rmxquota(struct super_block *sb, void __user *addr)
+ static int quotactl_cmd_write(int cmd)
+ {
+ 	/*
+-	 * We cannot allow Q_GETQUOTA and Q_GETNEXTQUOTA without write access
+-	 * as dquot_acquire() may allocate space for new structure and OCFS2
+-	 * needs to increment on-disk use count.
++	 * Quota queries read the dquot with dqget_readonly(), which never
++	 * instantiates the structure on disk, so they are safe to run on a
++	 * frozen or read-only filesystem and do not need write access.
+ 	 */
+ 	switch (cmd) {
+ 	case Q_GETFMT:
+ 	case Q_GETINFO:
++	case Q_GETQUOTA:
++	case Q_GETNEXTQUOTA:
+ 	case Q_SYNC:
+ 	case Q_XGETQSTAT:
+ 	case Q_XGETQSTATV:
 -- 
 2.34.1
 
