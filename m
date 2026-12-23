@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045329;
-	b=JhYMlyRIVqrdjULKCjfHyMy+GxdB/pectXqqgi/03mqA7bYFwPfyWmQ9gVFpa3RL0w3s
-	 GEgMKeH4Sl+TWKvMa1fRuu0yotmLY5zpDeQzwL2gykonxLvBLcOq3V73gwDpPTRpq6Ok2
-	 z4NzlxLcwXC6uuHD9WyXz0+ScICTeltn4TZLibasy071BbmipSu0NHNb7tjqBarYmrYEk
-	 WAbDIayS6RqJbZ6Dz+0Imr8er2c8ENu7mzwVnU0xPGKh+PZWea+h1zn3lbz4+lyG/m8h+
-	 /voRWrGvEBBXgTy86Nm65pZSga4h/NQW91dwcDY4IcugyEYLKd+1OZJgazO/KvBl8Mg==
+	t=1798045808;
+	b=KjgmgdZ26zTAg1sucDrq044QmHyVxqi5uV3tnh9OEo6MDzVzpior6mu+46Nbma1nlqJV
+	 qVyuaiV3FK2ZM3MtTNmZIxWqUTArvJ9SuR8lgGiD2mIy0Fe7R/UK5mSo3XSixfAXxOE7d
+	 ggNuSXj3cjAbHjl361HBcyQmV+L85jyTFYsqv80PC9APRFpR1ZbzSiX2eagB23+JtupE7
+	 2ntY7uJ9XDvE/nTuTeK2f9GesHol2P6TTHZAv93O6NG0PJMdEWGmE+0RlutY6ZPslqPvi
+	 8uIEOCP09YDqDP/apv6LhabqbST5VGGtjMomngXdSzatpk+GNIghRFeur7sPk35Itog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HxN8//CZDxQmtXxslT4uKC+lift61LVDt/gi622gewA=;
-	b=4w+E3SF2zgKTUMANUQOsitJAHMgehd6tJUOikJcj47X0rRJYcWeSzCxw42gCHFLCgbXS
-	 KeqnqyzTxy+RahgWQ7rxo+zdJXq8JVo5KXNvG8Cx+0ToXI8/cZp6U197PniTnNkSeP4pU
-	 Db0BnlEVVt5cK2qSFWGSmWjgyxnfpwUHU2HI1/6h5nKlrgT1TB6aGYmhYDHX93Dm7g03Z
-	 enSdpYTtsYOM1FLqV93QlugIgEJ7x4reFRcD5It3cMVqBp/q7kjeFof5+KxXMqxCJ4qlA
-	 6UXbtHi+/GzwzOC0YsACEoinbb2dZXiavVj+2dfnWRdm3OqxYveL4dXOKSA7ZdoEvoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045808;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4tToomcHU6JU/UR2vEB355OXX09EpFwluhosgxHljBw=;
+	b=B+pcz+C0kxENZYK0t2HiEUTWY+9T84yQFA4rfRj1wm2fi+8If0YrUj1e2egVS8hJpz4W
+	 KF6Bs2dayu+iueAzWZPEugUKxdwcEEW+wIJ1zI7Hsa1sPiv7DvbILqIeX9CIurSu3miGY
+	 Snmo3C8oF30y/L+b01Cdl3HjBFCe3HHTbTZEw+luOZn9LovwsPFtLGCFaTCyThEstFj/v
+	 Zkj4ABsE4Wav2nu9KTXqtwEob26y+uVb2Ghfs8wFzA+2YkmuyG1smHKtZdqZ41pyQgPrH
+	 L1+zJ3JBM7bM33z4+U7nHF5uKHa5kc7k0xnvbTL/S5I+DK+KVyXXkmPF+EkAHPOxt2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSRJDLPg;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwFPKAij;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E294606A337
-	for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 17:02:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E294606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91642606A31A
+	for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 17:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSRJDLPg
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab58f2d41so4698530eec.0
-        for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 09:02:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798045327; x=1798650127; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HxN8//CZDxQmtXxslT4uKC+lift61LVDt/gi622gewA=;
-        b=JSRJDLPgDjugvSA1b+TVwO/P+RPboq4e+lqbRS4CSk6ae6M/06FauP4wI8QJKqiyYi
-         RvIOQ+53a01mKObyhAzH417b4gwa9ndiUQgU4MpDi2SPHkegiwHpp7iO1SpgRsXx/n0l
-         vtOqT6Dt+v4HruOjjUikH8uflRCx3Z/MsILdIAM0kJ/wr7BAKWZ9MMT1swfh0O970hxX
-         OvZdEtyIE5LHZEE2Drbze7Fv2X0afTXJdC3CHA+HHQRmv7L5voVQUokv2tdYyOC+nlQj
-         /eEKzpljfm/0BRIU9QWtmtgAJwedke/j5RrDk7VZj1IPxaSYxz9sk6MrGJGga7ZNrVSW
-         ZJ0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798045327; x=1798650127;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HxN8//CZDxQmtXxslT4uKC+lift61LVDt/gi622gewA=;
-        b=E/ciAgTD/2JAKA2zRCJompPqpXwsvtwQJ5kz6ZKK1TlSOCLbJfiWLy5Pv1QajTEYlg
-         xTrRLiABauTeib5jYOFh/KzlE8bd3lu40a1g5ij9kmHdx/zIzNVhJEDQuJhdqC8kMtsk
-         jS0dNVvqqSmUJsDII1uOT6XXxcC+KxpBwP52jeeOF/T/u1ymPzIF8zPP3wreaddA3fA9
-         b9qQ+H7fYH3A6uAGEsCCAcP111onD6NlpQaOb72uPs7NU/cmBClvH/bOL8y4Bos2yQ7r
-         gKvyIm0oNuZs25svKkEJ8+k/C4MFXMChz5B++9VmcHv1OOV40dNayVk1Lh26YECy1y5C
-         ib8g==
-X-Forwarded-Encrypted: i=1; AL+hErHzycPoF0+nukDsU3q+YcL3Szo+GWxaiP/ney7+mElmke4J4+W5o6l9EvKJ/D8tqdwYxtMPPwVpuC1r@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMTP0mBK9MGi/Ni/RmDSjSMzEqN13b4Uf7pMcQtZCWS23eMkgm
-	yL/UanekSOootamyOqDblcRmLBaIHSQXRdyfD2jSreSQI88Nn4OZK5/5
-X-Gm-Gg: AZFdTZfr+Gsi0ryZpXouOhJuUxNksYGj0Wk9J8tVF5Gkiv2Yq4gIHdylje5/pDX2xC2
-	i188Wlpgw+1laHzf6E9SJwlNA+scK0WPRLqUn9Lc1ghbqrt2mWShM5796JrbDGQuIAmHKYRkeiy
-	nBDcM5bfWU4WWm/le5CeEAobGqE42be3hscJDktCOTBE7O9jhjlLHmHpV94nw3MJhpHtCErAtXh
-	4QwcMTRboJbIg2a972x1AO6/dajUEVgBCs0UWUvQsxdsGwNNxfx4t8RriDeA0UPAanNvgAIUdFg
-	KebDRYb/awo28h/zePnd8TneeFLqOPsD9l/xnaIo73ILcGXyjsEYY3YaZAqWJFLEJtTKTJzsTyp
-	TGpJFG05ot1pZmIrq9KsNyogV2urm8GsHQTcUoenwtToy5PtQ/X4VXkN0MzbTQlIwAz9quBCVVD
-	iHo7qLYooheFS8vX/7mWS11zJgouId8LBnFN+RBlxpT6Tg+XxWPJTRgRLdqX0POGgp1b+9sc+ue
-	lZBP4NYwh8v+hRTHvavMndtIv/IM02oFHOHPEmRMwcZkoG86840/scRaAy2ZHg6MaTrtOqc+PLz
-	+A1NGnYWy3UxPpVAA2BFPSKPXtDHqoAjwPVFOHYaOYXpRNgboQ3Gh5TmxkqjaGCA2oqHhRBBsSc
-	X4ucmSlMdHub9O4M=
-X-Received: by 2002:a05:693c:a8c9:10b0:387:2e08:8085 with SMTP id 5a478bee46e88-38b27972180mr5425664eec.31.1798045327240;
-        Wed, 23 Dec 2026 09:02:07 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm4576333eec.1.2026.12.23.09.02.05
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 09:02:07 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ext4: keep disksize grow pending until zeroed EOF write succeeds
-Date: Thu, 24 Dec 2026 01:02:04 +0800
-Message-ID: <20261223170204.76176-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwFPKAij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394071F000D9;
+	Wed, 23 Dec 2026 17:10:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798045808;
+	bh=4tToomcHU6JU/UR2vEB355OXX09EpFwluhosgxHljBw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RwFPKAijM9gKKIxXKaF72nu02PS7WZgeMiJhH3s3//b1ziYW4UoPltzft/6ert49e
+	 7CV6R3mrYsPVGVZLHsI3w/l43nWM7djoerjpuZ8qYeFQjNl0u2v6y8NcYyqik0lno0
+	 xHMRob9hp0eubmyt0DXtqxwrnAI5nw682bgzDPQZZYO9Xfh2AyeHl/DY0ABqJFdhuA
+	 wb0ZFxgQ0+reUrQH+zOi+rFf9KzTSRoGNcP+gFDoxu7uZnJ2j+lxj/8Ablg69aGbha
+	 EWmL2zpEjG2bJUi9fT+zS8XC919b5StbhwSMZECfEtQork0BZ0lCNgM6nSuUvhbp9P
+	 5zYdAeRWOxn7A==
+Message-ID: <sashiko-outbox-286455@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: keep disksize grow pending until zeroed EOF write
+ succeeds
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261223170204.76176-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223170204.76176-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -98,80 +60,150 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 17:10:07 +0000
 
-ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING before
-checking the bio status, and ext4_iomap_discard_folio() clears it when
-the zeroed folio is discarded.  If the write of the zeroed EOF block
-fails, i_disksize can subsequently be extended and crash recovery
-exposes the stale contents of the block.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Critical] ext4: workqueue self-deadlock in ext4_iomap_finish_ioend()
+- [High] ext4: stuck DISKSIZE_GROW_PENDING state on writeback error or
+  discard
+- [Low] ext4: missing Fixes trailers for bug-fix commit
+--
 
-Only clear the pending state in the ioend worker after confirming the
-write succeeded, and leave it armed when a folio is discarded.  This
-keeps disksize growth blocked until the zeroed block has actually been
-persisted.
+commit f8e69555dfef40ef180021a987abedffcee75cd4
+Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/ext4/inode.c   |  9 ---------
- fs/ext4/page-io.c | 13 ++++---------
- 2 files changed, 4 insertions(+), 18 deletions(-)
+> ext4: keep disksize grow pending until zeroed EOF write succeeds
+>
+> ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING before
+> checking the bio status, and ext4_iomap_discard_folio() clears it when
+> the zeroed folio is discarded.  If the write of the zeroed EOF block
+> fails, i_disksize can subsequently be extended and crash recovery
+> exposes the stale contents of the block.
+>
+> Only clear the pending state in the ioend worker after confirming the
+> write succeeded, and leave it armed when a folio is discarded.  This
+> keeps disksize growth blocked until the zeroed block has actually been
+> persisted.
+>
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e15b4b0..0ac5260 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4448,17 +4448,8 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- {
- 	struct inode *inode = folio->mapping->host;
- 	loff_t length = folio_pos(folio) + folio_size(folio) - pos;
--	loff_t pstart, plen;
- 
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
--
--	/*
--	 * Clear the disksize-grow-pending state if the zeroed EOF block
--	 * fails to write back and is discarded.
--	 */
--	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
--	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
- }
- 
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 059827b..30eea5b 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -669,6 +669,10 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
- 		goto out;
- 	}
- 
-+	/* Keep disksize-grow-pending armed until the zeroed block is on disk. */
-+	if (is_disksize_grow)
-+		ext4_iomap_clear_disksize_pending(inode);
-+
- 	if (!(ioend->io_flags & IOMAP_IOEND_UNWRITTEN) &&
- 	    end <= READ_ONCE(EXT4_I(inode)->i_disksize) && !is_disksize_grow)
- 		goto out;
-@@ -743,17 +747,8 @@ void ext4_iomap_end_bio(struct bio *bio)
- {
- 	struct iomap_ioend *ioend = iomap_ioend_from_bio(bio);
- 	struct ext4_inode_info *ei = EXT4_I(ioend->io_inode);
--	unsigned long io_mode = (unsigned long)ioend->io_private;
- 	unsigned long flags;
- 
--	/*
--	 * This is a disksize-pending I/O: clear the disksize-pending
--	 * state set in ext4_block_zero_eof() and wake up all waiters
--	 * that will update the inode i_disksize.
--	 */
--	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
--		ext4_iomap_clear_disksize_pending(ioend->io_inode);
--
- 	spin_lock_irqsave(&ei->i_completed_io_lock, flags);
- 	if (list_empty(&ei->i_rsv_conversion_list))
- 		queue_work(EXT4_SB(ioend->io_inode->i_sb)->rsv_conversion_wq,
--- 
-2.50.1 (Apple Git-155)
+[Severity: Low]
+This is a bug fix for the disksize-grow-pending handling introduced by
+53fe71a6bcad ("ext4: submit and wait for pending disksize-grow I/O on
+writeback") and 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on
+truncate or error").  Should it include:
 
+  Fixes: 53fe71a6bcad ("ext4: submit and wait for pending disksize-grow I/O=
+ on writeback")
+  Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or er=
+ror")
+
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..f3cecc882c4ab 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -4449,17 +4449,8 @@ static void ext4_iomap_discard_folio(struct folio =
+*folio, loff_t pos)
+>  {
+>  	struct inode *inode =3D folio->mapping->host;
+>  	loff_t length =3D folio_pos(folio) + folio_size(folio) - pos;
+> -	loff_t pstart, plen;
+> =20
+>  	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
+> -
+> -	/*
+> -	 * Clear the disksize-grow-pending state if the zeroed EOF block
+> -	 * fails to write back and is discarded.
+> -	 */
+> -	plen =3D ext4_iomap_get_disksize_pending_range(inode, &pstart);
+> -	if (plen && pos <=3D pstart && folio_next_pos(folio) >=3D pstart + plen)
+> -		ext4_iomap_clear_disksize_pending(inode);
+>  }
+> =20
+>  static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wp=
+c,
+
+[Severity: High]
+Can leaving EXT4_STATE_DISKSIZE_GROW_PENDING armed on folio discard (and on
+bio error in ext4_iomap_finish_ioend()) strand the bit permanently on a
+clean folio?
+
+When ext4_iomap_writeback_range() fails (e.g. -ENOSPC) and calls
+ext4_iomap_discard_folio(), iomap_writeback_folio() clears the folio's
+dirty state and ends writeback without re-dirtying it.  A bio error in
+ext4_iomap_finish_ioend() likewise jumps to out on a now-clean folio.
+
+Because the EOF folio is now clean, no later writeback will submit another
+DISKSIZE_GROW_IO bio.  Any subsequent post-EOF ioend that succeeds then
+sleeps forever in ext4_iomap_wb_disksize_pending_wait(), wedging
+rsv_conversion_wq (max_active =3D 1) and hanging fsync() and unmount.
+
+Once the mapping error is consumed, ext4_iomap_sync_zeroed_eof() sees a
+clean folio, returns 0, and trips WARN_ON_ONCE while leaving fallocate
+callers with the bit set.  Evicting an inode with i_nlink > 0 also skips
+the cleanup in ext4_evict_inode() and warns in ext4_destroy_inode().
+
+> diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+> index 059827b961ec8..30eea5b676f74 100644
+> --- a/fs/ext4/page-io.c
+> +++ b/fs/ext4/page-io.c
+> @@ -669,6 +669,10 @@ static void ext4_iomap_finish_ioend(struct iomap_ioe=
+nd *ioend)
+>  		goto out;
+>  	}
+> =20
+> +	/* Keep disksize-grow-pending armed until the zeroed block is on disk. =
+*/
+> +	if (is_disksize_grow)
+> +		ext4_iomap_clear_disksize_pending(inode);
+> +
+>  	if (!(ioend->io_flags & IOMAP_IOEND_UNWRITTEN) &&
+>  	    end <=3D READ_ONCE(EXT4_I(inode)->i_disksize) && !is_disksize_grow)
+>  		goto out;
+> @@ -743,17 +747,8 @@ void ext4_iomap_end_bio(struct bio *bio)
+>  {
+>  	struct iomap_ioend *ioend =3D iomap_ioend_from_bio(bio);
+>  	struct ext4_inode_info *ei =3D EXT4_I(ioend->io_inode);
+> -	unsigned long io_mode =3D (unsigned long)ioend->io_private;
+>  	unsigned long flags;
+> =20
+> -	/*
+> -	 * This is a disksize-pending I/O: clear the disksize-pending
+> -	 * state set in ext4_block_zero_eof() and wake up all waiters
+> -	 * that will update the inode i_disksize.
+> -	 */
+> -	if (io_mode =3D=3D EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
+> -		ext4_iomap_clear_disksize_pending(ioend->io_inode);
+> -
+>  	spin_lock_irqsave(&ei->i_completed_io_lock, flags);
+>  	if (list_empty(&ei->i_rsv_conversion_list))
+>  		queue_work(EXT4_SB(ioend->io_inode->i_sb)->rsv_conversion_wq,
+
+[Severity: Critical]
+Can moving ext4_iomap_clear_disksize_pending() from ext4_iomap_end_bio()
+into ext4_iomap_finish_ioend() cause a workqueue self-deadlock during
+normal writeback?
+
+When EXT4_STATE_DISKSIZE_GROW_PENDING is set,
+ext4_iomap_wb_submit_zeroed_eof() submits the pending EOF block (ioend A)
+asynchronously before iomap_writepages() submits post-EOF folios (ioend B).
+If ioend B completes at the block layer before ioend A:
+
+kworker (rsv_conversion_wq)     bio completion
+ext4_iomap_end_io()
+  ext4_iomap_finish_ioend(B)
+    ext4_iomap_wb_disksize_pending_wait()
+      wait_on_bit(...)
+                                ext4_iomap_end_bio(A)
+                                  list_add_tail(A, ...)
+                                  queue_work(..., work)  <-- deadlocked
+
+Because ei->i_rsv_conversion_work is already running and rsv_conversion_wq
+has max_active =3D 1 in __ext4_fill_super(), ioend A can never run to clear
+EXT4_STATE_DISKSIZE_GROW_PENDING.  This wedges rsv_conversion_wq for the
+entire superblock, pinning folios in writeback and hanging fsync()/umount.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170204.7617=
+6-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
