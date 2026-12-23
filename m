@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798027008;
-	b=0tcVQ8zthR1m2IXxVBGdWA2wpqbbDTxm2Q2xVphfc3F4DVY228X671ouPg1YdKN3FK6o
-	 EwMnpiFYGbGHcu8WKBu32LHA4OO65l1SpJnvPx41W+whBAAP4vaWNjlL0dcZ6f9YUH3Hw
-	 p+HO8qJ6o9e1bx/atvEsHIVrdAuo9+NMRMt3AYrF7SnJ310uUn99Hv24/YJgHB6AGcsXS
-	 ZnC0xX5FB6yZPjeUtPqVHqMiij0X4YmkpRTWW16tBfcPFa5E/BeQwc43I9S+v8SIeUiYS
-	 gexZsT4J0RXHtdbTpZjtk9LRDGXcX0V6TQJrygCt8waeu1HuFk1Hb2T9ksPHfV5umMg==
+	b=muTRWB1KnVphHDbTF2rAUYxlRXiJEvCzPtLZP/Xu5KR/ZGZYJQAUcuV0vyze8nhtLYDa
+	 vICgQ3EO/xKOKXjrDiyCVzZ3mOZz4i8GQLoXf4Yr5U7+/W3oo6JV6QOWIxep3iUriHYcb
+	 iSgF1rsw6TVyqHOz2o5Wql6aVIeEGT4qKYJ9TFziDJjzdDctsuneAomHNGLHUEyT9TXS2
+	 RMXS/ZEUACAuOti6IjDuXIZDjUa9ZFe0cbFOsUIqiZa0lXUI93/78EeHQhfYAx5B73wKy
+	 2w1cOt551EJD8yJgDXMDBqylviI+rmf2vaZvkx45bKDOkb8UPB2ddbjg2cK/7HCc75A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798027008;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=hKkYL/MwSuuMWNWLnE46MpYQ5/u+FOWJCw5ef2hFbEg=;
-	b=JXIg0E9fZsSMnSp+1GmIsMSbYBLiPN0Av0qqJX2cB7ny/N2u8ImQKY+0Ci/2aS8aEO9B
-	 PvfnTYF7y9gP4NgMWb/0e9NanWXe6UiFH9R3cR83+G+HmFNFlLceluebkvRtlandpIHfy
-	 ZpNvb6uugad+B5swp01MO3bY10H50OFjMSbyEyu7VnbCGQk4Ch3JmLpAYIZr70Z9xJd3a
-	 s+WO08sgQUgp0l0JHFg5hL0XNcwwbu1d5U0AOxBbEmGJ+NklD+ydgHuBsQMPuF6G3yDYE
-	 aHtcfogDJlx9cLykY5wfKGgraLST4ZeFXbDGFejpl4q6HDjuBrxqpggsdH8B6RQnI1w==
+	bh=VuwfwwXhkOKqVu2brL16Y4A2IfUS+WoqhFFJ5gNqkcQ=;
+	b=HUQmDktlev5bY6abFwqKs2T5kZVS5xSnfrmQLq48/wxcAhA6dLHx9uDPsaJiAxwhPs/i
+	 cjCGtAzYhLW7of9OZwNw55lM47RkBzqbKEwxYRO00O/ZvNICsN7vEoeMFxzoX8UvYQDFb
+	 RkvKZhPDPu0OW3+0dH6Tn41W3SK2Hov/HOgsBEY2E3Y8h8npJ0qKSmjMTyqrOb2k74k1i
+	 jkl6gLxxA1AMG0BGqIaQPhukzpUOYXmtTncaZ5rchsHUIXRR/UE9RDd0CmSLT0ltrBzFU
+	 dP+knQU1jvGugwjPMX7yKXaVJGn2YZgGKCHgEP8w4C2FQfa0CGJbr0kRqf0lBbJQsDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A408606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88D7606A33F;
 	Wed, 23 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A408606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88D7606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jvVnF3vKgz20cC;
-	Wed, 23 Dec 2026 19:55:45 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jvVnC5fKkz1c1pG;
+	Wed, 23 Dec 2026 19:55:43 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 9ADF84056B;
+	by mail.maildlp.com (Postfix) with ESMTP id 631AC40579;
 	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.87.132])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S12;
-	Wed, 23 Dec 2026 19:56:39 +0800 (CST)
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpX2titrxW_TCA--.10773S10;
+	Wed, 23 Dec 2026 19:56:38 +0800 (CST)
 From: Ye Bin <yebin@huaweicloud.com>
 To: Jan Kara <jack@suse.cz>,
 	Theodore Ts'o <tytso@mit.edu>,
@@ -65,9 +65,9 @@ Cc: linux-ext4@vger.kernel.org,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Christoph Hellwig <hch@infradead.org>,
 	Al Viro <viro@zeniv.linux.org.uk>
-Subject: [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
-Date: Wed, 23 Dec 2026 19:56:32 +0800
-Message-Id: <20261223115636.275396-9-yebin@huaweicloud.com>
+Subject: [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dquot()
+Date: Wed, 23 Dec 2026 19:56:30 +0800
+Message-Id: <20261223115636.275396-7-yebin@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223115636.275396-1-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
@@ -81,10 +81,10 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S12
-X-Coremail-Antispam: 1UD129KBjvJXoWxGry7tFykAFyfXw4rJFy8Grg_yoW5tr1xpF
-	sru3Z5tF4UGF17uws3Ja1kA34F934kZ3y2yr4Iq34Sq3WYqw18tF1Ut34YvryfCrZ3Jrn8
-	XF40gry2grW7CFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:cCh0CgDnzpX2titrxW_TCA--.10773S10
+X-Coremail-Antispam: 1UD129KBjvJXoW7tFyDXw1xAFyDJr4xZFW7twb_yoW8Zw1xpr
+	n0yFZ5JFyUJryUZan5Jw4rZFy7K392ga1jqr95Cay7Xr1aqrn5XryYya4Yqr48Kry3ZFs3
+	WF4Dta4kJrnxGrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPvb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
 	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
 	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
@@ -103,90 +103,53 @@ X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
 From: Ye Bin <yebin10@huawei.com>
 
-Writable quota acquisition may need to extend the quota file.
-jfs_quota_write() calls jfs_get_block(..., create=1), which for a new
-quota entry enters extAlloc() -> txBeginAnon().  txBeginAnon() sleeps on
-log->syncwait while log_QUIESCE is set by jfs_freeze() until
-jfs_unfreeze() clears it, and the acquisition path already holds
-dquot->dq_lock and dqio_sem at that point.
+qtree_read_dquot() clears dquot->dq_dqb when a quota entry does not exist
+or when reading it from the quota file fails.  These two paths update
+DQ_FAKE_B and zero dq_dqb without holding dquot->dq_dqb_lock, unlike the
+successful read path which performs disk2mem_dqblk() under the lock.
 
-A read-only quota query on a frozen filesystem holds s_umount for reading
-and waits for dq_lock/dqio_sem, while thaw_super() needs s_umount for
-writing, so the blocked quota acquisition and thaw_super() deadlock.
+Readers such as dquot_get_dqblk() only take dq_dqb_lock, not the dquot's
+dq_lock, to copy dq_dqb.  Read-only dquot lookups keep the dquot inactive,
+so a concurrent lookup can call qtree_read_dquot() again on a dquot that
+another task is already reading.  The acquire-side locks only serialize
+qtree_read_dquot() against other quota file operations, so the unlocked
+writes can race with the reader.
 
-Protect non-read-only quota acquisition with sb_start_intwrite() before
-dquot_acquire() takes dq_lock, matching the freeze protection added to
-ext4.  If the filesystem is already frozen, the task now blocks before
-taking any quota locks; otherwise freeze_super() waits for the acquisition
-to finish before calling jfs_freeze() and setting log_QUIESCE.  Read-only
-lookups skip the protection as they do not write the quota file.
+Protect the absent-entry and read-error paths with dq_dqb_lock just like
+the successful read path.
 
-Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility into the filesystem")
+Fixes: 1ccd14b9c271 ("quota: Split off quota tree handling into a separate file")
 Signed-off-by: Ye Bin <yebin10@huawei.com>
 ---
- fs/jfs/super.c | 35 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ fs/quota/quota_tree.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/jfs/super.c b/fs/jfs/super.c
-index e7b43c2860a3..176b32ed66a0 100644
---- a/fs/jfs/super.c
-+++ b/fs/jfs/super.c
-@@ -42,6 +42,9 @@ static struct kmem_cache *jfs_inode_cachep;
- 
- static const struct super_operations jfs_super_operations;
- static const struct export_operations jfs_export_operations;
-+#ifdef CONFIG_QUOTA
-+static const struct dquot_operations jfs_dquot_operations;
-+#endif
- static struct file_system_type jfs_fs_type;
- 
- #define MAX_COMMIT_THREADS 64
-@@ -510,7 +513,7 @@ static int jfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	sb->s_export_op = &jfs_export_operations;
- 	sb->s_xattr = jfs_xattr_handlers;
- #ifdef CONFIG_QUOTA
--	sb->dq_op = &dquot_operations;
-+	sb->dq_op = &jfs_dquot_operations;
- 	sb->s_qcop = &jfs_quotactl_ops;
- 	sb->s_quota_types = QTYPE_MASK_USR | QTYPE_MASK_GRP;
- #endif
-@@ -821,6 +824,36 @@ static struct dquot __rcu **jfs_get_dquots(struct inode *inode)
- 	return JFS_IP(inode)->i_dquot;
- }
- 
-+static int jfs_acquire_dquot(struct dquot *dquot, bool readonly)
-+{
-+	int ret;
-+
-+	if (readonly)
-+		return dquot_acquire(dquot, true);
-+
-+	/*
-+	 * Quota acquisition may extend the quota file and start a JFS
-+	 * anonymous transaction in extAlloc().  Take freeze protection
-+	 * before dq_lock so we either finish before jfs_freeze() sets
-+	 * log_QUIESCE or block before holding any quota locks.
-+	 */
-+	sb_start_intwrite(dquot->dq_sb);
-+	ret = dquot_acquire(dquot, false);
-+	sb_end_intwrite(dquot->dq_sb);
-+	return ret;
-+}
-+
-+static const struct dquot_operations jfs_dquot_operations = {
-+	.write_dquot	= dquot_commit,
-+	.alloc_dquot	= dquot_alloc,
-+	.destroy_dquot	= dquot_destroy,
-+	.acquire_dquot	= jfs_acquire_dquot,
-+	.release_dquot	= dquot_release,
-+	.mark_dirty	= dquot_mark_dquot_dirty,
-+	.write_info	= dquot_commit_info,
-+	.get_next_id	= dquot_get_next_id,
-+};
-+
- static int jfs_quota_on(struct super_block *sb, int type, int format_id,
- 			const struct path *path)
- {
+diff --git a/fs/quota/quota_tree.c b/fs/quota/quota_tree.c
+index afceef3ddfaa..415896b0363f 100644
+--- a/fs/quota/quota_tree.c
++++ b/fs/quota/quota_tree.c
+@@ -741,8 +741,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
+ 					    from_kqid(&init_user_ns,
+ 						      dquot->dq_id));
+ 			dquot->dq_off = 0;
++			spin_lock(&dquot->dq_dqb_lock);
+ 			set_bit(DQ_FAKE_B, &dquot->dq_flags);
+ 			memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
++			spin_unlock(&dquot->dq_dqb_lock);
+ 			ret = offset;
+ 			goto out;
+ 		}
+@@ -758,8 +760,10 @@ int qtree_read_dquot(struct qtree_mem_dqinfo *info, struct dquot *dquot)
+ 			ret = -EIO;
+ 		quota_error(sb, "Error while reading quota structure for id %u",
+ 			    from_kqid(&init_user_ns, dquot->dq_id));
++		spin_lock(&dquot->dq_dqb_lock);
+ 		set_bit(DQ_FAKE_B, &dquot->dq_flags);
+ 		memset(&dquot->dq_dqb, 0, sizeof(struct mem_dqblk));
++		spin_unlock(&dquot->dq_dqb_lock);
+ 		kfree(ddquot);
+ 		goto out;
+ 	}
 -- 
 2.34.1
 
