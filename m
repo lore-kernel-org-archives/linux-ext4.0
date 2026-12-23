@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972355;
-	b=kw3ozcbvi9qX0jnYACkzADHgG6NVzs9NWVRy/3AAKUGpevaUIo3yrL3cdagYoW4fhpOd
-	 laphc7a4jo71ENYmxsNrOyCkqjFQsVA6AvBcBEr2lXOh61UB3H4HPbZJ6vl74V1mH6/3F
-	 GguDF6CdN76S4Hs7EodKeCr0JzITxDOB8PeCbfeIGxNb1qAdzD10uvR0ftUNyTrR4rreI
-	 hBeQIuh6sbTSc4phBGD7+P7T1jGHqGXKygoeRo3yZoNhQGJzFsZrwoHisLPsd/mb6nbKo
-	 VC7SFylH6dlqqTYJd7jQhbH1ZrIHFxzbVic0T9/hZ9fgU5YnTvLUnZHBUJ5vflqFk9w==
+	t=1797989501;
+	b=I30xtLlmaJtZBIpt6sBAMIT8IurowHpvCnJeHvQ6+Natkx8ycpwkcVsP/s0GpYt1SITo
+	 hfTbOkF2tAw+vIMbxGS7ipfCmvmkpJnzBMFFTh8ml01JZC4+XKzMIgpLSLpzItu+91yh+
+	 OrRs7LS3b4X36D3S9VMT0Vrf/5iGijRU2w0euO0X+UGzTUwtk0/IiOzgcTGBR5UtpFPEf
+	 O70LsF4zX4SCtiLBKMAnLYUk2Coz/JnK8Jf3myXpl1RzsjrIccB/lRiBk0qdwHhlh6fFD
+	 iz4T4ICWi56UkcuKMqi3TQmy+hAdhcVL316c4ssVOQsejEUy3CViOkG/N0hkxFPJXXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZMTJSyb9vz16+5kTFkmCkme58vMd7dU4Hv8jjux3N6k=;
-	b=SwjDC5WUTRYCFgo6vR8MgFbMUxjAO60mxKuBrgFlYPjpZ8zumAgQWmMyzhxUYUgXQDaG
-	 yq6zyqVVRDkWHyLFQpVsVRlrzHV5ECCgptDX0BTyyzJOC2pCAe+50EZF2id8CC707j/q/
-	 AdAyA/oH6yVR5HURgt+5C5CsT4g+1txu6vcHBob0yGPix0fDeUZS6czYKE0GASJyGudBK
-	 Zx5/eCYDMq/g1VenjLt/wAasq88VFI1IU3w3ULrC8tQWTqJDGCfObyNnuijUXIWVzqxAl
-	 XfSxz3ilUJ2pMjjYfYvd5RtRTGuHwaNomwTxiZ7MiPERzNO9Ugk0R0lZ9J6bRSj20og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989501;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Cu1QYsIwNpwiq6Gl9QjiIeHajlGvDg0SaB6uGJ1pCIs=;
+	b=V3PVEa0Cum3Dh+XgwEuyOnReF09up4+k7T7bsUEO/CallJ8lcqdyYyL+VS9BWWxic+uE
+	 NEoKiYcJS07oiOCmEo9p46TiSb0efn7wxjKevkUjdPwbFqUQ/qqkwFcdBZPbjDU79f3vv
+	 zZ8prNrcBIDFbjBkzCcyM7WbZvgmNQLnrL06vm52soV4z56oYGNWqHCt4J0DTIrfWurie
+	 l8ajDFiofz7/csILFG1sPweC7LEPue05+tk/BzTfkR6i6vIFZvN5YYFgb0R784SJbLodW
+	 7LeHEwWw3Hh1QjkyquuKnXYugaHDjt3LzZE0PL27iRsurUE4EaRpkptyDPeRbfJj4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaIBQoMK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbZdcnvF;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46572606A31A;
-	Tue, 22 Dec 2026 20:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AA6606A333;
+	Wed, 23 Dec 2026 01:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67AA6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaIBQoMK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5D481F000DA;
-	Tue, 22 Dec 2026 20:45:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972355;
-	bh=ZMTJSyb9vz16+5kTFkmCkme58vMd7dU4Hv8jjux3N6k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eaIBQoMK6ASQv8uGcBCqHsq6VHfU4AKmhqhLBpK8iv3YpphlfoGR7H4q28TjLNE3w
-	 ImWIfA38J/LKmwP9ypaBh33yOfkTzttk3e8G0VSYRY36h2TkAKCzEZceUXOaluip31
-	 mQIayUstDSBAZ935fSJevtGX2x9k9LFbHfTAwhs24ts6YwM/6FcOOQv5EWWaZQXaE6
-	 TrHHrQuomISgTzWJ/YQ3Na1fUbg9Yh4dMq5L6lQXbyycsEgE9wH1THl6fVJRWJV5jx
-	 C7cZf2ngDeXKfpnntvu03WMKS1SuVU8jgI56WnaOoMy098+Q+v67ZLclI1PihJrLbT
-	 wMDjxraQuOSMg==
-Date: Tue, 22 Dec 2026 20:45:53 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: shaos <shawnq1@163.com>
-Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, linux-fsdevel@vger.kernel.org,
-	fsverity@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] ext4: verify hole ranges in mpage reads
-Message-ID: <20261222204553.GB1103432@google.com>
-References: <20261222111501.216609-1-shawnq1@163.com>
- <20261222111517.216640-1-shawnq1@163.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbZdcnvF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797989501; x=1829525501;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   in-reply-to;
+  bh=Cu1QYsIwNpwiq6Gl9QjiIeHajlGvDg0SaB6uGJ1pCIs=;
+  b=gbZdcnvFqBQytY+Om8QdmlnqqK+fy3dUUEr2lL5MC9RvbNTOiP5i4EiT
+   E4uYwkNa2txLGZaM4Z43T8p8AsUAAjb+qkgk89qUJ47meAOkBlsK9WCqB
+   7oq4BI3WhkRviqDC7IJfhm27nolKclFdMdgOuCa0AubqX4dju9nTNsuv1
+   uiZ/xC5NclRsO4SOEc33aon8YBDo3drL9lALY1Qkiv24w9YsxTD6zj+TX
+   2IxbnFW2lVx5+vg4ssg2/0jrwEBQ0z12sg0+oxkw+YSpWNCaYnra+QO64
+   wIwl0178eY+ryin1XTb9EZShLkZYUBwDv7atrYglmIqHVp3DczbyRb/k/
+   g==;
+X-CSE-ConnectionGUID: 3w6iHwy+TduFoj5lnMy+qw==
+X-CSE-MsgGUID: tshyPCkGQYiRfpAb9TRtWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7165462"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7165462"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:31:32 -0800
+X-CSE-ConnectionGUID: 3fjqbmQRRA2wBuyUyZhTkA==
+X-CSE-MsgGUID: zrIFjuW4T7+2aifACOVC/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19256269"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:31:25 -0800
+Date: Wed, 23 Dec 2026 09:31:22 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, jlayton@kernel.org, cel@kernel.org,
+	alex.aring@gmail.com, viro@zeniv.linux.org.uk, brauner@kernel.org,
+	jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com, yi.zhang@huawei.com, neil@brown.name,
+	okorniev@redhat.com, dai.ngo@oracle.com, tom@talpey.com,
+	rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
+	zhaogongyi@bytedance.com, hi@tychen.cc, linux-nfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	dennylin0707@gmail.com, yi1.lai@intel.com
+Subject: Re: [PATCH v7 03/10] filelock: block new delegations after a
+ recalled one is removed
+Message-ID: <20261223091541.29d0d150-lkp@intel.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -64,86 +90,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222111517.216640-1-shawnq1@163.com>
+In-Reply-To: <20261218104355.47010-4-dennylin0707@gmail.com>
 
-On Tue, Dec 22, 2026 at 11:15:17AM +0000, shaos wrote:
-> From: Shawn Shao <shawnq1@163.com>
-> 
-> ext4_mpage_readpages() zero-fills the suffix of a folio after finding a
-> hole. When mapped data precedes the hole, the bio covers only the mapped
-> prefix and the zero-filled suffix is not verified against the fs-verity
-> Merkle tree. This affects ext4 when the filesystem block size is smaller
-> than PAGE_SIZE (supported since v6.3), or when large folios are enabled
-> (new in v6.19).
-> 
-> Submit a pending bio before synchronous verification, then verify the
-> zero-filled suffix before completing the folio. This also keeps the
-> all-hole case covered by the same range check.
-> 
-> Fixes: db85d14dc5c5 ("ext4: allow verity with fs block size < PAGE_SIZE")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> Changes in v2:
-> - Verify the exact hole range and submit the pending bio before the
->   synchronous verification.
-> 
-> Tested: Five-image x86_64 QEMU run with 1 KiB ext4 blocks. A tampered
-> tail-hole read returned EIO; clean and valid sparse controls succeeded.
-> 
->  fs/ext4/readpage.c |   16 ++++++++++++----
->  1 file changed, 12 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
-> index c7b6cdb2e1243..06db84ceccd09 100644
-> --- a/fs/ext4/readpage.c
-> +++ b/fs/ext4/readpage.c
-> @@ -252,11 +252,19 @@ static int ext4_mpage_readpages(struct inode *inode, struct fsverity_info *vi,
->  			}
->  		}
->  		if (first_hole != blocks_per_folio) {
-> -			folio_zero_segment(folio, first_hole << blkbits,
-> -					  folio_size(folio));
-> +			size_t hole_offset = (size_t)first_hole << blkbits;
-> +			size_t hole_len = folio_size(folio) - hole_offset;
-> +
-> +			/* Any bio below only covers mapped blocks. */
-> +			if (vi && bio) {
-> +				blk_crypto_submit_bio(bio);
-> +				bio = NULL;
-> +			}
-> +			folio_zero_range(folio, hole_offset, hole_len);
-> +			if (vi && !fsverity_verify_blocks(vi, folio, hole_len,
-> +							  hole_offset))
-> +				goto set_error_page;
->  			if (first_hole == 0) {
-> -				if (vi && !fsverity_verify_folio(vi, folio))
-> -					goto set_error_page;
->  				folio_end_read(folio, true);
->  				continue;
->  			}
 
-When blocksize < PAGE_SIZE and i_size is not page-aligned, this splits
-the final readahead bio even when the hole is fully past EOF, then calls
-fsverity_verify_blocks() only to scan zeroes we just wrote.
+Hello,
 
-Also, inserting the bio flush moved it under the "Any bio below only
-covers mapped blocks" comment, which is about the verification rather
-than the flush.
+kernel test robot noticed "xfstests.generic.787.fail" on:
 
-How about:
+commit: 7a2658c983213d0baa3ad879b17582451c4722c7 ("[PATCH v7 03/10] filelock: block new delegations after a recalled one is removed")
+url: https://github.com/intel-lab-lkp/linux/commits/Hungyu-Lin/filelock-move-nfsd-s-delegation-bloom-filters-into-file-locking/20261218-104346
+patch link: https://lore.kernel.org/all/20261218104355.47010-4-dennylin0707@gmail.com/
+patch subject: [PATCH v7 03/10] filelock: block new delegations after a recalled one is removed
 
-	folio_zero_range(folio, hole_offset, hole_len);
-	/*
-	 * Verify the zeroed suffix here since any bio built below only
-	 * covers mapped blocks. Submit any pending bio first so it is
-	 * not held unsubmitted while blocking on Merkle tree reads.
-	 */
-	if (vi && pos + (loff_t)hole_offset < i_size_read(inode)) {
-		if (bio) {
-			blk_crypto_submit_bio(bio);
-			bio = NULL;
-		}
-		if (!fsverity_verify_blocks(vi, folio, hole_len, hole_offset))
-			goto set_error_page;
-	}
+in testcase: xfstests
+version: xfstests-x86_64-71641219-1_20261207
+with following parameters:
+
+	disk: 4HDD
+	fs: ext4
+	test: generic-group-78
+
+
+config: x86_64-rhel-9.4-func
+compiler: gcc-14
+test machine: 8 threads Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz (Skylake) with 16G memory
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261223091541.29d0d150-lkp@intel.com
+
+
+2026-12-22 14:45:52 cd /lkp/benchmarks/xfstests
+2026-12-22 14:45:53 export TEST_DIR=/fs/sda1
+2026-12-22 14:45:53 export TEST_DEV=/dev/sda1
+2026-12-22 14:45:53 export FSTYP=ext4
+2026-12-22 14:45:53 export SCRATCH_MNT=/fs/scratch
+2026-12-22 14:45:53 mkdir /fs/scratch -p
+2026-12-22 14:45:53 export SCRATCH_DEV=/dev/sda4
+2026-12-22 14:45:53 sed "s:^:generic/:" /lkp/benchmarks/xfstests/tests/generic-group-78
+2026-12-22 14:45:53 ./check -E tests/exclude/ext4 generic/780 generic/781 generic/783 generic/786 generic/787
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 lkp-skl-d07 7.4.0-rc7+ #1 SMP PREEMPT Tue Dec 22 22:23:42 CST 2026
+MKFS_OPTIONS  -- -F /dev/sda4
+MOUNT_OPTIONS -- -o acl,user_xattr /dev/sda4 /fs/scratch
+
+generic/780        [not run] /lkp/benchmarks/xfstests/src/file_attr not built
+generic/781        [expunged]
+generic/783         23s
+generic/786        [failed, exit status 1]- output mismatch (see /lkp/benchmarks/xfstests/results//generic/786.out.bad)
+    --- /lkp/benchmarks/xfstests/tests/generic/786.out	2026-12-07 18:54:58.000000000 +0000
+    +++ /lkp/benchmarks/xfstests/results//generic/786.out.bad	2026-12-22 14:47:04.042356510 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 786
+    -success!
+    +Server reported failure (7)
+    +(see /lkp/benchmarks/xfstests/results//generic/786.full for details)
+    ...
+    (Run 'diff -u /lkp/benchmarks/xfstests/tests/generic/786.out /lkp/benchmarks/xfstests/results//generic/786.out.bad'  to see the entire diff)
+generic/787        [failed, exit status 1]- output mismatch (see /lkp/benchmarks/xfstests/results//generic/787.out.bad)
+    --- /lkp/benchmarks/xfstests/tests/generic/787.out	2026-12-07 18:54:58.000000000 +0000
+    +++ /lkp/benchmarks/xfstests/results//generic/787.out.bad	2026-12-22 14:47:41.873823955 +0000
+    @@ -1,2 +1,4 @@
+     QA output created by 787
+    -success!
+    +ls: cannot access '/fs/sda1/dirdeleg': No such file or directory
+    +Client reported failure (14)
+    +(see /lkp/benchmarks/xfstests/results//generic/787.full for details)
+    ...
+    (Run 'diff -u /lkp/benchmarks/xfstests/tests/generic/787.out /lkp/benchmarks/xfstests/results//generic/787.out.bad'  to see the entire diff)
+Ran: generic/780 generic/783 generic/786 generic/787 Not run: generic/780
+Failures: generic/786 generic/787
+Failed 2 of 4 tests
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261223/20261223091541.29d0d150-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
