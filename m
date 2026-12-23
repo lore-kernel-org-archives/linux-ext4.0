@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798049781;
-	b=avvzlg7FGW0f+I3/DYevArVcV9LG8OvZ8DcaMGCx/wrN8yDUHz052Cfxn5yfaNJwo8zz
-	 H/JinJCCqElNfOhlTOlAYr18lIi7obf18f8McdJusq2lzf1Cu0sFWVAGQW8yj0wPtJQrY
-	 HtWD0BJ3LZBFBFnEr5gCxNgz+RVufwnC5Mv7XSoKhdub+fudhzrOoc4DNcLwnoorXS4pn
-	 VOFjhuSyAO5cso4Et5QdIVYUqoTGZGnslSmN/4EnQCjrTXBXxFl6m3TDPVOMtj1H7L3lj
-	 +7LxNIvg5HmOE6yoOT9aFyk+77Alx8/F3F5QgRb35uWnucB5vD3AM9qm8FCNb+SvWwQ==
+	t=1798055908;
+	b=kMUJYLb05QMb/ZcAb2vIwu1ETcP+tu6Hr/oyfZjf7njhJ0YEeSMeripVYy50jXFdcZ4N
+	 Q7TEQpCzVELzeXNXjjr+3WJMrmmkxqRVsJKzYbihUwKmXk1lZgbc1CJxPLxFxELX18joz
+	 oGRvyg6Ri/cUjMa/GrL9RJKfYFU1iE15vAqGPVfdafpVnUJLQ8qsQFHUO7rWd+zxJboYt
+	 mw1phDzOuQeszy1p7xg3Ud8LZvO5yU/Hr2kxeEwfc50zknfxV+t0r7fOq1oO5fLrlU3/a
+	 1V272RIeSA8w9a0drtmoC/1Iwz6Wqvt1+VPigLmNcgTbVSkx5MauaJALbIUNQVQmnAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798049781;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0c02FZCa0tcN0QN7b6Pqy7vp1Sg6D1kA6QQ8ZlxzJVQ=;
-	b=H8pscUN0sa8tB1pOLSGXFY9dZL02pzfI5W5Td12x/Sw1IFiuTL/GfJC40JYGnkrj9GjM
-	 oHZKt0to9BggPXzjaaNW/lj/KPbiBpyuoAgTpca751+9kur0SyzxvndIkZOaayO12DyKf
-	 xoBjZq/bRLVIwTquxuTkq37htqYRyWJkOOMKNCdVm4fWNQYKPkroTs1dvVteg73DTUUXb
-	 QjuvfGYRHov+3hWuYkkEJGs6+i4USOpMhKhdykENYUPC7+cZK0KFIFOVROSU0Nxjbe9X9
-	 CSIX37LM/+r+n0tYF/Szp8jNl6fg4mgty3ejFXtucAOoY1sP95n+0R6s3xxF7Wdi6Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055908;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4lyOcZmjvS68NvUBvGUmT4QtcwTbYVGWN5pmri70Z9I=;
+	b=jLxG0Su0RCbwexu+FEphdBFeNnf9IS6KttmxPG1x+ubkCb5rERl6nABdqorrL0R+7ZgC
+	 LDjcyHfUrLV29uy9z/7S9paraH4TJW93baNU5CW9IwDVJPPWoM5MyfsRWc5+nthgK9WD4
+	 QSIW+P6RGb3WpjEf4lu362+vi/3DUuPRCLFiJALd6zK8J/dt6VHrJnmCHlPvOaDusurSq
+	 q8fmaDW0r2dYQWS0Ib0gQKZXC+vj0zTBN8QtEkAoEGsntL8EJOpKV1Kahe+MVQQ4odQJV
+	 2Q7wApSOCKFvbdXK62+zCYKcgJXGYN6qOSjVIERwHD5UVpNc0i/LAvDOWDwgm9o6ZQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBi9hLx+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3nUfww1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3878A606A31A
-	for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 18:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8E4606A31F;
+	Wed, 23 Dec 2026 19:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBi9hLx+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA481F000D9;
-	Wed, 23 Dec 2026 18:16:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3nUfww1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748B91F000D9;
+	Wed, 23 Dec 2026 19:58:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798049780;
-	bh=0c02FZCa0tcN0QN7b6Pqy7vp1Sg6D1kA6QQ8ZlxzJVQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aBi9hLx+HZN/TNDKIMsKT2b19Q11tzyr4dcJpIEIiHfzJEton0lz+DFWS6K4+W617
-	 PN4c6s9UhJK7OBCWzVaPc/rtM0YLLbx0WTEUbkC3Z0H5c8TJ7OxpS6DrW2DZRVw4Up
-	 Jy+578vpLtwz/zqcfccgeP8LwlVpeQAUekO3+FL1oz/OxWNdHYteL0XnqiwfHKBTLx
-	 MZxp+OTXgEamAIP3HDBavYN+/3E/qaQG6zhW6NMNc7cBp/Zbw76hw3uffC//XjMXGI
-	 /cYHU8ICHUH/fL0wGqf7GM4i22Kc6552PLVbbEm7CjiO2WAhZO6NJz7nlSSt5z+2Z6
-	 htVI2igluTI9Q==
-Message-ID: <sashiko-outbox-286524@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: keep disksize grow pending until zeroed EOF
- write succeeds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261223175919.94167-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261223175919.94167-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798055907;
+	bh=4lyOcZmjvS68NvUBvGUmT4QtcwTbYVGWN5pmri70Z9I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G3nUfww1SOf9vUf3TYohYqJjFOl1RgqJtDwTdZxBwktzU8k6A8qHuEuDe7wbvLm5J
+	 AU8LNnuPN1QQtywazX5GhX3wF8RCPCSL9DmO4j1O/I5fsZFuxAn2dKFAs43/O3wUl5
+	 hvjwRMKih3JvbidP6VXlOepsoKHjAliOIXWOoNoa4X2rHY2DCJDm3QwGycIcMzr0Rb
+	 dPGb0I28k8GE26aWt7h2k3Q851TU4BcQhnGcYguXfSBe+tpXRYBTAU/MiUKCPm0OSG
+	 pK+m76eRKsYV/0KeOW4asnAjJUinkFcydlYU7m7dBMfjpYKs1GtZv04btoNh9mgMBW
+	 7PVmVsA9s1UTQ==
+Date: Wed, 23 Dec 2026 11:58:25 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: fstests@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
+Subject: Re: [PATCH v2] generic/574: test mixed sparse-hole fs-verity reads
+Message-ID: <20261223195825.GC6642@quark>
+References: <20261223070343.728073-1-shawnq1@163.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,300 +56,89 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:16:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223070343.728073-1-shawnq1@163.com>
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] ext4: ext4_truncate_down() fails to clear DISKSIZE_GROW_FAILED
-  on truncate
-- [High] ext4: DISKSIZE_GROW_FAILED cannot recover on retried or
-  extending writes
-- [High] ext4: race and overly broad check in
-  ext4_iomap_sync_zeroed_eof()
-- [High] ext4: truncate race with end_bio/discard_folio leaves
-  DISKSIZE_GROW_FAILED set
-- [High] ext4: ext4_block_zero_eof() clears DISKSIZE_GROW_FAILED without
-  full re-zero
-- [High] ext4: O_DIRECT and WRITE_ZEROES drop orphan while
-  DISKSIZE_GROW_FAILED is set
-- [High] ext4: ext4_iomap_wb_update_disksize() -EIO skips unwritten
-  extent conversion
-- [Medium] ext4: ext4_change_inode_journal_flag() orphans
-  DISKSIZE_GROW_FAILED flag
-- [Medium] ext4: swap_inode_data() omits EXT4_STATE_DISKSIZE_GROW_FAILED
-  on boot swap
---
+On Wed, Dec 23, 2026 at 07:03:43AM +0000, Shawn Shao wrote:
+> Extend generic/574 with mixed sparse-hole layouts. Read a hole between
+> mapped filesystem blocks and a tail hole after a mapped prefix, and corrupt
+> the corresponding Merkle leaf so both paths must report EIO.
+> 
+> Lay out the holes at filesystem block boundaries and use FSV_BLOCK_SIZE for
+> the Merkle tree. This lets the common helper select a supported verity block
+> size and allows an external MKFS_OPTIONS value to test 1 KiB ext4 blocks.
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-commit 864527a6f1932f4c038ea577fc709240617e428d
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Add a blank line before Signed-off-by.
 
-ext4: keep disksize grow pending until zeroed EOF write succeeds
+Also consider briefly explaining the motivation for testing mixed
+sparse-hole layouts, such as what verification edge case or bug this
+covers.
 
-This commit adds EXT4_STATE_DISKSIZE_GROW_FAILED to keep i_disksize growth
-blocked after a zeroed EOF block writeback fails or its folio is discarded,
-while still waking up waiters on EXT4_STATE_DISKSIZE_GROW_PENDING.
+The note about FSV_BLOCK_SIZE and external MKFS_OPTIONS is already how
+generic/574 works in general, so it can be dropped or tightened.
 
-> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> index dc2c181337a16..5b6ff6760e783 100644
-> --- a/fs/ext4/ext4.h
-> +++ b/fs/ext4/ext4.h
-> @@ -2072,6 +2072,8 @@ enum {
->  	EXT4_STATE_DISKSIZE_GROW_PENDING,
->  					/* Has zeroed EOF block straddles
->  					 * i_disksize awaiting writeback */
-> +	EXT4_STATE_DISKSIZE_GROW_FAILED,
-> +					/* Zeroed EOF block writeback failed */
->  };
+>  tests/generic/574 | 44 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 44 insertions(+)
 
-[Severity: Medium]
-Does swap_inode_boot_loader() leave EXT4_STATE_DISKSIZE_GROW_FAILED on the
-wrong inode?
+This patch updates the output printed by the test but does not update
+generic/574.out, so it now always fails.  It is not plausible that this
+patch was tested.
 
-Once an earlier mapping error has been consumed, filemap_write_and_wait() in
-swap_inode_boot_loader() returns 0, and swap_inode_data() swaps i_data,
-i_disksize, and i_size while only swapping flags in EXT4_FL_SHOULD_SWAP.
-The original inode then keeps EXT4_STATE_DISKSIZE_GROW_FAILED even if it
-receives an empty bootloader inode (blocking future i_disksize growth until
-eviction), while the extents with unzeroed tail data move to inode_bl
-without the flag.
-
-[ ... ]
-
-> @@ -3887,7 +3892,8 @@ static inline int ext4_update_inode_size(struct ino=
-de *inode, loff_t newsize)
->  		changed =3D 1;
->  	}
->  	if (newsize > EXT4_I(inode)->i_disksize &&
-> -	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING)) {
-> +	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-> +	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
->  		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
->  		changed |=3D 2;
->  	}
-
-[Severity: High]
-Can suppressing i_disksize updates here leave written extents beyond
-i_disksize without orphan protection?
-
-When EXT4_STATE_DISKSIZE_GROW_FAILED is set, ext4_update_inode_size() still
-raises i_size and returns 1 while leaving i_disksize frozen.  In
-ext4_handle_inode_extension(), an extending O_DIRECT write converts its
-unwritten extents to written, calls ext4_orphan_del(), and returns success
-with on-disk i_disksize still stale; ext4_alloc_file_blocks() does the same
-for an extending FALLOC_FL_WRITE_ZEROES.  The committed data beyond
-i_disksize is then silently lost on unmount or crash.
-
-[Severity: Medium]
-Can EXT4_STATE_DISKSIZE_GROW_FAILED stay permanently orphaned if
-ext4_change_inode_journal_flag() switches the inode out of buffered iomap
-mode?
-
-Once the one-shot mapping error has been consumed,
-ext4_change_inode_journal_flag() passes filemap_write_and_wait() and calls
-ext4_disable_buffered_iomap() without checking or clearing
-EXT4_STATE_DISKSIZE_GROW_FAILED.  Because ext4_update_inode_size() checks
-the bit unconditionally, later data=3Djournal writes in
-ext4_journalled_write_end() advance i_size while leaving i_disksize frozen,
-silently losing committed data on unmount or crash.
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..1186b58d11ccd 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-
-[ ... ]
-
-> +/*
-> + * Clear the disksize-grow-pending state and wake up all waiters.
-> + * Called when the pending zeroed EOF block which straddles i_disksize
-> + * has completed writeback successfully or its range is discarded.
-> + */
-> +void ext4_iomap_clear_disksize_pending(struct inode *inode)
+> +mixed_sparse_hole_test()
 > +{
-> +	ext4_clear_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED);
-> +	__ext4_iomap_clear_disksize_pending(inode);
-> +}
-
-[Severity: High]
-Can ext4_iomap_clear_disksize_pending() clear
-EXT4_STATE_DISKSIZE_GROW_FAILED when only part of the failed EOF block was
-re-zeroed?
-
-Suppose a 4K-block file with i_disksize =3D 1000 is extended to i_size =3D =
-2500
-and writeback of block 0 fails, leaving stale bytes on disk in [1000, 4096)
-while clean folio 0 is later evicted.  A subsequent extending operation
-calls ext4_block_zero_eof(inode, 2500, ...), which reads the stale
-[1000, 2500) bytes back from disk, zeroes only [2500, 4096), and re-sets
-EXT4_STATE_DISKSIZE_GROW_PENDING because 2500 < 4096.  When that writeback
-succeeds, ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_FAILED and
-allows i_disksize to advance, permanently exposing the stale bytes in
-[1000, 2500).
-
-> +/*
-> + * Record that the pending zeroed EOF block failed to persist and wake
-> + * up waiters.  Keep the failed state until the block is zeroed and
-> + * written again or the pending range is truncated/evicted.
-> + */
-> +void ext4_iomap_fail_disksize_pending(struct inode *inode)
-> +{
-> +	ext4_set_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED);
-> +	__ext4_iomap_clear_disksize_pending(inode);
-> +}
-
-[Severity: High]
-Does ext4_truncate_down() leave EXT4_STATE_DISKSIZE_GROW_FAILED stuck after
-truncating past the failed EOF block?
-
-fs/ext4/inode.c:ext4_truncate_down() {
-    ...
-	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-	    (newsize <=3D EXT4_I(inode)->i_disksize))
-		ext4_iomap_clear_disksize_pending(inode);
-    ...
-}
-
-Because ext4_iomap_fail_disksize_pending() already cleared
-EXT4_STATE_DISKSIZE_GROW_PENDING, this check is false even when truncating
-to 0.  __ext4_set_i_disksize() still shrinks i_disksize to newsize, leaving
-EXT4_STATE_DISKSIZE_GROW_FAILED permanently set and causing every later
-writeback beyond i_disksize to fail with -EIO until eviction.
-
-[Severity: High]
-Can an in-flight writeback failure race with ext4_truncate_down() and leave
-EXT4_STATE_DISKSIZE_GROW_FAILED set on a truncated inode?
-
-CPU0                              CPU1
-ext4_truncate_down()
-  down_write(&i_data_sem)
-  ext4_iomap_clear_disksize_pending()
-  __ext4_set_i_disksize(inode, 0)
-  up_write(&i_data_sem)
-  truncate_pagecache(inode, 0)
-    /* waits for writeback */
-                                  ext4_iomap_end_bio() /* bi_status !=3D 0 =
-*/
-                                    ext4_iomap_fail_disksize_pending()
-                                      set(DISKSIZE_GROW_FAILED)  <-- stuck
-
-ext4_iomap_fail_disksize_pending() sets EXT4_STATE_DISKSIZE_GROW_FAILED
-unconditionally without checking whether EXT4_STATE_DISKSIZE_GROW_PENDING
-was still active, so a failing bio completing while truncate_pagecache()
-waits leaves the failure bit armed on the truncated inode.
-ext4_iomap_discard_folio() has the same race because
-ext4_iomap_get_disksize_pending_range() drops i_data_sem before calling
-ext4_iomap_fail_disksize_pending().
-
-[ ... ]
-
-> @@ -5054,6 +5072,9 @@ int ext4_iomap_sync_zeroed_eof(struct inode *inode,=
- loff_t offset, loff_t end)
->  	if (!ext4_inode_buffered_iomap(inode))
->  		return 0;
-> =20
-> +	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED))
-> +		return -EIO;
+> +	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
+> +	local verity_block_size=$FSV_BLOCK_SIZE
+> +	local file_len=$((fs_block_size * 4))
+> +	local hole_block=1
+> +	local hash_size
+> +	local hash_offset
+> +	local digest
+> +	local layout
 > +
->  	plen =3D ext4_iomap_get_disksize_pending_range(inode, &pstart);
->  	if (!plen || offset > pstart || end < pstart + plen)
->  		return 0;
+> +	for layout in tail interior; do
+> +		rm -rf "${SCRATCH_MNT:?}"/*
+> +		echo "Testing $layout hole verification" >> "$seqres.full"
+> +		truncate -s $file_len "$fsv_orig_file"
+> +		dd if=/dev/zero of="$fsv_orig_file" bs=$fs_block_size count=1 \
+> +			seek=0 conv=notrunc status=none
+> +		if [[ $layout == interior ]]; then
+> +			dd if=/dev/zero of="$fsv_orig_file" bs=$fs_block_size count=1 \
+> +				seek=2 conv=notrunc status=none
+> +		fi
+> +		cp "$fsv_orig_file" "$fsv_file"
 
-[Severity: High]
-Can ext4_iomap_sync_zeroed_eof() miss a concurrent writeback failure and
-return 0 while EXT4_STATE_DISKSIZE_GROW_FAILED is set?
+$fsv_orig_file is only used to copy into $fsv_file and is never compared
+or read again.  You can write directly to $fsv_file instead, which is
+simpler and avoids relying on cp's sparse-file handling.
 
-CPU0                              CPU1
-ext4_iomap_sync_zeroed_eof()
-  test(DISKSIZE_GROW_FAILED) -> 0
-                                  ext4_iomap_fail_disksize_pending()
-                                    set(DISKSIZE_GROW_FAILED)
-                                    clear(DISKSIZE_GROW_PENDING)
-  ext4_iomap_get_disksize_pending_range()
-    test(DISKSIZE_GROW_PENDING) -> 0
-  return 0  <-- missed failure
+> +		_fsv_enable "$fsv_file" --block-size=$verity_block_size
+> +		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
+> +		hash_size=$((${#digest} / 2))
 
-Testing FAILED before PENDING is the opposite of the order in
-ext4_iomap_fail_disksize_pending(), so callers like
-ext4_update_disksize_before_punch() can proceed and punch holes above a
-frozen i_disksize.
+_fsv_digest returns <alg>:<hex>, not just <hex>.  For SHA-256,
+${#digest} is 71 instead of 64, so hash_size evaluates to 35 instead of
+32.  For SHA-512, it evaluates to 67 instead of 64.
 
-Even when filemap_write_and_wait_range() runs, a concurrent thread without
-i_rwsem (such as sync_file_range()) can consume the one-shot AS_EIO bit
-first so filemap_write_and_wait_range() returns 0, and
-ext4_iomap_sync_zeroed_eof() does not re-check
-EXT4_STATE_DISKSIZE_GROW_FAILED afterward.
+Strip the prefix first, e.g. using:
 
-Checking EXT4_STATE_DISKSIZE_GROW_FAILED before checking the [offset, end)
-bounds also makes ext4_update_disksize_before_punch() fail unrelated
-FALLOC_FL_PUNCH_HOLE calls completely below i_disksize with -EIO.
+	digest=${digest#*:}
+	hash_size=$((${#digest} / 2))
 
-> diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-> index 059827b961ec8..b9a4e02f73146 100644
-> --- a/fs/ext4/page-io.c
-> +++ b/fs/ext4/page-io.c
-> @@ -605,6 +605,10 @@ static int ext4_iomap_wb_update_disksize(handle_t *h=
-andle, struct inode *inode,
->  	 * i_data_sem.
->  	 */
->  	down_write(&ei->i_data_sem);
-> +	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_FAILED)) {
-> +		up_write(&ei->i_data_sem);
-> +		return -EIO;
-> +	}
->  	i_size =3D i_size_read(inode);
+Also, please add a brief comment noting that hash_offset assumes a
+single-level Merkle tree where the leaf level starts at offset 0.
 
-[Severity: High]
-Does returning -EIO from ext4_iomap_wb_update_disksize() skip unwritten
-extent conversion for writeback bios that succeeded?
+> +		hash_offset=$((hole_block * fs_block_size / verity_block_size *
+> +			    hash_size))
+> +
+> +		# Corrupt only the Merkle leaf entry for the hole at block 1.
+> +		printf X | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
+> +			$hash_offset
 
-In ext4_iomap_finish_ioend(), a non-zero return from
-ext4_iomap_wb_update_disksize() jumps straight to out_journal, bypassing
-ext4_convert_unwritten_extents() and logging KERN_EMERG potential data loss.
-Any succeeded unwritten-extent writeback beyond i_disksize then drops
-conversion of already-persisted data, causing reads to return zeroes after
-reclaim or crash.  The same early -EIO can also hit an earlier succeeded
-EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO ioend whose range is already below
-i_disksize if a later EOF zeroing fails before rsv_conversion_wq processes
-it.
+Overwriting a single byte with X without checking its original value has
+a 1/256 chance of being a no-op, since Merkle tree hashes are
+pseudorandom.  As noted in the comment in test_block_size(), please
+overwrite at least 5 bytes instead, e.g. printf XXXXX.
 
-[ ... ]
-
-> @@ -747,12 +751,17 @@ void ext4_iomap_end_bio(struct bio *bio)
->  	unsigned long flags;
-> =20
->  	/*
-> -	 * This is a disksize-pending I/O: clear the disksize-pending
-> -	 * state set in ext4_block_zero_eof() and wake up all waiters
-> -	 * that will update the inode i_disksize.
-> +	 * This is a disksize-pending I/O.  On success, clear the
-> +	 * disksize-pending state and wake up all waiters; on failure,
-> +	 * remember the failure and keep i_disksize growth blocked until
-> +	 * the zeroed EOF block is written again.
->  	 */
-> -	if (io_mode =3D=3D EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
-> -		ext4_iomap_clear_disksize_pending(ioend->io_inode);
-> +	if (io_mode =3D=3D EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO) {
-> +		if (ioend->io_bio.bi_status)
-> +			ext4_iomap_fail_disksize_pending(ioend->io_inode);
-> +		else
-> +			ext4_iomap_clear_disksize_pending(ioend->io_inode);
-> +	}
-
-[Severity: High]
-Once ext4_iomap_fail_disksize_pending() clears
-EXT4_STATE_DISKSIZE_GROW_PENDING, can a retried or extending write ever
-reach ext4_iomap_clear_disksize_pending() here to recover?
-
-ext4_iomap_writeback_submit() only sets EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO
-when ext4_iomap_get_disksize_pending_range() returns non-zero, which
-requires EXT4_STATE_DISKSIZE_GROW_PENDING to be set.  Once the initial
-extending operation has raised i_size to or past
-round_up(i_disksize, blocksize), neither rewriting the failed block nor
-further extending writes can re-set EXT4_STATE_DISKSIZE_GROW_PENDING because
-ext4_iomap_mark_disksize_pending() exits early when
-from >=3D round_up(i_disksize, blocksize).  EXT4_STATE_DISKSIZE_GROW_FAILED
-therefore stays wedged until the inode is evicted.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223175919.9416=
-7-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+- Eric
