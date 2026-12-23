@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066290;
-	b=K0l4RhpcTjxyIpGNYPgjooiZJY5Hv6CyrYG+mGQ4i1m5QeKk5WZUWms3BNKn7pXbGMZe
-	 ca0sHH6owHzLq5IPkJF5XyavzkC238VG5Tpqe15OGL31Pl5zOTvVtY++YLjB5Wm5/4uYP
-	 XO+gfmBnJ8t1rwJ7vYddlwgR9NU8w9Tu5W+vYTvAMlr43x8UrZOsKxjP2pBQEwAHp7WaA
-	 vEYCuUbHf+76qafoFiD1v75DO+FUNBATrU/mSGq0OSz1VzTfj/QUmuoOgNpgSGaWG5MAc
-	 fEctb8ONam+CKG9FmhUPdJYZYucSzy7fc4OkRzbyDlAdIYGMF4fxMBF/uzjWhZzHD7g==
+	t=1798066293;
+	b=UMGc9HmT2gvyNudzPuA36eVGwa1e52kd3NpUM1jBaWIEsoTghWJUnmrdyg6dWDlX19AA
+	 +uepUMyE6hHySL7IyPwg7kqHrprlHcaIhLYKplwYmu6GXgLm3NoFWzM2LX5cOXdCJ5uw7
+	 CbA5Xi2hMD2gTD/xpSEsJFJSRg8aTKr5IUv+UPx0mioO4j9FQgCvHwffjz2jUl8Fy3L4T
+	 XpTfWUmJ1JJV7+ZIfIQaeKxw6kSTGpKxTyStAoEuP4ErynDnuvPw9kKnFguHxkuVizb6y
+	 OJ/dZJuhdGq2fvKdK2IyLs0h/azN1XkONDH21W6xQ5a9q8I1imlvnxYOHGhR7u62dUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q6GE/wBw4Vv4vBY53rnE4W3bKpu3YrhZyBxEDrDMBbg=;
-	b=E4JX/BWT3hr/dZOKEA2AWlQ8aBUw+0W6rYUOUKVblvObTvhofiwKAR0UQ//IgYISSwBy
-	 Qv/u771DAcWZieMDq8oWdcdy5HjRDSIeSIuFz1I2FB2gpO+gnuw6oJHLbo9mXUPLVqA1/
-	 Ushd2gSUzThgWWy1LZBMWVpbB4BJSFgT4OdwUybOXL3nvQPWw10GxOSfazvYuZql0r0e+
-	 4JEeaohb4vdXRCsALPs78vxITm1P9yB95O10hx4ei1FFkt9RzyDP5pm0Sv7gy5TWf7MUj
-	 RsjsnHYEl++EW5g71lJTeV9jev/LEPn1LqV0OGWL1OQ9lhRx3Qt/V/XHvhI6xme9xOw==
+	bh=qVqtrJx4yS6N4q0q377Eam8dVXPtV7UwUjfaGm5ZvyI=;
+	b=3o8fT2vwXOK7NkChN1rAgEl59e+0esd695SWIR03xIlcrym9WM55aX2xNe6Vi5IjJb+V
+	 HsZiZ4rKoyoAU6H18gu3xYJmGK0uBvIoohcjm1YFfqMJj5Y7YL13lK227sEzQOnGpz68U
+	 OMIODbks0ieGwSBYMsnG1druFupFq+87lyjgFgwHAIQ5YZUSTzvGqpNSuKo2h/CBNehLo
+	 jIuaVuRHTBgACeJtZ0ufd8glNa+tWRE5/gG5M9DpoWXH7siwxUJAEjqJM5MIah0JPoWRV
+	 rEsbgFMx0vEOPm9P4rwkAdSpEhI4Wb/0+3pdnYoBd3LFSZE3/33NFbyN/GF3xK1A6Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GASEm0Yt;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRF5Xp9a;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914D8606A338
-	for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 22:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914D8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E57606A33B
+	for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 22:51:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E57606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GASEm0Yt
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-95460a4e78cso250637285a.0
-        for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 14:51:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRF5Xp9a
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56070770cafso18252241cf.2
+        for <linux-ext4@vger.kernel.org>; Wed, 23 Dec 2026 14:51:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798066289; x=1798671089; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798066292; x=1798671092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q6GE/wBw4Vv4vBY53rnE4W3bKpu3YrhZyBxEDrDMBbg=;
-        b=GASEm0YtYgADdy+GKiGOg3kJ4EW2LWxZQS8WU9ed4VotQaHsJj6Fq9g7LKhLLq+f19
-         1eyPYiCC6G9Pr7E96OwTiPhJw0AYJGjzVQsvSwGpVZLYnIQflfOVzlrYMRvzWktNQU4/
-         WFM+krkTmBd2FxF1gL4Ukb2iAcgjUgD36qy/Fpt2L6hgLZlN5+yr2+bHaD2VD7z7n7dH
-         EiRAaon75HYbOELUorE8q/14Fpu7qrP5/coSNDgclzm3ugABzWQhjSU4bwxknsDzZ7qr
-         tgCsvccbsy6/CtQJkNLHiH0Vv1L/k+a1E0K9Rryxk1WYgXd72yqgUdzv8wPbqHxFXjCB
-         OvJg==
+        bh=qVqtrJx4yS6N4q0q377Eam8dVXPtV7UwUjfaGm5ZvyI=;
+        b=LRF5Xp9aUF7kTkiswLKrcuj0bDOZIaUoX18Uk+zinaEaDUco7DwKw72BWDWGP9YST1
+         2sqs5hYEK7lLH5TogcnCTguSOt7hjczxkp/IltlNSSz6RqemEKx5/AmUrgnMI5Vvwm+w
+         0ugMa9ibY1HrdDYAiraT48DIfoDiAllVP5cIcw68fEvCjM0iK8INqutBqX66PNcZmPUA
+         iVrtk802xJfDuAhd9EM2RdKnR7zPmF/1CswIG1hc4Bur7PRNrEmXcqfGL89PHVOcZ6vo
+         o5HMKxbC7GDctpcf5GlovB0Zxzb08WZjbJLqDcHUwfbNby5cFW33iEYU9RwmybPyChda
+         GYyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798066289; x=1798671089;
+        d=1e100.net; s=20260707; t=1798066292; x=1798671092;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q6GE/wBw4Vv4vBY53rnE4W3bKpu3YrhZyBxEDrDMBbg=;
-        b=A5nflOt8tNKI/msJhRx3lgkheZK8+YZOuVpypQuM+nHkxip9bk/977/zDTXSIVuAKW
-         5vxV1EdTwJlF8WG4Sya334zx7ISHSDE9ko6ievWRhgfWvOJc75nIcOUiEAlPeSpyQECb
-         v2rj5YU4AJjjSo6h2ja580SoNEJSDYyIrdOdKb9d22cDU6IDaX186cV1dK12/Em0S3HB
-         vSX+G8UVU7b/y+0ss/JZxyoWQm97PeyfWA7eyxhfHP9sL5Jrh35sT8jNG9TFrHu4rV13
-         7ihM9LGVzpwHriA8gs/ch25PXUfknGiXgelylb0BhtSgBq4uygCeS73wXIJ/UBTRWatM
-         3SzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHj30zNqbRGscMRVSYvR+OAfBHD5iue1fOqtgjBW4ex0s/481pZW72WBwW9nR8lcc6JlY3g4fzDc619@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzEr9k7T9q73qF8iqEdIATnW0MnVeCucgtatzBIa3szOIycbxY
-	EnXmhPjoibh76s4mj6+m9a40YNweJv6b43Ujoia1+tjbAMShPT/WR+Rd
-X-Gm-Gg: AZFdTZfWSZLpuGnX8lBzYtp6vcDQoE9cjomOnyP8caWMG1n9tbX/kYB8ZyhlBjRzHB1
-	tp0t7vvB7mQBvjrCXSMoel1Xo63V0oAAw+4Bdwgec44wRMImTQXfn4R+GfyhgqBWEwnZyP4Uewh
-	d9Qov0MJB6i09oAhtesC6nAQ/tj6ycDruO9xDlay6VItEugpJ+UwWhSoAnlR/a92+vyU8PHkfw/
-	yWLLi1hlW/R/Ljxjalw3qP7w2XDHKFBLdKqrOSjY6yY7MPZHZGs9ff5dIdddIm+l161E7AW7WLD
-	Ec7BFchlt4ZvQoF/EdNFxesCm2CtjeV0+SY1qnSbG6Hesw19SU5zFnKxm2+ZrYdEQreanoZls6b
-	xVhPRyTLOsMEI0eOC/G+zVYO6wmK6pPHUvEDqDxQzEd1wgR+56Zy/LibwWtBPgaRkRX5DasheIE
-	j+0Ni7/7BYORgH5kfwB2LSnnk0kPCnCYUEKG6a9NF8JBuahEvpgxs5aepQ5n1NS6WLOFFScAwKL
-	RS0u9v9vgET2jNK+OmPjRZCx55z+9ExdFbWUMXsF0DneolCZNVQFTDDDGZQ6dKASwtnXZSzR5Lu
-	dnRGth9AN/k+6JQ9aVQ8QHOqRDRHWPqnVriFceENROB+zBQET/Btsk8MCh/ToahYU3DOnHOih2F
-	tzk8K/9EXttTHKW54dQCaHAR9DQ==
-X-Received: by 2002:a05:620a:4542:b0:939:5cd5:e243 with SMTP id af79cd13be357-95627842368mr1263202285a.6.1798066289586;
-        Wed, 23 Dec 2026 14:51:29 -0800 (PST)
+        bh=qVqtrJx4yS6N4q0q377Eam8dVXPtV7UwUjfaGm5ZvyI=;
+        b=WK66DJuDCJNHgG8qL+a13V+mwKA3cNWMtHKt3WSs6GUtIF8VJzGph5kYCQxha/20eM
+         FDoA3LF7RIbxorj9a2X4MhaDfDET6Devs3FYUHT6CleyRR9Z8I2cT3x3OBa14JDNEqhp
+         0y5cVtBYEylYcg4l/pOpSIo29Zwndx+IAsAfXKb7tms5iB1bc6uqqz6jcPt8vZ6taHpG
+         yrqWJranDTXM4Q1/pi0rLwfS+scGx7aV1EXKkh1La43Q6GIGpMGKANViEvHsxbNV0GNr
+         Wo9wO7LvThi0R6D1yhYRfG/SGCQEk1JqbtYyIAeJYss97HamwYFknmbaggzbT5QNy3Dz
+         4prA==
+X-Forwarded-Encrypted: i=1; AL+hErFVV7d2CXVRH277yo4umfwXH6+DSkqtog2Ky9noxjvALaYL9hY6a6FfwHt06BbnnwTNj544ZRN9l1LN@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoKGcK8rAjCGJs+mXahM05acUxgI3U/K4PZR1/7TEK5OR28+Q7
+	AdqGHTxeA3KUZXxmOjrzC0kb/HJACPaZxIOYqUOFM6NcMV84PX832D9X
+X-Gm-Gg: AZFdTZdZ7NQ7Ci0Aju/Dt226HM5de68lgvpLWDdKvgs7uysMFlQUPIjyHUwp9xpJ4O7
+	NJ6qySotcCtLTqepaAX8q/9nFv9uswH58oOsj5ZpaFBGgNOUj3eyLE7x6p7hOiiV4TCMpXC4Hsl
+	YhIN8tlHxYKdb+UgVWo4mAxcnbEQ+o9XSiEOWOAf/5EQj95gwrwXhViRP0fkHGhkAR0UnFwpWh4
+	zAithUJFHFrU8Q8hYw0w/txmpJhMEfYWPbL9kkmKIFo9kBsIW1k4UfYlHxRsYRnOjFrEJvGPfEw
+	D0xYn+dYUNpR/cMUJCypBcH+mZdRi6qI3XqBcGSwG7Jtw95XZLvxuuP//dONH312f1p0JAPdLWC
+	8BEfMHu9w2795LtGbirm3zKvxdt07bfglMZ8cZr0l/eOFkcOqoaaAYZ895m4rn7l9YexHYVULr3
+	wElBEzIJ+M1xz/8UeBPNr4FNY/6jpZAKanEF91se828GD4S1DLRRA4slA6rt4Ixfqglkb2QQeJl
+	C2U99tTu/rdedOT/lvhPeowVU98LKwwRMJxStN7eGTeviT198F+CG8NsXutSQZU8jrArzoQyYBh
+	r78nSlgkuX2tHUoLRhPQ8l/raUZgllZmxz2NWb0qfZDj+S7yGGuzBO5MbVMNJnYl6VxYzbd35B0
+	6WPwR6cgPBPJZU3z55K4RSlAOKg==
+X-Received: by 2002:a05:622a:14ce:b0:560:3107:4178 with SMTP id d75a77b69052e-5608f3d48a3mr124478221cf.4.1798066292025;
+        Wed, 23 Dec 2026 14:51:32 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-95246e95293sm1132335185a.12.2026.12.23.14.51.28
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247eb077bdsm110611296d6.18.2026.12.23.14.51.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:51:29 -0800 (PST)
+        Wed, 23 Dec 2026 14:51:31 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: jack@suse.cz,
 	konishi.ryusuke@gmail.com,
@@ -90,10 +90,11 @@ Cc: linux-nilfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v2 02/10] ufs: reject directory growth beyond max file size
-Date: Thu, 24 Dec 2026 01:51:13 +0300
-Message-ID: <20261223225121.304-3-ndokutovich@gmail.com>
+	Nikolai Dokutovich <ndokutovich@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 03/10] nilfs2: fix 32-bit truncation of directory page offset
+Date: Thu, 24 Dec 2026 01:51:14 +0300
+Message-ID: <20261223225121.304-4-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223225121.304-1-ndokutovich@gmail.com>
 References: <20261223225121.304-1-ndokutovich@gmail.com>
@@ -108,37 +109,233 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ufs_add_link() appends a new chunk at dir_end without checking
-s_maxbytes.  With the fixed dir_pages(), at MAX_LFS_FILESIZE on 32-bit
-kernels dir_pages() returns ULONG_MAX, so the "for (n = 0; n <= npages;
-n++)" loop can reach the page at EOF (n == npages) and append a chunk
-there.  That extends i_size past the limit; on the next call dir_pages()
-wraps to 0, so the grown directory is treated as empty.
+nilfs_last_byte() computes the valid byte count in a directory page as:
 
-Refuse to append a chunk when it would make the directory exceed
-s_maxbytes and return -ENOSPC.
+    u64 last_byte = inode->i_size;
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+    last_byte -= page_nr << PAGE_SHIFT;
+
+On 32-bit kernels the shift is evaluated in 32-bit unsigned long and
+truncates modulo 4 GiB before subtracting from 64-bit last_byte.  This
+becomes reachable for directories of 4 GiB or larger when dir_pages() is
+fixed; fix the helper first so bisection never exposes the truncation.
+
+Compute the last-byte offset in u64 from one i_size_read() snapshot,
+returning zero for a page at or past EOF; the ext2 fix later in this
+series adds the same check.  Use i_size_read() in nilfs_check_folio()
+and skip pages whose last_byte is smaller than the minimum entry size in
+nilfs_readdir(), nilfs_find_entry() and nilfs_empty_dir(), releasing the
+kmap with the original mapped address.  Use i_size_write() when
+nilfs_rmdir() clears the directory size so the lockless exportfs lookup
+path sees a consistent value.  Reject directory sizes that are negative
+or exceed s_maxbytes in nilfs_read_inode_common().  On a failed page
+read in nilfs_readdir(), advance ctx->pos to the next page or clamp it
+to i_size on the final page so ctx->pos cannot wrap in loff_t.
+
+nilfs_check_folio() also formats (folio->index << PAGE_SHIFT) + offs in
+its error messages, which wraps for pages at or above 4 GiB on 32-bit
+kernels.  Print folio_pos(folio) + (loff_t)offs with %lld instead.  The
+Eend diagnostic also read p->inode at an offset that can be fewer than
+sizeof(p->inode) bytes before the folio end, crossing the folio boundary
+when a malformed entry stops near the page end; print only the offset
+there, as UFS does.
+
+Fixes: 2ba466d74ed7 ("nilfs2: directory entry operations")
+Cc: stable@vger.kernel.org
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- fs/ufs/dir.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/nilfs2/dir.c   | 78 +++++++++++++++++++++++++++++++----------------
+ fs/nilfs2/inode.c |  3 ++
+ fs/nilfs2/namei.c |  2 +-
+ 3 files changed, 56 insertions(+), 27 deletions(-)
 
-diff --git a/fs/ufs/dir.c b/fs/ufs/dir.c
-index f23e607a3b2c..0d73fa9d3415 100644
---- a/fs/ufs/dir.c
-+++ b/fs/ufs/dir.c
-@@ -343,6 +343,10 @@ int ufs_add_link(struct dentry *dentry, struct inode *inode)
- 		kaddr += folio_size(folio) - reclen;
- 		while ((char *)de <= kaddr) {
- 			if ((char *)de == dir_end) {
-+				if (dir->i_size > dir->i_sb->s_maxbytes - chunk_size) {
-+					err = -ENOSPC;
-+					goto out_unlock;
+diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
+index 7686ca9228fc..30e2ffc13a33 100644
+--- a/fs/nilfs2/dir.c
++++ b/fs/nilfs2/dir.c
+@@ -71,9 +71,13 @@ static inline unsigned int nilfs_chunk_size(struct inode *inode)
+  */
+ static unsigned int nilfs_last_byte(struct inode *inode, unsigned long page_nr)
+ {
+-	u64 last_byte = inode->i_size;
++	loff_t size = i_size_read(inode);
++	u64 last_byte;
+ 
+-	last_byte -= page_nr << PAGE_SHIFT;
++	if (size <= 0 ||
++	    page_nr >= ((u64)size + PAGE_SIZE - 1) >> PAGE_SHIFT)
++		return 0;
++	last_byte = (u64)size - ((u64)page_nr << PAGE_SHIFT);
+ 	if (last_byte > PAGE_SIZE)
+ 		last_byte = PAGE_SIZE;
+ 	return last_byte;
+@@ -116,9 +120,13 @@ static bool nilfs_check_folio(struct folio *folio, char *kaddr)
+ 	size_t limit = folio_size(folio);
+ 	struct nilfs_dir_entry *p;
+ 	char *error;
++	loff_t i_size = i_size_read(dir);
+ 
+-	if (dir->i_size < folio_pos(folio) + limit) {
+-		limit = dir->i_size - folio_pos(folio);
++	if (i_size < folio_pos(folio) + limit) {
++		if (i_size <= folio_pos(folio))
++			limit = 0;
++		else
++			limit = i_size - folio_pos(folio);
+ 		if (limit & (chunk_size - 1))
+ 			goto Ebadsize;
+ 		if (!limit)
+@@ -169,16 +177,14 @@ static bool nilfs_check_folio(struct folio *folio, char *kaddr)
+ 	error = "disallowed inode number";
+ bad_entry:
+ 	nilfs_error(sb,
+-		    "bad entry in directory #%llu: %s - offset=%lu, inode=%llu, rec_len=%zd, name_len=%d",
+-		    dir->i_ino, error, (folio->index << PAGE_SHIFT) + offs,
++		    "bad entry in directory #%llu: %s - offset=%lld, inode=%llu, rec_len=%zd, name_len=%d",
++		    dir->i_ino, error, folio_pos(folio) + (loff_t)offs,
+ 		    le64_to_cpu(p->inode), rec_len, p->name_len);
+ 	goto fail;
+ Eend:
+-	p = (struct nilfs_dir_entry *)(kaddr + offs);
+ 	nilfs_error(sb,
+-		    "entry in directory #%llu spans the page boundary offset=%lu, inode=%llu",
+-		    dir->i_ino, (folio->index << PAGE_SHIFT) + offs,
+-		    le64_to_cpu(p->inode));
++		    "entry in directory #%llu spans the page boundary offset=%lld",
++		    dir->i_ino, folio_pos(folio) + (loff_t)offs);
+ fail:
+ 	return false;
+ }
+@@ -256,18 +262,22 @@ static int nilfs_readdir(struct file *file, struct dir_context *ctx)
+ 	unsigned long n = pos >> PAGE_SHIFT;
+ 	unsigned long npages = dir_pages(inode);
+ 
+-	if (pos > inode->i_size - NILFS_DIR_REC_LEN(1))
++	if (pos > i_size_read(inode) - NILFS_DIR_REC_LEN(1))
+ 		return 0;
+ 
+ 	for ( ; n < npages; n++, offset = 0) {
+ 		char *kaddr, *limit;
+ 		struct nilfs_dir_entry *de;
+ 		struct folio *folio;
++		unsigned int last_byte;
+ 
+ 		kaddr = nilfs_get_folio(inode, n, &folio);
+ 		if (IS_ERR(kaddr)) {
+ 			nilfs_error(sb, "bad page in #%llu", inode->i_ino);
+-			ctx->pos += PAGE_SIZE - offset;
++			if (n + 1 < npages)
++				ctx->pos = ((loff_t)n + 1) << PAGE_SHIFT;
++			else
++				ctx->pos = i_size_read(inode);
+ 			return -EIO;
+ 		}
+ 		/*
+@@ -289,8 +299,12 @@ static int nilfs_readdir(struct file *file, struct dir_context *ctx)
+ 			ctx->pos = ((loff_t)n << PAGE_SHIFT) + offset;
+ 		}
+ 		de = (struct nilfs_dir_entry *)(kaddr + offset);
+-		limit = kaddr + nilfs_last_byte(inode, n) -
+-			NILFS_DIR_REC_LEN(1);
++		last_byte = nilfs_last_byte(inode, n);
++		if (last_byte < NILFS_DIR_REC_LEN(1)) {
++			folio_release_kmap(folio, kaddr);
++			continue;
++		}
++		limit = kaddr + last_byte - NILFS_DIR_REC_LEN(1);
+ 		for ( ; (char *)de <= limit; de = nilfs_next_entry(de)) {
+ 			if (de->rec_len == 0) {
+ 				nilfs_error(sb, "zero-length directory entry");
+@@ -345,22 +359,27 @@ struct nilfs_dir_entry *nilfs_find_entry(struct inode *dir,
+ 	n = start;
+ 	do {
+ 		char *kaddr = nilfs_get_folio(dir, n, foliop);
++		char *limit;
++		unsigned int last_byte;
+ 
+ 		if (IS_ERR(kaddr))
+ 			return ERR_CAST(kaddr);
+ 
+ 		de = (struct nilfs_dir_entry *)kaddr;
+-		kaddr += nilfs_last_byte(dir, n) - reclen;
+-		while ((char *)de <= kaddr) {
+-			if (de->rec_len == 0) {
+-				nilfs_error(dir->i_sb,
+-					    "zero-length directory entry");
+-				folio_release_kmap(*foliop, kaddr);
+-				goto out;
++		last_byte = nilfs_last_byte(dir, n);
++		if (last_byte >= reclen) {
++			limit = kaddr + last_byte - reclen;
++			while ((char *)de <= limit) {
++				if (de->rec_len == 0) {
++					nilfs_error(dir->i_sb,
++						    "zero-length directory entry");
++					folio_release_kmap(*foliop, kaddr);
++					goto out;
 +				}
- 				/* We hit i_size */
- 				name_len = 0;
- 				rec_len = chunk_size;
++				if (nilfs_match(namelen, name, de))
++					goto found;
++				de = nilfs_next_entry(de);
+ 			}
+-			if (nilfs_match(namelen, name, de))
+-				goto found;
+-			de = nilfs_next_entry(de);
+ 		}
+ 		folio_release_kmap(*foliop, kaddr);
+ 
+@@ -647,15 +666,22 @@ int nilfs_empty_dir(struct inode *inode)
+ 
+ 	for (i = 0; i < npages; i++) {
+ 		struct nilfs_dir_entry *de;
++		char *limit;
++		unsigned int last_byte;
+ 
+ 		kaddr = nilfs_get_folio(inode, i, &folio);
+ 		if (IS_ERR(kaddr))
+ 			return 0;
+ 
+ 		de = (struct nilfs_dir_entry *)kaddr;
+-		kaddr += nilfs_last_byte(inode, i) - NILFS_DIR_REC_LEN(1);
++		last_byte = nilfs_last_byte(inode, i);
++		if (last_byte < NILFS_DIR_REC_LEN(1)) {
++			folio_release_kmap(folio, kaddr);
++			continue;
++		}
++		limit = kaddr + last_byte - NILFS_DIR_REC_LEN(1);
+ 
+-		while ((char *)de <= kaddr) {
++		while ((char *)de <= limit) {
+ 			if (de->rec_len == 0) {
+ 				nilfs_error(inode->i_sb,
+ 					    "zero-length directory entry (kaddr=%p, de=%p)",
+diff --git a/fs/nilfs2/inode.c b/fs/nilfs2/inode.c
+index 2fc3adac4955..2c9dd4503485 100644
+--- a/fs/nilfs2/inode.c
++++ b/fs/nilfs2/inode.c
+@@ -395,6 +395,9 @@ int nilfs_read_inode_common(struct inode *inode,
+ 	i_gid_write(inode, le32_to_cpu(raw_inode->i_gid));
+ 	set_nlink(inode, le16_to_cpu(raw_inode->i_links_count));
+ 	inode->i_size = le64_to_cpu(raw_inode->i_size);
++	if (S_ISDIR(inode->i_mode) &&
++	    (inode->i_size < 0 || inode->i_size > inode->i_sb->s_maxbytes))
++		return -EIO;
+ 	if (nilfs->ns_feature_compat_ro & NILFS_FEATURE_COMPAT_RO_ATIME)
+ 		inode_set_atime(inode, le64_to_cpu(raw_inode->i_atime),
+ 				le32_to_cpu(raw_inode->i_atime_nsec));
+diff --git a/fs/nilfs2/namei.c b/fs/nilfs2/namei.c
+index 4a65f37533c9..5190111f7a85 100644
+--- a/fs/nilfs2/namei.c
++++ b/fs/nilfs2/namei.c
+@@ -349,7 +349,7 @@ static int nilfs_rmdir(struct inode *dir, struct dentry *dentry)
+ 
+ 		err = nilfs_do_unlink(dir, dentry);
+ 		if (!err) {
+-			inode->i_size = 0;
++			i_size_write(inode, 0);
+ 			clear_nlink(inode);
+ 			nilfs_mark_inode_dirty(inode);
+ 			drop_nlink(dir);
 -- 
 2.43.0
 
