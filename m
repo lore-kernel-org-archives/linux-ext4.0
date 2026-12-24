@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114527;
-	b=XzyF/NR13ZFe0ERNcd6gEE0D9TkkYiKQCeuPAixQJg9Rh2raIMRvM0cwe4P9rAW59uZj
-	 JynMfRW/X0H05Ek8QmVOHnoyTlUmgKmfqivePvqhFSAkkRbKl/h/ftHscMQKNEQAFdS2F
-	 Lu1qh6apylDa0MMPhHgLoo9YISVBgxwpFRZnodvfzFGQwJNdF12/eHJ1o48NgYDBPR7j/
-	 q95060bwkzPM0z2H6WPIov0rKU5yFI/QBl0wfKtKXSfdwJj69+PZm9TMm1pBSGZ3l/WmH
-	 3dQvO0LV6UYFZL5i1MEBeT5+ZlAcRjzXQ77FRCltx9MmEcpjLxHsoBtHQFoOEqZ71fA==
+	t=1798114529;
+	b=wITVUoTbUKQEMoiJOXn6gSJq67fVseILgYuSKHCLjDB+1jXfeXpfiuZzr7Dw4oZAEyvz
+	 AT3h42nnNlsxSPSr6hHw/bsuFtw7EcqbR9XBdMNbpAWkV3sMvTLtr1vyfE5RZLGHJsuNp
+	 9UOHAevhjFFeC0gJYMzdVqpiIPMIRW66CDwvUwdaG0xwIxNmMtMvOMdWxafECUDm212I9
+	 l+oGmTRRUgMzJUSRvAtSxIFpIy+p/oZsuaAv2UzAyBgG2yzV3s9HRtj4SvQSc2anbZclH
+	 Dom2PduklRTeKEKizYiMAWpZXgkjigaDxpDv8tOFW55pFU94udATd5qIVkXctBe0Ibg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114529;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IPpyInDgiTb72Ix/iHIo55+DZL34e95uFO7A88fqZrg=;
-	b=OwZh7Kd3oIsGGv9soM/4E7U5QUr9H/8rwyYN06+HQHlUSAs3YXhNjVbAXnFVFHo+0gE5
-	 FylqHReIyHgEgoRknvhcfvBd1EY/QoROOP/HuDQWhF9Yv1ZL04hXfbfJSDJ6jv1o7r4PR
-	 uhXoZvFP5YN7TJ3QKhy4qAY9AtwbIBxR10upKzq/Ko4sjl40CkN0lC3h62bf7RcRz3xvX
-	 Pi4DaIDbd15WfkcNFtRWNEBeclklrn+phIzERO7ZN67pDuwUjQjyhUBU9ocUzUMvGQ1bu
-	 Mm50b0cyC+ELxPRvJJ5szJheYaQgoFlfvXyyKQNrLyg83RAfslSkx7wVsFdOQZey3gQ==
+	bh=WNXarrgOE7TtkUbjI/tKkLcVgxvJvqYrqaxO3bIdYS8=;
+	b=VIwSXbgpwH02+VCy5ophRGX5/AN1O1b2muhWpccCmLxWhXzRWejepkiEPFKauW6CT2b8
+	 ARQ1HrEFitqCbrbVZhEWeA0erv+DmgyMWogHxu5/O7qS4dxLUsLIP5Y6089iSnxfZtPb5
+	 t4MUhSMoOjcSMFYepZh1/tnJwSFJcNyn7fabNosrg5ciRhRwnJhch4pw2lS6ztH9HkQBr
+	 Qx4QPrB041YAkuNKv7ISIEss6wAsHu/e9FwT2RVnp0KrOIJ9ULzqIVZbRQk5JWKwgx/ZD
+	 sD0P011X7Hv1FiBBgOriUwA7s2JYjlgziwFsbuk8VaM0fUOKM1FkniJ7P+2Xx0iDTCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I+Hs/JGQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFRFCKME;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5EAA606A31A;
-	Thu, 24 Dec 2026 12:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4CC606A31A;
+	Thu, 24 Dec 2026 12:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Hs/JGQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755521F000D9;
-	Thu, 24 Dec 2026 12:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFRFCKME
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E346D1F000DA;
+	Thu, 24 Dec 2026 12:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114527;
-	bh=IPpyInDgiTb72Ix/iHIo55+DZL34e95uFO7A88fqZrg=;
+	s=k20260515; t=1798114528;
+	bh=WNXarrgOE7TtkUbjI/tKkLcVgxvJvqYrqaxO3bIdYS8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I+Hs/JGQYnjcvJEoUMFSylxhkGPHP5F/Ybj7xQVfN1P2HnR4/X8Madr8KcjiklKIy
-	 zSJQ+ofYI4cyM7jdiE2S+RLdnlU45LV33DuH5B1dd4JVG7GQ17PyPJfxvXNat5Ac2y
-	 zVNaz/mXJR8LHMHCuL9fMiXwnypFzaWNcsZdIE/baKaJBCdqJNGX7IuJTclfSrQHNf
-	 1JTTvLik8VDUdwYGTZX3/gZN85RQ3+dGBB04p/UKB5FZ7iKo89C2Bvv26jctSvkB0y
-	 edk6TZKmuPvWtqzgyaan3Ga14tGi/D14nPxMaJTpqRiJc7NTaP2mbd9mNEuKkenSTR
-	 LzVY8Yiq9Elbg==
-Message-ID: <sashiko-outbox-287292@kernel.org>
+	b=BFRFCKMEWifSH+pgYXTpoe7lMYQWJAbRjIzc20efNAFD/c19ozZ1PNwG8XyUuz19Z
+	 G+q3Z5ykVBqmz34R/i0ROLUcU3HImK8psGTRZ5aKrJ5nekjF0S6e356ao/puxLGzMW
+	 1+A1HDiZnX2nNUJg79LkKbwvU8kd75V8CMiE4dpOUNnXPQ+l9pLFmF60+ayn8qo8Dp
+	 xFAAUcR95j+pZ/XYAqOL6u9bzsMA70WRPiLxr/Fwb+QRk9W+NnC+fU63IHM7HSW7JD
+	 zhSJcvaG+Cd0HII+2kDX60/KTza8vHkkPrgQNnR2WdxVfvRxhwUjEomAr1pz0q8hai
+	 Xj+ZwOeVR0TWw==
+Message-ID: <sashiko-outbox-287293@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
+Subject: Re: [f2fs-dev] [PATCH v4 12/12] ext4: protect ext4_acquire_dquot
+ against freezing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
  =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
@@ -54,9 +55,9 @@ Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.a
  Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
  Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-12-yebin@huaweicloud.com>
+In-Reply-To: <20261223115636.275396-13-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-12-yebin@huaweicloud.com>
+ <20261223115636.275396-13-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -68,95 +69,59 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:26 +0000
+Date: Thu, 24 Dec 2026 12:15:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] quota: quotactl_fd(Q_SYNC) fails -EROFS on RO mounts and
-  sleeps unkillably
-- [Low] quota: quota_sync_one() skips SB_FREEZE_WRITE superblocks before
-  sync
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ext4: inaccurate freeze comment and commit message in
+  ext4_acquire_dquot()
 --
 
-commit 11acb7aa87118acc1b1b3e7dd845865af5469113
+commit 5dbee6514d45ff600e9e8c7fca46bd63b1cdec8a
 Author: Ye Bin <yebin10@huawei.com>
 
-quota: wait for thaw for Q_SYNC
+ext4: protect ext4_acquire_dquot against freezing
 
-This commit classifies Q_SYNC as a write command in quotactl_cmd_write()
-so quotactl() and quotactl_fd() wait for frozen filesystems to thaw, and
-skips frozen superblocks in quota_sync_one() for Q_SYNC without a device.
+This commit wraps the journal transaction in ext4_acquire_dquot() with
+sb_start_intwrite() and sb_end_intwrite() when no transaction is already
+running.
 
-> diff --git a/fs/quota/quota.c b/fs/quota/quota.c
-> index 791cb0f766d38..60c8476e5f688 100644
-> --- a/fs/quota/quota.c
-> +++ b/fs/quota/quota.c
-> @@ -55,6 +55,13 @@ static void quota_sync_one(struct super_block *sb, voi=
-d *arg)
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index c1de068424ef9..309aa21817deb 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -7180,14 +7180,31 @@ static int ext4_acquire_dquot(struct dquot *dquot=
+, bool readonly)
 >  {
->  	int type =3D *(int *)arg;
+>  	int ret, err;
+>  	handle_t *handle;
+> +	bool freeze_protected =3D false;
+> =20
+>  	if (readonly)
+>  		return dquot_acquire(dquot, true);
 > =20
 > +	/*
-> +	 * A frozen filesystem was already synced before freezing and must not
-> +	 * be written to.  There is no way to wait for thaw while iterating
-> +	 * superblocks with s_umount held for reading.
+> +	 * A writable open reaches dquot_initialize() and thus dquot
+> +	 * acquisition without any freeze protection.  Take it here so that
+> +	 * opening a file does not start a transaction on an already frozen
+> +	 * filesystem (which warns and then blocks in jbd2).  Running
+> +	 * transactions are already protected from freezing and taking
+> +	 * sb_start_intwrite() inside one can deadlock.
 > +	 */
-> +	if (sb->s_writers.frozen !=3D SB_UNFROZEN)
-> +		return;
->  	if (sb->s_qcop && sb->s_qcop->quota_sync &&
->  	    (sb->s_quota_types & (1 << type)))
->  		sb->s_qcop->quota_sync(sb, type);
 
 [Severity: Low]
-Can this skip syncing a superblock that has not been synced yet?
+Does a transaction started on a frozen filesystem actually block in jbd2?
 
-In freeze_super(), s_umount is dropped after setting SB_FREEZE_WRITE to
-wait for active writers, before sync_filesystem() runs:
+Both this comment and the commit message say that starting a transaction
+after SB_FREEZE_COMPLETE warns and then blocks in jbd2 until thaw.
+However, ext4_freeze() calls jbd2_journal_unlock_updates() before
+freeze_super() sets SB_FREEZE_COMPLETE, so j_barrier_count is already 0.
 
-CPU0                              CPU1
-freeze_super()
-  sb->s_writers.frozen =3D SB_FREEZE_WRITE
-  super_unlock_excl(sb)
-  sb_wait_write(sb, SB_FREEZE_WRITE)
-                                  quotactl(Q_SYNC, NULL)
-                                    quota_sync_one()
-                                      return;  <-- skips before sync
-  __super_lock_excl(sb)
-  ...
-  sync_filesystem(sb)
-
-During that window, quotactl(Q_SYNC, NULL) returns 0 before dirty dquots
-are flushed, or without syncing at all if freeze_super() later fails and
-rolls back to SB_UNFROZEN.  Since freeze_super() holds s_umount
-exclusively through SB_FREEZE_PAGEFAULT and SB_FREEZE_FS until
-SB_FREEZE_COMPLETE, checking sb->s_writers.frozen =3D=3D SB_FREEZE_COMPLETE
-would only skip superblocks that have already synced and frozen.
-
-> @@ -776,7 +783,6 @@ static int quotactl_cmd_write(int cmd)
->  	case Q_GETINFO:
->  	case Q_GETQUOTA:
->  	case Q_GETNEXTQUOTA:
-> -	case Q_SYNC:
->  	case Q_XGETQSTAT:
->  	case Q_XGETQSTATV:
->  	case Q_XGETQUOTA:
-
-[Severity: Medium]
-Does removing Q_SYNC here cause quotactl_fd(Q_SYNC) to regress on
-read-only mounts?
-
-In quotactl_fd(), quotactl_cmd_write() gates mnt_want_write(), which
-returns -EROFS for both MNT_READONLY bind mounts of read-write
-filesystems and normal SB_RDONLY superblocks before do_quotactl() runs.
-Previously, quotactl_fd(Q_SYNC) returned 0 on those mounts (and -ENOSYS
-or -EINVAL on non-quota filesystems), matching quotactl(Q_SYNC, special)
-and syncfs(2), which only return -EROFS for sb_emergency_ro().
-
-Separately, on a frozen read-write filesystem (including filesystems
-without quota support), quotactl_fd(Q_SYNC) now waits unkillably in
-mnt_want_write() -> sb_start_write() instead of waiting killably as
-quotactl_block() does.
+ext4_journal_check_start() warns and returns 0, and start_this_handle()
+does not check sb->s_writers.frozen.  The transaction therefore proceeds
+and can modify the frozen filesystem after needs_recovery has been
+cleared.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D11
+96-1-yebin@huaweicloud.com?part=3D12
