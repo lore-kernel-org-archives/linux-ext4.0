@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100504;
-	b=Xcu/dOOSUzBAV+DykZJOEYm8wmIQDv0H+Q3irp6+0IGnia1346+JpnIkm6frVqBZGm7R
-	 48W5di3sYiUiUveOJeoE40cmVpckdKgO10QAqaj2WU8RFgu7bBVhoDVtqJHYoQUhVEqSQ
-	 ZzO0nsxiz2Fqkk8Ymkit8nlU+CHZ7+goKjLlI/8BEDt2MH9T6/LNiUBlJkkdLJbOgKGOV
-	 3bb6EKOI/TeI5m1D/NmmR59a485DFgEFCWx07nZeGaG44eRTOmaMmTc2Gj0VLIOkWQSDF
-	 3Ci1MrJTAk4X7tKanWie4mZbTPVb9+ldFX8Zr3MZeYndQb3WzqoCyk3C7bku2PzNr/w==
+	t=1798100768;
+	b=WF3C8eW+Oo4vDnvSIm0W/kq6xvffCV/LRr7tS6eDh9ChIrsWY1YWySTskGYSDn33cYl5
+	 VACXG72pVwwUM4e77bPnHktFKTXd9JpL1TS0/2sqCJwMLFu3uDX6P2TzLmXsTKs0OXT+I
+	 3JMaUa8t3qkMgbXmhN1PkB2QVymyTRQsBk7Fg16MxHbO+qVnF8qGmRWb+ygXSwrUyjGwt
+	 HkLhGX6DGbzmTdRV/4RvBAnTw02Yj33e9Koqu4E+6lCXDYGUCqukLOphf6mi6vUAGJCfh
+	 0SzBQOoSnrrPy7Ry7DcD99Ht+2mIIOR7uzYIOLQY91I+Xh8CB0RNdynzkSnxcOiTYfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100504;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eraUncmHSGVLui9zFpZyDgSJ3/fuiKCvi00ehQw+mrk=;
-	b=BrCE8d4D3fwZuwS+jGcQhMbcmJGKmqm4LKIogeJNvmCvKoWToSlWQuZE+lIj3M9JPyJF
-	 ABjNvtERRHqkO4NhQCKW7fhNsoD6jIVUaCiOojUrF4TENcShIVf/TPBSzJbHDtZdK90IQ
-	 dNlUkBuITPXBM663AencLTPDwFNCSg2/3r7xa6Giw4CcWsXcRUJhUY/1GgYWfJm/xT/jd
-	 KL9feux2TWCil8V69WHvXfqAUhsi7GhpSd3gryzRwodp7zaSKQGVCAlMpJClyG/xTRhJa
-	 a4JBrAFZS4XjmXiuJxCkR5SIDLTTWvezYcCwmEkgSGIIOW/tHRWlVJOGexFt3lfNQHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100768;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=de6y3E65iCLUEqIG4icFG7M8HFTgbpmo2nA1OHFsNs8=;
+	b=0wqljq2UMqrXPQvGAAAwh/+YmP/4yrCSwhxvtHwkRUd4QfCUGomNxUpDlnAdDLSEXTD6
+	 XpVBeToBYZZOIoskW/p8qr18SNZSl3/L5O2OXnUAaaGSv0highgbmTyim/eMsLCdr+Nap
+	 NDdRKXKdY60LBW6910DS1qARXISbQrgpwePfGjST5eOaLK2bmwZRSd0fC1QL9pimgL8jT
+	 jZweEi5P5Tw6Gs1Unl9yL5Gk8KBzfIC+zFqcxk5lM65PcUSQ5UljmpqFxzv0KHHd+Hhoz
+	 NziEhgsNzmjs/IzemAfvylVtjHGCu/3MJW/lSVqnO9VXmdlTX40+EurhNAf95/3TxMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgezhIlU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ko9rZ9wW;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1BD606A31F
-	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 08:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D9D606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 08:26:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgezhIlU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 836741F000D9;
-	Thu, 24 Dec 2026 08:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798100504;
-	bh=eraUncmHSGVLui9zFpZyDgSJ3/fuiKCvi00ehQw+mrk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CgezhIlUv3z4lMW3N62E7OygBJ3ni+N33K/14JRu8D5OjRG6/bwyxBH4o5y77rLm/
-	 MBJWMzGpyPpwM1aE1nOAMoW0hufpLr5CNZbQfZcRFWCftOosrASqwEG4w7t7Hh3xD9
-	 sqWvDxeEVlhQg82J8q4WHFJ9Pa+tbgm0Bl5TV88Sx3Q0pob8CU4RH6NlrNOY2NfeZS
-	 FQCzVPSBvq+umeUdYrMrJXWx92WYhSqX5Ba6cl1QyP6cxcQ8TqGmRma1rNFVRHmNfa
-	 yhtDXu0UMdiGNbvhpAatB+vIcwGSHTF58mbpUyc1aMlhemxIfTq3d2z0cZRy0Z0LPH
-	 z6XqLk4Ucmt4w==
-Message-ID: <sashiko-outbox-287059@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7] ext4: keep disksize grow blocked on failed zeroed
- EOF writeback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261224075359.57122-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224075359.57122-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ko9rZ9wW
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UQq41504393;
+	Thu, 24 Dec 2026 08:26:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=de6y3E65iCLUEqIG4icFG7M8HFTgbp
+	mo2nA1OHFsNs8=; b=Ko9rZ9wWRz22wSCJTidRVFsZplETVv4MLLhP6vP3Ov5qOv
+	0TLF9Upijpfh8cAP8vWh/NRtHy2gVjXNOnxr1BH/rxJweIDWPHzvByVnwppT4pER
+	+FLA3pd668/lMZkA/MqmAcdief6VzwYYwh2kDIM9puMtXhPbHLXfJmsQDcIAzDV+
+	wVEi5o4+CB6X6Y218u1Y3vbpJYXs1jgg1JShi48NxiL4tNl5fEEpOVnHsXFR1NqW
+	9fv5FeaYto2q6gZdy/n3N5anciq06kL1TwaEo3s94v1g6k5txKm3wBwGpR9C+hXm
+	fMyJ2CoCeWXq0uobh4CkCyt0GeWDUw3IpbuRRzyw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf2m05-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 08:26:03 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YoBH3366601;
+	Thu, 24 Dec 2026 08:26:02 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g6132-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 08:26:02 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO8Q0FJ32375456
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 08:26:01 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DD04220043;
+	Thu, 24 Dec 2026 08:26:00 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 37C1C20040;
+	Thu, 24 Dec 2026 08:25:49 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu, 24 Dec 2026 08:25:48 +0000 (GMT)
+Date: Thu, 24 Dec 2026 13:55:45 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Zhang Yi <yizhang089@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v3 02/14] ext4: only drop es cache if extent changed
+ during split
+Message-ID: <ayzVRMkzfuCxju9E@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-2-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280187@kernel.org>
+ <ayjTXU2lf9Qt-lyw@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+ <2d4f5f5e-9b70-4b71-9a3b-ad8bef470062@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,335 +94,152 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 08:21:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2d4f5f5e-9b70-4b71-9a3b-ad8bef470062@gmail.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMSBTYWx0ZWRfXzvzv6O0mRI5y
+ bfzUUTJWd5xSTR4+07MziPhc83TfxJs20Nl6Xsus6xAjuo7nGS5MhYDgkNYqvtnRK7mBk/2VJm4
+ 0Z1rjGqVNA0LAG+2hRq0nqnTyee5xXtlElX3yVBy2whLLB3oXDVsWtpPY20+zxhI0QcH5MJJ/uC
+ 3wntmLaOP2OFBDkvR7x+zTOyEhWd0T0kG4RcyxgmJf5ARqF2uORQCmnZS8ZO7byoo9cV3+tqvRB
+ YFy326ET3eDWRyGnLfFwrjsB23zPIfRlZwgNnsQt0yWwN0EvWEGfX9DAXtmlichEmvKsBLIxIvu
+ 5JaG9TKh4qMd7tLRTEpbqI8x8k86YIK3d35S4VjMRhvds8ePi0QbrTdy25qyqDAbqFVWpbsjzgD
+ cghM2WhoBNt0n91CYDgGxjZDVpcoQwy3Fe3b/neCf5dcHuHdEb4inrJ4QD0eQo+Qny4d1Piu8hV
+ 6CpJCV6N3jU7OoL7bAg==
+X-Proofpoint-ORIG-GUID: UHvuwvyFWW3BXZwHMIlbGIGsJEk-49Jd
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2cd71b cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=u6ZwcNtd5Id1iG0ANN4A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMSBTYWx0ZWRfX3LjESlh6PNYE
+ aYQ+dn0Ej8FYw/vaZi5A3lBtHmFg0Zh6mMrH4PWm13CT7f6eOnEw4DD++6gX9x4DzKZ15xts83W
+ 2dYWOvEohZoeg7mQXfd8isSez9xUpvA=
+X-Proofpoint-GUID: AF4CIE2dbRTZLugBm6PWDEPNTpUaKDWo
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240031
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] ext4: ext4_sync_recover_zeroed_eof() deadlocks under swapon()
-  and overlayfs
-- [High] ext4: recovery errors in ext4_setattr() trigger
-  ext4_std_error()
-- [Medium] ext4: ext4_write_sync() skips SB_FREEZE_WRITE during async
-  DIO completion
-- [Medium] ext4: ext4_iomap_recover_zeroed_eof() exposes stale EOF tail
-  to readers
-- [Medium] ext4: TOCTOU race in ext4_iomap_mark_disksize_pending()
-  misses EOF error
-- [Medium] ext4: ext4_iomap_finish_ioend() i_disksize rollback races
-  with DIO completion
-- [Low] ext4: ext4_evict_inode() clears DISKSIZE_GROW_FAILED before
-  writeback drain
---
+On Wed, Dec 23, 2026 at 10:04:57PM +0800, Zhang Yi wrote:
+> On 12/21/2026 3:21 PM, Ojaswin Mujoo wrote:
+> > On Sun, Dec 20, 2026 at 08:58:10AM +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] ext4: ex_changed cleared after partial insert ENOMEM in
+> > >    ext4_split_extent_at()
+> > > --
+> > > 
+> > > commit 31606c5e83c1a98596d986bf610529c651c7ec30
+> > > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> > > 
+> > > ext4: only drop es cache if extent changed during split
+> > > 
+> > > This commit adds an ex_changed flag to ext4_split_extent_at() so that
+> > > ext4_es_remove_extent() is only called on error if the extent tree was
+> > > modified and not restored back to its original length.
+> > > 
+> > > > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> > > > index a8d0a0aa1d11a..7fb48bbece43f 100644
+> > > > --- a/fs/ext4/extents.c
+> > > > +++ b/fs/ext4/extents.c
+> > > 
+> > > [ ... ]
+> > > 
+> > > > @@ -3319,13 +3322,15 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+> > > >   fix_extent_len:
+> > > >   	ex->ee_len = orig_ex.ee_len;
+> > > >   	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
+> > > > +	if (!err)
+> > > > +		ex_changed = false;
+> > > >   out:
+> > > >   	if (err || insert_err) {
+> > > >   		ext4_free_ext_path(path);
+> > > >   		path = err ? ERR_PTR(err) : ERR_PTR(insert_err);
+> > > >   	}
+> > > >   out_path:
+> > > > -	if (IS_ERR(path))
+> > > > +	if (IS_ERR(path) && ex_changed)
+> > > >   		/* Remove all remaining potentially stale extents. */
+> > > >   		ext4_es_remove_extent(inode, ee_block, ee_len);
+> > > >   	ext4_ext_show_leaf(inode, path);
+> > > 
+> > > [Severity: Medium]
+> > > Can clearing ex_changed here skip ext4_es_remove_extent() even though
+> > > ext4_ext_insert_extent() already mutated the extent tree?
+> > > 
+> > > ext4_ext_insert_extent() increments eh->eh_entries and writes newex into
+> > > the leaf before calling ext4_ext_correct_indexes() and ext4_ext_dirty().
+> > > Neither error path rolls back that insertion.
+> > > 
+> > > On a root node (p_bh == NULL), ext4_ext_dirty() can fail with -ENOMEM
+> > > via ext4_mark_inode_dirty() -> __ext4_get_inode_loc() ->
+> > > ext4_sb_getblk().  Because ext4_split_extent_at() treats -ENOMEM as a
+> > > transient error, it jumps to fix_extent_len and restores ex->ee_len.
+> > > 
+> > > Under errors=continue, if that rollback ext4_ext_dirty() succeeds,
+> > > ex_changed is cleared and ext4_es_remove_extent() is skipped.  That
+> > > leaves the extent status cache populated and out of sync with the
+> > > overlapping extents now in the tree.
+> > 
+> > Okay so this is a valid issue but the root cause seems to be an existing
+> > bug.
+> > 
+> > Apparently, ext4_ext_insert_extent() can return errors like ENOMEM after
+> > adding the extent to the leaf. This causes us to reach fix_extent_len:
+> > and then corrupt the extent tree because we restore the split extent
+> > while the other half has also been inserted. This patch only makes it so
+> > that we don't punch the es cache for this, but the underlying tree
+> > corruption is preexisting.
+> > 
+> > I think a cleaner approach might be that if ext4_ext_insert_extent()
+> > fails after inserting the extent, we shall remove the extent from
+> > the leaf.
+> > 
+> > Regardless, since this is a pre existing issue, I think we can fix it
+> > separately.
+> > 
+> 
+> Hi ojaswin,
+> 
+> I think the path reported by Sashiko does not actually result in an
+> ENOMEM return, since the lowest-level __getblk() call adds __GFP_NOFAIL.
 
-commit c368a9ffdcba7d31eb75195af186bd328c54e69a
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Oh right, thanks for pointing it out.
+> 
+> However, given that other paths calling ext4_ext_getblk() do not add
+> __GFP_NOFAIL, this issue may still be worth attention. Perhaps a
+> separate fix later could pass EXT4_EX_NOFAIL to the
+> ext4_ext_insert_extent() call and ensure it propagates to all the bh
+> allocations inside, which seems relatively straightforward.
 
-ext4: keep disksize grow blocked on failed zeroed EOF writeback
+The issue pointed here occurs when ext4_ext_insert_extents() 1) fails
+with ENOMEM/ENOSPC/EDQUOT after it has put the extent in the leaf. 2)
+This can cause the ext4_split_extent_at() reach fix_extent_len: and thus
+expanding the existing extent to now overlap the inserted ex.
 
-This commit adds EXT4_STATE_DISKSIZE_GROW_FAILED to keep i_disksize growth
-blocked after a zeroed EOF writeback failure until the affected range is
-recovered or truncated.  It also introduces recovery paths across write,
-fallocate, truncate, and fsync, along with IOMAP_DIO_NOSYNC and
-iomap_dio_ops->write_sync.
+As you pointed out, ENOMEM can't happen after 1), i think an
+EDQUOT is also not returned back. ENOSPC can come from ext4_ext_dirty() 
+if we have underaccounted the credits, which is a bug, but even if it is
+returned and errors=contiune is set the later ext4_ext_get_access() call
+in ext4_split_extent_at() will return EROFS on handle and that would
+skip fix_extent_len:.
 
-> diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
-> index 2999c2cc8fcfa..2230390a2eb3d 100644
-> --- a/fs/ext4/fsync.c
-> +++ b/fs/ext4/fsync.c
+So yes, I think this issue probably can't happen in practice.
 
-[ ... ]
+That being said, your suggestion of making calls in
+ext4_ext_insert_extent use NOFAIL still makes sense to me especially
+when used for writeback or endio paths. I think that's something we can
+improve regardless.
 
-> @@ -114,18 +115,35 @@ static int ext4_fsync_journal(struct inode *inode, =
-bool datasync,
->  	return ext4_fc_commit(journal, commit_tid);
->  }
-> =20
-> -/*
-> - * akpm: A new design for ext4_sync_file().
-> - *
-> - * This is only called from sys_fsync(), sys_fdatasync() and sys_msync().
-> - * There cannot be a transaction open by this task.
-> - * Another task could have dirtied this inode.  Its data can be in any
-> - * state in the journalling system.
-> - *
-> - * What we do is just kick off a commit and wait on it.  This will snaps=
-hot the
-> - * inode to disk.
-> - */
-> -int ext4_sync_file(struct file *file, loff_t start, loff_t end, int data=
-sync)
-> +static int ext4_sync_recover_zeroed_eof(struct file *file, struct inode =
-*inode,
-> +					bool sb_write_held)
-> +{
-> +	int ret;
-> +
-> +	if (!sb_write_held) {
-> +		if (!file->f_path.mnt || mnt_want_write_file(file))
-> +			return -EIO;
-> +	}
-> +
-> +	inode_lock(inode);
+Thanks,
+ojaswin
 
-[Severity: High]
-Can ext4_sync_recover_zeroed_eof() deadlock when ext4_sync_file() is called
-from contexts that already hold i_rwsem or SB_FREEZE_WRITE?
-
-SYSCALL_DEFINE2(swapon) holds exclusive inode_lock(inode) across
-setup_swap_extents() -> ext4_iomap_swap_activate() ->
-iomap_swapfile_activate() -> vfs_fsync() -> ext4_sync_file().  If the inode
-has EXT4_STATE_DISKSIZE_GROW_FAILED set past page 0, mnt_want_write_file()
-acquires SB_FREEZE_WRITE under i_rwsem (inverting the lock order), and
-inode_lock(inode) immediately self-deadlocks the task.
-
-Overlayfs copy-up (ovl_copy_up_workdir() and ovl_copy_up_tmpfile()) also
-holds SB_FREEZE_WRITE on the upper superblock via ovl_start_write() (plus
-rename and directory locks in the workdir path) when ovl_copy_up_metadata()
-calls ovl_sync_file() -> vfs_fsync().  Calling mnt_want_write_file() there
-acquires SB_FREEZE_WRITE recursively and deadlocks against a concurrent
-FIFREEZE.
-
-[ ... ]
-
-> +ssize_t ext4_write_sync(struct kiocb *iocb, ssize_t count)
-> +{
-> +	if (iocb_is_dsync(iocb)) {
-> +		struct file *file =3D iocb->ki_filp;
-> +		struct inode *inode =3D file->f_mapping->host;
-> +		int datasync =3D (iocb->ki_flags & IOCB_SYNC) ? 0 : 1;
-> +		int ret;
-> +
-> +		if (!datasync && (inode_state_read_once(inode) & I_DIRTY_TIME))
-> +			mark_inode_dirty_sync(inode);
-> +		ret =3D __ext4_sync_file(file, iocb->ki_pos - count,
-> +				       iocb->ki_pos - 1, datasync, true);
-
-[Severity: Medium]
-Is it safe for ext4_write_sync() to pass sb_write_held =3D true when invoked
-asynchronously from iomap_dio_complete()?
-
-nfs_local_call_write() drops SB_FREEZE_WRITE via file_end_write() as soon as
-write_iter() returns -EIOCBQUEUED for an async O_DSYNC/O_SYNC direct write:
-
-CPU0 (nfs_local_call_write)       s_dio_done_wq
-file_start_write(filp)
-write_iter() -> -EIOCBQUEUED
-file_end_write(filp)
-                                  (pending EOF bio fails -> FAILED)
-(FIFREEZE -> SB_FREEZE_COMPLETE)
-                                  iomap_dio_complete()
-                                    ext4_write_sync()
-                                      __ext4_sync_file(..., true)
-                                        ext4_iomap_recover_zeroed_eof()
-                                          ext4_journal_start() <-- frozen sb
-
-Because sb_write_held skips mnt_want_write_file(), recovery dirties
-pagecache, submits writeback, and starts a journal transaction on a frozen
-superblock, hitting WARN_ON(sb->s_writers.frozen =3D=3D SB_FREEZE_COMPLETE)=
- in
-ext4_journal_check_start().
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..c5982ac1323cb 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-
-[ ... ]
-
-> @@ -260,6 +470,13 @@ void ext4_evict_inode(struct inode *inode)
->  		if (unlikely(!ext4_emergency_state(inode->i_sb) &&
->  		    mapping_tagged(&inode->i_data, PAGECACHE_TAG_DIRTY)))
->  			ext4_warning_inode(inode, "data will be lost");
-> +		if (ext4_inode_buffered_iomap(inode) &&
-> +		    ext4_state_disksize_failed(inode)) {
-> +			if (!ext4_emergency_state(inode->i_sb))
-> +				ext4_warning_inode(inode,
-> +						   "evicting inode with failed zeroed EOF writeback");
-> +			ext4_iomap_clear_disksize_pending(inode);
-> +		}
-> =20
->  		truncate_inode_pages_final(&inode->i_data);
->  		goto no_delete;
-
-[Severity: Low]
-Should this check and clear run after truncate_inode_pages_final()?
-
-inode_wait_for_writeback() in evict() does not wait for already-submitted
-async bio or ioend workqueue completions, so an in-flight DISKSIZE_GROW_IO
-writeback can fail while truncate_inode_pages_final() waits in
-folio_wait_writeback().  That misses the warning and leaves
-EXT4_STATE_DISKSIZE_GROW_FAILED set past eviction; the same can happen on
-the unlinked eviction path if ext4_iomap_finish_ioend() fails metadata
-completion and re-arms FAILED after the pre-truncate clear.
-
-Separately, ext4_destroy_inode() only checks EXT4_STATE_DISKSIZE_GROW_PENDI=
-NG
-and does not catch a leaked EXT4_STATE_DISKSIZE_GROW_FAILED bit.
-
-[ ... ]
-
-> @@ -5029,11 +5376,9 @@ static int ext4_iomap_mark_disksize_pending(struct=
- inode *inode, loff_t from)
->  	 * zeroed pending block has been written back or the dirty folio
->  	 * has been discarded.
->  	 */
-> -	if (likely(folio_test_dirty(folio) &&
-> -		   !ext4_test_inode_state(inode,
-> -					  EXT4_STATE_DISKSIZE_GROW_PENDING))) {
-> -		trace_ext4_iomap_mark_disksize_pending(inode);
-> -		ext4_set_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING);
-> +	if (likely(folio_test_dirty(folio))) {
-> +		if (ext4_iomap_set_disksize_pending(inode))
-> +			trace_ext4_iomap_mark_disksize_pending(inode);
->  	}
-
-[Severity: Medium]
-Can a concurrent writeback failure between ext4_block_zero_range() and
-ext4_iomap_mark_disksize_pending() leave the inode IDLE instead of FAILED?
-
-ext4_block_zero_eof() unlocks the zeroed EOF folio inside
-ext4_block_zero_range() before ext4_iomap_mark_disksize_pending() re-locks
-it to arm EXT4_STATE_DISKSIZE_GROW_PENDING:
-
-CPU0 (ext4_block_zero_eof)        kworker (writeback)
-ext4_block_zero_range()
-  zero & dirty EOF folio
-  folio_unlock(folio)
-                                  picks up dirty folio (PENDING =3D=3D 0)
-                                  submits untagged bio (not GROW_IO)
-                                  bio fails / folio discarded
-                                    (FAILED not set)
-ext4_iomap_mark_disksize_pending()
-  filemap_lock_folio()
-  folio_wait_writeback()
-  folio_test_dirty() =3D=3D false     <-- returns 0, state stays IDLE
-
-Subsequent size-extending operations, including the new zero_eof fallback
-in ext4_dio_write_checks() if AS_EIO was already consumed, then advance
-i_disksize past the unzeroed EOF tail block, exposing stale on-disk data.
-Arming PENDING in a .put_folio hook while the folio is still locked, as
-ext4_iomap_recover_zeroed_eof() does, would close this window.
-
-[ ... ]
-
-> +		} else {
-> +			ret =3D iomap_zero_range(inode, pstart, plen, &did_zero,
-> +					       ext4_iomap_recover_zero_next,
-> +					       &ext4_iomap_recover_zero_write_ops,
-> +					       NULL);
-> +			need_writeback =3D did_zero;
-> +		}
-
-[Severity: Medium]
-Does iomap_zero_range() here expose unzeroed stale tail bytes to concurrent
-buffered readers?
-
-ext4_iomap_recover_zero_write_ops does not provide .read_folio_range, so
-when the failed EOF folio was evicted, __iomap_write_begin() reads the full
-on-disk block and marks it PG_uptodate before iomap_zero_iter() zeroes
-[pstart, block_end):
-
-CPU0 (recover)                    CPU1 (buffered read)
-iomap_zero_range(pstart, plen)
-  __iomap_write_begin()
-    read full block from disk
-    iomap_set_range_uptodate()
-                                  filemap_read() -> filemap_get_pages()
-                                    folio_test_uptodate() =3D=3D true
-                                    copy_folio_to_iter() <-- stale tail
-  iomap_zero_iter()
-    folio_zero_range()
-
-Unlike ext4_block_zero_eof() where pstart =3D=3D i_size, recovery runs with
-pstart =3D=3D i_disksize < i_size, so lockless filemap_read() bypasses
-ext4_iomap_buffered_read_begin() and copies stale bytes in
-[i_disksize, block_end) to userspace.
-
-[ ... ]
-
-> @@ -7018,12 +7553,21 @@ static inline void ext4_set_inode_size(struct ino=
-de *inode, loff_t newsize)
->  	up_write(&EXT4_I(inode)->i_data_sem);
->  }
-> =20
-> -static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t =
-newsize)
-> +static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t =
-newsize,
-> +			    bool dio_waited)
->  {
->  	ext4_lblk_t old_lblk, new_lblk;
->  	handle_t *handle;
->  	int ret;
-> =20
-> +	if (ext4_state_disksize_failed(inode)) {
-> +		if (!dio_waited)
-> +			return -EAGAIN;
-> +		ret =3D ext4_iomap_recover_zeroed_eof(inode);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: High]
-Will returning recovery errors from ext4_truncate_up() and
-ext4_truncate_down() escalate them into filesystem-wide errors in
-ext4_setattr()?
-
-ext4_setattr() passes any non-zero error from ext4_truncate_up() or
-ext4_truncate_down() to ext4_std_error(inode->i_sb, error) at err_out.  If
-ext4_iomap_recover_zeroed_eof() fails with -EIO (persistent data writeback
-error) or -EINTR (SIGKILL caught in iomap_write_begin()), __ext4_std_error()
-reports a metadata error and invokes ext4_handle_error(), remounting the
-filesystem read-only or panicking the kernel instead of returning the error
-to userspace as the other recovery call sites do.
-
-> diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-> index 059827b961ec8..030f8c38c9471 100644
-> --- a/fs/ext4/page-io.c
-> +++ b/fs/ext4/page-io.c
-
-[ ... ]
-
-> +	if (unlikely(rollback_disksize ||
-> +		     (!ioend->io_bio.bi_status && is_disksize_grow &&
-> +		      ret < 0))) {
-> +		struct ext4_inode_info *ei =3D EXT4_I(inode);
-> +		unsigned int blocksize =3D i_blocksize(inode);
-> +
-> +		down_write(&ei->i_data_sem);
-> +		if (rollback_disksize && ei->i_disksize =3D=3D new_disksize &&
-> +		    !ext4_state_disksize_grow_blocked(inode))
-> +			WRITE_ONCE(ei->i_disksize, old_disksize);
-
-[Severity: Medium]
-Can rolling back ei->i_disksize here race with a concurrent non-extending
-direct I/O write?
-
-ext4_iomap_wb_update_disksize() publishes the advanced ei->i_disksize and
-drops i_data_sem before ext4_mark_iloc_dirty() and ext4_journal_stop()
-succeed.  If either fails, ext4_iomap_finish_ioend() shrinks ei->i_disksize
-from rsv_conversion_wq without holding i_rwsem or draining in-flight DIO:
-
-rsv_conversion_wq                 CPU1 (aligned DIO write)
-ext4_iomap_wb_update_disksize()
-  ei->i_disksize =3D new_disksize
-  up_write(&ei->i_data_sem)
-                                  inode_lock_shared(inode)
-                                  ext4_extending_io() =3D=3D false
-                                  submit DIO bio
-                                  inode_unlock_shared(inode)
-ext4_mark_iloc_dirty() fails
-  ei->i_disksize =3D old_disksize
-                                  iomap_dio_complete()
-                                    ext4_dio_write_end_io()
-                                      pos + size > ei->i_disksize
-                                      ext4_handle_inode_extension()
-                                        <-- lockdep assert, no i_rwsem
-
-ext4_handle_inode_extension() then hits
-lockdep_assert_held_write(&inode->i_rwsem) and updates inode and orphan
-state without i_rwsem exclusion.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224075359.5712=
-2-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+> 
+> Thanks,
+> Yi.
