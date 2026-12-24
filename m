@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111367;
-	b=WAkv/P0nAB3kMZYCkxRvT/isu06+1d8MBXUmlTQKLDXgSW40JL89msMg0PVBddmHwv5c
-	 I1BuZiOy1jwCeoJlF3T1lMA3TMgB7xtED8Y4OHjcJse2Tss3uv4yKLC6c0oqVmD6WV3/t
-	 ZNJlUZAEBfr74nlTUUHxtenCXgXwqiVIqqYcXyWT9IeP2PKMpi+2YPMLXt15J8oJ5WLa7
-	 g8x5O1aLkaC+uuune89XgwfzUMlF9HCg6i4+zSjBCW5Asfv0QL04fK3OIeEOFcC4wksz6
-	 xb3sxbxdr7JKKv0YjUPqyOzHwqAAy9HKEgUGu8sa4xI1vqo+8XG4VSuDKyXNUGwXDYA==
+	t=1798111569;
+	b=qoefqM2KnWvc+VoJEG5II6u8b3SN2kknpYvYfnCP2liGoO+ru8/tzchHliCFJMAWD7AR
+	 gZ7Nl6onMAGODuHgEAkpV2UjQZipK/7rGganxF3KMeDbSURDkjPl3nv2rA7Rg4xhFV6+U
+	 8b6I47YAXQVIjN6eZzCGxPsuRY3RJYZmBok24x00f5dcyxXQxjaAUFMnKA+xHoL0DHyEJ
+	 8Qi2w52V2OSCW1qIEGtFM2Avr2C0wWxUzLZv1w1y7f0maTuyDNT15GW3+TMHvpXi1FX+M
+	 uubflIqLExwzlX+E1bb0SWUa5vLMyV4lqMlHoJNN69crpzkPa4GlKvkZMVYgsKTg0AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111569;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VigRwwJzCvORNsPoFy1OFm2qWfqJ7V5bmp3rnmDcTUA=;
-	b=F4rLzcpucVqmvX1xjcb58HqSZiR91pPoO7wntpA2HhQevTHs18axNGzhfpC2tHwGEA5c
-	 vjd+lK5aJ+gyU+/Mu1aPVHWvT1nNKBdizBYW1YzDzgaWBFsOGMZ7kWJxaZXeDlKp7vm1x
-	 lKSVPUT2eXPs+bkM5E9eBB+zVZe671At/1qBYM5SFWgLmJryEsdUZwfCz+p0QabOFtyEz
-	 QXEPYWhpFXMxY+CQVehy5dejxUQIUUGlviqGJRBRlUJ4V68q1opurz3oQSUPkX6ptD3na
-	 HU+35lC1HoPcGsu1Ck/rDpdEuYvU2u88YT1oq7Kfrg1o0oHCwQ06cosi1JfIR3Tm1Ng==
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=R8KeTleoTdY15zvtPml8cmsDClEZkO8po6Ec7fU8M2Y=;
+	b=RWF2SigaNEhq42XY6S3K2/sR4Jeh434CrLb0KiZQHzFcw19jWRJABy3lTYjYAuFih8U0
+	 /d5B0Oebv5PemduDzRdZyQWRupbbucfQzeLVZwbLLnJUbOXlbHbwBdH6kPw7fyn0enZB6
+	 cdTUn+H+WvKZ41jYBaTOk66Z9nVYq0pN0cd9RTxGRCN5vUGwRiE/+7dWP6LoYhb2xVRic
+	 Iuy4kvklzY2Z9SO9Dm4wmPdzE0bxm+yu1hpgEjhTCUJRZBFoEhyap0Vz3o01yIyEGpOBj
+	 vtHMd6GF+qX1bDXUYkJhrefBNulFJXpgIrDPDtVWShPHXPosSsrpiWaHviFChRK9o3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ae10cr5l;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cpU+j3Kx;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D29F606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 11:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D29F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97A9606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 11:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97A9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ae10cr5l
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UZ3T2016495;
-	Thu, 24 Dec 2026 11:22:43 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cpU+j3Kx
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UIDx2059121;
+	Thu, 24 Dec 2026 11:26:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VigRww
-	JzCvORNsPoFy1OFm2qWfqJ7V5bmp3rnmDcTUA=; b=ae10cr5l3IxlQV+piSC7QK
-	G03oEQGfUYtLaL2Yg2qUg7XyDJvvCutlhHWmHfzDmcOnLGLWmIwI1F03xf6LXJGg
-	CT62exZ5wgOmr2VY5fZ3xLOu4LpcpK80oIqxR6vagzP53kAJZrsuk+lnjGj/JX6/
-	IYZjkSzsKhQmJOOQGZpZGRYU+fuOV/IzO+49iTiwYENOa93MV4lstEnqVcG+NaOa
-	IHAonFnm/rYFHKoZihh4OsEDpSPRn2mxDl8tQLp6bDgbx+Or4ksuRk5qEiiYjy11
-	XnjINK8v+XaUhFXuKjkQ3IYN+dMoijOldkWeGIO+oDaCN2D/1uZ3xLDbMQg2QpNA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=R8KeTl
+	eoTdY15zvtPml8cmsDClEZkO8po6Ec7fU8M2Y=; b=cpU+j3Kxlo9AF9vo23rSJx
+	wCQ0JMV93dgNIiui2BLcGV3tR0frMWK/9CV6MxXJtC/K4u3t6zuWdBcXaYTEHm/Q
+	l4ck9/97NKGHwqauc6XMeDDqWqs4yEZj5iHxU4mbBtovnTEfPg7jTDFHubqOe5yj
+	Vx2UipFe+gw8OGswQzecBwFkXspBqorJrKizDKCVSTLm2gGKnX0L8ZapIZzeBCM+
+	2WNCqUqKkbvbR3xyX+HvQjYOjJrmhA8J75v+E/YY6taynfVs+nhxuM+BTsVw6eI2
+	iRAGCsP5QX7ElG3lWt7vlhSEHJaT+WjUSpWaX+iSvoEE3FqvYZK7yLQ0foo3lkng
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmknrjj-1
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf33e5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 11:22:43 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94OGO3589889;
-	Thu, 24 Dec 2026 11:22:42 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g6f7k-1
+	Thu, 24 Dec 2026 11:26:04 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94S9c520246;
+	Thu, 24 Dec 2026 11:26:04 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rh7uq5-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 11:22:42 +0000 (GMT)
+	Thu, 24 Dec 2026 11:26:04 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOBMfDG39387628
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOBQ2DG52035878
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 11:22:41 GMT
+	Thu, 24 Dec 2026 11:26:02 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F196920043;
-	Thu, 24 Dec 2026 11:22:40 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id F37F820043;
+	Thu, 24 Dec 2026 11:26:01 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7910220040;
-	Thu, 24 Dec 2026 11:22:39 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 9523520040;
+	Thu, 24 Dec 2026 11:26:00 +0000 (GMT)
 Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
 	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 24 Dec 2026 11:22:39 +0000 (GMT)
-Date: Thu, 24 Dec 2026 16:52:36 +0530
+	Thu, 24 Dec 2026 11:26:00 +0000 (GMT)
+Date: Thu, 24 Dec 2026 16:55:57 +0530
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 09/14] ext4: add tracking for unwritten
- to-be-converted ranges in non iomap buffered path
-Message-ID: <ay0AfFXb1HJMbpCH@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Subject: Re: [PATCH v3 10/14] ext4: add tracking for unwritten
+ to-be-converted ranges in iomap buffered path
+Message-ID: <ay0BRSwxYfVEugbu@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-9-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280195@kernel.org>
+ <20261220-ext4-endio-zero-bug-v3-10-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280198@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -96,272 +96,242 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280195@kernel.org>
+In-Reply-To: <sashiko-outbox-280198@kernel.org>
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: es6VXtQPCGmbaH0iMX2LiY8Ita5s56S0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX7s9Cksx+k9Rk
- t7ROmnd7MKZdxr0uvi3sTW6Dw24U0ousWk6p6Soys/BW6qaz7Nc+FVtd5mprgrasiPkYnNjMhFL
- zktJWn3D48/jEBrB4tP40Z+bLIaTLac=
-X-Proofpoint-ORIG-GUID: es6VXtQPCGmbaH0iMX2LiY8Ita5s56S0
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2d0083 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX54oFmLxW96YX
+ AJrpQi8FzknNQlnKgHV+ahQ1RnckphP7UGxv2k+B7iZ2vBaMfJfwqs1XI309v2kyZF0EWM70++F
+ MkpqM4vLGFvvp4OlsSOYYLAsCyPiWxeYuEFy34PZ2xklOJS44Zu+GYmlGUJBx3nrbwlOZlkzojF
+ EfpKys7TvkJY5D65jS1ad4y50HUgG5XF+fPGWr84dMnygLj2Ve7aCelRvvmmUjw2+/5g6eujQ1Y
+ uxq/KtBNft+ROCZfLu+ar1x0d+NLPpI3rcSfPMc6WdDEqr6ZzfcRi/yi6sYvCR/8EBY8BDjktPB
+ sQ3aBSPThnymO8QqSuqDcyXr8kZhPS/OTd7T/G/wRsWzpjB4eFzju//3gfxzL/b0hgAWwokSq56
+ LEcQTEgVp0BwY5mHmKgGQZojXAwzax21KcZhvcQm/+TOVGtIlHqz6pQj60DMUqihWERlPwShOwy
+ nFfZRj63HmUG9H1aGZA==
+X-Proofpoint-ORIG-GUID: vWyFyNBKPdRxtqtgzDxIIw9TSVjWUCXq
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2d014c cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=968KyxNXAAAA:8 a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=BVU1tTgAoeaeMiJ4Y94A:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX/lWWBOdyAUhv
- wA/S2DdJ3NNf44dNzlKSPz5mH7K2k5X3b4qPfda+cGZutGaXGYAPArXuW/ORe3TbyPGybxhTHV+
- uMCVLpmbplRSG3qwEvsbLeIET9tNvOUNEQ7TyjFTN06Zxy/CgODAOpB0cbTBg/rwj+JhAGMw9cS
- sWifpz6HqseznCgySXtE42tnkkbM04ub1H3u9+d/kt9VGlStPayvrgFFXZAOzep1hNcDyTNrPhf
- RACPZTzMstSfF/r5XG8AVqhNGrMPxKOMujBVHYmQKmuhIl1x99AbbprS2Ggdh8IZepwCjPBf121
- H8AVdq1OdHGfoszzpCCvwuvV7bgExDTHbSS7zLqld19sbxuSEkduhw8kD+FdX+99Yrum5o4Gxf3
- pZj9VgVgNnKF9j7SsCHxVrjBSFlUEZ/rXzJEnbbGIngu9HHV4P74WDycGCUGuT0CGpkPD0p1ZtX
- oVAOTOGgDq0hERS2TUQ==
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=HqD_HDhqlHWl3I_MWFYA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX+761wJ/jm913
+ JLN5eECQPnfzbe3mdC1bvFp67QqeHT9R7wRweSwao9uT3ZWcrsfXT81aGEqAUuntzs2fKZ0yIt/
+ nrfwVFt/2HOuBPNMmkTcW/RT6AkBRB4=
+X-Proofpoint-GUID: vWyFyNBKPdRxtqtgzDxIIw9TSVjWUCXq
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240043
 
-On Sun, Dec 20, 2026 at 09:05:27AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
+On Sun, Dec 20, 2026 at 09:10:49AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] ext4: ext4_io_end_clear_convert_pending() clears overlapping
->   DIO state
-> - [High] ext4: ext4_io_end_clear_convert_pending() can delete live
->   delalloc extents
-> - [High] ext4: ext4_io_end_clear_convert_pending() risks FS reclaim
->   deadlock
-> - [Medium] ext4: ext4_io_end_clear_convert_pending() can drop concurrent
->   delalloc extents
-> - [Medium] ext4: hot-path i_data_sem contention and ES tree splitting on
->   unwritten writes
+> - [High] ext4: ext4_iomap_clear_convert_pending() clears active DIO
+>   CONVERT_PENDING
+> - [High] ext4: ext4_iomap_clear_convert_pending() triggers GFP_KERNEL
+>   NOFAIL reclaim
+> - [Medium] ext4: per-ioend lock and ES tree churn in
+>   ext4_iomap_writeback_submit()
 > --
 > 
-> commit f61627acfc98b5be0ad52a3e30578efc628f0df1
+> commit 3c7c22849e5ca391fd338afd9bb7c1b143f8f84f
 > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 > 
-> ext4: add tracking for unwritten to-be-converted ranges in non iomap buffered path
+> ext4: add tracking for unwritten to-be-converted ranges in iomap buffered path
 > 
-> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING in mpage_map_one_extent()
-> when dioread_nolock is active, and adds ext4_io_end_clear_convert_pending()
-> to remove cached extent status entries across io_end->list_vec when
-> ext4_end_io_end() fails.
+> This commit marks unwritten ranges in the extent status tree as convert
+> pending before submitting buffered iomap writeback ioends, and removes those
+> extent status entries on completion errors.
 > 
 > > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> > index ac4ee98fb6e4b..7650c02cba67f 100644
+> > index 7650c02cba67f..1f668aeda4d6e 100644
 > > --- a/fs/ext4/inode.c
 > > +++ b/fs/ext4/inode.c
-> > @@ -2580,7 +2580,8 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
-> >  
-> >  	dioread_nolock = ext4_should_dioread_nolock(inode);
-> >  	if (dioread_nolock)
-> > -		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT;
-> > +		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT |
-> > +				    EXT4_GET_BLOCKS_CONVERT_PENDING;
-> >  
-> >  	err = ext4_map_blocks(handle, inode, map, get_blocks_flags);
-> >  	if (err < 0)
-> 
-> [Severity: Medium]
-> Can passing EXT4_GET_BLOCKS_CONVERT_PENDING unconditionally here regress
-> writeback performance on preallocated unwritten extents?
-> 
-> Previously, an extent status cache hit in ext4_map_blocks() only took
-> read_lock(&i_es_lock) and returned without touching i_data_sem or mutating
-> the extent status tree.  With EXT4_GET_BLOCKS_CONVERT_PENDING set, every
-> buffered writeback into preallocated unwritten blocks takes
-> down_read(&i_data_sem) and write_lock(&i_es_lock) in
-> ext4_es_mark_convert_pending() to split cached unwritten extent nodes.
-> 
-> That contends directly with concurrent rsv_conversion_wq workers taking
-> down_write(&i_data_sem) in ext4_convert_unwritten_extents() and bumping
-> i_es_seq, which forces ext4_map_blocks() to retry.  On an extent status
-> cache miss, ext4_map_blocks() also acquires down_read(&i_data_sem) and
-> write_lock(&i_es_lock) twice: once in ext4_map_query_blocks() and again
-> immediately afterward in ext4_es_mark_convert_pending().
-
-Yes, I'll try to performance test to see how much is the penalty in
-realistic scenarios.
-
-> 
-> > diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-> > index 059827b961ec8..1d1cd1362c464 100644
-> > --- a/fs/ext4/page-io.c
-> > +++ b/fs/ext4/page-io.c
-> > @@ -158,6 +158,29 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
-> >  	kmem_cache_free(io_end_cachep, io_end);
+> > @@ -4498,6 +4498,38 @@ static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
+> >  	return ret;
 > >  }
 > >  
 > > +/*
-> > + * The unwritten ranges of a failed io_end were marked convert pending in
-> > + * mpage_map_one_extent() before the IO was submitted but will not be
-> > + * converted, so drop the cached state. For simplicity, we just drop every
-> > + * extent status entry in the range rather than hand picking only the convert
-> > + * pending ones. This is safe because no delalloc extent can exist here since
-> > + * the range is under folio writeback.
+> > + * Mark the unwritten blocks covered by @ioend as convert pending in the extent
+> > + * status tree.
 > > + */
-> > +static void ext4_io_end_clear_convert_pending(ext4_io_end_t *io_end)
+> > +static int ext4_iomap_mark_convert_pending(struct inode *inode,
+> > +					   struct iomap_ioend *ioend)
 > > +{
-> > +	struct inode *inode = io_end->inode;
 > > +	u8 blkbits = inode->i_blkbits;
-> > +	struct ext4_io_end_vec *io_end_vec;
+> > +	ext4_lblk_t lblk = ioend->io_offset >> blkbits;
+> > +	unsigned int len = EXT4_MAX_BLOCKS(ioend->io_size, ioend->io_offset,
+> > +					   blkbits);
+> > +	struct ext4_map_blocks map;
+> > +	int ret;
 > > +
-> > +	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
-> > +		down_read(&EXT4_I(inode)->i_data_sem);
-> > +		ext4_es_remove_extent(inode, io_end_vec->offset >> blkbits,
-> > +				EXT4_MAX_BLOCKS(io_end_vec->size,
-> > +						io_end_vec->offset, blkbits));
-> > +		up_read(&EXT4_I(inode)->i_data_sem);
+> > +	while (len) {
+> > +		map.m_lblk = lblk;
+> > +		map.m_len = len;
+> > +		ret = ext4_map_blocks(NULL, inode, &map,
+> > +				      EXT4_GET_BLOCKS_CONVERT_PENDING |
+> > +				      EXT4_GET_BLOCKS_IO_SUBMIT |
+> > +				      EXT4_EX_NOCACHE);
+> > +		if (ret < 0)
+> > +			return ret;
+> > +		/* Blocks under writeback cannot be a hole. */
+> > +		if (WARN_ON_ONCE(!ret))
+> > +			return -EFSCORRUPTED;
+> > +		lblk += ret;
+> > +		len -= ret;
 > > +	}
+> > +	return 0;
 > > +}
 > > +
-> 
-> [Severity: High]
-> Can ext4_io_end_clear_convert_pending() wipe EXTENT_STATUS_CONVERT_PENDING
-> markers that are still needed by an overlapping direct I/O write?
-> 
-> Buffered writeback does not exclude concurrent direct I/O on the same
-> unwritten extent.  An aligned, non-extending DIO write in
-> ext4_dio_write_iter() takes only inode_lock_shared(inode) (and drops it on
-> -EIOCBQUEUED for async DIO), while ext4_page_mkwrite() and
-> ext4_do_writepages() take neither i_rwsem nor inode_dio_wait():
-> 
-> CPU0                              CPU1
-> ext4_dio_write_iter()
->   inode_lock_shared(inode)
->   ext4_iomap_begin()
->     mark CONVERT_PENDING
->   submit DIO bio
->                                   ext4_page_mkwrite()
->                                     dirty folio over same extent
->                                   ext4_do_writepages()
->                                     mpage_map_one_extent()
->                                     submit buffered bio
->                                   ext4_end_io_end() (ret < 0)
->                                     ext4_io_end_clear_convert_pending()
->                                       ext4_es_remove_extent()
->                                         <-- clears DIO CONVERT_PENDING
-> 
-> Because CONVERT_PENDING is not refcounted per writer, removing the extent
-> status entry leaves the still-in-flight DIO write unprotected.  An adjacent
-> unwritten extent conversion falling back to zeroout can then overwrite valid
-> DIO data on disk.
-
-Yes this is unfortunate but the actual window to hit the bug is
-miniscule:
-
-1. We first need to have dio and buffered IO going on on the same extent
-2. Then, the buffered IO writeback should fail which clears teh
-COVNERT_PENDING
-3. Then some other write on the same extent adjacent to the ongoing dio
-should also fail during endio after  the ongoing dio has written to disk 
-but before its endio.
-
-I think this can be safely ignored for now. 
-
-> 
-> [Severity: High]
-> Is it always true that every range in io_end->list_vec is under folio
-> writeback and cannot hold a delalloc extent?
-> 
-> In a multi-folio io_end, mpage_process_folio() adds folio 1 to
-> io_end_vec->size before mpage_submit_folio() checks i_size.  If a concurrent
-> truncate lowers i_size before mpage_submit_folio() samples it,
-> ext4_bio_write_folio() sees !nr_to_submit and immediately ends folio
-> writeback without attaching folio 1 to a bio:
-> 
-> CPU0                              CPU1
-> mpage_process_folio() (folio 1)
->   io_end_vec->size += ...
->                                   ext4_truncate_down()
->                                     i_size_write()
->                                     truncate_pagecache() (waits on folio 1)
-> mpage_submit_folio() (len == 0)
->   ext4_bio_write_folio()
->     __folio_start_writeback()
->     folio_end_writeback()
-> mpage_folio_done() (unlocks folio 1)
->                                     evicts folio 1, frees block 1
->                                   buffered write creates delayed extent
-> ext4_end_io_end() (ret < 0)
->   ext4_io_end_clear_convert_pending()
->     ext4_es_remove_extent()  <-- removes live delalloc extent
-> 
-> ext4_es_remove_extent() deletes the live EXTENT_STATUS_DELAYED entry and
-> calls ext4_da_release_space() while dirty BH_Delay buffers remain in the
-> page cache, corrupting delalloc space accounting and risking data loss on
-> later writeback.
-
-Hmm, this does seem like a valid case. I dont see anything preventing
-the i_size change between mpage_process_folio() and mpage_submit_folio()
-which means the io_end could end up covering a range larger than what we
-submit.
-
-I think the simplest would be to rewind back to the previous version's
-approach of just punching convert_pending blocks on failure. It's a bit
-clunky but hopefully should not be an issue on the error path.
-
+> >  static int ext4_iomap_writeback_submit(struct iomap_writepage_ctx *wpc,
+> >  				       int error)
+> >  {
+> > @@ -4507,6 +4539,15 @@ static int ext4_iomap_writeback_submit(struct iomap_writepage_ctx *wpc,
+> >  	unsigned int blocksize = i_blocksize(inode);
+> >  	loff_t pstart, plen;
+> >  
+> > +	/*
+> > +	 * The unwritten blocks are about to be written. Mark them convert
+> > +	 * pending before the I/O is submitted so that endio doesn't zeroout the
+> > +	 * range.
+> > +	 */
+> > +	if (!error && (ioend->io_flags & IOMAP_IOEND_UNWRITTEN) &&
+> > +	    ioend->io_size)
+> > +		error = ext4_iomap_mark_convert_pending(inode, ioend);
 > 
 > [Severity: Medium]
-> What happens if mpage_process_folio() fails partway through a multi-extent
-> folio (for example when blocksize < folio_size(folio) or with large folios)?
+> Will calling ext4_iomap_mark_convert_pending() on every unwritten ioend
+> submission add lock contention and extent status tree churn to buffered
+> writeback?
 > 
-> After mpage_map_one_extent() marks the first extent CONVERT_PENDING and
-> mpage_process_folio() appends it to io_end_vec->size, ext4_alloc_io_end_vec()
-> can fail with -ENOMEM.  mpage_release_unused_pages() then unlocks the folio
-> without starting writeback or clearing CONVERT_PENDING, breaking the
-> invariant that CONVERT_PENDING and folio writeback always coexist.
+> Previously, ext4_iomap_map_writeback_range() cached the extent in wpc->iomap
+> and subsequent ioends submitted without extent lookups or locking.  Now
+> every newly allocated or fallocated ioend runs ext4_map_blocks() while
+> iomap_add_to_ioend() holds folio_lock on the next dirty folio.
 > 
-> While an earlier folio's bio keeps io_end alive, a concurrent
-> fallocate(FALLOC_FL_PUNCH_HOLE) and buffered write can insert a new delayed
-> extent in that unlocked range.  If io_end then fails,
-> ext4_io_end_clear_convert_pending() removes that live delalloc extent and
-> prematurely releases its space reservation via ext4_da_release_space().
+> Each call takes down_read(&ei->i_data_sem), contending with concurrent
+> ext4_iomap_finish_ioend() completions that take down_write(&ei->i_data_sem)
+> and bump i_es_seq, causing retries.  It also takes write_lock(&ei->i_es_lock)
+> to split the cached unwritten entry into unreclaimable convert-pending nodes.
+> 
+> On single-extent files, replacing the sole shrinkable extent drops
+> i_es_shk_nr to zero and takes the global sbi->s_es_lock synchronously during
+> submission.  On bigalloc+delalloc mounts, __ext4_es_insert_extent() also
+> runs __revise_pending() under i_es_lock on every ioend unnecessarily.
+> 
+> [ ... ]
 
-I believe this shall be fixed by:
-https://lore.kernel.org/linux-ext4/20261116064749.194146-1-sunjunchao@bytedance.com/
-where we submit the mapped buffers even if later block/mem allocations
-fail.
+Right, this is a duplicate of previous reports. I'll benchmark this and
+see the impact
 
 > 
-> > @@ -195,6 +218,8 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
-> >  		if (ret < 0)
-> >  			mapping_set_error(inode->i_mapping, ret);
-> >  	}
-> > +	if (ret < 0 && io_end->flag & EXT4_IO_END_UNWRITTEN)
-> > +		ext4_io_end_clear_convert_pending(io_end);
-> >  	if (ret < 0 && !ext4_emergency_state(sb) &&
-> >  	    io_end->flag & EXT4_IO_END_UNWRITTEN) {
-> >  		ext4_msg(sb, KERN_EMERG,
+> > diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+> > index 1d1cd1362c464..01fcab79cefc3 100644
+> > --- a/fs/ext4/page-io.c
+> > +++ b/fs/ext4/page-io.c
+> > @@ -671,6 +671,31 @@ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
+> >  	return ret;
+> >  }
+> >  
+> > +/*
+> > + * The unwritten range of a failed ioend is marked convert pending before the
+> > + * I/O is submitted but will not be converted and must be cleaned up. For
+> > + * simplicity, we just drop every extent status entry in the range rather than
+> > + * hand picking only the convert pending ones. This is safe because no delalloc
+> > + * extent can exist here since the range is under folio writeback.
+> > + *
+> > + * As this is a pure extent status cache change, i_data_sem shared should be
+> > + * enough.
+> > + */
+> > +static void ext4_iomap_clear_convert_pending(struct iomap_ioend *ioend)
+> > +{
+> > +	struct inode *inode = ioend->io_inode;
+> > +	u8 blkbits = inode->i_blkbits;
+> > +
+> > +	if (!ioend->io_size)
+> > +		return;
+> > +
+> > +	down_read(&EXT4_I(inode)->i_data_sem);
+> > +	ext4_es_remove_extent(inode, ioend->io_offset >> blkbits,
+> > +			      EXT4_MAX_BLOCKS(ioend->io_size,
+> > +					      ioend->io_offset, blkbits));
+> > +	up_read(&EXT4_I(inode)->i_data_sem);
+> > +}
 > 
 > [Severity: High]
-> Does calling ext4_io_end_clear_convert_pending() here without
-> memalloc_nofs_save() risk a direct-reclaim deadlock?
+> Can ext4_iomap_clear_convert_pending() strip an active direct I/O write's
+> EXTENT_STATUS_CONVERT_PENDING entry and let endio zeroout corrupt its data?
 > 
-> ext4_end_io_end() runs on sbi->rsv_conversion_wq (allocated with
-> WQ_MEM_RECLAIM and max_active = 1), with no active JBD2 handle and before
-> ext4_release_io_end() clears PG_writeback on the io_end's folios.  Inside
-> ext4_io_end_clear_convert_pending(), ext4_es_remove_extent() runs under
-> down_read(&i_data_sem).
+> Mmap write faults in ext4_page_mkwrite() only hold
+> filemap_invalidate_lock_shared() without i_rwsem or inode_dio_wait(), so
+> buffered writeback can overlap an in-flight aligned async direct I/O write
+> on the same unwritten extent:
 > 
-> Because contiguous CONVERT_PENDING entries can be merged in the extent
-> status tree, removing a sub-range can split a node.  If the initial
-> GFP_ATOMIC allocation fails under memory pressure, ext4_es_remove_extent()
-> retries via __es_alloc_extent(true) using GFP_KERNEL | __GFP_NOFAIL with
-> __GFP_FS enabled, since ext4_es_must_keep() is true for CONVERT_PENDING.
+> CPU0 (direct I/O)                 CPU1 (mmap + writeback)
+> ext4_dio_write_iter()
+>   ext4_iomap_begin()
+>     ext4_map_blocks(...PENDING)
+>   submit async bio
+>                                   ext4_page_mkwrite()
+>                                     dirty folio on same blocks
+>                                   ext4_iomap_writepages() fails
+>                                   ext4_iomap_finish_ioend()
+>                                     ext4_iomap_clear_convert_pending()
+>                                       ext4_es_remove_extent()
+>                                         <-- clears direct I/O entry
+> adjacent endio converts extent
+>   ext4_ext_convert_to_initialized()
+>     ext4_issue_zeroout()          <-- zeroes active direct I/O blocks
 > 
-> This creates an i_data_sem -> fs_reclaim lockdep inversion against
-> ext4_evict_inode() -> ext4_truncate() and can deadlock reclaim waiting on
-> PG_writeback or JBD2 commits that depend on rsv_conversion_wq.  Wrapping
-> the call in memalloc_nofs_save()/memalloc_nofs_restore() would avoid
-> entering filesystem reclaim here.
+> Writeback failure does not require a storage error; ENOSPC on a later
+> delalloc folio passes an error into ext4_iomap_writeback_submit(), skipping
+> ext4_iomap_mark_convert_pending() while still running
+> ext4_iomap_clear_convert_pending() on completion.
 
-Yes, I will move to a nofs context here.
+Duplicate.
+
+> 
+> > @@ -736,6 +761,8 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
+> >  			 inode->i_ino, ret);
+> >  	}
+> >  out:
+> > +	if (ret && (ioend->io_flags & IOMAP_IOEND_UNWRITTEN))
+> > +		ext4_iomap_clear_convert_pending(ioend);
+> >  	iomap_finish_ioends(ioend, ret);
+> >  }
+> 
+> [Severity: High]
+> Can ext4_iomap_clear_convert_pending() trigger GFP_KERNEL | __GFP_NOFAIL
+> reclaim while holding i_data_sem and PG_writeback on rsv_conversion_wq?
+> 
+> At out:, no journal handle or memalloc_nofs_save() scope is active and
+> PG_writeback is still set.  When a failed ioend splits a wider merged
+> EXTENT_STATUS_CONVERT_PENDING extent, ext4_es_remove_extent() falls back on
+> GFP_ATOMIC failure to __es_alloc_extent(true) (GFP_KERNEL | __GFP_NOFAIL):
+> 
+> CPU0 (rsv_conversion_wq)          CPU1 (direct reclaim)
+> ----                              ----
+> down_read(&ei->i_data_sem)
+>                                   fs_reclaim_acquire()
+> fs_reclaim_acquire()
+>                                   down_write(&ei->i_data_sem)
+> 
+>  *** DEADLOCK ***
+> 
+> CPU0: ext4_iomap_finish_ioend() -> ext4_iomap_clear_convert_pending() ->
+>       ext4_es_remove_extent() -> __es_alloc_extent(true)
+> CPU1: prune_icache_sb() -> evict() -> ext4_evict_inode() -> ext4_truncate()
+> 
+> Because rsv_conversion_wq is a single-active WQ_MEM_RECLAIM workqueue,
+> reentering __GFP_FS/__GFP_IO reclaim here can hang all writeback completions
+> on the filesystem.  Running the cleanup under memalloc_nofs_save() after
+> iomap_finish_ioends() (using the local inode, pos, and size) would avoid it.
+
+Duplicate. I'll add a nofs context here.
 
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=9
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=10
