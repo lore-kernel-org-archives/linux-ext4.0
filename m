@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115041;
-	b=pJZzUWZk/yJXZlJUCowVFV2xogiDtgn0DSDjhWd/w9+DZ8QLkWsMIOqRGtslAv50J9ws
-	 xNyt1yEbQTKVlWWWhwOXnX3ykMfmv2dW5ktJ/B8PIx0dZQfxZijAxjuUEvJ9jLqKs+o9N
-	 ZlxwX4qH8OCOa5F+aItZwtsmxZHrAYyfjfKAi/G3zWrNY+Ey2aCsfTVPQqPk6F1Z4ZXn7
-	 xUjwk9eX1iBYHERoBQY9jGh8g0I1xaOmoMJ1zj2zDaFlap3BD0kMjh8yMqhnphGmcjlug
-	 U+ZyuXgxBIon3FV87aQOtReTMi1CfEC92g+00zCGVOd/Otq1AtnYoCt1GiDQiZ6jLVQ==
+	t=1798115229;
+	b=BiCF8ERpaGKG7pOjUimuz2bpQHGKaxLlQ6/EfbXvgoRJmWVmnvw82MXheulH3oKwoBMs
+	 lnVo1nFRzTH9dy9AER3RzQg4CGSfM9CVTysx4spVztXY4/dP8R4/Lx/RVzJuq1oDmUL75
+	 l8TEe1ecwE/MAthe37fktut3PhTieYfyDZX47J8t9Nd4iHt3uyLgFndQZJ7K40V35tF4t
+	 CKky8/uB1n++vlMip2BbnjX8ILIgZyO2vdU3sjUdfQTQNRJBXRKcF7vlx+1330oTzC/Xa
+	 TdVO20vfHaX2cP83DgJL9+fkqO2r4g4PezjJpy0PTd/B5lZ0QzPfQBrdSllX9dgpCzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115041;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8aybIaNaQIW9E9tA+/bzU8ZDjkMljF4/j5B2EoHtvQk=;
-	b=i1QFQB+2zFKbMD4hYIPEerqPSUIRT25LZMIhBZdSKcrxKuYpYOQTQqK8FNfBK3FdA38Y
-	 iXG2WKFdA2BNrBWpD7glDQyqmNwmTxrUejUptfp0AoxgsQXUofAqnVRtv0O+mXDWf6dUk
-	 4UFOrBKB9YR6X3888L61HiBiGruY00V1gAkQ2Gkv/qwoS+8j2zjv5OtFq4t2h1T6C5rxC
-	 yg/m1BsNE5n4JL3BtSURNMOFPDcdjxYt+zLju7q2IigQkRWPh87JRIb0uymX6zikIC0d1
-	 vPvRK3UOfKQYeThkeE+EqnfWVSDVxwW6e2IZnA9zN3oHs+SV0KVVXv7zQbPVlQzpMaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115229;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Ub4M4iqFefkIMGFQW7dUHmSf3xFNuFxyPqlWFNmwSOQ=;
+	b=rDg3XPoHjkJCW+2vZZccbIPeOm/w37u695C6NV9AkM4CKIW17evl2eWXvguEnqBjVcrV
+	 AJWRv4Zmjg1/hf+kdBCi9hHxrRm3xzN1Q2zNG84egMOuZr0deSBj5t5EH124igB7Mnx9q
+	 zDkE7YnQupiB23Y6TpYOAP7VAgEBt6gcdFZeCx8Gg5hKtjLzRtkDN3ZxMwpJM5ofInW5H
+	 xX7hhu6wAU179Q5VWWzOioxd43oTZmh+735KcVxTx3M6HMiZdgNdzHK6CfI61CQKdUslI
+	 Q5nEE48NMdikEMrBBPYQ4XXioz6Ziddp54wg3/n8ZIgZIVGhA3sbU+Lqy65yi6c3tNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbB8+mC6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXeus406;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7301B606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 12:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A782606A31F
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 12:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A782606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbB8+mC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F111F000D9;
-	Thu, 24 Dec 2026 12:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115041;
-	bh=8aybIaNaQIW9E9tA+/bzU8ZDjkMljF4/j5B2EoHtvQk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DbB8+mC6MVewWSQtuH+FeXWzu/NKJiYNmyjE1jm9NjotzNVcAJLcg90awcLsaWyC8
-	 qejhSj9oryvbCVFJ6OSogHJeIqRm0sfN7HifcULa3vHUgb/Yv9rhMMRy437zepsdSI
-	 fNiKbFl1kOcbHIZfIrX4JDAYgHW1Ohweor/lYMKCS4LmeRTaHbcMNrUNNY30O36K7/
-	 36HYzdlPIARz9yi2JdumWYjUH7QISyTI+gh1YqhPGvduq668M0k8a2fiGZ8+o93QJR
-	 uCiPr/O41MxwUQYBvqbjYG2te/z9iP41Fe43asn/aZ2lXDdG+9unZHytPN+QhtetXB
-	 FA/HLGO5OAt6A==
-Message-ID: <sashiko-outbox-287305@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11] ext4: keep disksize grow blocked on failed zeroed
- EOF writeback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <20261224115958.92752-1-zhuruofan.zrf@alibaba-inc.com>
-References: <20261224115958.92752-1-zhuruofan.zrf@alibaba-inc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXeus406
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UOJx2059235;
+	Thu, 24 Dec 2026 12:27:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Ub4M4i
+	qFefkIMGFQW7dUHmSf3xFNuFxyPqlWFNmwSOQ=; b=lXeus4068+QvjwfkbL62nt
+	+bzisuIkUC7Z9mGlIoGTHWtPmc3c26ThG1ZA44DdBamqFSxAkiCiIlLEb2zKj0EV
+	dQiEs+3nGzZnc2qUm1c3rlXMYjUUiM9LREuILOw7a5tBtCiReRO6y8BcOz3NJBZT
+	WLXTyHSW5agFZS2wwZfXgFSv/MazhfEPdjI9XTQoNJI3JkRdAj2pgconCb2ldpXY
+	oS1LvhXLvTexf71bahzn8zEsiFuoyBnDHlJTgRf7OfSOvG8x8c9falsRhJPCNBQr
+	KkXYXhovGspqYsuuXKmhdsPQabrZ7qKxBwS4pnlE8cGNRHGdkdIeXxIQN/E//2FQ
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf38s1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 12:27:05 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94L5k3589838;
+	Thu, 24 Dec 2026 12:27:05 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g6m83-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 12:27:04 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOCR3Ue52035970
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 12:27:03 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1DAA320043;
+	Thu, 24 Dec 2026 12:27:03 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A75BD20040;
+	Thu, 24 Dec 2026 12:26:51 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu, 24 Dec 2026 12:26:51 +0000 (GMT)
+Date: Thu, 24 Dec 2026 17:56:48 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v3 11/14] ext4: don't zeroout if conv pending ranges are
+ present
+Message-ID: <ay0PiImaYPTY0P36@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-11-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280210@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,456 +93,255 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:24:00 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-280210@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0NyBTYWx0ZWRfX2o/AtEDU7cmF
+ ADlQDQxS+UDi05yJsRfCtk0R00S+OY5sxAxUeCRk6g5LrOen6N1Jku9FYIQVY8gNlqJ1YZRpTeQ
+ IS2Yq2BidMVuOkKgrZS6DBKCgD74cV17LdnKi6Z8nuiHxFilXacP6OMdjA/IfzWEDR65N15mLgd
+ +DqFiBU7lr9tZNMRJeWFqo+PWneWApWuZZTdfUfhgWn9jaLW5yaUWK53cJzG8l/K/YscO+JHpOw
+ dP5YTOlXsSVHzD087Fw6hBUv9bZmvUFBNdf9L2SWwrKokb5era8/Os0MepoMrQMrzcr5nB8+cjk
+ EvJ0TGlawvIrnIyIgMOaYWZItMU8LQyX1CqYLzmUXFdYKq9bXK7wxf0IhQfjnUOqYt45tj3xqHM
+ SMl4oNtAyOtSw3B1gh00pRsq/wLXwR6eqHKTdCxxZLGnEvSECBS6WwjLDxtuvhWbWeZrbZoatMn
+ EvSohMZMEn4XmlM+0gw==
+X-Proofpoint-ORIG-GUID: Jo4jDQ7WZ0m9ckK1egbMGyyBgHOyzOHq
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2d0f99 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=ZggvW2_Imi0RuGrl-lAA:9
+ a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0NyBTYWx0ZWRfXyKcnJdeZmp5D
+ 4H/If5XOl5RPpTWnpu0uzNXMnTTpfDEWNJl6u7zrqaAw645M3mmmMwUQxLmm7b1THEPciFBejGR
+ y5htgJMK6Ze08yu/3QeTpwi2pVv7T9g=
+X-Proofpoint-GUID: Jo4jDQ7WZ0m9ckK1egbMGyyBgHOyzOHq
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240047
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] ext4: multi-block folio writeback loses unwritten blocks after
-  EOF failure
-- [High] ext4: WB_SYNC_NONE deferral in ext4_iomap_do_writepages()
-  stalls writeback
-- [Medium] ext4: leaked s_disksize_failed_inodes entry on unaligned
-  shrink
-- [Medium] ext4: spurious -EIO in ext4_iomap_sync_zeroed_eof() racing
-  with writeback
-- [Medium] ext4: ext4_iomap_recover_zeroed_eof() clears mapping error
-  flags
-- [Medium] ext4: race in ext4_disksize_failed_record() leaks XArray
-  entry and counter
-- [Medium] ext4: writeback skips deferring folios while
-  i_disksize_grow_io is active
-- [Medium] ext4: WB_SYNC_ALL serializes EOF block I/O and workqueue wait
-  before data
-- [Medium] ext4: per-folio i_data_sem lock and O(N) WB_SYNC_ALL rescan
-  in writepages
-- [Medium] ext4: missing disksize-failed check in ext4_freeze() and
-  ext4_put_super()
---
+On Sun, Dec 20, 2026 at 09:16:48AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] ext4: failed buffered writeback clears CONVERT_PENDING racing
+>   with DIO
+> - [Medium] ext4: ext4_split_extent_at() wipes CONVERT_PENDING before
+>   zeroout check
+> - [Medium] ext4: ext4_ext_convert_to_initialized() scans ES tree before
+>   zeroout checks
+> - [Medium] ext4: ext4_split_extent_zeroout() drops ES cache partially
+>   and prematurely
+> --
+> 
+> commit 8eadd2b8d88e41bbe86e4b2afcec1ace5f876b5b
+> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> 
+> ext4: don't zeroout if conv pending ranges are present
+> 
+> This commit adds ext4_ext_has_convert_pending() to check whether the
+> portions of an extent outside the mapped range contain any
+> EXTENT_STATUS_CONVERT_PENDING entries, and skips zeroout in
+> ext4_split_extent_zeroout() and ext4_ext_convert_to_initialized() when
+> such entries are present.
+> 
+> > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> > index 7fb48bbece43f..d0c5f5463bcf9 100644
+> > --- a/fs/ext4/extents.c
+> > +++ b/fs/ext4/extents.c
+> > @@ -3337,6 +3337,37 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+> >  	return path;
+> >  }
+> >  
+> > +/*
+> > + * Check whether the part of extent [ee_block, ee_block + ee_len) outside of the
+> > + * range in @map has any unwritten range that is pending conversion to written.
+> > + * Such ranges hold valid data and so must not be zeroed
+> > + */
+> > +static bool ext4_ext_has_convert_pending(struct inode *inode,
+> > +						 ext4_lblk_t ee_block,
+> > +						 unsigned int ee_len,
+> > +						 struct ext4_map_blocks *map)
+> > +{
+> > +	loff_t map_end = (loff_t) map->m_lblk + map->m_len;
+> > +	loff_t ex_end = (loff_t) ee_block + ee_len;
+> > +	uint64_t lblk, len;
+> > +
+> > +	/* Check left side */
+> > +	lblk = ee_block;
+> > +	len = map->m_lblk > ee_block ? map->m_lblk - ee_block : 0;
+> > +	if (len > 0 && ext4_es_scan_range(inode, &ext4_es_is_convert_pending,
+> > +					  lblk, lblk + len - 1))
+> > +		return true;
+> > +
+> > +	/* Check right side */
+> > +	lblk = map_end;
+> > +	len = ex_end > map_end ? ex_end - map_end : 0;
+> > +	if (len > 0 && ext4_es_scan_range(inode, &ext4_es_is_convert_pending,
+> > +					  lblk, lblk + len - 1))
+> > +		return true;
+> > +
+> > +	return false;
+> > +}
+> > +
+> 
+> [Severity: High]
+> Can failed buffered writeback clear EXTENT_STATUS_CONVERT_PENDING while an
+> overlapping direct I/O write is still in flight, allowing a later zeroout
+> to overwrite valid direct I/O data?
+> 
+> ext4_io_end_clear_convert_pending() and ext4_iomap_clear_convert_pending()
+> unconditionally call ext4_es_remove_extent() on writeback or endio errors.
+> Because ext4_page_mkwrite() takes neither i_rwsem nor inode_dio_wait(),
+> mmap() buffered writeback can overlap an aligned non-extending O_DIRECT
+> write on the same unwritten extent:
+> 
+> CPU0 (DIO)              CPU1 (mmap wb)          CPU2 (other write)
+> ext4_dio_write_iter()
+>   ext4_map_blocks()
+>     set CONVERT_PENDING
+>   submit BIO
+>                         ext4_page_mkwrite()
+>                         writeback/endio fails
+>                           ext4_es_remove_extent()
+>                             <-- wipes entry
+>                                                 ext4_split_extent_zeroout()
+>                                                   has_convert_pending() false
+>                                                   ext4_issue_zeroout()
+>                                                     <-- zeroes DIO data
+> 
+> In addition, both clear helpers only hold down_read(&i_data_sem), so
+> ext4_es_remove_extent() can also race directly with ext4_map_blocks()
+> checking i_es_seq and marking CONVERT_PENDING under down_read(&i_data_sem),
+> erasing the entry before the DIO is even submitted.
 
-commit f6508ea2eefc684b108ad241802d7e4ea89d2794
-Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Duplicate.
 
-ext4: keep disksize grow blocked on failed zeroed EOF writeback
+> 
+> >  static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+> >  				     struct ext4_ext_path *path,
+> >  				     struct ext4_map_blocks *map, int flags)
+> > @@ -3354,6 +3385,9 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+> >  	ee_len = ext4_ext_get_actual_len(ex);
+> >  	is_unwrit = ext4_ext_is_unwritten(ex);
+> >  
+> > +	if (ext4_ext_has_convert_pending(inode, ee_block, ee_len, map))
+> > +		return -EINVAL;
+> > +
+> >  	if (flags & EXT4_GET_BLOCKS_CONVERT) {
+> >  		/*
+> >  		 * EXT4_GET_BLOCKS_CONVERT: Caller wants the range specified by
+> 
+> [Severity: Medium]
+> Can ext4_split_extent_at() wipe EXTENT_STATUS_CONVERT_PENDING before
+> ext4_split_extent_zeroout() checks for it?
+> 
+> When a split fails on a depth-0 inode and jumps to fix_extent_len:,
+> ext4_split_extent_at() restores ex->ee_len in memory before calling
+> ext4_ext_dirty():
+> 
+> fs/ext4/extents.c:ext4_split_extent_at() {
+> 	...
+> fix_extent_len:
+> 	ex->ee_len = orig_ex.ee_len;
+> 	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
+> 	if (!err)
+> 		ex_changed = false;
+> out:
+> 	if (err || insert_err) {
+> 		ext4_free_ext_path(path);
+> 		path = err ? ERR_PTR(err) : ERR_PTR(insert_err);
+> 	}
+> out_path:
+> 	if (IS_ERR(path) && ex_changed)
+> 		/* Remove all remaining potentially stale extents. */
+> 		ext4_es_remove_extent(inode, ee_block, ee_len);
+> 	...
+> }
+> 
+> If that ext4_ext_dirty() returns -ENOMEM via ext4_reserve_inode_write(),
+> ex_changed stays true and ext4_es_remove_extent() removes all status
+> entries in [ee_block, ee_block + ee_len), including any CONVERT_PENDING
+> entries on neighboring blocks.  ext4_split_extent() then treats -ENOMEM as
+> eligible for zeroout fallback, sees the restored orig_ex.ee_len in memory,
+> and enters ext4_split_extent_zeroout(), where
+> ext4_ext_has_convert_pending() returns false and ext4_issue_zeroout()
+> overwrites valid on-disk data pending conversion.
 
-This commit introduces EXT4_STATE_DISKSIZE_GROW_FAILED and tracks failed
-inodes in sbi->s_disksize_failed_inodes so i_disksize growth remains blocked
-after a zeroed EOF block writeback failure until the block is recovered or
-truncated.  It also adds synchronous recovery on mutating paths and rejects
-read-only remounts while failed inodes exist.
+I don't think this is valid because ext4_ext_dirty() uses GFP_NOFAIL in
+ext4 so it should never get ENOMEM. Although ext4_get_inode_loc() is a
+bit buggy and treats any cause of failure as ENOMEM:
 
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 07a62d8569d31..e370fdc03aa16 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
+  bh = ext4_sb_getblk(sb, block);
+  if (unlikely(!bh))
+      return -ENOMEM;
 
-[ ... ]
+From my reading of code, it doesn't seem like ext4_sb_getblk() should
+return NULL unless there is some fatal bug/corruption.
 
-> +int ext4_disksize_failed_record(struct inode *inode, gfp_t gfp)
-> +{
-> +	struct ext4_sb_info *sbi =3D EXT4_SB(inode->i_sb);
-> +	XA_STATE(xas, &sbi->s_disksize_failed_inodes, inode->i_ino);
-> +	void *old;
-> +	int err =3D 0;
-> +
-> +	if (!ext4_inode_iomap_disksize_tracking(inode) ||
-> +	    !ext4_state_disksize_grow_blocked(inode))
-> +		return 0;
-> +
-> +	ext4_set_inode_state(inode, EXT4_STATE_DISKSIZE_FAILED_RECORDED);
-> +	/*
-> +	 * Order setting RECORDED before re-checking grow_blocked under
-> +	 * xas_lock, paired with cmpxchg clearing PENDING|FAILED before
-> +	 * reading RECORDED in ext4_disksize_failed_clear().
-> +	 */
-> +	smp_mb__after_atomic();
-> +
-> +	do {
-> +		xas_lock(&xas);
-> +		if (!ext4_state_disksize_grow_blocked(inode)) {
-> +			old =3D xas_store(&xas, NULL);
-> +			if (old)
-> +				atomic_dec(&sbi->s_disksize_failed_count);
-> +			ext4_clear_inode_state(inode,
-> +					       EXT4_STATE_DISKSIZE_FAILED_RECORDED);
-> +			xas_unlock(&xas);
-> +			xas_destroy(&xas);
-> +			return 0;
-> +		}
-> +		old =3D xas_store(&xas, xa_mk_value(1));
-> +		err =3D xas_error(&xas);
-> +		if (!err && !old)
-> +			atomic_inc(&sbi->s_disksize_failed_count);
-> +		xas_unlock(&xas);
-> +	} while (xas_nomem(&xas, gfp));
-> +
-> +	if (err) {
-> +		xas_reset(&xas);
-> +		xas_lock(&xas);
-> +		if (!xas_load(&xas))
-> +			ext4_clear_inode_state(inode,
-> +					       EXT4_STATE_DISKSIZE_FAILED_RECORDED);
-> +		xas_unlock(&xas);
-> +	}
-> +	return err;
-> +}
+> 
+> [Severity: Medium]
+> As reported by Zhang Yi on v2 [1], does ext4_split_extent_zeroout() leave
+> the extent status cache inconsistent with the on-disk extent?
+> 
+> ext4_split_extent_zeroout() marks the entire extent [ee_block,
+> ee_block + ee_len) initialized on disk without dropping the full range from
+> i_es_tree after ext4_ext_dirty() succeeds.  Even with the later commit
+> "ext4: drop extent status cache when zeroing extents", only the zeroed
+> left and right sub-ranges are dropped before ext4_ext_dirty(), leaving the
+> mapped sub-range cached as EXTENT_STATUS_UNWRITTEN.  When a caller without
+> EXT4_EX_NOCACHE on a depth-0 inode then calls ext4_find_extent() in
+> ext4_split_convert_extents(), ext4_cache_extents() tries to cache the full
+> EXTENT_STATUS_WRITTEN extent, collides with the remaining unwritten entry,
+> and triggers an ext4_warning_inode() ("ES cache extent failed").
+> 
+> Dropping the left sub-range right after its ext4_issue_zeroout() also
+> evicts it prematurely if the right zeroout or ext4_ext_dirty() fails.
+> Calling ext4_es_remove_extent(inode, ee_block, ee_len) once after
+> ext4_ext_dirty() succeeds would avoid both issues.
 
-[Severity: Medium]
-Can ext4_disksize_failed_record() store an entry in s_disksize_failed_inodes
-and increment s_disksize_failed_count while leaving
-EXT4_STATE_DISKSIZE_FAILED_RECORDED cleared?
+Yes i think this makes sense and keeps it simple.
 
-EXT4_STATE_DISKSIZE_FAILED_RECORDED is set once before xas_lock() and never
-re-set under the lock when xas_store() succeeds, and the check under
-xas_lock() tests ext4_state_disksize_grow_blocked() (which is also true for
-healthy EXT4_STATE_DISKSIZE_GROW_PENDING):
+> 
+> > @@ -3756,7 +3790,8 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
+> >  	 * It is safe to convert extent to initialized via explicit
+> >  	 * zeroout only if extent is fully inside i_size or new_size.
+> >  	 */
+> > -	if (ee_block + ee_len <= eof_block)
+> > +	if (ee_block + ee_len <= eof_block &&
+> > +	    !ext4_ext_has_convert_pending(inode, ee_block, ee_len, map))
+> >  		max_zeroout = sbi->s_extent_max_zeroout_kb >>
+> >  			(inode->i_sb->s_blocksize_bits - 10);
+> >  
+> 
+> [Severity: Medium]
+> Does calling ext4_ext_has_convert_pending() here scan the extent status
+> tree unnecessarily on hot write paths that will never zeroout?
+> 
+> This runs whenever ee_block + ee_len <= eof_block, before checking whether
+> s_extent_max_zeroout_kb is non-zero, whether *allocated > split_map.m_len,
+> or whether either side is within max_zeroout blocks.  For writes into
+> preallocated extents (such as DAX or !dioread_nolock writeback), it does up
+> to two i_es_lock read_lock() cycles and linear rb_next() walks spanning up
+> to 32,768 blocks while holding down_write(&i_data_sem), even for interior
+> writes far from both edges.
+> 
+> It also scans the entire tail even when only head zeroout is eligible,
+> which overwrites tree->cache_es and suppresses safe single-side head
+> zeroout if any distant tail block is CONVERT_PENDING.  Computing
+> max_zeroout first and scanning only the candidate zero_ex1 and zero_ex2
+> ranges would bound the scan to max_zeroout blocks and avoid scanning when
+> zeroout cannot run.
 
-CPU0 (finish_ioend)               CPU1 (truncate_down)
-ext4_disksize_failed_record()
-  set RECORDED
-  xas_nomem() sleeps
-                                  clear FAILED (newsize =3D 0)
-                                  ext4_mark_inode_dirty() fails
-                                  err_restore_failed:
-                                    ext4_disksize_failed_clear()
-                                      clears RECORDED
-                                  (later write arms PENDING)
-  xas_lock()
-  grow_blocked() is true
-  xas_store(..., 1)               <-- stored with RECORDED clear
-  atomic_inc(failed_count)
+Sure I can add this optimization.
 
-The same state is reached if two concurrent ext4_disksize_failed_record()
-callers race and one hits -ENOMEM and clears RECORDED under xas_lock() befo=
-re
-the other performs xas_store().
-
-Because ext4_disksize_failed_clear() returns early whenever RECORDED is 0,
-the XArray entry and s_disksize_failed_count are permanently leaked for the
-rest of the mount, rejecting mount -o remount,ro with -EIO and falsely
-marking a reloaded or reused inode number as failed.  Re-setting RECORDED
-under xas_lock() on a successful store and checking
-ext4_state_disksize_failed() instead of ext4_state_disksize_grow_blocked()
-should close both races.
-
-[ ... ]
-
-> +	if (wbc->sync_mode =3D=3D WB_SYNC_ALL) {
-> +		if (wbc->range_cyclic || wbc->range_end >=3D block_end) {
-> +			ret =3D ext4_iomap_wb_flush_pending_eof(inode,
-> +							      block_start,
-> +							      block_end);
-> +			if (ret)
-> +				return ret;
-> +			/* Pair with smp_mb__after_atomic() in submit. */
-> +			smp_rmb();
-> +			if (atomic_read_acquire(&ei->i_disksize_grow_io) > 0)
-> +				wait_var_event(&ei->i_disksize_grow_io,
-> +					       !atomic_read_acquire(&ei->i_disksize_grow_io));
-> +			if (ext4_state_disksize_failed(inode))
-> +				return -EIO;
-> +		}
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does this introduce a latency regression on healthy WB_SYNC_ALL writeback
-(such as fsync() or fdatasync()) whenever EXT4_STATE_DISKSIZE_GROW_PENDING =
-is
-set?
-
-Previously, full-file syncs starting before block_end submitted the EOF blo=
-ck
-and subsequent dirty folios together in merged or concurrent bios in one
-round-trip.  Now ext4_iomap_wb_submit_zeroed_eof() splits off the single EOF
-block, waits for its storage completion in filemap_fdatawait_range(), and
-waits on i_disksize_grow_io for rsv_conversion_wq metadata completion before
-submitting any remaining dirty folios, roughly doubling data-write storage
-latency on sync-heavy workloads after an unaligned EOF extension.
-
-[ ... ]
-
-> +		if (unlikely(ext4_test_inode_state(inode,
-> +						   EXT4_STATE_DISKSIZE_GROW_PENDING))) {
-> +			loff_t pstart;
-> +			unsigned int plen;
-> +
-> +			plen =3D ext4_iomap_get_disksize_pending_range(inode,
-> +								     &pstart);
-
-[Severity: Medium]
-Can background writeback submit dirty folios above i_disksize during the
-window after ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING
-while ei->i_disksize_grow_io is still non-zero?
-
-CPU0 (writeback)                  CPU1 (bio / rsv_conversion_wq)
-                                  ext4_iomap_end_bio()
-                                    clear PENDING (grow_io > 0)
-ext4_iomap_wb_submit_zeroed_eof()
-  PENDING is clear, returns 0
-ext4_iomap_do_writepages()
-  PENDING & FAILED clear
-  iomap_writeback_folio(folio)    <-- submits higher folio, clears PG_dirty
-                                  ext4_iomap_finish_ioend()
-                                    metadata error -> sets FAILED
-                                    dec grow_io
-
-When the higher folio's ioend later runs ext4_iomap_finish_ioend(),
-ext4_iomap_wb_check_disksize_blocked() sees FAILED and aborts with -EIO
-without converting its unwritten extents while PG_dirty is already cleared.
-Subsequent recovery writes only the EOF block and advances i_disksize past
-those unconverted extents, causing silent data loss once the folio is evict=
-ed
-or after a crash.
-
-> +			if (plen && folio_pos(folio) >=3D pstart + plen) {
-
-[Severity: High]
-Does this deferral check miss a multi-block folio that straddles the pending
-EOF block?
-
-With large folios or blocksize < PAGE_SIZE, a folio starting at 0 that spans
-both the written EOF block [0, blocksize) and dirty delalloc blocks
-[blocksize, folio_size) has folio_pos(folio) < pstart + plen, so both
-ext4_iomap_do_writepages() and ext4_iomap_wb_flush_pending_eof() pass it to
-iomap_writeback_folio().  iomap_writeback_folio() ignores wbc->range_end,
-submits all dirty blocks in the folio, and clears all per-block dirty bits:
-
-fs/iomap/buffered-io.c:iomap_writeback_folio() {
-	...
-	end_aligned =3D round_up(end_pos, i_blocksize(inode));
-	while ((rlen =3D iomap_find_dirty_range(folio, &pos, end_aligned))) {
-		error =3D iomap_writeback_range(wpc, folio, pos, rlen, end_pos,
-				&bytes_submitted);
-		if (error)
-			break;
-		pos +=3D rlen;
-	}
-	...
-	iomap_clear_range_dirty(folio, 0, folio_size(folio));
-}
-
-Because block 0 is IOMAP_MAPPED and the higher blocks are allocated as
-IOMAP_UNWRITTEN, iomap_add_to_ioend() splits them into separate ioends.  If
-the EOF block ioend fails and sets EXT4_STATE_DISKSIZE_GROW_FAILED, the
-sibling unwritten-extent ioend aborts with -EIO in ext4_iomap_finish_ioend()
-while the folio is already clean; later recovery writes only block 0 and
-advances i_disksize past the unconverted extents, causing silent data loss.
-
-> +				folio_redirty_for_writepage(wbc, folio);
-> +				if (!*deferred) {
-> +					*defer_index =3D folio->index;
-> +					*deferred =3D true;
-> +				}
-> +				if (wbc->sync_mode !=3D WB_SYNC_ALL) {
-> +					saved_nr =3D wbc->nr_to_write;
-> +					wbc->nr_to_write =3D 0;
-> +					stop_none =3D true;
-> +				}
-
-[ ... ]
-
-> +	if (stop_none)
-> +		wbc->nr_to_write =3D saved_nr;
-
-[Severity: High]
-Does restoring wbc->nr_to_write =3D saved_nr after folio_redirty_for_writep=
-age()
-stall background WB_SYNC_NONE writeback?
-
-When writeback queues the pending EOF folio (folio0) and then defers the ne=
-xt
-folio (folio1), folio_redirty_for_writepage() adds folio_nr_pages(folio1) to
-wbc->pages_skipped.  Setting wbc->nr_to_write =3D 0 makes writeback_iter() =
-exit
-after subtracting folio_nr_pages(folio1), and restoring wbc->nr_to_write =3D
-saved_nr undoes that subtraction while leaving wbc->pages_skipped increment=
-ed.
-
-In writeback_sb_inodes(), wrote =3D write_chunk - wbc.nr_to_write -
-wbc.pages_skipped then evaluates to 0 whenever folio1 is at least as large =
-as
-folio0.  requeue_inode() moves the inode onto wb->b_dirty via
-redirty_tail_locked() instead of wb->b_more_io, and wb_writeback() bails
-immediately, stalling background writeback for up to dirty_writeback_interv=
-al
-after submitting only the single EOF folio (and causing single-shot
-WB_SYNC_NONE callers like filemap_flush() to return 0 without flushing the
-rest of the file).
-
-[ ... ]
-
-> +	if (unlikely(flush_pending && deferred && !ret &&
-> +		     wbc->sync_mode =3D=3D WB_SYNC_ALL)) {
-> +		if (!wbc->range_cyclic) {
-> +			loff_t next_start =3D (loff_t)defer_index << PAGE_SHIFT;
-> +
-> +			if (next_start > wbc->range_start)
-> +				wbc->range_start =3D next_start;
-> +		}
-> +		cond_resched();
-> +		goto retry;
-> +	}
-
-[Severity: Medium]
-Does ext4_iomap_do_writepages() introduce per-folio i_data_sem contention a=
-nd
-an O(N) WB_SYNC_ALL rescan while EXT4_STATE_DISKSIZE_GROW_PENDING is set?
-
-While EXT4_STATE_DISKSIZE_GROW_PENDING is set on a large file, cyclic
-WB_SYNC_NONE writeback walking earlier dirty folios calls
-ext4_iomap_get_disksize_pending_range() on every folio, acquiring and
-releasing down_read(&ei->i_data_sem) per folio and contending with
-down_write(&ei->i_data_sem) callers.
-
-In addition, if EXT4_STATE_DISKSIZE_GROW_PENDING is armed after
-ext4_iomap_wb_submit_zeroed_eof() returns 0 during a WB_SYNC_ALL pass,
-writeback_iter() does not stop early under WB_SYNC_ALL, so every remaining
-tagged folio beyond pstart + plen is locked, write-protected via
-folio_mkclean(), and redirtied before jumping to retry and scanning the
-entire deferred range a second time.
-
-[ ... ]
-
-> +	/*
-> +	 * Wait for any prior writeback and in-flight DISKSIZE_GROW_IO
-> +	 * completion on the failed block before inspecting on-disk state.
-> +	 */
-> +	filemap_fdatawait_range(inode->i_mapping, block_start, block_end - 1);
-
-[Severity: Medium]
-Does discarding the return value of filemap_fdatawait_range() silently clear
-AS_EIO and AS_ENOSPC across the entire mapping?
-
-filemap_fdatawait_range() calls filemap_check_errors(mapping), which clears
-mapping error flags regardless of the byte range.  Callers such as
-ext4_collapse_range() invoke ext4_iomap_sync_zeroed_eof() ->
-ext4_iomap_recover_zeroed_eof() immediately before
-filemap_write_and_wait_range() and truncate_pagecache(), so an unreported
-writeback error on another folio of the same inode would be swallowed inste=
-ad
-of aborting the operation.  Using filemap_fdatawait_range_keep_errors() here
-would avoid clearing those errors.
-
-[ ... ]
-
-> +		ret =3D filemap_fdatawrite_range(inode->i_mapping,
-> +					       block_start, block_end - 1);
-> +		err =3D filemap_fdatawait_range(inode->i_mapping,
-> +					      block_start, block_end - 1);
-> +		if (!ret)
-> +			ret =3D err;
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (ext4_test_inode_state(inode,
-> +					  EXT4_STATE_DISKSIZE_GROW_PENDING))
-> +			return -EIO;
-
-[Severity: Medium]
-Can ext4_iomap_sync_zeroed_eof() return a spurious -EIO when racing with
-concurrent writeback?
-
-Callers of ext4_iomap_sync_zeroed_eof() hold i_rwsem, but background
-writeback and sync/fsync do not:
-
-CPU0 (ext4_iomap_sync_zeroed_eof) CPU1 (background writeback)
-                                  folio_prepare_writeback()
-                                    folio_clear_dirty_for_io()
-filemap_fdatawrite_range()
-  range_end < block_end
-  no dirty tag -> returns 0
-filemap_fdatawait_range()
-  no writeback tag -> returns 0
-PENDING still set -> -EIO         <-- spurious -EIO
-                                  iomap_writeback_folio()
-                                    folio_start_writeback()
-
-Because range_end is block_end - 1, ext4_iomap_wb_submit_zeroed_eof() skips
-ext4_iomap_wb_flush_pending_eof(), so healthy operations like extending
-direct I/O writes or fallocate() fail with -EIO.  Locking the folio to
-serialize and retry, as ext4_iomap_wb_flush_pending_eof() does, would close
-this window.
-
-[ ... ]
-
->  	down_write(&EXT4_I(inode)->i_data_sem);
->  	/*
->  	 * Truncate the zeroed EOF block invalidates the pending disksize
->  	 * update, so clear the disksize-grow-pending state.
->  	 */
-> -	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-> +	if (ext4_state_disksize_grow_blocked(inode) &&
->  	    (newsize <=3D EXT4_I(inode)->i_disksize))
->  		ext4_iomap_clear_disksize_pending(inode);
-> =20
->  	i_size_write(inode, newsize);
->  	__ext4_set_i_disksize(inode, newsize);
->  	up_write(&EXT4_I(inode)->i_data_sem);
-
-[ ... ]
-
->  	truncate_pagecache(inode, newsize);
-> -	return ext4_truncate(inode);
-> +	ret =3D __ext4_truncate(inode, eof_zero_err, &eof_zero_done);
-> +	if (ret) {
-> +		if (newsize !=3D oldsize && !eof_zero_done)
-> +			goto err_restore_failed;
-> +		ext4_disksize_failed_clear(inode);
-> +		return ret;
-> +	}
-> +	ext4_disksize_failed_clear(inode);
-> +	return 0;
-
-[Severity: Medium]
-Does shrinking a failed inode to a block-unaligned newsize <=3D i_disksize =
-leak
-its entry in s_disksize_failed_inodes and s_disksize_failed_count?
-
-ext4_truncate_down() clears EXT4_STATE_DISKSIZE_GROW_FAILED without calling
-ext4_disksize_failed_clear(), then calls __ext4_truncate().  Because newsize
-is unaligned, __ext4_truncate() -> ext4_block_zero_eof() arms
-EXT4_STATE_DISKSIZE_GROW_PENDING before returning.  The subsequent
-ext4_disksize_failed_clear() then sees ext4_state_disksize_grow_blocked() is
-true and skips erasing the XArray entry and decrementing
-s_disksize_failed_count, and ext4_iomap_finish_ioend() never clears it when
-the healthy writeback completes.  While the healthy inode stays cached,
-mount -o remount,ro in __ext4_remount() fails indefinitely with -EIO.
-
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c04b..c2c0600840557 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-
-[ ... ]
-
-> @@ -6829,6 +6853,12 @@ static int __ext4_remount(struct fs_context *fc, s=
-truct super_block *sb)
->  			err =3D sync_filesystem(sb);
->  			if (err < 0)
->  				goto restore_opts;
-> +			if (ext4_has_disksize_failed_inodes(sb)) {
-> +				ext4_msg(sb, KERN_ERR,
-> +					 "can't remount read-only with failed zeroed EOF writeback");
-> +				err =3D -EIO;
-> +				goto restore_opts;
-> +			}
->  			err =3D dquot_suspend(sb, -1);
-
-[Severity: Medium]
-Should ext4_freeze() and ext4_put_super() also check
-ext4_has_disksize_failed_inodes(sb)?
-
-Because sync_filesystem(sb) ignores per-inode -EIO from
-__ext4_iomap_writepages(), both FIFREEZE (freeze_super() -> ext4_freeze())
-and clean unmount (generic_shutdown_super() -> ext4_put_super()) succeed,
-clear needs_recovery, commit a clean superblock, and drop the in-memory
-s_disksize_failed_inodes tracking while dirty folios remain unflushed and
-unzeroed pre-truncate EOF tail bytes remain on disk.  After mounting the
-snapshot or remounting, a sparse extending O_DIRECT write above an unaligned
-i_size advances i_disksize without zeroing the old EOF tail block and expos=
-es
-stale on-disk data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224115958.9275=
-2-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
+> 
+> [1] https://lore.kernel.org/r/d0da4381-5c92-4017-87dd-d07670db4b0b@gmail.com
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=11
