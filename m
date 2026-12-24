@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114211;
-	b=U9fMZ35FPL9Q5Tlb6CG33pfJsszXamK5+ugi6dOJ7B3K83Wr0DU6HjgBBfvQpd314k0g
-	 23nkNBZecCgDluhwQiMHPgPxYqzM/rLGs4zPgo02mAsOZiWeO5PHuQR0wJlxvGl5At+NB
-	 dNfEI/tkPbe5iUbqllTlXf4XU4YFvUJ7jbFny7QATr5zx2I13bYmhsK0B9q0sJKmg6Ruz
-	 zFgv0odUdBe1T3c8b/l+EBdhap3d5vZ8MbMsWbhalqlokHsQ9ekMJMa73bjrILp0mkneL
-	 5+uj5b3qyFtaWo5WK2I2mUKX+Rnj9HOhHBFIHe5ss6scAX11ohf86llk/DNE3fjJaOw==
+	t=1798114514;
+	b=Ccxj+gzFR7HnmG5EPV3HUrIio23SizSxT7IKo9q+OSVfpvP6TZCXllJgy5KmuGG9MDfV
+	 rQB3Clw1MsS0EwqJihTBtrLIOALgNc8sb594mPb9Bdm9fZxBYQZAy45EM5Qy9QDOm8Ky9
+	 EIW7W2gGrEvBZKxVjza7QtnlqC5pzq8utR9WUep7JgGAXZenRNrxawOWTvRPjNo4LACz2
+	 JlhOMHMXrvHM1ranCO2f1LnODY/fuWSBI34Q9Wrvqa6wz0wBnL1/sV3yNYOpV6CGRbzic
+	 ZfrrbXUBQAnBTmTgzM01wbybtVMrK+NK2aGkIGQgFfmzyHIFHugYqv6ALxZAKAV5HDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114514;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vZHIRlC8rwvjXPmkJ6FPnYBhTqkBXUpxgVHoANlS/P4=;
-	b=ZqdB8NTbHqup+E7YM+wzegYn6WkUGs2YBuoLQWODVcGfGSEdl5qJCpeQTPQQBi2iJkMs
-	 X1YcMR8t3ysxSTrwWShZpHWqP+1wReeOzucbsjwK7x8wcEsljCx9J7HkOdi0EpCG4a5uB
-	 X16eSGLNLPahg1LjiH2wKCLjJvUXwoA7/i4VEFHo0miOd5isGkaSe1SebBrAvt9BzegyX
-	 JR9VfXv6FD43JNDrlpQp0VbbVSiWNSK52+B0fK6yrD+ywC9yAlL0tgWjsOP9jNMMtlxDi
-	 OKgIgf+hSuvzYEM6Yp1vsU1lzAy6yxc0uAReNnhSgfp04my2Gwp9g1fzyk8uOY4lgDw==
+	bh=rVZu9cR7Z4UThaoSA1xQVTH2jxadNNDjGvGtPLP5kCI=;
+	b=0jtKOh7LqZtOCsLURXwES1/Rdt+bDbl7GM3UAGXN0Mh3OaPaxiz9m18qQV8PkeRSaQPQ
+	 hFXqHp23ORBWDPeFq9jOB8ZLpCIkrPnS0Nrp3R63164X0wdNfqqnS+4CwvrBjRmX7nZ7l
+	 c3NJwwgseZ0B+DX14p92mJWHodWgQIArowD5tbhsuuNF7BzfyMJl34VT73OFICAdgEsug
+	 ZFf5VYQe/N8VjXjsbtikr7jSh2fqtx7xz8drr4RHZyrodCkfYLRu1r34eyXnWM3fXGgta
+	 ymCc/nhltpZM3ImsnUS1+XfRhwbgHHHP5XI52+xXp6EBVFiYOkMQmOrsxg3er3Tqo0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGkY987;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T1n/WZ2I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46C7606A31A
-	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 12:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CB8606A31A;
+	Thu, 24 Dec 2026 12:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGkY987
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBE81F000D9;
-	Thu, 24 Dec 2026 12:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1n/WZ2I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC0A1F000D9;
+	Thu, 24 Dec 2026 12:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114211;
-	bh=vZHIRlC8rwvjXPmkJ6FPnYBhTqkBXUpxgVHoANlS/P4=;
+	s=k20260515; t=1798114513;
+	bh=rVZu9cR7Z4UThaoSA1xQVTH2jxadNNDjGvGtPLP5kCI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UUGkY987KEVU5D0i2xaRid+ZgVWN9dMOG0x/cedBZayylUhnbadoN+elEFoJZIV31
-	 F9ahkUbNfkGGd2zURXicYdtrfICMR8j2FtNkPbNZqq5osoYi7xvmqX26AIwRCqoh9a
-	 j0DMuMlAAJLGDalZcRBKwMT9zYFdAgPikfDisNC24HLzrLbAZeire9AtMj9WKalGCZ
-	 yJM+7fqujEGmshEBtaNtFkbEzAP2QlEn2E7QiVeDFqCIbFgNmRfa//tYSKDMdCCHqg
-	 bJ/gUJR9kjcdjrNxLOKPGD8HiE861Erc/y3a4NDY/pm4pKV7/JvjCVPCfTSCfWrI3o
-	 XsDVkAj8qFnkQ==
-Message-ID: <sashiko-outbox-287280@kernel.org>
+	b=T1n/WZ2Ijs2gpY3riHLnLAuAbjEpWvEMxBumsL5HGMwaMVu3cssB2gC7sUEpuHeQc
+	 3t592LAGt1D+oQ8vz3NNouYD0E7hoN8HqmVbzODUbsV9txuL3Fp8QuikAvK4LiPZ6j
+	 t9vtA6nKaKLNHDE/LbcRbxiIJyvmtN7ZOy4Mu4IUTvhckV/3xKtJM/zQRev1eLNX4I
+	 AadiKcsi7QUXkw/vWrIfI9x6sv2tr8uYWWbHA9S1No5nOIxDT/nMcVIC2uMDzsB9HL
+	 HDtSqwU3s33tCXwOhFQtKg5TCjWyva7cf3BeSRxzd1W16QD21jh7L+WdcyYOrNV7QC
+	 uWJR25UpSVPWg==
+Message-ID: <sashiko-outbox-287282@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] ext4: test the buddy cache of a group with a faulty
- bitmap
+Subject: Re: [f2fs-dev] [PATCH v4 01/12] quota: pass read-only flag to
+ ->acquire_dquot()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daejun Park" <daejun7.park@samsung.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261224-mb-faulty-bitmap-v1-3-ef15dd836a4d@samsung.com>
-References: <20261224-mb-faulty-bitmap-v1-0-ef15dd836a4d@samsung.com>
- <20261224-mb-faulty-bitmap-v1-3-ef15dd836a4d@samsung.com>
+To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
+ =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
+ Yu" <chao@kernel.org>, "Mark Fasheh" <mark@fasheh.com>, "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Dave
+ Kleikamp" <shaggy@kernel.org>, "Hugh Dickins" <hughd@google.com>
+Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, "Al
+ Viro" <viro@zeniv.linux.org.uk>, "Christoph Hellwig" <hch@infradead.org>, ocfs2-devel@lists.linux.dev, "Andreas
+ Dilger" <adilger.kernel@dilger.ca>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>, "Heming
+ Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
+ Becker" <jlbec@evilplan.org>
+In-Reply-To: <20261223115636.275396-2-yebin@huaweicloud.com>
+References: <20261223115636.275396-1-yebin@huaweicloud.com>
+ <20261223115636.275396-2-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,57 +69,97 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:10:11 +0000
+Date: Thu, 24 Dec 2026 12:15:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: leak buddy folio refs on assertion failure in
-  mbt_check_faulty_group()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] f2fs: f2fs_dquot_acquire() holds quota_sem during read-only
+  lookups
+- [Low] quota: stale acquire_dquot prototype in
+  Documentation/filesystems/locking.rst
+- [Low] quota: dqget_readonly() bypasses fast path on already-read
+  inactive dquots
 --
 
-commit 47c3433164d1a82cff81bc173c082c50a2adffe9
-Author: Daejun Park <daejun7.park@samsung.com>
+commit 1fb8602e860f67d32d726db4d3de7f8369710df1
+Author: Ye Bin <yebin10@huawei.com>
 
-ext4: test the buddy cache of a group with a faulty bitmap
+quota: pass read-only flag to ->acquire_dquot()
 
-This commit adds KUnit tests to fs/ext4/mballoc-test.c for handling block
-groups with faulty bitmaps during buddy cache loading and block allocation.
+This commit adds a read-only flag to struct dquot_operations::acquire_dquot
+and dquot_acquire(), introduces dqget_readonly() on top of a factored
+__dqget() helper, and updates the ext4, f2fs, ocfs2, and shmem
+implementations to match the new signature.
 
-> diff --git a/fs/ext4/mballoc-test.c b/fs/ext4/mballoc-test.c
-> index bd5dabf74b6fb..f9e90c34bc77a 100644
-> --- a/fs/ext4/mballoc-test.c
-> +++ b/fs/ext4/mballoc-test.c
-> @@ -2834,6 +2834,164 @@ static void test_ext4_mballoc_query_range(struct =
-kunit *test)
+[Severity: Medium]
+In fs/f2fs/super.c (f2fs_dquot_acquire(), around line 3728), should
+sbi->quota_sem be skipped when readonly is true?
 
-[ ... ]
+In f2fs, sbi->quota_sem is not a reader/writer exclusion lock between quota
+readers and writers; its purpose is to signal in-flight quota updates to
+checkpoint.  Both __need_flush_quota() (fs/f2fs/checkpoint.c, line 1509)
+and __quota_flush_pending() (fs/f2fs/checkpoint.c, line 1538) call
+f2fs_down_write_trylock(&sbi->quota_sem) and treat any active reader as a
+pending quota modification.
 
-> +/* The bitmap of TEST_GOAL_GROUP is faulty, all others can be read */
-> +static void mbt_check_faulty_group(struct kunit *test, struct super_bloc=
-k *sb)
-> +{
+When a read-only lookup holds sbi->quota_sem across disk I/O in
+f2fs_quota_read() during a concurrent checkpoint (such as freeze_super()
+running alongside statfs() on a project-quota directory):
 
-[ ... ]
+CPU0                              CPU1
+f2fs_dquot_acquire(dquot, true)
+  f2fs_down_read(&sbi->quota_sem)
+  dquot_acquire(dquot, true)
+    f2fs_quota_read() (sleeps)    f2fs_write_checkpoint()
+                                    block_operations()
+                                      __need_flush_quota()
+                                        down_write_trylock(quota_sem) -> fa=
+lse
+                                      f2fs_do_quota_sync() (returns fast)
+                                      ... (8 retries) ...
+                                      set SBI_QUOTA_SKIP_FLUSH  <-- triggers
+                                    update_ckpt_flags()
+                                      set CP_QUOTA_NEED_FSCK_FLAG
 
-> +	/* Now the group was never initialized, and it is loaded first */
-> +	mbt_make_buddy_stale(test, sb, TEST_GOAL_GROUP);
-> +	set_bit(EXT4_GROUP_INFO_NEED_INIT_BIT,
-> +		&ext4_get_group_info(sb, TEST_GOAL_GROUP)->bb_state);
-> +	ret =3D ext4_mb_load_buddy_test(sb, TEST_GOAL_GROUP, &e4b);
-> +	KUNIT_ASSERT_NE(test, ret, 0);
+Because f2fs_do_quota_sync() also takes sbi->quota_sem for reading and
+returns immediately when nothing is dirty, block_operations() can exhaust
+DEFAULT_RETRY_QUOTA_FLUSH_COUNT (fs/f2fs/checkpoint.c, line 1565) while the
+read is still in flight and persist CP_QUOTA_NEED_FSCK_FLAG into the
+on-disk checkpoint (fs/f2fs/checkpoint.c, line 1722).  If a frozen snapshot
+is mounted or the system crashes before a clean checkpoint clears it,
+f2fs_quota_on_mount() (fs/f2fs/super.c, line 3383) and f2fs_enable_quotas()
+(fs/f2fs/super.c, line 3466) refuse to load quotas until fsck.f2fs is run.
+
+Like ext4_acquire_dquot(), f2fs_dquot_acquire() could return
+dquot_acquire(dquot, true) directly when readonly is true without taking
+sbi->quota_sem.
 
 [Severity: Low]
-Does this leak the buddy cache folio references if ext4_mb_load_buddy_test()
-unexpectedly returns 0?
+In fs/quota/dquot.c (__dqget(), line 1033, and dquot_acquire(), line 490),
+does checking only !dquot_active(dquot) cause repeated dqget_readonly()
+calls on an already-read inactive dquot to bypass the fast path?
 
-When ext4_mb_load_buddy_test() succeeds, it leaves active references on
-e4b.bd_bitmap_folio and e4b.bd_buddy_folio. If KUNIT_ASSERT_NE() fails and
-aborts the test, ext4_mb_unload_buddy_test(&e4b) is never called, leaving
-those folios pinned after mbt_kunit_exit() evicts sbi->s_buddy_cache.
+Because dquot_acquire(dquot, true) sets DQ_READ_B without setting
+DQ_ACTIVE_B, every subsequent read-only lookup on that cached dquot still
+calls into ->acquire_dquot().  Inside dquot_acquire(), it locks
+dquot->dq_lock a second time after wait_on_dquot() and unconditionally
+executes smp_mb__before_atomic() and set_bit(DQ_READ_B, &dquot->dq_flags)
+outside the !test_bit(DQ_READ_B, &dquot->dq_flags) branch, dirtying the
+dq_flags cacheline on each lookup.
 
-Calling ext4_mb_unload_buddy_test(&e4b) when !ret before the assertion would
-avoid the leak.
+Since DQ_READ_B is only set by dquot_acquire() (not by ocfs2 or shmem),
+skipping ->acquire_dquot() in __dqget() when readonly && test_bit(DQ_READ_B,
+&dquot->dq_flags) and moving set_bit(DQ_READ_B, ...) inside the
+!test_bit(DQ_READ_B, ...) check would avoid this overhead without affecting
+clustered filesystems.
+
+[Severity: Low]
+In include/linux/quota.h (struct dquot_operations, line 328), acquire_dquot
+now takes a bool readonly parameter, but Documentation/filesystems/locking.=
+rst
+(dquot_operations, line 551) still lists the old single-argument prototype.
+Should the locking documentation be updated to match?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mb-faulty-=
-bitmap-v1-0-ef15dd836a4d@samsung.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
+96-1-yebin@huaweicloud.com?part=3D1
