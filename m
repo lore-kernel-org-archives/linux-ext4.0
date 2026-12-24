@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798074235;
-	b=hyCFmaCEdpxBM69G9McG1IYlGwfiqAnPvsWpF6qQ/wsnvNfs1i7a70Gzcu3htiRJc+zv
-	 azMcXng7+xFDz/Edr5kqcc9qIHbuFAN2Ks+DTOjbm0A2vOxsCUTXamRmviQUWA9FcgKoC
-	 qtPo6xQc9+XyC+NR30upNqzPXDxbr0VdojgHhKMwOaEH7Qc7GqCMeNkEVFym5N6OnR4D8
-	 NBI6DKqWF86/ZX+/7KD7VWGk0M6iJo94A8jK2EKLo6GBHcZIVQ0sVzcRlea3TPlXTYmcw
-	 T6/AMjP0Ag/Bhs6A/pfmxu98A8t5eAGmzOnKRApc8sKcGYgi5yHmf/SvGU3gGgDtdsQ==
+	t=1798074236;
+	b=209XNveMCr7nz3Wu6OOiGPQ6PkL6Jxa3k6uav0Z4Rj2UJgjBie52ZKnG9Hy8D4Kab3m2
+	 qQSgDplPiqecwj/Sre9wx5uhIQre44SKNZvu5aM73KzIkDTBH/b2WRtZQ8wM1sCQg/b4i
+	 Ij5+4hePgQC/o7xiOzvhVLq9fX7bRJsIIm8uYhJe6l23Zvg42ukvjRimwX4i3QFGw5zya
+	 YztWO41v1FHFgIZZxh5qwZExzF+yzQS/jELDLXdCAoXlGHbXV9xPqxr1ViSBeCOe2NO41
+	 fqPP+g4/IrWfyO2ilSMabTURL5Bpcq3wQo/L87RCfHyXawli8OqdgHPZ4lrPuHarLBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074236;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pFkM3o/2pmMv0KeZEQCOUOprK7FMduu2YM/JbdbY3AU=;
-	b=wxwvdXa98t6+Ll+Ib98tOP3rTe8pif7RSqi2WFqOTlnofWQe2a5m2skD0VzHHsxc9CNX
-	 LHw4ooxrssMdrBIlYQQY+W03BVFbU0Y0oVzhfNtzDISiQbjlFJ8qE19b9HTVx73/piEIJ
-	 ShyfLrz0i/PNTk48nO2dQXjTpYzw+0WcB6ekIbWWAM5mCubVG4SLfr8qXkBdo6b1vlUlQ
-	 DjHazXy8lnDUwUE8GvcMqpzWqiMTZHeMb6A8iUTSZVu1VmdSAYispZwtTRcY/fIR9DQT6
-	 FpqbLY8QJLOU1lNH21iSM9+dsBbvlG6kYSqUsU+1dPsQZ+lWYO4r33ZbfjhG6ICcg2Q==
+	bh=6FZlXES/gq4zk9UHWSYDwQdrb+t/3rRhrK7eZ1zXEzE=;
+	b=Oh7y9eoXyK/3aU+j4dY40PpMgwaIcQ/ru2kH3YGWDBuhfE5AJbDj6PE9Jn6dS4aTlj+Z
+	 I6gOIW8cr6f1FgopYcs7xia2imWUOHi7cxHKiMMHL8TQcrulFDTZzU33adtvplVEWAP3y
+	 CydfMIsVcTyGDdDkZJfKmyL+AYblQuAomlBID+eM1yfVMgwh7owPJkPVarY/pS9W4rET2
+	 5ML7lZe6/WsVt+ZpCkiEJkcE27jVG/QzsbiepmA5pJ5CGqmOHAgnppBq+0hfd96cZmwdW
+	 khniQbHZWyDXx4R9Q2Nr8TkkOsLpOhrwS+iBRkM08vNLmml0/x2fa+uIPNNk+cmU4Yw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bdUGrl/5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOKMict8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5FF606A68B;
-	Thu, 24 Dec 2026 01:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92042606A33A
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 01:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdUGrl/5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOKMict8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798074235;
-	b=M3YOQ63cDFpvFg5gGr7tepTGFerm17Ws1wY9RkDceB+Jbw7Pmb28EQi3FTuHQHoTc1gy
-	 jkSZd+P6F8tV2GVXPPQUStbbNygyLoIgAJ0FlzxDSKbW7wDZDh/aHcQcw15ZW0sGqBYKf
-	 +StBzjLCYxtfpBAMmb6+MyCi6H8TjfNR145EE+N3un7lxmosQX14ps12x/mE90nAJSK1l
-	 jcz1X3ZC2WnHvrYsiec7IdyuRwcs+RYie6KHSigk1qaOgrswYj8/7rhC/AWmJvbTFimKM
-	 /PmRIARmjP06/EkQcfa+5g4y4VIqR1U537DWYUmXnEDZcTbL4XRu8T08GEGyV+NGtzA==
+	t=1798074236;
+	b=q684JAkbGANErVsoANcEP5iQuXIQ8YYGLsO/xB/oPcHo9qF8fVOD9DHPmS0xERUkHMao
+	 B2JwxeKmOHuzfiBzQ0GQRB6AA2EfniK/ysFrK1d/bMjqbVIplWzxaOHEDBxxU0NXHJ3B9
+	 0lWB4Xl1+oIdcsJu5g8ToBIH/lxGfiwrtSX66r4cHSXM27LgR0KHD3GAoyvbHng2+6Rnl
+	 9aNo5KlEBDB0iXXBea9BH4d++sEvDod22KuFgxPWFLdF/SwYVcOA5vbnw4dQZrIaesUvg
+	 RbqZAZr9kiOsyY/iDGD9Ni4l+CTGWJEZakrIQWSeBSqMD6dqeKE8iqkJOjX9/u1o+vg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798074235;
+	c=relaxed/relaxed; t=1798074236;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pFkM3o/2pmMv0KeZEQCOUOprK7FMduu2YM/JbdbY3AU=;
-	b=DRLtYY7KK5layDDPwgW1w286XYODBoUldFOOpD2AIdEzFQC2umPbyHtX0m9cf+U6Dag4
-	 qoZkwYDWEAgDQglN/qZ0kWJQB5lkJJoPjrrut9+mQG1c1NF/VkQRx/scWCX1f67BY1KRZ
-	 uBc1/Cw7nbZLEdbX8jBi6bAcoAjdYaS4Q0dYRSgjA7imzOc2M6tkCXj2wekzJjRVQXex7
-	 +5tTdhRDpFF03PZYGeqBaOW/fuMOnXw32oKrVhwM3uRCtzseETLlQwHfQGSUz6rxjq7Ha
-	 mvrepPeHTkW6jXRAP2q+xJ7AyMWhJGIdQZ3KPwdNOwFLbo7wG6gydG4hLecyPq6OxTg==
+	bh=6FZlXES/gq4zk9UHWSYDwQdrb+t/3rRhrK7eZ1zXEzE=;
+	b=0tV5fUfatmDf2uj1ZvIA6IU44/Jh+xTeL6GI2+eHYsIidE0XHUhkX7kh7GX+ZpgN7YJq
+	 nWBusG5fHj9/tn98CHT18nW8QUDfStLHMlqdxJU/IrYHfBCd2dHa3mvn6A6cWpGTo0Qk+
+	 rqOGFTt93ss7jicXUk66Ksbl4mdC9A5pReybnDvBiLYD5ZPEPaig8mHNjcdn9Jv5t+AdG
+	 Bx4qPK+RJitqWTdC5QIgC3qOR+oIfyiei6DY+23p5eR6ZIbhY7VDZdASVK318BQfwh/nl
+	 aEnRUiyphp6rPcuXfZF3vd21Yf9Bad90ZmsF7CnTSu4W0Cc2GerJoFQ5vC8NPZKdTJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EAB431F000DD;
-	Thu, 24 Dec 2026 01:03:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 69A311F000DA;
+	Thu, 24 Dec 2026 01:03:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798074235;
-	bh=pFkM3o/2pmMv0KeZEQCOUOprK7FMduu2YM/JbdbY3AU=;
+	s=k20260515; t=1798074236;
+	bh=6FZlXES/gq4zk9UHWSYDwQdrb+t/3rRhrK7eZ1zXEzE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bdUGrl/5ALw9o19dPcXOMvY9opVGGu9wV33ZpXoaQxWLn5NbllkLy96WRb+2HiDow
-	 jp4/GH03CYvJbILtToD6n/dZd3hhtg0fGke5/ffW0iI7A7meQKT8SPDcU8CywpPOjX
-	 e2vIv4Lf9+aXdJMRdLjDgs8IZ1FQisIqZQAdNiWIQWYi5bevo/WCFkh/97ZaH5T569
-	 BuocnvVPpIlrond628c5ys4pC7RVG4WoQjLInOuC2IoK6PHkr/CQp9CN8LZCdgciLM
-	 9ryiNVJEHbW86kmxwk2YQJGz1zGXFp48DHlApns4t+T0SLegmAtT2YRMethCIkouhh
-	 04V7SqSyKru1g==
+	b=gOKMict8w053FsnEdEjU+a6Tx2kQtaDz0CZ+BybgB0Pc5HDei4LSiwdY/R0oVLxCU
+	 +8Kdpg1+t5vWP385UNYb7zdwRbYEGH33uVja2JGQv4eOghDM+vX1AU9WeOORqS4qz/
+	 andvtvtw0YUEzXCF+f6DBnmjk9Ps1aZGySPh4Ay6KznMRvNGQeJGLlLEhJ53bAj/wN
+	 7Oot7zCJFb6/KYo4pGhU+3U2vYTaV3CXJUrfs9f0+Rz01r2IhqbPytLqCtdrTSKUjo
+	 hJwwkjbczCQPyMGsyYLhxc4Kit5r1KuBWdk5D8fd15aONs3e4ZNAHkSkrPbEGLiiTj
+	 jhB63sGvyKekA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7AE5257265;
+	by lkml.kernel.org (Postfix) with ESMTP id F3C025726D;
 	Thu, 24 Dec 2026 01:03:54 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 10:03:56 +0900
-Subject: [PATCH 5/7] ext4: fix lost cluster in fast commit replay with
- bigalloc
+Date: Thu, 24 Dec 2026 10:03:58 +0900
+Subject: [PATCH 7/7] ext4: test the fixes for block handling in fast commit
+ replay
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-ext4-fc-replay-blocks-v1-5-d7d9c0b6c54f@samsung.com>
+Message-Id: <20261224-ext4-fc-replay-blocks-v1-7-d7d9c0b6c54f@samsung.com>
 References: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
 In-Reply-To: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
 To: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org
@@ -94,14 +94,13 @@ Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
  "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
  Zhang Yi <yi.zhang@huawei.com>, 
  Harshad Shirwadkar <harshadshirwadkar@gmail.com>, 
- Daejun Park <pdaejun@gmail.com>, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
+ Daejun Park <pdaejun@gmail.com>, Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074231; l=1416;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074231; l=11579;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=Sa0S2z5IB6rkOrz7klg2w5zPwKAk1OVNDdBq/2QZ6vs=;
- b=7WsnaW1JbZIWrjlRzsM669LK59GPs2wq0SG0TPOKtVRvdSYIViVOWZvz3klGOzzeGhL2KSA/e
- wp0ZKIz/mxXB0nPZGOXoPfZSXU+MmLpeClPyWHpCh31WBVh/s7zeLPg
+ bh=0wde5pFBQ85w0c13ZlRTltcp0MhpNEs5qy+aNtptWlM=;
+ b=CWUo8uYG0kP57ctvgDT/WBYgA3D0L0wQq2emzO6wVencliKgPKTcyv0345eLibeeFPH2vdF8T
+ w9CmVnHtYGOBlLlDVaQDhbQPqjOfoyzM6Uh86H36KT9Y+s9Eu6dBj7E
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -112,41 +111,266 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-ext4_mb_mark_bb() converts the length of a range to clusters, but
-ignores where in its cluster the range starts. With bigalloc, a range of
-two blocks that crosses a cluster boundary counts as one cluster.
+The tests of the replay helpers only use ranges that start and end on a
+cluster boundary. Add unaligned ranges for ext4_mb_mark_bb(), the replay
+case of ext4_free_blocks() and ext4_fc_replay_check_excluded().
 
-The last cluster of an unaligned extent can therefore be free in the
-bitmap after a fast commit replay. The allocator can give it to another
-file, which overwrites fsynced data. When the replay clears the bits of
-such an extent, its last cluster stays marked as used.
+Also check that:
 
-Round the start down to its cluster and add the offset to the length.
-This also keeps the walk on cluster boundaries when the range crosses a
-block group.
+- ext4_mb_new_blocks_simple() finds a free cluster before the goal in
+  the goal group.
+- it returns a block again only after the block was freed as metadata.
+  Blocks of an EA inode and blocks that a tag recorded stay excluded.
+- a DEL_RANGE tag frees only whole clusters before the extents are
+  removed, and is refused if its range is too long.
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
- fs/ext4/mballoc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/ext4/fast_commit-test.c |  74 ++++++++++++++++++++++++++++++++
+ fs/ext4/mballoc-test.c     | 103 ++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 176 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 3d825173d4..20466c0b6f 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -4271,6 +4271,10 @@ void ext4_mb_mark_bb(struct super_block *sb, ext4_fsblk_t block,
+diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
+index 07cb9c043c..7bb62a9de5 100644
+--- a/fs/ext4/fast_commit-test.c
++++ b/fs/ext4/fast_commit-test.c
+@@ -2046,6 +2046,14 @@ static void test_fc_replay_regions_and_scan(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, state->fc_regions_valid, 7);
+ 	KUNIT_EXPECT_TRUE(test, ext4_fc_replay_check_excluded(sb, 601));
  
- 	KUNIT_STATIC_STUB_REDIRECT(ext4_mb_mark_bb, sb, block, len, state);
- 
-+	/* Start at a cluster boundary, so that the last cluster is counted. */
-+	len += EXT4_PBLK_COFF(sbi, block);
-+	block = EXT4_PBLK_CMASK(sbi, block);
++	/* With bigalloc the whole cluster [592, 608) is excluded */
++	KUNIT_EXPECT_FALSE(test, ext4_fc_replay_check_excluded(sb, 592));
++	sbi->s_cluster_bits = 4;
++	KUNIT_EXPECT_TRUE(test, ext4_fc_replay_check_excluded(sb, 592));
++	KUNIT_EXPECT_FALSE(test, ext4_fc_replay_check_excluded(sb, 576));
++	KUNIT_EXPECT_FALSE(test, ext4_fc_replay_check_excluded(sb, 608));
++	sbi->s_cluster_bits = 0;
 +
- 	while (len > 0) {
- 		ext4_get_group_no_and_offset(sb, block, &group, &blkoff);
+ 	/* 2) ext4_fc_record_modified_inode deduplication and krealloc growth */
+ 	for (i = 0; i < 6; i++) {
+ 		KUNIT_EXPECT_EQ(test,
+@@ -2616,6 +2624,7 @@ static void test_fc_replay_ranges_and_end_to_end(struct kunit *test)
+ 		struct ext4_fc_add_range add_arg;
+ 		struct ext4_extent *ex = (struct ext4_extent *)add_arg.fc_ex;
+ 		u32 crc = 0;
++		int i;
  
+ 		/* DEL_RANGE: ext4_iget failure returns 0; ext4_map_blocks failure returns -EIO */
+ 		sbi->s_fc_bh = NULL;
+@@ -2645,6 +2654,71 @@ static void test_fc_replay_ranges_and_end_to_end(struct kunit *test)
+ 				-EIO);
+ 		ctx->fail_map_blocks = 0;
+ 
++		/*
++		 * DEL_RANGE with 2 blocks per cluster: only the whole cluster
++		 * in [1, 3] and in [6, 8] is freed before the extents are
++		 * removed.
++		 */
++		sbi->s_cluster_bits = 1;
++		sbi->s_cluster_ratio = 2;
++		for (i = 0; i < 2; i++) {
++			sbi->s_fc_bh = NULL;
++			sbi->s_fc_bytes = 0;
++			ctx->journal.j_fc_off = 0;
++			del_arg.fc_lblk = cpu_to_le32(i ? 6 : 1);
++			del_arg.fc_len = cpu_to_le32(3);
++			KUNIT_ASSERT_TRUE(test,
++					  ext4_fc_add_tlv_test(sb, EXT4_FC_TAG_DEL_RANGE,
++							       sizeof(del_arg),
++							       (u8 *)&del_arg, &crc));
++
++			sbi->s_fc_replay_state.fc_replay_num_tags = 1;
++			ctx->nr_bb_marks = 0;
++			KUNIT_EXPECT_EQ(test,
++					ext4_fc_replay_test(&ctx->journal,
++							    &ctx->fc_bhs[0],
++							    PASS_REPLAY, 0, 10),
++					0);
++			KUNIT_ASSERT_GT(test, ctx->nr_bb_marks, 0U);
++			KUNIT_EXPECT_FALSE(test, ctx->bb_marks[0].state);
++			KUNIT_EXPECT_EQ(test, ctx->bb_marks[0].block, i ? 310 : 302);
++			KUNIT_EXPECT_EQ(test, ctx->bb_marks[0].len, 2);
++		}
++
++		/*
++		 * With 4 blocks per cluster, a range that is too long is
++		 * refused before it is mapped, and a range inside of one
++		 * cluster frees nothing.
++		 */
++		sbi->s_cluster_bits = 2;
++		sbi->s_cluster_ratio = 4;
++		for (i = 0; i < 2; i++) {
++			unsigned int j;
++
++			sbi->s_fc_bh = NULL;
++			sbi->s_fc_bytes = 0;
++			ctx->journal.j_fc_off = 0;
++			del_arg.fc_lblk = cpu_to_le32(i ? 1 : EXT_MAX_BLOCKS);
++			del_arg.fc_len = cpu_to_le32(i ? 2 : 3);
++			KUNIT_ASSERT_TRUE(test,
++					  ext4_fc_add_tlv_test(sb, EXT4_FC_TAG_DEL_RANGE,
++							       sizeof(del_arg),
++							       (u8 *)&del_arg, &crc));
++
++			sbi->s_fc_replay_state.fc_replay_num_tags = 1;
++			ctx->nr_bb_marks = 0;
++			ctx->fail_map_blocks = i ? 0 : -EIO;
++			KUNIT_EXPECT_EQ(test,
++					ext4_fc_replay_test(&ctx->journal,
++							    &ctx->fc_bhs[0],
++							    PASS_REPLAY, 0, 10),
++					i ? 0 : -EFSCORRUPTED);
++			for (j = 0; j < min(ctx->nr_bb_marks, ARRAY_SIZE(ctx->bb_marks)); j++)
++				KUNIT_EXPECT_TRUE(test, ctx->bb_marks[j].state);
++		}
++		sbi->s_cluster_bits = 0;
++		sbi->s_cluster_ratio = 1;
++
+ 		/* ADD_RANGE on unmapped range [20, 21]: test map_blocks, find_extent, insert_extent failures */
+ 		sbi->s_fc_bh = NULL;
+ 		sbi->s_fc_bytes = 0;
+diff --git a/fs/ext4/mballoc-test.c b/fs/ext4/mballoc-test.c
+index 3ea08e2f7a..21348f1635 100644
+--- a/fs/ext4/mballoc-test.c
++++ b/fs/ext4/mballoc-test.c
+@@ -522,6 +522,38 @@ static void test_new_blocks_simple(struct kunit *test)
+ 		"failed to alloc block after goal in goal group, expected %llu found %llu",
+ 		ar.goal + 1, found);
+ 
++	/* skip blocks that were allocated before, even if they are free again */
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL, ar.goal, EXT4_C2B(sbi, 2), 0);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++	found = ext4_mb_new_blocks_simple_test(&ar, &err);
++	KUNIT_ASSERT_EQ(test, found, ar.goal + EXT4_C2B(sbi, 2));
++
++	/* get the same block again after replay freed it as metadata */
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL, found, 1, EXT4_FREE_BLOCKS_METADATA);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++	found = ext4_mb_new_blocks_simple_test(&ar, &err);
++	KUNIT_ASSERT_EQ(test, found, ar.goal + EXT4_C2B(sbi, 2));
++
++	/* skip it if the inode was an EA inode, which a worker frees */
++	ext4_set_inode_flag(inode, EXT4_INODE_EA_INODE);
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL, found, 1, EXT4_FREE_BLOCKS_METADATA);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++	ext4_clear_inode_flag(inode, EXT4_INODE_EA_INODE);
++	found = ext4_mb_new_blocks_simple_test(&ar, &err);
++	KUNIT_ASSERT_EQ(test, found, ar.goal + EXT4_C2B(sbi, 3));
++
++	/* skip it if an INODE tag recorded it too */
++	err = ext4_fc_record_regions(sb, inode->i_ino, 0, found, 1, 1);
++	KUNIT_ASSERT_EQ(test, err, 0);
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL, found, 1, EXT4_FREE_BLOCKS_METADATA);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++	found = ext4_mb_new_blocks_simple_test(&ar, &err);
++	KUNIT_ASSERT_EQ(test, found, ar.goal + EXT4_C2B(sbi, 4));
++
+ 	/* get block after goal group */
+ 	mbt_ctx_mark_used(sb, goal_group, 0, EXT4_CLUSTERS_PER_GROUP(sb));
+ 	ar.goal = ext4_group_first_block_no(sb, goal_group);
+@@ -541,6 +573,14 @@ static void test_new_blocks_simple(struct kunit *test)
+ 		"failed to alloc block before goal group, expected %llu found %llu",
+ 		ext4_group_first_block_no(sb, 0 + EXT4_C2B(sbi, 1)), found);
+ 
++	/* get block before goal in goal group */
++	for (i = 0; i < ext4_get_groups_count(sb); i++)
++		mbt_ctx_mark_used(sb, i, 0, EXT4_CLUSTERS_PER_GROUP(sb));
++	mb_clear_bits_test(mbt_ctx_bitmap(sb, goal_group), 7, 1);
++	ar.goal = ext4_group_first_block_no(sb, goal_group) + EXT4_C2B(sbi, 8);
++	found = ext4_mb_new_blocks_simple_test(&ar, &err);
++	KUNIT_ASSERT_EQ(test, found, ar.goal - EXT4_C2B(sbi, 1));
++
+ 	/* no block available, fail to allocate block */
+ 	for (i = 0; i < ext4_get_groups_count(sb); i++)
+ 		mbt_ctx_mark_used(sb, i, 0, EXT4_CLUSTERS_PER_GROUP(sb));
+@@ -2437,7 +2477,8 @@ static void test_mb_mark_context_and_mark_bb(struct kunit *test)
+ 	struct ext4_group_desc *gdp1, *gdp2;
+ 	ext4_grpblk_t max = EXT4_CLUSTERS_PER_GROUP(sb);
+ 	ext4_grpblk_t changed = 0;
+-	ext4_fsblk_t boundary_blk;
++	ext4_group_t last = ext4_get_groups_count(sb) - 1;
++	ext4_fsblk_t boundary_blk, blk;
+ 	__u32 free_before;
+ 	int ret;
+ 
+@@ -2488,6 +2529,42 @@ static void test_mb_mark_context_and_mark_bb(struct kunit *test)
+ 	ext4_mb_mark_bb(sb, boundary_blk, EXT4_C2B(sbi, 5), false);
+ 	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 2, mbt_ctx_bitmap(sb, 1)), 0);
+ 	KUNIT_EXPECT_EQ(test, mb_test_bit_test(0, mbt_ctx_bitmap(sb, 2)), 0);
++
++	/*
++	 * 5. A range that starts at the last block of a cluster: 2 blocks are
++	 * in 2 clusters.
++	 */
++	blk = ext4_group_first_block_no(sb, 1) + EXT4_C2B(sbi, 31) - 1;
++	ext4_mb_mark_bb(sb, blk, 2, true);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(29, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(30, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(31, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(32, mbt_ctx_bitmap(sb, 1)), 0);
++
++	ext4_mb_mark_bb(sb, blk, 2, false);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(30, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(31, mbt_ctx_bitmap(sb, 1)), 0);
++
++	/*
++	 * 6. The same at the end of group 1: a length of one cluster ends in
++	 * the first cluster of group 2.
++	 */
++	blk = ext4_group_first_block_no(sb, 2) - 1;
++	ext4_mb_mark_bb(sb, blk, EXT4_C2B(sbi, 1), true);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 2, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(max - 1, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(0, mbt_ctx_bitmap(sb, 2)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(1, mbt_ctx_bitmap(sb, 2)), 0);
++
++	ext4_mb_mark_bb(sb, blk, EXT4_C2B(sbi, 1), false);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 1, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(0, mbt_ctx_bitmap(sb, 2)), 0);
++
++	/* 7. An unaligned range up to the last block of the file system. */
++	blk = ext4_blocks_count(sbi->s_es) - EXT4_C2B(sbi, 1) - 1;
++	ext4_mb_mark_bb(sb, blk, EXT4_C2B(sbi, 1) + 1, true);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(max - 2, mbt_ctx_bitmap(sb, last)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(max - 1, mbt_ctx_bitmap(sb, last)), 0);
+ }
+ 
+ static void test_ext4_free_blocks_flags_and_cross_group(struct kunit *test)
+@@ -2563,6 +2640,30 @@ static void test_ext4_free_blocks_flags_and_cross_group(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 1, mbt_ctx_bitmap(sb, 1)), 0);
+ 	KUNIT_EXPECT_EQ(test, mb_test_bit_test(0, mbt_ctx_bitmap(sb, 2)), 0);
+ 	KUNIT_EXPECT_EQ(test, mb_test_bit_test(2, mbt_ctx_bitmap(sb, 2)), 0);
++
++	/* 4. Fast commit replay: the same ranges as in 1 and 3 */
++	mbt_ctx_mark_used(sb, 1, 10, 3);
++	mbt_ctx_mark_used(sb, 1, max - 2, 2);
++	mbt_ctx_mark_used(sb, 2, 0, 4);
++	sbi->s_mount_state |= EXT4_FC_REPLAY;
++	ext4_free_blocks(NULL, inode, NULL,
++			 grp1_first + EXT4_C2B(sbi, 10) + 2,
++			 EXT4_C2B(sbi, 2) - 2 + 3,
++			 EXT4_FREE_BLOCKS_NOFREE_FIRST_CLUSTER |
++			 EXT4_FREE_BLOCKS_NOFREE_LAST_CLUSTER);
++	ext4_free_blocks(NULL, inode, NULL,
++			 grp2_first - EXT4_C2B(sbi, 2),
++			 EXT4_C2B(sbi, 5), 0);
++	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
++
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(10, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(11, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(12, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 2, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(max - 1, mbt_ctx_bitmap(sb, 1)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(0, mbt_ctx_bitmap(sb, 2)), 0);
++	KUNIT_EXPECT_EQ(test, mb_test_bit_test(2, mbt_ctx_bitmap(sb, 2)), 0);
++	KUNIT_EXPECT_NE(test, mb_test_bit_test(3, mbt_ctx_bitmap(sb, 2)), 0);
+ }
+ 
+ static void test_mb_free_metadata_and_process_freed_data(struct kunit *test)
 
 -- 
 2.43.0
