@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114515;
-	b=Ji+sIf62D/2X88Hsom1ZNO7CaQcTKn0SikdALORjLWsFT4/6Vx9VTOOFZkvEmrbNnHgd
-	 GXwT+7U505L5M8RZmGWqHuDxOro5aFOjPx+k059wrKrYb3W+JpZ1jFiFv/6dGE+dHY3gL
-	 0lzpbXZj8x0Q2/IEqdIeq5Qn3UzIF3w2y+F430hcGVoIBOmZZHDPDayUbqv7RN7nilc9G
-	 G4Ti9GYEHgFWd7Rp0o1LJTiPuVwFrqHoQfpazdeIaj6JFZf8sts5TQSgU6vi2Ny42ao5I
-	 /QPa1mNVJXihX5qu3YGbSTSH/ZObmV85YRyfpYep/n/ojjzb0AMTBn4xMjX86zlpTCw==
+	t=1798114516;
+	b=nq9yE5AUpeWFWMek+2ROMSsAmjHWnziSVMYdH0iMTY+G7mmmmAHldx9SSXAZ9GkK9PHX
+	 AfnGLMf7rCny8m7mY90H/HavRGEdtKpJBsUxj07MpHvIOjKy3dZSHdd8MuQbzxUxhNP93
+	 722M2xu0Z1JEmflJdT6NgkfpqTCQpp7Tfk9kmNe7BrjFdM8fuY32lQf1fmnhMUutQmfpK
+	 FkWdFABsNRW5jg2xIVuwGQkSvyarXC9LDCx8dYOu/9h29IFZjJk+T5OQUBqaiq/KDkRTK
+	 sp8bqA6xTNO8ETSDYrr6JpKLNBMFmid7B99iY5Uausd1GqRCg4GjSyL13IXLL8YEOLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114516;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WEu62PiRDrPCcDleBcK3hB9ghQ5XlThHMH9OO9nQQXQ=;
-	b=CcXILLtX4VaE8iAi1Lis3Rd/7cNQ6pPJyjHRDiXbYJgLiAt0/wB6dszCTNxkaC3t16L/
-	 78K14I4pqjlLdSilKQ8bCrnvpw47knASHKXUtQTsF/lYxT++2M7lr/5SWQxIhoRN0tFXZ
-	 khzKV5gTILfGOS2wpmYfZPAfpYGRJQDW3nDHJHME5in77xM5il+aEd8/IXysFJRYmY6p+
-	 yJB+3k8Ew3RJkxlwZGz/xYlLzjtBnzxpgGxVIFgaJ9JV+r1TwT4eYYdUU2052LhvaLqVp
-	 R9i+tPoz96RB/yPqDZvkKWLOz2D9E/UUydm6klWSyjyIa4yZr95SogFFLWzv4xaL+9A==
+	bh=JxaQ7YsdYTir3vHYMuyVkjz6I3HdBjo586MqEdZ2VWQ=;
+	b=nWyrU/9mtvM9Y3YrVIHHNyNYO0+X49IHHLeXFLRW4Pfq8zzUNydvcXh7asyb8dxIxUDR
+	 r+fBjRBqztbEgCFgW9PhOXWf/ab1nMga+3OZ33HvKnRJzugzLl2oCU4TXkdbK4z36t01+
+	 fQx3qE4TqaosrfgSebrzUMuMvSQ/NJJ1DrZBSwFIm34yLF0wwWOLFIzRt96yQk5P1lqms
+	 Rt34LJeR5QBbg63UUOY9FYbIu1Mw9uOqokNT4oZtsTh+7WoMbTkz/EA+ePM438+iTiUv/
+	 bfTca0vXU+8JN9AUqYB5iZEwDJny3qIajZ10ImtNO0MgI72ljNsBKLWio/iuqsMhEmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ut2Nl6q/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVJKZpiZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9B0606A31A;
-	Thu, 24 Dec 2026 12:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91381606A31A;
+	Thu, 24 Dec 2026 12:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ut2Nl6q/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD39E1F000DA;
-	Thu, 24 Dec 2026 12:15:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVJKZpiZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 479911F000D9;
+	Thu, 24 Dec 2026 12:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114514;
-	bh=WEu62PiRDrPCcDleBcK3hB9ghQ5XlThHMH9OO9nQQXQ=;
+	s=k20260515; t=1798114516;
+	bh=JxaQ7YsdYTir3vHYMuyVkjz6I3HdBjo586MqEdZ2VWQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ut2Nl6q/T41azwztmX3zjsLxqKNrjNmO10BDgsLMIVV2IpCihBD9BaAREbTkFGRWi
-	 NvOO/kJdojNCcE/ICjRlhOeqfKriSpL+luk3edKfgjluW9kTmmYkHezB77kbIuadd/
-	 0CYxgz927J1TEICmEq7EdibNfR2/63uX7emmdM3bR7iuqTSdPpziANR09sX6s+cbXt
-	 1ALlvt5fSiHi6OS7DRf8icmJsbD+aVyvznRbua81MMa4Ae7tp2W5CtV/PyEqt2V1dQ
-	 j05Yj1x1yoCnWgZKs2kQR7G0bSG9qeJfRnaXF4s4o4iteS7mJFPSsGsTjG9sS/82it
-	 VrFUDbOZsUhkQ==
-Message-ID: <sashiko-outbox-287283@kernel.org>
+	b=YVJKZpiZkJ2jf7xGerXFqglyPjUA8RFp73yGcS/pH+/OYmM4SN6TkQ7b9CGeVtVhf
+	 pel9mGw6j9meGtjvf+gZvWTCHbdRl9XcG2VfDY1J5oSG3fiCmSEHhqxJH6YD1sr950
+	 zipZnfIv/mqa3PiCLJSC6VF7UHzVR9pwjC0vleWiJq/u5vLmFVElSrwm0fAAbjdrye
+	 9zZN1pIy1/YH2ODRVAr82yVJTxu4/nNPDlSk+J7N65mOBzo16dYqlCTPOtCRXgMose
+	 LrS6rB95+jiYfvNL3dIHYSgGPV1CoCNRyWTPT+z47Ftv1pTOWuO51gZzf5dvSQ7PdF
+	 VZwbBf8s99Ldw==
+Message-ID: <sashiko-outbox-287284@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 02/12] shmem: support read-only dquot
- lookup
+Subject: Re: [f2fs-dev] [PATCH v4 03/12] ext4: use read-only dquot lookup in
+ ext4_statfs_project()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
  =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
@@ -55,9 +55,9 @@ Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.a
  Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
  Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-3-yebin@huaweicloud.com>
+In-Reply-To: <20261223115636.275396-4-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-3-yebin@huaweicloud.com>
+ <20261223115636.275396-4-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -69,62 +69,39 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:13 +0000
+Date: Thu, 24 Dec 2026 12:15:14 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: shmem_acquire_dquot() takes write lock and skips
-  DQ_READ_B on readonly path
+- [Low] ext4: missing Fixes trailer for ext4_statfs_project() deadlock
+  fix
 --
 
-commit 55c825888df0979ef64c474648980222192234eb
+commit 11575454364c6f6af99c7b48c84c48562fbe2c3b
 Author: Ye Bin <yebin10@huawei.com>
 
-shmem: support read-only dquot lookup
+> ext4: use read-only dquot lookup in ext4_statfs_project()
+>
+> ext4_statfs() can be reached from ustat(2), which holds s_umount for
+> reading.  Instantiating a not-yet-cached project dquot through
+> ext4_statfs_project() starts a transaction and deadlocks with
+> thaw_super(), which needs s_umount for writing.
+>
+> Make statfs a truly read-only operation: use dqget_readonly(), which reads
+> the dquot from the quota file but never instantiates it on disk.  This
+> removes the deadlock; the reported limits come either from the quota file
+> or from an already active cached dquot, so the result may still reflect
+> in-memory changes of an active dquot.
+>
+> Signed-off-by: Ye Bin <yebin10@huawei.com>
 
-This commit avoids allocating an rb-tree entry and skips setting
-DQ_ACTIVE_B during read-only dquot lookups in shmem_acquire_dquot(),
-returning the mount default limits instead.  It also factors the default
-limit lookup into a shared shmem_default_limits() helper.
+[Severity: Low]
+This fixes a deadlock introduced when ext4_statfs_project() started
+calling dqget().  Should this include a Fixes tag for stable backporting
+and tracking?
 
-> diff --git a/mm/shmem_quota.c b/mm/shmem_quota.c
-> index 63f0e797a12d8..d6e967cf7261d 100644
-> --- a/mm/shmem_quota.c
-> +++ b/mm/shmem_quota.c
-
-[ ... ]
-
-> @@ -230,9 +252,11 @@ static int shmem_acquire_dquot(struct dquot *dquot, =
-bool readonly)
->  		set_bit(DQ_FAKE_B, &dquot->dq_flags);
->  	spin_unlock(&dquot->dq_dqb_lock);
-> =20
-> -	/* Make sure flags update is visible after dquot has been filled */
-> -	smp_mb__before_atomic();
-> -	set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
-> +	if (!readonly) {
-> +		/* Make sure flags update is visible after dquot has been filled */
-> +		smp_mb__before_atomic();
-> +		set_bit(DQ_ACTIVE_B, &dquot->dq_flags);
-> +	}
->  out_unlock:
->  	up_write(&dqopt->dqio_sem);
->  	mutex_unlock(&dquot->dq_lock);
-
-[Severity: Medium]
-Can shmem_acquire_dquot() use down_read(&dqopt->dqio_sem) and cache the
-loaded limits with DQ_READ_B when readonly is true?
-
-Because readonly lookups leave DQ_ACTIVE_B clear, every repeated
-dqget_readonly() hit on an inactive cached dquot re-enters
-shmem_acquire_dquot() via __dqget() and takes the exclusive
-dqopt->dqio_sem write lock even though the rb-tree is never modified.
-
-Unlike generic dquot_acquire(), shmem_acquire_dquot() does not test or
-set DQ_READ_B to skip re-reading cached inactive dquots.  Concurrent
-Q_GETQUOTA queries on a mount will therefore serialize on dqopt->dqio_sem,
-blocking other readonly lookups, shmem_get_next_id(), and dquot releases.
+  Fixes: 689c958cbe6b ("ext4: add project quota support")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D2
+96-1-yebin@huaweicloud.com?part=3D3
