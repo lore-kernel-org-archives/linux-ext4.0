@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137124;
-	b=kakfToSHInosxg0nwjJ7+hWC6ggjPry2RTqCKbpYknNRfaRNkM6tbb5j8fLJVDzbrmzr
-	 d2bs59PnlMgba8EBqice7TFV3Tz5/3rIIzBbf/BeYaE8YNdWxeWfaEDjR+6gMGWl9uojZ
-	 S7Z09hDvM0dkGmh2v6qRCGbGUM2TR+FNPCPH8tutFDYYXLchQqWyqjvb7NCIKGya8xT62
-	 6I+2jbcqgjnduQu381zTzc1EKACXIvwsvWTEMmCWGmS6sijITQE9RzV/XnVtwAZoys55u
-	 nkKMcHjC8wtFHSYqye2kNaxPfPqTTLrfPHZ10cH+F3eIPVmtM5ygGyB4Ysnn1DYSVJA==
+	t=1798137812;
+	b=5rnoghvfL1Xry8sCE5nf1fb2TjUkm5IbYSCtXnZDErKi3YCx/uAWq8BY5VJeb2e22Ehq
+	 e/OstZxnJkJi7AM33DMl69c4Xrs9DbmIUtapziJMxe2iexhfj02qWTZmAjpaRNrRoWeoz
+	 iW6h78hpDvZSzqeeyDFup3RR3nSHLM6NdwibQJd+pmOrhH5/DPfs474QWQ1nZy6hLb6TE
+	 2RUs0YAE0AwJUZhnRyh75MSzQ6HjpvDqALbSFX23aBu13P25UzV0eugKFELcV1zYEEjxd
+	 JxNN0b1dpZCJFzWOmvk56guefj+PuPplAo0RHp/6bqhSSeYHAneeJQm+uS8AKfk7AVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-	b=wQnIyYl4aQm/jKGDcwGAjugCxxuSElaadPmCo4L9OEEaCr2nS9b+xLcrm5d0tWg8qq70
-	 Yu+MbhKXfK1BIgr6KJlj8EssBpPvCiVbKM8bvL/Wa9qnRZ1Sb2giHPTqnCKlP6PSYEdZq
-	 OrLApzDr6OcbCKqunoqE9UR3zvzC/s6s9oTQY8lT9Qdx73ltc92jZuCrTP59mJRa76iV9
-	 +5maqGjqyikrUdfXGsMA6E+YgihY4BaLLcczhcmJfWvz7Enk7UIH6Pl4psgr9JBJD1FEQ
-	 OtcQRnTWo8Sar2AcYVzub9MQKBA3KsrK6KoYqjN4uCziuBiqdF2ku/ZWLVWz6Ev+EBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137812;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k/9JO4lsyr9abl4481JRGslIz0GJbbK4rZN6UC4e3l4=;
+	b=P3D85dHmQoJIg7Ar5W5vffWwMYWCWHPYe/bLYoMSRIAqj81GkuZL4trEXw4wWIk3JfR2
+	 WyMaCew4RUc7Wzpqf5B7Rn61RxrUgpRRqG9SAPJP+EZTBSQ0c2edBGcGV4pqdXC6OpP7m
+	 UlLdCtD9nqa3x/ua03N8G/xUA2CODlYFzosKjTmfNQ6nJ4OR9qXD4GV6EBJS2i1bc7YSI
+	 jgHqzfmhXmcAhRjHNJeH/fyX+0M/Uj2mGmZxVgyzIqJBscd0JepCg6sELs8CcjCYC4OEQ
+	 VlWhbeyAxbH4mMkPGXG381K64N/x0+mytGGG3BgFVQZM1dvENyu4UgBoHaFf73GZs6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensec.in;
-	spf=pass smtp.mailfrom=opensec.in;
-	dkim=pass header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lvlPX9zB;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itgVCf6v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6325606A31F
-	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 18:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6325606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=opensec.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensec.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1E4606A32A
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 18:43:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=opensec-in.20260707.gappssmtp.com header.i=@opensec-in.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lvlPX9zB
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71e0105c82aso1538546eaf.0
-        for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 10:32:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=opensec-in.20260707.gappssmtp.com; s=20260707; t=1798137123; x=1798741923; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-        b=lvlPX9zB9Ze+9BWlD7a5kuwiBpF7EF/7ne5gwFF7TB2QkJzGMQ11U1acCnhZ+6USvQ
-         OYHkr93wAvpqX7GsU5DLGuNjE0m1aFI6aeDyqwozUIz7xsb1rAbkBiWvujCV0StxnD+2
-         Ks+aFH6KFpnodePNIXnw+hpBXSO2kcnNSfFmKg/ohaEF9Q05W5ag8nAs3YMjjjETblkn
-         NZNsfDzmBHJwVxttYInvl6aztZBoVjyJcZVGmItY/gh+CL0fEtQhgdl0uPHXKYRum7v/
-         0wuZBgvhO4fjszRM0ZDEofqbl45ch3TU0QovyYbNk7mxax5MtQtsBF6qFqSH2duUz+X8
-         Tu5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798137123; x=1798741923;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ogGevWGMGAwc0U9etksRaCYjNwIPnw5iFIGnd/7ujH4=;
-        b=2TPNQ5RUyw2Pm9kvAhoghP6ARKw1vqZIsrGMzRpX/xb0gY50QOlNynNmqTI50IgS8l
-         4Ltwo54WtQhbjPSnWY5zMP/qXY8JTR4sQ3+DcYydRhlorXBXkARiw9Z+odmCPeco/1p6
-         vF4i/jUrCzc4jSa8/35j939nb1jonKOTePmGtjroPxkrc7cDpZtQxzbK5/LvGp2eTfqm
-         xpR4YxnaNrPbfMmhX7cwcM8+X+dYP0jRR7U9m0bkz57k7YCZD4sU2MwsJpaBVwSxjN6+
-         ZJwDgGOHKfa94YOwCmez7ujjXXf+sNmGD+DhrNLA0xi5maSgbAaxCF+50frC7jCCEEgz
-         8icA==
-X-Forwarded-Encrypted: i=1; AL+hErG7mJgMSNURlITEGLBjAVgTy45Ez6B7YCNj0HRHc9Pr6H9DPsrBwNH5360+FyImr8Ra8+W0cXyDJR74@vger.kernel.org
-X-Gm-Message-State: AB4q+uGt7lT2+iOQqt0ATgfWcHlXDCAeu+bw9+x33Y8E5jk/zmkEqIgv
-	lG1TR1x00zU4jsGIYEYAVBkGeiel1GoPf+u/tp0FsVophPZgD2726gI3lCy4DdZ0DnrR
-X-Gm-Gg: AZFdTZcjfnkqOrnOfoQdPcHW32R3ZCSwCtKgk+UjpeamTwJX8NtCmfO9dLHp9dHuIIT
-	DqNbze/eqrFTLlrV8ho3RQzo09s4iwQwmXpliJe2Z3ti7JWygmmLJuS/jlvd+4epbx0N0KKwdKe
-	MiRvbuk17B4KGwgt8LrJuH9eRlP4VT/DAuA3p9zCFnd8E3WQ4W6U73wdJXxanAzdGbH5Tkt6gRt
-	veN+CKocn6HgNU/s9hDKo1Et3psxZWZwDY46Cp3EDo2ylD4UQzUzUovLLCaSebkYXHxxDEpHcp4
-	VvHslblwvwv74/xlOFAqsqyWMKI54JhqwEfqiGDrPYd1YBHUewkHumR92qT2HX4SoGFkHgdsWV8
-	IKRaqYmKH/oYgBXZiqZRm6uVlGbu74slQeSO0A1d3+9GzqsyHdf/KSghdZEItIca7sH0K3npb9/
-	w8GbmAr5jPXf6jUFQnGiMcYi7TUN2OJFzob0i5/3VBts7LT4pH+9/EMewvSUWZQWqPnokUaE5wI
-	Rt2t0Cge426bUI/xEBy/NWHph8aqMujd+VEBuCOvtqkvDzf5cwMzWO5BEk48QaN5r8lizrOiSHQ
-	dQkYI8NDP5iC9BVD6Xith7yR1kErWB/HWSbH7jbYQ44MBQv8MQ+Pfe67JBjO7mWvAq9xlrDCmnz
-	fy24pzXaY8aLkK/E=
-X-Received: by 2002:a05:6820:2d49:b0:731:3ae8:93ad with SMTP id 006d021491bc7-73ac6f273c1mr6989573eaf.60.1798137122624;
-        Thu, 24 Dec 2026 10:32:02 -0800 (PST)
-Received: from m66706.contaboserver.net (m66706.contaboserver.net. [207.244.246.6])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a89f9c8sm13421760eaf.12.2026.12.24.10.31.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 10:32:01 -0800 (PST)
-From: "Kushal Khemka (OpenSec)" <security@opensec.in>
-To: tytso@mit.edu,
-	linux-ext4@vger.kernel.org
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	brauner@kernel.org,
-	"Kushal Khemka (OpenSec)" <security@opensec.in>,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: refuse unwritten extents in ext4_ind_migrate()
-Date: Thu, 24 Dec 2026 12:31:54 -0600
-Message-ID: <20261224183154.4092583-1-security@opensec.in>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itgVCf6v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9208A1F000D9;
+	Thu, 24 Dec 2026 18:43:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798137811;
+	bh=k/9JO4lsyr9abl4481JRGslIz0GJbbK4rZN6UC4e3l4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=itgVCf6vJPH9txmlo51CgvasP1RQdxgEYbwY921NRfPQ49inytLkMAFtruFrfo7yK
+	 OkNUDaQYRv6GYUayyCRxf8b/DbL+weyJqlEGfSM+dlQ/Z9q1SO+bqyQRp4VL/jYBs7
+	 GtKrkvX7isDtNM0kS1OHnEk5dpfyFuL6BtbYelpumnHe+BbcixxGtySAWb5Cv44k40
+	 qTYro7UpgRqMh9BR2O0USHcjqlEpcxaYOujv+TMRaC2tddepVprsskBmIJeSpLPzhU
+	 aaRjcXgrXB8vEJhA08Y3dl3qJO5Mx7yH8zeN7RhZSXFxbOanIgiHAFcDGTvT5dnMtv
+	 iRwsk/mQ1H3IA==
+Message-ID: <sashiko-outbox-287603@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: fix inline data creation race
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Forest Huang" <foresthhys@163.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261224180146.3171463-1-foresthhys@163.com>
+References: <20261224180146.3171463-1-foresthhys@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -103,69 +59,119 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 18:43:31 +0000
 
-"chattr -e" on an unwritten extent can lose blocks. They stay marked as
-used but belong to no file, and only a forced e2fsck gives them back.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ext4: missing i_raw_lock in ext4_create_inline_data() races raw
+  inode update
+- [Medium] ext4: missing memory barriers in ext4_create_inline_data()
+  for lockless reads
+--
 
-ext4_ind_migrate() uses the raw ee_len as the length of the extent. For
-an unwritten extent this value is 0x8000 too large. If the extent starts
-just below logical block 2^32, start + len - 1 wraps to a small number
-and passes the EXT4_NDIR_BLOCKS check. The function then clears i_data,
-the copy loop does not run, and nothing frees the blocks.
+commit bc9908353406a8a636fbb35fc00b96a6bb6041e4
+Author: Forest Huang <foresthhys@163.com>
 
-An indirect map cannot describe unwritten blocks, so return -EOPNOTSUPP
-for them. Also use ext4_ext_get_actual_len() to read the length.
+ext4: fix inline data creation race
 
-To reproduce, as a normal user on ext4 with 4k blocks:
+This commit takes i_data_sem for write in ext4_create_inline_data(),
+clears ei->i_data alongside raw_inode->i_block, and sets
+EXT4_INODE_INLINE_DATA before clearing EXT4_INODE_EXTENTS.
 
-  touch a
-  fallocate -n -o $((0xffff7ff9*4096)) -l 32768 a
-  chattr -e a
-  rm a
+> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+> index acdc65ce47960..cea3fec5be178 100644
+> --- a/fs/ext4/inline.c
+> +++ b/fs/ext4/inline.c
+> @@ -327,16 +327,19 @@ static int ext4_create_inline_data(handle_t *handle,
+>  		goto out;
+>  	}
+> =20
+> +	down_write(&EXT4_I(inode)->i_data_sem);
+>  	memset((void *)ext4_raw_inode(&is.iloc)->i_block,
+>  		0, EXT4_MIN_INLINE_DATA_SIZE);
+> +	memset(EXT4_I(inode)->i_data, 0, EXT4_MIN_INLINE_DATA_SIZE);
+> =20
+>  	EXT4_I(inode)->i_inline_off =3D (u16)((void *)is.s.here -
+>  				      (void *)ext4_raw_inode(&is.iloc));
+>  	EXT4_I(inode)->i_inline_size =3D len + EXT4_MIN_INLINE_DATA_SIZE;
+> -	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
+>  	ext4_set_inode_flag(inode, EXT4_INODE_INLINE_DATA);
+> +	ext4_clear_inode_flag(inode, EXT4_INODE_EXTENTS);
 
-chattr should refuse this, but it succeeds, and df shows 8 blocks less.
-One extent can lose up to 32767 blocks, so in a loop an unprivileged
-user can use up the free space without owning any files. Enforced quota
-stops this at the limit.
+[Severity: Medium]
+Can lockless readers on weakly ordered architectures still see this inode as
+indirect block-mapped?
 
-Reproduced on an unmodified mainline kernel. With this patch, chattr
-fails with "Operation not supported" and no blocks are lost. chattr -e
-on a small written file still works, and the ext4_migrate KUnit tests
-pass.
+ext4_set_inode_flag() and ext4_clear_inode_flag() wrap set_bit() and
+clear_bit(), which provide no memory ordering relative to the plain stores
+to i_inline_off and i_inline_size.  Lockless readers such as
+ext4_iomap_begin_report() call ext4_has_inline_data(), which reads
+EXT4_INODE_INLINE_DATA and i_inline_off without smp_rmb() or READ_ONCE():
 
-Fixes: 996bb9fddd5b ("ext4: support simple conversion of extent-mapped inodes to use i_blocks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
----
-Christian's pending "ext4: don't fail FS_IOC_SETFLAGS after applying it"
-changes the same function and keeps the raw ee_len, so one of the two
-patches will need a small rebase:
-https://lore.kernel.org/linux-ext4/20261130-work-ext4-setflags_migrate-v1-2-80f1875cfadc@kernel.org/
+fs/ext4/ext4.h:ext4_has_inline_data() {
+	return ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA) &&
+	       EXT4_I(inode)->i_inline_off;
+}
 
- fs/ext4/migrate.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+CPU0 (pwrite)                     CPU1 (fiemap)
+ext4_create_inline_data()
+  ei->i_inline_off =3D ...
+  ext4_set_inode_flag(INLINE_DATA)
+  ext4_clear_inode_flag(EXTENTS)
+                                  ext4_iomap_begin_report()
+                                    ext4_has_inline_data() -> 0
+                                      (reads stale i_inline_off =3D=3D 0)
+                                    test_inode_flag(EXTENTS) -> 0
+                                      <-- treated as indirect blocks
 
-diff --git a/fs/ext4/migrate.c b/fs/ext4/migrate.c
-index 807bd30341e6..1f39dd93c37e 100644
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -680,7 +680,12 @@ int ext4_ind_migrate(struct inode *inode)
- 	if (eh->eh_entries == 0)
- 		blk = len = start = end = 0;
- 	else {
--		len = le16_to_cpu(ex->ee_len);
-+		/* An indirect map cannot describe unwritten blocks */
-+		if (ext4_ext_is_unwritten(ex)) {
-+			ret = -EOPNOTSUPP;
-+			goto errout;
-+		}
-+		len = ext4_ext_get_actual_len(ex);
- 		blk = ext4_ext_pblock(ex);
- 		start = le32_to_cpu(ex->ee_block);
- 		end = start + len - 1;
+A concurrent fiemap or read on arm64, PowerPC, or RISC-V can then report
+transient holes or skip inline-data reads.  Adding smp_wmb() before setting
+EXT4_INODE_INLINE_DATA (and pairing it with smp_rmb() and READ_ONCE() in
+ext4_has_inline_data()) would preserve the ordering for lockless readers.
 
-base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
--- 
-2.53.0
+>  	get_bh(is.iloc.bh);
+>  	error =3D ext4_mark_iloc_dirty(handle, inode, &is.iloc);
+> +	up_write(&EXT4_I(inode)->i_data_sem);
 
+[Severity: High]
+Can this race with ext4_do_update_inode() because ei->i_raw_lock is not hel=
+d?
+
+Concurrent callers such as touch_atime() during read() reach
+ext4_do_update_inode() -> ext4_fill_raw_inode() without i_rwsem, xattr_sem,
+or i_data_sem, synchronizing only on ei->i_raw_lock.  Zeroing
+raw_inode->i_block before ei->i_data opens a window for data corruption:
+
+CPU0 (pwrite)                     CPU1 (read -> touch_atime)
+ext4_create_inline_data()
+  memset(raw_inode->i_block, 0)
+                                  ext4_do_update_inode()
+                                    spin_lock(&ei->i_raw_lock)
+                                    ext4_fill_raw_inode()
+                                      copies stale ei->i_data into
+                                        raw_inode->i_block  <-- corrupt
+                                    spin_unlock(&ei->i_raw_lock)
+  memset(ei->i_data, 0)
+  ext4_set_inode_flag(INLINE_DATA)
+  ext4_clear_inode_flag(EXTENTS)
+  ext4_mark_iloc_dirty()          <-- skips i_block (inline data set)
+
+Because ext4_has_inline_data() is true by the time ext4_mark_iloc_dirty()
+runs, ext4_fill_raw_inode() skips copying ei->i_data, leaving the stale
+extent header bytes permanently in raw_inode->i_block as inline file data.
+
+If ext4_fill_raw_inode() instead runs between setting EXT4_INODE_INLINE_DATA
+and clearing EXT4_INODE_EXTENTS, it writes both flags into raw_inode->i_fla=
+gs.
+If that buffer reaches disk (in nojournal mode or if ext4_mark_iloc_dirty()
+fails), __ext4_iget() later rejects the inode with -EFSCORRUPTED.
+
+Holding ei->i_raw_lock across the non-sleeping updates (and zeroing ei->i_d=
+ata
+before raw_inode->i_block) before releasing it prior to ext4_mark_iloc_dirt=
+y()
+would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224180146.3171=
+463-1-foresthhys@163.com?part=3D1
