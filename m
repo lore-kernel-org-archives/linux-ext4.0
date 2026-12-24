@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114522;
-	b=MtQbe0Fwuh1NsgKOjYsajTm7SuW3lahaBAC3mO2XM6DEHzyiq5M4MrQ2XM1lqSXqd5D9
-	 Du8YlBoSjlY9qFpV2WNhjJTf4CSAnG6A5lGUYbMGTL4hnBglouN6EgwqHBwuybHKoQTy9
-	 rUZ2BoFnklA1ZsinvnneYHw7x9MsDwBgGN/Kfvudn+1rbzgSiLUxvOm0Nx3mbqxzK0u3n
-	 QSWf3qwTNs7d6M+67pfuRDB6enKcMd5ziDjCmyzS/MNEa4dA/b5RFK17QqZ/Pv9lGv1pL
-	 tbgH7ojk/8YSGxPOE2xOTEARYRwZ6TkVX5I3SaURmsVDOomAvnUkM1nivWyYS5glTlw==
+	t=1798114523;
+	b=eXw682bxnOAHNl0oQWpSsrFndc4SqhTlanWE/trIkiGKXoLJU9SHV8tks/mcK46HuuB1
+	 jTa7DJvVgJeBXrJEDOZhC8K+RxzaCFibBzwHj953oKFJXq2Fu9HoACCdRvNI+iysa0Wmu
+	 i2xTz30eX88DO6cW0nSvz2FJ+WfIDdQX+02O4qR1rbAqCZMl1kTo/vi7eWHipaW1QoVlt
+	 hvNPwFFbo+1U2jFsRAU2DKaChEMw8n3lKo4RXyWt82xApCJ1G16Jq/wGeOQ9zOlsXkDTt
+	 y7+A+Ty92FttvYW9tqOgJwSDV5edZojn+JHlPKpXjVNvKJz4FybXIM9a1fU559ShfMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114523;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hzf5i4Hsmk1zH+wNAmHo8RxycqqBBcUuPWzlxuw8M5I=;
-	b=g0xMho5Y4nKrBhwGQqHLcJLUPTjnujOKw7XNtI3io4jHSUfYsWwp3XGZhQckAsPi3UGb
-	 grIDEKI3uqN55F1GGNxSRn9kdHODiiaMDSkg0hi+d9nKpRp9ZNOCxJXeWuZFwP6ec+QrT
-	 p9nS3KvZK80g2TkWrpk5mFMQ7g4veqbdGFMMPTAwoQL8VTbqZ3O6mN99OqN29iy8le1/k
-	 AE8yuqWOspyeFt6ut5t6+OdX2yXnFHy1eMByRtnmiNYiXzf0h5nYXE6XsaPLg+qk7JHWo
-	 Yn+rFHEWGy44YJtopJi33W1Rv05HjEbnHyjN9sEHRg9K0QCTh7zHsS0p1ClixTcVBcg==
+	bh=3JTz2rVzGHVoGqGR/Aca4uXiAxCDLP0pVhE4lMEVN+o=;
+	b=mxpXtr5yjfg6ACM8GEHStfYL1OJRrqvY0UtVNrpPjrZLVW5U8d1Ktjs8m08PFg2GhmtJ
+	 euqnsJYs02MOGlkS7P0t02Cvqfi759X4298HutFVyjOnzEyr2DYWvbaxF5Pcar4WcPKX+
+	 sLhupBD9rALib1ya3qnkKswBWNNh1RrHp7JiPiKBJG/DCjlU1nbQpeO8HZV7z3VLKwIX8
+	 VgTDA13hVnLPUJRiGCIgi6oka3oE0okMaA59XOvHMLBgYj+bQ/AgZ8Ixdckb0pPlTOYfG
+	 lUayd29+OmB8RRwAnPg7Bo3GwXZ/bfjm++jQUTb6G173P/dcBkn1cSxl8ZFyRxAUF2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLjlw1OK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzpYB57z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C57606A31A;
-	Thu, 24 Dec 2026 12:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFCD606A31A;
+	Thu, 24 Dec 2026 12:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLjlw1OK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812DD1F000DA;
-	Thu, 24 Dec 2026 12:15:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzpYB57z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7F51F000DA;
+	Thu, 24 Dec 2026 12:15:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114521;
-	bh=hzf5i4Hsmk1zH+wNAmHo8RxycqqBBcUuPWzlxuw8M5I=;
+	s=k20260515; t=1798114523;
+	bh=3JTz2rVzGHVoGqGR/Aca4uXiAxCDLP0pVhE4lMEVN+o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LLjlw1OKHSjLg7rguVs9ou3xo8BuqaP9mALJR8SvgxTcAnrx5pkBvn/uln53hi7MD
-	 AlAACDAgCk6QL731Mw++Kb424ZjYFOSSUFLcjcebc2aEx+BdpEapRofHKLNkvyWast
-	 enDGhm9Ki6cLD2lZYzFsPF4J+bhsL3Dzr51xR/Pm617TFHlnNOAUk0ouvXEzGRlDJp
-	 DZ229uUEiPHCmT7TH2X29AFTK+S7qzyzRl3VsC4WffKdgnvZf+ASW6mlAW5HofL+es
-	 AaUjBjoMpcOLbuJ7pdyji3dKIV2LzjLdx4IB5PyXXATYaHN0csrRNWQQeive0avkVc
-	 RCufQq/pRgu0w==
-Message-ID: <sashiko-outbox-287288@kernel.org>
+	b=PzpYB57zrGh8a9vJLBb1TbqSyKxvUvZFQsxJXspSqLVdSI8hY1swbL+OgfhW/hUD8
+	 +faN/eJXaq6LNxIz0G0QwpFlpdBLg9K86iMHE+OuG1NZ6MmnITWaJfLRPz+jHb3b8c
+	 pEqTQfoX6Ta2D0AFJEhJCjSq9FMzDQ5+uGWtLioKoK9Ux0scXIvhpuA0t4GA2auM77
+	 lOGFcL4kkHNu759E7+5RIJkoXggF90a3MkekgI6V22XoXhosoGM7lEiwRTMtlMRx8Z
+	 QmEaK7KlF1r5MuNJQJst9l6QQAQx97lkuIxNBUPr4tZPkgmD1oG9ijd+lspWtzjckS
+	 GoKZu/OD2mkYQ==
+Message-ID: <sashiko-outbox-287289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 07/12] ocfs2: support read-only dquot
- lookup in ->acquire_dquot()
+Subject: Re: [f2fs-dev] [PATCH v4 08/12] jfs: protect dquot acquisition
+ against freezing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
  =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Chao
@@ -55,9 +55,9 @@ Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.a
  Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
  Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-8-yebin@huaweicloud.com>
+In-Reply-To: <20261223115636.275396-9-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-8-yebin@huaweicloud.com>
+ <20261223115636.275396-9-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -69,187 +69,148 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:19 +0000
+Date: Thu, 24 Dec 2026 12:15:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] ocfs2: racing readonly ocfs2_acquire_dquot() zeroes dq_off on
-  active dquot
-- [High] ocfs2: readonly ocfs2_acquire_dquot() returns positive status
-  to mlog_errno()
-- [High] ocfs2: stale DQ_FAKE_B from readonly lookup bypasses quota
-  enforcement
-- [High] ocfs2: missing memalloc_nofs_save() in ocfs2_acquire_dquot()
-- [Medium] ocfs2: stale dq_use_count from readonly lookup leaks global
-  quota entry
+- [High] jfs: deadlock on Q_XGETQUOTA/Q_XGETNEXTQUOTA on frozen fs
+  before patch 10
+- [Medium] jfs: sb_start_intwrite() in jfs_acquire_dquot() inverts
+  i_rwsem and rdwrlock
+- [Low] jfs: Fixes trailer cites 907f4554e252 instead of 115ff50bade0
 --
 
-commit 540023bb1b0057030de77865261fbcf35182b41d
+commit f1e35b32ca122ef7fe861eecd5f8e9caba553c44
 Author: Ye Bin <yebin10@huawei.com>
 
-ocfs2: support read-only dquot lookup in ->acquire_dquot()
+> jfs: protect dquot acquisition against freezing
+>
+> Writable quota acquisition may need to extend the quota file.
+> jfs_quota_write() calls jfs_get_block(..., create=3D1), which for a new
+> quota entry enters extAlloc() -> txBeginAnon().  txBeginAnon() sleeps on
+> log->syncwait while log_QUIESCE is set by jfs_freeze() until
+> jfs_unfreeze() clears it, and the acquisition path already holds
+> dquot->dq_lock and dqio_sem at that point.
+>
+> A read-only quota query on a frozen filesystem holds s_umount for reading
+> and waits for dq_lock/dqio_sem, while thaw_super() needs s_umount for
+> writing, so the blocked quota acquisition and thaw_super() deadlock.
+>
+> Protect non-read-only quota acquisition with sb_start_intwrite() before
+> dquot_acquire() takes dq_lock, matching the freeze protection added to
+> ext4.  If the filesystem is already frozen, the task now blocks before
+> taking any quota locks; otherwise freeze_super() waits for the acquisition
+> to finish before calling jfs_freeze() and setting log_QUIESCE.  Read-only
+> lookups skip the protection as they do not write the quota file.
+>
+> Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility int=
+o the filesystem")
+> Signed-off-by: Ye Bin <yebin10@huawei.com>
 
-This commit implements the read-only lookup path in ocfs2_acquire_dquot()
-by reading the global quota entry under shared locks without updating the
-on-disk use count or instantiating local quota state, and resetting dq_off
-before and after the read.
+[Severity: Low]
+Does the Fixes tag point to the right commit?
 
-> diff --git a/fs/ocfs2/quota_global.c b/fs/ocfs2/quota_global.c
-> index 3ac33ce14aebf..bcfacf42e795e 100644
-> --- a/fs/ocfs2/quota_global.c
-> +++ b/fs/ocfs2/quota_global.c
+907f4554e252 ("dquot: move dquot initialization responsibility into the
+filesystem") only moved existing vfs_dq_init() calls into filesystem
+methods.  The jfs_quota_write() path into extAlloc() -> txBeginAnon() was
+introduced earlier, so this should be:
+
+  Fixes: 115ff50bade0 ("JFS: Quota support broken, no quota_read and quota_=
+write")
+
+> diff --git a/fs/jfs/super.c b/fs/jfs/super.c
+> index e7b43c2860a33..176b32ed66a0a 100644
+> --- a/fs/jfs/super.c
+> +++ b/fs/jfs/super.c
 
 [ ... ]
 
-> @@ -834,9 +836,34 @@ static int ocfs2_acquire_dquot(struct dquot *dquot, =
-bool readonly)
+> @@ -821,6 +824,36 @@ static struct dquot __rcu **jfs_get_dquots(struct in=
+ode *inode)
+>  	return JFS_IP(inode)->i_dquot;
+>  }
 > =20
->  	trace_ocfs2_acquire_dquot(from_kqid(&init_user_ns, dquot->dq_id),
->  				  type);
-> -	if (readonly)
-> -		return -EOPNOTSUPP;
->  	mutex_lock(&dquot->dq_lock);
-> +	if (readonly) {
+> +static int jfs_acquire_dquot(struct dquot *dquot, bool readonly)
+> +{
+> +	int ret;
+> +
+> +	if (readonly)
+> +		return dquot_acquire(dquot, true);
+> +
+> +	/*
+> +	 * Quota acquisition may extend the quota file and start a JFS
+> +	 * anonymous transaction in extAlloc().  Take freeze protection
+> +	 * before dq_lock so we either finish before jfs_freeze() sets
+> +	 * log_QUIESCE or block before holding any quota locks.
+> +	 */
+> +	sb_start_intwrite(dquot->dq_sb);
+> +	ret =3D dquot_acquire(dquot, false);
+> +	sb_end_intwrite(dquot->dq_sb);
+> +	return ret;
+> +}
 
 [Severity: High]
-Can a racing read-only lookup clobber an active dquot and zero its dq_off?
+Can this cause an ABBA deadlock between s_umount and SB_FREEZE_FS on a
+frozen filesystem?
 
-In __dqget(), wait_on_dquot() drops dquot->dq_lock before testing
-!dquot_active(dquot), so a normal dqget() and a concurrent dqget_readonly()
-for the same inactive dquot can both enter ocfs2_acquire_dquot():
+At this point in the series, dquot_get_dqblk() and dquot_get_next_dqblk()
+still call dqget() with readonly set to false.  Because quotactl_cmd_write()
+returns 0 for Q_XGETQUOTA and Q_XGETNEXTQUOTA, quotactl() holds s_umount for
+reading without waiting for thaw and blocks in sb_start_intwrite():
 
-CPU0 (dqget)                      CPU1 (dqget_readonly)
-__dqget()                         __dqget()
-  wait_on_dquot(dquot)              wait_on_dquot(dquot)
-  !dquot_active(dquot) -> true      !dquot_active(dquot) -> true
-  ocfs2_acquire_dquot(..., false)   ocfs2_acquire_dquot(..., true)
-    mutex_lock(&dquot->dq_lock)
-    ... activates dquot, sets dq_off
-    mutex_unlock(&dquot->dq_lock)
-                                      mutex_lock(&dquot->dq_lock)
-                                      dquot->dq_off =3D 0
-                                      qtree_read_dquot(...)
-                                      dquot->dq_off =3D 0  <-- clobbers act=
-ive
-                                      mutex_unlock(&dquot->dq_lock)
+CPU0                              CPU1
+----                              ----
+lock(&sb->s_umount)
+                                  lock(sb_internal)
+lock(sb_internal)
+                                  lock(&sb->s_umount)
 
-Because the read-only branch does not recheck dquot_active(dquot) after
-taking dquot->dq_lock, it overwrites uncommitted local usage in
-dquot->dq_dqb and leaves the active dquot with dq_off =3D=3D 0.
+ *** DEADLOCK ***
 
-On the next __ocfs2_sync_dquot(), reading from offset 0 reads the global
-quota file header as a dqblk, and qtree_write_dquot() then inserts a
-duplicate quota entry under only a shared qinfo lock without preallocated
-blocks, corrupting global quota accounting and tree metadata.
+CPU0: quotactl(Q_XGETQUOTA) -> dquot_get_dqblk() -> dqget() ->
+      jfs_acquire_dquot() -> sb_start_intwrite()
+CPU1: freeze_super() [holds sb_internal] ...
+      thaw_super() -> super_lock(sb, SUPER_LOCK_EXCL)
 
-Checking if (dquot_active(dquot)) goto out; right after
-mutex_lock(&dquot->dq_lock) avoids this race.
+An unprivileged user can trigger Q_XGETQUOTA for their own UID or GID on a
+frozen JFS mount, wedging thaw_super() and any later s_umount lockers until
+reboot.  This is also a regression for already-allocated on-disk dquots that
+previously succeeded without calling commit_dqblk().
 
-> +		status =3D ocfs2_lock_global_qf(info, 0);
-> +		if (status < 0)
-> +			goto out;
-> +		status =3D ocfs2_qinfo_lock(info, 0);
-> +		if (status < 0)
-> +			goto out_global_ro;
-> +		/*
-> +		 * The global quota structure may have been deleted or relocated
-> +		 * by another node while this dquot sat on the free list.  Drop
-> +		 * the cached offset so qtree_read_dquot() searches for the entry
-> +		 * again instead of trusting a stale offset.
-> +		 */
-> +		dquot->dq_off =3D 0;
-> +		status =3D qtree_read_dquot(&info->dqi_gi, dquot);
-
-[Severity: High]
-Can qtree_read_dquot() self-deadlock on dquot->dq_lock during direct reclai=
-m?
-
-qtree_read_dquot() and find_tree_dqentry() allocate with GFP_KERNEL while
-ocfs2_acquire_dquot() holds dquot->dq_lock, the global quota inode lock and
-ip_alloc_sem, and the qinfo lock without a memalloc_nofs_save() scope:
-
-ocfs2_acquire_dquot(..., true)
-  mutex_lock(&dquot->dq_lock)
-  ocfs2_lock_global_qf(info, 0)
-  qtree_read_dquot()
-    kmalloc(..., GFP_KERNEL)
-      <direct reclaim>
-        ocfs2_evict_inode() -> ocfs2_delete_inode()
-          dquot_initialize() -> dqget()
-            wait_on_dquot(dquot)
-              mutex_lock(&dquot->dq_lock)  <-- self-deadlock
-
-If reclaim evicts an unlinked or orphaned inode referencing the same
-inactive dquot, wait_on_dquot() deadlocks on dquot->dq_lock; for a different
-dquot, ocfs2_lock_global_qf() fails down_write_trylock(&ip_alloc_sem) with
--EBUSY and lockdep reports an fs_reclaim inversion.
-
-Wrapping the dquot->dq_lock section in memalloc_nofs_save() and
-memalloc_nofs_restore(), as generic dquot_acquire() does, prevents reclaim
-reentrancy on both the read-only and normal paths.
-
-> +		/*
-> +		 * The dquot stays inactive, so ocfs2_release_dquot() will not
-> +		 * clear the cached offset.  Reset it so a later normal acquire
-> +		 * searches for the entry again instead of trusting a stale
-> +		 * offset.
-> +		 */
-> +		dquot->dq_off =3D 0;
-
-[Severity: High]
-Does leaving DQ_FAKE_B set on the inactive dquot bypass later quota
-enforcement?
-
-When the entry is absent on disk, fails to read, or has zero limits,
-qtree_read_dquot() sets DQ_FAKE_B in dquot->dq_flags.  The dquot stays
-cached on free_dquots with DQ_FAKE_B set; if another cluster node then
-configures non-zero limits, a later normal acquire loads those limits via
-qtree_read_dquot(), which never clears DQ_FAKE_B when limits are non-zero.
-
-With DQ_FAKE_B still set on an active dquot, dquot_add_space() and
-dquot_add_inodes() skip all soft and hard quota limit checks, and
-qtree_release_dquot() deletes the configured on-disk quota entry when the
-last node releases it with zero usage.
-
-Clearing DQ_FAKE_B before calling qtree_read_dquot() (or in
-qtree_read_dquot() when non-zero limits are loaded) avoids carrying stale
-DQ_FAKE_B state across lookups.
+Later commit "quota: use read-only dquot lookup for quota queries" switches
+these queries to dqget_readonly(), so ordering that patch before this one
+would avoid breaking bisect and stable backports.
 
 [Severity: Medium]
-Can a stale OCFS2_DQUOT(dquot)->dq_use_count leak a global quota entry?
+Does taking sb_start_intwrite() here invert lock ordering with both the
+regular-file i_rwsem class and JFS_IP(inode)->rdwrlock under CONFIG_LOCKDEP?
 
-qtree_read_dquot() loads dqb_use_count into OCFS2_DQUOT(dquot)->dq_use_count
-via ocfs2_global_disk2memdqb(), and the read-only path leaves it non-zero on
-the cached dquot.  If another node deletes the entry before a normal acquire
-here, qtree_read_dquot() zeroes dquot->dq_dqb but leaves dq_use_count stale.
+Inside sb_start_intwrite(), jfs_quota_write() takes inode_lock() on the
+quota inode (sharing &jfs_fs_type.i_mutex_key) and calls jfs_get_block()
+under IWRITE_LOCK(ip, RDWRLOCK_NORMAL).  Meanwhile jfs_rename() calls
+dquot_initialize(new_ip) while holding both locks on new_ip:
 
-The normal acquire path then increments the stale count and writes an
-inflated dqb_use_count to the newly created entry, so its on-disk use count
-never drops back to 0 on release and the global quota entry is permanently
-leaked.
+CPU0                              CPU1
+----                              ----
+lock(sb_internal)
+                                  lock(&jfs_fs_type.i_mutex_key)
+                                  lock(&jfs_ip->rdwrlock)
+lock(&jfs_fs_type.i_mutex_key)
+lock(&jfs_ip->rdwrlock)
+                                  lock(sb_internal)
 
-Resetting OCFS2_DQUOT(dquot)->dq_use_count =3D 0 before qtree_read_dquot()
-avoids carrying the stale count over.
+ *** DEADLOCK ***
 
-> +		ocfs2_qinfo_unlock(info, 0);
-> +out_global_ro:
-> +		ocfs2_unlock_global_qf(info, 0);
-> +		goto out;
-> +	}
+CPU0: jfs_open() -> dquot_file_open() -> jfs_acquire_dquot() ->
+      jfs_quota_write() -> inode_lock() -> jfs_get_block()
+CPU1: vfs_rename() -> jfs_rename() -> IWRITE_LOCK(new_ip) ->
+      dquot_initialize() -> jfs_acquire_dquot() -> sb_start_intwrite()
 
-[Severity: High]
-Will jumping directly to out: log an error and return a positive byte count
-on every successful read-only lookup?
-
-On success, qtree_read_dquot() returns info->dqi_entry_size (88 bytes for
-OCFS2) rather than 0.  Jumping straight to out: with that positive status
-causes mlog_errno(status) to emit an unratelimited ML_ERROR printk and makes
-ocfs2_acquire_dquot() return 88 instead of 0.
-
-Because the dquot stays inactive, every repeated query re-enters this path
-and floods the kernel log.  Clamping if (status > 0) status =3D 0; after
-qtree_read_dquot() fixes both the return value and the log spam.
+jfs_setattr() hits the same i_rwsem inversion via notify_change().  While
+VFS holds SB_FREEZE_WRITE across these operations so this does not deadlock
+at runtime, normal quota workloads will trigger lockdep circular locking
+splats.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D7
+96-1-yebin@huaweicloud.com?part=3D8
