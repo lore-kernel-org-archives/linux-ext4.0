@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798074235;
-	b=BO1HzddA1QBxWCAmw/cuWZNwXX24MbBv6/IuCmaspAExsUJzUQG8jGkoeueIuHbAVzOZ
-	 FtDhg+Gwfwu2KbNn/eR8ndJOM88BwrxgA2UNlaWnwWPadimKAcN7Y4lQMGHxEPbXywd4Z
-	 TXXi6dN3TgLn8BAZ6EhofpMU6PG5e2zJA7ux78FcIFffmzLtkpbsNrPe/LhE+XgubixYo
-	 tccRlHe8wkxstv4lyd3/qEd42LhXXGOaHEvZkT3u956u+946Ba1z5J++TsHlmLYGUmTfL
-	 gP7ezGtIcHDMuUcn2ynMsk78Rcg0b1YcYhgF1BipHztb1fwKYcEEOCmgmPovgig5Uvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074235;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XywFQ0aDL4z6cwDJfFJoudq32XeWhD3vhu74E6vjVBk=;
-	b=X8Eyp1pyqAywMAEc7LXkcllo3HI01eJCHKaZa3tkV0q6wO72P8K3bMW+rReU1X42iuyD
-	 YdoJad2vrsPOLDZPdi4P06TPo5SSPMmc+aDWY7rqT82DX5a33ir86EESfpsh5pBca5yad
-	 AxGgRlco5Eml9zGu1QT7d0E4sAh/OOrvYpE+DUFjN4mGAyCiMc/xT7d4P42AcepmZUfdf
-	 eqIk9FaCDTTBUo+6BpKgCPjcXVIyAu35ig12yRQUQ2w8cR7MRoj2WDC43LYgsgpWQiixv
-	 DqIzQizLv9VvfkfsyOG6NewerNapmb5l58JdFMHsIvSFkARRJW+doQfMDwIJfZNRFeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwIMIqZi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798075142;
+	b=JDowRZx974CXmMsxQmt2fFQtAB6ZQldyoI5+ao4a3fBMC4NGaHg1kzGeYtZnQsU1ITQo
+	 6+Q/K37gfgQERH2A5sIVeCM4SCVY8QDyFhUXjX1iwVwAKK+KlbBE0n64xxWL4CWxINOu/
+	 hpiB66k9fFQD8XjpryLDCTz8lAKQarMLLp+ttW9iik6joZugPKWY4iapBvlgrlwEpK0OB
+	 3SnjFk9jaAf+9aIEv77Xbic3cIIi2JlomHtp1qHfxbYW1F9SiLtjhM7ec8NdYdA3hjiTF
+	 lbNRl9CpEVYMXg68WN8TLlY0bCiBgh8s2MizYAvOrU4dDtMmdov+0uEdQdiiZ0A9Hwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075142;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pn0SJjKgT6nD05v53h1G5hVFh+UWCNoGzCysIA+A+UY=;
+	b=3hq6qnuNKeLcBfdNpUuUHLzKxqerdu+VnBns/yklu2RTB9c2E4teuol5ZuEAdZc+RO0x
+	 0qlvF6gFQEjOaFd642JWVm3dRqbcc3hdDHI9IZ8w+YfyYgrVzhEHRPgweKTMRTBYdhZPV
+	 kGM0cA650teCxZXOI+16c3w6J4DClRFTIKYykzSye8kb75Jjo+zR8boPxaPlbZimaq0hp
+	 hF3Sk1SmIGWL8gkHbYXIYkTIvB5FLkEox+Il4bQExzWHJxnu7ENFb778TnSEx3RKgUC29
+	 bWQkvX5U/Czbuq4EZMBC8GE0OAOOKEXtRMsrfB/Cit4v3cYPequnVBE42F2UBMHFxZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVIBHZUc;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF77C606A68F;
-	Thu, 24 Dec 2026 01:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2AA606A31A
+	for <linux-ext4@vger.kernel.org>; Thu, 24 Dec 2026 01:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwIMIqZi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798074235;
-	b=Nio6tRWt5smTBnI3z5CW9uO0kgJs5aezOr5RqX4gs/ZArBIZh6OKwS8zv9OANZ5I7J3v
-	 Xo8mHR44hNiOTmIalXtef55E9UVh0Oevo1nUZijnlbN5T6A+B+eXIAG/Iz3sC1bQMmUdi
-	 8T41Ws7Figzct0Rhdwt7HsEK7gM4Ge7KY4cpSL5b/rml3KiMJdtHXNHa6gmHO1gENkK0J
-	 QWaDrD1pd4vWLquIkwHfPoiAPMzT2p5tWKMYSyRnpFoJdybu6tDmOmtEn51QIneZJtIjU
-	 tji3+LpQ/IO31J4lpcuZV8AQ9d492zcYjNBf/e2A7KXLsh0D4iI+pgEw1UK20yOTxyQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798074235;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XywFQ0aDL4z6cwDJfFJoudq32XeWhD3vhu74E6vjVBk=;
-	b=0b1YbWq4i/OjVjIboUs7lhW8MAvK72w9i/eMQCi5FX6ej4YWTw3jNcZal+ANv7yEtq25
-	 POFfD+F5VD/SJxZwPzVYdqKKAqxpbrjNGyXwJw52YsIiRO92C1zwzBc476kT4ELA8GqT3
-	 fjzikenIVeoay2LG4V1v44wnjAJHk3dtIS3KkjuZY2RcKaRVq4kj8FjkGvpJ7El5lpiFZ
-	 xWBj0gDlxjFVc20iEvemTXJf2x37X8NIt0O0pzjyPwrmlT+Gz7qkeSj2YatsLjtk5CH4S
-	 qqrkYEgFnWZqW8EC/NO2WFWHFA8I6Mo6KPvNKGG9i4OyY+abCt6lA5mIzI/ZI+055oA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 30A6D1F000DB;
-	Thu, 24 Dec 2026 01:03:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVIBHZUc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367071F000D9;
+	Thu, 24 Dec 2026 01:19:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798074235;
-	bh=XywFQ0aDL4z6cwDJfFJoudq32XeWhD3vhu74E6vjVBk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CwIMIqZi1Yd2xQVEkqwrfHQmV+3ITESaPmTphsGk5P/OgDxLZaeQUCNKGsC6hWs+p
-	 52TIgra4LqlkcJdK4xan++WWVgvEwK7VvsE/+KVa/uBGeHP/P/CEnn1hPHK5jSjfyv
-	 IMk+dQu6J+l3qPhghx3fzzel5Yl3VGdDfF4nqpWvR6412tQfMqGWpGHjK7twRnI3/r
-	 cFDYCcUzxw2IO9dSiNVxgb0Jrz6m0fbcNIn3UnWsO83G3wZ9u+4CXEbZT4wXOvyqbz
-	 GkOsMq1W1xq/IwRE/5FxGF54oZt4TA22NhPxJB2M/1mYAFssEIdsuXPWD6UrhbeF/F
-	 1UUJweJZ36Jzw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B375D57269;
-	Thu, 24 Dec 2026 01:03:54 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 10:03:57 +0900
-Subject: [PATCH 6/7] ext4: search before the goal when allocating in fast
- commit replay
+	s=k20260515; t=1798075142;
+	bh=Pn0SJjKgT6nD05v53h1G5hVFh+UWCNoGzCysIA+A+UY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BVIBHZUcg5G4xw4QOX+7vhljT1Q9hqg0Upjl6vN3GpLyvQTQfJx1hnB6+ndXpp7UC
+	 cWx2K1UpK9cJ1cIy1tKSmHa/sXlU67Ev/qn4J0ltnr1iB1e4Qlq19/L9WD6kJwSBrU
+	 C05mgYRwxIBuzOEAq3Fv2OGVzaKW7+C7RNBR5QbPYzZJMHEfGP3M+8AjmK5LUzMJmV
+	 5E3UBUr/TPsMAtkKnZU9TQss6UAkSBz8ZcjEIa8KzoQB5iEZAa8X2vpz90ILOQ4ckj
+	 5El4iYRC97RO5oM2Mz3nQYWdvb6brVlmcSyf8M7Ts4oxwwVMgnYZex3aoFZCxpWy88
+	 lLU/+0eDUgSjQ==
+Message-ID: <sashiko-outbox-286693@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/7] ext4: don't allocate a block twice in fast commit
+ replay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daejun Park" <daejun7.park@samsung.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20261224-ext4-fc-replay-blocks-v1-4-d7d9c0b6c54f@samsung.com>
+References: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
+ <20261224-ext4-fc-replay-blocks-v1-4-d7d9c0b6c54f@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -83,74 +61,160 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-ext4-fc-replay-blocks-v1-6-d7d9c0b6c54f@samsung.com>
-References: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
-In-Reply-To: <20261224-ext4-fc-replay-blocks-v1-0-d7d9c0b6c54f@samsung.com>
-To: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, 
- Harshad Shirwadkar <harshadshirwadkar@gmail.com>, 
- Daejun Park <pdaejun@gmail.com>, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798074231; l=1612;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=ztK0WJEQWZASjk9Vj7C8OUDONC2+kfcbSw12Hnfu1g0=;
- b=DzPjG8GH2HGblZEKSxwARSLSUB83rE0E7ulCvhh6Ji+Oih7zGcZGAz2/HdiBy3n077ej7LPdK
- d+F1aFuCPSEA6VSplpzMssSv8KtdgvyvDA76ZRAUK68Fghcy+EF0OSU
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 01:19:00 +0000
 
-From: Daejun Park <daejun7.park@samsung.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ext4: EXT4_FREE_BLOCKS_METADATA check un-excludes dir/symlink
+  tree blocks
+- [Medium] ext4: fc_regions tombstones cause O(N^2) replay scans and
+  GFP_NOFS krealloc
+- [Low] ext4: EXT_MAX_BLOCKS sentinel in ext4_fc_replay_forget_alloc()
+  collides
+--
 
-ext4_mb_new_blocks_simple() starts at the goal block. Commit
-19a043bb1fd1 ("ext4: try all groups in ext4_mb_new_blocks_simple") made
-it walk through all groups, but it never returns to the clusters before
-the goal in the first group. If only those are free, it fails with
-ENOSPC.
+commit 6d154e3474046eba1bdd538e1a9cb44bf36fab54
+Author: Daejun Park <daejun7.park@samsung.com>
 
-This makes the journal recovery fail, and the file system cannot be
-mounted after a crash. It needs an almost full file system and a replay
-that allocates a block. I triggered it with reserved_clusters set to 0.
+ext4: don't allocate a block twice in fast commit replay
 
-Visit the first group once more at the end, from its first cluster.
+This commit records blocks returned by ext4_mb_new_blocks_simple() in
+fc_regions during fast commit replay and forgets them when
+ext4_free_blocks() frees them as metadata on non-EA inodes.
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Not fixed here: if a corrupted bitmap has block 0 free, the allocator
-can return block 0 without an error. A goal in a later group can already
-do that without this patch.
----
- fs/ext4/mballoc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 14de6744c1b08..867bbe10ff241 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
 
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 20466c0b6f..05ba42aaad 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -6188,7 +6188,8 @@ ext4_mb_new_blocks_simple(struct ext4_allocation_request *ar, int *errp)
- 
- 	ar->len = 0;
- 	ext4_get_group_no_and_offset(sb, goal, &group, &blkoff);
--	for (nr = ext4_get_groups_count(sb); nr > 0; nr--) {
-+	/* The last round searches the clusters before the goal in its group. */
-+	for (nr = ext4_get_groups_count(sb) + 1; nr > 0; nr--) {
- 		bitmap_bh = ext4_read_block_bitmap(sb, group);
- 		if (IS_ERR(bitmap_bh)) {
- 			*errp = PTR_ERR(bitmap_bh);
+[ ... ]
 
--- 
-2.43.0
+> @@ -2438,6 +2438,27 @@ bool ext4_fc_replay_check_excluded(struct super_bl=
+ock *sb, ext4_fsblk_t blk)
+>  	return false;
+>  }
+> =20
+> +/*
+> + * Let the simple allocator return blocks again that it allocated and th=
+at the
+> + * replay then freed as metadata. Keep the regions that tags recorded. W=
+ithout
+> + * them, a second replay after a crash can give a tree block in use to a=
+nother
+> + * file.
+> + */
+> +void ext4_fc_replay_forget_alloc(struct super_block *sb, ext4_fsblk_t bl=
+ock,
+> +				 unsigned long count)
+> +{
+> +	struct ext4_fc_replay_state *state =3D &EXT4_SB(sb)->s_fc_replay_state;
+> +	struct ext4_fc_alloc_region *region;
+> +	int i;
+> +
+> +	for (i =3D 0; i < state->fc_regions_valid; i++) {
+> +		region =3D &state->fc_regions[i];
+> +		if (region->lblk =3D=3D EXT_MAX_BLOCKS &&
+> +		    in_range(region->pblk, block, count))
+> +			region->len =3D 0;
+> +	}
+> +}
 
+[Severity: Low]
+Can region->lblk =3D=3D EXT_MAX_BLOCKS collide with a tag-recorded region f=
+rom
+PASS_SCAN?
 
+ext4_fc_replay_scan() passes the raw on-disk le32_to_cpu(ex->ee_block) from
+EXT4_FC_TAG_ADD_RANGE straight into ext4_fc_record_regions() without checki=
+ng
+that it is below EXT_MAX_BLOCKS.  On a corrupted or crafted journal with
+ee_block =3D=3D 0xffffffff, an earlier metadata free overlapping region->pb=
+lk
+would zero region->len and un-exclude that tag region, letting replay
+allocations reuse its blocks before the tag is processed.
+
+Since region->lblk is not read anywhere else, an explicit flag in
+struct ext4_fc_alloc_region (or rejecting ee_block =3D=3D EXT_MAX_BLOCKS du=
+ring
+scan) would avoid the sentinel collision.
+
+[ ... ]
+
+> diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+> index 322b4d42f19f3..3d825173d43aa 100644
+> --- a/fs/ext4/mballoc.c
+> +++ b/fs/ext4/mballoc.c
+> @@ -6220,10 +6220,14 @@ ext4_mb_new_blocks_simple(struct ext4_allocation_=
+request *ar, int *errp)
+>  	}
+> =20
+>  	block =3D ext4_group_first_block_no(sb, group) + EXT4_C2B(sbi, i);
+> +	/* Replay can clear this bit again. Keep the cluster excluded. */
+> +	*errp =3D ext4_fc_record_regions(sb, ar->inode->i_ino, EXT_MAX_BLOCKS,
+> +				       block, 1, 1);
+> +	if (*errp)
+> +		return 0;
+>  	ext4_mb_mark_bb(sb, block, 1, true);
+>  	ar->len =3D 1;
+> =20
+> -	*errp =3D 0;
+>  	return block;
+>  }
+
+[Severity: Medium]
+Will appending every replay allocation to fc_regions without reusing
+forgotten slots cause quadratic scans and high-order GFP_NOFS allocation
+failures on large fast commit logs?
+
+ext4_fc_replay_forget_alloc() leaves region->len =3D 0 tombstones in place,=
+ and
+ext4_fc_record_regions() always appends to fc_regions_valid.  Every candida=
+te
+zero bit in ext4_mb_new_blocks_simple() scans all of fc_regions_valid via
+ext4_fc_replay_check_excluded(), and every non-EA metadata free scans it
+again, giving O(N^2) work during crash recovery with many directory or exte=
+nt
+tree splits.
+
+Because ext4_fc_record_regions() grows a physically contiguous kmalloc array
+in 4-entry steps under GFP_NOFS, a large replay can also hit costly
+high-order allocations or -ENOMEM mount failures (and repeated tail zeroing
+in __do_krealloc() under init_on_alloc=3D1 once the buffer exceeds 8 KB).
+Compacting or reusing forgotten slots and switching to kvrealloc() with
+geometric growth would avoid both.
+
+[ ... ]
+
+> @@ -6759,6 +6763,10 @@ void ext4_free_blocks(handle_t *handle, struct ino=
+de *inode,
+>  	}
+> =20
+>  	if (sbi->s_mount_state & EXT4_FC_REPLAY) {
+> +		/* A worker frees EA inodes. The region list has no lock. */
+> +		if ((flags & EXT4_FREE_BLOCKS_METADATA) &&
+> +		    !ext4_test_inode_flag(inode, EXT4_INODE_EA_INODE))
+> +			ext4_fc_replay_forget_alloc(sb, block, count);
+>  		ext4_mb_mark_bb(sb, block, count, false);
+>  		return;
+>  	}
+
+[Severity: Medium]
+Can the EXT4_FREE_BLOCKS_METADATA check un-exclude a live extent tree block
+when freeing data extents of a directory or symlink inode?
+
+In fs/ext4/extents.c, get_default_free_blocks_flags() sets
+EXT4_FREE_BLOCKS_METADATA for S_ISDIR and S_ISLNK inodes, and
+ext4_remove_blocks() passes those flags to ext4_free_blocks() when freeing
+leaf data extents.
+
+ext4_fc_replay_del_range() does not restrict DEL_RANGE replay to regular
+files.  On a crafted or corrupted journal with a DEL_RANGE tag targeting a
+directory or symlink inode, ext4_ext_remove_space() can split an extent usi=
+ng
+a block from the cleared range and then free the data range with
+EXT4_FREE_BLOCKS_METADATA set, un-excluding the live tree block and allowing
+the next allocation to overwrite it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-ext4-fc-re=
+play-blocks-v1-0-d7d9c0b6c54f@samsung.com?part=3D4
