@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114523;
-	b=eXw682bxnOAHNl0oQWpSsrFndc4SqhTlanWE/trIkiGKXoLJU9SHV8tks/mcK46HuuB1
-	 jTa7DJvVgJeBXrJEDOZhC8K+RxzaCFibBzwHj953oKFJXq2Fu9HoACCdRvNI+iysa0Wmu
-	 i2xTz30eX88DO6cW0nSvz2FJ+WfIDdQX+02O4qR1rbAqCZMl1kTo/vi7eWHipaW1QoVlt
-	 hvNPwFFbo+1U2jFsRAU2DKaChEMw8n3lKo4RXyWt82xApCJ1G16Jq/wGeOQ9zOlsXkDTt
-	 y7+A+Ty92FttvYW9tqOgJwSDV5edZojn+JHlPKpXjVNvKJz4FybXIM9a1fU559ShfMA==
+	t=1798114524;
+	b=EEyhKZD7iyHWRNlHU86kSRxn7i6x+bKpyNlEjMtZe8MYEvpAEa6K6KNr8+QAanXp5Cc9
+	 b9Te7EuSuPq5P165xg7kSlRREBxlT08I+rEHpoTaKc79Su2jW/++DNAvU2DnsKqPimXvT
+	 A+ecyTH6kL4qKt3Ag9PnQUiZnzKeKS251aDJH6SS1XLoTBCg/pue4X+UdIuhmTtlimemv
+	 KeUsqJ/tDC0Nz4er6pOmt2UPzEYGIHTMUtoFb892nk34GDnbClJObjK4GVoBdJhaw/bd3
+	 TpWI8Lbmoe/0d2hfOSFh5ulIAmAoZ3V9zOKIXr7N8N7xvzAYaQHIdsCDHeyyS3wsNMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114524;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3JTz2rVzGHVoGqGR/Aca4uXiAxCDLP0pVhE4lMEVN+o=;
-	b=mxpXtr5yjfg6ACM8GEHStfYL1OJRrqvY0UtVNrpPjrZLVW5U8d1Ktjs8m08PFg2GhmtJ
-	 euqnsJYs02MOGlkS7P0t02Cvqfi759X4298HutFVyjOnzEyr2DYWvbaxF5Pcar4WcPKX+
-	 sLhupBD9rALib1ya3qnkKswBWNNh1RrHp7JiPiKBJG/DCjlU1nbQpeO8HZV7z3VLKwIX8
-	 VgTDA13hVnLPUJRiGCIgi6oka3oE0okMaA59XOvHMLBgYj+bQ/AgZ8Ixdckb0pPlTOYfG
-	 lUayd29+OmB8RRwAnPg7Bo3GwXZ/bfjm++jQUTb6G173P/dcBkn1cSxl8ZFyRxAUF2A==
+	bh=Yf5lSHM8qFRb+aoJVqDzcIw3B0NXNzxYDcJlUIsHM1k=;
+	b=F5b//cjR0fej1J+8AoqV36LgOCN21iTuxBNcb0dd9uXTFaxvgapIdyBtWQjJPfwjDzQu
+	 Bf08SM7Bf8Pj51wQ7256xVqDoE4mUa8mNvLz/lbiqSR2M29kDaY+emGP0zSf69HShdMOi
+	 osVRobSEwPboYOLxoigYCn1EIprtKVyJ9AYieyxfeWTX5Q7T1o7RRCEKkZkGsy3DKueM7
+	 /d4O80HOVZeAHhS5mgyXZrSJs8NlZ6J4Sae9QA3fWLXWaFY9xIC8s4xnMDwY/JWZnqUgQ
+	 054MZ7Oc5boB3J5NOS7BAZq48Enk625APMVfpmoO9qzEJY0+yPnQHG/f+fkrmyqpG7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzpYB57z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMd3Wgzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFCD606A31A;
-	Thu, 24 Dec 2026 12:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE6A606A31A;
+	Thu, 24 Dec 2026 12:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzpYB57z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7F51F000DA;
-	Thu, 24 Dec 2026 12:15:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMd3Wgzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939D41F000DB;
+	Thu, 24 Dec 2026 12:15:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114523;
-	bh=3JTz2rVzGHVoGqGR/Aca4uXiAxCDLP0pVhE4lMEVN+o=;
+	s=k20260515; t=1798114524;
+	bh=Yf5lSHM8qFRb+aoJVqDzcIw3B0NXNzxYDcJlUIsHM1k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PzpYB57zrGh8a9vJLBb1TbqSyKxvUvZFQsxJXspSqLVdSI8hY1swbL+OgfhW/hUD8
-	 +faN/eJXaq6LNxIz0G0QwpFlpdBLg9K86iMHE+OuG1NZ6MmnITWaJfLRPz+jHb3b8c
-	 pEqTQfoX6Ta2D0AFJEhJCjSq9FMzDQ5+uGWtLioKoK9Ux0scXIvhpuA0t4GA2auM77
-	 lOGFcL4kkHNu759E7+5RIJkoXggF90a3MkekgI6V22XoXhosoGM7lEiwRTMtlMRx8Z
-	 QmEaK7KlF1r5MuNJQJst9l6QQAQx97lkuIxNBUPr4tZPkgmD1oG9ijd+lspWtzjckS
-	 GoKZu/OD2mkYQ==
-Message-ID: <sashiko-outbox-287289@kernel.org>
+	b=MMd3WgzrICe3tyRz/xW2HnTnkz2AM8mFMptwkubrnF3EK/AxS6W7r95gmH/z8N6QF
+	 OqfhlaydfUzPZat0z4QroUWezmsTfAFyym8uE5lzwOXFoTQDMz50GujnKdQeeY6z8Y
+	 /04PcWaBzjISPoUZr0958wVou/hoKSCQDPsUXlfoMf6R/tBKxuOtHk2pogvR7cjPt6
+	 n3Ybdye0oD1mVoLcMNLPLLnINX8z6rQt5LxS8mMNpZS03NOtX+2FZ+F4oe/z1oowbo
+	 8WwqyHf1lxJwzyb+SXKkYLeiNq3k1ZKAxU/r+bsnX39T5JBBORDoNiLVJUfu+y9604
+	 3KWgHvaVYdkCQ==
+Message-ID: <sashiko-outbox-287290@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [f2fs-dev] [PATCH v4 08/12] jfs: protect dquot acquisition
+Subject: Re: [f2fs-dev] [PATCH v4 09/12] ext2: protect dquot acquisition
  against freezing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ye Bin" <yebin@huaweicloud.com>, "Jan Kara" <jack@suse.cz>,
@@ -55,9 +55,9 @@ Cc: "Ritesh Harjani" <ritesh.list@gmail.com>, "Baolin Wang" <baolin.wang@linux.a
  Zhao" <heming.zhao@suse.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, linux-ext4@vger.kernel.org, "Joel
  Becker" <jlbec@evilplan.org>
-In-Reply-To: <20261223115636.275396-9-yebin@huaweicloud.com>
+In-Reply-To: <20261223115636.275396-10-yebin@huaweicloud.com>
 References: <20261223115636.275396-1-yebin@huaweicloud.com>
- <20261223115636.275396-9-yebin@huaweicloud.com>
+ <20261223115636.275396-10-yebin@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -69,68 +69,58 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:15:21 +0000
+Date: Thu, 24 Dec 2026 12:15:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] jfs: deadlock on Q_XGETQUOTA/Q_XGETNEXTQUOTA on frozen fs
-  before patch 10
-- [Medium] jfs: sb_start_intwrite() in jfs_acquire_dquot() inverts
-  i_rwsem and rdwrlock
-- [Low] jfs: Fixes trailer cites 907f4554e252 instead of 115ff50bade0
+- [High] ext2: ext2_acquire_dquot() deadlocks with thaw_super() on quota
+  queries
+- [Medium] ext2: ext2_acquire_dquot() SB_FREEZE_FS still leaves dirty
+  quota buffers
+- [Low] ext2: inaccurate Fixes trailer citing 907f4554e252 instead of
+  1e8b212fe5dc
 --
 
-commit f1e35b32ca122ef7fe861eecd5f8e9caba553c44
+commit 3bb5b5f402f6098a184ed71e73101d4b3856a6c7
 Author: Ye Bin <yebin10@huawei.com>
 
-> jfs: protect dquot acquisition against freezing
+> ext2: protect dquot acquisition against freezing
 >
-> Writable quota acquisition may need to extend the quota file.
-> jfs_quota_write() calls jfs_get_block(..., create=3D1), which for a new
-> quota entry enters extAlloc() -> txBeginAnon().  txBeginAnon() sleeps on
-> log->syncwait while log_QUIESCE is set by jfs_freeze() until
-> jfs_unfreeze() clears it, and the acquisition path already holds
-> dquot->dq_lock and dqio_sem at that point.
+> Writable open reaches dquot_initialize() through dquot_file_open() without
+> holding any superblock write (freeze) protection.  Quota acquisition may
+> write the quota file through ext2_quota_write(), which can dirty quota fi=
+le
+> buffers after the filesystem reached SB_FREEZE_COMPLETE and violate the
+> freeze snapshot.
 >
-> A read-only quota query on a frozen filesystem holds s_umount for reading
-> and waits for dq_lock/dqio_sem, while thaw_super() needs s_umount for
-> writing, so the blocked quota acquisition and thaw_super() deadlock.
->
-> Protect non-read-only quota acquisition with sb_start_intwrite() before
-> dquot_acquire() takes dq_lock, matching the freeze protection added to
-> ext4.  If the filesystem is already frozen, the task now blocks before
-> taking any quota locks; otherwise freeze_super() waits for the acquisition
-> to finish before calling jfs_freeze() and setting log_QUIESCE.  Read-only
-> lookups skip the protection as they do not write the quota file.
+> Add ext2-specific dquot_operations with ext2_acquire_dquot() that takes
+> sb_start_intwrite() before dquot_acquire() takes dquot->dq_lock for
+> non-read-only acquisitions, matching the freeze protection used by other
+> write operations.  Read-only lookups do not write the quota file and skip
+> the protection.
 >
 > Fixes: 907f4554e252 ("dquot: move dquot initialization responsibility int=
 o the filesystem")
 > Signed-off-by: Ye Bin <yebin10@huawei.com>
 
 [Severity: Low]
-Does the Fixes tag point to the right commit?
+Does the Fixes tag point to the right commit?  At 907f4554e252 ("dquot:
+move dquot initialization responsibility into the filesystem"), ext2 did
+not support filesystem freezing yet.  Freezing support was added later, so
+this should probably be:
 
-907f4554e252 ("dquot: move dquot initialization responsibility into the
-filesystem") only moved existing vfs_dq_init() calls into filesystem
-methods.  The jfs_quota_write() path into extAlloc() -> txBeginAnon() was
-introduced earlier, so this should be:
+  Fixes: 1e8b212fe5dc ("ext2: Implement freezing")
 
-  Fixes: 115ff50bade0 ("JFS: Quota support broken, no quota_read and quota_=
-write")
-
-> diff --git a/fs/jfs/super.c b/fs/jfs/super.c
-> index e7b43c2860a33..176b32ed66a0a 100644
-> --- a/fs/jfs/super.c
-> +++ b/fs/jfs/super.c
-
-[ ... ]
-
-> @@ -821,6 +824,36 @@ static struct dquot __rcu **jfs_get_dquots(struct in=
-ode *inode)
->  	return JFS_IP(inode)->i_dquot;
+> diff --git a/fs/ext2/super.c b/fs/ext2/super.c
+> index fa688e89ddf41..04dc5a846f7bd 100644
+> --- a/fs/ext2/super.c
+> +++ b/fs/ext2/super.c
+> @@ -349,6 +349,35 @@ static struct dquot __rcu **ext2_get_dquots(struct i=
+node *inode)
+>  	return EXT2_I(inode)->i_dquot;
 >  }
 > =20
-> +static int jfs_acquire_dquot(struct dquot *dquot, bool readonly)
+> +static int ext2_acquire_dquot(struct dquot *dquot, bool readonly)
 > +{
 > +	int ret;
 > +
@@ -138,10 +128,9 @@ ode *inode)
 > +		return dquot_acquire(dquot, true);
 > +
 > +	/*
-> +	 * Quota acquisition may extend the quota file and start a JFS
-> +	 * anonymous transaction in extAlloc().  Take freeze protection
-> +	 * before dq_lock so we either finish before jfs_freeze() sets
-> +	 * log_QUIESCE or block before holding any quota locks.
+> +	 * Writable open can reach quota acquisition without freeze
+> +	 * protection.  Take it before dq_lock so writing the quota file
+> +	 * cannot race with freezing.
 > +	 */
 > +	sb_start_intwrite(dquot->dq_sb);
 > +	ret =3D dquot_acquire(dquot, false);
@@ -150,67 +139,59 @@ ode *inode)
 > +}
 
 [Severity: High]
-Can this cause an ABBA deadlock between s_umount and SB_FREEZE_FS on a
-frozen filesystem?
+Can this deadlock with thaw_super() when an unprivileged user runs
+Q_XGETQUOTA on a frozen ext2 filesystem?
 
-At this point in the series, dquot_get_dqblk() and dquot_get_next_dqblk()
-still call dqget() with readonly set to false.  Because quotactl_cmd_write()
-returns 0 for Q_XGETQUOTA and Q_XGETNEXTQUOTA, quotactl() holds s_umount for
-reading without waiting for thaw and blocks in sb_start_intwrite():
+quotactl_cmd_write() returns 0 for Q_XGETQUOTA, so quotactl() holds
+down_read(&sb->s_umount) without waiting for thaw.  dquot_get_dqblk()
+still calls dqget() with readonly=3Dfalse, blocking in sb_start_intwrite()
+while thaw_super() waits for down_write(&sb->s_umount):
 
 CPU0                              CPU1
 ----                              ----
-lock(&sb->s_umount)
-                                  lock(sb_internal)
-lock(sb_internal)
-                                  lock(&sb->s_umount)
+lock(SB_FREEZE_FS) [frozen]
+                                  down_read(&sb->s_umount)
+                                  sb_start_intwrite(sb)
+down_write(&sb->s_umount)
 
  *** DEADLOCK ***
 
-CPU0: quotactl(Q_XGETQUOTA) -> dquot_get_dqblk() -> dqget() ->
-      jfs_acquire_dquot() -> sb_start_intwrite()
-CPU1: freeze_super() [holds sb_internal] ...
-      thaw_super() -> super_lock(sb, SUPER_LOCK_EXCL)
+CPU0: thaw_super() -> super_lock(sb, SUPER_LOCK_EXCL)
+CPU1: quotactl(Q_XGETQUOTA) -> dquot_get_dqblk() -> dqget() ->
+      ext2_acquire_dquot()
 
-An unprivileged user can trigger Q_XGETQUOTA for their own UID or GID on a
-frozen JFS mount, wedging thaw_super() and any later s_umount lockers until
-reboot.  This is also a regression for already-allocated on-disk dquots that
-previously succeeded without calling commit_dqblk().
-
-Later commit "quota: use read-only dquot lookup for quota queries" switches
-these queries to dqget_readonly(), so ordering that patch before this one
-would avoid breaking bisect and stable backports.
+The later commit "quota: use read-only dquot lookup for quota queries"
+switches dquot_get_dqblk() and dquot_get_next_dqblk() to dqget_readonly(),
+so ordering it before this patch would avoid a bisect regression and
+prevent a deadlock if this patch is backported on its own.
 
 [Severity: Medium]
-Does taking sb_start_intwrite() here invert lock ordering with both the
-regular-file i_rwsem class and JFS_IP(inode)->rdwrlock under CONFIG_LOCKDEP?
+Does taking only sb_start_intwrite() still allow a writable open to leave
+dirty quota buffers and a dirty quota inode after SB_FREEZE_COMPLETE?
 
-Inside sb_start_intwrite(), jfs_quota_write() takes inode_lock() on the
-quota inode (sharing &jfs_fs_type.i_mutex_key) and calls jfs_get_block()
-under IWRITE_LOCK(ip, RDWRLOCK_NORMAL).  Meanwhile jfs_rename() calls
-dquot_initialize(new_ip) while holding both locks on new_ip:
+freeze_super() runs sync_filesystem() before locking SB_FREEZE_FS, so a
+writable open that enters ext2_acquire_dquot() in that window is not
+blocked:
 
 CPU0                              CPU1
-----                              ----
-lock(sb_internal)
-                                  lock(&jfs_fs_type.i_mutex_key)
-                                  lock(&jfs_ip->rdwrlock)
-lock(&jfs_fs_type.i_mutex_key)
-lock(&jfs_ip->rdwrlock)
-                                  lock(sb_internal)
+freeze_super()
+  sync_filesystem(sb)
+                                  dquot_file_open()
+                                    ... -> ext2_acquire_dquot()
+                                      sb_start_intwrite(sb)
+                                      ext2_quota_write()
+                                        mark_buffer_dirty()
+                                        mark_inode_dirty()
+                                      sb_end_intwrite(sb)
+  sb->s_writers.frozen =3D SB_FREEZE_FS
+  sb_wait_write(sb, SB_FREEZE_FS)
+  ext2_freeze(sb)                 <-- does not sync inodes or bdev
 
- *** DEADLOCK ***
-
-CPU0: jfs_open() -> dquot_file_open() -> jfs_acquire_dquot() ->
-      jfs_quota_write() -> inode_lock() -> jfs_get_block()
-CPU1: vfs_rename() -> jfs_rename() -> IWRITE_LOCK(new_ip) ->
-      dquot_initialize() -> jfs_acquire_dquot() -> sb_start_intwrite()
-
-jfs_setattr() hits the same i_rwsem inversion via notify_change().  While
-VFS holds SB_FREEZE_WRITE across these operations so this does not deadlock
-at runtime, normal quota workloads will trigger lockdep circular locking
-splats.
+Unlike journaled filesystems, ext2_freeze() never calls sync_inodes_sb()
+or sync_blockdev().  This leaves an inconsistent freeze snapshot and lets
+background writeback write to the frozen block device; flushing them in
+ext2_freeze() or taking SB_FREEZE_WRITE on writable open closes the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223115636.2753=
-96-1-yebin@huaweicloud.com?part=3D8
+96-1-yebin@huaweicloud.com?part=3D9
