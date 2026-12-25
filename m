@@ -1,88 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199284;
-	b=NDNkJBdp2XdakkN0UOwm6X6/kdAUsYUZXNfGvr1uBGTkhgdLpy70A2SmRhMXpZN/k6BT
-	 nOYIMNcGwHXTS1XGGPijUGU9TKxCZSVwMfNTjEFPgHzdykf7V3jnNNda7bpA7/PiFA0Os
-	 01ClBS7P/U1zWEgLOhSdLqwC3t5oxPJfTEaFis5DwkQehE9oy2tMZkdVS1xjC47swvIkM
-	 JOakoaZT1HTJQ8IeedjRUnNL8BbxZGKr++6/LHWv7n1OzREKH28oOY2R19g7HGzq3v8Li
-	 RK5rJlzacJveuzmLkItasRUut3nkyZ61ETzsGykkKdZ4w1V6MxX6OwIt8dusYlrlwnA==
+	t=1798234329;
+	b=CNX/HCkGTH6vfZWwfJY0P+tERl8td8dVPysvhTkkrUCSPnVD9/4tHmhwj1S/5QgIZ2Wy
+	 LmVOfFdZC6oKys0/EmfX+nVRcF851Jl3eI886Wa/gJZGgPHr0c1egpfrrnjR7z4f++dNC
+	 3/vT8n35XKNjNjfxPfkQrj6JrsCPHH0WltunBktD1D+/tN0ldMMACFR7Fev5wYiCQGAVL
+	 nH7X9avnk01ZeGaSClMgObLQLGnDVQ5ZTLdK5byKvZ2yeCVUSqaCrVnQSrxBLK/fhJyWb
+	 DYln3uOcH6fipDa8T8zuBSApYV8B2LzYJU6wTntGkSKeEbPg41YDN3DPm2jB/Z5m1sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798234329;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZlB6FHBbNlGyXehfF1DgAQ5AtqCFbqVxJU7SDsM7wBI=;
-	b=I6HDgBOkenDwLUcCC2CinktANldYgIdnRTjF3RxFCIeTm6azvnqBQuKFW9NwdIJhNkKS
-	 PDRSWJNMFbWopFPxBLUGKFKH0a+hRx2huPlFFqiokGBCJWzNqNSCGVmrkmrVkFY3eGZUY
-	 2QGV+iY4t+2mFg0fc29nBgnPhhiP6YCBV0Et2f6y1F6911Q/n4fJRHEvt9P3/814nlCkZ
-	 GDX8T2kraTtm+nsrKg7GxFKv4lDuJQScdBP8Rc5uuEi+mk0jThJsv/Azfj3NDvw1VK9Hf
-	 MGYmN9+V8JZimAnAJSWX24uQpa+XKUyTfabfKUW+pB2TXhqL3C1z1govZ6Vs/M4TOhA==
+	bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=;
+	b=TAzeLoioYGhRaq8vAa9FiXTI89pRPx+qoRra4oQ7W+kWmwkUrnnjNH6zhj9OQnVrVyPw
+	 ZOc5fe4Q6HXKYPltc7F17kYDWJnKpeoznPWeFSm8RHkexWJ8gK1gyDndxWC6/40X0dFLg
+	 5g66Jz0FmevmffWZMDcw5PozfUWs20Itk3ICfjJNkyTcxL0e380MpFMJLCJivYhEztch1
+	 wr2CdMD5sZa4Fr3uNT8kF22DerVKk4MsuBwV46O+wWKwt2D8DMEQxdne3khbYEep8VZdV
+	 9i5AmfjLkFPjPkj5ns2of57YVJzlMXEwLcKk4U32KlsHUpW1cYImbIJXoxFHTU4+FkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Xcn/P6VC";
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=ten.jp;
+	spf=pass smtp.mailfrom=ten.jp;
+	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b="jSmTnzT/";
+	arc=none smtp.remote-ip=103.189.189.57
+Received: from b.same.jp (b.same.jp [103.189.189.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D53606A31A
-	for <linux-ext4@vger.kernel.org>; Fri, 25 Dec 2026 11:48:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D53606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68759606A327;
+	Fri, 25 Dec 2026 21:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68759606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xcn/P6VC
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f76f7542edso25320135ad.1
-        for <linux-ext4@vger.kernel.org>; Fri, 25 Dec 2026 03:48:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798199283; x=1798804083; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZlB6FHBbNlGyXehfF1DgAQ5AtqCFbqVxJU7SDsM7wBI=;
-        b=Xcn/P6VChl/R+GrtbUSzMC0Qf7xSv/PybBIi4JxtPvD9Pxwf5LviNQK5AoVie5kkG5
-         gU0+Y1hmbizv1NqovFEr12eG+qP1jhA/ZgJM70b7IRrvHH39/l3Q0768RGismm0ulogZ
-         PPevrX1x87IXOj6puAqejAm7KfDyz50xRJczdZVyygjMxoxgCAEGkhpvvfa2tEJV5RK/
-         oSfRqiGfKUMd4ueNsBf4SZDH/3b35QMskI87g3uzR0vMes1qCD/NQ2mVD9giDl/N8o8c
-         Zsunp2IHpHil/t4VXcHIGCIASWuKUHTCQpDiT6Cj+TjpR6YexKCvucDD+fj66htjPAIi
-         Jplw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798199283; x=1798804083;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZlB6FHBbNlGyXehfF1DgAQ5AtqCFbqVxJU7SDsM7wBI=;
-        b=GPt/x2g9eVtximpXSZAwgDeYCCDtVCNxde4H0sICx0Axbf3k6DZF7M9guiy7zd7/o1
-         3PaBABmGXfr2ayQuDh9biwyz/UtW2yxJ6L4XNdIPzEO5aQ05q2ErAGy3Tcx7L7iml+3I
-         0dGtRqbShTcg6ZDk38EnwSIHpHbwIasDX7glPZhkf2N3sLhIAQMJDgVhDmX6XGvlbOTK
-         j+Tt94bE2bDd/NNtkuU6M43yeD72V+QkXqfkq13xL6CGTgSb2NKdlIIwo81OeWM8BOvl
-         0gmifDjbfuon/A48amGMTKSAwkjqlBXIgbE57ZRRiYuu6l4bYNuvfqeQ7AvIeAyGSWpA
-         NXqw==
-X-Forwarded-Encrypted: i=1; AL+hErH4N+q5H43s26GqCvoQOcxGuC7fdBlteWQ65CtninRi36BJNcQlartS0GUHTKHUHRX23DjNr0MeGvzI@vger.kernel.org
-X-Gm-Message-State: AB4q+uGl7a4wyOwRK4tivivQaM/ZETaetF9xdkdj9zsl2PEYxUqVrQh7
-	9WLWLM7W5MKiHMW3ems2QWYPgwi9W48m+uD/hsfrCHA4Kzu37SgqBvSKUFTIVQ==
-X-Gm-Gg: AZFdTZcuP09a7w/El9Ptqip0ssQGJD14N+cna5EcM/Wu+Kl7Smqc0KJXEq3zvtA2MrS
-	NzXEtPqOSepkDl9fZgXz/ib23qiw1j1GiVrSWdi1Jeiv0e7x8qpR/abUr5JM160e9G9D0YhWboo
-	+0VHAFyZ3qQQEvUK9XIKGRRtEeUdMKyibbT08e26Dms1P7NqqQ3gU7ujwV0qRUuQJvwgKt4Sw6e
-	n2GeDN2J5x/ziWZBTGgJhMe+bzarxSCbjij/pQOyR1Dzjn6Fy6Q7YCVulca17QEwiKn+zzCu28u
-	vcro15HI2FUifwJY1Kljkc4USHy2fhz/FW8nd1Kx7k/la76Q0WkBoz5x11CJX3gaTA/al299qP3
-	VRo/F4aAtRgt322pGrHu3Ep/qL10QAiGvFrVP8fdH1hrZvEoK5QpNQUhENoF2Rr4FxcjRPpXEt6
-	EfXwkx/Hq5ybyIYV4xEcy4dO4vZCIv5+S4QIkWeBj9Vx9zf9L4hO+V6ub7PzGPUES81SKgr9ORg
-	63Z4VrHWOGq6gyDRBdtgPdIUEB+xMObJvotJKf7tEJNtL6PBxlufFAwoEH8erIIXtnfLdbPx5Cm
-	5M75MDoYhjyU+XQ1z0kozya8FMcuRbE9Q3AmGwlUG9L4PUdtfcKG/pqoyjODI2UP6Sgrjw==
-X-Received: by 2002:a17:90b:52cc:b0:3bb:74d4:63fe with SMTP id 98e67ed59e1d1-3bbbbad09b3mr10331109a91.62.1798199282766;
-        Fri, 25 Dec 2026 03:48:02 -0800 (PST)
-Received: from [192.168.50.131] ([101.71.39.207])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a24bsm15112208a12.5.2026.12.25.03.47.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 03:48:02 -0800 (PST)
-Message-ID: <ebae3567-a458-4e21-b877-da29c947ca51@gmail.com>
-Date: Fri, 25 Dec 2026 19:47:54 +0800
+	dkim=pass (2048-bit key) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=jSmTnzT/
+Received: from b.same.jp (localhost [127.0.0.1])
+	by b.same.jp (HAKO) with ESMTP id 3BD3E1626F0;
+	Sat, 26 Dec 2026 06:32:01 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
+	:content-transfer-encoding:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
+	 bh=tHjIQmEQ/RQIAWQ3BTQK1no/TOe00F6JYNFqTbita2Q=; b=jSmTnzT/SSMc
+	Pu6VH0BBXW2Pwfuh4MA1iSr5iZgqvrjCyJnulF2bfw3H+uxhPJAT7PCFX2NRIZ5F
+	Wty4NEw5e73bV3+cP6shDXC0bXpbwvtxRAnRpEmb8ObblxL9XEl1Hs9WnbxtxhD/
+	dZPTEbhcRKNPwrqyE0O6idzHyKbc1bNIDtc5dW7mylUphRDPbMNUmI+6QepzJH1D
+	rzE3/FZgt8T4AGV6fyt2jofefO1EhmcZhcN7yJ/nxYoVAn2ClVANT7QCN431H4OK
+	WfnYVLeng32ivE+d78ywhU/8XOwNFaW6TuY/luIrP2DKhXoilAPDkpeFDKpIeceH
+	1c+jZsfs5g==
+From: haru@ten.jp
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Zhang Yi <yi.zhang@huaweicloud.com>,
+	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking to-be-converted unwritten IOs
+Date: Sat, 26 Dec 2026 06:31:50 +0900
+Message-ID: <20261225213152.13218-1-haru@ten.jp>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -92,171 +74,79 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 07/14] ext4: add support to track convert pending
- ranges in ext4_map_blocks()
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhang Yi <yi.zhang@huaweicloud.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/20/2026 4:20 PM, Ojaswin Mujoo wrote:
-> Introduce a new get block flag to indicate that the caller is about to
-> issue IO over unwritten ranges and hence wants them to be marked as
-> convert pending. This allows upcoming changes to query such ranges before
-> trying to zero them out in endio.
-> 
-> We need to be careful to always add the CONVERT_PENDING extent status entry
-> under i_data_sem because the upcoming changes will use that sem to
-> serialize with the endio zeroout path.
-> 
-> Co-developed-by: Zhang Yi <yi.zhang@huaweicloud.com>
-> Signed-off-by: Zhang Yi <yi.zhang@huaweicloud.com>
-> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+On Sun, Dec 20, 2026 at 01:50:12PM +0530, Ojaswin Mujoo wrote:
+>   Patch 1: disable zeroout, this can be backported by distros as a quick fix
 
-Thank you for the update. This looks good to me.
+Hi Ojaswin,
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Thanks for working on this.  We build our own 7.3 packages and still hit
+the bug on 7.3.11.
 
-> ---
->   fs/ext4/ext4.h              |  9 ++++++++-
->   fs/ext4/inode.c             | 39 ++++++++++++++++++++++++++++++---------
->   include/trace/events/ext4.h |  1 +
->   3 files changed, 39 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> index dc2c181337a1..46a237decceb 100644
-> --- a/fs/ext4/ext4.h
-> +++ b/fs/ext4/ext4.h
-> @@ -749,6 +749,12 @@ struct ext4_new_flex_group_data {
->    */
->   #define EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF	0x1000
->   
-> +/*
-> + * This range will get converted from unwritten to written soon due to endio
-> + * conversion.
-> + */
-> +#define EXT4_GET_BLOCKS_CONVERT_PENDING	0x2000
-> +
->   /*
->    * The bit position of these flags must not overlap with any of the
->    * EXT4_GET_BLOCKS_*.  They are used by ext4_find_extent(),
-> @@ -767,7 +773,8 @@ struct ext4_new_flex_group_data {
->    */
->   #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
->   				 EXT4_EX_NOFAIL |\
-> -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
-> +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
-> +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
->   
->   /*
->    * Flags used by ext4_free_blocks
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index 922ba406fdc5..52ac425b2cff 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -745,6 +745,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
->   
->   	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
->   			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
-> +	if (status == EXTENT_STATUS_UNWRITTEN &&
-> +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
-> +		status = EXTENT_STATUS_CONVERT_PENDING;
->   	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
->   			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
->   	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
-> @@ -796,7 +799,6 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->   
->   	KUNIT_STATIC_STUB_REDIRECT(ext4_map_blocks, handle, inode, map, flags);
->   
-> -	map->m_flags = 0;
->   	ext_debug(inode, "flag 0x%x, max_blocks %u, logical block %lu\n",
->   		  flags, map->m_len, (unsigned long) map->m_lblk);
->   
-> @@ -821,7 +823,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->   	else
->   		ext4_check_map_extents_env(inode);
->   
-> -create_retry:
-> +retry:
-> +	map->m_flags = 0;
-> +	map->m_len = orig_mlen;
->   	/* Lookup extent status tree firstly */
->   	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
->   		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
-> @@ -887,7 +891,8 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->   		if (ret != 0)
->   			goto out;
->   
-> -		if (!(flags & EXT4_GET_BLOCKS_CREATE))
-> +		if (!(flags & (EXT4_GET_BLOCKS_CREATE |
-> +			       EXT4_GET_BLOCKS_CONVERT_PENDING)))
->   			goto out;
->   		/*
->   		 * If we need to convert written extent to unwritten or
-> @@ -898,10 +903,28 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->   		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
->   			goto out;
->   		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
-> -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
-> -		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
-> +		    (flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
-> +			      EXT4_GET_BLOCKS_CONVERT_PENDING) &&
-> +		     !(flags & EXT4_GET_BLOCKS_CONVERT))) {
-> +			/*
-> +			 * If the extent status tree changed since the lookup,
-> +			 * the mapping is stale and must be looked up again.
-> +			 */
-> +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
-> +				down_read(&EXT4_I(inode)->i_data_sem);
-> +				if (map->m_seq !=
-> +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
-> +					up_read(&EXT4_I(inode)->i_data_sem);
-> +					goto retry;
-> +				}
-> +				ext4_es_mark_convert_pending(inode, map->m_lblk,
-> +						map->m_len, map->m_pblk);
-> +				up_read(&EXT4_I(inode)->i_data_sem);
-> +			}
-> +
->   			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
-> -			map->m_flags |= EXT4_MAP_MAPPED;
-> +			if (flags & EXT4_GET_BLOCKS_CREATE)
-> +				map->m_flags |= EXT4_MAP_MAPPED;
->   			goto out;
->   		}
->   	} else if (retval == 0) {
-> @@ -944,9 +967,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
->   	 */
->   	if (map->m_seq != READ_ONCE(EXT4_I(inode)->i_es_seq)) {
->   		up_write(&EXT4_I(inode)->i_data_sem);
-> -		map->m_flags = 0;
-> -		map->m_len = orig_mlen;
-> -		goto create_retry;
-> +		goto retry;
->   	}
->   	retval = ext4_map_create_blocks(handle, inode, map, flags);
->   	up_write((&EXT4_I(inode)->i_data_sem));
-> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> index 4313694cd4e9..fb18fdcb3003 100644
-> --- a/include/trace/events/ext4.h
-> +++ b/include/trace/events/ext4.h
-> @@ -46,6 +46,7 @@ struct partial_cluster;
->   	{ EXT4_GET_BLOCKS_CONVERT_UNWRITTEN,	"CONVERT_UNWRITTEN" },  \
->   	{ EXT4_GET_BLOCKS_ZERO,			"ZERO" },		\
->   	{ EXT4_GET_BLOCKS_IO_SUBMIT,		"IO_SUBMIT" },		\
-> +	{ EXT4_GET_BLOCKS_CONVERT_PENDING,	"CONV_PENDING" },		\
->   	{ EXT4_EX_NOCACHE,			"EX_NOCACHE" })
->   
->   /*
-> 
+First the backport.  7.3 is a longterm kernel now, projected EOL October
+2028 [1].  On 18 November you were thinking of patch 1 plus Zhang Yi's
+POC fixes for 7.3.y.  Is that still the plan?  If so, could patch 1 get
+a stable tag in v4?
+
+If it goes that way, please also include the free count change from
+his second POC [2].  It's not in v3, and patch 1 alone wasn't enough for
+us.  We do get ENOSPC instead of a silent loss, but we also get it
+when blocks that were just freed would have been enough.  And if the
+file is opened again after the error was reported once, fsync() returns
+0.  dpkg does it that way: sync_file_range(), result ignored, then
+open() and fsync().  When we wrote files like that on 7.3.10, some were
+lost and only sync_file_range() ever returned an error.  With the count
+change on top, and Jose's exception for EXT4_MB_USE_RESERVED, every
+write went through.
+
+Now the other two data-loss paths.  Line numbers are fs/ext4/ in v7.4,
+and they match a79543c10b20.
+
+1) EDQUOT ends up in the same fallback (extents.c:3512), regardless of
+free space.  A sync direct write converts its extent in the writer's
+context, so a hard quota limit applies (workers and root are exempt).
+If the split needs a tree block and the file owner is at the limit,
+dquot_alloc_block() refuses it (mballoc.c:6284), and the rest of the
+extent gets zeroed and marked written.  A concurrent direct write still
+returns success, but the data read back is zeros.
+
+From reading v3, the refused write now fails if there is another
+conversion pending in the extent, and its range stays marked (patch 8:
+"we just don't clear it at all on dio errors").  After that, any later
+write to the rest of the extent that needs a block fails too, even with
+nothing in flight.  You called these leftover marks a known trade-off on
+21 December.  That's fair if it takes an I/O error to get them, but at a
+quota limit they are not rare.
+
+2) Once a conversion has failed and fsync() has reported so, rewriting
+the same cached page doesn't help.  The buffer_head path, still the
+default, cleared the unwritten bit before the I/O (inode.c:2460) and
+nothing sets it again.  The buffer is still mapped, so the new write
+doesn't ask for a mapping (inode.c:1386), writeback thinks the block
+doesn't need one (inode.c:2315), and it is never converted.  fsync()
+returns 0, and after the page leaves the cache the data reads as zeros.
+Today a failed split already reaches this state if the extent ends past
+i_size, since it isn't zeroed then (extents.c:3885).  With patch 1 it
+always does.
+
+Would you prefer these fixed in v4, or in separate patches?
+
+We saw both in QEMU (x86-64, no KVM, 4 KiB blocks) with our 7.3.10
+packages; fs/ext4, fs/iomap and fs/quota match upstream.  For 1) we
+silently lost 38 of 156 blocks in one run and 98 in the next,
+with 98% of the filesystem free.  For 2) it was the page in all 12 files
+we tried.  We only read mainline and v3, we didn't run them.
+
+I don't have a reproducer or a patch to send. We experimented with
+always splitting before the I/O, for direct writes too, and that fixed both,
+but then writeback can fail with EDQUOT.
+
+I used Claude for the analysis and the testing.
+
+Thanks,
+Haru
+
+[1] https://www.kernel.org/category/releases.html
+[2] https://lore.kernel.org/r/9be1cb3e-4417-4609-bc0d-67dcfa24aa10@huaweicloud.com
 
