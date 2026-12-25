@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798195182;
-	b=dZS5WJSQLNl7fbZR6/hVIhudRdwxCK/VbPgg7M+snO2NM1DuwsumlwhWpX2TO160VIky
-	 HApR5JazdnC7Nfbb4fAyjKuB5jXlnM5MKX5QPFnn45PmWIOhIbRgKVmChl5EOwfua4tKU
-	 b+8WqhNBvPtSC6Ha0i0+2H5YdUYR4TK6sArBMDfHDx92ifVwmCD+k378cjsiCMU7XMgMI
-	 6RaYVUtAvGVChaj/sRap6OiZ3uNpCxSg4+mAAMrHrdCzSPRYHiA/SARlWjTqBJbhOgZen
-	 +rb2GwWlVq5N5jeoUzZMf9V97PWh0rjnqqfq20G+/YvMDeH1+wSuzoU1iq9ncesJBtA==
+	b=kwizONwhZnLQVh2C13YmevirHOMsOLq+K2jhum2k5+f/16GWABe2BvIyPyx/tCwfyPuY
+	 fCBVlXsy7rtFxq7K71meyCcPYQeF6AiwS1BBjNzmQV71S9x4IhLJcKmQWRh7rfFz9xt+G
+	 T/RXXY2npn+XNEe3Vdnnmganuec96q6Rk82F7CWVt1sT9b34bKg+IUs4RV1jcCIBqtqVd
+	 rwUFeU/U11yCjnj/CALNrw7b/K1vcALn35TyB89bgTbNFIYKW0/VwZHQGOuTYUZE/fEp7
+	 agWOBoQqhpgQHOcwOeIO/xjyuWKsGZkk7j4rIcr1uhDMhF4kTXwep4ooRSedNL8iVpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798195182;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5cgMxYaFhRfwhANl8l1natBWxPIUgWPh85Fg05r5fu4=;
-	b=Se9rBeHyMPzzgDwrlE3CKO+uWFmjWJ2C+MmDisiqR1BsUKJyXHc5l8ETfNSblFRkyk69
-	 OUFw1huQPnuJzqz5BDEm6ndv3yWtFyoENVH/lv7Vb7xXeNBmrPDnPt20IcOyO0Xu74w79
-	 ZpNuegg+YIj0/K5GXmfoCUBWoi6rJ+3k/+31CcZO2nK117R4xz4uKFXGqmHzOzf/JFDpC
-	 n1shUxiQ0bkx+3k3ul0DrZ9v/wrFvmgj1SLkElvoxJD22t/mkXU0oo8TlBRU9G7qr8U7T
-	 T/M+bAVz96biFlsIGDrdJ6wKz3mUx5zKqTPGnKteEMy1TdNgn9dgvYKnxAxokISVcMA==
+	bh=NBAGsiD2xAmGfMRNC+ItmTySMCTY8t+P77W5WoK2JKY=;
+	b=zZkYXoHrTe6cEkHfX6VOmCkItkko+RvVfgK6EcV+SNg6kTeb0TJVUF6U/o9A9eZjsj14
+	 uSLFBWx5ojFdeycSKhoFC+0U7xFmgU5L8WHm9Oc/YkAz1C9TBSu/NhLXCfZynP+BBaBj1
+	 I8SzSkJsjZoZucaEa38xt9A/xfFBUGzeqhaORZe97E50WXaR8I+riNCc8DrK4H1R6nRvx
+	 vf32pMPPH+IMFJdq5/YECDXDw2Twe/QGCEvCQF76ixm8kJcZL+CXoN7HQ89uQfD7N9O1W
+	 1BIEZY7CzP1hh6GBybjvpppbS7F2z4R19BShnVSOUE2r9SXJKXEMLtb3mbLqxUkwgdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jfx0DGmM;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gubHQgVZ;
 	arc=none smtp.remote-ip=220.197.31.5
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C233606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361D0606A320;
 	Fri, 25 Dec 2026 10:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C233606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 361D0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jfx0DGmM
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gubHQgVZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5c
-	gMxYaFhRfwhANl8l1natBWxPIUgWPh85Fg05r5fu4=; b=Jfx0DGmMR3snSPgRhy
-	B5tNkJ/00NJBVTD6PdrYsXJzs/H3ErbCO2wGwDUGar3UkTVtaia9X2iTsTMBEa7d
-	HXCZ8cJ5T/m6B1R4CTPGZ1NY7ELKUNuMtesTzhisxkSe34iysUYHyOvo1SKzAjqT
-	kxy4ZVJzpxfB8XKnvG+UX1g3s=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=NB
+	AGsiD2xAmGfMRNC+ItmTySMCTY8t+P77W5WoK2JKY=; b=gubHQgVZbG/o8v+nx4
+	N2MGkAR5XyBX2NOSGsmu2B7zoYgJrWCXxFaTkr2hlDGBuo+6CarRRujYtHJxmU8G
+	3Nt+2UZV5KwRxJn9yK56gnMbDK6lA9lWWyBwMBvOe9l3jOwWTzCOQNcPWb7PsCtY
+	aIqUsl+0cD8CJaCixC9OF72h8=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnD0y+Ry5rz4N2SQ--.49301S2;
-	Fri, 25 Dec 2026 18:38:55 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX3czERy5rtcveQw--.41175S2;
+	Fri, 25 Dec 2026 18:39:01 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
 To: linux-fsdevel@vger.kernel.org,
 	linux-ext4@vger.kernel.org,
@@ -55,10 +55,11 @@ Cc: ebiggers@kernel.org,
 	ritesh.list@gmail.com,
 	yi.zhang@huawei.com,
 	viro@zeniv.linux.org.uk,
-	brauner@kernel.org
-Subject: [PATCH v4 0/2] fs: verify holes in block-backed fs-verity reads
-Date: Fri, 25 Dec 2026 10:38:54 +0000
-Message-Id: <20261225103854.2552691-1-shawnq1@163.com>
+	brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/2] fs: verify holes in block_read_full_folio
+Date: Fri, 25 Dec 2026 10:39:00 +0000
+Message-Id: <20261225103900.2552712-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
@@ -70,22 +71,72 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD0y+Ry5rz4N2SQ--.49301S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrWry8Kw1rurWxWry3XFy8uFg_yoWxArb_u3
-	93A3ZFvF4fJFsrGFsrAws0qrWrtayjg3Wv9390qr13C3y2yr4rZ3Z0yF1jvw18Jw4F9a93
-	G3Z0va1vyw1avjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8AgA7UUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8R9ndWsuR79RaAAA34
+X-CM-TRANSID:_____wAX3czERy5rtcveQw--.41175S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4xWF1fGr4rGrWDZF45GFg_yoW8tF17pF
+	9Yka95Aws5WFyxWw10vF1SvF18tasxur4UGFWkZ343X3Z5XFnFgryUtw4DuFWUtrnxXanY
+	qFn5Ga4fuF18uFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrpnQUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QVpd2suR8VRwgAA3+
 
-Block-backed fs-verity reads must verify zero-filled holes against the
-Merkle tree. The generic block_read_full_folio() hole path and ext4's
-mapped-prefix path can otherwise return in-file holes without verification.
+block_read_full_folio() zeroes unmapped buffers and marks them uptodate
+without checking their contents against an fs-verity Merkle tree. A later
+read can therefore return a hole whose zeroes do not match the
+authenticated file data.
 
-Patch 1 is unchanged from v3 and carries Eric Biggers' Reviewed-by. Patch 2
-clarifies the partial-folio cases and the EOF rule in its commit message.
+For an fs-verity inode whose folio begins before EOF, obtain the verity
+info and verify each in-file hole buffer after zeroing it. Leave holes beyond EOF
+unverified, and preserve the existing error handling for failed block maps.
 
-Tested: x86_64 defconfig-derived full bzImage build with CONFIG_FS_VERITY=y.
-xfstests generic/574 passed all 1 tests on ext4 in QEMU. The earlier v3 QEMU
-run also covered clean and valid sparse controls plus tampered tail and
-interior holes with the same code diff.
+Fixes: 4fa512ce7051 ("fs/buffer.c: support fsverity in block_read_full_folio()")
+Cc: stable@vger.kernel.org
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+---
+Changes in v4:
+- No code or commit-message changes from v3; add Eric Biggers' Reviewed-by.
+
+Tested: xfstests generic/574 passed all 1 tests on ext4 in x86_64 QEMU
+with CONFIG_FS_VERITY=y.
+diff --git a/fs/buffer.c b/fs/buffer.c
+index 185b076f7fd76..bdb95fdc69b43 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -2292,14 +2292,19 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+ 	struct inode *inode = folio->mapping->host;
+ 	sector_t iblock, lblock;
+ 	struct buffer_head *bh, *head, *prev = NULL;
++	struct fsverity_info *vi = NULL;
+ 	size_t blocksize;
+ 	int fully_mapped = 1;
+ 	bool page_error = false;
+-	loff_t limit = i_size_read(inode);
++	loff_t i_size = i_size_read(inode);
++	loff_t limit = i_size;
+ 
+-	/* This is needed for ext4. */
+-	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode))
++	if (IS_ENABLED(CONFIG_FS_VERITY) && IS_VERITY(inode)) {
++		if (folio_pos(folio) < i_size)
++			vi = fsverity_get_info(inode);
++		/* This is needed for ext4. */
+ 		limit = inode->i_sb->s_maxbytes;
++	}
+ 
+ 	head = folio_create_buffers(folio, inode, 0);
+ 	blocksize = head->b_size;
+@@ -2325,7 +2330,12 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)
+ 			if (!buffer_mapped(bh)) {
+ 				folio_zero_range(folio, bh_offset(bh),
+ 						blocksize);
+-				if (!err)
++				if (!err && vi &&
++				    bh_offset(bh) < i_size - folio_pos(folio) &&
++				    !fsverity_verify_blocks(vi, folio, blocksize,
++							    bh_offset(bh)))
++					page_error = true;
++				else if (!err)
+ 					set_buffer_uptodate(bh);
+ 				continue;
+ 			}
 
