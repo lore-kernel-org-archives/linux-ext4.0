@@ -1,58 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.102.19.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798170490;
-	b=OYXCppekY+lnKwJvXWDQCDlUjjJmfxa3k0ktW78G5B+0YxOC39xMMmVmdcpdFeti0qXM
-	 Nv0RiIwDsWDR6QaRuk7ZQOsa8gQ4MPeNuxjH7ZAMHakW8nJAfeQb59qGWxS0xO42beMsJ
-	 FzrshIjsgybVeOQ05GmlvtegAOC8rClR2LZMmjVg4hC2IWKG4gDBxrOtPk2NA0/hb/n2P
-	 c1LCWxCTt64FYBc5M+pV2USOH7Y6QgRZlln+inoEjAbhbR4BjXqCtl7qrollwTtkWCGoy
-	 RLRn4HssYnJIK/kDYgbxdjmlZ0ors0ydFwqlcrZ4+475SOCIdWUIbFy/49j9sFlJ+SA==
+	t=1798178382;
+	b=VeHBZJREzm41QF91s0pT3v80tJUbNDCaomkhVdwSyrkL6I8IOkQqAlgykJDRS5twAn8+
+	 TXhu5YYUNVAFI/rQ+2bYxAt+GQGpgoBG7vWzxarxf/tyiwxhkf1iQ/Lb2C/IOcuMgOHlD
+	 okYTFp+Xw03osl8Rx3vzFyN9K4WL0n0KO0iaRXUCWpS4FnEYSx+QQaIwcwArGOhVVUrnI
+	 +YXsNE3vXQ5ScbVK6f76po5Da20qze1ZjYPkIA5JPQ2TYAtSUyT52bCAaR7wwNf5JoWAZ
+	 +RT+xQ53o2TmU4LgVTYVgBpQjL82CfjW4XQlON/SZT01KbE/r8DcA0XaVvPwjWA1G8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798170490;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mfW7FRHVUbpxUbwgk7JglWtyndz2y5eR8gCOWKydkMI=;
-	b=lwneUp/vP+oh3n4AyqTW1ik3H86oorROiRpp4wBSvXY9htuAsMmyQogcXaZ9cbWnNE/V
-	 3M2DomxGs/hvz/ubN1VCqlpZIQ0LKCDQ6z6qRx42XtI9uBUwTkiK8V+FWMxlWwRHD/CUW
-	 Qu0mTIUIkzNOFOvbVCO1Am0aHewcrcdA4eeC5piTu7SeKbJKCxOTBIGmnkfJZXH0PCGE5
-	 UjlS9j/FOYTIg10yui6mDIJZfo2PDFei8mkln0fLaC8p4TwlQkW56dX1tiIT1UM6EtMnj
-	 Y+zZi4GLdXmlN1CX0KBI1ibLakTIPTbIsiZS5Lbb9u5vynAjj4GlACJNPQQWQLbx43w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178382;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Xfinity-QID:
+	 Xfinity-Graffiti:Xfinity-Graffiti:DKIM-Signature:Received:Date:From:
+	 To:cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-CMAE-Envelope;
+	bh=1wyPpp4lkZ3qR/9VMUAMJjNo34NIztsqU7LQL9znYDg=;
+	b=nmVcH4a4RgXkqLIA70d7P7frftlxDgRTe3CvxP6d4UJFoUy+d/uC1DlXodHFGgEwTqIs
+	 gH9Bpku+BGO3nI5h2Kvg1tduOnnuE+SbVD+KgYz089xuXvbftV0HGBmO7dpmxPZxZJe1m
+	 CuF4ol0F11W8nwjHw0hukSl3mxyfLqYrjoSlbQ1zh48dnXEI6S5Ie+eOr1ImHvoJPzy6l
+	 b+bR9dF9nZCy0/EqNVgyCGQ6ujIWV2OIsl9EFjdLN6caql7uEid0yCX78V5/IOBrIwrYA
+	 8rYEGVaKW1S2+iQrr8Nz7BG/SCn/nj3nhnIHdwWAUM3jf8D/pGIp7kxl4cbtQpQCSDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffpoX0Ip;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=dsgml.com;
+	spf=pass smtp.mailfrom=dsgml.com;
+	dkim=pass header.d=comcastmailservice.net header.i=@comcastmailservice.net header.a=rsa-sha256 header.s=20211018a header.b=MM+GoQoG;
+	dkim=pass header.d=dsgml.com header.i=@dsgml.com header.a=rsa-sha256 header.s=cherryberry header.b=Qq9Nyhrm;
+	arc=none smtp.remote-ip=96.102.19.37
+Received: from resqmta-c2p-570503.sys.comcast.net (resqmta-c2p-570503.sys.comcast.net [96.102.19.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32A8606A31A
-	for <linux-ext4@vger.kernel.org>; Fri, 25 Dec 2026 03:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37BD606A31A
+	for <linux-ext4@vger.kernel.org>; Fri, 25 Dec 2026 05:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D37BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dsgml.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dsgml.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffpoX0Ip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EC091F000D9;
-	Fri, 25 Dec 2026 03:48:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798170489;
-	bh=mfW7FRHVUbpxUbwgk7JglWtyndz2y5eR8gCOWKydkMI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ffpoX0Ip+6tW+tYmCEofVk29ZhXWN42M5B0YJoNygZkRV/XSrIT2L0Puy+fyt4oPB
-	 Ff0a5bgbHHhrtvWWXJp7dS0AoiL4XkhcpEwyfu6Sf2VvE7QCGJRk82IyGCldgDejLi
-	 t60/ZXcJupe+mq4Cu6+rcla19653eS8nlh/kKcMxFvyBQMvM1cCfsiY6Eb2zcTIq6n
-	 ZGpxaD4QM0H8qeh8bFK2Jt8d63GUaY4d2f7AqofOVZ/RqRZiI7cd2IZdRiVe/5c2QL
-	 LK2UdYiLpt9+ZUqeE5ZDB5WkdK7NkAaIFDZTQXBdrJT/RRH6ixUc0qfWcc7DlONdzG
-	 4Y0XFgDQCUTsw==
-Message-ID: <sashiko-outbox-287872@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: roll back inode body after xattr update
- failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Forest Huang" <foresthhys@163.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261225032045.1550699-1-foresthhys@163.com>
-References: <20261224173933.2976765-1-foresthhys@163.com>
- <sashiko-outbox-287586@kernel.org>
- <20261225032045.1550699-1-foresthhys@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=comcastmailservice.net header.i=@comcastmailservice.net header.a=rsa-sha256 header.s=20211018a header.b=MM+GoQoG;
+	dkim=pass (1024-bit key, unprotected) header.d=dsgml.com header.i=@dsgml.com header.a=rsa-sha256 header.s=cherryberry header.b=Qq9Nyhrm
+Received: from resomta-c2p-555922.sys.comcast.net ([96.102.18.230])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 256/256 bits)
+	(Client did not present a certificate)
+	by resqmta-c2p-570503.sys.comcast.net with ESMTPS
+	id gyKmxfBTsakjXgyL0xSLw8; Fri, 25 Dec 2026 05:59:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=comcastmailservice.net; s=20211018a; t=1798178374;
+	bh=1wyPpp4lkZ3qR/9VMUAMJjNo34NIztsqU7LQL9znYDg=;
+	h=Received:Received:Received:Date:From:To:Subject:Message-ID:
+	 MIME-Version:Content-Type:Xfinity-Spam-Result;
+	b=MM+GoQoGpsLDADz2ZoROvPkP0xy0dXz8A1KUowL/PlMkvS5ZdGzGzLi9IRo2c5kky
+	 3y92aSow4T26StrnDKHvH3KDwwar3Gtg0o4iWmnVriCpRje4GQBOi/PiVMFsOq+Ff2
+	 ugaQrN81cU0zWWpLQjocva9lA6OumpR8H8HCti4oTx8ZqxBo/lSwdBXGt07BbzgzEm
+	 gl8Z7orkqjYGt+DFwuhQw3rG+7ckZBZD1n7iGH6G4poaPw2HQhQc0UXQb1D7tEaeZF
+	 LQTDVGur4JVFJFI/zpCK1ymRpk0jYvbJkT+BqHLhfC9R5MdE6LgiF0KPz9K1FDtkhf
+	 nufnU/shYxbkA==
+Received: from cherryberry.dsgml.com ([73.117.114.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 256/256 bits)
+	(Client did not present a certificate)
+	by resomta-c2p-555922.sys.comcast.net with ESMTPSA
+	id gyKzxjwVlfgoUgyKzxwme4; Fri, 25 Dec 2026 05:59:34 +0000
+Xfinity-QID: gyKzxjwVlfgoUgyL0xwme5
+Xfinity-Graffiti: 44004710186
+Xfinity-Graffiti: 95700600273
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=dsgml.com;
+	s=cherryberry; h=Content-Type:MIME-Version:Message-ID:Subject:cc:To:From:Date
+	:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=1wyPpp4lkZ3qR/9VMUAMJjNo34NIztsqU7LQL9znYDg=; b=Qq9NyhrmOELgQhVOvsO58JK1Hx
+	s2vglQOH5gn7UIbGxDoE+9K+sKkIttHJ2oFCzrK59KtoSaResgRuBV9nHUl8T5xnUzhNerKcMey6t
+	LnL6FwppBvSQlsugnG0s9vTXyRD7nfYyWPCryrkrvZv5kfX7XOpx2wp5Xy7oOwaMj/B0=;
+Received: from as (helo=localhost)
+	by cherryberry.dsgml.com with local-esmtp (Exim 4.94.2)
+	(envelope-from <asdebian@dsgml.com>)
+	id 1xgyKy-00081P-UF; Fri, 25 Dec 2026 00:59:32 -0500
+Date: Fri, 25 Dec 2026 00:59:32 -0500 (EST)
+From: Ariel Shkedi <asdebian@dsgml.com>
+To: linux-ext4@vger.kernel.org
+cc: tytso@mit.edu
+Subject: [PATCH] tune2fs: -I 256 cannot relocate blocks despite lots of free
+ space
+Message-ID: <65f8c78f-d70-af64-63a-31d48314c3a@dsgml.com>
+User-Agent: Alpine 2.24 (DEB 510 2020-10-10)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -62,157 +90,114 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 03:48:08 +0000
+Content-Type: text/plain; format=flowed; charset=US-ASCII
+X-CMAE-Envelope: MS4xfCYqwdvUAEA71qVVxk0llOqtgQ5gMf0FVHdBE/TEum83m7Auw66JFlDLrwwBpdVyOLYUVWHZhzrN6NdBOTMvFsmOj6joM7a3cFK5P+IVRskbygd9ZtV4
+ fNTIBfox9rozX7m+lAQ7KRDSUbxlhf4AHlVL7eL1kDPWh5trNF8wJ+OPVhRL7kzK5zamjEEokU/8BB0X12ukoj/hGIqU3UYHPZVHDCSqAppS12oror8xHZi7
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ext4: force_clone via undo.data breaks in-place external xattr
-  updates
-- [High] ext4: ext4_xattr_ibody_undo_restore() omits dirtying iloc->bh
-  on nojournal
---
 
-commit 588bbccca19c4e5f8207f952424b7d2b2489b37f
-Author: Forest Huang <foresthhys@163.com>
+I've been unable to use tune2fs -I 256 on my filesystem. After spending 
+many hours trying different things I asked Claude to look at the output of 
+my dumpe2fs and it claimed there is a bug in tune2fs.
 
-ext4: roll back inode body after xattr update failure
+It then made a patch and a test case. I don't have the knowledge to verify 
+if this will actually work, and I'm too scared of data loss to try its 
+patch on real data without you guys checking it.
 
-This commit saves an undo snapshot of the inode body before
-external-to-ibody xattr updates and restores it under i_raw_lock with a
-recomputed checksum if the update fails.  It also retains any newly
-created EA inode reference until commit and stages external block updates
-in a cloned buffer.
+If you would like a copy of the dumpe2fs and/or Claude analysis of the 
+layout, please let me know. But because the patch is a single line, and it 
+comes with a test case, I'm hoping this email will be useful without that:
 
-> diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-> index 277731c424a09..495e79255589a 100644
-> --- a/fs/ext4/xattr.c
-> +++ b/fs/ext4/xattr.c
+---
+  misc/tune2fs.c                     |  1 +
+  tests/t_iexpand_bitmap_move/expect |  6 ++++
+  tests/t_iexpand_bitmap_move/name   |  1 +
+  tests/t_iexpand_bitmap_move/script | 47 ++++++++++++++++++++++++++++++
+  4 files changed, 55 insertions(+)
+  create mode 100644 tests/t_iexpand_bitmap_move/expect
+  create mode 100644 tests/t_iexpand_bitmap_move/name
+  create mode 100644 tests/t_iexpand_bitmap_move/script
 
-[ ... ]
+diff --git a/misc/tune2fs.c b/misc/tune2fs.c
+index 2d85fb7..453a074 100644
+--- a/misc/tune2fs.c
++++ b/misc/tune2fs.c
+@@ -2593,6 +2593,7 @@ static int move_block(ext2_filsys fs, ext2fs_block_bitmap bmap)
+  	     blk < ext2fs_blocks_count(fs->super); blk++) {
+  		if (!ext2fs_test_block_bitmap2(bmap, blk))
+  			continue;
++		meta_data = 0;
 
-> +static void
-> +ext4_xattr_ibody_undo_restore(struct inode *inode,
-> +			      struct ext4_iloc *iloc,
-> +			      struct ext4_xattr_ibody_undo *undo)
-> +{
-> +	struct ext4_inode *raw_inode;
-> +	struct ext4_inode_info *ei =3D EXT4_I(inode);
-> +
-> +	if (!undo->data)
-> +		return;
-> +
-> +	raw_inode =3D ext4_raw_inode(iloc);
-> +	spin_lock(&ei->i_raw_lock);
-> +	memcpy(IHDR(inode, raw_inode), undo->data, undo->size);
-> +	ext4_inode_csum_set(inode, raw_inode, ei);
-> +	spin_unlock(&ei->i_raw_lock);
-> +	if (undo->had_xattr)
-> +		ext4_set_inode_state(inode, EXT4_STATE_XATTR);
-> +	else
-> +		ext4_clear_inode_state(inode, EXT4_STATE_XATTR);
-> +	ei->i_inline_off =3D undo->inline_off;
-> +}
-
-[Severity: High]
-Can this leave the on-disk inode permanently corrupted on nojournal mounts
-when the shared inode table buffer is written back before rollback?
-
-On a nojournal mount, ext4_reserve_inode_write() does not freeze is.iloc.bh
-or prevent writeback.  While ext4_xattr_block_set() sleeps, writeback or a
-sibling inode's fsync() can flush the tentative ibody entry to disk and
-clear BH_Dirty:
-
-CPU0 (setxattr, nojournal)        CPU1 (writeback / sibling fsync)
-ext4_reserve_inode_write()
-__ext4_xattr_ibody_set()
-  writes tentative ibody entry
-ext4_xattr_block_set()
-  sleeps on I/O or allocation
-                                  flushes shared is.iloc.bh to disk
-                                  clears BH_Dirty
-  returns error
-ext4_xattr_ibody_undo_restore()
-  restores raw_inode in RAM only
-  (does not mark iloc->bh dirty)  <-- on-disk inode stays corrupted
-ext4_xattr_ibody_undo_abort()
-  frees undo->new_ea_inode
-brelse(is.iloc.bh)
-
-Because ext4_xattr_ibody_undo_restore() never marks iloc->bh dirty, the
-rollback is lost on eviction or remount, leaving a bad checksum, duplicate
-entries, or a dangling e_value_inum on disk.  Marking iloc->bh dirty in
-nojournal mode after restoring raw_inode would persist the rollback.
-
-[ ... ]
-
-> @@ -2498,15 +2596,23 @@ ext4_xattr_set_handle(handle_t *handle, struct in=
-ode *inode, int name_index,
->  		if (!bs.s.not_found && ext4_xattr_value_same(&bs.s, &i))
->  			goto cleanup;
-> =20
-> +		if (is.s.not_found && !bs.s.not_found) {
-> +			error =3D ext4_xattr_ibody_undo_start(inode, &is.iloc, &undo);
-> +			if (error)
-> +				goto cleanup;
-> +		}
-> +
->  		if (ext4_has_feature_ea_inode(inode->i_sb) &&
->  		    (EXT4_XATTR_SIZE(i.value_len) >
->  			EXT4_XATTR_MIN_LARGE_EA_SIZE(inode->i_sb->s_blocksize)))
->  			i.in_inode =3D 1;
->  retry_inode:
-> -		error =3D ext4_xattr_ibody_set(handle, inode, &i, &is);
-> +		error =3D __ext4_xattr_ibody_set(handle, inode, &i, &is,
-> +					       &undo);
->  		if (!error && !bs.s.not_found) {
->  			i.value =3D NULL;
-> -			error =3D ext4_xattr_block_set(handle, inode, &i, &bs);
-> +			error =3D ext4_xattr_block_set(handle, inode, &i, &bs,
-> +						     !!undo.data);
->  		} else if (error =3D=3D -ENOSPC) {
->  			if (EXT4_I(inode)->i_file_acl && !bs.s.base) {
->  				brelse(bs.bh);
-> @@ -2515,11 +2621,12 @@ ext4_xattr_set_handle(handle_t *handle, struct in=
-ode *inode, int name_index,
->  				if (error)
->  					goto cleanup;
->  			}
-> -			error =3D ext4_xattr_block_set(handle, inode, &i, &bs);
-> +			error =3D ext4_xattr_block_set(handle, inode, &i, &bs,
-> +						     !!undo.data);
->  			if (!error && !is.s.not_found) {
->  				i.value =3D NULL;
-> -				error =3D ext4_xattr_ibody_set(handle, inode, &i,
-> -							     &is);
-> +				error =3D __ext4_xattr_ibody_set(handle, inode, &i,
-> +							       &is, &undo);
->  			} else if (error =3D=3D -ENOSPC) {
->  				/*
->  				 * Xattr does not fit in the block, store at
-
-[Severity: High]
-Does passing !!undo.data as force_clone break in-place external xattr
-updates and cause spurious -ENOSPC or -EDQUOT failures?
-
-ext4_xattr_ibody_undo_start() allocates undo.data whenever updating an
-existing external xattr, before knowing if the new value fits in ibody.
-When __ext4_xattr_ibody_set() returns -ENOSPC without touching ibody, the
-fallback ext4_xattr_block_set() still receives force_clone =3D true, as does
-the external-to-ibody shrink path.
-
-Because force_clone skips the h_refcount =3D=3D 1 in-place path in
-ext4_xattr_block_set(), any block with remaining entries must call
-ext4_new_meta_blocks() or dquot_alloc_block() before releasing bs->bh.
-
-On a full or quota-limited filesystem, replacing an unshared external
-xattr or shrinking one entry from a multi-entry block now fails with
--ENOSPC or -EDQUOT instead of succeeding in place.
-
-On ea_inode mounts, a disk-full -ENOSPC from ext4_new_meta_blocks() on
-the fallback path is also misrouted into retry_inode with i.in_inode =3D 1.
-Even with free space, every unshared external overwrite regresses from
-O(1) in-place updates to block allocation/freeing and O(K) EA-inode churn.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225032045.1550=
-699-1-foresthhys@163.com?part=3D1
+  		if (ext2fs_is_meta_block(fs, blk)) {
+  			/*
+diff --git a/tests/t_iexpand_bitmap_move/expect b/tests/t_iexpand_bitmap_move/expect
+new file mode 100644
+index 0000000..b15d07e
+--- /dev/null
++++ b/tests/t_iexpand_bitmap_move/expect
+@@ -0,0 +1,6 @@
++128-byte inodes cannot handle dates beyond 2038 and are deprecated
++fsck before: 0
++Setting inode size 256
++tune2fs: 0
++fsck after: 0
++cmp: 0
+diff --git a/tests/t_iexpand_bitmap_move/name b/tests/t_iexpand_bitmap_move/name
+new file mode 100644
+index 0000000..6c3c146
+--- /dev/null
++++ b/tests/t_iexpand_bitmap_move/name
+@@ -0,0 +1 @@
++expand inodes when a bitmap must move and its group becomes full
+diff --git a/tests/t_iexpand_bitmap_move/script b/tests/t_iexpand_bitmap_move/script
+new file mode 100644
+index 0000000..7bf6acd
+--- /dev/null
++++ b/tests/t_iexpand_bitmap_move/script
+@@ -0,0 +1,47 @@
++if ! test -x $DEBUGFS_EXE; then
++	echo "$test_name: $test_description: skipped (no debugfs)"
++	return 0
++fi
++
++OUT=$test_name.log
++EXP=$test_dir/expect
++DATA=$test_name.data
++
++# -E stride=1 puts both bitmaps of group 0 right after its inode table
++$MKE2FS -Fq -o Linux -t ext4 -b 1024 -g 256 -I 128 -N 64 -E stride=1 \
++	-O ^flex_bg,^resize_inode,^has_journal,^metadata_csum \
++	$TMPFILE 1024 > $OUT.new 2>&1
++
++# Fill group 0, leaving just enough room for its bitmaps, and put data
++# from group 1 in the way of the larger inode table there
++cat $TEST_BITS $TEST_BITS $TEST_BITS > $DATA
++$DEBUGFS -w $TMPFILE > /dev/null 2>&1 << END
++write $DATA big
++punch big 0 1
++END
++
++$FSCK -fn $TMPFILE > /dev/null 2>&1
++echo "fsck before: $?" >> $OUT.new
++$TUNE2FS -I 256 $TMPFILE >> $OUT.new 2>&1 << END
++y
++END
++echo "tune2fs: $?" >> $OUT.new
++$FSCK -fn $TMPFILE > /dev/null 2>&1
++echo "fsck after: $?" >> $OUT.new
++$DEBUGFS -R "dump big $DATA.new" $TMPFILE > /dev/null 2>&1
++# the first two blocks were punched out, so compare what follows them
++cmp -s -i 2048 $DATA $DATA.new
++echo "cmp: $?" >> $OUT.new
++
++sed -f $cmd_dir/filter.sed $OUT.new > $OUT
++rm -f $TMPFILE $OUT.new $DATA $DATA.new
++
++if cmp -s $OUT $EXP; then
++	echo "$test_name: $test_description: ok"
++	touch $test_name.ok
++else
++	echo "$test_name: $test_description: failed"
++	diff $DIFF_OPTS $EXP $OUT > $test_name.failed
++fi
++
++unset OUT EXP DATA
