@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798289899;
-	b=Yoil8CMXscQgGoN9AHRYH1CflB7SC5bGOUwLXKnfZZ52RJ807Sd6xTSQITdsZyLQYO7r
-	 +mHfnWubSkAXlXfcJ7QGlm5KM3JPndEc75LxvVBLkW2SY3f/a4yvs5rzEItOS784bRF3q
-	 qXr1FvLhMhUyOnR8UubUOYNdqJTq6RC3oijgbCQ6QPTOLpnIqRXNMjlsk43Evk6Ennlef
-	 wJwGV4zrx90C7mZADujUOAHNPfUIyzlC2g6+k4l2MThHZvg29k2BNXScjpIAfFd5CuK3P
-	 tPflDo1cJA6DbIk2MDBxTlXY5XTVs+QzPyCpYyJHd1BHSIyRUU0/6JdZf97tyb8CVAg==
+	t=1798291810;
+	b=c5VbE/b94ho1Vspnvd6qp2EDMEp3sAaRaq5VHVg2zt10Zj8+j5AgcaSfzwX6yZhZkO07
+	 TAFYil+h7Hg09WaJQIDOw3wLWLKoI3UGsrqYwFgqOMz164ZSNDHm4QgAC1Jvp4ZI3WnLb
+	 gyzl3HG81FNoS9KwY9+XFFs3Ro8Mw3end0L9dx9kbmn5NRg2u2EC5hhYq8EKea6XxDxB1
+	 yRCOWOdh6dyuRzssHFulL2CiCHdbdKfpJxD8mXenjRt7kwS0FzH/x5saV4miE98eiuNaz
+	 +vqpVh8Wtt56C1oDfV3DMhy4A/T6P0DpSq/LNaP5Zctby7zRZJlCLpNPyJFpSeV/YDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798289899;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8W85ZK+g9/oKN490s6wGTnmOEmZkvrFZJG5+/fm4o+E=;
-	b=xYsNkmqCRM315wsyJSe4Jt6INQgMmfDRtTa2MaTdF1BDkJ/5QEf8huedsWbY+c41iJoU
-	 KJiVXbQC7dNhQzJJZCwvvAS/HWEvyyJQNXvVXafpFnW8l3fiEga3LNjvWxF2tXqUIrUgT
-	 dkdAuUSaJB3TxjKOOvo2gixqnNHbjEfVII2UR+JXmsbbFFPc1Iue2a3GAY9FVkzWZLuut
-	 h4MbF/PzUd7X2R/RbI19L82clH3vEzOEEDhRlHzTaOPKOX1JfB6ZUHaR4AHU3XEHJEddh
-	 +WBxiySsDxfYD3xQE1BBDHP3uiudcVBAkZ185cgmkImKrHfY/Ln+r16IPJx58sdSetg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291810;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7tY+94uhm4e2G8n3RnIs5hquZQrSCC0bB6T78+6pv0o=;
+	b=FuEk2SNJD0jBo/LWxWWYKAsgGxPpKPrFG3h+/HzeLF8Wwxggb7PS9pyGT1mNCYujjhq5
+	 urqXxfJO9e6n59J6X6aGCdscHOytdGHxuMXlGmlXOzR7KdlE7kRND0rOTpYNEMIHnR5i4
+	 nhFAElBihk+NEzA8I0k0zBaz1FXB+dDUEVAsCUIcuHm4IZhI1Ta5nnrQcwk1c6YB1oxO/
+	 fNGTKAGtf6eLEq6Stvkl+tRXZyeNYAHAr3TzUgCFoxZdrvsSkU9QKGL4P/IfNthVl566E
+	 fKsB7Y2CXBaRv3y07vZ9deLUAYfWVgoMMqD7s5BXvMRVeR2wYmCFmxsOM6LJCHTqiwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=SNC8+afo;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bhsawley;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8CB606A31A;
-	Sat, 26 Dec 2026 12:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB8CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E228606A31A
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 13:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E228606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=SNC8+afo
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id D687E164C0B;
-	Sat, 26 Dec 2026 21:58:15 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=8W85ZK+g9/oKN490s6wGTnmOEmZkvrFZJG5+/fm4o+E=; b=SNC8+afo4RF1
-	g/4r3RVro0JNv97orQZbpCLnNZxliOxTZsX0N/zJOaRw7XX+YS05ko92IJYPyz0+
-	ojFLuzQXUPzUSXGDnxObSOB/dCC+U824V1jQTLzSImrYQeEMtBbr+L246YC41VBk
-	ch0FSzuPLg4FyydYGnIX6XJjx0EKLp2Ka/i8BYIhRh6Ju+WbrLGFaceewmtqD90B
-	VkSXVTtxKepkn3ZmXjs2PYBIFYvWXz9Qn/mZWFrw19D3A0nq8e4jADFbAuh8a892
-	8o5o9sVBHHB9rXGvw9A8y734El/NXmNsexqqcvUrabRWMGwuC668j4HBYUceuCBD
-	nKvUidAR+A==
-From: haru@ten.jp
-To: Zhang Yi <yi.zhang@huaweicloud.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking to-be-converted unwritten IOs
-Date: Sat, 26 Dec 2026 21:57:25 +0900
-Message-ID: <20261226125737.20037-1-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com> <b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bhsawley
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798291806; x=1798551006;
+	bh=7tY+94uhm4e2G8n3RnIs5hquZQrSCC0bB6T78+6pv0o=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=BhsawleyZfIoZP1+KPno9QOinZ3QoTInerCo6uBii9mjldNfBRH8/GBVBE5lMr2Ys
+	 S+AEfG+3dsodB8FGl6oaexuzsbkaROa5CTSSoJdj/xmyv1QkuVaxANDHyfJgg1RnT+
+	 KrSUpIL0DFm/2bww9ubbtHju5kScJ4zTyBGPJcPK9aef5mEU5nHV1U3Kuhjot1spgk
+	 UjBvFg16vwqkkHW8djC7ih0PvlFPLyNLEU+zMqe41kI6JoRUWVJ+dP/kpKvj3fcAw2
+	 WDeZQfocILakSzGkXXqLYZ/mUrc21+9V3+qkxaJK78h6WiaHyUPTBdsLHvVr5p0RHG
+	 MULhilq14Drmw==
+X-Pm-Submission-Id: 4jxNkg50nMz2ScDK
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Cc: "Darrick J. Wong" <djwong@kernel.org>,
+	linux-ext4@vger.kernel.org
+Subject: [PATCH 0/2] jbd2: fix recovery after a power cut with journal_async_commit
+Date: Sat, 26 Dec 2026 13:29:49 +0000
+Message-ID: <20261226132951.290114-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -75,32 +64,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick answer.
+A power cut with journal_async_commit and metadata_csum can leave an
+incomplete last transaction with its commit block on disk. Recovery
+should drop it and replay transactions before it, but this fails in two
+cases:
 
-On 12/26/2026 10:51 AM, Zhang Yi wrote:
-> My idea is to use dquot_alloc_block_nofail() for extent splitting and
-> allow a small overrun of the quota hard limit.
+- Patch 1: a data block is missing. Part of the transaction is replayed,
+  then the mount fails.
+- Patch 2: a descriptor or revoke block is torn. Nothing is replayed.
+  e2fsck -p then clears the journal, and fsynced files can be lost.
 
-Yes, I think that's right.  ext4_new_meta_blocks() already says "We will
-never fail EDQUOT for metadata", it just only does so for delalloc.
+Both issues were hit with FuzzyRAID, my fault injection tester for RAID.
+The patches were tested with damaged journals and also with fast_commit.
+Without them, the mount fails. With them, only the last transaction is
+dropped and the file system mounts. Patch 1 lists the known limits.
 
-We tried much the same on 7.3.10, on top of our experiment with
-splitting before the I/O: writeback's tree block was charged to the
-quota but never refused.  It worked.
+e2fsck/recovery.c has the same two bugs. I can send the fixes after
+this series is reviewed.
 
-And I think your revert needs it.  Without it, writeback into
-preallocated space can fail with EDQUOT, and a truncate can run
-that writeback in the caller's context.  There,
-jbd2_journal_begin_ordered_truncate() aborts the journal on any error.
-So in our test a user at the hard limit could turn the whole filesystem
-read-only.  With the nofail charge that no longer happened.
+The patches apply with and without Ted's "Add jbd2 KUnit tests" series,
+and its tests pass. I also have KUnit tests for both fixes on top of
+that series and can send them.
 
-> IIUC, this is a separate pre-existing issue, and it can also occur with
-> ordinary I/O writeback failures. I think we can look at this separately later.
+I used an LLM to help me with this series.
 
-Fine with me.  Once the split is back at submission, a failed split
-shouldn't lead there anymore.
+Miroslav Cimerman (2):
+  jbd2: drop an incomplete last transaction with async commit
+  jbd2: treat a torn descriptor block as an interrupted async commit
 
-Thanks,
-Haru
+ fs/jbd2/recovery.c | 148 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 147 insertions(+), 1 deletion(-)
+
+
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+2.53.0
 
