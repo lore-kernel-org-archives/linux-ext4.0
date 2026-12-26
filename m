@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292990;
-	b=Gaa7inQlq3BH4yzZ1bnuKC5G1u1hZJchJQdG2hpog9Ucv3UOIduVipLGwwKQNlyvr18v
-	 ctmX1Jq95FIxPUjAfI6rI8DwxBcLDReuBMVcZNLCPXxm5A7Z5sHT8dEPbK6e+kbcBKGY2
-	 7qQ0burD7lSXk1iiW3CfQSsGOGgQMEECRRXtv3wxPhmotqDwaz+UevekNiK71nsUSMRW+
-	 m3Fr7SjpUgu7eI0dufXAHlUJkKvSHQ8B61qQfuen2m57+q9fEVie364myzorBYAv2gQkB
-	 NfbrDfiNCue9z3FtHKhAzj4XMJ7D/RBut6n7i6yjO4k7bpdmwYQwdmKZ45QHvXfC67A==
+	t=1798322759;
+	b=SH4+ucWEXceTqmOCkr9psWfIlAqLeJk2KcQARpfarQ6uvr+x/Vt+syjDbfijFkociZA2
+	 qvbalInFeXEOK4dbrtCGGXQrWPBOSMe+6mX0g0WRvScug+IsyzsdxaHdhjtIqroxb1J12
+	 SyG4vZrfe3T7oyKdOfMWrBdwMAWHYIRM+5h5vlahHl0YIhHmfX+2jvL7vERI4RD0qZE56
+	 uFQF4gzwWyANS5Swx40NV70QmsaBKamUeGAonmnUXKRv5yppDOkVH9qymbcV1yBOOe6pc
+	 LsVs3X01rQf01ub8Yvm0p12nmrD0s+2Wcjlr8KY+bv/frW0aQ3b8Sa/CUgJVNydz2CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pG81AVWgzyOLIEjCyQCh27024a3WQM4PjerWN8cIbQ8=;
-	b=GfYK8wSnez1QdrLE/Gd2GDSwe6CXhxks4dxu8Vnj1irWBR9scy13Fa6rwHC9y6ajKezP
-	 loIor0gv8J/usUTMCY19SY0a59Lnecv2EO9Vw3rnTSe2KmeUE3W+x8ecnQ7Raje9q1MP2
-	 DlWcigyO1ZOlFfgiFfcjuhT/4ntK2r8fThI2wUmMelcBO06J2sYjXu3Qx4FuwQPRXeSn8
-	 aHkqz01po+A0QqHI28cAp6bNmGAGjbEF4SQVw/LN81XRtPivG4+Vvr2MjtEaDIJmm6QQQ
-	 4cpH9r6xLpMxP6ceaXPP/AgTul6rS5te9vQ45iEDPr6/rTN+YALlrjudd0ynYHXGWIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322759;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
+	 X-Spam-Level;
+	bh=auwOJj4Cz7THM7j4BE6jhsWywwho6CkJ6ir1OYUvj9w=;
+	b=K22gzpIoUeXFthxnEbWZ9iz5ZYJJnITVlJXqWFQvVdCsVMSNXdVcKbe7PU2oTiCpR7Ms
+	 GgE3FeefOWrbsogGuS3q5ynklQS4EGS1gdm6me5DxJAlNM6AqMq/MktOYIdp0uXXS/4bJ
+	 6Qq7nBeLrBBbLNlXWFaDYixIgKrdvr9LKEUiTX3LC5OVnEUV36/QAE1f5II3ID1He8LuM
+	 wLSn7UZ1FMTd3C/cDV0e1x7zEeBQEukOe2xhdNkP1163nPPRHEvdPOIa+VioPzsCV/e/f
+	 oB0EIlsLkCwOvLgGe51hyDvbadVPCoWh0MIBVJXIg6PNWh8kTKo5XbHt1NwFai0scgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTQDOz5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fhnYR9vt;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fhnYR9vt;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19627606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 13:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DA606A31A
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 22:05:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTQDOz5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9F71F000D9;
-	Sat, 26 Dec 2026 13:49:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292989;
-	bh=pG81AVWgzyOLIEjCyQCh27024a3WQM4PjerWN8cIbQ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=epTQDOz5Jwhieh9EH+S+rT5K/ujvqevnSER74/Zey5eLdV5qTLBZ2dHlJtsPPnRdM
-	 jRAhXch4JkliLE5eeq02WQjK56bYM2jkVlP4ZlKIQxkvIJZKA1LrjwRoXdxtn97VpU
-	 T9QmLDAjQGX8X7zbB85UMlWzDaX6UDE+TZj221sSuDuuc/u/RUoRSpRNr6a8t2KD2B
-	 coX0DvZUS7NSIfTRx+pWM/gXT41DBfqiKCfVgewmWOhtEQEMuE/f1GWc0Ct2Dxz6a9
-	 lgEgQgZxVCwIXGwynPD6LL9eAfDtCHKwf8ALJkyuDsoH6OBnyh+fnbxQeOc/HsHic3
-	 wRLxO4X8OHYDg==
-Message-ID: <sashiko-outbox-288988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] jbd2: drop an incomplete last transaction with
- async commit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miroslav Cimerman" <mc@raidlab.org>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261226132951.290114-2-mc@raidlab.org>
-References: <20261226132951.290114-1-mc@raidlab.org>
- <20261226132951.290114-2-mc@raidlab.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fhnYR9vt;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=fhnYR9vt
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BDC2922567
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 22:05:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798322756; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=auwOJj4Cz7THM7j4BE6jhsWywwho6CkJ6ir1OYUvj9w=;
+	b=fhnYR9vtsRsQFYfHq5z1WDqyh+ywgm8F5S/sazJwAKXhnl7dxJlWtggham80+JBg3kHEBR
+	4DKlYksrn0SJEBn+6ADCDPtAwgr/0BDaDD18NvjWQZdpuMnnWX9XqwjVCB+/6fwvLqtPrq
+	bsDWsZ8peaaIlitMQebhlYAKzir4JSk=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1798322756; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=auwOJj4Cz7THM7j4BE6jhsWywwho6CkJ6ir1OYUvj9w=;
+	b=fhnYR9vtsRsQFYfHq5z1WDqyh+ywgm8F5S/sazJwAKXhnl7dxJlWtggham80+JBg3kHEBR
+	4DKlYksrn0SJEBn+6ADCDPtAwgr/0BDaDD18NvjWQZdpuMnnWX9XqwjVCB+/6fwvLqtPrq
+	bsDWsZ8peaaIlitMQebhlYAKzir4JSk=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6CA3C13353
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 22:05:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id AbFJLkI6MGvYTgAAD6G6ig
+	(envelope-from <wqu@suse.com>)
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 22:05:55 +0000
+From: Qu Wenruo <wqu@suse.com>
+To: linux-ext4@vger.kernel.org
+Subject: [PATCH v3] ext4: reject verity for bs > ps cases
+Date: Sun, 27 Dec 2026 08:35:32 +1030
+Message-ID: <5b6ce7862f16a7fe8abe744e12045ff2bd551579.1798322668.git.wqu@suse.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -61,166 +84,143 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:49:49 +0000
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[linux-ext4@vger.kernel.org];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] jbd2: read or allocation failures in jbd2_trans_incomplete()
-  fail open
-- [Medium] jbd2: unbounded loop without header checks in
-  jbd2_trans_incomplete()
-- [Low] jbd2: jbd2_data_block_in_place() skips magic check on escaped
-  blocks
-- [Low] jbd2: missing inner loop break in jbd2_trans_incomplete() wastes
-  disk reads
---
+[BUG]
+With 16K block size and 4K page size, test case generic/572 crashes
+reliably:
 
-commit 04fb6d357181a25370d206bb5175dbad3697a7f4
-Author: Miroslav Cimerman <mc@raidlab.org>
+ EXT4-fs (dm-3): mounted filesystem af55a886-dab3-43e7-a35b-c4d63e50bb98 r/w with ordered data mode. Quota mode: none.
+ page: refcount:5 mapcount:0 mapping:0000000083f66a1a index:0x20 pfn:0x13c250
+ head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+ aops:ext4_da_aops [ext4] ino:1ff82 dentry name(?):"file.fsv"
+ flags: 0x17ffffc800086c(referenced|uptodate|lru|owner_2|head|node=0|zone=2|lastcpupid=0x1fffff)
+ page dumped because: VM_BUG_ON_PAGE(1 && PageCompound(page))
+ ------------[ cut here ]------------
+ kernel BUG at ./include/linux/page-flags.h:554!
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS unknown 02/02/2022
+ Workqueue: fsverity_read_queue verity_work [ext4]
+ RIP: 0010:fsverity_verify_pending_blocks+0x899/0x920
+ Call Trace:
+  <TASK>
+  fsverity_add_data_blocks+0xc8/0x100
+  fsverity_verify_bio+0xb0/0x210
+  verity_work+0x3a/0x50 [ext4 3c199cc2d5b8230bc44e373773bfe77c8b41f627]
+  process_scheduled_works+0x210/0x480
+  worker_thread+0x1f7/0x2f0
+  kthread+0x104/0x130
+  ret_from_fork+0xd9/0x250
+  ret_from_fork_asm+0x11/0x20
+  </TASK>
 
-jbd2: drop an incomplete last transaction with async commit
+[CAUSE]
+ext4 caches the Merkle tree in the page cache of the inode, past EOF.
+For bs > ps cases the mapping requires a minimal folio order, so that
+each folio covers at least one block, thus every Merkle tree page
+belongs to a large folio.
 
-This commit adds a check at the end of PASS_SCAN for journals with
-journal_async_commit and v2/v3 checksums to drop the last transaction
-when it has a bad data block and its good blocks are not already on
-disk.
+But the fsverity core expects every Merkle tree page to be an order 0
+one, as is_hash_block_verified() uses the per-page PG_checked flag,
+which can not be used on a page of a large folio.
 
-> diff --git a/fs/jbd2/recovery.c b/fs/jbd2/recovery.c
-> index cac8c2cd4a92a..a87917e347cc2 100644
-> --- a/fs/jbd2/recovery.c
-> +++ b/fs/jbd2/recovery.c
-> @@ -487,6 +487,102 @@ static int jbd2_block_tag_csum_verify(journal_t *j,=
- journal_block_tag_t *tag,
->  		return tag->t_checksum =3D=3D cpu_to_be16(csum32);
->  }
-> =20
-> +/* Is a data block of the journal already in its place in the file syste=
-m? */
-> +static bool jbd2_data_block_in_place(journal_t *journal,
-> +				     journal_block_tag_t *tag,
-> +				     struct buffer_head *data_bh)
-> +{
-> +	unsigned int skip =3D 0;
-> +	struct buffer_head *fs_bh;
-> +	bool equal;
-> +
-> +	fs_bh =3D __bread(journal->j_fs_dev, read_tag_block(journal, tag),
-> +			journal->j_blocksize);
-> +	if (!fs_bh)
-> +		return false;
-> +	/* The first word of an escaped block is not the one in the journal. */
-> +	if (tag->t_flags & cpu_to_be16(JBD2_FLAG_ESCAPE))
-> +		skip =3D sizeof(__be32);
-> +	equal =3D !memcmp(fs_bh->b_data + skip, data_bh->b_data + skip,
-> +			journal->j_blocksize - skip);
-> +	brelse(fs_bh);
-> +	return equal;
-> +}
+[FIX]
+Reject fsverity for bs > ps cases at runtime:
 
-[Severity: Low]
-For an escaped block, should this also verify that the first 4 bytes of
-fs_bh->b_data equal cpu_to_be32(JBD2_MAGIC_NUMBER)?
+- Enabling fsverity on a file
 
-jbd2_do_replay() restores JBD2_MAGIC_NUMBER into the first word on replay.
-If the on-disk block had a different first word while the remaining bytes
-matched, this returns true falsely and jbd2_trans_incomplete() can refuse
-to drop an incomplete transaction, failing the mount with -EFSBADCRC.
+- Getting the verity descriptor
+  This makes opening an existing verity file fail with -EOPNOTSUPP,
+  before any Merkle tree page is read.
 
-[ ... ]
+This follows the same fix as btrfs, which still allows mounting an fs
+with VERITY feature, but only rejecting reading and enabling verity.
 
-> +again:
-> +	while (!not_in_place && !jread(&bh, journal, next_log_block)) {
-> +		cond_resched();
-> +		next_log_block++;
-> +		wrap(journal, next_log_block);
-> +
-> +		header =3D (journal_header_t *)bh->b_data;
-> +		if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_DESCRIPTOR_BLOCK)) {
-> +			nr =3D count_tags(journal, bh);
-> +		} else if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_REVOKE_BLOCK)) {
-> +			nr =3D 0;
-> +		} else {
-> +			brelse(bh);
-> +			break;
-> +		}
+Fixes: cab8cbcb923a ("ext4: enable block size larger than page size")
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+---
+v3:
+- Drop the mount time and EXT4_IOC_SET_TUNE_SB_PARAM rejection, follow
+  btrfs to reject at enable and descriptor read time instead
 
-[Severity: Medium]
-Can this loop run forever on a crafted journal image?
+  A mount time check is not enough anyway, as ext4_set_inode_flags() sets
+  S_VERITY for any inode with EXT4_VERITY_FL, even if the filesystem does
+  not have the verity feature.
 
-The loop has no stopping bound and checks only header->h_blocktype, not
-h_magic or h_sequence.
+  Meanwhile filesystems with the verity feature but without verity files
+  can still be mounted and used with bs > ps.
 
-With FAST_COMMIT (j_last < j_total_len), PASS_SCAN skips data blocks with
-a single wrap() after adding count_tags(), so a descriptor with more than
-j_last - j_first tags can land on a commit block in the fast-commit area.
-Wrapping per tag here then lands back on that descriptor and loops forever.
+v2:
+- Add the rejection at fsverity enable time too
+- Add the rejection at EXT4_IOC_SET_TUNE_SB_PARAM time too
+---
+ fs/ext4/verity.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Stopping the scan at head_block (or bounding the block count) and
-verifying h_magic and h_sequence would prevent walking past the
-transaction.
+diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
+index 56fe3e5b33e0..89e473dc83b9 100644
+--- a/fs/ext4/verity.c
++++ b/fs/ext4/verity.c
+@@ -73,6 +73,16 @@ static int pagecache_write(struct inode *inode, const void *buf, size_t count,
+ 	return 0;
+ }
+ 
++/*
++ * The fsverity core requires the Merkle tree pages to be order 0 (it uses the
++ * per-page PG_checked flag), but for bs > ps the page cache of the inode can
++ * only hold large folios.
++ */
++static bool ext4_verity_supported(const struct inode *inode)
++{
++	return inode->i_sb->s_blocksize <= PAGE_SIZE;
++}
++
+ static int ext4_begin_enable_verity(struct file *filp)
+ {
+ 	struct inode *inode = file_inode(filp);
+@@ -83,6 +93,9 @@ static int ext4_begin_enable_verity(struct file *filp)
+ 	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
+ 		return -EINVAL;
+ 
++	if (!ext4_verity_supported(inode))
++		return -EOPNOTSUPP;
++
+ 	if (ext4_verity_in_progress(inode))
+ 		return -EBUSY;
+ 
+@@ -321,6 +334,9 @@ static int ext4_get_verity_descriptor(struct inode *inode, void *buf,
+ 	u64 desc_pos = 0;
+ 	int err;
+ 
++	if (!ext4_verity_supported(inode))
++		return -EOPNOTSUPP;
++
+ 	err = ext4_get_verity_descriptor_location(inode, &desc_size, &desc_pos);
+ 	if (err)
+ 		return err;
+-- 
+2.98.0
 
-> +
-> +		tagp =3D &bh->b_data[sizeof(journal_header_t)];
-> +		for (; nr > 0; nr--) {
-> +			memcpy(&tag, tagp, sizeof(tag));
-> +			if (!jread(&data_bh, journal, next_log_block)) {
-> +				if (!jbd2_block_tag_csum_verify(journal, &tag,
-> +						(journal_block_tag3_t *)tagp,
-> +						data_bh->b_data, sequence)) {
-> +					if (!found_bad) {
-> +						/* now check the good ones */
-> +						found_bad =3D true;
-> +						brelse(data_bh);
-> +						brelse(bh);
-> +						next_log_block =3D first_log_block;
-> +						goto again;
-> +					}
-> +				} else if (found_bad) {
-> +					/* second walk, this block is good */
-> +					found_good =3D true;
-> +					if (!jbd2_data_block_in_place(journal,
-> +							&tag, data_bh))
-> +						not_in_place =3D true;
-> +				}
-> +				brelse(data_bh);
-> +			}
-
-[Severity: Low]
-Should this inner loop break once not_in_place is set?
-
-The outer while loop checks !not_in_place to exit early, but the inner
-for loop keeps running through all remaining tags in the descriptor
-block, issuing unnecessary jread(), checksum, and synchronous __bread()
-calls on journal->j_fs_dev.
-
-> +			next_log_block++;
-> +			wrap(journal, next_log_block);
-> +
-> +			tagp +=3D tag_bytes;
-> +			if (!(tag.t_flags & cpu_to_be16(JBD2_FLAG_SAME_UUID)))
-> +				tagp +=3D 16;
-> +		}
-> +		brelse(bh);
-> +	}
-> +
-> +	return found_bad && (not_in_place || !found_good);
-> +}
-
-[Severity: Medium]
-Do read or allocation errors fail open here and drop the transaction?
-
-In jbd2_data_block_in_place(), a __bread() failure (I/O error or
-out-of-range block) returns false, setting not_in_place to true so
-jbd2_trans_incomplete() returns true.
-
-Likewise, if jread() fails on the second walk after found_bad is set, the
-error is ignored and found_good stays false, so the return expression
-still evaluates to true.
-
-In both cases do_one_pass() drops the last transaction and mounts the
-filesystem instead of failing closed, which can leave a half-replayed
-transaction from an older kernel applied on disk.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226132951.2901=
-14-1-mc@raidlab.org?part=3D1
