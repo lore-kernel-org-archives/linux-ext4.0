@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292499;
-	b=WqGEqehypvFnR04w5GplpNf2FzgTV5hwCQ7U/VaNfuI5o7O74ukvwOwBmuVsQxLcqC5/
-	 OKexg6LZrXoDFdjBV45SvJGIfzBAvnJ53ipKrvpWAen6ZA4o7kaXUCg1DedhFXT6PZ6Zy
-	 wv9ekaDUzkdjqH8fFakiWB4qM9dOhl58LHZgcDY5sVdJ1l8pu3jwDT0HjcvVODN2YcGXO
-	 18nMeCDRdYbOPPtumjEXg3cZ7/L2lg2Chn54Gent/6vkZi/0ZG3S3Avy6bkHuVkrLJUj9
-	 YY/7bNYFkLYgaw6VyrxLIqmsMKM1qSSgKrMO80xQN8gWdaRDLrLKxUw0deuhlBtBHmA==
+	t=1798292990;
+	b=Gaa7inQlq3BH4yzZ1bnuKC5G1u1hZJchJQdG2hpog9Ucv3UOIduVipLGwwKQNlyvr18v
+	 ctmX1Jq95FIxPUjAfI6rI8DwxBcLDReuBMVcZNLCPXxm5A7Z5sHT8dEPbK6e+kbcBKGY2
+	 7qQ0burD7lSXk1iiW3CfQSsGOGgQMEECRRXtv3wxPhmotqDwaz+UevekNiK71nsUSMRW+
+	 m3Fr7SjpUgu7eI0dufXAHlUJkKvSHQ8B61qQfuen2m57+q9fEVie364myzorBYAv2gQkB
+	 NfbrDfiNCue9z3FtHKhAzj4XMJ7D/RBut6n7i6yjO4k7bpdmwYQwdmKZ45QHvXfC67A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292990;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HMX70vt2TQp+qwlh7ORf42wB4AiRjiWqyuIPd3Dumiw=;
-	b=N8NpsrLH4wxvlurXDvFQzEwOtZnRzhRsWpbqH9jjacpGU8hM4HYtk/O9/rW7rXUHXT5H
-	 PCTFOYoTlF/Tvjcii+ZMpInnWM8DErHv7NrkeBmTOiKQQM1f2TB+SlTtYj6Q28hg1mITO
-	 3HojhmQB/Q34CXybRiBSX6wKiJiLw5qdFXk5a209A87Zg+RhUdK3XTCS4JFq4j+rrDyu7
-	 UDm/HcbOrkd52RgFLBaoRWv9r0t6nNFpYwyZ+/FEnxlnygvlQlin8SKtg+V0H2KSdbjt6
-	 t1sSBPxham11ilWBHSzCpihN/c/HChQoSVFPX8u1/CoQ6I0MJ2jTF7sOanBn7curQVw==
+	bh=pG81AVWgzyOLIEjCyQCh27024a3WQM4PjerWN8cIbQ8=;
+	b=GfYK8wSnez1QdrLE/Gd2GDSwe6CXhxks4dxu8Vnj1irWBR9scy13Fa6rwHC9y6ajKezP
+	 loIor0gv8J/usUTMCY19SY0a59Lnecv2EO9Vw3rnTSe2KmeUE3W+x8ecnQ7Raje9q1MP2
+	 DlWcigyO1ZOlFfgiFfcjuhT/4ntK2r8fThI2wUmMelcBO06J2sYjXu3Qx4FuwQPRXeSn8
+	 aHkqz01po+A0QqHI28cAp6bNmGAGjbEF4SQVw/LN81XRtPivG4+Vvr2MjtEaDIJmm6QQQ
+	 4cpH9r6xLpMxP6ceaXPP/AgTul6rS5te9vQ45iEDPr6/rTN+YALlrjudd0ynYHXGWIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQHEJSpN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTQDOz5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867D0606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 13:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19627606A31A
+	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 13:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQHEJSpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0676A1F000D9;
-	Sat, 26 Dec 2026 13:41:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTQDOz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9F71F000D9;
+	Sat, 26 Dec 2026 13:49:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292499;
-	bh=HMX70vt2TQp+qwlh7ORf42wB4AiRjiWqyuIPd3Dumiw=;
+	s=k20260515; t=1798292989;
+	bh=pG81AVWgzyOLIEjCyQCh27024a3WQM4PjerWN8cIbQ8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hQHEJSpNv8MG+KyoHbmydUJ4SK5wHnMDsO4p7/qcyTQWWKSV3aVPRhvx/4Tmo657H
-	 afgji6Z0Jt/egrhE7p+Zxikg/YXSbFUfSLMeT8YRJ4NdocZMvn7ecgCe/+4zARWD0D
-	 Kih41EenmpridPkZGZo3pTkL3r0ygooD4jws/ob9xGpy9Cfwg3DtQaijmQhNpo5dFV
-	 cq8VWNOb4gPc/EbGlPwOB59rnJjuu7d6Kz46HAyZh+HBrctOQoLoABK97XQT7HQ5eN
-	 oavveM1u023jFolzpQqoo0LhmJHocboeMhidzuObMy3UNKniVE7E7y544RlgGtRkaP
-	 Vee3i9GqB6L+A==
-Message-ID: <sashiko-outbox-288982@kernel.org>
+	b=epTQDOz5Jwhieh9EH+S+rT5K/ujvqevnSER74/Zey5eLdV5qTLBZ2dHlJtsPPnRdM
+	 jRAhXch4JkliLE5eeq02WQjK56bYM2jkVlP4ZlKIQxkvIJZKA1LrjwRoXdxtn97VpU
+	 T9QmLDAjQGX8X7zbB85UMlWzDaX6UDE+TZj221sSuDuuc/u/RUoRSpRNr6a8t2KD2B
+	 coX0DvZUS7NSIfTRx+pWM/gXT41DBfqiKCfVgewmWOhtEQEMuE/f1GWc0Ct2Dxz6a9
+	 lgEgQgZxVCwIXGwynPD6LL9eAfDtCHKwf8ALJkyuDsoH6OBnyh+fnbxQeOc/HsHic3
+	 wRLxO4X8OHYDg==
+Message-ID: <sashiko-outbox-288988@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] jbd2: treat a torn descriptor block as an
- interrupted async commit
+Subject: Re: [PATCH 1/2] jbd2: drop an incomplete last transaction with
+ async commit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miroslav Cimerman" <mc@raidlab.org>
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261226132951.290114-3-mc@raidlab.org>
+In-Reply-To: <20261226132951.290114-2-mc@raidlab.org>
 References: <20261226132951.290114-1-mc@raidlab.org>
- <20261226132951.290114-3-mc@raidlab.org>
+ <20261226132951.290114-2-mc@raidlab.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -61,76 +61,166 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:41:38 +0000
+Date: Sat, 26 Dec 2026 13:49:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] jbd2: tid 0 breaks info->end_transaction sentinel in
-  do_one_pass()
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] jbd2: read or allocation failures in jbd2_trans_incomplete()
+  fail open
+- [Medium] jbd2: unbounded loop without header checks in
+  jbd2_trans_incomplete()
+- [Low] jbd2: jbd2_data_block_in_place() skips magic check on escaped
+  blocks
+- [Low] jbd2: missing inner loop break in jbd2_trans_incomplete() wastes
+  disk reads
 --
 
-commit e7c15408d7801a1e19b4ea17c27010103945577b
+commit 04fb6d357181a25370d206bb5175dbad3697a7f4
 Author: Miroslav Cimerman <mc@raidlab.org>
 
-jbd2: treat a torn descriptor block as an interrupted async commit
+jbd2: drop an incomplete last transaction with async commit
 
-This commit changes PASS_SCAN with journal_async_commit to treat a torn
-descriptor or revoke block in the last transaction as an interrupted commit
-rather than failing recovery, unless a block of the next transaction is
-found.
+This commit adds a check at the end of PASS_SCAN for journals with
+journal_async_commit and v2/v3 checksums to drop the last transaction
+when it has a bad data block and its good blocks are not already on
+disk.
 
 > diff --git a/fs/jbd2/recovery.c b/fs/jbd2/recovery.c
-> index a87917e347cc2..e78d05f021052 100644
+> index cac8c2cd4a92a..a87917e347cc2 100644
 > --- a/fs/jbd2/recovery.c
 > +++ b/fs/jbd2/recovery.c
+> @@ -487,6 +487,102 @@ static int jbd2_block_tag_csum_verify(journal_t *j,=
+ journal_block_tag_t *tag,
+>  		return tag->t_checksum =3D=3D cpu_to_be16(csum32);
+>  }
+> =20
+> +/* Is a data block of the journal already in its place in the file syste=
+m? */
+> +static bool jbd2_data_block_in_place(journal_t *journal,
+> +				     journal_block_tag_t *tag,
+> +				     struct buffer_head *data_bh)
+> +{
+> +	unsigned int skip =3D 0;
+> +	struct buffer_head *fs_bh;
+> +	bool equal;
+> +
+> +	fs_bh =3D __bread(journal->j_fs_dev, read_tag_block(journal, tag),
+> +			journal->j_blocksize);
+> +	if (!fs_bh)
+> +		return false;
+> +	/* The first word of an escaped block is not the one in the journal. */
+> +	if (tag->t_flags & cpu_to_be16(JBD2_FLAG_ESCAPE))
+> +		skip =3D sizeof(__be32);
+> +	equal =3D !memcmp(fs_bh->b_data + skip, data_bh->b_data + skip,
+> +			journal->j_blocksize - skip);
+> +	brelse(fs_bh);
+> +	return equal;
+> +}
+
+[Severity: Low]
+For an escaped block, should this also verify that the first 4 bytes of
+fs_bh->b_data equal cpu_to_be32(JBD2_MAGIC_NUMBER)?
+
+jbd2_do_replay() restores JBD2_MAGIC_NUMBER into the first word on replay.
+If the on-disk block had a different first word while the remaining bytes
+matched, this returns true falsely and jbd2_trans_incomplete() can refuse
+to drop an incomplete transaction, failing the mount with -EFSBADCRC.
 
 [ ... ]
 
-> @@ -902,8 +903,20 @@ static int do_one_pass(journal_t *journal,
->  			 */
->  			if (need_check_commit_time) {
->  				if (commit_time >=3D last_trans_commit_time) {
-> +					/*
-> +					 * With async commit, the commit block
-> +					 * can be on disk although a descriptor
-> +					 * or revoke block is torn. This is
-> +					 * corruption only if a block of the
-> +					 * next transaction is found.
-> +					 */
-> +					if (jbd2_has_feature_async_commit(journal) &&
-> +					    !info->end_transaction) {
-> +						last_trans_torn =3D true;
-> +						goto chksum_error;
-> +					}
->  					pr_err("JBD2: Invalid checksum found in transaction %u\n",
-> -					       next_commit_ID);
-> +					       info->end_transaction ?: next_commit_ID);
->  					err =3D -EFSBADCRC;
->  					goto failed;
->  				}
+> +again:
+> +	while (!not_in_place && !jread(&bh, journal, next_log_block)) {
+> +		cond_resched();
+> +		next_log_block++;
+> +		wrap(journal, next_log_block);
+> +
+> +		header =3D (journal_header_t *)bh->b_data;
+> +		if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_DESCRIPTOR_BLOCK)) {
+> +			nr =3D count_tags(journal, bh);
+> +		} else if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_REVOKE_BLOCK)) {
+> +			nr =3D 0;
+> +		} else {
+> +			brelse(bh);
+> +			break;
+> +		}
 
 [Severity: Medium]
-Can !info->end_transaction misclassify transaction 0 as unset?
+Can this loop run forever on a crafted journal image?
 
-jbd2_get_transaction() wraps 32-bit tid_t through 0, so 0 is a valid
-transaction ID.  When transaction 0 has a torn descriptor or revoke block,
-chksum_error sets info->end_transaction to 0, leaving it indistinguishable
-from the unset state.
+The loop has no stopping bound and checks only header->h_blocktype, not
+h_magic or h_sequence.
 
-If torn transaction 0 is the last one and jbd2_trans_incomplete() returns
-false (for example, a torn revoke block with intact data blocks), done
-overwrites info->end_transaction to 1.  PASS_REVOKE then applies unverified
-revoke records from transaction 0 and PASS_REPLAY replays it.
+With FAST_COMMIT (j_last < j_total_len), PASS_SCAN skips data blocks with
+a single wrap() after adding count_tags(), so a descriptor with more than
+j_last - j_first tags can land on a commit block in the fast-commit area.
+Wrapping per tag here then lands back on that descriptor and loops forever.
 
-If a valid transaction 1 follows corrupted transaction 0, its commit block
-re-enters this branch instead of failing with -EFSBADCRC, overwriting
-info->end_transaction to 1, clearing next_trans_started, dropping
-transaction 1, and replaying corrupted transaction 0.
+Stopping the scan at head_block (or bounding the block count) and
+verifying h_magic and h_sequence would prevent walking past the
+transaction.
 
-Tracking whether info->end_transaction was set with a boolean, or checking
-info->head_block (which is always non-zero), would avoid colliding with
-transaction ID 0.
+> +
+> +		tagp =3D &bh->b_data[sizeof(journal_header_t)];
+> +		for (; nr > 0; nr--) {
+> +			memcpy(&tag, tagp, sizeof(tag));
+> +			if (!jread(&data_bh, journal, next_log_block)) {
+> +				if (!jbd2_block_tag_csum_verify(journal, &tag,
+> +						(journal_block_tag3_t *)tagp,
+> +						data_bh->b_data, sequence)) {
+> +					if (!found_bad) {
+> +						/* now check the good ones */
+> +						found_bad =3D true;
+> +						brelse(data_bh);
+> +						brelse(bh);
+> +						next_log_block =3D first_log_block;
+> +						goto again;
+> +					}
+> +				} else if (found_bad) {
+> +					/* second walk, this block is good */
+> +					found_good =3D true;
+> +					if (!jbd2_data_block_in_place(journal,
+> +							&tag, data_bh))
+> +						not_in_place =3D true;
+> +				}
+> +				brelse(data_bh);
+> +			}
+
+[Severity: Low]
+Should this inner loop break once not_in_place is set?
+
+The outer while loop checks !not_in_place to exit early, but the inner
+for loop keeps running through all remaining tags in the descriptor
+block, issuing unnecessary jread(), checksum, and synchronous __bread()
+calls on journal->j_fs_dev.
+
+> +			next_log_block++;
+> +			wrap(journal, next_log_block);
+> +
+> +			tagp +=3D tag_bytes;
+> +			if (!(tag.t_flags & cpu_to_be16(JBD2_FLAG_SAME_UUID)))
+> +				tagp +=3D 16;
+> +		}
+> +		brelse(bh);
+> +	}
+> +
+> +	return found_bad && (not_in_place || !found_good);
+> +}
+
+[Severity: Medium]
+Do read or allocation errors fail open here and drop the transaction?
+
+In jbd2_data_block_in_place(), a __bread() failure (I/O error or
+out-of-range block) returns false, setting not_in_place to true so
+jbd2_trans_incomplete() returns true.
+
+Likewise, if jread() fails on the second walk after found_bad is set, the
+error is ignored and found_good stays false, so the return expression
+still evaluates to true.
+
+In both cases do_one_pass() drops the last transaction and mounts the
+filesystem instead of failing closed, which can leave a half-replayed
+transaction from an older kernel applied on disk.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226132951.2901=
-14-1-mc@raidlab.org?part=3D2
+14-1-mc@raidlab.org?part=3D1
