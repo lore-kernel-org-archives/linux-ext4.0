@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360120;
-	b=n9ZIvo2VbbdBAM8aUvTrc89O1u/gSbxj9+1KfKFuJL9Dx/2v1J3TcexHjAVnaCC2+H+d
-	 VVgARNicwrn84AUe/9OABtvvapC7AWF/4s5dmFINKVRgH67mZAjBYSDEvD6qREiqIK+Tk
-	 4NdQN1Zm8wXImueT8iIke23OiJPhROwjPQejezsIauz8oZdhkjbV9LdP1SEjAfe+J17gC
-	 qnuB5p81b694EdJIQp4kmApi6CU8msxh5Klchh1tCvpVtvi92BXNeXVZhfeqbOEnvwTDP
-	 QhZCnTc/JSzpg0vR78TWxW+JnqecuC31B6FAHO+V980bJdmuA+Mv1AI5PQclUpnFPuw==
+	t=1798360267;
+	b=Ia+ZYKmXrpBjMJL60RqqrjGrfKIPhjGW7TqtnwtvSQaBS/+ck4uWMM9ThfiS1B5OmW5H
+	 PrSPDyMPqaqWzEVkw0oz5EYlCLCP3gk3hl3v1/TJQJbj/AHT7vKAK6LU7+gIbFZfwWZS9
+	 1jyqrrBXN/dlADNpcOf0etcEtujRS/Qc+jnqf8pYioyBx773YwNJQ/zryZLT6sRl6Jb7z
+	 /nxoIBFuUp3DGHZSYtgNULTuJLatWy5RhQSEQyl2llikPm/l9f4SAoV+YS6QVAt+dCtcA
+	 O1dIIXQNkplPbCMrgs3pt8Pgqe7quWbHEZH5zBozeWO7QZYppNvpd0VoY38hRdq6z9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360267;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aDDWKrkt+O46E3qRMM0pVtsmcgjiYoQJwG05CAqwYKM=;
-	b=EJGQvaPoC+qwg3b4hi0DEwngrFQoNBo9M/fByieffoBGDCduE3psuOCMmqOp/dqLiZ5C
-	 tUp9rQbXV8dtvjkaq7thOn3Ok6MYzFs/BFW0OIjfGdik9QfFailOT3jpejk2WwOyewZvo
-	 1KSsqBKOpoqE8J6C9iF0q46OJJbSiaUinTdyqm7HbMc778HjY1YTGFxU408bWfWAUJ7X7
-	 eRaBllODeoGkZTCjN+niX7+NLZWM3C7BeSEZgwNcmQDWsveQQiCV9b/x6m5r16VjrMq/S
-	 XNO2t9QKnHS77BkOJXqtob+u2TUugXd5CaYTwnTEZHSXM3fK4PM9S+XWlZvYLGDFjgA==
+	bh=kRCX7H6XpzGi7b0l+QyxFmN+vJqRSsZ8cekoApt2ALU=;
+	b=e333phAPf+mVCXemmM0ct+JySSr35K987P+lKjD+TjytJ/vQVsHwbgjAShVJ0yG/E8Vl
+	 SQ0e9CsEc0euBwGHQSvLLUzAXzSjUmXEpZlhyFtreD+NPBTmU0L0nEtdOcCBm2TDUnvAB
+	 qJwHtRfP/U+wNxAfyv4xS7ixiVHfN7ngbX9LxgomRD3MBc8BmQMjPBAdRkSMNgB/vl6Jo
+	 96mHwut/Dfgsydc5mhBQbma0KFQf5f/tL6gCzyHnT3FT/hKN8sdaISyav5/RyneSE6gj4
+	 O4lt6TEm2kdcZB21lfk1eNESxk7BUJJoIibreWvqzdoPDrE2xWpwk0zxIdrQtbrsFZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNShErUa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDwgNmFz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180D7606A322;
-	Sun, 27 Dec 2026 08:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259BF606A31A
+	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 08:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNShErUa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C6F1F000D9;
-	Sun, 27 Dec 2026 08:28:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDwgNmFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44AC1F000E4;
+	Sun, 27 Dec 2026 08:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798360119;
-	bh=aDDWKrkt+O46E3qRMM0pVtsmcgjiYoQJwG05CAqwYKM=;
+	s=k20260515; t=1798360266;
+	bh=kRCX7H6XpzGi7b0l+QyxFmN+vJqRSsZ8cekoApt2ALU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MNShErUaH1pvQSktGqn25vjfnW2Z/KpHirDod+FuDHMSC2ihSy1p1dwTzaaNKFmeZ
-	 Ivx9NJJ5gw1gon3GXtW5un7LakrSOoUQCf3IiGu2JB7rtch/LxZlMgkT2QSJSr/Wd7
-	 5hyHrOA/tOByvIu1ohLxwXvdrvG7O5C4tHkqv3PAVErii490yp9dmWHq6bjuLp2LzO
-	 MeRXp1vlGLG05iwPoKHw0KkJaoXZ6Z1mRCT1ROqRmrep/DrOMD9gRk088WpaJpRMvb
-	 HCAimYDAjg7UqSQQHOGErHs0wzcL2I+cLk5yHsBfNuVuzvHWSiPtoXn1R5t0DQkGAT
-	 wWoPFps/6XYfw==
-Message-ID: <sashiko-outbox-289483@kernel.org>
+	b=EDwgNmFz5MQjpt392900NoJPBqs1wWH9nXQ7ZhVsiTOoZq3BTPCXGfN5tDb/KNsIC
+	 v9StqD3nkSSLe2chM6ifOPbbA77l6LPhvMAUBK9Q46ZMC1ta1mO7XFT+yE186WdmlL
+	 r3vW3s0vOoBthf/VGYSXTRuEkYAz5QvwluO1yfJTn+qy3Mv37fhtD+6QkMs1qBnT4K
+	 sA2Hf6ZAjWsU8HpxVg6xIJGE4YqemrWqJgu6yFRUHvkn5N+nnRJU/vMG1uFbhowcnb
+	 lQwJmtusFZfTv3WO14a5mVQtTSTB28mlQdb3RGecERaRugy0z4Co9Poji5hR9ul2Z0
+	 PX/Kc/3epWreg==
+Message-ID: <sashiko-outbox-289485@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] xattr: enforce special inode rules for local handlers
+Subject: Re: [PATCH] ext4: enforce append-only flags on open files and
+ mappings
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-ext4@vger.kernel.org, ntfs@lists.linux.dev, dsterba@suse.cz, tytso@mit.edu
-In-Reply-To: <20261227081450.3016605-1-shawnq1@163.com>
-References: <20261227081450.3016605-1-shawnq1@163.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20261227081441.3016472-1-shawnq1@163.com>
+References: <20261227081441.3016472-1-shawnq1@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
@@ -59,204 +60,180 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 08:28:39 +0000
+Date: Sun, 27 Dec 2026 08:31:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] ntfs: catch-all handler flag blocks CAP_SYS_ADMIN WSL EAs on
-  special inodes
-- [High] ovl: ovl_copy_xattr() fails copy-up of special inodes with
-  -EPERM
-- [High] xattr: unconditional -EPERM on special inodes breaks owner/root
-  writes
-- [Medium] ovl: catch-all ovl_other_xattr_handler flag breaks errno and
-  remote layers
-- [Medium] btrfs: handler flag breaks btrfs.compression no-op on special
-  inodes
+- [Medium] ext4: ext4_page_mkwrite() fast path races with
+  ext4_ioctl_setflags()
+- [Medium] ext4: unconditional unmap_mapping_range() in
+  ext4_ioctl_setflags()
+- [Medium] ext4: ext4_ioctl_setflags() holds invalidate_lock across I/O
+  and commit
+- [Low] ext4: file_update_time() runs JBD2 under invalidate_lock in page
+  faults
+- [Low] ext4: missing ext4_break_layouts() for DAX pins in
+  ext4_ioctl_setflags()
 --
 
-commit 393ad80a0bce4881d93e5462c861c356d874b531
+commit 7821ebf24cdd3e416063c1bbeec54d76626febc5
 Author: Shawn Shao <shawnq1@163.com>
 
-xattr: enforce special inode rules for local handlers
+ext4: enforce append-only flags on open files and mappings
 
-This commit adds XATTR_HANDLER_RESTRICT_SPECIAL_INODE to struct xattr_handl=
-er
-and applies the user.* special-inode and sticky-directory ownership checks =
-to
-MAY_WRITE accesses on marked handlers in xattr_permission().  It sets the f=
-lag
-on the btrfs, ext4 hurd, hfsplus osx, jfs os2, ntfs, ntfs3, and overlayfs
-catch-all handlers.
+This patch rejects non-append writes on append-only inodes and rejects
+buffered and DAX write faults on immutable or append-only files.  When
+either flag is added to a regular file, it unmaps existing mappings and
+writes back dirty pages while holding mapping->invalidate_lock through
+the journal update.
 
-> diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
-> index 1a71a1472c27a..c71c2c4c3ddbb 100644
-> --- a/fs/btrfs/xattr.c
-> +++ b/fs/btrfs/xattr.c
-> @@ -477,6 +477,7 @@ static const struct xattr_handler btrfs_btrfs_xattr_h=
-andler =3D {
->  	.prefix =3D XATTR_BTRFS_PREFIX,
->  	.get =3D btrfs_xattr_handler_get,
->  	.set =3D btrfs_xattr_handler_set_prop,
-> +	.vfs_flags =3D XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
->  };
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index 07a62d8569d31..9f628e8325d8f 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
+> @@ -7985,13 +7985,17 @@ vm_fault_t ext4_page_mkwrite(struct vm_fault *vmf)
+>  	get_block_t *get_block =3D ext4_get_block;
+>  	int retries =3D 0;
 > =20
->  const struct xattr_handler * const btrfs_xattr_handlers[] =3D {
+> -	if (unlikely(IS_IMMUTABLE(inode)))
+> +	if (unlikely(IS_IMMUTABLE(inode) || IS_APPEND(inode)))
+>  		return VM_FAULT_SIGBUS;
+> =20
+>  	sb_start_pagefault(inode->i_sb);
+> -	file_update_time(vma->vm_file);
+> -
+>  	filemap_invalidate_lock_shared(mapping);
+> +	if (unlikely(IS_IMMUTABLE(inode) || IS_APPEND(inode))) {
+> +		filemap_invalidate_unlock_shared(mapping);
+> +		sb_end_pagefault(inode->i_sb);
+> +		return VM_FAULT_SIGBUS;
+> +	}
+> +	file_update_time(vma->vm_file);
 
-[Severity: Medium]
-Does marking btrfs_btrfs_xattr_handler break btrfs.compression on special
-inodes?
+[Severity: Low]
+Can moving file_update_time() inside filemap_invalidate_lock_shared()
+stall concurrent exclusive invalidate_lock waiters on JBD2?
 
-btrfs_xattr_handler_set_prop() calls prop_compression_ignore(), which treats
-setting or removing btrfs.compression on symlinks, FIFOs, and device nodes =
-as
-a no-op returning 0.  With XATTR_HANDLER_RESTRICT_SPECIAL_INODE set,
-xattr_permission() now fails those writes with -EPERM before the handler ru=
-ns,
-even for the owner or root, breaking recursive property operations over
-directory trees containing special inodes.
+On non-lazytime mounts, file_update_time() -> generic_update_time() ->
+__mark_inode_dirty() -> ext4_dirty_inode() starts and stops a JBD2
+transaction and may read the inode-table buffer.  Doing this while
+holding mapping->invalidate_lock shared re-introduces blocking JBD2
+work into the delalloc and mapped-buffers fast paths of
+ext4_page_mkwrite(), as well as an extra journal transaction before the
+write handle in ext4_dax_huge_fault(), delaying concurrent truncate or
+fallocate waiters and queueing subsequent readers behind them.
 
-Unknown btrfs.* property names on special inodes also change from -EINVAL
-(from btrfs_validate_prop()) to -EPERM, contradicting the commit message cl=
-aim
-that unknown names retain their existing dispatch errors.
+> diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
+> index 83630cd40712c..6b57fd46cc0ac 100644
+> --- a/fs/ext4/ioctl.c
+> +++ b/fs/ext4/ioctl.c
 
 [ ... ]
 
-> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-> index 68397b2a4e43e..a2729bbce04b4 100644
-> --- a/fs/ntfs/ea.c
-> +++ b/fs/ntfs/ea.c
-> @@ -1000,6 +1000,7 @@ static const struct xattr_handler ntfs_other_xattr_=
-handler =3D {
->  	.prefix	=3D "",
->  	.get	=3D ntfs_getxattr,
->  	.set	=3D ntfs_setxattr,
-> +	.vfs_flags =3D XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
->  	.list	=3D ntfs_xattr_user_list,
->  };
-> =20
-> diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-> index 7a138e7d0be72..82145d199f655 100644
-> --- a/fs/ntfs3/xattr.c
-> +++ b/fs/ntfs3/xattr.c
-> @@ -1077,6 +1077,7 @@ static const struct xattr_handler ntfs_other_xattr_=
-handler =3D {
->  	.prefix	=3D "",
->  	.get	=3D ntfs_getxattr,
->  	.set	=3D ntfs_setxattr,
-> +	.vfs_flags =3D XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
->  	.list	=3D ntfs_xattr_user_list,
->  };
-
-[Severity: High]
-Does marking the catch-all ntfs_other_xattr_handler in both ntfs and ntfs3
-block CAP_SYS_ADMIN writes to WSL metadata EAs on special inodes?
-
-Both drivers allow CAP_SYS_ADMIN callers to write and remove $LXUID, $LXGID,
-$LXMOD, and $LXDEV in ntfs_setxattr(), and $LXDEV is used specifically on
-character and block device nodes (for example in ntfs_save_wsl_perm()).
-Because those names do not start with security., system., or trusted.,
-xattr_permission() now rejects writes and removals on device nodes, FIFOs, =
-and
-symlinks with -EPERM before ntfs_setxattr() is reached, even for root.
-
-> diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-> index acc54f6138ef5..4cfe7a5eb1aa6 100644
-> --- a/fs/overlayfs/xattrs.c
-> +++ b/fs/overlayfs/xattrs.c
-> @@ -241,6 +241,7 @@ static const struct xattr_handler ovl_other_xattr_han=
-dler =3D {
->  	.prefix	=3D "", /* catch all */
->  	.get =3D ovl_other_xattr_get,
->  	.set =3D ovl_other_xattr_set,
-> +	.vfs_flags =3D XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
->  };
-
-[Severity: Medium]
-Does setting XATTR_HANDLER_RESTRICT_SPECIAL_INODE on the catch-all
-ovl_other_xattr_handler break error codes and remote underlying layers?
-
-Because ovl_other_xattr_handler uses .prefix =3D "", xattr_resolve_name()
-matches every attribute name outside security.*, system.*, trusted.*, user.=
-*,
-and overlay's own prefix.  On special inodes and unowned sticky directories=
- or
-sockets, xattr_permission() now returns -EPERM before reaching
-ovl_other_xattr_set(), even for root on symlinks, FIFOs, and device nodes.
-
-This changes unknown attribute names on those inodes from -EOPNOTSUPP (or
--ENODATA on lower-only removexattr) to -EPERM and unconditionally blocks
-writes to unrestricted or server-mediated underlying namespaces (such as FU=
-SE,
-NFS, or SMB layers), contradicting the commit message claims about
-server-mediated handlers and unknown names.
-
-> diff --git a/fs/xattr.c b/fs/xattr.c
-> index 0acea1ad77a94..66c80af64dc2c 100644
-> --- a/fs/xattr.c
-> +++ b/fs/xattr.c
-
-[ ... ]
-
-> @@ -152,11 +162,14 @@ xattr_permission(const struct mnt_idmap *idmap, str=
-uct inode *inode,
->  	}
-> =20
->  	/*
-> -	 * In the user.* namespace, only regular files, directories, and
-> -	 * sockets can have extended attributes. For sticky directories and
-> -	 * sockets, only the owner and privileged users can write attributes.
-> +	 * In the user.* namespace, and in namespaces whose handlers request
-> +	 * these checks, only regular files, directories, and sockets can have
-> +	 * extended attributes. For sticky directories and sockets, only the
-> +	 * owner and privileged users can write attributes.
+> @@ -651,9 +652,13 @@ static int ext4_ioctl_setflags(struct inode *inode,
+>  	 * subsequent attempt to write to the file (particularly mmap pages)
+>  	 * will come through the filesystem and fail.
 >  	 */
-> -	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
-> +	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN) ||
-> +	    ((mask & MAY_WRITE) &&
-> +	     xattr_handler_restrict_special_inode(inode, name))) {
->  		switch (inode->i_mode & S_IFMT) {
->  		case S_IFREG:
->  			break;
+> -	if (S_ISREG(inode->i_mode) && !IS_IMMUTABLE(inode) &&
+> -	    (flags & EXT4_IMMUTABLE_FL)) {
+> +	if (S_ISREG(inode->i_mode) &&
+> +	    ((flags & (EXT4_IMMUTABLE_FL | EXT4_APPEND_FL)) &
+> +	     ~(oldflags & (EXT4_IMMUTABLE_FL | EXT4_APPEND_FL)))) {
+>  		inode_dio_wait(inode);
+> +		filemap_invalidate_lock(inode->i_mapping);
+> +		lock_mapping =3D true;
+> +		unmap_mapping_range(inode->i_mapping, 0, 0, 0);
 
-[Severity: High]
-Can this break OverlayFS copy-up of lower special inodes carrying restricted
-xattrs?
+[Severity: Medium]
+Should unmap_mapping_range() be guarded with
+mapping_writably_mapped(inode->i_mapping)?
 
-When ovl_copy_up_workdir() copies up a lower symlink, FIFO, or device node,
-ovl_copy_xattr() reads its xattrs via vfs_getxattr() (which still succeeds
-because the new check only runs on MAY_WRITE) and writes them onto the new
-upper special inode via ovl_do_setxattr() -> vfs_setxattr().
+Even with even_cows set to 0, unmap_mapping_range() walks every VMA in
+mapping->i_mmap and zaps clean file-backed PTEs in read-only,
+executable, and MAP_PRIVATE mappings.  Running chattr -R +i on mapped
+binaries or shared libraries will trigger unnecessary per-VMA TLB
+shootdowns and minor fault storms even when no writable shared mapping
+exists.
 
-If the upper filesystem maps an existing xattr (such as ext4 gnu.*, JFS os2=
-.*,
-HFS+ osx.*, or NTFS/NTFS3 WSL EAs) to a marked handler, xattr_permission()
-returns -EPERM even under mounter credentials.  Since ovl_copy_xattr() only
-ignores -EOPNOTSUPP, copy-up aborts with -EPERM on any metadata change such=
- as
-chmod, chown, or rename.
+>  		err =3D filemap_write_and_wait(inode->i_mapping);
+>  		if (err)
+>  			goto flags_out;
+>  	}
 
-[Severity: High]
-Should xattr_permission() unconditionally reject MAY_WRITE on symlinks, FIF=
-Os,
-and device nodes even for root and the inode owner?
+[Severity: Medium]
+Can an in-flight write fault in the mapped-buffers fast path of
+ext4_page_mkwrite() still install a writable PTE after
+ext4_ioctl_setflags() returns?
 
-In the user.* switch, the default branch returns -EPERM on MAY_WRITE without
-checking inode_owner_or_capable() or CAP_SYS_ADMIN.  Applying that branch to
-the newly marked handlers blocks legitimate owner and root writes and remov=
-als
-on special inodes across ext4 (gnu.*), HFS+ (osx.*), JFS (os2.*), btrfs
-(btrfs.*), and NTFS/NTFS3.
+On nodelalloc mounts (or when ext4_nonda_switch() is active),
+ext4_page_mkwrite() takes its mapped-buffers fast path on a clean folio
+and returns VM_FAULT_LOCKED after dropping invalidate_lock without
+calling folio_mark_dirty().  For an initial fault on a pte_none slot,
+unmap_mapping_range() is a no-op and filemap_write_and_wait() skips the
+untagged folio without waiting on folio_lock():
 
-Because MAY_READ is left unrestricted, pre-existing attributes in these
-namespaces on special inodes remain visible via listxattr() and getxattr() =
-but
-can no longer be modified or removed via removexattr(), even by root.  The
-updated comment above the check also states that only regular files,
-directories, and sockets can have extended attributes in these namespaces,
-which does not match the write-only guard.
+CPU0 (do_shared_fault)            CPU1 (ext4_ioctl_setflags)
+ext4_page_mkwrite()
+  filemap_invalidate_lock_shared()
+  folio_lock(folio)
+  /* mapped buffers, stays clean */
+  filemap_invalidate_unlock_shared()
+  return VM_FAULT_LOCKED
+                                  filemap_invalidate_lock()
+                                  unmap_mapping_range() /* pte_none */
+                                  filemap_write_and_wait() /* skips */
+                                  ext4_set_inode_flags()
+                                  filemap_invalidate_unlock()
+finish_fault()
+  vmf_pte_changed() =3D=3D false
+  set_pte_range()  <-- writable PTE installed
+
+Because the PTE is still pte_none, finish_fault() installs a live
+writable PTE and an unprivileged user can keep modifying the file after
+FS_IOC_SETFLAGS succeeds.  Calling folio_mark_dirty(folio) under
+folio_lock(folio) in the mapped-buffers fast path would force
+filemap_write_and_wait() to wait for the folio lock and write-protect
+the PTE.
+
+[Severity: Low]
+Does this path also need ext4_break_layouts(inode) for DAX mappings?
+
+Short-term FOLL_PIN | FOLL_WRITE pins on fsdax pages (such as an
+O_DIRECT read from another device into a writable MAP_SHARED DAX
+mapping of this file) are permitted.  unmap_mapping_range() only zaps
+PTEs and PMDs without waiting for pinned DAX pages, so an in-flight DMA
+transfer can still write to persistent storage after FS_IOC_SETFLAGS
+returns.  Calling ext4_break_layouts(inode) under
+filemap_invalidate_lock(), as ext4_setattr() and ext4_fallocate() do,
+drains those pins.
+
+[ ... ]
+
+> @@ -692,6 +697,10 @@ static int ext4_ioctl_setflags(struct inode *inode,
+>  	err =3D ext4_mark_iloc_dirty(handle, inode, &iloc);
+>  flags_err:
+>  	ext4_journal_stop(handle);
+> +	if (lock_mapping) {
+> +		filemap_invalidate_unlock(inode->i_mapping);
+> +		lock_mapping =3D false;
+> +	}
+>  	if (err)
+>  		goto flags_out;
+
+[Severity: Medium]
+Can holding exclusive mapping->invalidate_lock across full-file
+writeback and ext4_journal_stop() stall concurrent readers?
+
+Exclusive invalidate_lock blocks buffered read cache misses, readahead,
+and major or DAX read faults, and causes IOCB_NOWAIT readers to fail
+with -EAGAIN.  On IS_SYNC inodes, ext4_handle_sync() makes
+jbd2_journal_stop() wait for a full synchronous JBD2 commit even though
+ext4_set_inode_flags() has already published S_IMMUTABLE and S_APPEND.
+
+Flushing dirty pages once before taking filemap_invalidate_lock() and
+unlocking it before ext4_journal_stop() would keep readers from waiting
+on bulk writeback and the synchronous journal commit.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227081450.3016=
-605-1-shawnq1@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227081441.3016=
+472-1-shawnq1@163.com?part=3D1
