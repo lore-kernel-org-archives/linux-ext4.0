@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798365950;
-	b=c11mcf4SUeEqh0gQVoQShnDD9Uo85M6GWiY2Xq6XgCHJBa2dPd+d8HGKdwNECteJNsCD
-	 FVDCvDAGU7ZgWEc5OgwSapytHcvulDixSAP6vZi7UwJgraI1Jq5qTH7FE4VygGClvJYIA
-	 pqCcnNGrSbsPg8fwrxy1Zwli9Tcua4EQksh1FB8jH9Ek57gk6u6tIpPzX/ut9e956HtW5
-	 Wes5Rj6h/LUruAjpGZg4OquzM77zVW651TbSLBD9O/3VVywhLfwPhV7ZkiTSrrgOLFSbx
-	 C6vB2Bd/Tsg6ZA9TsxpaHUlnPeusLfDN1PXoHiPjeiXrsd1XaefLEwrIzBzQoSeh1bg==
+	b=5NQEx6As1mDzLpEYCtzgCzfkhtNCfEl9jIkrp2EphpxnWZT2wYWo9Xz1QfEubu/3FMRN
+	 yq5ozszswOOHewgpXDDX3VEi5oELrCZcTgf10a7mNMriihNKHRMDvjbLDHJj+JImiaK9k
+	 1GMCABHCbLqCB1wk3gCdlFTkSoOAMbGJdTuuOD5yKsc3HK8Au4Ax+ra34EbDqtdWwG+zv
+	 cySESKSMYCIDHrkA52WR1J9khn/SAaHJu0vegpugM4m2EdMI+yvGbSrAgcXLolNPfJArL
+	 gR7arxiYofcuAw+Twc072aDP2jKnu5GVJLOIFMX6lD8XulAmCF/woKz6GEagLGYibvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798365950;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4WczUImXqvmRdnp6YTDT/VEDDecLxDZ+Z5e3695Z6ME=;
-	b=krspF4fGkeFNlCvUXzbyru2B5BlgloOttOuI0YmjBhqAMEvWhP1GC6HR7JKGlT6mOHGE
-	 8ebz85DwXBd5lvcIgt3m3ay4YuHjkoE7LB8eB6NyxMF75NcWIunyo7pzgwkzhsa4EQ/6T
-	 ss8fbmmOdBkWw8R8PhQLOBiwxlbHjzSNHP74ZcF9gEtsuxA+YAfeHZhtINPM1wZ/cm+If
-	 6IDt9JdD943964Vf0mUwG/C+nUVbh54/yfdiU6cMYyuZshu4c+YohVsI7ZBbZqclxvzHS
-	 3bFiGF6dwV7sW52yqnZEkCx8fxUf102Nf/rLlPE2wEOJHxHI9tIHmBT60M9JEpP2QNA==
+	bh=+5OUdyO+aLjJbIowi0jQxXT/lUPdqdDl8h5Q0CO/9/I=;
+	b=elQTEP2TnwQ5oRF0SuiMJXrVGqExx2CkDQk1JMrFS6dn13bXHTmjca/8R68lAk3jx6dV
+	 Xz+RVUrQvFc7UV0g/uSDChtVX1CItp0v62SftqBCDfKIf8/EtNsVNsIY3oyeXeZIHRQP1
+	 2UfKil0ks6+Q3rDyVD6KA656t0x4ytJ3fpkYMsqf5Kmb/7msxcStQVKqT0nWT4NH0vvTn
+	 /hkqTf67D/7tKeYkm8mSgInfM7auCi7gz3b40wxcllg5w9pWnFRXgubOTLwsIXWZVBVTW
+	 ZZ4Wbb9fOBLGRwBAcDtWBbihwezcidFcOECt9+pJHKzjU1xZaVdNjDqlg9Pf5mmJcYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dilger.ca;
 	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=n0o5Rxgc;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="pLX/mekw";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46E1606A326
-	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 10:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B46E1606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7511C606A323
+	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 10:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7511C606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=n0o5Rxgc
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso2945067b3a.0
-        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 02:05:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pLX/mekw
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2955715b3a.0
+        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 02:05:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1798365949; x=1798970749; darn=vger.kernel.org;
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1798365950; x=1798970750; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4WczUImXqvmRdnp6YTDT/VEDDecLxDZ+Z5e3695Z6ME=;
-        b=n0o5RxgcXSqLVjHvqDqiiR0Ejre4FPq+imL0l/RiqUcICZxtDTE8UWY4aZ1wly3h3h
-         BNJ/1IpyJisCSGbYOPEHOhIvxO8n2ozqLG887SSVSw8iT1gusSjCoOIDb8JjoDWWkLw/
-         1v9DuSr7LWzm5q1C65bDiS2ajmRGvXRB1oKzdPjwQ93QfcwtCBwBaYEg1YcFYlYY4GjN
-         VvDL1moFO4nZGrM8je5xft36vmQfNrXzvXrs5M3/Sgz7+p2nNnb2nxtp36uOoAF9bgEJ
-         TKcnsYqNbKATmrGHzxCJPWBMBVumt79MqevWuIyl9n4D8yOI5vuZWojVhEvVG2+5uJuC
-         kVyg==
+        bh=+5OUdyO+aLjJbIowi0jQxXT/lUPdqdDl8h5Q0CO/9/I=;
+        b=pLX/mekwWN2A7ZmZxWHJan+vSJYi+55q1T6UaO1tNY5AA4jnC12t1gty4FujShe+kV
+         5G0ByCatI8X1THVclFbbgTdjCuHzpFPmK+wIDR+b+CiyG2S2AdJF9CYs6aEXEJdbCo8b
+         QXMos4O+Qo0CTWJ38tem++fApUeAMRJ3GqO69cHmpGSYHxZEu3bDO2ZM/+z0+F5EeyZm
+         3TjtJnByxkMD2cwsbNquUh3cEYMhwIGursK2oeM1YDFBIUN0YqtNZFnMzF9tJs+fEcg/
+         rnQKbDIS1zv4t7ZYYFPDwS+/8UXXatNMpSiYD51VbdrzJUTXmGBks18G5LrASsLaVizy
+         1nYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798365949; x=1798970749;
+        d=1e100.net; s=20260707; t=1798365950; x=1798970750;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4WczUImXqvmRdnp6YTDT/VEDDecLxDZ+Z5e3695Z6ME=;
-        b=RT+Do7r7iIurH9TfXRXP9/ESlacF149SUBUUu5Fyl+EKoLBZ/KGpt4NGnEOqgvM2bt
-         2wIW6h1z2BdZkpEp8TG7L1rDNKpVTWvsnISm0WxgyMluBtyCwXx42Cz4cA7mCbm4eKqH
-         4qT4eNJDIxCyUDUGdaujt9Dg9rHsW1qRYhyp+EUlmFZ8BQJRcIUBREhrZdJZLlEqutGq
-         mr1nDCW5ZK5LtEtmr8vdaRqh5nnb2s3I5l4nMjCrm9zsqGO1PlzwN5d0WOhnoLXnWu5j
-         Ah0EE/xIYxN3uLkUS414Frv3FRXXPqfyGCknpmVAM0B6r7pGVOrc9bu7NurbgrBzCIpI
-         EGiQ==
-X-Gm-Message-State: AB4q+uFYd9rQXNNHBtDyvjVooAYDrWIu3IL3AL+HwLKFi56Fv6zOtYau
-	F67krYDh7ONZKZjonYQigFHVi8USeT3QRbR8qt0vtcDDlCJQXHs447cndqR3zWMA+LCWwmThQnb
-	xr2bzLZM=
-X-Gm-Gg: AZFdTZehK3elOFErYobsLwJsHqqeMwflLnJj+ZttEF5ejIJJZQDYfUAHpy6Sv9OEtVN
-	c8KMbKwjzF9zUj6RePJG50xbyHi0b5vZWcqAQ+iX2A2IKTsmqUmi5r8f/NHcclUHffODadDKgjP
-	tDL+LC3Lirr7nLP/FlzpsNU+LpXekGocr0xxK/Z++HKqesDdJiHrmMLF1YwDYsEoabHRw8n6f0Q
-	fd9y8OCzHJgu8rsloBZ8/tTtl2sBQVpPBiOz0u87S4ubMzzCVpM3BxtBAAtnEg+45IEwvLAZmL7
-	hxCLHOJSzD+GZ6h18eC2HZUJq6u7SpvxEZHwY0M3WX1jh5xSkEtSUluz12MfPGaGGj2ILWd95nd
-	Avzyfpd4B7v/mpBAk9HyOw+yZekiOcbTF43/LuJ/IxXDc4egy0xldI9gh/Hti/rRm0wAHnlXO/C
-	yOzM4LP0AzqBtr583dbbD4Xumyy5aCeOt6ZGrPOyEH4uinsPYNy0JLWiLOH/gI1Ssklwrpn436L
-	j4QQ+4eREUnespfFA7BJ8SHqJNusHrN8G2Sw1ef59OWPWY0SlSivEQe3sg+F5O5Z8ghCstKhQtN
-	Yi/cQJlTAUPj7+KGvXxQnYIxS+/oSH8+9wD591t1eYJeokAGUYvQrbYZ9g/AKOI7jmE9MxVKzPV
-	Zbmnyfug1q9VbQN+//jNjNBCsD/6qG9B4+E/F
-X-Received: by 2002:a05:6a00:4199:b0:8e0:9b97:67d2 with SMTP id d2e1a72fcca58-8f274e26663mr12028809b3a.50.1798365948914;
-        Sun, 27 Dec 2026 02:05:48 -0800 (PST)
+        bh=+5OUdyO+aLjJbIowi0jQxXT/lUPdqdDl8h5Q0CO/9/I=;
+        b=p+bWJE3BcJoHbXcirrvOUpy+d2sZf/zzZK1aPkUH+2L/j0bm3h3+pFAlItyfob3HlR
+         F7c1Ljo4mR7pRrtvT1nffLjXzoLRDbPNMb7xa7uJulFEqAcQ8jxzoh4kH1hOwKEyJ8GE
+         PWcxVpPP0hwiW8KlloV/WiqBUA69e5p8WENZlINIhbDjMi+Plvvjchje08JHU6lOeUos
+         PRDx7bE8tInI00dHNbGYTgvV0sUnfCDnpzLnryfM1KQFEJ78bAl2Locor6ugG3su/gaA
+         Q4Y5d1PbhPoS+QzR+zP9rn1ZQVmfmTMZBnpS/nFeqY+whmONYtxdcwAtvRBUzxxHlVPi
+         MbCw==
+X-Gm-Message-State: AB4q+uGMsT4S89JK5J0LNC+fW3oF0yrCmERMJakJJhMR09VRHUMKws98
+	zvOU1IJsPJX/Bf2wAYGvr2Cmy91K9jASXGiCfJMiN1UblULU7BUc8zPthGhY8JTpbzMdQQ6cLvO
+	zpP7CyV4=
+X-Gm-Gg: AZFdTZfu4jSP38aAMRexEdd/t5R+I6OlA7uFJOlvbjYolgOawhZChKEcASxGPOIp+gB
+	g/5JrSQvgdic5H7pxRrotmWgFD5TVd8hMzJ0z56o6aKuSFHBkCxSTazSTkXQvpGb6jROaSGOE/6
+	PYMk4K1N0lO6NZmGe3lxUC/AeDj2DRMHaTiWmWb4lXi1kNFS6M47MXoT7Zo8rs+f37VjQxGEaHr
+	TcO4mG5tv4HVmVhztKAu5dkXd5o+/gtevQTwzSt4sJ35fKaahW8p41qsC0v9F3T9X+hKF4suCOS
+	w9/lFsxUQP4MqC337VSR0ugScWUHOlg3IUXJHo+mtVEaEU5GFGLCdSc61SH+hcIjCNKPZtQhsw6
+	vmBAd4x3WWWkop5+GD7xk1kZcCdMaiyOXruRQu7TTQWlMIIUJoQORAxGiho0U7PIMGQS1szW+8k
+	cz6bkIO7DFKrdVUaJNfG1Rj5zAWT2qtCZihEMTOMC9k5+9mZ53CVbKLgJ8fIynDDhbVIB78YuX2
+	yELkzCbkEB6sER/E3L/Vyjprs56kD/c6MGVLzVE/QIHAvYXqc6nWNt8wPdxxX4sy1EZGf+XsZGE
+	inTnZAwPmJAbpApiEV6/9PmlrRLxPMTWPCd2Y1q8MV95jsGS+ekmc8WqW2Nhji0UA233rFlL59u
+	9lPo3D5rTzwW4W3KOSRzOJnnokp1VihsMRENP
+X-Received: by 2002:a05:6a00:850:b0:899:74d0:8a58 with SMTP id d2e1a72fcca58-8f274dc250cmr14601911b3a.55.1798365949879;
+        Sun, 27 Dec 2026 02:05:49 -0800 (PST)
 Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbafsm17802871b3a.53.2026.12.27.02.05.48
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbafsm17802871b3a.53.2026.12.27.02.05.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:05:48 -0800 (PST)
+        Sun, 27 Dec 2026 02:05:49 -0800 (PST)
 From: Andreas Dilger <adilger@dilger.ca>
 To: linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu,
@@ -87,9 +87,9 @@ Cc: tytso@mit.edu,
 	ojaswin@linux.ibm.com,
 	ritesh.list@gmail.com,
 	yi.zhang@huawei.com
-Subject: [RFC PATCH v2 04/12] ext4: add KUnit tests for the quota credit declarations
-Date: Sun, 27 Dec 2026 03:03:14 -0700
-Message-ID: <20261227100543.692846-5-adilger@dilger.ca>
+Subject: [RFC PATCH v2 05/12] ext4: declare the credits of block mapping handles
+Date: Sun, 27 Dec 2026 03:03:15 -0700
+Message-ID: <20261227100543.692846-6-adilger@dilger.ca>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261227100543.692846-1-adilger@dilger.ca>
 References: <20261227100543.692846-1-adilger@dilger.ca>
@@ -104,228 +104,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Test the quota declarations of struct ext4_tcred: an entry counted
-once per (type, id) for the largest change, the quota file inode,
-bitmap and descriptor once per type, nothing without quota and no
-project quota without the project feature, the limit of 12 tracked
-ids, the rewrite counted once per inode, and an entry that the inode
-holds never counted as an allocation.
+Compute ext4_meta_trans_blocks() with struct ext4_tcred.  It sizes,
+through ext4_chunk_trans_blocks() and ext4_chunk_trans_extent(), the
+handles of the write, page_mkwrite, writeback, direct I/O,
+fallocate, zero, collapse and insert range, unwritten extent
+conversion, inline data conversion and extent move paths.  The
+superblock, inode and quota are counted once, and
+EXT4_META_TRANS_BLOCKS() no longer adds 6 credits for xattr blocks,
+which mapping blocks does not change.  The block tree estimate moves
+to ext4_tcred_extents(), and ext4_index_trans_blocks() is removed.
+
+Size the handle of a DAX write fault with ext4_chunk_trans_blocks()
+for the pages of the fault, instead of EXT4_DATA_TRANS_BLOCKS().
+
+Credits requested and blocks dirtied, measured as for chown:
+
+  handle                     before   after   dirtied
+  ------                     ------   -----   -------
+  writeback                      45      41         5
+  unwritten extent conversion    42      38         0
+  direct write, 1MiB             45      41         2
+  fallocate, 1MiB                45      41         2
+
+The data paths gain little: they still allow for an extent tree of
+EXT4_MAX_EXTENT_DEPTH, as writeback can change the tree after the
+credits are declared.
 
 Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 ---
- fs/ext4/ext4_tcred-test.c | 155 ++++++++++++++++++++++++++++++++++++++
- fs/ext4/ext4_tcred.c      |   4 +
- 2 files changed, 159 insertions(+)
+ fs/ext4/file.c  |  3 ++-
+ fs/ext4/inode.c | 47 +++++++++++------------------------------------
+ 2 files changed, 13 insertions(+), 37 deletions(-)
 
-diff --git a/fs/ext4/ext4_tcred-test.c b/fs/ext4/ext4_tcred-test.c
-index f1e9374038..df908d17a8 100644
---- a/fs/ext4/ext4_tcred-test.c
-+++ b/fs/ext4/ext4_tcred-test.c
-@@ -324,6 +324,154 @@ static void tcred_test_map(struct kunit *test)
- 	ext4_tcred_fini(&tc);
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index fbe55721f0..2d1e44a260 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -852,8 +852,9 @@ static vm_fault_t ext4_dax_huge_fault(struct vm_fault *vmf, unsigned int order)
+ 		file_update_time(vmf->vma->vm_file);
+ 		filemap_invalidate_lock_shared(mapping);
+ retry:
++		/* DAX needs the block size to be the page size */
+ 		handle = ext4_journal_start_sb(sb, EXT4_HT_WRITE_PAGE,
+-					       EXT4_DATA_TRANS_BLOCKS(sb));
++				ext4_chunk_trans_blocks(inode, 1U << order));
+ 		if (IS_ERR(handle)) {
+ 			filemap_invalidate_unlock_shared(mapping);
+ 			sb_end_pagefault(sb);
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 2818462ced..84fbd21960 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -7443,14 +7443,6 @@ int ext4_file_getattr(const struct mnt_idmap *idmap,
  }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_file_getattr);
  
-+#ifdef CONFIG_QUOTA
-+/* returns the credits of the first quota entry allocated of a type */
-+static unsigned int tcred_test_quota_enable(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+
-+	ext4_set_feature_quota(ctx->sb);
-+	ext4_set_feature_project(ctx->sb);
-+	return EXT4_QUOTA_INIT_BLOCKS(ctx->sb);
-+}
-+
-+/*
-+ * An entry is counted once per (type, id) for the largest change; the
-+ * quota file inode, bitmap and descriptor once per type.
-+ */
-+static void tcred_test_quota_ids(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+	unsigned int init;
-+	struct ext4_tcred tc;
-+
-+	init = tcred_test_quota_enable(test);
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, USRQUOTA, 100,
-+					       EXT4_TCRED_QUOTA_INIT), init);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, USRQUOTA, 100,
-+					       EXT4_TCRED_QUOTA_INIT), 0U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, USRQUOTA, 101,
-+					       EXT4_TCRED_QUOTA_INIT), init - 3);
-+
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, GRPQUOTA, 5,
-+					       EXT4_TCRED_QUOTA_UPDATE), 1U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, GRPQUOTA, 5,
-+					       EXT4_TCRED_QUOTA_DEL), 0U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, GRPQUOTA, 5,
-+					       EXT4_TCRED_QUOTA_INIT), init - 1);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, GRPQUOTA, 5,
-+					       EXT4_TCRED_QUOTA_UPDATE), 0U);
-+}
-+
-+/* nothing without quota, and no project quota without the feature */
-+static void tcred_test_quota_disabled(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+	struct inode *f = tcred_test_inode(test, 12, S_IFREG | 0644);
-+	struct ext4_tcred tc;
-+
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, USRQUOTA, 100,
-+					       EXT4_TCRED_QUOTA_INIT), 0U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_INIT), 0U);
-+
-+	ext4_set_feature_quota(ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota(&tc, PRJQUOTA, 1,
-+					       EXT4_TCRED_QUOTA_INIT), 0U);
-+	/* user and group only */
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_UPDATE), 2U);
-+	ext4_tcred_fini(&tc);
-+}
-+
-+/* ids beyond EXT4_TCRED_QIDS are counted every time */
-+static void tcred_test_quota_many_ids(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+	struct ext4_tcred tc;
-+	unsigned int id, credits;
-+
-+	tcred_test_quota_enable(test);
-+	ext4_tcred_init(&tc, ctx->sb);
-+	for (id = 0, credits = 0; id <= EXT4_TCRED_QIDS; id++)
-+		credits += ext4_tcred_quota(&tc, USRQUOTA, id,
-+					    EXT4_TCRED_QUOTA_UPDATE);
-+	KUNIT_EXPECT_EQ(test, credits, EXT4_TCRED_QIDS + 1);
-+	for (id = 0, credits = 0; id <= EXT4_TCRED_QIDS; id++)
-+		credits += ext4_tcred_quota(&tc, USRQUOTA, id,
-+					    EXT4_TCRED_QUOTA_UPDATE);
-+	KUNIT_EXPECT_EQ(test, credits, 1U);
-+}
-+
-+/* each inode rewrites the entries of its ids, once per inode */
-+static void tcred_test_quota_inode(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+	unsigned int init;
-+	struct inode *f = tcred_test_inode(test, 12, S_IFREG | 0644);
-+	struct inode *g = tcred_test_inode(test, 13, S_IFREG | 0644);
-+	struct ext4_tcred tc;
-+
-+	init = tcred_test_quota_enable(test);
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_UPDATE), 3U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_UPDATE), 0U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, g,
-+						     EXT4_TCRED_QUOTA_UPDATE), 3U);
-+	ext4_tcred_fini(&tc);
-+
-+	/* entries the inode does not hold may have to be allocated */
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_INIT),
-+			3 * (init + 1));
-+	/* allocated once per id, rewritten once per inode */
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, g,
-+						     EXT4_TCRED_QUOTA_INIT), 3U);
-+	ext4_tcred_fini(&tc);
-+}
-+
-+/* an entry the inode holds exists */
-+static void tcred_test_quota_held(struct kunit *test)
-+{
-+	struct tcred_test_ctx *ctx = test->priv;
-+	unsigned int init;
-+	struct inode *f = tcred_test_inode(test, 12, S_IFREG | 0644);
-+	struct dquot *dquot;
-+	struct ext4_tcred tc;
-+	int key;
-+
-+	dquot = kunit_kzalloc(test, sizeof(*dquot), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, dquot);
-+	init = tcred_test_quota_enable(test);
-+	RCU_INIT_POINTER(EXT4_I(f)->i_dquot[USRQUOTA], dquot);
-+	KUNIT_EXPECT_TRUE(test, ext4_tcred_quota_held(f, USRQUOTA,
-+						      TCRED_TEST_UID));
-+	KUNIT_EXPECT_FALSE(test, ext4_tcred_quota_held(f, USRQUOTA,
-+						       TCRED_TEST_UID + 1));
-+	KUNIT_EXPECT_FALSE(test, ext4_tcred_quota_held(f, GRPQUOTA,
-+						       TCRED_TEST_GID));
-+
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_inode(&tc, f,
-+						     EXT4_TCRED_QUOTA_INIT),
-+			1 + 2 * (init + 1));
-+	ext4_tcred_fini(&tc);
-+
-+	/* the rewrite of a held entry, once per object */
-+	ext4_tcred_init(&tc, ctx->sb);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_obj(&tc, NULL, f, USRQUOTA), 1U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_obj(&tc, NULL, f, USRQUOTA), 0U);
-+	KUNIT_EXPECT_EQ(test, ext4_tcred_quota_obj(&tc, &key, f, USRQUOTA), 1U);
-+	ext4_tcred_fini(&tc);
-+	RCU_INIT_POINTER(EXT4_I(f)->i_dquot[USRQUOTA], NULL);
-+}
-+#endif
-+
- static struct kunit_case tcred_test_cases[] = {
- 	KUNIT_CASE(tcred_test_init_sb),
- 	KUNIT_CASE(tcred_test_blocks_saturate),
-@@ -338,6 +486,13 @@ static struct kunit_case tcred_test_cases[] = {
- 	KUNIT_CASE(tcred_test_extents_dir),
- 	KUNIT_CASE(tcred_test_extents_other),
- 	KUNIT_CASE(tcred_test_map),
-+#ifdef CONFIG_QUOTA
-+	KUNIT_CASE(tcred_test_quota_ids),
-+	KUNIT_CASE(tcred_test_quota_disabled),
-+	KUNIT_CASE(tcred_test_quota_many_ids),
-+	KUNIT_CASE(tcred_test_quota_inode),
-+	KUNIT_CASE(tcred_test_quota_held),
-+#endif
- 	{}
- };
- 
-diff --git a/fs/ext4/ext4_tcred.c b/fs/ext4/ext4_tcred.c
-index 2e7ce27dad..6f331d346c 100644
---- a/fs/ext4/ext4_tcred.c
-+++ b/fs/ext4/ext4_tcred.c
-@@ -331,6 +331,7 @@ unsigned int ext4_tcred_quota(struct ext4_tcred *tc, int type, u32 id,
- 
- 	return credits;
- }
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_tcred_quota);
- 
- static u32 ext4_tcred_qid(struct inode *inode, int type)
- {
-@@ -363,6 +364,7 @@ bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id)
- 	return ext4_tcred_qid(inode, type) == id &&
- 	       rcu_access_pointer(EXT4_I(inode)->i_dquot[type]);
- }
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_tcred_quota_held);
- 
+-static int ext4_index_trans_blocks(struct inode *inode, int lblocks,
+-				   int pextents)
+-{
+-	if (!(ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)))
+-		return ext4_ind_trans_blocks(inode, lblocks);
+-	return ext4_ext_index_trans_blocks(inode, pextents);
+-}
+-
  /*
-  * One quota type of the object @to: the rewrite of its entry, once per
-@@ -415,6 +417,7 @@ unsigned int ext4_tcred_quota_obj(struct ext4_tcred *tc, const void *key,
- 	return ext4_tcred_quota_to(tc, ext4_tcred_obj(tc, key, inode), inode,
- 				   type, 0, EXT4_TCRED_QUOTA_UPDATE);
- }
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_tcred_quota_obj);
+  * Calculate number of credits needed in a transaction to:
+  *   * Allocate data blocks from @alloc_extents different groups - note that
+@@ -7459,40 +7451,23 @@ static int ext4_index_trans_blocks(struct inode *inode, int lblocks,
+  *   * Allocate metatadata (extent tree blocks, indirect blocks) to store
+  *     pointers to @pextents data extents having @lblocks in total.
+  *   * Modify extent tree / indirect block tree, inode, superblock, quota
+- *     tracking, xattr blocks
++ *     tracking
++ *
++ * The blocks are declared as in ext4_tcred_extents(), so that bitmaps
++ * and group descriptors are bounded by the size of the filesystem.
+  */
+ int ext4_meta_trans_blocks(struct inode *inode, int lblocks, int pextents,
+ 			   int alloc_extents)
+ {
+-	ext4_group_t groups, ngroups = ext4_get_groups_count(inode->i_sb);
+-	int gdpblocks;
+-	int idxblocks;
+-	int ret;
++	struct ext4_tcred tc;
  
- static unsigned int ext4_tcred_quota_ids(struct ext4_tcred *tc,
- 					 struct ext4_tcred_obj *to,
-@@ -452,6 +455,7 @@ unsigned int ext4_tcred_quota_inode(struct ext4_tcred *tc,
- 	return ext4_tcred_quota_ids(tc, ext4_tcred_obj(tc, NULL, inode),
- 				    inode, op);
- }
-+EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_tcred_quota_inode);
+-	/*
+-	 * How many index and leaf blocks need to touch to map @lblocks
+-	 * logical blocks to @pextents physical extents?
+-	 */
+-	idxblocks = ext4_index_trans_blocks(inode, lblocks, pextents);
++	ext4_tcred_init(&tc, inode->i_sb);
++	ext4_tcred_inode(&tc, NULL, inode);
++	ext4_tcred_quota_inode(&tc, inode, EXT4_TCRED_QUOTA_UPDATE);
++	ext4_tcred_extents(&tc, inode, max(lblocks, 0), max(pextents, 0),
++			   max(alloc_extents, 0));
  
- #else
- bool ext4_tcred_quota_held(struct inode *inode, int type, u32 id)
+-	/*
+-	 * Now let's see how many group bitmaps and group descriptors need
+-	 * to account
+-	 */
+-	groups = idxblocks + alloc_extents;
+-	gdpblocks = groups;
+-	if (groups > ngroups)
+-		groups = ngroups;
+-	if (groups > EXT4_SB(inode->i_sb)->s_gdb_count)
+-		gdpblocks = EXT4_SB(inode->i_sb)->s_gdb_count;
+-
+-	/* bitmaps and block group descriptor blocks */
+-	ret = idxblocks + groups + gdpblocks;
+-
+-	/* Blocks for super block, inode, quota and xattr blocks */
+-	ret += EXT4_META_TRANS_BLOCKS(inode->i_sb);
+-
+-	return ret;
++	return ext4_tcred_total(&tc);
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_meta_trans_blocks);
+ 
 -- 
 2.43.0
 
