@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365958;
-	b=4ezm3QznG2XzpHoAWmsE9bnzMIADqTl0WelTo2N30Zpygy6w9+cVx0j4HOIkjySGnKgC
-	 qF5BpZNLDojY449ENYmEalDp4LW49cZVUS6PsVa9DIddLCsbFc92pANec7d10ITzv1LTW
-	 1Pt3N3Mb5x2ya/oPma3lxEYQLBilWOxV8xc2nCXslfTAZJ3InJhg2XXsvRovhD+IfiiLf
-	 iV1jyaKFUx1cFP/BPIPxKiLOB3dei6W6PRiNCKlp7x7vxKGY/WFQa22+Uxw7sEJTKqp82
-	 ep5xACnq/tllZg13csTpq1uRCRztnv3CkdhJmXaD/LqfvTU1m4byAasWU+h0JTiL0Xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y6XaNwqKPsBDN3WkDbSEwBRJaxaav6j31p/fXmWMO9I=;
-	b=EC+SUx44Q1ag6P13o/E8HPEBtod+BD9uyIZvjKsL0GzxcDEllNAqmQ6em+2WpEiBpscZ
-	 3Zp/F5AXFaZdtyvHaYyKcUUiMnaifSBnSLyDND/zLGxGqLhq2PfG/xmTNQ9aii7F09Gcg
-	 5Awtr1nBFxnG28Iy4Nlt4+BQj+uAX6r80Xv6eDkT69H+aJc64c8YMjxKQ05hdpbD1mQQa
-	 /51DlBRblZYGnDLD+GveTXlafqbBsrslDNovACsINujjoDxmr2q5xdkdAMRvLbvMmqvEN
-	 xmSAOv5PV4WowXIYV7kHdUrZVNG2/p36MFb5Tq3WQSiRgpFZRaFEspBbKKT5vyPF5zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s6nsuFw8;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.150.90
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798366379;
+	b=BBZ2Oowfj4wAYpV42QoptUOJNiIQMO1MYOzA4GmYI3s4YQKW1nNfJa+17dooomkQPjWU
+	 77SFImniemenLZ9YTO3Kjq/m1CJZcofAl8n8B/32zx5Pco1JClC6K/PqYM0dybwEXKBWB
+	 nzvz4EnvSAQ+JA5FKoaB+JWbn3xT60sxzldmpKeCvblY2wueNuI+AsyRSOnXCcCxyvRQ2
+	 nQYsPHt6eL1whgmkqAukAsIYaREI+Zp27ZRdwTRdEgUqDATmgvw3unZXFidcCcC/aNKv/
+	 Zq4SpuF70XwFJEE47AkckKClqX8FuGkY3oXTF3/QvNKTvOtA6p9NGlJDqAyfOzGI6DA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366379;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8u/oO+Vi4RMOVFD1CigaOGEh71Wltt0yRDd77tzmikU=;
+	b=2YIW8yGjnQ+ET76rjinE2qLp6EH0h/VoAupaeo3qhIbMqIO6DqUKw4qEXKbpTv095Q1T
+	 818frRY0Ad5277Mtrb4PE1DFedr+o+gfsIH3qR5nUwH0ZLHDFB2OEG8UK8VaVt6SmMNPx
+	 js+iZy9GSrY+QshKdS2eES8lFK0NX8HXeQAuKtRDYPO9cwokVJEWe3wUncrdJC2fOsXm+
+	 9jGqFjgFcNdX5wm3oKOiKKTk+C/ixCTrG5QVJUBLuE7xQ6VZ9AWVmRA5z0APw2e0Mg4Pb
+	 u9WRw8kdUAG+V7EQ79wquc9VxI7gmaGPeBmVnkNZqakSQHyH5HonU2HP51toejwsXOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=heitbaum.com;
+	spf=pass smtp.mailfrom=heitbaum.com;
+	dkim=pass header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=Ncy4CuTX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.150.90
+Received: from SY8PR01CU002.outbound.protection.outlook.com (mail-australiaeastazon11020090.outbound.protection.outlook.com [52.101.150.90])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD12606A322
-	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 10:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD12606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9AC606A31A
+	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 10:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F9AC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=heitbaum.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heitbaum.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=s6nsuFw8
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so1625253b3a.0
-        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 02:05:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1798365957; x=1798970757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y6XaNwqKPsBDN3WkDbSEwBRJaxaav6j31p/fXmWMO9I=;
-        b=s6nsuFw8NpQ2CdBlwbXnAsn772kOHhFXcLYKztBCAN9aOQQdpyX686uz0EfBZCW8qg
-         /4XDhpgvNlDklvLAc2sqaJZ25Mfzjr119+QOvlcy01M2a7eOMLtPw9WocrEJTFivHXl4
-         2aDAcDYyrchQvt8ZoQTUdBR3RYkY+lB0Iw+9/+1Xp0Zbl6ghQY0z08wO3VDFf8InWWHF
-         9e8jE2mlhzvhwlgk9M/g5fvDfCdq/WmiKULIiQaFdFA4TIwViRRqta6E6PJtfuoTEHQx
-         CCwkwbvve5VczyMfPrX++77LII5zmM5iLtslqBSRWXmAqzU5oIze14u8Aj5l0ddf8jkL
-         0NIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798365957; x=1798970757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y6XaNwqKPsBDN3WkDbSEwBRJaxaav6j31p/fXmWMO9I=;
-        b=15NtRODWEkQyMMbhbGsjymmKt9gltCUEr2rS6PJdDpbvn7edJcx9QtACpXSrdoikDD
-         qlpWhlmrpmkOCYk/9nUh2wp7zZPn3FJVfKferbQy0BTIh13oi5JndvLnQpvUv+Dprdz+
-         YRCBCH7inbq89WjWdBZCmK9m2rt+MOTJcrj79gWVRdd1/LcS5cFGqqh/WO/ngewqZ0pf
-         +2Eh5nTpBHohdENvnzIazg6pj4ESwMsVBg/wD3eM2+oO3UIpU4xZyBBz0T2eQRwLdo9e
-         YnX+lOcUVXpXZTlick/5+0brShLBxZY8dve5b6AUiQaZ9Z5ptHBhzkCiaKbkcGlB9xtg
-         bH/g==
-X-Gm-Message-State: AB4q+uEh0JZtNQa1rb+JlVqzbU0mFBgmdgvTqQPuN4itqN5VkKc/Yf2i
-	opFUdfIOzYp5wql4JvIhzM8/Ym99fMznn2LGpLkkQo55HG0cLDOpQOskvSbKnzBlIIbqrGG1Mr2
-	EHUiUuMs=
-X-Gm-Gg: AZFdTZfvZgxpVQBK0UORX/kvfd++uEjQaqM3L92vQX35YKl+7OfW9RyNR+htrYih5OZ
-	FEn53NdzYewcPpw0SN1+q0fyGLDH7tK/5cQzYYL23Wsd3E4VdZJeVBS4FAENryc9S4uGVPlsEF4
-	jup5YeWVMcw3BAhWGjSlaLIM7A9t+kWnZHt3XndFyyZcTaGMqCpV1+iknNG9ga959u+IbjO/SGj
-	ik0sUNEStGwN73fGX9ZOaVkVVHqepna0L4RHLS8aiSWCUpL3kdUdfla2j5tbMCWhlD8i2fc+jAr
-	ztgE9cnoE9zhajNX6osgFcZ4qaH6zHIG9LASEDipHPlyBhwEQWoCyqscmccMPRlVIt/71lLfHsp
-	gAdGo0YW7BHFEzJ+NuakkjDczC00t947qylCBl2FCDoKtbdlDR4e8hrPXsk00NFm58Z5OqhR5V5
-	YwalM24M48SPUXV+k3L3lqTTdh+v/ip/AyVW0nOoalc+n1SwzzsCgDMQ3HzNsVvzg8NvRTIhIdf
-	6MemUhgmWg1fTnf8sM8sJ76lj6ZqLSoj3e7CZRsN57pz8TTbmbB3+vibaaInhimQK/zmAs4KLhn
-	j6fzTFoUk+P3aOmPIBjmXhos4PLmV3GjvkX550Zg2TyjVPVren5b18tnYybo9hJ6le5l6xBO1gN
-	0ZNHRBk3Y9EBZ7d9OD2VkGLAvx583WwpKrxfU
-X-Received: by 2002:a05:6a00:2e08:b0:8e1:cee3:9c3 with SMTP id d2e1a72fcca58-8f274c0ebd8mr13697022b3a.4.1798365956874;
-        Sun, 27 Dec 2026 02:05:56 -0800 (PST)
-Received: from sookie.adilger.int (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbafsm17802871b3a.53.2026.12.27.02.05.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:05:56 -0800 (PST)
-From: Andreas Dilger <adilger@dilger.ca>
+	dkim=pass (2048-bit key, unprotected) header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=Ncy4CuTX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=u2HsvfSmB0SYZi8KJ6ssXyy6VNZXYhKkRcHllntRUeiOLWlPbrKklovuPW0cNawdDRm2TeZ45U+tVJNEebT/7mAet5mSvu7E3hYsGoRA3cw4ir7XjErGgpo9ZuPzPb2wtNYQuFUuzNAjggVi66/cZ0kpc6j9iEpwLvKQ7+1sxAMtoLNYSeIAM7CgQAddbVdx47rsuOmzgOe7kbDeAgVtTchWcfx74ItnE7wa98Hb2wl1LyLZ2a1rIPvKb3bHbftr0NL5GLUR3hVQBA3sUpUsBFsGmB+S6kYtKESLiV7iBwhACjhJ44K0Zpg6AvxrpxdG42xy+cf7D5n3V/D8APDxxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8u/oO+Vi4RMOVFD1CigaOGEh71Wltt0yRDd77tzmikU=;
+ b=lI7M+TVU8ZOatwUDXYzuXIfqNVJXZWYzya1op3G2Idgx9FH5f5syFdbHW5uNmDkpDR3NWywEPyYXGeoKancheg0cKONFFyzdsH0fCetbcxGwRuRXFSisow65q37zoqlRFaB69fV4gh9hdVvF4Q5Gwgq+Vx0B1xiC6LXxUPMwFKP6ukP8SKuTqj8UP5FUj+rFv+TmmPaEzgh9NwU/3NYln8snwub27Y6CekKUT7/4i0xwEPFahhTLL6y9TFww33/4Ja/r48XgKEs6xRRaO2T9OlpywIC50RpcStJQ0yrMT42Oz6R0DC/+tPs/BpTL6i4v4zfdxXj1SDrev2qEEOQ0OQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=heitbaum.com; dmarc=pass action=none header.from=heitbaum.com;
+ dkim=pass header.d=heitbaum.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heitbaum.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8u/oO+Vi4RMOVFD1CigaOGEh71Wltt0yRDd77tzmikU=;
+ b=Ncy4CuTXvTbTcEPGIzplby1szlbuEHZWqApTqhABbc3wj4t1c8AXy6TAaFwcUVwF2HL31qdrfIZyhHNKHi9SCI7+ZSAsMZaQJvFRqYSVi1LAkpigbMxmIrRa2uCVMuII+sqr6r1FKKOC8zOPkojS2I6egNJXhDFY/w7HFz/7sZg3CYy/3sUmAYZcnb28lmJUiGSdEnr3MtgUJSYh0NY43OPnTP4NcaCXrrbLnt06cajvskFDjCFnQYFTFTZW25y8aSBpyMPhJdpSU4zNBDpGIBl8Kio9QfbjVmm2JGhEuyWDi1zcb25VU7Jgl0khtRfl/h3AtjXnqXGTjkoA4V+7+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=heitbaum.com;
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:369::12)
+ by SY4P282MB1147.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:a8::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
+ 2026 10:12:55 +0000
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777]) by SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777%3]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 10:12:55 +0000
+From: Rudi Heitbaum <rudi@heitbaum.com>
 To: linux-ext4@vger.kernel.org
 Cc: tytso@mit.edu,
-	jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com
-Subject: [RFC PATCH v2 12/12] ext4: remove the undeclared credit helpers
-Date: Sun, 27 Dec 2026 03:03:22 -0700
-Message-ID: <20261227100543.692846-13-adilger@dilger.ca>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227100543.692846-1-adilger@dilger.ca>
-References: <20261227100543.692846-1-adilger@dilger.ca>
+	Rudi Heitbaum <rudi@heitbaum.com>
+Subject: [PATCH 2/2] configure: add --disable-docs
+Date: Sun, 27 Dec 2026 21:12:33 +1100
+Message-ID: <20261227101233.2900-2-rudi@heitbaum.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261227101233.2900-1-rudi@heitbaum.com>
+References: <20261227101233.2900-1-rudi@heitbaum.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MEYP282CA0026.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1c5::6) To SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:369::12)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -102,508 +96,141 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY1P282MB6587:EE_|SY4P282MB1147:EE_
+X-MS-Office365-Filtering-Correlation-Id: 62bc4500-b5ae-49e1-941d-08df6401f8ab
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|23010399003|366016|1800799024|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261022115727099003|261021121427099003|261022075727099003|261021123027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	3z21eJER8R1xY67b9j5dhJP1aO73yrL8TyG5yh+JCOzw0GMi1AlR9wmIoDT9rHG4t8m84dGgJHtsqeEVIFisllEAo/q9gY5WQyjOrQ9XYJh8NWkaHZ+WDyaXRBem0XaMoKqyFpL+g1PTvxKPpaZRNjhwqeV8W00lBwGe+bhoaAIddzuZna9BlsZjFhPP3R8x5lgO7mDPzkCwP9o1kocOWH/iXdg7nQhg3JxEjKlRat+M7GbmQlpKWBqQqYhmtAv2szIQx2QC6c35d4Le7KVdzB1vpop3lyeuWU7ufA1JeO9r7Zdu2uh4byYUcMPozGPdIonR2tH+I4BuSAje7pOigs+MOZMy4DODhEj31JNlmBxXVSq1wvpcqNGGIFyAdMhVX4OYE6QDwt5DM9cR8vSzAFAZAETOWw943Crip96Up18bjyFLkB8DGVARkqUic3w7vkuN3fv8GDnykBcgzlBBSD+w2WJkrr/ygVuKnKDwLBz41NfOycVVjctyZ94rYLiStgFq+fPSDnuDCqm1mrathjoa7LnOXY0HbvdRMH9ZYd88ZKyMkxtU+dbEKBCEut5DLLSOs55ycAQDdpRgPFJLjBPfJfdc/RyqCCAdrikFPmrPgYFi2/wnySBok0JmnFxHjYHqKO/bzloji3Q8wDs+9+LRo9RIv14djtZlBq00fBk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(23010399003)(366016)(1800799024)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261022115727099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?TTBiv5ANaUD6UgrQ/X3+MUOj2E0tpIF1OkSaWtMnSvjc7f0owMWsH9L3MeoA?=
+ =?us-ascii?Q?prPjpKzSLmCfEbGCYN9QSyGkmKcAfKki3PBvHVXHWhuSRoDKmQ5qFf6ha5w3?=
+ =?us-ascii?Q?piHKs4fmBFrpLQb9XHPxY0NtUUvil/gyRCXv6W9gamyGa9qaOwPQBDRtK0dN?=
+ =?us-ascii?Q?yrQOWzzpxWG2cUkQdvKchioWXq1NZsd3WOYu/EXH+/a4BNr45TEkCLu1ljHZ?=
+ =?us-ascii?Q?JZJki64MVWKgGyMisBKY11nUCKXf/DK3RU5iuHmdMfywN32K+t/n+bE153s2?=
+ =?us-ascii?Q?XfzR8KrjXNF/kmxx4O/1JBcJVnnO2aJvroLsR6RAEyJ0zK1NEYnTtZPg3N8A?=
+ =?us-ascii?Q?qDcHETJ986dcFcWu9i1qBxvwqpeq5n34tjLbESmVjM3/GFTuT5OtS+0X7G/P?=
+ =?us-ascii?Q?xh4EAgXEmKwiSjOLzboepNXqXF6BM8eTHuPAxJ7ksYrhNQN80cBsK1jTRm+K?=
+ =?us-ascii?Q?qB3TE6wjwkuXILz5d1pC6i14xKrhHgu2G1DbqlI/4c9bY0kjTWHP7wfnR8vy?=
+ =?us-ascii?Q?DTD3/d78BmM+I+aMJ6NUDki/U98FMq7LuABf/FtXBKy3kjlRBT9WgxKINoPu?=
+ =?us-ascii?Q?xl/iFOelIfz3hrMz8PdNGCGUix2zYddKg69BSYJie8oqKQsCn97RMEy+U0nX?=
+ =?us-ascii?Q?dRplh9ENEvGuebJOocbU9D1n+j59iMc3Z+kk/Sh8AppSQQiMj4fuF7ae7GBY?=
+ =?us-ascii?Q?/C1Gfmw++ENBnSzLpoghS9dOv9ICYrgugsHG2kKBHrwfnZDw0kadSGCw5z3D?=
+ =?us-ascii?Q?EMIuvEiF/DtAzVKtNxV/TPH3W5mM9Cf1mOtL1Z9TlrxJZsarCfb4OU5ZiKNR?=
+ =?us-ascii?Q?c47Gl7GTOtz4d5XFbEqrXdGHEriH/eMRBt5go6Rx7Pvu8/cXIRy1FfULI6M8?=
+ =?us-ascii?Q?MjXFvjXXDlzqBEANllNA8OE7Clpy70t5QjFByzIu+eQghWT3JxOdZpvSKqD9?=
+ =?us-ascii?Q?qWD8LB3XYwc4S7zfd2seHySFKzGQlhAgn9FbnaKRxaIywBFtdn0DQPKE4y9q?=
+ =?us-ascii?Q?B9j9NkTEQLsu1stzVQh3yxauno/TyqrocwCCDfNXlbPAUadcF0sRMb0cIX34?=
+ =?us-ascii?Q?jHB46nPhFPHYLZ0x5CRfD8yv53lABqc/sQS09XWG1phuAavDmuwHbcCl9DqR?=
+ =?us-ascii?Q?KLvFfejZ6ggcNN8JQMk+cd6a8oKhTKXX+KAVAq3sbI6qsJ+J+iFuVhLFme7/?=
+ =?us-ascii?Q?R5JbuhxnYue0bYNe3f9ExF+ZrM+2c63VnFFRGdAhBoiZjAGStxQYdyx/zZcU?=
+ =?us-ascii?Q?itfNernrtT27ZTBRa04ToGrhKs7f+Jk622JNSugCUMHfGP5kiyANI7V30OOm?=
+ =?us-ascii?Q?S381VGJiPttX0rehf36etePdM5Ye1915OQxZXuG7AwwxPeaHg3lbCG6inUr9?=
+ =?us-ascii?Q?qdBIGbcox+Z3zGH4bAN6iNyIIUlNoKJwckUuwpFPDXCL7jiuVD99GO8ckAtq?=
+ =?us-ascii?Q?HRn4QSTGgnhJUHpIUvTaFpBXEix0IXIVLjl5cJZj6rxnQamVrHtkYlFbETN2?=
+ =?us-ascii?Q?P0giQ+9BPddpd8bDHmJiT8zEUesU8V/Q5dqGqtjAzdjUGWcq4gmeV7Myl5mF?=
+ =?us-ascii?Q?+NoJxL1i0uNzQsttEfzPcZPsgLUtp4JlAz6WXTAEpQIueYF/o9GqTQQA5Y/8?=
+ =?us-ascii?Q?FE1M8ILX9jwJW61zYU8qbMUcTEyK9FQrPl3x+HPBfLLVQ2dwPuvHIEuIqX33?=
+ =?us-ascii?Q?vgu++7DFw93frEj6yUiI+FVdx4QDxAa0lpTh0/ll64zLdvVET37gxRns2cSA?=
+ =?us-ascii?Q?y0m9GMpb5A=3D=3D?=
+X-OriginatorOrg: heitbaum.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 62bc4500-b5ae-49e1-941d-08df6401f8ab
+X-MS-Exchange-CrossTenant-AuthSource: SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 10:12:54.0145
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 35ffebb5-7282-4da6-8519-efab29b0108e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RFpXPmvdnv0bScouQWmrAmDBytM8NctFwbFapYdooEOOsZoIBMB/s1zGPc9X7fFHsVF3PlRwHKpxfYL/QyWNRA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY4P282MB1147
 
-Every handle that ext4_new_inode_start_handle() started and every
-caller of __ext4_xattr_set_credits() now declares its credits with
-struct ext4_tcred.  Remove ext4_new_inode_start_handle(),
-ext4_xattr_credits_for_new_inode(), __ext4_xattr_set_credits() and
+The info documentation is built by "make" and installed by "make
+install" whenever makeinfo is found, and there is no way to opt out of
+it.  A distribution that does not ship info pages has to rely on
+makeinfo being absent, at which point configure substitutes an echo for
+it and the install still runs INSTALL_DATA and gzip on info files that
+were never built, with the errors ignored.
 
-Remove the KUnit test of ext4_xattr_credits_for_new_inode() and the
-checks of __ext4_xattr_set_credits() in the xattr tests; the
-ext4_tcred tests cover the declarations that replace them.  Start the
-handle of the inode allocation test with a declaration context.
+Add --disable-docs to skip building and installing the info
+documentation.
 
-Signed-off-by: Andreas Dilger <adilger@dilger.ca>
+Signed-off-by: Rudi Heitbaum <rudi@heitbaum.com>
 ---
- fs/ext4/ext4.h         | 14 ++-----
- fs/ext4/ext4_tcred.c   |  8 ++--
- fs/ext4/ialloc-test.c  | 89 +++++-------------------------------------
- fs/ext4/ialloc.c       | 87 ++++++-----------------------------------
- fs/ext4/migrate-test.c |  2 +-
- fs/ext4/xattr-test.c   | 13 +-----
- fs/ext4/xattr.c        | 84 ---------------------------------------
- fs/ext4/xattr.h        |  3 --
- 8 files changed, 33 insertions(+), 267 deletions(-)
+ Makefile.in  |  7 ++++---
+ configure.ac | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 04f9a39524..be00cb6942 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -3094,19 +3094,15 @@ extern struct inode *__ext4_new_inode(const struct mnt_idmap *, handle_t *,
- 				      const struct qstr *qstr, __u32 goal,
- 				      uid_t *owner, __u32 i_flags,
- 				      int handle_type, unsigned int line_no,
--				      int nblocks, struct ext4_tcred *tc);
-+				      struct ext4_tcred *tc);
+diff --git a/Makefile.in b/Makefile.in
+index 277b500bbc9a..0bf53259b63b 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -15,6 +15,7 @@ MKDIR_P = @MKDIR_P@
+ @UUID_CMT@UUID_LIB_SUBDIR= lib/uuid
+ @BLKID_CMT@BLKID_LIB_SUBDIR= lib/blkid
+ @E2SCRUB_CMT@E2SCRUB_DIR= scrub
++@DOCS_CMT@INSTALL_DOC_LIBS= install-doc-libs
+ @ALL_CMT@SUPPORT_LIB_SUBDIR= lib/support
+ @ALL_CMT@E2P_LIB_SUBDIR= lib/e2p
+ @ALL_CMT@EXT2FS_LIB_SUBDIR= lib/ext2fs
+@@ -35,7 +36,7 @@ TAR=tar
+ all:: top-deps
+ 	$(MAKE) libs
+ @ALL_CMT@	$(MAKE) progs
+-@ALL_CMT@	$(MAKE) docs
++@ALL_CMT@@DOCS_CMT@	$(MAKE) docs
  
- #define ext4_new_inode(handle, dir, mode, qstr, goal, owner, i_flags)          \
- 	__ext4_new_inode(&nop_mnt_idmap, (handle), (dir), (mode), (qstr),      \
--			 (goal), (owner), i_flags, 0, 0, 0, NULL)
--#define ext4_new_inode_start_handle(idmap, dir, mode, qstr, goal, owner, \
--				    type, nblocks)		    \
--	__ext4_new_inode((idmap), NULL, (dir), (mode), (qstr), (goal), (owner), \
--			 0, (type), __LINE__, (nblocks), NULL)
--/* start the handle with the credits declared in @tc plus the new inode */
-+			 (goal), (owner), i_flags, 0, 0, NULL)
-+/* start the handle with the credits declared in @tc and the new inode */
- #define ext4_new_inode_start_handle_tc(idmap, dir, mode, qstr, type, tc)   \
- 	__ext4_new_inode((idmap), NULL, (dir), (mode), (qstr), 0, NULL,      \
--			 0, (type), __LINE__, 0, (tc))
-+			 0, (type), __LINE__, (tc))
+ all-static::
+ 	$(MAKE) libs
+@@ -72,11 +73,11 @@ distclean-doc:
+ 	-test -d doc && cd doc && $(MAKE) distclean
  
+ install: top-deps all-libs-recursive install-progs-recursive \
+-  install-shlibs-libs-recursive install-doc-libs
++  install-shlibs-libs-recursive $(INSTALL_DOC_LIBS)
+ @SUBSET_CMT@	$(MAKE) install-libs
  
- extern void ext4_free_inode(handle_t *, struct inode *);
-@@ -3135,8 +3131,6 @@ int ext4_recently_deleted_test(struct super_block *sb, ext4_group_t group,
- 			       int ino);
- int ext4_find_inode_bit_test(struct super_block *sb, ext4_group_t group,
- 			     struct buffer_head *bitmap, unsigned long *ino);
--int ext4_xattr_credits_for_new_inode_test(struct inode *dir, mode_t mode,
--					  bool encrypt);
- #endif
+ install-strip: top-deps all-libs-recursive install-strip-progs-recursive \
+-  install-shlibs-strip-libs-recursive install-doc-libs
++  install-shlibs-strip-libs-recursive $(INSTALL_DOC_LIBS)
  
- /* fast_commit.c */
-diff --git a/fs/ext4/ext4_tcred.c b/fs/ext4/ext4_tcred.c
-index f7c7d34642..50b56bffb3 100644
---- a/fs/ext4/ext4_tcred.c
-+++ b/fs/ext4/ext4_tcred.c
-@@ -796,10 +796,10 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(__ext4_tcred_xattr_set);
-  * @value_len: length of the new value
-  * @is_create: no old value is replaced
-  *
-- * As __ext4_xattr_set_credits(), an xattr change may clone the shared
-- * external xattr block: the old block changes its reference count or
-- * is freed, the EA inodes it references get one more reference, and a
-- * new block is allocated, each with its bitmap and group descriptor.
-+ * An xattr change may clone the shared external xattr block: the old
-+ * block changes its reference count or is freed, the EA inodes it
-+ * references get one more reference, and a new block is allocated,
-+ * each with its bitmap and group descriptor.
-  * The old block of an inode is counted once per handle: after the
-  * first change the inode's block is either unchanged or one already in
-  * this handle.  The quota of a new block or EA inode is charged to the
-diff --git a/fs/ext4/ialloc-test.c b/fs/ext4/ialloc-test.c
-index c68b60c959..1679c26d88 100644
---- a/fs/ext4/ialloc-test.c
-+++ b/fs/ext4/ialloc-test.c
-@@ -2008,83 +2008,10 @@ static void ialloc_test_mark_inode_used_errors(struct kunit *test)
- }
+ uninstall: uninstall-progs-recursive uninstall-shlibs-libs-recursive uninstall-doc-libs
  
- /* =========================================================================
-- * 9. Xattr Credits & Inode Allocation: __ext4_new_inode
-+ * 9. Inode Allocation: __ext4_new_inode
-  * =========================================================================
-  */
- 
--#ifdef CONFIG_EXT4_FS_POSIX_ACL
--static struct posix_acl *ialloc_test_err_get_inode_acl(struct inode *inode,
--						       int type, bool rcu)
--{
--	return ERR_PTR(-EIO);
--}
--
--static const struct inode_operations ialloc_test_err_acl_iops = {
--	.get_inode_acl = ialloc_test_err_get_inode_acl,
--};
--#endif
--
--static void ialloc_test_xattr_credits_for_new_inode(struct kunit *test)
--{
--	struct ialloc_test_ctx *ctx = test->priv;
--	struct super_block *sb = ctx->sb;
--	int base, enc_creds, base_ea, enc_ea_creds;
--
--	base = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--						     S_IFREG | 0644, false);
--	KUNIT_ASSERT_GE(test, base, 0);
--	if (!IS_ENABLED(CONFIG_SECURITY))
--		KUNIT_EXPECT_EQ(test, base, 0);
--
--	/* Without ea_inode, encryption xattr adds 7 credits */
--	enc_creds = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--							  S_IFREG | 0644, true);
--	KUNIT_EXPECT_EQ(test, enc_creds, base + 7);
--
--	/* With ea_inode on 1024B blocks, 40B fscrypt context adds 17 credits */
--	ext4_set_feature_ea_inode(sb);
--	base_ea = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--							S_IFREG | 0644, false);
--	enc_ea_creds = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--							     S_IFREG | 0644,
--							     true);
--	KUNIT_EXPECT_EQ(test, enc_ea_creds, base_ea + 17);
--	ext4_clear_feature_ea_inode(sb);
--
--#ifdef CONFIG_EXT4_FS_POSIX_ACL
--	{
--		struct posix_acl *acl;
--		const struct inode_operations *orig_iops;
--		int reg_acl, dir_acl, err_acl;
--
--		acl = posix_acl_alloc(1, GFP_KERNEL);
--		KUNIT_ASSERT_NOT_NULL(test, acl);
--		set_cached_acl(ctx->root_inode, ACL_TYPE_DEFAULT, acl);
--		posix_acl_release(acl);
--
--		reg_acl = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--								S_IFREG | 0644,
--								false);
--		dir_acl = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--								S_IFDIR | 0755,
--								false);
--		KUNIT_EXPECT_EQ(test, reg_acl, base + 7);
--		KUNIT_EXPECT_EQ(test, dir_acl, base + 14);
--		forget_cached_acl(ctx->root_inode, ACL_TYPE_DEFAULT);
--
--		orig_iops = ctx->root_inode->i_op;
--		ctx->root_inode->i_op = &ialloc_test_err_acl_iops;
--		sb->s_flags |= SB_POSIXACL;
--		err_acl = ext4_xattr_credits_for_new_inode_test(ctx->root_inode,
--								S_IFREG | 0644,
--								false);
--		sb->s_flags &= ~SB_POSIXACL;
--		ctx->root_inode->i_op = orig_iops;
--		KUNIT_EXPECT_EQ(test, err_acl, -EIO);
--	}
--#endif
--}
--
- static void ialloc_test_new_inode_types_and_flags(struct kunit *test)
- {
- 	struct ialloc_test_ctx *ctx = test->priv;
-@@ -2252,6 +2179,7 @@ static void ialloc_test_new_inode_goal_uninit_and_corrupt_skip(struct kunit *tes
- 	handle_t *nojournal;
- 	struct ialloc_test_blk *iblk0, *iblk2;
- 	struct inode *ino_goal, *ino_sb_goal, *ino_skip, *ino_started;
-+	struct ext4_tcred tc;
- 	struct inode *ino_replay;
- 
- 	nojournal = ext4_journal_start_sb(sb, EXT4_HT_INODE, 2);
-@@ -2307,12 +2235,14 @@ static void ialloc_test_new_inode_goal_uninit_and_corrupt_skip(struct kunit *tes
- 
- 	ext4_journal_stop(nojournal);
- 
--	/* 4. ext4_new_inode_start_handle (handle == NULL) starts handle */
-+	/* 4. a declaration context and handle == NULL starts the handle */
- 	KUNIT_ASSERT_NULL(test, ext4_journal_current_handle());
--	ino_started = ext4_new_inode_start_handle(&nop_mnt_idmap,
--						  ctx->root_inode,
--						  S_IFREG | 0644, NULL, 66,
--						  NULL, EXT4_HT_INODE, 2);
-+	ext4_tcred_init(&tc, sb);
-+	tc.etc_new_key = &tc;
-+	ino_started = __ext4_new_inode(&nop_mnt_idmap, NULL, ctx->root_inode,
-+				       S_IFREG | 0644, NULL, 66, NULL, 0,
-+				       EXT4_HT_INODE, __LINE__, &tc);
-+	ext4_tcred_fini(&tc);
- 	KUNIT_ASSERT_FALSE(test, IS_ERR(ino_started));
- 	ialloc_test_track_inode(test, ctx, ino_started);
- 	KUNIT_EXPECT_EQ(test, ino_started->i_ino, 66UL);
-@@ -2708,7 +2638,6 @@ static struct kunit_case ialloc_test_cases[] = {
- 	KUNIT_CASE(ialloc_test_find_inode_bit),
- 	KUNIT_CASE(ialloc_test_mark_inode_used_uninit),
- 	KUNIT_CASE(ialloc_test_mark_inode_used_errors),
--	KUNIT_CASE(ialloc_test_xattr_credits_for_new_inode),
- 	KUNIT_CASE(ialloc_test_new_inode_types_and_flags),
- 	KUNIT_CASE(ialloc_test_new_inode_ownership_and_projid),
- 	KUNIT_CASE(ialloc_test_new_inode_goal_uninit_and_corrupt_skip),
-diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
-index c43ea04913..73daa00d46 100644
---- a/fs/ext4/ialloc.c
-+++ b/fs/ext4/ialloc.c
-@@ -941,57 +941,10 @@ int ext4_mark_inode_used(struct super_block *sb, int ino)
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_mark_inode_used);
- 
--static int ext4_xattr_credits_for_new_inode(struct inode *dir, mode_t mode,
--					    bool encrypt)
--{
--	struct super_block *sb = dir->i_sb;
--	int nblocks = 0;
--#ifdef CONFIG_EXT4_FS_POSIX_ACL
--	struct posix_acl *p = get_inode_acl(dir, ACL_TYPE_DEFAULT);
--
--	if (IS_ERR(p))
--		return PTR_ERR(p);
--	if (p) {
--		int acl_size = p->a_count * sizeof(ext4_acl_entry);
--
--		nblocks += (S_ISDIR(mode) ? 2 : 1) *
--			__ext4_xattr_set_credits(sb, NULL /* inode */,
--						 NULL /* block_bh */, acl_size,
--						 true /* is_create */);
--		posix_acl_release(p);
--	}
--#endif
--
--#ifdef CONFIG_SECURITY
--	{
--		int num_security_xattrs = 1;
--
--#ifdef CONFIG_INTEGRITY
--		num_security_xattrs++;
--#endif
--		/*
--		 * We assume that security xattrs are never more than 1k.
--		 * In practice they are under 128 bytes.
--		 */
--		nblocks += num_security_xattrs *
--			__ext4_xattr_set_credits(sb, NULL /* inode */,
--						 NULL /* block_bh */, 1024,
--						 true /* is_create */);
--	}
--#endif
--	if (encrypt)
--		nblocks += __ext4_xattr_set_credits(sb,
--						    NULL /* inode */,
--						    NULL /* block_bh */,
--						    FSCRYPT_SET_CONTEXT_MAX_SIZE,
--						    true /* is_create */);
--	return nblocks;
--}
--
- /*
-  * Declare the allocation of @inode, its owner's quota, the xattrs set
-- * at creation, as ext4_xattr_credits_for_new_inode() counts them, and
-- * the orphan list entry that the error paths add.  @inode has its ids
-+ * at creation (default ACLs, security xattrs and encryption context),
-+ * and the orphan list entry that the error paths add.  @inode has its ids
-  * and dquots, but no inode number or blocks yet.  The caller names the
-  * new inode with etc_new_key in its own declarations, and a retry with
-  * the same context and key declares nothing more.
-@@ -1055,7 +1008,7 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 			       umode_t mode, const struct qstr *qstr,
- 			       __u32 goal, uid_t *owner, __u32 i_flags,
- 			       int handle_type, unsigned int line_no,
--			       int nblocks, struct ext4_tcred *tc)
-+			       struct ext4_tcred *tc)
- {
- 	struct super_block *sb;
- 	struct buffer_head *inode_bitmap_bh = NULL;
-@@ -1075,7 +1028,7 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 
- 	KUNIT_STATIC_STUB_REDIRECT(__ext4_new_inode, idmap, handle, dir, mode,
- 				   qstr, goal, owner, i_flags, handle_type,
--				   line_no, nblocks, tc);
-+				   line_no, tc);
- 
- 	/* Cannot create files in a deleted directory */
- 	if (!dir || !dir->i_nlink)
-@@ -1129,23 +1082,12 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 	if (err)
- 		goto out;
- 
--	if (!handle && sbi->s_journal && !(i_flags & EXT4_EA_INODE_FL)) {
--		if (tc)
--			ret2 = ext4_tcred_new_inode(tc, dir, inode, mode,
--						    encrypt);
--		else
--			ret2 = ext4_xattr_credits_for_new_inode(dir, mode,
--								encrypt);
--		if (ret2 < 0) {
--			err = ret2;
-+	if (tc && !handle && sbi->s_journal &&
-+	    !(i_flags & EXT4_EA_INODE_FL)) {
-+		err = ext4_tcred_new_inode(tc, dir, inode, mode, encrypt);
-+		if (err)
- 			goto out;
--		}
--		if (!tc)
--			nblocks += ret2;
- 	}
--	/* also without a journal, where the handle needs a nonzero count */
--	if (tc && !handle)
--		nblocks = ext4_tcred_total(tc);
- 
- 	if (!goal)
- 		goal = sbi->s_inode_goal;
-@@ -1220,9 +1162,12 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 		}
- 
- 		if ((!(sbi->s_mount_state & EXT4_FC_REPLAY)) && !handle) {
--			BUG_ON(nblocks <= 0);
-+			if (WARN_ON_ONCE(!tc)) {
-+				err = -EINVAL;
-+				goto out;
-+			}
- 			handle = __ext4_journal_start_sb(NULL, dir->i_sb,
--				 line_no, handle_type, nblocks, 0,
-+				 line_no, handle_type, ext4_tcred_total(tc), 0,
- 				 ext4_trans_default_revoke_credits(sb));
- 			if (IS_ERR(handle)) {
- 				err = PTR_ERR(handle);
-@@ -1833,10 +1778,4 @@ int ext4_find_inode_bit_test(struct super_block *sb, ext4_group_t group,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_find_inode_bit_test);
- 
--int ext4_xattr_credits_for_new_inode_test(struct inode *dir, mode_t mode,
--					  bool encrypt)
--{
--	return ext4_xattr_credits_for_new_inode(dir, mode, encrypt);
--}
--EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_xattr_credits_for_new_inode_test);
- #endif
-diff --git a/fs/ext4/migrate-test.c b/fs/ext4/migrate-test.c
-index 26585260c4..61e2dfc4ea 100644
---- a/fs/ext4/migrate-test.c
-+++ b/fs/ext4/migrate-test.c
-@@ -329,7 +329,7 @@ static struct inode *migrate_new_inode_stub(const struct mnt_idmap *idmap,
- 					    const struct qstr *qstr,
- 					    __u32 goal, uid_t *owner,
- 					    __u32 i_flags, int handle_type,
--					    unsigned int line_no, int nblocks,
-+					    unsigned int line_no,
- 					    struct ext4_tcred *tc)
- {
- 	struct kunit *test = active_migrate_test;
-diff --git a/fs/ext4/xattr-test.c b/fs/ext4/xattr-test.c
-index 2626fba488..ae9952dcfb 100644
---- a/fs/ext4/xattr-test.c
-+++ b/fs/ext4/xattr-test.c
-@@ -405,7 +405,7 @@ static struct inode *__ext4_new_inode_stub(const struct mnt_idmap *idmap,
- 					   const struct qstr *qstr,
- 					   __u32 goal, uid_t *owner,
- 					   __u32 i_flags, int handle_type,
--					   unsigned int line_no, int nblocks,
-+					   unsigned int line_no,
- 					   struct ext4_tcred *tc)
- {
- 	struct kunit *test = kunit_get_current_test();
-@@ -1566,7 +1566,7 @@ static void test_xattr_credits_usage_expand_and_delete(struct kunit *test)
- 	char val28[28];
- 	char buf[64];
- 	qsize_t usage = 0;
--	int credits_create, credits_replace, credits_out = -1;
-+	int credits_out = -1;
- 	int ret;
- 
- 	fake_journal = kunit_kzalloc(test, sizeof(*fake_journal), GFP_KERNEL);
-@@ -1581,16 +1581,7 @@ static void test_xattr_credits_usage_expand_and_delete(struct kunit *test)
- 	/*
- 	 * 1. Credit calculation and insufficient handle credits check
- 	 */
--	credits_create = __ext4_xattr_set_credits(&ctx->sb, inode, NULL,
--						  100, true);
--	KUNIT_EXPECT_GT(test, credits_create, 0);
--
- 	ext4_set_feature_ea_inode(&ctx->sb);
--	credits_create = __ext4_xattr_set_credits(&ctx->sb, inode, NULL,
--						  1500, true);
--	credits_replace = __ext4_xattr_set_credits(&ctx->sb, inode, NULL,
--						   1500, false);
--	KUNIT_EXPECT_GT(test, credits_replace, credits_create);
- 
- 	/* Without a journal (s_journal == NULL), credits_out is 0 */
- 	ret = ext4_xattr_set_credits(inode, 1500, true, &credits_out);
-diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 129cc6d8b5..9647ced87c 100644
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -963,90 +963,6 @@ static void ext4_xattr_inode_free_quota(struct inode *parent,
- 	dquot_free_inode(parent);
- }
- 
--int __ext4_xattr_set_credits(struct super_block *sb, struct inode *inode,
--			     struct buffer_head *block_bh, size_t value_len,
--			     bool is_create)
--{
--	int credits;
--	int blocks;
--
--	/*
--	 * 1) Owner inode update
--	 * 2) Ref count update on old xattr block
--	 * 3) new xattr block
--	 * 4) block bitmap update for new xattr block
--	 * 5) group descriptor for new xattr block
--	 * 6) block bitmap update for old xattr block
--	 * 7) group descriptor for old block
--	 *
--	 * 6 & 7 can happen if we have two racing threads T_a and T_b
--	 * which are each trying to set an xattr on inodes I_a and I_b
--	 * which were both initially sharing an xattr block.
--	 */
--	credits = 7;
--
--	/* Quota updates. */
--	credits += EXT4_MAXQUOTAS_TRANS_BLOCKS(sb);
--
--	/*
--	 * In case of inline data, we may push out the data to a block,
--	 * so we need to reserve credits for this eventuality
--	 */
--	if (inode && ext4_has_inline_data(inode))
--		credits += ext4_chunk_trans_extent(inode, 1) + 1;
--
--	/* We are done if ea_inode feature is not enabled. */
--	if (!ext4_has_feature_ea_inode(sb))
--		return credits;
--
--	/* New ea_inode, inode map, block bitmap, group descriptor. */
--	credits += 4;
--
--	/* Data blocks. */
--	blocks = (value_len + sb->s_blocksize - 1) >> sb->s_blocksize_bits;
--
--	/* Indirection block or one level of extent tree. */
--	blocks += 1;
--
--	/* Block bitmap and group descriptor updates for each block. */
--	credits += blocks * 2;
--
--	/* Blocks themselves. */
--	credits += blocks;
--
--	if (!is_create) {
--		/* Dereference ea_inode holding old xattr value.
--		 * Old ea_inode, inode map, block bitmap, group descriptor.
--		 */
--		credits += 4;
--
--		/* Data blocks for old ea_inode. */
--		blocks = XATTR_SIZE_MAX >> sb->s_blocksize_bits;
--
--		/* Indirection block or one level of extent tree for old
--		 * ea_inode.
--		 */
--		blocks += 1;
--
--		/* Block bitmap and group descriptor updates for each block. */
--		credits += blocks * 2;
--	}
--
--	/* We may need to clone the existing xattr block in which case we need
--	 * to increment ref counts for existing ea_inodes referenced by it.
--	 */
--	if (block_bh) {
--		struct ext4_xattr_entry *entry = BFIRST(block_bh);
--
--		for (; !IS_LAST_ENTRY(entry); entry = EXT4_XATTR_NEXT(entry))
--			if (entry->e_value_inum)
--				/* Ref count update on ea_inode. */
--				credits += 1;
--	}
--	return credits;
--}
--EXPORT_SYMBOL_FOR_EXT4_TEST(__ext4_xattr_set_credits);
--
- static int ext4_xattr_inode_update_ref(handle_t *handle, struct inode *ea_inode,
- 				       int ref_change)
- {
-diff --git a/fs/ext4/xattr.h b/fs/ext4/xattr.h
-index 26408c186a..1e19921e06 100644
---- a/fs/ext4/xattr.h
-+++ b/fs/ext4/xattr.h
-@@ -177,9 +177,6 @@ extern int ext4_xattr_set(struct inode *, int, const char *, const void *, size_
- extern int ext4_xattr_set_handle(handle_t *, struct inode *, int, const char *, const void *, size_t, int);
- extern int ext4_xattr_set_credits(struct inode *inode, size_t value_len,
- 				  bool is_create, int *credits);
--extern int __ext4_xattr_set_credits(struct super_block *sb, struct inode *inode,
--				struct buffer_head *block_bh, size_t value_len,
--				bool is_create);
- unsigned int ext4_xattr_block_ea_inodes(struct buffer_head *block_bh);
- unsigned int ext4_xattr_inode_ea_inodes(struct inode *inode);
- 
+diff --git a/configure.ac b/configure.ac
+index 9125f2e0fbec..f647cf106ff1 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -642,6 +642,24 @@ DEBUGFS_CMT=
+ )
+ AC_SUBST(DEBUGFS_CMT)
+ dnl
++dnl handle --disable-docs
++dnl
++AC_ARG_ENABLE([docs],
++AS_HELP_STRING([--disable-docs],[do not build or install the info documentation]),
++if test "$enableval" = "no"
++then
++	AC_MSG_RESULT([Disabling documentation])
++	DOCS_CMT="#"
++else
++	DOCS_CMT=
++	AC_MSG_RESULT([Enabling documentation])
++fi
++,
++AC_MSG_RESULT([Enabling documentation by default])
++DOCS_CMT=
++)
++AC_SUBST(DOCS_CMT)
++dnl
+ dnl handle --enable-imager
+ dnl
+ AC_ARG_ENABLE([imager],
 -- 
-2.43.0
+2.55.0.windows.5
 
