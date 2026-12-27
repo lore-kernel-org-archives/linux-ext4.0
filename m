@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359326;
-	b=PS54bJJcO1/Q3KYwJGO6hcplP0yNnK3RKi8Hi3ipfkoUeXXXTgOHfgDQhT3ZxL9hjUSb
-	 H8ERLqtFYEHZvxpIUPTVsfeNpIlhKwW/Ktbp3tFxstbiNKp4BiiZxByDxixHnjzr+VxGv
-	 aGRXQmCsq7+O+abknjQ9BrSV4m1KdL2Ok9h6w62zuUTD2nxL4KDthh6HXkTk9xCx6kV3x
-	 5zlNPQRUjxCX00l9E2BXmPw6WQtoqcK+cwiq1ysgktgz7PIak8zdDmbsk6qfRqWLoiOK2
-	 zfUxbG7F0xh7EIUGf/nPN2YPeuw0WRDx3IbBkvelUY/CHQY16ecB8LEvZed5njziYPQ==
+	t=1798359385;
+	b=wDK9SskcIP6QRfXElxRk7+t0q76QmcVeiDOyoeYQ1SOYWpI2hF8+40ibmqUwrmI5v/RQ
+	 Nkr8jYg5LXf2zYszHXHXCaW8Pvivgl6jDyQpPo49GOBqixUnUbJ7dn3P0Byg7kmDhnM0f
+	 7IRrqSZxC5OwF5sknOhHyES9PaBoafFI96U9nDTAyf2fO98RjMcZoLEXFjyHd9yjEZWHK
+	 m0H3UhqUNPZUy7ZgtaiwvMpIJhTaRlIpbaf0qDjpPQg9p1W2CHFmSWzD1ct+2LdMtWFJN
+	 X9mPbmjFxthB4GfIGxg4GTzqNyAbt23Ve2jX0+VUIC8DpfRrcCOatRzWFnqSJs2geQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359385;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eT4d7W30FGpLovB0Locd4utoqhxJzhOm0HAfIHsB530=;
-	b=3KBaYZjZMsukBio4b8E3RGIycgnOaFg7NPIAt3P9jyVyd3zLhSn5OtbA/O3IHUtKbVZT
-	 obA4hD8T/YfzCOLgM17mzhd/APLEtSzLuIP9G+TEs8T568rPmE3flUIu/GHo2A3kwEfJK
-	 Ug7gwQMVphbwKa7WTolmw5NV2s3r4f74nVX6xRO/1qSi2UQDWGk2HNZ0iI159kkqiNrjC
-	 BwqM/yI0fCY8YQVmhiYOn5o+5RDgpTDSGicAixwUJ7T/KQ1HNx5IKTq5L6JTSr4AtdDDH
-	 1LaVKnPFl3Pcxo8GvVXe0pMp2FfchagtCcIahp7tCVXCCKq++jpuiKj4RC8xLTrsawA==
+	bh=7kNG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=;
+	b=2ViLkaR50NRF9y3NmGBSnZmp5UW+xCtOIO9j7Wa/FmgWqCKhsMBbUpbphGVytOlKBmLt
+	 N/d2hMBVPmY84zDFTP+hS8BauaBlCmhjaVylxDi1XH6n626t/9hsdlpkwetITA/t1A4ME
+	 +snZlIMA25TG+nEy9yXcAkyiXf097bXAX3F1m95s+b6Kuj0k03SjZ8wuz7Adi5yaKc/Wh
+	 TNkI207boKpqsR5KP67U0ZqV79xZmUzh/262DhYohL2KbHjGax2J0VtJpPx+81td3Op/P
+	 4+EfByZw+4k4n8SjMcGXnfnVLDzIL3Bq3iou68b2RR6WPewV7ptuUXk0DEuDE/2WDfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=e67FG+ZP;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2A3606A31F;
-	Sun, 27 Dec 2026 08:15:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71162606A322;
+	Sun, 27 Dec 2026 08:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71162606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=e67FG+ZP
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=eT
-	4d7W30FGpLovB0Locd4utoqhxJzhOm0HAfIHsB530=; b=e67FG+ZPbWR6+S8cvG
-	1S/fw1ghuOch9P292j0e6ZrJVNPfB33vziN1Neva8geAmbSEbXqiPeo+r+QtzAcX
-	qEvXxzpPZmXYV1v4FXi6TYudYfP0ZJQZOOs0Ic/3q9OdnivCo9ksu3KJmJhejkkp
-	ASFMVNeWsfa/WbpnWdRaS93jo=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=7k
+	NG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=; b=p+g0w3VaVcIwBYJhth
+	jt/j53FH3E3MjOZPgTDOuTkQ7CJbnQQBuXtbV24C2QGApO6V/44bq8hp+AQoYmnh
+	887RXB3PEGhcxoPHu0F0F47S1aWvqDWR46r3viBfaxSPKB8Fcq5XA3A0si9XOB1u
+	e31ZWG4CLa2JStJQtmT1iZH+c=
 Received: from shaos.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgCnZx7vyDBr43KPNQ--.60648S2;
-	Sun, 27 Dec 2026 16:14:40 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnx3_6yDBrbkfwMg--.55908S2;
+	Sun, 27 Dec 2026 16:14:52 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
+To: brauner@kernel.org
+Cc: viro@zeniv.linux.org.uk,
 	jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
+	tytso@mit.edu,
+	dsterba@suse.com,
+	shaggy@kernel.org,
+	slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	miklos@szeredi.hu,
+	amir73il@gmail.com,
+	linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	almaz.alexandrovich@paragon-software.com,
+	linux-fsdevel@vger.kernel.org,
 	linux-ext4@vger.kernel.org,
+	linux-btrfs@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-unionfs@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	ntfs3@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH] ext4: reject inode creation exceeding journal credit limit
-Date: Sun, 27 Dec 2026 08:14:38 +0000
-Message-Id: <20261227081438.3016431-1-shawnq1@163.com>
+Subject: [PATCH] xattr: enforce special inode rules for local handlers
+Date: Sun, 27 Dec 2026 08:14:50 +0000
+Message-Id: <20261227081450.3016605-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
@@ -66,202 +79,178 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgCnZx7vyDBr43KPNQ--.60648S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Jry7tw1DGFW5ZF17Wr1xKrg_yoW3CrWDpa
-	nxKr1rurs09a47Za1fCr4UJFya9w4IkFy7WryYkrn7Kan5Xr92qrW5tr1YyFyUtFWag3Wj
-	qF1UC3yDG3yjka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joVbgUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxBVY2swyPB42QAA3r
+X-CM-TRANSID:PCgvCgDnx3_6yDBrbkfwMg--.55908S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKryftw4UCr4xZF4kZr17Awb_yoWxXry3pa
+	ykA3W0kw48JFy0qa92yF40vw129r10k3y7CrZrK347Z3W5XwnaqFy5t34Ykr1UXrWUXFyq
+	qF1Yqr18Ar15X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jk9N3UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hxYZmswyPxoIAAA33
 
+The VFS applies its special-inode and sticky-directory ownership
+checks only to user.* attributes. Other local xattr handlers can therefore
+allow an unprivileged writer to change attributes on a root-owned symlink
+or sticky directory, including filesystem policy attributes.
 
-When creating a directory with a default POSIX ACL, ext4 reserves credits
-for copying both the access and default ACL to the new directory.  With
-the ea_inode feature, the credits needed for each ACL grow with the ACL
-value size.  A sufficiently large inherited ACL can therefore make the
-requested transaction larger than the maximum user transaction supported
-by a small journal.
+Add a VFS handler flag for namespaces that use local inode DAC and apply
+the same special-inode checks to writes through those handlers. Mark the
+local ext4, btrfs, JFS, HFS+, OverlayFS, NTFS, and NTFS3 handlers that need
+the rule. Server-mediated handlers keep their existing authorization
+path. Unknown names and unsupported handlers retain their existing
+dispatch errors.
 
-JBD2 rounds the revoke-record count passed to jbd2__journal_start() up to
-the number of revoke descriptor blocks needed to store the records.  The
-resulting credits are checked against the per-handle limit in
-start_this_handle().  An oversized request currently triggers a JBD2
-WARN_ON(), and __ext4_new_inode() reports the resulting -ENOSPC through
-ext4_std_error().  A normal user request can therefore force an otherwise
-healthy filesystem read-only, or panic with errors=panic or panic_on_warn.
-
-Add a JBD2 helper that rounds revoke records into blocks and applies the
-same reserved and total credit limits used when starting a handle.  Use it
-to reject an oversized inode-creation request before JBD2 warns.  Check
-ext4's journal state first so an already-aborted journal still follows
-ext4's normal error handling.  The credit check only examines the request;
-it does not reserve credits or start a handle.
-
-Do not report -ENOSPC or -ENOMEM from a failed journal start as a
-filesystem error; the transaction has not started and the inode bitmap has
-not been modified.  Continue to report other failures, such as -EROFS if
-the journal aborts after ext4_journal_check_start() succeeds, so the
-configured filesystem error policy is still applied in that case.  The
-journal limits used by this check are fixed for the lifetime of the mounted
-journal, so the preflight check requires no additional locking.
-
-Fixes: af65207c76ce ("ext4: fix __ext4_new_inode() journal credits calculation")
+Fixes: e0ad7b073eb7 ("[PATCH] move xattr permission checks into the VFS")
 Cc: stable@vger.kernel.org
 
-Tested: build of fs/ext4/ialloc.o, fs/ext4/ext4_jbd2.o, and fs/jbd2/transaction.o.
+Tested: build of fs/xattr.o and the affected xattr handler objects.
 Signed-off-by: Shawn Shao <shawnq1@163.com>
-
 ---
- fs/ext4/ext4_jbd2.c   |  2 +-
- fs/ext4/ext4_jbd2.h   |  1 +
- fs/ext4/ialloc.c      | 12 +++++++++++-
- fs/jbd2/transaction.c | 23 +++++++++++++++++++----
- include/linux/jbd2.h  | 23 +++++++++++++++++++++++
- 5 files changed, 55 insertions(+), 6 deletions(-)
+ fs/btrfs/xattr.c      |    1 +
+ fs/ext4/xattr_hurd.c  |    1 +
+ fs/hfsplus/xattr.c    |    1 +
+ fs/jfs/xattr.c        |    1 +
+ fs/ntfs/ea.c          |    1 +
+ fs/ntfs3/xattr.c      |    1 +
+ fs/overlayfs/xattrs.c |    1 +
+ fs/xattr.c            |   21 +++++++++++++++++----
+ include/linux/xattr.h |    3 +++
+ 9 files changed, 27 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ext4/ext4_jbd2.c b/fs/ext4/ext4_jbd2.c
-index a52998c709da9..0e0cad488750d 100644
---- a/fs/ext4/ext4_jbd2.c
-+++ b/fs/ext4/ext4_jbd2.c
-@@ -76,7 +76,7 @@ static void ext4_put_nojournal(handle_t *handle)
- /*
-  * Wrappers for jbd2_journal_start/end.
-  */
--static int ext4_journal_check_start(struct super_block *sb)
-+int ext4_journal_check_start(struct super_block *sb)
- {
- 	int ret;
- 	journal_t *journal;
-diff --git a/fs/ext4/ext4_jbd2.h b/fs/ext4/ext4_jbd2.h
-index be54e93bde0b1..5fbe5518847da 100644
---- a/fs/ext4/ext4_jbd2.h
-+++ b/fs/ext4/ext4_jbd2.h
-@@ -180,6 +180,7 @@ int __ext4_handle_dirty_metadata(const char *where, unsigned int line,
- handle_t *__ext4_journal_start_sb(struct inode *inode, struct super_block *sb,
- 				  unsigned int line, int type, int blocks,
- 				  int rsv_blocks, int revoke_creds);
-+int ext4_journal_check_start(struct super_block *sb);
- int __ext4_journal_stop(const char *where, unsigned int line, handle_t *handle);
+diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
+index 3df0e7be4e8a7..5d6ebd8accc83 100644
+--- a/fs/btrfs/xattr.c
++++ b/fs/btrfs/xattr.c
+@@ -481,6 +481,7 @@ static const struct xattr_handler btrfs_btrfs_xattr_handler = {
+ 	.prefix = XATTR_BTRFS_PREFIX,
+ 	.get = btrfs_xattr_handler_get,
+ 	.set = btrfs_xattr_handler_set_prop,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
  
- /* Note:  Do not use this for NULL handles.  This is only to determine if
-diff --git a/fs/ext4/ialloc.c b/fs/ext4/ialloc.c
-index 3f24063d50e80..0d8e93993cb67 100644
---- a/fs/ext4/ialloc.c
-+++ b/fs/ext4/ialloc.c
-@@ -1084,6 +1084,15 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 			goto out;
- 		}
- 		nblocks += ret2;
-+		if (!(sbi->s_mount_state & EXT4_FC_REPLAY)) {
-+			err = ext4_journal_check_start(sb);
-+			if (err)
-+				goto out;
-+			err = jbd2_journal_check_start(sbi->s_journal, nblocks, 0,
-+						       ext4_trans_default_revoke_credits(sb));
-+			if (err)
-+				goto out;
-+		}
- 	}
+ const struct xattr_handler * const btrfs_xattr_handlers[] = {
+diff --git a/fs/ext4/xattr_hurd.c b/fs/ext4/xattr_hurd.c
+index 9cd42f6546b5a..3829702ac6fa9 100644
+--- a/fs/ext4/xattr_hurd.c
++++ b/fs/ext4/xattr_hurd.c
+@@ -49,6 +49,7 @@ const struct xattr_handler ext4_xattr_hurd_handler = {
+ 	.list	= ext4_xattr_hurd_list,
+ 	.get	= ext4_xattr_hurd_get,
+ 	.set	= ext4_xattr_hurd_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
  
- 	if (!goal)
-@@ -1165,7 +1174,8 @@ struct inode *__ext4_new_inode(const struct mnt_idmap *idmap,
- 				 ext4_trans_default_revoke_credits(sb));
- 			if (IS_ERR(handle)) {
- 				err = PTR_ERR(handle);
--				ext4_std_error(sb, err);
-+				if (err != -ENOSPC && err != -ENOMEM)
-+					ext4_std_error(sb, err);
- 				goto out;
- 			}
- 		}
-diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index 85d84d909f785..5555c70a4d214 100644
---- a/fs/jbd2/transaction.c
-+++ b/fs/jbd2/transaction.c
-@@ -194,6 +194,23 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
- 				journal->j_transaction_overhead_buffers;
+ #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
+diff --git a/fs/hfsplus/xattr.c b/fs/hfsplus/xattr.c
+index 37e04fa253dd4..c5c36e028ee8d 100644
+--- a/fs/hfsplus/xattr.c
++++ b/fs/hfsplus/xattr.c
+@@ -1189,4 +1189,5 @@ const struct xattr_handler hfsplus_xattr_osx_handler = {
+ 	.prefix	= XATTR_MAC_OSX_PREFIX,
+ 	.get	= hfsplus_osx_getxattr,
+ 	.set	= hfsplus_osx_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+diff --git a/fs/jfs/xattr.c b/fs/jfs/xattr.c
+index c3216a34fc662..5f2e1c78869cd 100644
+--- a/fs/jfs/xattr.c
++++ b/fs/jfs/xattr.c
+@@ -998,6 +998,7 @@ static const struct xattr_handler jfs_os2_xattr_handler = {
+ 	.prefix = XATTR_OS2_PREFIX,
+ 	.get = jfs_xattr_get_os2,
+ 	.set = jfs_xattr_set_os2,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ static const struct xattr_handler jfs_security_xattr_handler = {
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index c3066941f37ce..6499429534458 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -1014,6 +1014,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
+ 
+diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
+index 7a138e7d0be72..82145d199f655 100644
+--- a/fs/ntfs3/xattr.c
++++ b/fs/ntfs3/xattr.c
+@@ -1077,6 +1077,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
+ 
+diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+index 8f3d3f51fbeeb..a483c9f299347 100644
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -249,6 +249,7 @@ static const struct xattr_handler ovl_other_xattr_handler = {
+ 	.prefix	= "", /* catch all */
+ 	.get = ovl_other_xattr_get,
+ 	.set = ovl_other_xattr_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ static const struct xattr_handler * const ovl_trusted_xattr_handlers[] = {
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 53cb7a7270492..b4cb070425bf1 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -118,6 +118,16 @@ static inline int xattr_permission_error(int mask)
+ 	return -ENODATA;
  }
  
-+static int jbd2_check_start(journal_t *journal, int blocks, int rsv_blocks)
++static bool xattr_handler_restrict_special_inode(struct inode *inode,
++						 const char *name)
 +{
-+	int max = jbd2_max_user_trans_buffers(journal);
++	const struct xattr_handler *handler;
 +
-+	if (rsv_blocks > max / 2 || rsv_blocks + blocks > max)
-+		return -ENOSPC;
-+	return 0;
++	handler = xattr_resolve_name(inode, &name);
++	return !IS_ERR(handler) &&
++		(handler->vfs_flags & XATTR_HANDLER_RESTRICT_SPECIAL_INODE);
 +}
-+
-+int jbd2_journal_check_start(journal_t *journal, int blocks, int rsv_blocks,
-+			     int revoke_records)
-+{
-+	blocks += jbd2_revoke_records_to_blocks(journal, revoke_records);
-+	return jbd2_check_start(journal, blocks, rsv_blocks);
-+}
-+EXPORT_SYMBOL_GPL(jbd2_journal_check_start);
 +
  /*
-  * Wait until we can add credits for handle to the running transaction.  Called
-  * with j_state_lock held for reading. Returns 0 if handle joined the running
-@@ -325,8 +342,7 @@ static int start_this_handle(journal_t *journal, handle_t *handle,
- 	 * size and limit the number of total credits to not exceed maximum
- 	 * transaction size per operation.
+  * Check permissions for extended attribute access.  This is a bit complicated
+  * because different namespaces have very different rules.
+@@ -152,11 +162,14 @@ xattr_permission(const struct mnt_idmap *idmap, struct inode *inode,
+ 	}
+ 
+ 	/*
+-	 * In the user.* namespace, only regular files, directories, and
+-	 * sockets can have extended attributes. For sticky directories and
+-	 * sockets, only the owner and privileged users can write attributes.
++	 * In the user.* namespace, and in namespaces whose handlers request
++	 * these checks, only regular files, directories, and sockets can have
++	 * extended attributes. For sticky directories and sockets, only the
++	 * owner and privileged users can write attributes.
  	 */
--	if (rsv_blocks > jbd2_max_user_trans_buffers(journal) / 2 ||
--	    rsv_blocks + blocks > jbd2_max_user_trans_buffers(journal)) {
-+	if (jbd2_check_start(journal, blocks, rsv_blocks)) {
- 		printk(KERN_ERR "JBD2: %s wants too many credits "
- 		       "credits:%d rsv_credits:%d max:%d\n",
- 		       current->comm, blocks, rsv_blocks,
-@@ -480,8 +496,7 @@ handle_t *jbd2__journal_start(journal_t *journal, int nblocks, int rsv_blocks,
- 		return handle;
- 	}
+-	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
++	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN) ||
++	    ((mask & MAY_WRITE) &&
++	     xattr_handler_restrict_special_inode(inode, name))) {
+ 		switch (inode->i_mode & S_IFMT) {
+ 		case S_IFREG:
+ 			break;
+diff --git a/include/linux/xattr.h b/include/linux/xattr.h
+index 4cc4257de084e..2a5c4ffe433dd 100644
+--- a/include/linux/xattr.h
++++ b/include/linux/xattr.h
+@@ -50,8 +50,11 @@ struct xattr_handler {
+ 		   const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		   struct inode *inode, const char *name, const void *buffer,
+ 		   size_t size, int flags);
++	unsigned int vfs_flags;
+ };
  
--	nblocks += DIV_ROUND_UP(revoke_records,
--				journal->j_revoke_records_per_block);
-+	nblocks += jbd2_revoke_records_to_blocks(journal, revoke_records);
- 	handle = new_handle(nblocks);
- 	if (!handle)
- 		return ERR_PTR(-ENOMEM);
-diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
-index 94f71291ba1fb..877c1308f799e 100644
---- a/include/linux/jbd2.h
-+++ b/include/linux/jbd2.h
-@@ -1523,6 +1523,22 @@ static inline handle_t *journal_current_handle(void)
-  * Register buffer modifications against the current transaction.
-  */
- 
-+/**
-+ * jbd2_journal_check_start - check whether a handle fits the journal limits
-+ * @journal: initialized, live journal
-+ * @blocks: requested buffer credits
-+ * @rsv_blocks: requested reserved buffer credits
-+ * @revoke_records: requested revoke records
-+ *
-+ * Checks the same per-handle limits as jbd2__journal_start(), including
-+ * converting revoke records to revoke descriptor blocks.  Returns 0 if the
-+ * request fits, or -ENOSPC otherwise.  The check does not reserve credits,
-+ * start a handle, or check the journal's health.  A subsequent journal start
-+ * may still fail for other reasons.  The journal's credit limits are fixed
-+ * while it is live, so callers do not need to hold j_state_lock.
-+ */
-+int jbd2_journal_check_start(journal_t *journal, int blocks, int rsv_blocks,
-+			     int revoke_records);
- extern handle_t *jbd2_journal_start(journal_t *, int nblocks);
- extern handle_t *jbd2__journal_start(journal_t *, int blocks, int rsv_blocks,
- 				     int revoke_records, gfp_t gfp_mask,
-@@ -1814,6 +1830,13 @@ static inline tid_t  jbd2_get_latest_transaction(journal_t *journal)
- 	return tid;
- }
- 
-+static inline int jbd2_revoke_records_to_blocks(journal_t *journal,
-+						int revoke_records)
-+{
-+	return DIV_ROUND_UP(revoke_records,
-+			    journal->j_revoke_records_per_block);
-+}
++#define XATTR_HANDLER_RESTRICT_SPECIAL_INODE	BIT(0)
 +
- static inline int jbd2_handle_buffer_credits(handle_t *handle)
- {
- 	journal_t *journal;
--- 
-2.47.1
+ /**
+  * xattr_handler_can_list - check whether xattr can be listed
+  * @handler: handler for this type of xattr
 
