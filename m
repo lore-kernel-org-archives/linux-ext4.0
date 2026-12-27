@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323704;
-	b=0jWvSk5gCVwbiT6pVwxhsLVDJnpuuK32ag1GzJDA6coam6NGjeCuvo05CcX9RFo0ybLS
-	 BSSHqJtJA3Tz6KmP+19kinXdlxbtpD+A9/G5D8lCNCu4TTS8CTxMphs+IpzecL73xbxoO
-	 ZJ8zleZmBRbGz3fzv2Urp8iKgErvdjj2sRG+/ZdPmwBMkNBzpMmeA/tKYGyy0/3bmVtFx
-	 b8aaO9aCMionzVkytgp7QELXu0Psg8B9APbWnNg4Apoo7EDahk/SvQlFF/INxoGMg1jGL
-	 iaYJbWzX+n3uaeCflayEUncRmcJf13mfq7lRqYA8M+aNkfmmqaGJTmbO9V5cppbzSNA==
+	t=1798340511;
+	b=rO4o+p/dAt/HBN9veP3KZaGD20ghp1v2myDVlmU5RnTTg1QY/mPDZYVjmHDYjdU0PHRT
+	 0OAyw9B6CoTeSYFgPBYc8WC2RyzRgqQ1m5n8pKGJ9+ELwtAJn3V3aVJKMUjFLi5tdL0R/
+	 0eLXwKeWdCAIftLtGTdxtJ78rIjAZW+P7U4mp7PgJBE/3otuYjrq73VGN/wmLxC2jkNq8
+	 DnbzD4VWgPeuczTFjgpfM+qIMSSGgfWvObnRY95WDj4NDy9n3BJdLnIPgJLjSVLb0/odB
+	 sncEL+2UfiiWJNviCP4ET39xnW+ivdITvWt0Wktlm9/K/uuLWGe2QsyrSzJFxiTwpRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323704;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/Ny3/gryjCSPd99jbHOSaj9LBvpiKCbzuzot3oa2ndg=;
-	b=BVv5j9zkX2wZPJpsD/YRIdo8P+7AjYolkIC+JU1TAfV+tTCv4wSOVTNrhXaUKd+Zo9Mh
-	 Utyc6HvA68zi8bM8e/zN0V6Vw8Y2BxKqW6KPI2EPpS0AocdVX/li97mo1qarX09w3g/i4
-	 os8GjwSWauuB84kRWlc/taNNV/y6fBsus4C1yz2FtjppELGl5rrUqtDeXsSw0aYngJx4+
-	 WKu3Xb0QxiiHrfVOUWqOgx02YivFf6UIXgHMFJAgTzGQiKCKTGZXFIv2LFKJN9NZNwDKd
-	 WQEh5UyVs6gKBgRSa7RLCEDvaj3W4H/3WuSiDDJiGrYgZUrIwbxTfEbQZkU6EDhsQiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798340511;
+	h=DMARC-Filter:DKIM-Signature:From:Content-Type:X-Original-From:
+	 In-Reply-To:References:Content-Transfer-Encoding:Subject:Message-Id:
+	 X-Lms-Return-Path:To:Cc:Mime-Version:Date;
+	bh=j8yqjGm9ZTTFxYOtaOGRbXuhTfwWv5dY2Ymc/MKpaVo=;
+	b=Tum0f0nu1O8hxApvbWJlYhWMgsh4JZzBQp+o4TPq2m+s+JXGD5rqPwbJF/O+SeL77NII
+	 Mq29eTosYP/cPGnYfye0femK5XzguIgDEgDdW6lkKRQol0xVrX+oGGzegiHsiOf0Tidm3
+	 w/5M4Hwj8RzpS1H83MyPI6Q3zHGTs0FGwGKTQaGZPs/XsCRrOahgkaheGt3F7cdHvPx/H
+	 extfnAwwvLkWfcGf+pM8Q0LTGIww/Q+6ilU3n37sQDEQa6tGxhRNljBGmCj06YsHcgUFw
+	 B7G4dlBcaa/eceD7hhQz9UEME+2sP/MJ+fXIkIIGGVJWxoePRmR8Vg1Rv0zjy5mEdpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZzpr7me;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VfXWDHoJ;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C01D606A31A
-	for <linux-ext4@vger.kernel.org>; Sat, 26 Dec 2026 22:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC139606A320
+	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 03:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC139606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZzpr7me
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2971F000D9;
-	Sat, 26 Dec 2026 22:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798323703;
-	bh=/Ny3/gryjCSPd99jbHOSaj9LBvpiKCbzuzot3oa2ndg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aZzpr7menTiz/JDtLD6MaMbgezRaBK3+pxgWqZE5RlBLnWSiiE7jNcqv3ocV2gSBw
-	 gD6EU5JlNWyYO4S97gNljL6EoT7mE3r7+RonZkCE9xuU6kCD9CHITTfRsHJkUbEYfi
-	 lJNCSIm+UUDTQiolX49u0S4NCunCCnBJIjTqkUlW83SOivgjBr3wNlvgGjypDurPsh
-	 qBSpIqd5ZtkLASDOEP0XRTxy9YJIqTZBIdPuBfhJdc/3ElLEtq+n45eU1UNtLUWaQv
-	 V/WEkJ48vUfMs+HC2Ju4CdzJT1L3HIUdC41Im9M6t0Im4NgmU1gB0jlcajIjdyQcyL
-	 /B6iG7gW+c7sQ==
-Message-ID: <sashiko-outbox-289280@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ext4: reject verity for bs > ps cases
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qu Wenruo" <wqu@suse.com>, linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu
-In-Reply-To: <5b6ce7862f16a7fe8abe744e12045ff2bd551579.1798322668.git.wqu@suse.com>
-References: <5b6ce7862f16a7fe8abe744e12045ff2bd551579.1798322668.git.wqu@suse.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VfXWDHoJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798340505; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=j8yqjGm9ZTTFxYOtaOGRbXuhTfwWv5dY2Ymc/MKpaVo=;
+ b=VfXWDHoJxCM/zDUNAi2sIfpOz7CHlz5GOxNM3olzvctNXCjZhh+uoDVTtBqro6xps/bRNd
+ HTJOYhwTErEjfJguFzXwiWMzT9rPQR1w2uQGDjvcK+UWTXXIsvxdGxrjp97XctuzP8VwaU
+ SwygWf3gAZy29Wec+y9EgGrdH3eC7Gz7tMmm5qnV8bB7x6kluSjxCb5dR5jQJ/4SYYG4ne
+ wS36GQZbdXXkOXUd38u1h40Ri3LajQAHSbZgeKHMk6rgGnyUH4AHaFwX/ntuERsd7CSUtM
+ bUhbwjedx9vF/AqZMVkizJKpsdBaIWSkrp1KuElfwfF7PSrt6UY7iaYM13Q1kQ==
+From: "Xing Ma" <maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+In-Reply-To: <20261222113355.1448910-1-maxing.lan@bytedance.com>
+References: <20261222113355.1448910-1-maxing.lan@bytedance.com> <CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com>
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] ext4: bound online discard scan and keep WAS_TRIMMED in FITRIM
+Message-Id: <20261227110129.3037749-1-maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b307f97+12b964+vger.kernel.org+maxing.lan@bytedance.com>
+To: "Malcolm Macdonald" <malcmacd@gmail.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>, 
+	"Zhang Yi" <yi.zhang@huawei.com>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, "Ye Bin" <yebin10@huawei.com>, 
+	<linux-ext4@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -58,37 +68,40 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 22:21:43 +0000
+Mime-Version: 1.0
+Date: Sun, 27 Dec 2026 11:01:29 +0800
 
-> [BUG]
-> With 16K block size and 4K page size, test case generic/572 crashes
-> reliably:
->=20
->  EXT4-fs (dm-3): mounted filesystem af55a886-dab3-43e7-a35b-c4d63e50bb98 =
-r/w with ordered data mode. Quota mode: none.
->  page: refcount:5 mapcount:0 mapping:0000000083f66a1a index:0x20 pfn:0x13=
-c250
->  head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
->  aops:ext4_da_aops [ext4] ino:1ff82 dentry name(?):"file.fsv"
->  flags: 0x17ffffc800086c(referenced|uptodate|lru|owner_2|head|node=3D0|zo=
-ne=3D2|lastcpupid=3D0x1fffff)
->  page dumped because: VM_BUG_ON_PAGE(1 && PageCompound(page))
->  ------------[ cut here ]------------
->  kernel BUG at ./include/linux/page-flags.h:554!
->  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS unknown 02/02/2=
-022
->  Workqueue: fsverity_read_queue verity_work [ext4]
->  RIP: 0010:fsverity_verify_pending_blocks+0x899/0x920
-> [ ... ]
-> This follows the same fix as btrfs, which still allows mounting an fs
-> with VERITY feature, but only rejecting reading and enabling verity.
->=20
-> Fixes: cab8cbcb923a ("ext4: enable block size larger than page size")
-> Signed-off-by: Qu Wenruo <wqu@suse.com>
+On Sun, Dec 27, 2026 at 09:12:03AM +1100, Malcolm Macdonald wrote:
+> I hit this on real hardware, and your patch fixes it there. Thank you!
+>
+> The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
+> out-of-tree device support; its ext4 is unmodified. The root is ext4
+> with -o discard on raw NAND, and the block driver counts the blocks it
+> is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
+> discard 850 GiB in total, on a 6 GiB filesystem.
+> ...
+> The obvious one-line fix, max + 1 instead of last + 1 in
+> ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
+> misses that straddling extent. So the separate limit is needed.
+> ...
+> Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and x86-64
 
-Sashiko has reviewed this patch and found no issues.
+Hi Malcolm,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5b6ce7862f16a7fe8ab=
-e744e12045ff2bd551579.1798322668.git.wqu@suse.com?part=3D1
+Thanks a lot for testing this on real hardware and sharing the numbers!
+850 GiB of discards from deleting 4.5 GiB on a 6 GiB raw NAND rootfs is
+a much clearer real-world data point than a synthetic null_blk setup,
+and thanks as well for checking the lockdep/KASAN/bigalloc cases and
+verifying the straddling-extent FITRIM behavior.
+
+Since Gmail did not add an In-Reply-To header (so Patchwork missed it),
+I am replying under the original patch thread here with the Lore link to
+your report (and your Tested-by quoted above) for the maintainers and
+b4/Patchwork tracking:
+
+https://lore.kernel.org/all/CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com/
+
+If a v2 is needed, I will carry your Tested-by verbatim as well.
+
+Thanks again,
+Xing
