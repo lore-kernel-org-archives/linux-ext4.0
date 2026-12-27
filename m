@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361619;
-	b=wZfERcA/4IHjWE1HNadtrRyW+n1RZ2ZOXQUWmEcHJwTUCToHHs5ay8hBgKtT4o5gINK0
-	 9GCI6p4DF6Px7SqNFFMw9tw7S4JBRU8Fxdq16enYvIKJM3LYym1+lige/Wj06ahQp2nMp
-	 MAUgeTDuoheoG7vaE3c7WUGHXZA0rSyyur+toL0yPrurLmwzE4MbexBVPfyXjXP/PJMiV
-	 wNEOd+vjz9p/zd0+Y3s0qp5rLTEiHQOALFeYaNfvUpeLxn4I+p+upt0R9PPIhFGVaWlD5
-	 4gyDXIsVrfKABYjhXCLiXDU8y4bGQOQ7FoPaeD8H1uqP5cs+dnyHXxUWq68CwF0Mogw==
+	t=1798361643;
+	b=OXx+bJhY+qzJSLv9JSTNH70w3+OB/J4OzAHHd6kWVhQt/hxCdzJIPzvNWKQqdHtRBfGc
+	 dP1tgT+E4hfw9PhJaC64ZzKiV/r+oZdKIQgz1d7ho3TgqppHOFFrCD8yQcG0qRyNcP1kY
+	 RO1GcB7aQ8kLsykuNFGM55JR3aTnuvn6kN2hGlam4Fa0PSDyH3mJTx50sCstli3rYZoW+
+	 YV7TxN6XiAX4HLqfT5aiCGhueq/Gf0yxJ9ZtXYJ5iKUc2jd4QRztgHKbOEdwxUu88hP/8
+	 bAZtlGpi1h8c6bzPXZPsVaAFVFgdMWm7Qd2j4qcNAAvmRZ6Rf8QskhqxIGfopDbmezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361643;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sCKjjOizfNlHBxeghqRmQQTDLoZ+rVAqr1PgLCpqICw=;
-	b=AZ2QGV1kS1mdoNvtdBgkux+xhMXhSIevj1R1nhKSienlCUaudPzhRS7TmLLnAlvJE+QD
-	 eyBp0MQoy0ZzRh3lnmbxCg5afbkkbiMkCx3F7PMcmBjYWgn66aCZoj06dlNyQCAeniw3Y
-	 ZSxgWaBtUf89+pJMkORdN3LByKy7mqyeaSigi3FTEitEVyrZPb+IGIgRWCXU3OT72lc2F
-	 a2ykseFMgpKkybD5XI/U2bjR8aKFOHQUUrJEjzwYWCWtxcgsqFTcKDZnoqlDksBTu1KEe
-	 0ZhHP1safScFv7QNevDhvuP2/DelCh8+En//HdZzp3gSu/bpHlm2dFU0ceAODubc6lQ==
+	bh=GACjuvKgGGP6bs+RlqRfLorn32oJy+ZEd7jBb1cGnnE=;
+	b=P0HZixhU8yOgY+SMX9hYkrryGHPUuY85nTf6ySlxeFz9WzHn/xADD2d9/2mkXZ6UM0WM
+	 HxiesaqkX2iPuLPf1nrhO8T2dpfCeS68cEwSTcZ+wn0DVIlvmeej3xIwcnzQ8FxG0HTtk
+	 0A6ldxKHgf7mfA+vUEeUBPwvF+BdKLkGuLSMqhGb8mbBxEok1xngAyBCmlV0KQiIEfD8G
+	 zf+pS63vwE/NhN6eSMVWRapAOBjL/VCsmHdJ6jNkoKuMl7oDvoMXSU0pcG2ePwpcjVl4W
+	 ibygiRn84spriZ5C9dLMHYbBXiJWr9Ydts8d4w2HTivITetd7JKzXgORktzZrFseydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44382606A31A
-	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 08:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44382606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C479F606A68E
+	for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 08:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C479F606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f7c86c0c7aso9461105ad.0
-        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 00:53:39 -0800 (PST)
+Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f53ed6114dso21051155ad.1
+        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 00:53:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798361618; x=1798966418;
+        d=1e100.net; s=20260707; t=1798361635; x=1798966435;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=sCKjjOizfNlHBxeghqRmQQTDLoZ+rVAqr1PgLCpqICw=;
-        b=Ej/GeP9FmcTJ1vWsyasx93pSggCHZGL5gwxSHrN+R2YffUWNcd3FHmiOFqOQnyJa3L
-         jvYhvktdlbl80ImJb0Ggp3HYx/bE1q3XRc4DVsfsRTK0A52rHT1TCTmE8pISLGq1gkjn
-         02SnPiye1XVFoKPzJdDMWES9EfLwo9TBMt7n6dHZEsxSwgZMX7OfLFjP9/BDgaclvGEu
-         OKSXA9jSXBCUw8IDUKQ7/9SFBvlG3i8Wk2JPblH7eJcj1RR2HzJYUKloTWuwXpFBC+Xv
-         uXneJKbAg92M+IMbIiBk9DDjX6baIDbsz1Kyt0xdpLMvAJnZICUQR09CzuIlkOenEHvQ
-         5N/A==
-X-Gm-Message-State: AB4q+uE3jE1epQtLmVk5PLhpWvkLj0MK1f9jsr6cIBC5ZhOAULl3Mbvy
-	VHoPs2dMIrJ9LV6nYvqCndBcVe/4E0J4exZcGchxZm9KOIzm+EfNm/k+
-X-Gm-Gg: AZFdTZcxtgCXdExSCNzQSs+Sko2op59sh93tF97ixkAlD9DRw0BMXVbP7c3C6ld0KKa
-	HVl5qTbeAS+As68LgLCazxlNPKaz191hp8S4GKhNp/I9vTmqbuXaE6kHIto8tZQFdMA152R/V1A
-	1ICSNz7L5RC5kmBxKJlr238Veu+1pM8D+HUlT1sj2nGNlu8LNJvmdw8n2S1cfddU8I397XGO+rK
-	gbpvEUzh5FDt+pFfvtPqDuFAZWf+iv/mnceSos2lsc4KlAqSt9Uv4NCcuHU9nmOwPynqOSgKsDX
-	5ccG3RDSGrLgSYRdMQ+fjIFP80/GBX9zxjtNsAyGSGP8A7AnxHlOpUX2PJHSNC6xd+ZudUoDWYJ
-	2jn1uRLyiAqF3Y5PNHKJrIrryLXGkwcrE13aXB1J9yGBqTQ+vztMPR/4yOdmLyEENtGxHFWCfeC
-	CDYn6MC4rxntYI/pANgopYXcGqT779ENep0HUcDp5qNZDlfoNfFKxWbpcdRs4N3olGjMpC2usHr
-	9WsSc64q4CZthesnZXzrIFSOUKcNdmpY+1vh91vM2idfVJRAM+3ro5/KFNEgk8Hz2pOZkjBMVJx
-	/ZoAU69kLS/uLqI/MKoIIqSRIXXibmsXDV5flV4FsAUzbvaqYbE=
-X-Received: by 2002:a05:6a00:2ea6:b0:874:705d:f659 with SMTP id d2e1a72fcca58-8f274dfeb9fmr12369197b3a.39.1798361617803;
-        Sun, 27 Dec 2026 00:53:37 -0800 (PST)
+        bh=GACjuvKgGGP6bs+RlqRfLorn32oJy+ZEd7jBb1cGnnE=;
+        b=sI7bAvfMdq4ovG/hsI7q519UFMSEIHEpH5UTbMC5RKXr4R/EfM9+2/NxZaDWtVZarU
+         MR6lp2I0yyvcnww7zm6wX1v/yiK/tCaSJ4WU7isPnvqpr4M1GadDfwGsPzArgQ0fydtM
+         7OFN8OI6hfviJyYYKVDNnpDuXCv9oxpnXpqVhNeOUUeUJ+zj0b0P8gedWRck+TpE6khF
+         O2gtNlIHxa8yNjx0N2aifMuNCui8wtsxu9IfgXhwkbg3LuADq8bgcpYz+TnHOT7VV1qv
+         4oqteElgowicLOKlzecdAFxGdgSy27nszsAEAZo7Re5lFJMw2GXnJ5fxRHmDaiV+/ZKe
+         8qeA==
+X-Gm-Message-State: AB4q+uGbUXiUMAJZdyJPJsrLR6bWbWMB4opc1z+t76XkxN6SNBZl90Bk
+	/RWFv1QN1inYE0oNn4bKocUsXt1YpYVMkxMrQEtdzXn3A+EFaOZ7uoLe
+X-Gm-Gg: AZFdTZczKrmE33Cx78N9BEaVxeJOaKMSPrJ6AxJgvT2nklnkAfPaDoXnoqdPGROl3Gp
+	X08fdv6v55K8ZF03GwQUdp8qXaRZDXUzQ3HYKUtDdNEAHgayfr9hzjWGyaskLpBTewqeru+F6Im
+	T/7d8Lqj8YRT2UEEDPXC50mzuiuowCJgalvwJbN1e8O+Gq/6QEGsDnF19p6LddjSQBcl4Z5NIOF
+	e/jJZRI7ELO9Oan57AslUqBMx20ZVxJjoLo9p7vcLmE1uzEcZc5MsdHA74BRukYVzjVdn39i2T5
+	jiqTzEhqKpF7sJw3MpUmAuHLrqaGIZoLgPYGTA+epD40pJJE/qQGvK7epDyNeNG19+iF0rqdnUb
+	WEC/N7GLXYEAPEswte3KVGVKLp9NtUCdRfm9IPNB8ZCzIXkyMVeJnd1ZA9tDwcZzxW4IrjcQlpe
+	dX2UTBmGZKkLUuTERDWuWm3nsGf+IKrsvmX8Pc9oQ35sVK3il6qVmdjoAWFwmV6R3H/0L4Yl9Xx
+	QtRH0kalJpAtYcCD20oC4rkrgDjf/wbB2m1fnD4nwf8NVw/CW75liyaKXrZYOfMLkNb4WdAT0tH
+	ENw3WV2rZAQ1g2biXFE6sLcNiZW8gbaAdUK3zuRfZaE59DgJgzg=
+X-Received: by 2002:a17:903:94b:b0:2f7:6f9a:34ea with SMTP id d9443c01a7336-2f77210e8ecmr119033845ad.14.1798361634933;
+        Sun, 27 Dec 2026 00:53:54 -0800 (PST)
 Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm17769706b3a.12.2026.12.27.00.53.33
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm147203165ad.53.2026.12.27.00.53.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:53:37 -0800 (PST)
+        Sun, 27 Dec 2026 00:53:54 -0800 (PST)
 From: Y.f Chu <yifeichu24@gmail.com>
-To: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, boyu.mt@taobao.com, mszeredi@suse.cz
+To: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, djwong@kernel.org
 Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ext4: relookup inline dirents after rename updates
-Date: Sun, 27 Dec 2026 16:53:31 +0800
-Message-ID: <20261227085331.3001686-1-yifeichu24@gmail.com>
+Subject: [PATCH] ext4: respect read-only feature during recovery
+Date: Sun, 27 Dec 2026 16:53:48 +0800
+Message-ID: <20261227085348.3001686-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -79,220 +79,189 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inline directory entries are stored in the inode's i_block area or in its
-system.data ibody xattr.  ext4_find_inline_entry() returns a pointer into
-the inode-table buffer after dropping xattr_sem, so a later change to the
-directory's ibody xattrs can move the entry while leaving the saved
-pointer stale.
+EXT4_FEATURE_RO_COMPAT_READONLY marks an image that must not be changed.
+However, ext4_feature_set_ok() currently returns success as soon as it
+sees this feature, before checking unknown RO_COMPAT features and invalid
+bigalloc geometry.  It also only sets SB_RDONLY; later mount-time code
+can temporarily clear that flag to recover the journal or clean up
+orphans.
 
-ext4_setent() updates a dirent and then dirties the directory inode.
-If i_extra_isize is smaller than s_want_extra_isize, marking the inode
-dirty can expand the extra-isize area and move ibody xattrs, including
-system.data.
-Consequently, updating one entry can invalidate a pointer to another
-entry in the same inline directory.  Reusing that pointer in
-RENAME_EXCHANGE or RENAME_WHITEOUT can overwrite xattr data or a different
-dirent, resulting in duplicate names, dangling references to freed
-inodes, or leaked inodes.
+On a writable block device, ext4 can therefore replay (including fast
+commits) or wipe the journal, process orphan inodes, or persist error
+information despite the read-only feature.  Recovery and orphan cleanup
+override SB_RDONLY for ordinary read-only mounts, so that flag alone
+cannot protect an image marked read-only.
 
-Prepare ext4 filenames for post-update lookups before changing the
-directory.
-Casefolded-name preparation may allocate memory.  Doing it after the first
-dirent changes can fail and leave the rename partially completed.  Use the
-prepared filenames to find entries again after updates, with the rename's
-directory locks still held.  This refreshes the source before deleting it
-in same-directory inline renames; clear force_reread to avoid a
-second lookup.
-Reuse the prepared source filename when rolling back a failed whiteout
-rename.
+Recognize the read-only feature while checking unknown RO_COMPAT bits,
+but continue to reject any other unknown bit.  Check bigalloc geometry
+before honoring the feature's forced-read-only policy.  Do not load the
+journal for a read-only feature image: if recovery is required, fail the
+mount unless noload was explicitly requested; otherwise leave the journal
+and recovery state untouched.  Since a journal deliberately left unloaded
+cannot use journal mount options, skip the no-journal option check for
+this case.  Also skip orphan cleanup and prevent error paths from writing
+the superblock.
 
-Do not hold xattr_sem across ext4_setent(): inode dirtying can acquire its
-write side while expanding i_extra_isize.  This affects only inline-data
-renames and leaves block-backed directory operations unchanged.
+These changes preserve normal read-only mounts, including clean images
+with stored journal options, while preventing recovery and other writes
+that would violate the on-disk read-only contract.
 
-Fixes: 32f7f22c0b52 ("ext4: let ext4_rename handle inline dir")
-Fixes: bd42998a6bcb ("ext4: add cross rename support")
-Fixes: cd808deced43 ("ext4: support RENAME_WHITEOUT")
+Fixes: 2cb5cc8b09c9 ("ext4: support read-only images")
 Cc: stable@vger.kernel.org
 Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- fs/ext4/namei.c | 91 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 86 insertions(+), 5 deletions(-)
+ fs/ext4/ext4.h       |  3 ++-
+ fs/ext4/orphan.c     |  2 +-
+ fs/ext4/super-test.c |  8 +++++++-
+ fs/ext4/super.c      | 45 +++++++++++++++++++++++++++++----------------
+ 4 files changed, 39 insertions(+), 19 deletions(-)
 
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -3535,6 +3535,23 @@ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
- 	return retval;
- }
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a1..c5b8291db984 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -2402,7 +2402,8 @@ EXT4_FEATURE_INCOMPAT_FUNCS(casefold,		CASEFOLD)
+ 					 EXT4_FEATURE_RO_COMPAT_QUOTA |\
+ 					 EXT4_FEATURE_RO_COMPAT_PROJECT |\
+ 					 EXT4_FEATURE_RO_COMPAT_VERITY |\
+-					 EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT)
++					 EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT |\
++					 EXT4_FEATURE_RO_COMPAT_READONLY)
  
-+static int ext4_relookup_entry(struct ext4_renament *ent,
-+			       struct ext4_filename *fname)
-+{
-+	struct buffer_head *bh;
-+
-+	bh = __ext4_find_entry(ent->dir, fname, &ent->de, &ent->inlined);
-+	if (IS_ERR(bh))
-+		return PTR_ERR(bh);
-+	if (!bh)
-+		return -ENOENT;
-+
-+	brelse(ent->bh);
-+	ent->bh = bh;
-+	return 0;
-+}
-+
- static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
--			  unsigned ino, unsigned file_type)
-+			  unsigned int ino, unsigned int file_type,
-+			  struct ext4_filename *fname)
- {
-@@ -3544,8 +3561,11 @@ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
- 	/*
- 	 * old->de could have moved from under us during make indexed dir,
- 	 * so the old->de may no longer valid and need to find it again
- 	 * before reset old inode info.
+ #define EXTN_FEATURE_FUNCS(ver) \
+ static inline bool ext4_has_unknown_ext##ver##_compat_features(struct super_block *sb) \
+
+diff --git a/fs/ext4/orphan.c b/fs/ext4/orphan.c
+index 847eca2d866a..d5150d332a3b 100644
+--- a/fs/ext4/orphan.c
++++ b/fs/ext4/orphan.c
+@@ -401,7 +401,7 @@ void ext4_orphan_cleanup(struct super_block *sb, struct ext4_super_block *es)
+ 		return;
+ 	}
+ 
+-	if (bdev_read_only(sb->s_bdev)) {
++	if (bdev_read_only(sb->s_bdev) || ext4_has_feature_readonly(sb)) {
+ 		ext4_msg(sb, KERN_ERR, "write access "
+ 			"unavailable, skipping orphan cleanup");
+ 		return;
+
+diff --git a/fs/ext4/super-test.c b/fs/ext4/super-test.c
+index 606798ef0258..c20417f8a0aa 100644
+--- a/fs/ext4/super-test.c
++++ b/fs/ext4/super-test.c
+@@ -490,7 +490,12 @@ static void test_feature_set_and_compatibility(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ext4_feature_set_ok(sb, 0), 1);
+ 	KUNIT_EXPECT_TRUE(test, sb_rdonly(sb));
+ 	sb->s_flags &= ~SB_RDONLY;
+-	es->s_feature_ro_compat = orig_ro_compat;
++	es->s_feature_ro_compat = orig_ro_compat |
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_READONLY | 0x80000000U);
++	KUNIT_EXPECT_EQ(test, ext4_feature_set_ok(sb, 0), 0);
++	KUNIT_EXPECT_EQ(test, ext4_feature_set_ok(sb, 1), 1);
++	es->s_feature_ro_compat = orig_ro_compat |
++		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_READONLY);
+ 
+ 	/* bigalloc requires extents and s_first_data_block == 0 on RW */
+ 	ext4_set_feature_bigalloc(sb);
+@@ -506,6 +511,7 @@ static void test_feature_set_and_compatibility(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ext4_feature_set_ok(sb, 0), 1);
+ 	es->s_first_data_block = cpu_to_le32(SUPER_TEST_FIRST_DATA_BLK);
+ 	es->s_feature_ro_compat = orig_ro_compat;
++	sb->s_flags &= ~SB_RDONLY;
+ 	es->s_feature_incompat = orig_incompat;
+ 
+ 	/* Hurd creator OS sets HURD_COMPAT and rejects 64bit and ea_inode */
+
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04..f2524d472c24 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -759,7 +759,8 @@ static void ext4_handle_error(struct super_block *sb, bool force_ro, int error,
+ 	if (!continue_fs && !ext4_emergency_ro(sb) && journal)
+ 		jbd2_journal_abort(journal, -error);
+ 
+-	if (!bdev_read_only(sb->s_bdev)) {
++	if (!bdev_read_only(sb->s_bdev) &&
++	    !ext4_has_feature_readonly(sb)) {
+ 		save_error_info(sb, error, ino, block, func, line);
+ 		/*
+ 		 * In case the fs should keep running, we need to writeout
+@@ -1131,7 +1132,8 @@ __acquires(bitlock)
+ 		if (test_opt(sb, WARN_ON_ERROR))
+ 			WARN_ON_ONCE(1);
+ 		EXT4_SB(sb)->s_mount_state |= EXT4_ERROR_FS;
+-		if (!bdev_read_only(sb->s_bdev)) {
++		if (!bdev_read_only(sb->s_bdev) &&
++		    !ext4_has_feature_readonly(sb)) {
+ 			save_error_info(sb, EFSCORRUPTED, ino, block, function,
+ 					line);
+ 			schedule_work(&EXT4_SB(sb)->s_sb_upd_work);
+@@ -3747,12 +3749,6 @@ int ext4_feature_set_ok(struct super_block *sb, int readonly)
+ 	if (readonly)
+ 		return 1;
+ 
+-	if (ext4_has_feature_readonly(sb)) {
+-		ext4_msg(sb, KERN_INFO, "filesystem is read-only");
+-		sb->s_flags |= SB_RDONLY;
+-		return 1;
+-	}
+-
+ 	/* Check that feature set is OK for a read-write mount */
+ 	if (ext4_has_unknown_ext4_ro_compat_features(sb)) {
+ 		ext4_msg(sb, KERN_ERR, "couldn't mount RDWR because of "
+@@ -3774,6 +3770,11 @@ int ext4_feature_set_ok(struct super_block *sb, int readonly)
+ 			 "first_data_block\n");
+ 		return 0;
+ 	}
++	if (ext4_has_feature_readonly(sb)) {
++		ext4_msg(sb, KERN_INFO, "filesystem is read-only");
++		sb->s_flags |= SB_RDONLY;
++		return 1;
++	}
+ 
+ #if !IS_ENABLED(CONFIG_QUOTA) || !IS_ENABLED(CONFIG_QFMT_V2)
+ 	if (!readonly && (ext4_has_feature_quota(sb) ||
+@@ -5623,7 +5624,16 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
+ 	 * The first inode we look at is the journal inode.  Don't try
+ 	 * root first: it may be modified in the journal!
  	 */
--	old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
--				 &old.inlined);
-+	if (fname)
-+		old.bh = __ext4_find_entry(old.dir, fname, &old.de, &old.inlined);
-+	else
-+		old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
-+					 &old.inlined);
- 	if (IS_ERR(old.bh))
-@@ -3685,5 +3705,8 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	int credits;
- 	u8 old_file_type;
-+	struct ext4_filename old_fname, new_fname;
-+	bool old_fname_prepared = false;
-+	bool new_fname_prepared = false;
- 
- 	if (new.inode && new.inode->i_nlink == 0) {
- 		EXT4_ERROR_INODE(new.inode,
-@@ -3739,8 +3762,25 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	if (new.bh) {
- 		if (!new.inode) {
- 			brelse(new.bh);
- 			new.bh = NULL;
- 		}
- 	}
-+	if (old.inlined && ((flags & RENAME_WHITEOUT) ||
-+			    old.dir == new.dir)) {
-+		retval = ext4_fname_setup_filename(old.dir,
-+						   &old.dentry->d_name, 1,
-+						   &old_fname);
-+		if (retval)
-+			goto release_bh;
-+		old_fname_prepared = true;
-+		if ((flags & RENAME_WHITEOUT) && old.dir == new.dir && new.bh) {
-+			retval = ext4_fname_setup_filename(new.dir,
-+							   &new.dentry->d_name, 1,
-+							   &new_fname);
-+			if (retval)
-+				goto release_bh;
-+			new_fname_prepared = true;
-+		}
+-	if (!test_opt(sb, NOLOAD) && ext4_has_feature_journal(sb)) {
++	if (ext4_has_feature_readonly(sb) &&
++	    ext4_has_feature_journal_needs_recovery(sb) &&
++	    !test_opt(sb, NOLOAD)) {
++		ext4_msg(sb, KERN_ERR,
++			 "journal recovery required on read-only filesystem");
++		err = -EROFS;
++		goto failed_mount3a;
 +	}
- 	if (new.inode && !test_opt(new.dir->i_sb, NO_AUTO_DA_ALLOC))
- 		ext4_alloc_da_blocks(old.inode);
-@@ -3801,6 +3841,11 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 		retval = ext4_mark_inode_dirty(handle, whiteout);
- 		if (unlikely(retval))
- 			goto end_rename;
- 
- 	}
-+	if (new_fname_prepared) {
-+		retval = ext4_relookup_entry(&new, &new_fname);
-+		if (retval)
-+			goto end_rename;
-+	}
- 	if (!new.bh) {
-@@ -3812,6 +3857,13 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 		if (retval)
- 			goto end_rename;
- 	}
-+	if (old_fname_prepared && !(flags & RENAME_WHITEOUT)) {
-+		retval = ext4_relookup_entry(&old, &old_fname);
-+		if (retval)
-+			goto end_rename;
-+		/* The source entry now points at the current directory data. */
-+		force_reread = 0;
-+	}
- 	if (force_reread)
- 		force_reread = !ext4_test_inode_flag(new.dir,
- 						     EXT4_INODE_INLINE_DATA);
-@@ -3900,4 +3952,5 @@ end_rename:
- 		if (retval) {
--			ext4_resetent(handle, &old,
--				      old.inode->i_ino, old_file_type);
-+			ext4_resetent(handle, &old, old.inode->i_ino,
-+				      old_file_type,
-+				      old_fname_prepared ? &old_fname : NULL);
- 			drop_nlink(whiteout);
-@@ -3908,5 +3961,9 @@ end_rename:
++	if (!test_opt(sb, NOLOAD) && ext4_has_feature_journal(sb) &&
++	    !ext4_has_feature_readonly(sb)) {
+ 		err = ext4_load_and_init_journal(sb, es, ctx);
+ 		if (err)
+ 			goto failed_mount3a;
+@@ -5637,13 +5646,16 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
  	} else {
- 		ext4_journal_stop(handle);
- 	}
- release_bh:
-+	if (old_fname_prepared)
-+		ext4_fname_free_filename(&old_fname);
-+	if (new_fname_prepared)
-+		ext4_fname_free_filename(&new_fname);
- 	brelse(old.dir_bh);
-@@ -3936,6 +3993,9 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
- 	};
- 	u8 new_file_type;
- 	int retval;
-+	struct ext4_filename old_fname;
-+	unsigned int old_extra_isize;
-+	bool old_fname_prepared = false;
+ 		const char *journal_option;
  
- 	if ((ext4_test_inode_flag(new_dir, EXT4_INODE_PROJINHERIT) &&
- 	     !projid_eq(EXT4_I(new_dir)->i_projid,
-@@ -3974,6 +4033,17 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
- 	if (!new.bh || le32_to_cpu(new.de->inode) != new.inode->i_ino)
- 		goto end_rename;
+-		/* Nojournal mode, all journal mount options are illegal */
+-		journal_option = ext4_has_journal_option(sb);
+-		if (journal_option != NULL) {
+-			ext4_msg(sb, KERN_ERR,
+-				 "can't mount with %s, fs mounted w/o journal",
+-				 journal_option);
+-			goto failed_mount3a;
++		/* Skip journal option checks if a readonly image skips the journal. */
++		if (!ext4_has_feature_readonly(sb) ||
++		    !ext4_has_feature_journal(sb)) {
++			journal_option = ext4_has_journal_option(sb);
++			if (journal_option) {
++				ext4_msg(sb, KERN_ERR,
++					 "can't mount with %s, fs mounted w/o journal",
++					 journal_option);
++				goto failed_mount3a;
++			}
+ 		}
  
-+	if (old.dir == new.dir && old.inlined &&
-+	    EXT4_I(old.dir)->i_extra_isize <
-+			EXT4_SB(old.dir->i_sb)->s_want_extra_isize) {
-+		retval = ext4_fname_setup_filename(old.dir,
-+						   &old.dentry->d_name, 1,
-+						   &old_fname);
-+		if (retval)
-+			goto end_rename;
-+		old_fname_prepared = true;
-+	}
-+
- 	handle = ext4_journal_start(old.dir, EXT4_HT_DIR,
- 		(2 * EXT4_DATA_TRANS_BLOCKS(old.dir->i_sb) +
- 		 2 * EXT4_INDEX_EXTRA_TRANS_BLOCKS + 2));
-@@ -4015,8 +4083,16 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
- 	new_file_type = new.de->file_type;
-+	if (old_fname_prepared)
-+		old_extra_isize = EXT4_I(old.dir)->i_extra_isize;
- 	retval = ext4_setent(handle, &new, old.inode->i_ino, old.de->file_type);
- 	if (retval)
- 		goto end_rename;
-+	if (old_fname_prepared &&
-+	    EXT4_I(old.dir)->i_extra_isize != old_extra_isize) {
-+		retval = ext4_relookup_entry(&old, &old_fname);
-+		if (retval)
-+			goto end_rename;
-+	}
- 
- 	retval = ext4_setent(handle, &old, new.inode->i_ino, new_file_type);
- 	if (retval)
- 		goto end_rename;
-@@ -4055,6 +4128,8 @@ end_rename:
- 	brelse(old.bh);
- 	brelse(new.bh);
- 	if (handle)
- 		ext4_journal_stop(handle);
-+	if (old_fname_prepared)
-+		ext4_fname_free_filename(&old_fname);
- 	return retval;
- }
+ 		sbi->s_def_mount_opt &= ~EXT4_MOUNT_JOURNAL_CHECKSUM;
 -- 
-2.39.2
+2.45.2
