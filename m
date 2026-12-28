@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469707;
-	b=JzTZLKUidEcZLpoPRar1mNlcG7IJWcjH0SHkS2cQPdGL5Nc3xvlIswduO0OLuRHhSAgh
-	 DLlojOOfRC+9WGgUlPC/f145CQ/mjZI43o2KF8xSMumXT1CPhH6m2dojNgif9mUC2G7z1
-	 uRpumAnpgM1P5RxR4HBAIdeEcRbV23WT+nRQv+aCghSZ9ZcAmibRDW+LXJOAU76hmn3s1
-	 JoLEH4RRHiGwqWeAteLr5CGfzweYDd0xhbxxjG9KSNjdzM3hqzyhQhvCsls1IjGq/ciEM
-	 QPgdwgu3IaWNBuMXFLG33uzu3lPCbJlItT/MgxBphhs63K+kt0qrYXqWoBIHu7HLr4A==
+	t=1798469710;
+	b=ADcwRo2FXjv0Vrr/9agvfZXp8UlB8TKh6G2St3T6auTF2Y8IAMOFgK1A2B0JCweIovxP
+	 CDxbYvIHQKg+UW/9IAHMOiEglCLB9LZi3eBLDMRpLDihHsgbvORlkOcG95wgC/Vvj4ogb
+	 PUx0wrx+2VmRtd0V6yBdS1nGEbQVPBeyQSEx6SV/zgNTXs8qwXp2e3I2aHmeQUyJ8VH8X
+	 PzAB0u8jDQexDOOP1ywo/a5+K3WwdRoSsLLSXMV9enhjoDF8XzBaL55FfctxUPtGQK+uG
+	 z98IX7uD5QnsUB26DXTzrEeR7QWqUUSgLupioMOkTYdYrXylNmVKeTjzH+qpSa7XlZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469710;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2KMRiHN8eyOXiCicc2RT2YEgrGd3k5dbBXbJL75P93M=;
-	b=nhsDH3jrfwgo60LWKbitfznthv84UK49IZFIUfM+ZqYhVrTV5feAtIRrbqc/T/CgiUCT
-	 5Wq8nsLPr8qPT7368hdX52yDmsL9A9eWhm2gCcvfiG6fWgLZf8L2Kpce6Mx0WQxX+4JQF
-	 7gmnnd26VRMgujtWjdHE2edVCsUrTsihVUh2whhO/dl4GFoKAeB+EzP8A01XavHwHL0a2
-	 0/59O93ZzS6QqwEMyHeLxMmc4EpaTlJ/NrbnExQraq5D6DAQhp1RatRHMsXIxV8m+eS3z
-	 QOQP+sQe3Hy3rKrrryowYs74JrAmrB4LIikPpVcr821EPR0fQVpOfZZyLmTJbYnSDRQ==
+	bh=+380auO93kM3WM8KQS09M4LC1ov4SuDHE5skfi4q5GM=;
+	b=OgvQMZxVG9JRnS6P687eYIVbvkAILVdTcNVqQhBeb9qJjDiIUNRi4wi41D1Wmd8xjRLV
+	 n00rEdIEcYNoCUgF9YZxJ6vFCQbwElWz4fQ53mY+rxEadWCbaLfEsZ0Co4pN7Z3QW6Fz6
+	 L3ugNzVsQnad2Gi3DOtewHxbzl9lPxInKSF63W4Jt7pAoC3ZUNgbNgTTyzHUkHHQfiHXP
+	 AP10Rp6uV8Kmn3U0qijJWXDdcZYDH4N5nUJFW8k3hET2YbXCmaTTB0hf8k3qLVqec7nrO
+	 QoysU5zAX3Mm59t+b7SKntIr0A11PvSRYcklKsQLE3sLdr94w5Ja7tZzKOS0h3flo5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1mWawb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx47iZCE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7676606A685;
-	Mon, 28 Dec 2026 14:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEF0606A31F;
+	Mon, 28 Dec 2026 14:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1mWawb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501351F000DA;
-	Mon, 28 Dec 2026 14:55:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx47iZCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B5F1F000E4;
+	Mon, 28 Dec 2026 14:55:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469707;
-	bh=2KMRiHN8eyOXiCicc2RT2YEgrGd3k5dbBXbJL75P93M=;
+	s=k20260515; t=1798469709;
+	bh=+380auO93kM3WM8KQS09M4LC1ov4SuDHE5skfi4q5GM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Bk1mWawb0HauBWzoVnIptdkdcOUmQ2d3CDuhmq3yR2X8pG3XSGwyPjvu8kpDnjVYx
-	 kM874Q8fAT2Lkir4kHHRO7ZYLtIDLukMJ2Q0ZTAiaCtU4TziqrullEiCjxmgLjLD+S
-	 ZTjc5vAmfjXgM0STZt8q8HDMEXiH74BCpIw02Sb0atiJx+Mgs1rvMfeOuouRKl/k/N
-	 0EnppANazbRoJLaILiIzzu5MX6wlOsoaUuyGYZa1NT8+a95owWsOLloZVwg0IeuTv2
-	 KUpcVXYWMCoNirF67n1vEZV6/yIgw5WOAWl/7ebsBKXA1NVHXD8f4UJMvunbeZp/xF
-	 gbGAqcLHTCQBA==
+	b=Hx47iZCEi/D/JTVDsrQvOPaaek/s2tDFJMTP2De2Bdcxkgmy6iT/G+05G9c6cGVeH
+	 8LrQId58KGd90/gaJkoqKcxB/lawV2njbzJxZSxMlyQJUK+5YAPnG5hZ5mzgEWAi/k
+	 LeDNLh1LBh5M2f5KieeGkabwZARXPuNfRHAAsauZuv1kbdUYdslnWGZ8UvmCOCLWTC
+	 5Z1yLbAsTNngqJRrC45IijhhzXMRvd+uoOY9L8mjfZUl5w/hMO9rHuMzHw5yKs8ipC
+	 ElBkihSbk0KWGfAW0r/UN2w8fZiy1tB6VxVVzI+hm8cE0kOX5aPAahGJJZqcFsnoXE
+	 9UNW3ErytU5PA==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:44 +0800
-Subject: [PATCH v4 08/19] fstests: introduce helper _scratch_mkfs_uuid()
+Date: Mon, 28 Dec 2026 22:54:45 +0800
+Subject: [PATCH v4 09/19] fstests: add helpers to verify the expected
+ f_fsid
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-8-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-9-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -62,62 +63,71 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1367; i=asj@kernel.org;
- h=from:subject:message-id; bh=sbrpC76llF7OUy5tmbewah/78qfA05QT4U798/Qf3tE=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKsxUFH/s73Jx/1XeOKPjr7BbnIP5lOjOj3Gztxdfr
- fXYby3UUcrCIMbFICumyDL3o3H8u54ZjVbnJ96AmcPKBDKEgYtTACZSkcLIMNdwwqlVt9ZEpk7T
- 2ff2U9XJ+tnb97MU6oeZ7erNPCPH7sLIMMkmneXBvaM289ZPtVyoeF/szOcz+xcF9f7ZyCGeK7x
- SihEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1540; i=asj@kernel.org;
+ h=from:subject:message-id; bh=AlnviCilZag8rR4XlzPTmQIWiavWb1cYkIEoTNmsJU4=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKswmF/iw5BY+PsOQwaNjriDyXH/Vqx73PpFJznmqH
+ 1QlFbd3lLIwiHExyIopssz9aBz/rmdGo9X5iTdg5rAygQxh4OIUgIls0mP4nxSZJfOmMG/Sl63v
+ NotyXQ46Z7Eq0PvTIi3ZB4lHI2r7WxkZOiuuBZZ9fxq/+u2HJ/wpUqesX2zp3ZTgoZuuzRmeprC
+ EHQA=
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
+
+Add two helpers to common/rc:
+
+_require_uuid_based_fsid() skips the test unless the filesystem derives
+statfs f_fsid from the UUID alone (currently btrfs and ext4).
+
+_scratch_expected_fsid() prints the f_fsid expected for a filesystem
+created with the fixed test UUID.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ common/rc | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/common/rc b/common/rc
-index 066d20a0440c..b0fb401a6afb 100644
+index b0fb401a6afb..e1ba510e5d28 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -1449,6 +1449,36 @@ _scratch_mkfs_sized()
- 	_try_scratch_mkfs_sized "$@" || _notrun "_scratch_mkfs_sized failed with ($*)"
+@@ -6134,6 +6134,37 @@ hexdump()
+ 	_fail "Use _hexdump(), please!"
  }
  
-+# mkfs filesystem with a known uuid
-+# Input argument : none
-+_scratch_mkfs_uuid()
++# Require a filesystem whose statfs f_fsid is derived from the filesystem
++# UUID only, so that it is stable across devices and mounts.
++_require_uuid_based_fsid()
 +{
 +	case $FSTYP in
-+	f2fs|ext4)
-+		if echo "$MKFS_OPTIONS" | grep -E -q "-U"; then
-+			_notrun "Config contains mkfs uuid option"
-+		fi
-+		MKFS_OPTIONS+=" -U 12345678-1234-1234-1234-123456789abc"
-+		;;
-+	xfs)
-+		if echo "$MKFS_OPTIONS" | grep -E -q "uuid"; then
-+			_notrun "Config contains mkfs uuid option"
-+		fi
-+		MKFS_OPTIONS+=" -m uuid=12345678-1234-1234-1234-123456789abc"
-+		;;
-+	btrfs)
-+		if echo "$MKFS_OPTIONS" | grep -E -q "uuid|-U"; then
-+			_notrun "Config contains mkfs uuid option"
-+		fi
-+		MKFS_OPTIONS+=" --uuid 12345678-1234-1234-1234-123456789abc"
++	btrfs|ext4)
 +		;;
 +	*)
-+		_notrun "can't mkfs $FSTYP with uuid"
++		_notrun "Require a filesystem that derives f_fsid from the UUID only"
 +		;;
 +	esac
-+	_scratch_mkfs
 +}
 +
- # Emulate an N-data-disk stripe w/ various stripe units
- # _scratch_mkfs_geom <sunit bytes> <swidth multiplier> [optional blocksize]
- _scratch_mkfs_geom()
++# Print the statfs f_fsid expected for a filesystem created with the test
++# UUID 12345678-1234-1234-1234-123456789abc.
++# Must be guarded by _require_uuid_based_fsid.
++_scratch_expected_fsid()
++{
++	case $FSTYP in
++	ext4)
++		echo "4c44000088884c44"
++		;;
++	btrfs)
++		echo "444c444c888d"
++		;;
++	*)
++		return 1
++		;;
++	esac
++}
++
+ # Try to create a file with inode->i_blocks >= (length / blocksize).
+ # There may be some small overhead, e.g. ext2 filesystem allocates a
+ # substantial number of blocks to store block mappings. Those are accounted
 
 -- 
 2.43.0
