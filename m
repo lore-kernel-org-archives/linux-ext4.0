@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469696;
-	b=mTnF7mGB6xIyfi1Q8++m/eHuyozQpnym4GJlV5+HkVtQqF0LRd4D5aARehAHB4iRis5L
-	 r1ArO4o1ooV6ol8W37m2nzMRfER4DsSHezbJ+8XK6l2GxUT33ORVjV5YqBPlYIQCxYpb9
-	 oCKf2RRBvZQqPdpe5dDv+FLwON03zkDnvQZzbNLMNTVLYj3PBm2RA6U0EzBSHYhRDbWdh
-	 IvwGmst3h5INsnx6FfEUYh07r+956fqJdxPqXXQxtetv7myMm7YctKhyOyNEGIKw2OTNg
-	 Q8vVmh1RlBnXQZD7UdZDpEz/BBiXze7uqPVhDaHAWrTE1EptnO8myTbgOKz6eMir5bA==
+	t=1798469704;
+	b=3qLzu8lF9vdYJsmY1wDZdA2024evcn4vrnBxrFpVNFcy99B5f+zq8/dvTwQe98EHXv1y
+	 X7kTztBeKgluTl2+Sj2q3FYkkEO9E6qBtiG07+wkEDM5eDyaZCzvDRI1ETPUF4MQv7l06
+	 0n8Mpmq9dXE/gSLa0pRFQvsG05HtB1qfA63fND1mwBPRei9RNcJgQ1ydMbOpHDY2A7/XW
+	 LR4nwYbWDd8BHZ8DkxnKfzNDlwQnEyjRW4GjVWnnKhCdALyXRrVErPGp8C+w95VdCVsc+
+	 m20ZEF5EgvyCwzR8Shv6Ej1xqFMh/WGyrBDJNcKwr50E1LCN2byv+8ntt4Q3q4aqYUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469704;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
-	b=JfeUUfGoAPlS5hTcaokzzMh+O1XjYVxPkQI8jVL1j0ehgx4/L2JrivWFMfU00fTLui4A
-	 t4c6QjG3uir9dgyQjBE343FccW92+FYN+qYnasxGDIMLpUirdeBpb2JaB0mDKYup3v3DZ
-	 WLxr1XZY+rTa01yQZEzi1xcLTvaqmx99WgwYf4zcqaxcHT2R2dtek9z1smWFXcg+oYY1z
-	 mxF73sGJkgUiZV7CgAaAv+soDLu2GOnXrmC7lvpaEddRpA/6rl09GRighmBihwMvLPe9H
-	 yZYog9hQGlqOTFV0oEKyITc7xbi2Z2d3fhujOFiY0Ni0b/DQu3gbytdGYQctnF2qRfA==
+	bh=80sUAHsVmKzphMS+lMpvOcXwruk8A1hn9j3lPgXpfik=;
+	b=v00FnPn+qd7e0i06u+otFNEcX4UG7RlzGwnXSmP9ScYE9J8iIjPnlXvyIZnNIolmHQPk
+	 TWoSKIKe5M8YQ/MnKMX1m5xoFnr/l8tX6ItGh/NZY0uY0KMNyz2LnBZaUeF4VVc3Cd2W3
+	 OkgoziMIepNfypKAFKS33VTyNMnz3RrOx2T8a4NY9zphKRwDj9trZ8wYMYU9d4NTxIeSD
+	 rw0RPTkGE58mlhS4x9lXDF8Po9+LplWc9ucs7B3cIwsw9nPnzjKNiKYxADUXF1/4Zdgqb
+	 D6P4L6WebwXkaHhnWUt25yYXSdeygZxYWnmhwmdKwqALAaBQU2u6+GoQCzCv/d7oG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UrH3e/AZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8064606A684;
-	Mon, 28 Dec 2026 14:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E81B606A69C;
+	Mon, 28 Dec 2026 14:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiqwcAzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD071F000DA;
-	Mon, 28 Dec 2026 14:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrH3e/AZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 942061F00AEC;
+	Mon, 28 Dec 2026 14:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469696;
-	bh=l+kCEyRLW54b7yjz9OUW7WCfkWrh+vB8ROpbCjevgWk=;
+	s=k20260515; t=1798469703;
+	bh=80sUAHsVmKzphMS+lMpvOcXwruk8A1hn9j3lPgXpfik=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YiqwcAzTP2RfYrELtaLdoQn+KlBfNauA10ydl5RW+rVcHid7f9qS0oIoLu+jNXJJ4
-	 u2rVBSQYVaXOF1SNMhMuPgwLnF9iFtUYSJn4lPlabBdFvgKEYY7FRAT1B8CelvXU2g
-	 CGBkCYsMg8Cm6CP7OdEQPx5DZ1faHW+od6AbwhTgQupBomilc0El0+9P6BvGs+eXlZ
-	 U4BziQdVF4x2AqP1sxQOTF4DuRAu4ntc0B9Zy9ATsxlDC/bKMtEbJHt+kpsOXCkLVN
-	 aCpK/5LhMmuZEUwIVyrBh5SVMNhdibg8CuXAc31di8H377JblriMvhKLHJz7e6JR7M
-	 KgVGgaTr7thAw==
+	b=UrH3e/AZicIDDqHrWqh/n9NKa/VBTRZLRuMVJ9zdCumt4lki6AqY6ycLYpt7cZ7sR
+	 3/vu99H+3b0VpWyUFXzy5UPuLCFMFNCsAfpdaxGAIJUe8UmqZp3b+i3xnNcAW22g5N
+	 h75xJtblh5OMlosMuQH1tnPczKr1i64VHneLbo8a3q1Jcjc5XbUdqQbQh9fblTPWeR
+	 mMj1UdNxsVB1Uc0CMZVwgfrdTJwk4hZHmr+GUQV8yVPF/4BJRqFoWuGqrg41Aw3BKk
+	 A9UQUqU6RuOsfmWmd05zxYblauBcG+g0xOAI0t+gUKoz2lkQpB5VJ6g7dKP5mVw0Cd
+	 eUM1KVMgMVGcg==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:38 +0800
-Subject: [PATCH v4 02/19] fstests: introduce _create_cloned_loop_devs()
- helper
+Date: Mon, 28 Dec 2026 22:54:42 +0800
+Subject: [PATCH v4 06/19] fstests: add _require_unique_f_fsid() helper
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-2-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-6-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -63,102 +62,70 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3011; i=asj@kernel.org;
- h=from:subject:message-id; bh=GLB7IF9D58dELsLoeIL5L3Iq1+qrnCtPOjcFYFAr0uo=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkxu7O3YxBhy4TDPufbVWz+oSx+ds8Z9ruxutlu/W
- SOvfCwX6yhlYRDjYpAVU2SZ+9E4/l3PjEar8xNvwMxhZQIZwsDFKQATsTnB8N+NrcZe9Ctnwr03
- 9zyXz7p0jd1/+7ITWVsviYUq5DM9Zsph+Gcb27zP5+GsN1bsnq3zgp+1XCvKmjdn4b0XC6s1Y4U
- ZSpkB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2177; i=asj@kernel.org;
+ h=from:subject:message-id; bh=fg0+uMb8i9Z3Jo0lEA0NKk/8oGe0hh8PziWpyH0O0GQ=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKkxTjwQY3/2vnrlVcdettW3mFzOe7jmzdiXbPBXHU
+ +mmzk//dJSyMIhxMciKKbLM/Wgc/65nRqPV+Yk3YOawMoEMYeDiFICJTCtmZGgtmiE9hae2SX5q
+ zcv1Irtb+B+f2Zs3j++WEd+H3e/5PTQYGWalX9oqNTOO2e2q2qcPVnOmbMudXFg9cVH07eXBW2Q
+ UlnECAA==
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-Introduce _create_cloned_loop_devs() and _destroy_cloned_loop_devs to mkfs an
-image file and clone it to another image file, and attach a loop device to
-them. And its destroy part.
+Add a helper to check if the target filesystem supports unique f_fsid
+tracking across cloned or snapshot instances.
+
+Certain filesystems like XFS, Btrfs, and F2FS ensure unique f_fsid
+identifiers per filesystem instance. However, Ext4 derives its f_fsid
+directly from its superblock UUID, which leads to identical f_fsid
+values on cloned images until the UUID is manually modified by userspace.
+
+Introduce _require_unique_f_fsid() to allow test cases requiring strict
+f_fsid uniqueness to skip gracefully on unsupported filesystems.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 66 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+ common/rc | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/common/rc b/common/rc
-index e6d2acf84dc6..02d9a3562c3d 100644
+index 31c4877fc141..066d20a0440c 100644
 --- a/common/rc
 +++ b/common/rc
-@@ -1534,6 +1534,72 @@ _scratch_resvblks()
- 	esac
+@@ -6495,6 +6495,33 @@ _require_fanotify_ioerrors()
+ 	_notrun "$FSTYP does not support fanotify ioerrors"
  }
  
-+# Create a small loop image, run an optional tuning function ($2) on it,
-+# clone it, and attach both to loop devices, returned in ($1).
-+# Args:
-+#   $1: Nameref to return the array of allocated loop devices [base, clone].
-+#   $2: Optional callback function to tune the base filesystem before cloning.
-+_create_cloned_loop_devs()
++# Skip the test if the filesystem does not enforce unique f_fsids
++# natively. Checking this dynamically requires recreating a clone
++# layout, so we use a static lookup based on FSTYP.
++#
++# Across all filesystems, a UUID collision causes libblkid tools to return
++# non-deterministic device mappings. It is ultimately the responsibility
++# of the userspace utility or use-case to enforce uniqueness when a clone
++# diverges. For details, see mailing list thread discussions:
++#   Link: https://lore.kernel.org/linux-ext4/20260409131238.GC18443@macsyma-wired.lan/
++_require_unique_f_fsid()
 +{
-+	local -n _ret=$1
-+	local pre_clone_tune_func="$2"
-+	local img_file="$TEST_DIR/${seq}/orig.img"
-+	local img_file_clone="$TEST_DIR/${seq}/clone.img"
-+	local size=$(_small_fs_size_mb 128) # Smallest possible
-+	local temp_dev
-+	local loop_devs=()
-+
-+	# All current callers mount the original and the clone simultaneously.
-+	_require_clone_mount
-+
-+	# Since we copy the block device image, we keep its size small.
-+	_require_fs_space $TEST_DIR $((size * 1024 * 2))
-+
-+	_create_file_sized $((size * 1024 * 1024)) $img_file ||
-+				_fail "Failed: Create $img_file $size"
-+
-+	temp_dev="$(_create_loop_device_like_bdev $img_file ${TEST_DEV})"
-+	_mkfs_dev "${temp_dev}"
-+
-+	# Only execute if the function argument is not empty
-+	if [ -n "$pre_clone_tune_func" ]; then
-+		$pre_clone_tune_func "${temp_dev}"
-+	fi
-+
-+	# We are about to copy the loop device's backing file
-+	# Flush loop device's buffer cache
-+	blockdev --flushbufs "${temp_dev}"
-+	# Sync system's dirty pages including backing file's
-+	sync
-+	_destroy_loop_device "${temp_dev}"
-+
-+	cp $img_file $img_file_clone || _fail "Failed to copy cloned image"
-+
-+	loop_devs=("$(_create_loop_device_like_bdev $img_file ${TEST_DEV})")
-+	loop_devs+=("$(_create_loop_device_like_bdev $img_file_clone ${TEST_DEV})")
-+
-+	# Help debug
-+	losetup --list "${loop_devs[0]}" >> $seqres.full
-+	losetup --list "${loop_devs[1]}" >> $seqres.full
-+
-+	_ret=("${loop_devs[@]}")
++	case "$FSTYP" in
++	ext*)
++		# Ext4 derives f_fsid from the superblock UUID, meaning
++		# clones share the same f_fsid until their UUIDs
++		# diverge.
++		_notrun "Target filesystem ($FSTYP) does not guarantee unique f_fsid on clones."
++		;;
++	*)
++		# Conversely, XFS, Btrfs, and F2FS ensure f_fsid remains
++		# unique per filesystem instance (often by deriving it
++		# from the UUID and underlying block device.)
++		;;
++	esac
 +}
 +
-+# Teardown loop devices and delete their underlying backing image files.
-+# Accepts a list of loop device paths (e.g., /dev/loop0 /dev/loop1).
-+_destroy_cloned_loop_devs()
-+{
-+	for d in "$@"; do
-+		# Retrieve the path of the backing file
-+		local f=$(losetup --noheadings --output BACK-FILE $d)
 +
-+		# Detach the loop device from the backing file
-+		_destroy_loop_device "$d"
-+
-+		# Clean up the backing disk image file
-+		[ -n "$f" ] && rm -f "$f"
-+	done
-+}
- 
- # Repair scratch filesystem.  Returns 0 if the FS is good to go (either no
- # errors found or errors were fixed) and nonzero otherwise; also spits out
+ # Computes a percentage of the available space in a filesystem and
+ # returns that quantity in MB. The percentage must not contain a percent
+ # sign ("%").
 
 -- 
 2.43.0
