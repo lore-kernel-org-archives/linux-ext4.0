@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439132;
-	b=siDBTe1njACvmH+7fcZZrQt0TaG77AL9AGM9OQY0pvULyF6lM54ilC3Eri7C+/cNV4CU
-	 /dpaxwkqVIOxSvS5Qyxkwkv87cFlqu7Ip3bJoKGAZdj8lC6vsl6qwkmAS+mr1K2XzbPte
-	 7k0yOe8thzGZTljria/+rWL+o9/aNEcWlvAklAsLMKAKMdH3ZzNqB/K9kXqjcjK+9p5Dl
-	 BxiWmbTr+FqlY2rPxalW+c1+b9i+yGqgY8/Ahqvl0MR+/MCVfQ/ZGImuiVGW6wyWBvtn3
-	 j4FBgAUWe5olQHcjhUIp5nGR3HhJR84u2bHg0TaiVIDlfEgcmCct0GUZyxNdwFzUcsA==
+	t=1798441518;
+	b=FH9NSDcyr0fU4UEqXbVuYgU16aJW61e60hKqSWm3lirMoSLt2BBj5jOLbNM/hcjlKrlm
+	 Cf3yFLHALuAkyUyhPByJCMyhbNvbKspiM2f7t4LAfhZvT+JHrLeOrE9d1ao/BtqCW7mon
+	 U4SAkovB3mlLbSN4jSRjm6YXXXw/cbGVi2PhNSXLmZHI9uVZlkhsUreOqOMPwyzmHgew7
+	 5S702VHgHKapP18zsu1wJ7xa0sT2DS3lxa/VQswjOudUvLSaOPAyAjxJpyS77o8mNEtpP
+	 7ui+OV6oeL05SVNvdNo5RSJNLYtBbCcARbjQUFYrfoWrlDdpVuWaCAJvhVn1hYpoZLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439132;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=djPKM28ve80vj/6EaCFn8AUWQecMw5/zjfddGf8hcPg=;
-	b=kK0g7eusx/smcy8TOjmiMYStk8hmILoT/tlbeUK1mGhWJjR+8EFpWdk6FEYaFxsBtPdt
-	 sOHh2hoMXgJY3+AH1XUVqeoek1OYC24o7MzG9t1YDCXCPfXtnd755VFLVQRtlIqKjaxkQ
-	 7jCKiJw3HNlpa2tVSriG4T+4E188FVvpDYfE2ll5MuKzyk8h2sHKjZXNgSkr6AWamQt2+
-	 clzpOy/jqicdvL2MSew+r9w0xJZN6sO9BEvWcMKH0AEHoJ9ZmC8fa41pBRUqowdX4zges
-	 BgRpPUxZ4CfUFTY9pkkHALvhvb7zRzucdkIP2LPRV2Z6EXKIc4nufcC3u2gznE6K3zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K2ARQVyM45TMjzQ2w1W6uCAFQQ95zv0mTU565o9jZNw=;
+	b=y9h36N3pqB5C9PEH7lbdKb7EOeqpJ8adcht9qhWGJstQOb4rvWvvsRzh8Hy9T9JifhIp
+	 pYbeyzNbQ4AkWNddQcb2eawHVdbcGr+S4lVlrqwdP/B/YDnZlfJ1bDQdPo9fM/c+oGG9c
+	 Dcs5iSEkzyfwDAtOMBjhIgJCshJ4iUSLisAVmAQtXG6t2YjYmOjEA/9j98+I5nF5VB4rp
+	 pcgIvi3CflbNfLxKxOpDMhY4U8juIGNA73MKHq+YNeXF43gx9mVVOb22RrK8C6e5QWPxn
+	 EHWFflqdA0yW+SPo+a5DhDZDEzCMGznsmT6cNj/makF4v915PCAJmEd18MuhOvMHH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zQ7V+kW7;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F186E606A31F;
-	Mon, 28 Dec 2026 06:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F186E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jyRCf0TgFz1c01f;
-	Mon, 28 Dec 2026 14:25:18 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 139FE4056D;
-	Mon, 28 Dec 2026 14:25:21 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjPADJroWxLCw--.40271S3;
-	Mon, 28 Dec 2026 14:25:20 +0800 (CST)
-Message-ID: <32f4015c-307f-42a8-9815-69b22174cb3a@huaweicloud.com>
-Date: Mon, 28 Dec 2026 14:25:19 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FD2606A682
+	for <linux-ext4@vger.kernel.org>; Mon, 28 Dec 2026 07:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51FD2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zQ7V+kW7
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so2452013a91.1
+        for <linux-ext4@vger.kernel.org>; Sun, 27 Dec 2026 23:05:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798441517; x=1799046317; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K2ARQVyM45TMjzQ2w1W6uCAFQQ95zv0mTU565o9jZNw=;
+        b=zQ7V+kW7dr9V4rB3hqI1IfmqdqHYmJkA6fxgyICp7C+/IcEi0t4R2Q32GCGkJVNBft
+         zgPZ7Ml3K+kfswd//R6PCSTC7qBconl6JdfasHDID9GyW5KFd8n/j5xittekp1AbYQhA
+         kLx1OFj/cTUqlspSEQQkLWQdAxl/ZTNgSmqTmjwqW0u8S62RlLRMpFQhce1TeNTH/3zf
+         ZbL8HQMRiEQH6Xv0pA+6j96Fv7jJGnu2iM/eyfOnIFCrx/0T70IflgFIM+lY7uFOJ0ez
+         wU+MRA1Y8pkbbot1E6sGToqwWswB1syWUwQ5Lq2aG/HQeDWBlvDlnlXNFfrOwqpOby4C
+         xZ8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798441517; x=1799046317;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K2ARQVyM45TMjzQ2w1W6uCAFQQ95zv0mTU565o9jZNw=;
+        b=NPzlahm7OPi04LKwDLKiUV1Qr2NSyK02PmBE9VRsGyzRSlV+co5cIj4mxxdkrCbT/c
+         uK1jBX9xBFIKXIyVB2KZ3yYztoRKQoRSx/1ZjQK6rCL+8d/FshGfjg4WS02+uFGA8pNZ
+         sTkgNnlDCQwkQrABHgFXqozcq/5rwmPOzNPgWFwrc5y6Mgtk4taSxoD3nkzCos3EW811
+         qyoEwY3dFfncQElFFUoNw+82cQYZZw05twF6ONsliphw2+ZvUhmtmdXQlS+0MXfb9ruM
+         0GEJIkPgbt39KVF3HPLsZYYH0VmKZm1ycFGobKX+2BlADAEPFSix2651XmpdThHApVNN
+         G1EA==
+X-Forwarded-Encrypted: i=1; AL+hErFnFG/n/22uMjVvMtR8Exd/DCjaSmea1uur9RcQ6oKflDn0+xJov11ms4qmzbSeFNNHvZTQRDuXVEiM@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUJiTcSbejkFHbYyGMKiQ+JXWl2N/JQg4Hamy5LvoBgMXNTZDK
+	6DTGs1gVZvAl4nlu7BKfeT9m3s+ebyX0893o0S8WdRrAbsZ4acTbhnYE
+X-Gm-Gg: AZFdTZeSO2sABxAz5C17MITeeT+5Sxnvh/b+wF35DAmlUOZ5HRyRTxFgoCbYXqAapf9
+	wp7c2f9rZSr12oqKjfNSIzBxbdollj3Gd0JpSVqR/ZwnYog8bIppwkSfgjMY1FY2LN6m+EvKGhH
+	8MktktoubzKTPH0zxJjgiKjdhjrV2XCrKAa8R6+X7QGmhiAAalgDMUHEZfvKj/Ntof0JiqyUEZz
+	AujR1Kysn25wBg6MMP0UXQk8RbzuR15o4q8jIX++HSjyCCBOfIYXCjwdQ1cq4sjK6n4I29wgxA3
+	5IJK9hPX19NHe8i58zsn9dxujhx62RdtQcUCX/VFuLu/wa9D/MAGLLVMkwpxrCegSrtZKTcgUf1
+	1PMrdnYgkv6JsxXQNCJOW+h9nEe69KPdAFtHuS3EG/7g7jeWBftdCfoj+MPOaCB5v7bFVHNC0Hs
+	2z1CvzUAaCR4EWoyBeG/r6eQdt4Iob7AtN++01Uz+E0tGYZOg7eL27Ry1xgymPXU6zSpDkFfRvJ
+	9T8KChDd6WE90o8RGNBECC1EeCrIZ7PY8KguMATtYN/bHFlVJSYH4HbNKznNb9K6xsUa5qsYBk/
+	2DZTZBSsWgODWAiC8x7OB5sL9BI1GHm7JnWY5ZNYFuIehT0XLQ7IUPsv
+X-Received: by 2002:a17:90a:10c2:b0:3bb:f56f:e19 with SMTP id 98e67ed59e1d1-3bbf56f143amr6410054a91.22.1798441517442;
+        Sun, 27 Dec 2026 23:05:17 -0800 (PST)
+Received: from tmp.IQBy9Fe96P ([121.30.148.183])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm40663424a91.14.2026.12.27.23.05.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 23:05:16 -0800 (PST)
+From: Diangang Li <diangangli@gmail.com>
+To: tytso@mit.edu,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	adilger.kernel@dilger.ca
+Cc: dlemoal@kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Diangang Li <lidiangang@bytedance.com>
+Subject: [PATCH v2 0/2] ext4: avoid synchronous writeback wait in ext4_nonda_switch()
+Date: Mon, 28 Dec 2026 15:05:07 +0800
+Message-Id: <20261228070509.2988045-1-diangangli@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -51,113 +100,58 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ext4: sync pending zeroed EOF block before WRITE_ZEROES
- extent conversion
-To: Jingbo Fan <fanjingbo1@gmail.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261226054328.55281-1-fanjingbo1@gmail.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261226054328.55281-1-fanjingbo1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgBnUZjPADJroWxLCw--.40271S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF47ur1fJr48WryDuFyUWrg_yoW5trWDp3
-	yjkr15Grn7Ga40k3s7XF18KF18u3WrXw4UCrW2gr18ZFZ8Xr1xKF12qFy8uFyvvrs5Ga1j
-	qF4UK393C3W8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAK
-	I48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
-	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xII
-	jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw2
-	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
-	67AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUF1v3UUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+Content-Transfer-Encoding: 8bit
 
-On 12/26/2026 1:43 PM, Jingbo Fan wrote:
-> In the iomap buffered I/O path, zeroing an unaligned EOF partial block
-> (e.g., via ext4_block_zero_eof() during truncate, fallocate, or zero
-> range) can set EXT4_STATE_DISKSIZE_GROW_PENDING so that
-> ext4_update_inode_size() defers advancing i_disksize until the zeroed
-> EOF block is written back.  Operations that place written extents beyond
-> i_disksize must therefore sync the pending zeroed EOF block first via
-> ext4_iomap_sync_zeroed_eof().
-> 
-> ext4_alloc_file_blocks() misses this synchronization when called with
-> EXT4_GET_BLOCKS_CREATE_ZERO (FALLOC_FL_WRITE_ZEROES) and a non-zero
-> new_size.  In that path, ext4_alloc_file_blocks() zeroes newly allocated
-> (or existing unwritten) blocks beyond i_disksize via
-> ext4_issue_zeroout(), adds the inode to the orphan list, converts those
-> blocks to written extents, calls ext4_update_inode_size(), and then
-> removes a linked inode from the orphan list.  If
-> EXT4_STATE_DISKSIZE_GROW_PENDING is set (either by ext4_block_zero_eof()
-> in the same call, by a prior extending truncate/fallocate, or by the
-> unaligned preallocation pass in ext4_zero_range()),
-> ext4_update_inode_size() leaves i_disksize unchanged (whether or not
-> i_size already covers the range), and ext4_orphan_del() still drops the
-> orphan entry.
-> 
-> If the journal commits before the pending EOF folio writes back and the
-> system crashes, recovery leaves written extents beyond on-disk i_size
-> with no orphan entry, causing e2fsck to report an i_size mismatch.
-> 
-> Sync any pending zeroed EOF block via ext4_iomap_sync_zeroed_eof() in
-> ext4_alloc_file_blocks() when alloc_zero && new_size before entering
-> the allocation and extent-conversion loop.  At that point inode_lock()
-> is held and no journal handle is active.  Writeback-failure recovery of
-> the pending EOF block is outside the scope of this fix.
-> 
-> Discovered and verified with a KVM NVMe Write Zeroes power-cut harness
-> on mainline (e2fsck -fn exit 4 -> exit 0 across 3 trials
-> after kernel journal replay) and GCC/Clang W=1 (=y and =m) builds.
-> 
-> Fixes: ee6539fc9eb0 ("ext4: defer i_disksize update while DISKSIZE_GROW_PENDING is set")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+From: Diangang Li <lidiangang@bytedance.com>
 
-Thanks for the fix! I think ext4_iomap_sync_zeroed_eof() should be moved
-into the outer caller along with the preceding ext4_block_zero_eof(),
-but as a standalone fix, this is good enough.
+On nearly full ext4 filesystems, ext4_nonda_switch() calls
+try_to_writeback_inodes_sb(), which waits synchronously on a
+tagged_writepages=1 (LONG_MAX chunk) writeback work item while callers
+hold inode->i_rwsem or mmap_lock.  With a large dirty file on a nearly
+full disk, writers can stall for minutes and block unlink() trying to
+free space.
 
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+This series restores and exports wakeup_flusher_threads_bdi() and
+switches ext4_nonda_switch() to use it for async writeback instead.
+
+Changes since v1:
+- Rebased onto mainline (a79543c10b20), after commit 611f5f2bdc22
+  ("fs: change wakeup_flusher_threads_bdi() to a static function")
+  entered v7.5.
+- Patch 1/2: make wakeup_flusher_threads_bdi() non-static again,
+  restore its declaration in include/linux/writeback.h, and export it
+  with EXPORT_SYMBOL_GPL().  Dropped Jan's Reviewed-by on patch 1/2
+  due to this update.
+- Patch 2/2: unchanged; added Jan's Reviewed-by.
+
+v1: https://lore.kernel.org/linux-ext4/20261207141250.120253-1-diangangli@gmail.com/
+
+Tested with CONFIG_EXT4_FS=m build, ext4 KUnit (562/562 passed,
+including ext4_nonda_switch_test), xfstests ENOSPC/delalloc cases
+(generic/015, 083, 102, 127, 224, 231, 273, 274, 275, 324 and ext4/033
+on 4k ext4; ENOSPC/delalloc subset on bigalloc), and a 20 GiB 40 MB/s
+QEMU reproducer:
+
+  unpatched: writer hung >92s at 50% full (6737 MiB dirty) in
+             ext4_nonda_switch() -> wb_wait_for_completion();
+             small write in another cgroup and unlink() both timed out
+             (>45s).
+  patched:   writer filled to 99.92% (18666 MiB dirty) and hit ENOSPC
+             in 12.1s; small write in another cgroup returned ENOSPC in
+             0.1 ms; unlink() finished in 25.4s; no hung tasks.
+
+Diangang Li (2):
+  writeback: export wakeup_flusher_threads_bdi()
+  ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+
+ fs/ext4/inode.c           | 2 +-
+ fs/fs-writeback.c         | 5 +++--
+ include/linux/writeback.h | 2 ++
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
 
-> ---
->  fs/ext4/extents.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index b65b0261e..ccc92fa71 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -4685,6 +4685,19 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
->  			return ret;
->  	}
->  
-> +	/*
-> +	 * When zeroing and converting blocks to written extents beyond
-> +	 * i_disksize, ext4_update_inode_size() must be able to advance
-> +	 * i_disksize before removing the inode from the orphan list.
-> +	 * Sync any pending zeroed EOF block first so that
-> +	 * EXT4_STATE_DISKSIZE_GROW_PENDING does not defer the update.
-> +	 */
-> +	if (alloc_zero && new_size) {
-> +		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  retry:
->  	while (len_lblk) {
->  		/*
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.39.5
+
 
