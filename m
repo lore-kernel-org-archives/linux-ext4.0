@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469719;
-	b=t39uvYheooZIjy6293LQ62O7+jECfHuKQeV6WzZIttZQme6Z2JZ4HIFHGgxWq0SBnf7M
-	 fnJX3zGez73/H2VqduCQubLomoSb9IABcOd31IyXwxHa+a2EuZcJQOB8rkAZVRT8yZT/l
-	 7drFyRC0smBHxaeM2tybO/Es7TCyNQK4984XqAqosR8jtBHLnXeGmzlpEdsWkgqX6l97Y
-	 A0AsLIkbWlOVM5jaZRdCyareMpMz6O3CFmq/5i/I88aiFeGuZ929FX8YJ0Lswc+OHHbkK
-	 +yU0qC+M/NqkRDUR/njY6bPKkjfo8FfAppzi/3wvvvfb3VO0blc+sA/Sz5cas2WRSxw==
+	t=1798469724;
+	b=bE8jntozg4kp57X6JLy8rwVrfjMFuCPIeU6L8H0ulXbWXM98HrAycsBcQG0b/645pfIA
+	 vWlpEFS8iggef85nGxvREZHaUP1FW8XZ74hHqTvZgqoIu1CyUIex8+9kZaAZYlnCwHsGK
+	 zBraaN55i8YlgGSRB22FQk0NjmCIHZUjRH6/XNiNCFXXpYL75nA/Lk/pnK/8tNMHHSPyK
+	 XIk5U+hLVhbVtXkTKatTjPtMYgps4B0P4Np6aQ9u7wjvmoMQxmapcHqrbJsP08TwHiaZ4
+	 JfqklOaCO/fF/KFNaPKNIgTxoor7BIL+sCa8CxptZekGxrWHDtdGrTqXtZ4eS/tckkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469724;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dxamjOIr1iG4N7LVEsgGmXxeVfQbs8abxfAZnkzhBSM=;
-	b=DKbFZrkiFb8iDKVHhjeOXtp/kd66ps7H2dZpBsLnUcRHEtPSLDOwiWYX6MHxwutEE96z
-	 PqNlH8fj3LCnyLi3IZOnogEJ7RocrTEX5XjwutM6ytTMVy9i0rB6O4UBFu51/NvO+z5M1
-	 3iTI8ih20tHJk+TvtLqLnFdKVoAI0MkgmlMEHrnCPZZRBr6Og/saOTH8p0y8fOLgKgQQy
-	 9jSYjhPjIsSY0Us3kGXGnWPN3prcTVgLR5Em/HuKdrLaqzN20wtrLWyRWUcQNiqlQC32x
-	 P88jqTU/qiFOnBpPf82DMC3T7OTzPulHT5301xl9yjByNsbR43goG7Ze6B12kkVMx6g==
+	bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=;
+	b=I44g6IClajeNSVfFAgD4kvd/u1HMJleH152CgEHtkquytgR3njs79JOJ+LdwlOESdSqY
+	 HpOmmPpBAhm2+FyvsjKDfWEQtKypOP3zBxN9W+qnkt9CEPuUULdLgE+sbLmmlBGGK8/sW
+	 lcdlgxfASTwbpGLgU6/D+Pirb3bvmN0ebgHHSXDKxTA0gOLIyyZzqxduoRsoTJbN4qYLN
+	 yqsuMHkhhYeDQo8KOPhIlRoHMgRjNYBUHnsZXa+Qmcbn0cLrZBcsS1gu713lov4zZRqq9
+	 zJU6ZpEq6wj0E2cJDIoiYXSZiHkhiUnIWuoVa4TQm5raWysYB4E+65r/s748W6wJbnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrHrQf4W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzWhbzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2081A60A2600;
-	Mon, 28 Dec 2026 14:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EA7606A698;
+	Mon, 28 Dec 2026 14:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrHrQf4W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E06A1F000E7;
-	Mon, 28 Dec 2026 14:55:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEzWhbzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E005E1F00936;
+	Mon, 28 Dec 2026 14:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469718;
-	bh=dxamjOIr1iG4N7LVEsgGmXxeVfQbs8abxfAZnkzhBSM=;
+	s=k20260515; t=1798469724;
+	bh=J95hVPSQWiyRJPTJ7+NZGQEegBLZpKQSgW3mUc7HtgE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PrHrQf4W7apLsYHWU3JG61qzDTkxXP+Gwqphngu1bseEDH+I9xJAgJhkk/HZHXXjO
-	 Fg2sUIr0NrXQlWb8snk1jaa45pYO409L+RAw9KdJYSYCdbrofPElYpKdymNpKjApv0
-	 GDp/Y1cBgWIXQOivtQMoPNGUlzJYKaHXasCQ1h22KLE6CVZfOJPA19cXFhYiyAdtId
-	 gtdV1ZF0HGudPFcerbNzZIkdH6mKhIjPo02/M4JQfAfI2Zu0jGapH2sv30aF0+8lQq
-	 HhBhM/vHrsW7ZkdXLJM4mJzSqiakwLbyXkqQ+R/ZHqSWdfmFuA3s38mtp6o7zA0hg/
-	 jwunUDbt2eMXg==
+	b=cEzWhbzsvr7uLezXK+KGMHT6pcohE0RkpjbsSPiMWeGYrzH1nI7fGzSsmJCB5Lfzd
+	 6aoQ7ZRZ4zt4qIYe4FBGvmpDhj8yWCN+cq0r2QvI2qfPtvporH+rv2z49M3zOl0Wgb
+	 zGlXrIBH5CgEi7NIqAWugaSQZcfUUg6PLcL+aTgv5rvFrjnrKoLkTN80OJTgBi9aDa
+	 58ftD+O9gKR5yaAlZZXlHgzFyc58t6DpTL2SDKu2GbcvAsZ66mZ1iuLj6eBAxl89Bp
+	 0MjOWamH1m3cq0vHppnL0HAwYgpLN1mrVyYmY/Ih7bV5UIyCopzarYTU+AV+WcnfiG
+	 4sB/+hCbdwRGA==
 From: Anand Jain <asj@kernel.org>
-Date: Mon, 28 Dec 2026 22:54:50 +0800
-Subject: [PATCH v4 14/19] fstests: add _change_metadata_uuid helper
+Date: Mon, 28 Dec 2026 22:54:53 +0800
+Subject: [PATCH v4 17/19] fstests: generic/744: migrate to
+ _create_cloned_loop_devs()
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-f_fsid-v4-14-91121a707594@kernel.org>
+Message-Id: <20261228-f_fsid-v4-17-91121a707594@kernel.org>
 References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 In-Reply-To: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
 To: fstests@vger.kernel.org
@@ -62,52 +63,128 @@ Cc: zlang@kernel.org, linux-btrfs@vger.kernel.org,
  linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
  linux-xfs@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=909; i=asj@kernel.org;
- h=from:subject:message-id; bh=vTJQ2AQkCBzoGmS1g8cBPIPw+0+oA8ZL1M+lL7b27fg=;
- b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKiyeu21bVKRko5bR9YfVY1ZuRc/xWTb+F/+mZ595e
- Clp0cpVHaUsDGJcDLJiiixzPxrHv+uZ0Wh1fuINmDmsTCBDGLg4BWAiGcWMDEuaVqq0Gy5+kvqp
- 3zrl3L3DDV2nTdO9TYyMBTXn2iXxljD8j24IqZ0jcfavVOPCqbpcmm37Pn5/OPlniVa6AncK9/Z
- prAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3212; i=asj@kernel.org;
+ h=from:subject:message-id; bh=qFGLZU9CXWMzMBbTsBQDCAMaTBvWPxrPlpmlhjIG0f0=;
+ b=owGbwMvMwCXmOfnq/Mk6moqMp9WSGLKNKqy+rDQveisZcLf+0x+L/xmL93M+FvpnVvOYx/csR
+ /1Vb9a0jlIWBjEuBlkxRZa5H43j3/XMaLQ6P/EGzBxWJpAhDFycAjCRR2mMDOvSbMv+niyLtVU/
+ Ole9ZFv6zRlb1ZKXJAVqS7WuTkxym8Hwv0Dr98xrz5cv2yL8xb+FLcVqjVhAnqCZ71ZzlpnHTl8
+ 8yg4A
 X-Developer-Key: i=asj@kernel.org; a=openpgp;
  fpr=9DF1335FEE8C98813ACF91D84993D59F932C2921
 
-_change_metadata_uuid changes the UUID of the golden filesystem before it
-is cloned.
+Switch generic/744 to use the common _create_cloned_loop_devs() helper
+to format, modify, and clone the underlying loop devices, avoiding
+open-coded clone setup and teardown logic.
 
 Reviewed-by: Zorro Lang <zlang@kernel.org>
 Signed-off-by: Anand Jain <asj@kernel.org>
 ---
- common/rc | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ tests/generic/744 | 70 +++++++++++++++++++++----------------------------------
+ 1 file changed, 27 insertions(+), 43 deletions(-)
 
-diff --git a/common/rc b/common/rc
-index d6ddd7464dab..1b69312ad969 100644
---- a/common/rc
-+++ b/common/rc
-@@ -1577,6 +1577,23 @@ _scratch_resvblks()
- 	esac
+diff --git a/tests/generic/744 b/tests/generic/744
+index 330d86ce826a..c522d6f46713 100755
+--- a/tests/generic/744
++++ b/tests/generic/744
+@@ -10,71 +10,55 @@
+ . ./common/preamble
+ _begin_fstest auto clone volume tempfsid
+ 
+-_cleanup()
+-{
+-	cd /
+-	rm -r -f $tmp.*
+-
+-	_unmount $mnt2 &> /dev/null
+-	_unmount $mnt1 &> /dev/null
+-	[ -b "$loop_dev2" ] && _destroy_loop_device $loop_dev2
+-	[ -b "$loop_dev1" ] && _destroy_loop_device $loop_dev1
+-	[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-}
+-
+ . ./common/filter
+ . ./common/reflink
+ 
+-_require_clone_mount
+ _require_test
+ _require_block_device $TEST_DEV
+ _require_test_reflink
+ _require_cp_reflink
+ _require_loop
+ 
+-clone_filesystem()
++_cleanup()
+ {
+-	local dev1=$1
+-	local dev2=$2
+-
+-	_mkfs_dev $dev1
+-
+-	_mount $dev1 $mnt1
+-	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo >> $seqres.full
+-	_unmount $mnt1
++	cd /
++	rm -r -f $tmp.*
+ 
+-	# device dump of $dev1 to $dev2
+-	dd if=$dev1 of=$dev2 conv=fsync status=none || _fail "dd failed: $?"
++	_unmount $mnt2 &> /dev/null
++	_unmount $mnt1 &> /dev/null
++	_destroy_cloned_loop_devs "${devs[@]}" 2> /dev/null
  }
  
-+# Change the metadata UUID of the given device to a newly generated one.
-+# Args:
-+#   $1: Block device path to modify.
-+_change_metadata_uuid()
+-[ -n "$seq" ] && rm -rf $TEST_DIR/$seq
+-mkdir $TEST_DIR/$seq
++add_foo()
 +{
-+	local dev=$1
++	local orig_dev="$1"
++	local temp_mnt="$TEST_DIR/$seq/temp_mnt"
 +
-+	case $FSTYP in
-+	xfs)
-+		$XFS_ADMIN_PROG -U generate $dev >> $seqres.full
-+		;;
-+	btrfs)
-+		$BTRFS_TUNE_PROG -m $dev
-+		;;
-+	esac
++	mkdir -p $temp_mnt
++	_mount $(_common_dev_mount_options) $(_clone_mount_options) $orig_dev $temp_mnt
++	$XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $temp_mnt/foo >> $seqres.full
++	$XFS_IO_PROG -c 'fsync' $temp_mnt/foo
++	_unmount $temp_mnt
 +}
-+
- # Create a small loop image, run an optional tuning function ($2) on it,
- # clone it, and attach both to loop devices, returned in ($1).
- # Args:
+ 
++rm -rf $TEST_DIR/$seq 2>/dev/null
++mkdir -p $TEST_DIR/$seq
++# Setup base loop device and its clone
++devs=()
++_create_cloned_loop_devs devs add_foo
+ mnt1=$TEST_DIR/$seq/mnt1
+ mnt2=$TEST_DIR/$seq/mnt2
+-mkdir -p $mnt1 $mnt2
+-
+-loop_file1="$TEST_DIR/$seq/image1"
+-truncate -s 300m "$loop_file1"
+-loop_dev1=$(_create_loop_device "$loop_file1")
+-
+-loop_file2="$TEST_DIR/$seq/image2"
+-truncate -s 300m "$loop_file2"
+-loop_dev2=$(_create_loop_device "$loop_file2")
+-
+-clone_filesystem ${loop_dev1} ${loop_dev2}
++mkdir -p $mnt1
++mkdir -p $mnt2
+ 
+ # Mounting original device
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev1 $mnt1
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[0]} $mnt1
+ $XFS_IO_PROG -fc 'pwrite -S 0x61 0 9000' $mnt1/foo | _filter_xfs_io
+-
+ # Mounting cloned device
+-_mount $(_common_dev_mount_options) $(_clone_mount_options) $loop_dev2 $mnt2 \
++_mount $(_common_dev_mount_options) $(_clone_mount_options) ${devs[1]} $mnt2 \
+ 					|| _fail "mount of cloned device failed"
+ 
+ # cp reflink across two different filesystems must fail
+ _cp_reflink $mnt1/foo $mnt2/bar 2>&1 | _filter_test_dir
+ 
+-# success, all done
+-status=0
+-exit
++_exit 0
 
 -- 
 2.43.0
