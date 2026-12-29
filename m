@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528735;
-	b=dOy4/f+O225R6LXcmxTQZUhdILgAKc0oSF5HDnNsY3Rzhz6BQ3BV4gm0qgFXgMDV+7/n
-	 6oJiglieBYZy52Ls5OnqYfuFMCyDewZ+DDl+Xi+4kVGlB4YdaVe3Qq/CQtYKatyXfxt0d
-	 EFPTfeuwaMv1v16sdPeUu0MzJHCsXeitF/MtewxxgSMO/5/92R2j1/RB+MvG3qsswVz4v
-	 LElrP8RAzcFx1YaOOOLxDYeHVsnXpkQu8iJrMIGee4hHDnoOPgj4AfIFDnVfKGZRYVBJI
-	 Mn8VNiAwHsNusUrycgZbiKjL/+T/YEeKtSA0Q1gxb6O990zDbG+F7UygSX/7GLmnFFg==
+	t=1798536455;
+	b=n+vB3tAklJqmqahGdoFqgvPyt2J3hsLEF48JZFZxK9YQkBdBxerUZSLzmBXemxy0nuQC
+	 x70gOC0Qh9Xs9cuktQjupWOzWyGN4TxLru7VhcSMcTV8FFUGmxRYbG2cDdYWeutAg/EVV
+	 1PLn3Aqgk2pYyYZLphY8ICH58qqEh/4tZj/sUGakaAKrtJ+ot4rWmFTP9+MfYnNBcdKXL
+	 CIHCkgHZQODKs5UbcPvLV9gFIAyweLNxWRTN4FSzJ4NwWbKuz8Q7ucHcDnnjlmZ8KDuGQ
+	 SEkEO9WHOxUGa8xvFcOUuv0K0EK4xTu02gdhLvO5N1LA6G1YYtU5L4lu0Y6v71hPgkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528735;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
-	b=FvCBZ/9C4S4S9sPCRYJ4BTYY8hF9m9CXKNMNxqQU4avWpLQ0QnP/KVMi1nnKBKhLA4pv
-	 l4mABzJB8NmREsOW1QDAQvZZ5dPmT/BJCEnObdAaP6RLMPCXLciEbMDv+8T2qXeAQfYvz
-	 vwqlsGqUa9Zt9MYXuziQRgMqa/U1mqfyAjhJKeBmsaaymAVZXr95DNz/XkrHmj1pWew7z
-	 YORDEWZh3iMYWhCe9meL+zXDnEArYCCuGbHDALuPicmjZ6GhcH+pM9wlW2dZv/b5u8zRY
-	 zLTaFhlleCq0tl9skOjHjOK6ipTMndcASanU1BypB5k/v5iDtLjrD1aP0F2BLIeAvTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536455;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
+	b=lO+78Fve3y5QuK+pReAGu/lWTfOAmV6Zazojaby54HZ4TIhHv0G+F+optHv1GFivhlBg
+	 z+U9K8KtQ2a1xqVu73cg21AGEpO+n0cEEpjzsAwON7QMxp7jJOjgoEq9eaWP4lD0Q9Vba
+	 jHLqq4cgvdmEmDFKMzv3ai3Z2/eC7+0Miz3ClAu/dUv35VzeKMot8TpDb6He1nqBz7ZDj
+	 sXTOxJFY1dT7UmiPcrE1lSyV6b5ZvYitEKeIynC5S6OqhmuE8RhyI6RiNiBFVdhYBj59t
+	 Gt5Q5RCUb6lyEFcotev/un0mP8yihhznbieNoU6OmL3a4bLVyPhnn/PU6hD15MyIHBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5F9606A31F;
-	Tue, 29 Dec 2026 07:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5F9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76510606A31F;
+	Tue, 29 Dec 2026 09:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798528734; x=1830064734;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
-  b=BtcH1ZP7zHwkWWplvmVhZdQADDZ5dYk8Z4MqgYUco3Bf+KPyC4adG1Wj
-   7D/EJWKpDblIdwwFFPP9fNfl9hN27a84szEPwbgeD7549lS3CP22SWBqO
-   tOVMkLMzcpkYHhBYK8f8LKCLESVKWOzKhYkDl+rylaE8dUIGGVuoaC4px
-   0KplcOaYJGY2OoAmZo8tT+oo1LDC8BnTl0b1TbWass6x4d6+IidfJ16mD
-   UN3WdF6nJ6+XAi5XvhqAPsGHf9j/eaYnLdpRK6r+HnO+wdM71O/3qV8pP
-   WYPUMKn6LNq6Y/YrCOVSiebClzpjvVsYUsP/HXwBNhYsnVcs6Q0Dut5/g
-   Q==;
-X-CSE-ConnectionGUID: FkFDiRO5SZK4dn6N+03Lqw==
-X-CSE-MsgGUID: wIlc4ZWPReqUGFETvX+wcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7058698"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7058698"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:53 -0800
-X-CSE-ConnectionGUID: OYTttznYSCCmjTUYsKYPsA==
-X-CSE-MsgGUID: UqfcDlXoSdCY7lZ3eVR6BA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20927196"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:51 -0800
-Date: Tue, 29 Dec 2026 15:18:47 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Daejun Park <daejun7.park@samsung.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [linus:master] [ext4]  06954d44c6:
- fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec 586.2%
- improvement
-Message-ID: <20261229081147.c4a29a9f-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRQVIPSv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F000D9;
+	Tue, 29 Dec 2026 09:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798536455;
+	bh=v28WsYkesqA03Qb6U1r96Ihkyb9TgOpVHe+MN2/Vc7c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WRQVIPSv7zVam06HEnSlS9CznqLH9obz56bZyBnzB+jgUPP0DnKqVDiJFRNSBkLNk
+	 ulGXEhQeVCh0J1pTrywXLdPpnB74YLD3AOc1DNZDbjN1DaMvm/qGKvQj1Q65wY/YXu
+	 NCypFbtHbez3vsJxbbb47W5xRUqAeYG1GUCQz3PXvBvMdeX5W9kVJJlgcKnh9xA1aZ
+	 aRu3RrYjFxZVeCMQEaKq/w3urQ5+PqdAeKmeC4MwsMdCzpNPNPUbzIrz9hCnCpax1M
+	 Gb2DOF7E98GgoFwuz/W6q9zXpHHia3DhDBnCaYOvJBsXKBrHkIqt0wh1tMx8Nj/B9R
+	 ZZX4HI4eJjxBQ==
+Date: Tue, 29 Dec 2026 17:27:29 +0800
+From: Zorro Lang <zlang@kernel.org>
+To: Anand Jain <asj@kernel.org>
+Cc: fstests@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] fstests: add _require_fanotify_fid
+Message-ID: <azN84llDlPwapbhz@zlang-mailbox>
+Mail-Followup-To: Anand Jain <asj@kernel.org>, fstests@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-xfs@vger.kernel.org
+References: <20261228-f_fsid-v4-0-91121a707594@kernel.org>
+ <20261228-f_fsid-v4-5-91121a707594@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -80,127 +62,176 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261228-f_fsid-v4-5-91121a707594@kernel.org>
 
+On Mon, Dec 28, 2026 at 10:54:41PM +0800, Anand Jain wrote:
+> fanotify fid support may not be compiled into the kernel or older
+> kernel (<5.1). Add _require_fanotify_fid to skip tests when fanotify
+> fid is disabled / unsupported.
+> 
+> Signed-off-by: Anand Jain <asj@kernel.org>
+> ---
 
-Hello,
+This version is good to me,
+Reviewed-by: Zorro Lang <zlang@kernel.org>
 
-kernel test robot noticed a 586.2% improvement of fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec on:
-
-
-commit: 06954d44c6d0e8f3c1b0d7961ae217795b734c37 ("ext4: spread files of sibling directories over a flex group") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-testcase: fxmark
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
-parameters:
-
-	nr_threads: 2c
-	disk: 1SSD
-	media: ssd
-	test: dbench_client
-	fstype: ext4_no_jnl
-	directio: directio
-	cpufreq_governor: performance
-
-
-In addition to that, the commit also has significant impact on the following tests:
-
-+------------------+-------------------------------------------------------------------------------------------+
-| testcase: change | fxmark: fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec 76.1% improvement     |
-| test machine     | 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory |
-| test parameters  | cpufreq_governor=performance                                                              |
-|                  | directio=bufferedio                                                                       |
-|                  | disk=1SSD                                                                                 |
-|                  | fstype=ext4_no_jnl                                                                        |
-|                  | media=ssd                                                                                 |
-|                  | nr_threads=4                                                                              |
-|                  | test=dbench_client                                                                        |
-+------------------+-------------------------------------------------------------------------------------------+
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261229/20261229081147.c4a29a9f-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/directio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
-
-commit: 
-  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
-  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
-
-6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-     61.39 ± 16%    +223.9%     198.84 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_sec
-      1.60 ± 16%    +224.4%       5.18 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_util
-      9.18 ±  3%    +127.9%      20.92 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_sec
-      0.24 ±  3%    +128.2%       0.54 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_util
-      1.80 ±  6%    +178.4%       5.00 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_sec
-      0.05 ±  6%    +178.8%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_util
-      1813           -15.8%       1526        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_sec
-     47.18           -15.7%      39.77        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_util
-     54.76 ±  6%    +238.8%     185.55 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_sec
-      1.42 ±  6%    +239.3%       4.83 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_util
-      2036 ± 13%    +586.2%      13975 ±  5%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec
-  86054582 ±  9%    +371.3%  4.055e+08 ±  4%  fxmark.time.file_system_outputs
-     15066 ±  6%    +219.2%      48094 ±  4%  fxmark.time.involuntary_context_switches
-      2647            -8.9%       2410        fxmark.time.percent_of_cpu_this_job_got
-      1810           -15.9%       1522        fxmark.time.system_time
-     37.34 ±  9%    +334.2%     162.16 ±  4%  fxmark.time.user_time
-   1330164 ±  9%    +362.5%    6151456 ±  4%  fxmark.time.voluntary_context_switches
-
-
-***************************************************************************************************
-lkp-icl-2sp8: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
-=========================================================================================
-compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/bufferedio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/4/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
-
-commit: 
-  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
-  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
-
-6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-     18.08 ±  5%     +44.1%      26.05        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_sec
-      0.47 ±  5%     +44.1%       0.68        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_util
-      3.50 ±  4%     +38.7%       4.86 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_sec
-      0.09 ±  4%     +38.7%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_util
-      1.09 ±  4%     +12.5%       1.23 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_sec
-      0.03 ±  4%     +12.5%       0.03 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_util
-    190.52           -15.5%     160.96        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_sec
-      4.96           -15.5%       4.19        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_util
-     46.98 ±  2%     +39.1%      65.34        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_sec
-      1.22 ±  2%     +39.1%       1.70        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_util
-      3123 ±  5%     +76.1%       5499        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec
-  87526074 ±  4%     +60.1%  1.402e+08        fxmark.time.file_system_outputs
-     12058 ±  5%     +67.6%      20214        fxmark.time.involuntary_context_switches
-    309.33            -4.8%     294.33        fxmark.time.percent_of_cpu_this_job_got
-    186.70           -15.5%     157.73        fxmark.time.system_time
-     29.93 ±  3%     +61.1%      48.22        fxmark.time.user_time
-   1285349 ±  4%     +60.2%    2058738        fxmark.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+>  common/rc     | 16 ++++++++++++++++
+>  src/Makefile  |  1 +
+>  src/feature.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+>  3 files changed, 60 insertions(+), 3 deletions(-)
+> 
+> diff --git a/common/rc b/common/rc
+> index 83a371fd7f48..31c4877fc141 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -6453,6 +6453,22 @@ _require_max_file_range_blocks()
+>  	esac
+>  }
+>  
+> +# this test requires that the kernel supports fanotify FID
+> +_require_fanotify_fid()
+> +{
+> +	$here/src/feature -F
+> +	case $? in
+> +	0)
+> +		;;
+> +	1)
+> +		_notrun "fanotify FID not supported"
+> +		;;
+> +	*)
+> +		_fail "unexpected error testing for fanotify FID support"
+> +		;;
+> +	esac
+> +}
+> +
+>  _require_fanotify_ioerrors()
+>  {
+>  	local x
+> diff --git a/src/Makefile b/src/Makefile
+> index a1fc38d88b8a..a6cfafd57878 100644
+> --- a/src/Makefile
+> +++ b/src/Makefile
+> @@ -108,6 +108,7 @@ endif
+>  
+>  ifeq ($(HAVE_FANOTIFY_FID),yes)
+>       LINUX_TARGETS += fs-monitor
+> +     LCFLAGS += -DHAVE_FANOTIFY_FID
+>  endif
+>  
+>  ifeq ($(HAVE_LIBBTRFSUTIL), true)
+> diff --git a/src/feature.c b/src/feature.c
+> index 7df36acf4caf..c3864ea4fbf3 100644
+> --- a/src/feature.c
+> +++ b/src/feature.c
+> @@ -19,6 +19,7 @@
+>   *
+>   * Test for machine features
+>   *   -A  test whether AIO syscalls are available
+> + *   -F  test whether fanotify FID syscalls are available
+>   *   -r  test whether mount_setattr syscall is supported
+>   *   -R  test whether IO_URING syscalls are available
+>   *   -o  report a number of online cpus
+> @@ -46,6 +47,10 @@
+>  #include <liburing.h>
+>  #endif
+>  
+> +#ifdef HAVE_FANOTIFY_FID
+> +#include <sys/fanotify.h>
+> +#endif
+> +
+>  #include "vfs/missing.h"
+>  
+>  #ifndef USRQUOTA
+> @@ -68,7 +73,7 @@ usage(void)
+>  	fprintf(stderr, "Usage: feature [-v] -<q|u|g|p|U|G|P> <filesystem>\n");
+>  	fprintf(stderr, "       feature [-v] -c <file>\n");
+>  	fprintf(stderr, "       feature [-v] -t <file>\n");
+> -	fprintf(stderr, "       feature -A | -r | -R | -o | -s | -w\n");
+> +	fprintf(stderr, "       feature -A | -F | -r | -R | -o | -s | -w\n");
+>  	exit(1);
+>  }
+>  
+> @@ -224,6 +229,34 @@ check_aio_support(void)
+>  #endif
+>  }
+>  
+> +static int
+> +check_fanotify_fid_support(void)
+> +{
+> +#ifdef HAVE_FANOTIFY_FID
+> +	int fd;
+> +
+> +	fd = fanotify_init(FAN_CLASS_NOTIF | FAN_REPORT_FID, O_RDONLY);
+> +	if (fd >= 0) {
+> +		close(fd);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Catch CONFIG_FANOTIFY=n and older kernel < 5.1 where FAN_REPORT_FID
+> +	 * is not supported.
+> +	 */
+> +	if (errno == ENOSYS || errno == EINVAL)
+> +		return 1;
+> +
+> +	fprintf(stderr, "unexpected error from fanotify_init(): %s\n",
+> +		strerror(errno));
+> +	return 2;
+> +#else
+> +	/* fanotify FID support was unavailable at build time */
+> +	return 1;
+> +#endif
+> +}
+> +
+>  static int
+>  check_uring_support(void)
+>  {
+> @@ -279,6 +312,7 @@ main(int argc, char **argv)
+>  {
+>  	int	c;
+>  	int	Aflag = 0;
+> +	int	Fflag = 0;
+>  	int	cflag = 0;
+>  	int	tflag = 0;
+>  	int	gflag = 0;
+> @@ -295,11 +329,14 @@ main(int argc, char **argv)
+>  	int	oflag = 0;
+>  	char	*fs = NULL;
+>  
+> -	while ((c = getopt(argc, argv, "ActgGopPqrRsuUvw")) != EOF) {
+> +	while ((c = getopt(argc, argv, "AFctgGopPqrRsuUvw")) != EOF) {
+>  		switch (c) {
+>  		case 'A':
+>  			Aflag++;
+>  			break;
+> +		case 'F':
+> +			Fflag++;
+> +			break;
+>  		case 'c':
+>  			cflag++;
+>  			break;
+> @@ -355,7 +392,7 @@ main(int argc, char **argv)
+>  		if (optind != argc-1)	/* need a device */
+>  			usage();
+>  		fs = argv[argc-1];
+> -	} else if (Aflag || rflag || Rflag || wflag || sflag || oflag) {
+> +	} else if (Aflag || Fflag || rflag || Rflag || wflag || sflag || oflag) {
+>  		if (optind != argc)
+>  			usage();
+>  	} else
+> @@ -383,6 +420,9 @@ main(int argc, char **argv)
+>  	if (Aflag)
+>  		return(check_aio_support());
+>  
+> +	if (Fflag)
+> +		return(check_fanotify_fid_support());
+> +
+>  	if (rflag)
+>  		return(check_mount_setattr_support());
+>  
+> 
+> -- 
+> 2.43.0
+> 
