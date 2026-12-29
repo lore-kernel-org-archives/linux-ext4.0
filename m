@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544479;
-	b=H5lEq5PI6QHIOGxXxCfbwNoGva+sGbfdidJoBBgnGLxOW85E80DHySNQ9dvUqShMka4+
-	 krCCUKAFd6bNJ9XXB6m+CBG+VJCDn5FYKIPfIXkvrErM7KzWSnGIRCMJj/EM5J2y3npMo
-	 5J2SJhdFajsAxCrHPzhGtlMSC6YM4hiaWwO3Rgm0Uo7zjoCC+R2/gpqAIlI7CSZQVNIHD
-	 mLg9BB7tgcM2sbbit9n6z6VX8392Udl0Ru7lpSVSki4650GbI2/UgCGGZjE0Ph8JjxDyx
-	 WNXZ3AWZ+KdrThqSFwgZ9udQTLUstPqYOgGR/EhP5JYM4dH+6nQAQVtEL2jwkv6JTPg==
+	t=1798546230;
+	b=CZc+cxGDtx1FhfGc+on1Ef4cyJv1JjKSV/oKgcQ6eUo3L5ogNh23TaQFCIxJFgeePjVi
+	 G43bjD6k2I40Bqyvgb03LD0DUvZmFNKgQlHffyvhZyr66/0SV/RdRO9Ahf38o28mZv0Ne
+	 1t/7KFN42QKAOlM2iZl3U6gEmd8Ru3jFV7wN/IP4Rpl8BEKNUoLwEzzHj3DoEzreOcqn0
+	 am9tr8l84oQSarRHvsVgkCwJJRwelg6emIFjmSCkmaguP8GfsCrBM66uuNyZjmKgQkCxQ
+	 bu9IpR+bkIuAVlLFnW1NCMl7icPjEQyvJ/G0Bs/h2uJ+x2LU5ySHu5FuOej6vISqcZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544479;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NYSHbMqJ+RKG+Z8HU4EM2RHe3Dlro63pKNig3+OFZoI=;
-	b=OeqLNvtAiJOavPs4IEf3pR6xkJ8kSMMTDcI10R5Hbr2oMkc8IBqidXXw5iBceWKTTQt6
-	 f/09290lV+mqT8OP4RslL5VXUfh3ig7Hp5PEx+Dj7tW5yUyUMBV4J7PaS3vgdhBL6QZLT
-	 BgNlzp1mGMCIGKihg+AFIrIL92TKqkqHmk/KekbW5MjTQDa6N2izhrquLxoe9W3+Q8mF0
-	 a8ih5OFp3aLu15dPyV2pYrOY/E0U6TKZxC/ziCldrxLlTvNBmhluu4jGpXHImKp0T+8oY
-	 j9YtWkNPrbowltKAilY92aSMLDvF6PsMTwK4G+/XTl45ndlDpm0Z9pP6zL/Lo5dVNqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546230;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=gS81Y9qeOBfG4+OmeGixhPakClSjFDMzU3zObhSdroQ=;
+	b=znr7Y1UboeiTCyGUcp82FdKNQzTcP9DmUbReSI4vGPVpiHDVmARUJ30apmH7x8iVasXp
+	 HDnOmmCQK+blXF3Ie7K7+sHC1wbX0yoq7fM+TDyW4gR0dj9rAQuBSKtMs9RQBnPiHR3lU
+	 9Gom1cpSKowmezcx+vOMfBh0ZF9pSharGs6p/eC2pxkrl7ebtp3Xm4Mb4xEZGRq/MpNV0
+	 bl2Jl1f5+XuWbZfxd+7k+zGyCqREhu143JYHqRY0kwDTNWKJFBQpriCkdg7j3zY4+F6tw
+	 T6aTkFKQ+z0Dz3E2KT6ELYkVgUaeZPpr5C6N9NiAhEghStg2CPYq5Jd8E6bkJgD7nDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG063VFG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AVk5hbPX;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A55606A31F
-	for <linux-ext4@vger.kernel.org>; Tue, 29 Dec 2026 11:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BA6606A31F;
+	Tue, 29 Dec 2026 12:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BA6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RG063VFG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BC891F000D9;
-	Tue, 29 Dec 2026 11:41:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544478;
-	bh=NYSHbMqJ+RKG+Z8HU4EM2RHe3Dlro63pKNig3+OFZoI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RG063VFGni0EhnioXxmFX46HxZJW9x7AjHM4zrqmHT6fGsvQglb3slAEGLhuCydU7
-	 WwD1dy5Tz569DYj9rTzC42rGO1QvOqOu+tXzLSEEUn+qZAqTugR4QKqPqJnCHJWmt1
-	 wAnBYhwYrmomX2yYfN4jzkbYrywGRTAUX1aMbj8HJEnQTaqfIWu8TglaiN9rtRCdnw
-	 k+jRRT34bJ0x01eiEh1Z5rVmUhBI/eqtxbHjBCi70nlwJ5GtoBLeuoX4SiH2/gLu46
-	 /62zhlKJb8gpPptvn3eClzuJp4xxsEFQLGYj3NrIABt51R51p/deMDJJYRbE0pOy7d
-	 rg++eVDvkdXVg==
-Message-ID: <sashiko-outbox-291435@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ext4: relookup inline dirents after rename updates
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Y.f Chu" <yifeichu24@gmail.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261229112336.3425054-1-yifeichu24@gmail.com>
-References: <20261229112336.3425054-1-yifeichu24@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AVk5hbPX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gS
+	81Y9qeOBfG4+OmeGixhPakClSjFDMzU3zObhSdroQ=; b=AVk5hbPXOP/EoNFl5c
+	z+pqTsrZqsvV6+soXeyZNfQxNmtDJhhGJwSYkIIDoH4CrgKVQmPK6rzhs2Szr5mV
+	/6sYdOFDM+3lR0tfoaEsBCjAn3D2Lw4IWRShQ9ba8dnaq41Aj+Qqxq/CQD31AMnI
+	4uw5TvBPt2KrAGwZqezNACdM8=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXH8ANozNrCxBlRw--.16552S2;
+	Tue, 29 Dec 2026 20:09:50 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>
+Cc: Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Oleg Kiselev <okiselev@amazon.com>,
+	linux-ext4@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: reject resizing bigalloc filesystems with partial clusters
+Date: Tue, 29 Dec 2026 20:09:48 +0800
+Message-ID: <20261229120948.3499384-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,135 +66,71 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:41:18 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXH8ANozNrCxBlRw--.16552S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1Dur1ruw47Gw48GrykZrb_yoW5JF4kpF
+	Z8AF15KrWSgF18uanFkw17X3y8uw1UCF45WFWkGw1YyryDJ3WftrnrtFyrZF4j9rs3Zrn0
+	qrn0gryj9ryDWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKMKAUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbCzw6Tmmszow6HOAAA3C
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ext4: ext4_rename_delete() still reallocates on casefolded
-  inline dirs
-- [Low] ext4: duplicate ext4_fname_setup_filename() calls in inline
-  rename paths
-- [Low] ext4: dead force_reread logic left behind in ext4_rename()
---
+ext4_resize_fs() rounds the requested filesystem size down to a
+cluster boundary when bigalloc is enabled, but assumes that the
+current filesystem size is already cluster-aligned.  ext4_fill_super()
+does not enforce that assumption, so a filesystem with a partial last
+cluster can be mounted.
 
-commit 6dfe92197d86189bea0d8651268cc873a695e82f
-Author: Y.f Chu <yifeichu24@gmail.com>
+When such a filesystem is grown past its current group, the resize
+code may extend the group starting at the unaligned block count.  The
+group-add path converts that block number to a cluster number and can
+therefore free the cluster already containing live filesystem blocks.
+The subsequent flex-group setup also requires the old block count to
+be at a group boundary and hits BUG_ON(last).  Thus a resize can
+corrupt allocation metadata or panic the kernel.
 
-ext4: relookup inline dirents after rename updates
+Reject online resizing when a bigalloc filesystem's existing block
+count is not cluster-aligned.  Do this before changing filesystem
+metadata so that the unsupported geometry fails safely without freeing
+an active cluster.  Filesystems with a valid cluster-aligned size, and
+the existing rounding of the requested size, are unaffected.
 
-This commit prepares ext4_filename structures ahead of time and relooks up
-inline directory entries after rename updates so that ibody xattr relocation
-during inode dirtying cannot leave stale dirent pointers.
+Fixes: d77147ff443b ("ext4: add support for online resizing with bigalloc")
+Cc: stable@vger.kernel.org
+Signed-off-by: Forest Huang <foresthhys@163.com>
+---
 
-> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-> index b2753daad49f4..3160c37361a67 100644
-> --- a/fs/ext4/namei.c
-> +++ b/fs/ext4/namei.c
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
 
-[ ... ]
+Testing:
+- Unmodified kernel: The ioctl accepted a resize from 65535 to 65536
+  blocks; ext4 reported block 65534 already freed and diagnosed a
+  corrupt block bitmap.
+- Patched kernel: The resize was rejected with EINVAL and ext4
+  reported that the filesystem has an unaligned block count.
 
-> @@ -3732,6 +3755,23 @@ static int ext4_rename(const struct mnt_idmap *idm=
-ap, struct inode *old_dir,
->  			new.bh =3D NULL;
->  		}
->  	}
-> +	if (old.inlined && ((flags & RENAME_WHITEOUT) ||
-> +			    old.dir =3D=3D new.dir)) {
-> +		retval =3D ext4_fname_setup_filename(old.dir,
-> +						   &old.dentry->d_name, 1,
-> +						   &old_fname);
-> +		if (retval)
-> +			goto release_bh;
-> +		old_fname_prepared =3D true;
-> +		if ((flags & RENAME_WHITEOUT) && old.dir =3D=3D new.dir && new.bh) {
-> +			retval =3D ext4_fname_setup_filename(new.dir,
-> +							   &new.dentry->d_name, 1,
-> +							   &new_fname);
-> +			if (retval)
-> +				goto release_bh;
-> +			new_fname_prepared =3D true;
-> +		}
-> +	}
->  	if (new.inode && !test_opt(new.dir->i_sb, NO_AUTO_DA_ALLOC))
->  		ext4_alloc_da_blocks(old.inode);
+Reproducer and logs:
+https://gist.github.com/ForestHYS/96ef630df598499896113e09a84ad12c
 
-[Severity: Low]
-Can ext4_rename() reuse the ext4_filename from the initial lookup instead of
-calling ext4_fname_setup_filename() a second time?
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 8bc79819ef16..4ae059a510c1 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -2036,6 +2036,12 @@ int ext4_resize_fs(struct super_block *sb, ext4_fsblk_t n_blocks_count)
+ retry:
+ 	o_blocks_count = ext4_blocks_count(es);
+ 
++	if (ext4_has_feature_bigalloc(sb) &&
++	    (o_blocks_count & ((1 << EXT4_CLUSTER_BITS(sb)) - 1))) {
++		ext4_warning(sb, "can't resize filesystem with unaligned block count");
++		return -EINVAL;
++	}
++
+ 	ext4_msg(sb, KERN_INFO, "resizing filesystem from %llu "
+ 		 "to %llu blocks", o_blocks_count, n_blocks_count);
+ 
+-- 
+2.47.1
 
-ext4_find_entry() already prepares and frees the filename for both
-old.dentry and new.dentry just above, and ext4_cross_rename() repeats the
-same pattern.  On casefolded inline directories, each duplicate setup runs
-an extra kmalloc() and utf8_casefold().
-
-Calling ext4_fname_setup_filename() and __ext4_find_entry() directly for the
-initial lookup and keeping the prepared filename until cleanup avoids that
-redundant work.
-
-[ ... ]
-
-> @@ -3803,6 +3848,15 @@ static int ext4_rename(const struct mnt_idmap *idm=
-ap, struct inode *old_dir,
->  		if (retval)
->  			goto end_rename;
->  	}
-> +	if (old_fname_prepared && !(flags & RENAME_WHITEOUT)) {
-> +		retval =3D ext4_relookup_entry(&old, &old_fname);
-> +		if (retval) {
-> +			ext4_std_error(old.dir->i_sb, retval);
-> +			goto end_rename;
-> +		}
-> +		/* The source entry now points at the current directory data. */
-> +		force_reread =3D 0;
-> +	}
-
-[Severity: Medium]
-Does ext4_rename_delete() still perform a second lookup and allocate memory
-after updating the destination entry on casefolded inline directories?
-
-In a casefolded directory, ext4_lookup() splices the caller's dentry
-directly, so old.dentry->d_name can differ in case or UTF-8 normalization
-from the on-disk dirent.  Even after ext4_relookup_entry() refreshes old and
-clears force_reread, ext4_rename_delete() still runs a raw byte comparison:
-
-fs/ext4/namei.c:ext4_rename_delete() {
-    ...
-	if (le32_to_cpu(ent->de->inode) !=3D ent->inode->i_ino ||
-	    ent->de->name_len !=3D ent->dentry->d_name.len ||
-	    strncmp(ent->de->name, ent->dentry->d_name.name,
-		    ent->de->name_len) ||
-	    force_reread) {
-		retval =3D ext4_find_delete_entry(handle, ent->dir,
-						&ent->dentry->d_name);
-    ...
-}
-
-When the on-disk name differs, this falls back to ext4_find_delete_entry()
--> ext4_fname_setup_ci_filename(), doing a post-update kmalloc().  If that
-fails with -ENOMEM, ext4_rename_delete() only warns and ext4_rename()
-returns 0, leaving both old and new dirents pointing to old.inode.
-
-Passing the prepared old_fname into ext4_rename_delete(), or calling
-ext4_delete_entry() directly after ext4_relookup_entry(), would avoid the
-fallback lookup and allocation.
-
->  	if (force_reread)
->  		force_reread =3D !ext4_test_inode_flag(new.dir,
->  						     EXT4_INODE_INLINE_DATA);
-
-[Severity: Low]
-Is force_reread now completely dead in ext4_rename() and
-ext4_rename_delete()?
-
-force_reread is only set for same-directory inline_data renames.  On
-non-whiteout inline renames, old_fname_prepared is true so
-ext4_relookup_entry() unconditionally clears force_reread before this check;
-on RENAME_WHITEOUT, ext4_rename_delete() is skipped altogether.
-
-If old.inlined was false on a same-directory rename, ext4_has_inline_data()
-was already false so the directory cannot convert from inline data during
-the rename, leaving force_reread always 0 at ext4_rename_delete().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229112336.3425=
-054-1-yifeichu24@gmail.com?part=3D1
