@@ -1,52 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657299;
-	b=xyD34OAWRJ2yMrSPxU08i8lBDqqIGZyx6PTRtvafHgnBMuhawczGGBohEAn2uAS/DBYD
-	 i608ZwrqbGtuvFHIUz/EHj+hY0uAxX6+yd3GT6MRbN0o9MBGv48Sy86+CZR6KbUPBdoPO
-	 Y/4rm+Ta2bDZOt2Feg9duVB+6+77vfll0Nydlg3F+6HEkkhZjCR/tawzvJ3JyfXfgLGFM
-	 cPgsCeBN1JNyPsuT7ZBwd6iR7MBa6jb68y1HH4wrVIJ0B+GPwqj43tvfH08SZMoD7kW8M
-	 zbplHIKvdWS4zutbCEIvH6t5qkjnhriecCkPPVHo1rTrwymB0zz+vEgwtagFmzF6TOg==
+	t=1798660588;
+	b=qvwAHVkE84YAc4OVFD4uuRmLicLTiXgNRjd8w7U8V5ErvjjjsmWOLhqI3aH16KXamWBo
+	 822IESBdNwhiZFTuc6ShRKwa94T3/G3lo6JyUZ42WvYTfl++8gDO8uE42bWK9kyD/1p8d
+	 I9w6IascbBxLhx0W4aTWwZo0PBx9VJyv3tIOLQ1hlK7btg2M1dgNg7HKz+XQiNKdxN1O2
+	 J4VyH1vCpw0BdBB41tqLFkNcKme4oOXxjwO0GKE+OK6nXU5KW0f2hznkAqxRwdcNSQsis
+	 k0rjUtDt39eg0Jiqr8+UaktOHH9FxzJwgYtw34h6aN91Hs41tUpRsPjpfFslPaHeQEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657299;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
-	b=tGFXYDw0gU96ZfCSKZdYGfKnneUtzSLznHsyRgggpNZstTSiE2XsLlnWHxMc/l+PJ1Ux
-	 pO2igrqsRACIRrDW1Z7hBRdfdUDDWY7hx5Q5yNnVskLyVZaOvp8zYiwkfsf6BsOGIo4Yd
-	 sva4lLI3mxh4uDp2dcq2AwuSL/BlE2ymAVDzwh14wB00TIquhnqfPSHJib/JqmvUtqqcd
-	 xDSaM7NtMeMPgR+juEPMdlqeL31IGaY7h9BWufnORioGesNpMxdfbw53pXQVdm5uVuwd5
-	 j1HBTL+mntSm3fNIXS9edjMDxh+rxV/N9CHgv07AhY8P3plo3QCGtIV7r5tQI4+NqSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660588;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	b=3WUKUgYNDdoGFl/nyr1EFvfT4QGugcJkPOTkOzkPGZH//GwEOW1owyvzkwRBJRaJbjIa
+	 j2TKvxZXvB76KbA0uVt5924mOkPEDz/sjJBZLjQCF0ifEmY5Lm7yKJ+DiQ2S+OC6SWLev
+	 Np5Xis3NJZfspdhBLAqCbusq/WgxBziBjoyhcq6k+lmyKKMaVLEFfenMbzNT4FV5+uT7P
+	 bxpBFmJlBxR51jRAxOPmBBYro+gFPtRHuJizDenO+r+tgnStNefw+kGEhPjRjvdos4n0M
+	 JT5cvdVVc74c22U2qagX44Ov2fiPM9JXMgYw2QtebzhNWpp2c/J4KrHBywFKxUzRhdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A922606A31F;
-	Wed, 30 Dec 2026 19:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEAF606A31F;
+	Wed, 30 Dec 2026 19:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCz7mTi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B041F000DB;
-	Wed, 30 Dec 2026 19:01:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EBC1F000DC;
+	Wed, 30 Dec 2026 19:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657299;
-	bh=UTXo6jkSnELfDIkBOI37GMqoiVXUFeKsNokw7NVszeM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TCz7mTi9xt47+H83Bs6CRUGcqVwlnl0OLpl3fNhn6dqpAg4QJZ+cbiqX7ZSvYXCct
-	 j4gdDdJKBY1U0dSBQQAMu1O1DO9KG9x66MSA1zLhAJ1TkCOm4r4LyCeynp1frp5Gs5
-	 EOIz1QE+/nnlhkFg3Xwy/38A909Xfy1dDZh8AbYXk5dPsebb7DB53O8OF7juyxlL4N
-	 zCNjzQQ5kSZZTCHFqeP3QvCpihIWGhP1DWjbUNxv0Vj1ky0mQHiZabMYf5TMsFP26x
-	 Z+Wr3hgXvvDG+sQjWlmRW/Wc6MtHjve4Ul1ivxoJQuw3Ycl+QVu0C05BN1KIDjnCRN
-	 2G0MjgE+pxsIw==
-Date: Wed, 30 Dec 2026 11:01:37 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Shawn Shao <shawnq1@163.com>
-Cc: fstests@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-ext4@vger.kernel.org, fsverity@lists.linux.dev
-Subject: Re: [PATCH v3] generic/574: test mixed sparse-hole fs-verity reads
-Message-ID: <20261230190137.GD2498@sol>
-References: <20261225103910.2552752-1-shawnq1@163.com>
+	s=k20260515; t=1798660588;
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YVwYK3T+6J1ROLk22tS1BjpQNj0Or/n4YBGe7M6Gq/qjUSb/SK26vT8yACddjFqgg
+	 2zPjG97SheoDuFdKVjrZyn8qP8FSee8hwRG8ujk2fKFjx6gAEAEZyHQ9FKcckEkZDT
+	 q4jl2yOpwPCuG0hEroQwgm/C/t4ZKpvrAQk/RT8hXliNz+kdCngXU2entxewBsWpz8
+	 t5as5Na+mAlqPSt21TeavmwiN1WWFGxTKAi1m1F9cJzJ4xXs9j9iRhDex6PKP8PVFC
+	 jtlZQvdr7BHMK1YCOZr4enAtGoGsgZF/bRf+NF+sPMgPxlfuPdMDUhMSgRwwiDuYPu
+	 Esd7/zb3IioSA==
+Message-ID: <1778fd8f-cab7-4554-b15f-00a2f6b41daf@kernel.org>
+Date: Wed, 30 Dec 2026 20:56:21 +0100
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -56,109 +51,96 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225103910.2552752-1-shawnq1@163.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
+ collapse rollback
+To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
+References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026 at 10:39:10AM +0000, Shawn Shao wrote:
-> Add mixed sparse-hole layouts to generic/574. A leading data block followed
-> by a hole tests ext4's mapped-prefix path, and a later data block exercises
-> the generic fallback for an interior hole.
+On 12/30/26 11:53, Jelasin wrote:
+> collapse_file() calls filemap_release_folio() on each folio before
+> try_to_unmap() and before checking folio_ref_count().  For buffer-head
+> filesystems such as ext4, filemap_release_folio() detaches the
+> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
 > 
-> Corrupt the Merkle leaf hash for the hole and require reading that block to
-> fail with EIO. Use the digest length and supported fs-verity block size to
-> locate the hash.
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> If a folio has an unexpected reference, for example a GUP pin acquired
+> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
+> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
+> is put back into the page cache, but its buffer_heads are already gone.
+> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
+> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
+> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
+> ext4 writeback later drops the dirty folio with a "page ... does not
+> have buffers attached" warning, losing the data written through the
+> GUP pin.
+> 
+> Fix this by unmapping the folio and verifying that it has no unexpected
+> references while its private data is still attached, then releasing the
+> private data.  The expected reference count includes the private data
+> reference.
+> 
+> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
 
-Please add a blank line before Signed-off-by.
+IIRC, Pedro is already looking into this and related issues.
 
-It would also help to briefly explain the high-level scenario in the
-commit message: when a folio contains both mapped blocks and holes, such
-as with fs_block_size < PAGE_SIZE or large folios, the filesystem must
-still verify the hole blocks rather than only verifying mapped ranges.
+-- 
+Cheers,
 
-> +mixed_sparse_hole_test()
-> +{
-
-How about calling this from test_block_size() whenever block_size <=
-fs_block_size and the leaf hashes fit in a single Merkle tree block?
-
-That would also cover sub-fs-block Merkle tree block sizes and avoid
-changing tests/generic/574.out.
-
-> +	local fs_block_size=$(_get_block_size "$SCRATCH_MNT")
-> +	local verity_block_size=$FSV_BLOCK_SIZE
-> +	local file_len=$((fs_block_size * 4))
-> +	local hole_block=1
-> +	local hash_size
-> +	local hash_offset
-> +	local digest
-> +	local layout
-> +
-> +	for layout in tail interior; do
-> +		rm -rf "${SCRATCH_MNT:?}"/*
-> +		echo "Testing $layout hole verification" >> "$seqres.full"
-> +		truncate -s "$file_len" "$fsv_file"
-> +		dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
-> +			seek=0 conv=notrunc status=none
-> +		if [[ $layout == interior ]]; then
-> +			dd if=/dev/zero of="$fsv_file" bs=$fs_block_size count=1 \
-> +				seek=2 conv=notrunc status=none
-> +		fi
-
-Consider writing non-zero bytes to the mapped blocks and verifying that
-reading the uncorrupted file after _scratch_cycle_mount succeeds and
-returns the expected contents.
-
-As proposed, the test never reads the uncorrupted file from disk.  So a
-filesystem bug that makes mixed sparse-hole verity reads always return
-EIO would result in the test still passing.
-
-A leading-hole layout where block 0 is a hole and block 1 is mapped
-would also be worth covering.
-
-> +		_fsv_enable "$fsv_file" --block-size=$verity_block_size
-> +		digest=$(_fsv_digest "$fsv_file" --block-size=$verity_block_size)
-> +		digest=${digest#*:}
-> +		hash_size=$((${#digest} / 2))
-> +		hash_offset=$((hole_block * fs_block_size / verity_block_size *
-> +			    hash_size))
-
-Calling _fsv_digest inside the loop re-hashes the file in userspace on
-every iteration just to get hash_size, and an error there would silently
-leave hash_offset=0.
-
-Passing --hash-alg=sha256 to _fsv_enable and setting hash_size=32, as
-generic/624 does, is simpler and safer.
-
-> +
-> +		# Four data blocks fit in one Merkle block; corrupt block 1's hash.
-
-Also, the comment above is inaccurate when fs_block_size >
-verity_block_size, where the file has more than four verity blocks and
-hash_offset is the first verity block of filesystem block 1.
-
-Please clarify the comment and check that the leaf level actually fits
-in one Merkle tree block so offset 0 is guaranteed to be level 0.
-
-> +		printf XXXXX | _fsv_scratch_corrupt_merkle_tree "$fsv_file" \
-> +			$hash_offset
-> +		if dd if="$fsv_file" bs=$fs_block_size skip=$hole_block count=1 \
-> +			status=none of=/dev/null 2>$tmp.err; then
-> +			echo "Unexpectedly read corrupted $layout hole"
-
-Starting the read at skip=$hole_block only includes block 0 in the same
-folio when fs_block_size < PAGE_SIZE. When fs_block_size == PAGE_SIZE,
-even with large folios enabled, starting at page index 1 skips block 0
-and cannot allocate an aligned multi-page folio covering blocks 0..3.
-
-Since only the hole's Merkle hash is corrupted, reading the full file
-from offset 0 with cat "$fsv_file" >/dev/null would exercise both
-sub-page blocks and multi-page readahead while still failing if and only
-if the hole is verified.
-
-Testing mmap via _mread and direct I/O as well, matching
-corruption_test(), would also make the coverage consistent with the rest
-of generic/574.
-
-- Eric
+David
