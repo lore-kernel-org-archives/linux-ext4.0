@@ -1,97 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798626609;
-	b=HxIV+roCmrZdgc5YmuCEyut1c8flL1JqmcdqlGSnjjXVzfKJmL8gpFgDHSy2FymzOSyc
-	 qmSySgP5UMnbT+5dW4cway0mmw8r9RIoPN0FW5l/M1li9GTlLzLtpm4Cy+vRQxjm8INX7
-	 1jBLvxDLTv+tx8c2G9ON3N4iJl61vaK4yKOt/+lRutcNolXofjVK0vwGOIImG2rU/Yvie
-	 IiCqrY0jLzBZoH0J06g6XqnnRzOJvovfFaeXtXsyo+vPJqqyXk32/I7W1W/lQ3hNuO63P
-	 fCK8qdgFM9O7CduzdU+Ppvb5pfaK22J9NFm6u7NhJ07YLJ4TZzm8kGI3Wd4rVWHMPHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=GkSczwc7cuT8Vueqn+5BC0ijugKeheUu8oJtWGhwNEk=;
-	b=GRhuwFpN/I84/dhkC7tha0i/9Nsb0Iqwq2dDVoLPN9sATf84us+XzFn2q1LcwFfwlXsT
-	 Fhut8IJ0OP1KWvlxAvJeABQs85wJJVThP0pkra7rKUVjIudMAOEbuaOyGNtNV5VLhd0dc
-	 d5EvR0U79x0uunFxnSShKfYWgfEByg+Zy+0S67ohTfGCoCsLQabK/P22k5r5YmotI7zR2
-	 Yk336d68PWA5uqbKpy+l1QmAMKIOEgp2azD41Pb3+2QBM5SGOJjibiSP/53tZjf2Z8pOn
-	 LUbztT5wOdUMSqTKBGZSdFxjuANfbNoh8pgGaSCI3cz4RWlpPoiEB+7KDOAoX/BFF3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Uv/ggvzV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798628081;
+	b=0TqqAGtESDlTHr5EwR7GeZ24fYE1+9WE/7/BoqOmm22mOqfTTpsomojNrplR9Auc55ff
+	 XWojOxxKKmhWxVb8CaM1GM3Bs2udmn9qaEvC2xc9Em3Gb3wF5z92EmpT+XuZnIul6dLjV
+	 /coutD317paJwAUv58CMeR30sNDKI9nGYnC8buOlM4YsdGyg52aVdXBjx99QI3LWtGHbM
+	 06RQeD91jP9rj8vPsn07QzaFzV2oNtPV052Wl3SnffPiB7Sij3tLXTdVL315pAmQy5Ztn
+	 NYobIDntKjW+s/3Re2AE3/CvmbqUDqyMSesVyy+mDsy33qOmGvBwhZAG77hq7V0B1yA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628081;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wDdupp2PpOmmNhSGNy4URxH0bLaHIR4IUjIkDhOXz0c=;
+	b=kET6To/YpWGNSEtCZF61JPjFFIk8xF6tF/B/nssDDZ69t+2mQMiTgqm2i+aoZMgFdwBv
+	 NlT/x0bnZGv2KUIR5G15ewGyFQpztTvWJGNfspKAUZtvMkhKb3b06xmvrHD//312vzH+M
+	 uw5NajqlyjcaCGzIfkjbfUQZ+UYwub+svtIaG2FRy2fdoj6MvWiAFWSKFL+JS0h37K5ZM
+	 sH3bFl/9riR448XJ+DPqA/BllvWPIom9r1jBtIfiQU/LsAgJKh3ZCCIqZZ4vU2FfSSaht
+	 C+mSA9UJkT1mXZjbhbmDHCvmbbdIq1NV1h+ffdRvqf4njLDrm+8n2qXbL5Wd/nfHaBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ZzPph73w;
+	arc=none smtp.remote-ip=162.62.63.194
+Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2221D606A682
-	for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 10:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2221D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EB4606A335;
+	Wed, 30 Dec 2026 10:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EB4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uv/ggvzV
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso3413826a91.1
-        for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 02:30:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798626608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CDTzDY8tszmRN0Hd9WX/gMyvFB4kg9dL4URtpzk5ebjSGiSRiGmGZGkNTjx2q22BRS
-         LrQhX7bS7/EmMFEqrwG1aeUrl2cJOMMxh/M8Nt6yxrGg8D35xqFRgvWoETNASlZsNWwn
-         aDArgnY4Mg8CNgmTLvKngu7vED3YlZn8xiUr+JZ2GHOLyaeYYCSIo+RQ10p/65fBP3ir
-         ZKLxPvaF/QmaR+88/9JmtAqYSL2FteRO1zDGtvknYwukuoSk5HCPCiaowS9HO0lL5G0t
-         phKQ6Ya7lLJhB8XokIOPcqWflQaY4om2/fiaUNZ0804JHt0Xht1rS1nvTk6GoKkI/VD7
-         6jUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=GkSczwc7cuT8Vueqn+5BC0ijugKeheUu8oJtWGhwNEk=;
-        fh=V9RT0rZEIt2lS4ACVln/XLkLJ6/zJxQG4x4uDTEidUo=;
-        b=XBv7MgYRW6dufmDxK7vGkkzmJx6KVHfdnjUQIu/XY6UX2m8uyEtVnjUB8oQzfAF+MI
-         cdlGpjkQVmDGWjBJmWx5ow50EkyAoJWOBmQZkxBV1XJHI9B5SQU9Yo8DI0gT+ZdJGsv4
-         sAVwsdE8diTcHYWazA69T1H7j2lAJ9TLIa9ZABQM38S1zSwTYbA34HPxbtnq2ZgdjpmI
-         Ciu9jLfzN93y20iggin/bAw787Mer65+/ojZ5T+T1O+siil4lNDb1XgDM6Tkzreu1YsT
-         pOxtwKaAo2KRsLKBfMCMfEQi3LI/CwI44GkxXGQIg2jNeG2Hafej4Cd1hV4lKO3uUOp7
-         VjwQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798626608; x=1799231408; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GkSczwc7cuT8Vueqn+5BC0ijugKeheUu8oJtWGhwNEk=;
-        b=Uv/ggvzVLmHdnaHPI5gP4x9QO7NVdL06117fNL5KCcI2lCjUq4CnLMyyER9VnK8DIg
-         guzCxooADR1ed9D86mw5VW1v9h+r6Kbw/v58Wbic3FfNPpvJgPsa4ToR4/+rrfaJm6b/
-         +lOpvQFXBHlHeWBItGcs0QfrGgALpubpfHp5b6zRSNR7+fHzd1ICSyu3xhatj5Hh/B6e
-         TdWlVP8QW7g08CdijrgKWCiimfwntFKJ+6NmrDgc/f3sGCLBTp+ibcaH4M12pFAfmxIK
-         YlYw4lTzXCTexAHky0v/ZZqstHOXFN+QwtMPVXL9lZcGFWDTF9DU2s+JHWZRGR+p9gWS
-         pA+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798626608; x=1799231408;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GkSczwc7cuT8Vueqn+5BC0ijugKeheUu8oJtWGhwNEk=;
-        b=Ge+N6EK3n4wkKd7UBssCQ52R9s0wuD47zZvX2frDskuHoewUi31nRSDQuT1cnQ36ua
-         ee7IbfVqLAwBGJWsftKvy9AGsa/dLimMfdWInsOyRW2rWqa1zVvZGq6Y/JS8iiKwYG3/
-         AeS4b+h+9dlXO8bV4CLLWJtSFpO7uMeAbpmBh/1kT7gumMIrHeG00C2wJlI53t5BMpAI
-         ge6SXmbjSdYio3KVbE9gXvySUXEIDJJNfgy0seQpv8vDkycH7XFfLsxFbHxyt9qKndhA
-         Jk/LdBzSEYMnE/g0Nb2mmF0Dn4vuyBeqCEZ7OYx2LJLM9nGsKg8IQbDLbl/UbFevKzgW
-         VNiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGo4Xr9iDw6SxvsR41PsxRLIC38vGmrWLSUUqYFLnEargmS9TMl4YLg16j6az0PY0Ml6GW4vVGYwDew@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmRobuUt/j2yK20mmcsibK3/cmuwxldt23QiHi+F2IOMo9mN3h
-	DcTN/mCv3Ny7nZi36MSSku8JBn3f9XfJUemKbeVoXuDWT+B+DQKDOtSK5DRwtFGEYycToTZjNyU
-	fLeykchnGaV65DqAXw81dGo1My+7dqvUTWy1CDHsWSQ==
-X-Gm-Gg: AZFdTZfM0EowbsKttWjnU5eFYKHJ/zdITeLAVtgMt/if6IMf6mJ5j5LZrRTjrKmrT1q
-	mL9yLSj8HZ6dUihIQbrwk2f4ieXDtDXxi+CNgJmy64MiWN4hgP+KN8rn2oRkSFwYbCMaenRUtrN
-	KDtZZcFx5Gd5xI9wzgIGzNchE+hPR8Ig9RNcjLktb0svP/e0bBLDyKoKnUclf6rIwDgJBwY3JPr
-	njln7oQw1WVp9hrv+h56wqoN4ZQf4aaCTSEGq02sbGSy5cie30/hzBL4bDy+qBmyT3aILViCZ2t
-	gwV8AXl897d8hrZmP4UmK6SRARLuYzgTATR9N/4q9uyV8/sgTnIyBrZoEGSx0pkHdCYPLG7cPQt
-	LQXr3lVPNBaxvgT4z3UIh42p4cwq7h/LoVcM2HdKzcncF8u3Blnrj07Kz8Rw=
-X-Received: by 2002:a17:90b:2ccf:b0:3b9:2b58:e5d7 with SMTP id
- 98e67ed59e1d1-3bbbb49aeacmr18966062a91.47.1798626608233; Wed, 30 Dec 2026
- 02:30:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ZzPph73w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798628070;
+	bh=wDdupp2PpOmmNhSGNy4URxH0bLaHIR4IUjIkDhOXz0c=;
+	h=From:To:Cc:Subject:Date;
+	b=ZzPph73wGJIENZkR7XlPwq7IFxfg8BDeIgM0Dz4+7VmDnoTCc17GWhZ2gysNGxmci
+	 Ep7P52Vca8/cCqUVQC63HiLzl+TkvCdokCcDC6fZJCJohGyfeGMU+sxYLKqW+GkTu4
+	 /Is3yfpWUgNn+yVL7jL9Jm8hP73YdnEfCpjVgpuo=
+Received: from fedora ([183.222.218.120])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id D4E9AAE3; Wed, 30 Dec 2026 18:53:14 +0800
+X-QQ-mid: xmsmtpt1798627994tlajlrqcl
+Message-ID: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznOWaRQGP6MHeeq7t3A4T3Pnjnjw3UqSTN8eAW4dXnx9Rid9h15i
+	 B3t3jCH1Bun6lvRvnXDMcbWa3/U9AVOQgCvpPD8+vyXMnkE+VwNoePfv/fO8eARmSqrDJ7VDFnBm
+	 U2/5zlDqLSDiTRMvZoG6XA+jQ8bz0w4MU1ecll7NO5g1Ya6mW5b7UskJMUemVls5aXWbjfqv/gEA
+	 HVBQjJw2ewScu7MtWcJSKIosg138t/rPNXMIP1dA22G35YnioyYj3rC3/v2jxAWoWkuRXf08fl5N
+	 ZCBH3FalCaEGKe9++w2x9simYCbdJT6FgbK2v3I5z4tM6XcjWxHQw8mUVLwZmNisq8fitdak2O0X
+	 XXW6UOE7C8gOpwTTp7zpkUSqplFo3u5OS8DVtt4rlkGSx6t8kZDvFbm5ua2JdAtkA8uFnWdOXX59
+	 52K7O7FyCWCDP52bx9xrBl30ucZacR0UJ0MbVQNiCLFeiyTm0SHBAI4QmW8zp0AhjIPp6BdhCeS6
+	 L56+lVHAU0boU7aQu67tKyVUglXSvK7MfHF0l9KjzuTBNJQnVAiIYXNT+wmxH6YQkwSSM2RBqgfI
+	 z7FkjaIvXePtPAr8X+zrsZ7i4GOsCLVeZswASOLnsXWC/w/Nxu7gKWI5Jxw46EXuKXk9oGNLZbia
+	 MuKZnrBJuyXRKqr7RHhCkXLrFqfRgcsr/qu7+pD1vybkPFNbJB8+yPbfFxg2fcMQcs/vHDDTz23D
+	 JDB6rOkRnpK/21EOQ2gXQD9qx5llhAxu+DuCJJkJG0IkXgRt+xxtXHEnOX8L/nOCVA5zSfHhYbqV
+	 AKVF/fbyuHrcwc9sVXqrfBGX1e4+OglFLyjBIwggnGVyzt9nhyqHhFhklhBnvVbgHzAekzISrgBn
+	 S/nFAEd3qS3W7IyFpB2kCg3ZQfzckrMMObBjCtSmmHoJqUZmxEmNt9wJdA0Y374fP4sKoIc1g6i2
+	 j0k4quqYXS/2by2vNK/UOw+DFjXhODflnXa2bbGxZevWOia22ub44ap55sGAMueqbt4Aqp9P43X4
+	 hGFgsm3gPiEttIJoMMWmz1xFmHC9LhJ4hSxdKbN/xxSh/rzzJFL+Av+Gvi8EFFW5ZGi5y61Q5o78
+	 dehLdU
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-USESPAMBG: true
+From: Jelasin <captainai@foxmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jelasin <captainai@foxmail.com>
+Subject: [PATCH] mm/khugepaged: fix bufferless folio left behind on collapse rollback
+Date: Wed, 30 Dec 2026 02:53:06 -0800
+X-OQ-MSGID: <20261230105306.338954-1-captainai@foxmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -101,94 +91,95 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yi Wen <shicenci@gmail.com>
-Date: Wed, 30 Dec 2026 18:29:59 +0800
-X-Gm-Features: Aa3M54qOubDeO6zXEG5mhDkDS45xmB32awxJ243x1X0m503Gizl3YZPL00tNGZg
-Message-ID: <CAPHJ_VJ0Wgfe=jTJj2hm7oX2dSfjCd2CkkCsOmZ=1+YZ0ko3tQ@mail.gmail.com>
-Subject: [BUG] ext4: KCSAN: data-race in ext4_fill_raw_inode / ext4_orphan_del
-To: tytso@mit.edu, linux-ext4@vger.kernel.org
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>, libaokun@linux.alibaba.com, jack@suse.cz, 
-	ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi,
+collapse_file() calls filemap_release_folio() on each folio before
+try_to_unmap() and before checking folio_ref_count().  For buffer-head
+filesystems such as ext4, filemap_release_folio() detaches the
+buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
 
-I am reporting a KCSAN data race between ext4_fill_raw_inode()
-and ext4_orphan_del() on Linux mainline
-v7.4-22496-gf69035c81d743.
+If a folio has an unexpected reference, for example a GUP pin acquired
+by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
+fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
+is put back into the page cache, but its buffer_heads are already gone.
+When the GUP pin is released, unpin_user_pages_dirty_lock() calls
+folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
+WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
+ext4 writeback later drops the dirty folio with a "page ... does not
+have buffers attached" warning, losing the data written through the
+GUP pin.
 
-The issue was initially observed on Linux 7.2.6 and was subsequently
-reproduced on mainline using a standalone C reproducer that performs
-concurrent file and directory creation and removal on an ext4
-filesystem.
+Fix this by unmapping the folio and verifying that it has no unexpected
+references while its private data is still attached, then releasing the
+private data.  The expected reference count includes the private data
+reference.
 
-KCSAN reports a concurrent 4-byte read and write to the same
-memory address during inode eviction. Both accesses occur through
-ext4_evict_inode() in the unlink path.
+Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+Signed-off-by: Jelasin <captainai@foxmail.com>
+---
+ mm/khugepaged.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-The race appears to involve the i_dtime field of struct
-ext4_inode_info, which is also used as NEXT_ORPHAN(inode) for
-orphan list management.
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index d0a07f8..d4de8da 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -2458,12 +2458,6 @@ retry:
+ 			goto out_unlock;
+ 		}
+ 
+-		if (!filemap_release_folio(folio, GFP_KERNEL)) {
+-			result = SCAN_PAGE_HAS_PRIVATE;
+-			folio_putback_lru(folio);
+-			goto out_unlock;
+-		}
+-
+ 		if (folio_mapped(folio))
+ 			try_to_unmap(folio,
+ 					TTU_IGNORE_MLOCK | TTU_BATCH_FLUSH);
+@@ -2477,13 +2471,17 @@ retry:
+ 		 *  - we hold a pin on it;
+ 		 *  - nr_pages reference from page cache;
+ 		 *  - one from lru_isolate_folio;
++		 * In addition, private data attached to the folio (e.g.,
++		 * buffer_heads) holds one reference.
+ 		 * If those are the only references, then any new usage
+ 		 * of the folio will have to fetch it from the page
+ 		 * cache. That requires locking the folio to handle
+ 		 * truncate, so any new usage will be blocked until we
+ 		 * unlock folio after collapse/during rollback.
+ 		 */
+-		if (folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
++		if (folio_ref_count(folio) !=
++		    2 + folio_nr_pages(folio) +
++		    folio_has_attached_private(folio)) {
+ 			result = SCAN_PAGE_COUNT;
+ 			xas_unlock_irq(&xas);
+ 			folio_putback_lru(folio);
+@@ -2511,6 +2509,23 @@ retry:
+ 			goto out_unlock;
+ 		}
+ 
++		/*
++		 * Release filesystem private data (e.g., buffer_heads) only
++		 * after verifying that the folio is unmapped and has no
++		 * unexpected references. filemap_release_folio() may drop
++		 * buffer_heads and clear the folio dirty bit, which is not
++		 * reversible; doing that before try_to_unmap() and the
++		 * refcount check can leave a bufferless folio in the page
++		 * cache if we later have to roll back.
++		 */
++		xas_unlock_irq(&xas);
++		if (!filemap_release_folio(folio, GFP_KERNEL)) {
++			result = SCAN_PAGE_HAS_PRIVATE;
++			folio_putback_lru(folio);
++			goto out_unlock;
++		}
++		xas_lock_irq(&xas);
++
+ 		/*
+ 		 * Accumulate the folios that are being collapsed.
+ 		 */
+-- 
+2.98.0
 
-ext4_orphan_del() updates the orphan list pointers, while
-ext4_fill_raw_inode() reads ei->i_dtime when updating the raw
-inode. The two accesses appear to lack sufficient synchronization.
-
-Reproducer:
-
-C reproducer: https://pastebin.com/raw/FjUNSdnA
-Console output: https://pastebin.com/raw/tF0nN3fC
-Kernel config: https://pastebin.com/SSFZa7zH
-
-Kernel:
-
-HEAD commit: f69035c81d74357401522b7e4275fa6d7f482a85
-Git tree: torvalds/linux
-Kernel version: 7.4.0-22496-gf69035c81d74 #1 PREEMPT(full)
-Architecture: x86_64
-Environment: QEMU Ubuntu 24.10
-
-KCSAN report:
-
-==================================================================
-BUG: KCSAN: data-race in ext4_fill_raw_inode / ext4_orphan_del
-
-write to 0xffff888013dcc47c of 4 bytes by task 5606 on cpu 1:
- ext4_orphan_del+0x569/0x700
- ext4_evict_inode+0x9fd/0xbc0
- evict+0x425/0x6c0
- iput+0x6c9/0x760
- filename_unlinkat+0x210/0x420
- __se_sys_unlink+0x2b/0xe0
- __x64_sys_unlink+0x1f/0x30
- x64_sys_call+0x18ee/0x2550
- do_syscall_64+0x164/0x4a0
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-read to 0xffff888013dcc47c of 4 bytes by task 5608 on cpu 0:
- ext4_fill_raw_inode+0x1fa/0xe50
- ext4_mark_iloc_dirty+0x317/0x1180
- __ext4_mark_inode_dirty+0x3b9/0x500
- ext4_evict_inode+0x7e2/0xbc0
- evict+0x425/0x6c0
- iput+0x6c9/0x760
- filename_unlinkat+0x210/0x420
- __se_sys_unlink+0x2b/0xe0
- __x64_sys_unlink+0x1f/0x30
- x64_sys_call+0x18ee/0x2550
- do_syscall_64+0x164/0x4a0
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-value changed: 0x00016001 -> 0x00000000
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 5608 Comm: repro_006
-Not tainted 7.4.0-22496-gf69035c81d74 #1 PREEMPT(full)
-Hardware name: QEMU Ubuntu 24.10 PC (i440FX + PIIX, 1996),
-BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-==================================================================
-
-Please let me know if any additional information or testing
-would be helpful.
-
-Thanks
