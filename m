@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660588;
-	b=qvwAHVkE84YAc4OVFD4uuRmLicLTiXgNRjd8w7U8V5ErvjjjsmWOLhqI3aH16KXamWBo
-	 822IESBdNwhiZFTuc6ShRKwa94T3/G3lo6JyUZ42WvYTfl++8gDO8uE42bWK9kyD/1p8d
-	 I9w6IascbBxLhx0W4aTWwZo0PBx9VJyv3tIOLQ1hlK7btg2M1dgNg7HKz+XQiNKdxN1O2
-	 J4VyH1vCpw0BdBB41tqLFkNcKme4oOXxjwO0GKE+OK6nXU5KW0f2hznkAqxRwdcNSQsis
-	 k0rjUtDt39eg0Jiqr8+UaktOHH9FxzJwgYtw34h6aN91Hs41tUpRsPjpfFslPaHeQEw==
+	t=1798662559;
+	b=23f2e57J+jHs2Hz/QeR1XkQzZa4+iYl/4J2ncx1Ns2ITxXlwdMfUE31x4LIyc1R/2NEy
+	 HRyTh/h3yAovQ7SnFN7zUd7xEdvXViOdnFUHdMB+UOMR8NzO/lXFiRx/Kv0/1cu7Z2f4E
+	 ptXQsUG0lN7OZJKg65yrVB2A3TGv/H+QEhoA4KzUglkQntkl9vNvs7YNtwQeMpvHzUS3B
+	 giTqZz7sqJKCk01AgsBDqOaQpc3+WRkdkSFPJCr0Co6+GXmoWs+lY75N5K9dAmKmbXYIv
+	 Z6Dr8WZVmoQZqgE6bGK7Gszow7Q+sdf5TZ2gHcxeJw039ZZiLQ9Hg17kiKjpOhkcTfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660588;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
-	b=3WUKUgYNDdoGFl/nyr1EFvfT4QGugcJkPOTkOzkPGZH//GwEOW1owyvzkwRBJRaJbjIa
-	 j2TKvxZXvB76KbA0uVt5924mOkPEDz/sjJBZLjQCF0ifEmY5Lm7yKJ+DiQ2S+OC6SWLev
-	 Np5Xis3NJZfspdhBLAqCbusq/WgxBziBjoyhcq6k+lmyKKMaVLEFfenMbzNT4FV5+uT7P
-	 bxpBFmJlBxR51jRAxOPmBBYro+gFPtRHuJizDenO+r+tgnStNefw+kGEhPjRjvdos4n0M
-	 JT5cvdVVc74c22U2qagX44Ov2fiPM9JXMgYw2QtebzhNWpp2c/J4KrHBywFKxUzRhdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662559;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gEZ8GZrsSc8GxbaO6G6fo/1KtVveiVBi29zMNaKJHe0=;
+	b=WarroMFxozeEj4hxEfFugN8Xoyk5L2IveQPn9l2V39HFDgslzDBPtASvCjEn/lP/U33f
+	 dzeXvOH5pUcNSiYr44CUP31rLd6vORBOHPB1ghDLlV7MgW+tPoTAPA9IOT5CEf0eB9ibX
+	 kdLJx3LLbnSHFRjMTv1d/GJEEtA9RBei7OFojfUPiVIWs0m8/MVwSlCdOudliyeWj9iCY
+	 4VZnrvoh0U97kwO7XPsXueBfX53EUBzoVNYZakZQ2getfnQiTw874QdiBthZVs4tTgVyY
+	 uPsSIoAiGCQIJfoGEPoXxcfLpKbTl73zahb3eyFkHg/NNGvg/wJdVBg1k4s3yyMHBTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLg2Hy5q;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEAF606A31F;
-	Wed, 30 Dec 2026 19:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89BE606A31F
+	for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 20:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EBC1F000DC;
-	Wed, 30 Dec 2026 19:56:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660588;
-	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YVwYK3T+6J1ROLk22tS1BjpQNj0Or/n4YBGe7M6Gq/qjUSb/SK26vT8yACddjFqgg
-	 2zPjG97SheoDuFdKVjrZyn8qP8FSee8hwRG8ujk2fKFjx6gAEAEZyHQ9FKcckEkZDT
-	 q4jl2yOpwPCuG0hEroQwgm/C/t4ZKpvrAQk/RT8hXliNz+kdCngXU2entxewBsWpz8
-	 t5as5Na+mAlqPSt21TeavmwiN1WWFGxTKAi1m1F9cJzJ4xXs9j9iRhDex6PKP8PVFC
-	 jtlZQvdr7BHMK1YCOZr4enAtGoGsgZF/bRf+NF+sPMgPxlfuPdMDUhMSgRwwiDuYPu
-	 Esd7/zb3IioSA==
-Message-ID: <1778fd8f-cab7-4554-b15f-00a2f6b41daf@kernel.org>
-Date: Wed, 30 Dec 2026 20:56:21 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLg2Hy5q
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aac41160eso3213174eec.1
+        for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 12:29:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798662558; x=1799267358; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gEZ8GZrsSc8GxbaO6G6fo/1KtVveiVBi29zMNaKJHe0=;
+        b=FLg2Hy5q8upKxMLcDxzbx1iVX+IiMFK/VgqeLJIrkeMl/1xMF1GkJrwZrLVfUyb+ry
+         pQNL4tVM/vcz9L7nwAgW8F53C2q04tyCjur6orI+r68lzvp8+vAqrxvy53HSvKI9K0nJ
+         cuVqpDUlPg1d6Br+2YZbPPDgh186gU5jkNZf6JAskDwFtWp7hnwZFDnkoAzEY+bmJqRg
+         zWko/sCFj+ZWMAlrXaXt2xX8AZnICFLifreFdP0G/PZJik/7a+hI70gYs3vdog1TN7LT
+         +ScxitF9ROAB5iIVes3qzS5sd+WcDEIFSwc67QDsGY8x29fsdkguYvLZhgyNtxNMlQR8
+         qkaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798662558; x=1799267358;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gEZ8GZrsSc8GxbaO6G6fo/1KtVveiVBi29zMNaKJHe0=;
+        b=ZZ1HWiIoZq3LNUfObN9Yu3ylncZMFb2ddQsCIYhrCbnmNtWBMXlBQxc00HG3pFzqqs
+         Hf8CJU90L6ZrGUaz+DKg9QR3kFhwpawtPLoP5zyzS2pSoic+ZskK1gseCnMQEUBxwkPN
+         FZHAbjceeAnLnZpibiKrt3422AZzRFb7lMXHo/JnLYztPq1BjcgSVHR1422x/GOyymqV
+         qRMn6vMa08E1TnWehfrpTw1kfx3gsrQ9Xue4nlO/pcyMk3sd27bKgH6xLWxuGCGZ3ENE
+         oVbDmIBFa5dUjF9eJrmmAHnwxgJ/e0CCW+Buh7Y6o1+t3/61MQNNHDze7pjadDc75zXq
+         ux/A==
+X-Forwarded-Encrypted: i=1; AL+hErFXjUrr8ZsaMtUPzUqD1lJ98F7S4hitE+495w9F9B3qdJvqcJSF4fAnnVYels4+y1jlMK71aV40rC0Z@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyl4TNQBqwuFs3wfj8idwdeJW6+Ga1U/RtGnOtEJS0ULkXvsDq
+	F2hMDZWvFC/cfcSoSSknmfvM8RD4kzZdFagiemtPn8YbxCncpziZZQyDvF3rwe0Gu0kNi74utKF
+	dJKUacw==
+X-Received: from dyax21-n1.prod.google.com ([2002:a05:693c:4195:10b0:38c:7ed7:1b27])
+ (user=domhuh job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:4351:b0:389:e2ab:16e2
+ with SMTP id 5a478bee46e88-38b1820840emr44257085eec.11.1798662557618; Wed, 30
+ Dec 2026 12:29:17 -0800 (PST)
+Date: Wed, 30 Dec 2026 20:29:04 +0000
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -50,97 +75,115 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261230202907.2066132-1-domhuh@google.com>
+Subject: [PATCH 0/2] ext4: prevent writepages starvation from concurrent
+ FS_EXTENT_FL toggling
+From: Dom Huh <domhuh@google.com>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	Ritesh Harjani <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
+	Eric Biggers <ebiggers@google.com>, linux-ext4@vger.kernel.org, 
+	Dom Huh <domhuh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/30/26 11:53, Jelasin wrote:
-> collapse_file() calls filemap_release_folio() on each folio before
-> try_to_unmap() and before checking folio_ref_count().  For buffer-head
-> filesystems such as ext4, filemap_release_folio() detaches the
-> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
-> 
-> If a folio has an unexpected reference, for example a GUP pin acquired
-> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-> is put back into the page cache, but its buffer_heads are already gone.
-> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-> ext4 writeback later drops the dirty folio with a "page ... does not
-> have buffers attached" warning, losing the data written through the
-> GUP pin.
-> 
-> Fix this by unmapping the folio and verifying that it has no unexpected
-> references while its private data is still attached, then releasing the
-> private data.  The expected reference count includes the private data
-> reference.
-> 
-> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+On ext4, concurrent unprivileged processes repeatedly toggling
+FS_EXTENT_FL via ioctl(FS_IOC_SETFLAGS) (or EXT4_IOC_MIGRATE) on files
+they own can starve writeback on the entire filesystem for minutes and
+trigger hung-task panics when kernel.hung_task_panic=1.
 
-IIRC, Pedro is already looking into this and related issues.
+Commit cb85f4d23f79 ("ext4: fix race between writepages and enabling
+EXT4_EXTENTS_FL") reused the filesystem-wide percpu_rw_semaphore
+s_writepages_rwsem in ext4_ext_migrate() and ext4_ind_migrate(). Unlike
+EXT4_JOURNAL_DATA_FL (CAP_SYS_RESOURCE) or remount (CAP_SYS_ADMIN),
+toggling FS_EXTENT_FL requires only file ownership. While other readers
+hold s_writepages_rwsem across blocking writeback (jbd2_log_wait_commit()
+or wbt_wait()), each writer drains active readers and forces subsequent
+readers onto the FIFO wait queue. This stalls:
 
+  1. sync() / flusher writeback, which drops and re-acquires
+     s_writepages_rwsem on every inode in b_io (even metadata-only dirty
+     inodes with no dirty pages), while sync_inodes_sb() holds
+     wb_switch_rwsem.
+  2. Foreground callers such as fallocate(FALLOC_FL_INSERT_RANGE) calling
+     filemap_write_and_wait_range() while holding inode->i_rwsem,
+     blocking sibling writers.
+
+This series fixes both in two patches:
+
+  - Patch 1 skips s_writepages_rwsem in ext4_writepages() when the
+    mapping has no dirty pages (!mapping->nrpages ||
+    !mapping_tagged(mapping, PAGECACHE_TAG_DIRTY)). By itself this only
+    relieves metadata-only dirty inodes, but it also eliminates the new
+    per-inode atomic on no-op writepages calls.
+  - Patch 2 moves ext4_ext_migrate() and ext4_ind_migrate() off
+    s_writepages_rwsem onto a per-inode atomic_t i_writepages_cnt paired
+    with wait_var_event() / wake_up_var(), packed into the existing
+    4-byte padding hole between i_last_alloc_group and i_pending_tree
+    (0 bytes added to struct ext4_inode_info on 64-bit). An alternative
+    using a per-inode struct rw_semaphore would get native lockdep edges
+    but grows struct ext4_inode_info past 1024 bytes. The ext4 migrate
+    KUnit tests are updated to hold inode->i_rwsem to match real callers.
+
+ext4_iomap_writepages() is left untouched: iomap buffered-I/O inodes
+always have EXT4_INODE_EXTENTS set, and ext4_ind_migrate() rejects them
+with -EOPNOTSUPP. s_writepages_rwsem remains for privileged
+EXT4_INODE_JOURNAL_DATA and remount changes.
+
+Testing:
+  - Mainline v7.4 (base 87b69755cfd3; also applies identically to
+    ext4/dev):
+    * x86_64 defconfig + EXT4_FS + FS_DAX W=1 build of fs/ext4/:
+      0 warnings; pahole confirms struct ext4_inode_info remains 1024
+      bytes (16 cachelines), with i_writepages_cnt at offset 900.
+    * KUnit ext4_migrate_test (UML, CONFIG_PROVE_LOCKING=y,
+      CONFIG_DEBUG_ATOMIC_SLEEP=y): 11/11 passed, no warnings.
+    * QEMU/KVM (8 vCPU, 8 GiB RAM, 250 GB ext4 throttled to 7500 IOPS /
+      120 MiB/s, 16 fdatasync writers, 90s timeout, standalone C
+      reproducer):
+      - 200k x 0B, 0 flippers: 3.51s (base) -> 3.09s (patched)
+      - 200k x 0B, 64 flippers: STARVED >90s (base, 197,699 on b_io,
+        recovered in 2.70s after stopping flippers) -> 2.78s (patched,
+        4.98M flag changes)
+      - 5k x 4 KiB, 64 flippers: STARVED >90s (base, 4,235 on b_io,
+        recovered in 4.33s after stopping flippers) -> 2.57s (patched,
+        5.94M flag changes)
+      - 5k x 4 KiB, 64 flippers (uid 65534): 2.46s (patched, 6.09M flag
+        changes)
+      - 20k x 4 KiB, 64 flippers: 9.83s (patched, 13.83M flag changes)
+      - 30s 18-worker writepages vs. FS_EXTENT_FL race test: passed
+        with no warnings (EXIT 0).
+    * Not yet run on v7.4: lockdep-enabled QEMU race run, xfstests, and
+      non-x86 cross-builds.
+  - Prior runtime verification on 6.18.67 (same QEMU/KVM setup):
+    * Patch 1 alone: 200k x 0B, 64 flippers dropped from >90s to 0.99s;
+      5k x 4 KiB still stalled >90s.
+    * 30s 18-worker writepages vs. FS_EXTENT_FL race test with
+      CONFIG_PROVE_LOCKING=y and CONFIG_DEBUG_ATOMIC_SLEEP=y: no
+      warnings.
+
+Disclosure:
+  A Gemini-based AI coding assistant was used to help investigate the
+  starvation mechanism, draft the standalone reproducer, port the
+  patches from 6.18 to v7.4 (including adapting to the current
+  ext4_inode_info layout and KUnit locking), and draft the commit
+  messages and cover letter.
+
+Dom Huh (2):
+  ext4: skip s_writepages_rwsem when mapping has no dirty pages
+  ext4: synchronize extent migration with writepages via per-inode
+    atomic
+
+ fs/ext4/ext4.h         | 60 +++++++++++++++++++++++++++++++++++++++-
+ fs/ext4/inode.c        |  7 +++++
+ fs/ext4/migrate-test.c | 63 ++++++++++++++++++++++++++++--------------
+ fs/ext4/migrate.c      |  8 +++---
+ fs/ext4/super.c        |  1 +
+ 5 files changed, 113 insertions(+), 26 deletions(-)
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-Cheers,
-
-David
+2.98.0.rc2.307.g244b56dba8-goog
