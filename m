@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576946;
-	b=Vfbb+AvBaA61DNQ5oBtivmgrwQ2stAWHZC0C2UJZRBQtyY09Ba9XQeZ46IMhTnSE1a+l
-	 LxfSO1OZim+SUWp35ax5DBFYUkkGOK77DQOEwOBNqOk2TRA2JGtcujLnHrnCzcRpN1jsq
-	 Btw99GIqtSL4hzjjokBiz99tzSt7x/WI3Sg+lQiC8pKrCxp3M8/kmfvsRpn9duX304fcP
-	 nXqj4JSOeIMqCjvTIVYOzpxM/6mabuHbw3goHA/yL+5hlBs5g5+20jP/5F7Dsk+FyCPz/
-	 4X6T3hdKVbdOuXCUXUtKDiBojSkYJH95DsaCFCEOrVwHvWX3W2Q1yZJfpbicu7AplYg==
+	t=1798589138;
+	b=SOZm/k/qnAeIadRa5tNtr16E4MMzwGAjLtMXPEc0L/w7PEyYrlHkrUHcphXfvAjhqwJs
+	 HVdqPSLMz/EGvMlLy4+c9RUUWBv5jIhtQAxqp6mrIE04wa25LQGLmjTTWolN13CEcWIdG
+	 aul49eQvVwRwodbp1eNZMivBigoyFcP5/nMDgVx2km5DmrUrLA6+8q5IdOHmUu04luxzo
+	 2tQ1P+E2rZSC8uAYltQpyU2+0hNqV8SFjdG1puWHxmLhPtrQIpdlKmi3T65Qz8Adfh+Zd
+	 266Ikjr8mTDMYeN/JYkj6qC0MzNl5jJV9EBEKEWABWqBS7+54CdA7LpOH8rfRwmG6NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576946;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3tB6cAUSdjI7hEbeWqFzKKm2ww05SZRy+oPIGBEWm4s=;
-	b=iO/LzFPwdQD0Y4JexQ3YQmU+w3W00gFimGj5maSCcs+VEx+dOXZEaCYw/z/3apyfqb+6
-	 DUosLybbZhURnZG4Na6W2k3oDypdeaLs7Q+eJ5pX7dsGGRp2NZBDwBvof4bzzyqxgXfnx
-	 TEYXvdOOeD5VfXDWxvzGWlnftDYqw2nIjjQCPq+PPszHbFED/msAuesfRZUnjdLamXL4b
-	 as04WeKKvFn5kR3KDCpxtNrpHYCEIcDVdSTa8cMN8kXZxA271w1mz4MVDhxcIK/B1v5wr
-	 Ecn8q/QfToI1MJTncgej4cII2b1LaQrZ6Qb1OaiWg9amKKbFoUNdk+0AjiKOW1OPhAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589138;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=1+vvCcwRiRhskCLUDvfADDNntL6xK6PrtD+Lr3LdL6E=;
+	b=Z5XgZx9TphaE7aDlmnCpcpzT6LqZDADEwNy+doeQ5MW+kXQISSpMt2vn4/Jvc7d6SNxH
+	 am5hw0sy5sjmjasAe48pH44NS4G4jViicqDTahM9wmdoFv5M5uuyqVDyXVgNcAGJlhuIB
+	 Ukk9NjNHNEBxIwT4gSOP+d0tV93q/CXG40qd6Xk34C295mniP94UnZgCfGrTMKRt1uji5
+	 mx5LJ8a8px/gvKUlKB9ml6g/jvLMLRGI6uQTc/u3rMJruCW469SFrYOhm1U5AyDZt8Uru
+	 oKHHqA78WMwMr+9NcrMWOCSvZ9C9ecgFeeGvi9cpQWQn2004TxQp6hQsRAm8wqa6HfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=proximabio.com;
-	spf=pass smtp.mailfrom=vant.ai;
-	dkim=pass header.d=vant-ai.20260707.gappssmtp.com header.i=@vant-ai.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LAV61CX5;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBC4606A31F
-	for <linux-ext4@vger.kernel.org>; Tue, 29 Dec 2026 20:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBC4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=proximabio.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vant.ai
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vant-ai.20260707.gappssmtp.com header.i=@vant-ai.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LAV61CX5
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so3725951f8f.0
-        for <linux-ext4@vger.kernel.org>; Tue, 29 Dec 2026 12:42:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=vant-ai.20260707.gappssmtp.com; s=20260707; t=1798576944; x=1799181744; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3tB6cAUSdjI7hEbeWqFzKKm2ww05SZRy+oPIGBEWm4s=;
-        b=LAV61CX5CFIIjExGUZaiiTHvodQDGFOjNDIMtVI4U6OyOUsecu+Xcyqql3vasOcig1
-         dQYtQA1kXUR0wbh8K1IrdVpKLszbQ5l+fVB0eTajQVyU6qHxYSEULNrx1KiPxvE4uXLa
-         4zUmkWDRp1scOp8QTQCtm3FVqkRWraaojBILRE1NMLLThr4EN/5aU10DKqQZyYGUVPTP
-         JOKwi3y28sEetPpcs6DlSeeBW04gjIex9yhkh3Km7fFpe2e0sPEnJMkrX4cN5V+Dyhd5
-         EX0sh+LBIaI17KusOLVulyR07qdG+6MO+iqYDeVb7+CeHeHcob+5ptX6Pux55V0ge1u0
-         h8Rw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F738606A683
+	for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 00:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F738606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-58b2e1bbb7aso2403265b6e.1
+        for <linux-ext4@vger.kernel.org>; Tue, 29 Dec 2026 16:05:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798576944; x=1799181744;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3tB6cAUSdjI7hEbeWqFzKKm2ww05SZRy+oPIGBEWm4s=;
-        b=WA4jp8ls/ZOYXBC8zbgtM+lSuAZWgzqj/OYr6lEvIM02vzxUPbmDgHXIC0Ou/BhSuW
-         QI88RVdwPIAGlpR8vVgjns5ojQLYgtg47NOlI8PegAmm9ZTIPpmIBYXVh+32OZdTHT8M
-         N8LfqaTx153llZBU5deKV18iCvv29dw7n43CB6e07PfXh4cv16Q56IyUdaniX76EOib6
-         HlJ1QTlMmzK53biW7HrgH39lPYsWjEhm77o4k2SJJXgUq3ZinL/UNoXJCD3YpQ/Orj3B
-         E0fuYGFbSidA77hVoiFeRjrMDPW+4pbLYOTcNP28ZwjTnd0mmHXIqxty/jTOXhPoRsZN
-         ETog==
-X-Gm-Message-State: AB4q+uHfDAYyq8fjb/uetajBh0ic4x2PREDoPScbbac34VrdF3tApyEv
-	hdgd9GsO7x9a2tNUzwVLJRzaZG2Dj5lJw4Dr4sXIG8rkMsyW5lRGnjinVVQARyYJQCvvI8KWbXN
-	/bUGmvpQ=
-X-Gm-Gg: AZFdTZeEfTDdhMe77AcHS4/wNJdjl/280hBsNtDugUHtN/GL5LWHm+y8D70oq6uyxkm
-	ZRAvfafXzEW+JeXzDBnp1EWvEh7dFzNPl4NRxisA4izcsWa01jWZXgylVeY84LlFMRjb0M16Uha
-	MLWTxvBzMqLr6+FR9ue+dTwH4LDr5keyevBLQnn2VjnAL+Om02zqOSkw1Q0BotSIUbZ1+pXoLhO
-	7ifWcUDXC9ZIRdcxHvnm/mY2JOklkhcBHHNyIwaMUPheKpaIk4j7hUT8O9ebovbYal1VLST8KNM
-	xhooxxmCwAdBgZxb/8muVDxKqqvzzCg60r9JYjIYhjZ8Rrzy2DaKC26/venQu1r+aW4BOd/jfKn
-	3YvShK/t2xpCr7vSRp/Eh0k9xP3jpqQRGH/KleU+3Uc/QdRFkbcMFA31EDbzeZsXO7VYQ4y7ElR
-	HKg0RdexQhrlM5mciZWpmWDYtfTJRLyRstq/K+Bo8mGfMP+Ma/rl87ZoJ0C51Moo5QNab+5ZdQI
-	DrWHYCjbDjOrk5czwc+FUgYswPBluj7ucelLmxlgmA5rEbXiJToxOzMW9pw09A9V1yDpMPsaCtK
-	nHraFMtx40cpD0X5DOgA/13vb2xWUEyd/Rg2QbcjgQVUGt495lzD+gZplQzWdIyEoSGM+mh6Dr7
-	voH1K5MkBFnJffrKaoDgmAcMXQQ==
-X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr395944085e9.34.1798576943677;
-        Tue, 29 Dec 2026 12:42:23 -0800 (PST)
-Received: from Mac.fritz.box.net ([2001:a61:a6a:4901:b43d:d66f:6a7f:99a2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm465184235e9.4.2026.12.29.12.42.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 12:42:23 -0800 (PST)
-From: Kai Wohlfahrt <kai@proximabio.com>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	Kai Wohlfahrt <kai@proximabio.com>
-Subject: [PATCH e2fsprogs] mke2fs: add hash_signedness extended option
-Date: Tue, 29 Dec 2026 21:42:04 +0100
-Message-ID: <20261229204204.46106-1-kai@proximabio.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1798589137; x=1799193937;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1+vvCcwRiRhskCLUDvfADDNntL6xK6PrtD+Lr3LdL6E=;
+        b=nOL1ttsEZXGCOtbK//dFEJQm2CPlr4sTehpBdgqF/1ScQzGDicxAdV5XzN2ts8NuwH
+         LW/bq4kbj7PVjij2nBh28DfE18q/rKOt/9NOkUYvxNDI9xW+eRWjsqGUJmwX5WvahFtT
+         36ju8jqq20Xra5UpR+5hK3bb8z4YOaQcXzq6SZwe6ux5wVNhrhNKbqSqOQpFPKOwXAOR
+         C8DpvNNPEx3uRvUSF4qE6vWJj8p9D03/HXiGIy/cAvJIBfHkorzqy9r/UoBmiH6rFL8U
+         Rz6YIhntljFayCwgnbRe2D9Uhoq+Qo+b83N9qXdXirDTdJK9Qq+udjax1g+pO+PVoSNz
+         YGtg==
+X-Forwarded-Encrypted: i=1; AL+hErGfi7PLlviJe6Iyd/xWBkKpFrnIk8smB5Xz/ww4oKxB6c6FwuK4VT3Q0mwJ5Kz5+VjoZMSMf3P/Cxz3@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/rHFqMLeWAUuIqumLAgqHw+tOKeyAdKScEzSLuNp1vrn6/dKd
+	RB3uwuZ39DNd4LHghjuOybRbhtLX8ml7I3VBEPn2LdDHu4aywagQ7CWnxV3jAAASp5hewFTOOg3
+	m0AOCw6wOiFgMb0Pdqu+XYD0ln7wOUuv/UuFwSsnSO1CvoP372z/S6hdvbqQ=
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -94,316 +58,195 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c2ca:b0:588:9171:c74a with SMTP id
+ 5614622812f47-589a2f42e0cmr21825862b6e.36.1798589137480; Tue, 29 Dec 2026
+ 16:05:37 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:05:37 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b344ad1.be6d0952.1f44bd.0023.GAE@google.com>
+Subject: [syzbot] [arch?] [kvm?] BUG: soft lockup in sys_mount (2)
+From: syzbot <syzbot+925ec48073c550eedcaf@syzkaller.appspotmail.com>
+To: jack@suse.cz, kvm@vger.kernel.org, linux-arch@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tytso@mit.edu
+Content-Type: text/plain; charset="UTF-8"
 
-The hash_signedness=signed|unsigned flag allows explicitly configuring
-the directory hash signedness, instead of inferring it based on the host
-signedness of char. With the flag, it is possible to build bit-identical
-filesystems from different host architectures (tested on x86_64 and
-aarch64).
+Hello,
 
-Without this flag, filesystems built on different host architectures
-differ in the signed/unsigned hash flag. If SOURCE_DATE_EPOCH,
-"-U <UUID>", and "-E hash_seed=<seed>" are set, the hash signedness is
-the only remaining difference I observed.
+syzbot found the following issue on:
 
-ext2fs_initialize() now only applies the default signedness if it is not
-already configured. Previously, the default was OR'd with any existing
-value.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-kernelci
+console output: https://syzkaller.appspot.com/x/log.txt?x=10f91839580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=925ec48073c550eedcaf
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
 
-These changes were developed with the assistance of Claude Code (model
-Fable 5.2).
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Signed-off-by: Kai Wohlfahrt <kai@proximabio.com>
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/e592b7e2107f/disk-9c9253b2.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/194ce61e5e54/vmlinux-9c9253b2.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/17c20f101264/Image-9c9253b2.gz.xz
+
+AI-generated root cause summary:
+CPU 0 triggered a softlockup report immediately upon re-enabling interrupts at
+raw_local_irq_restore(flags) in lock_acquire() (called via fast_dput() from
+do_lock_mount()), while CPU 1 was waiting in csd_lock_wait() for CPU 0 to
+acknowledge a kick_all_cpus_sync() IPI from KFENCE's toggle_allocation_gate().
+Inspection of do_lock_mount() and fast_dput() shows no deadlock, preemption
+leak, or uninterruptible loop (and CONFIG_DEBUG_ATOMIC_SLEEP=y would have caught
+invalid atomic context in dput()'s might_sleep()). Thus, the 29-second stall
+while IRQs were disabled inside lock_acquire() is attributable to
+lockdep/sanitizer execution combined with likely hypervisor vCPU preemption on
+arm64 GCE, where kvm_check_and_clear_guest_paused() is an unimplemented stub
+returning false.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=925ec48073c550eedcaf
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+925ec48073c550eedcaf@syzkaller.appspotmail.com
+
+watchdog: BUG: soft lockup - CPU#0 stuck for 69s! [syz.5.782:12036]
+Modules linked in:
+irq event stamp: 1181
+hardirqs last  enabled at (1181): [<ffff8000869b3a10>] __raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:210 [inline]
+hardirqs last  enabled at (1181): [<ffff8000869b3a10>] _raw_spin_unlock_irqrestore+0x38/0x98 kernel/locking/spinlock.c:221
+hardirqs last disabled at (1180): [<ffff8000869b3654>] __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:153 [inline]
+hardirqs last disabled at (1180): [<ffff8000869b3654>] _raw_spin_lock_irqsave+0x2c/0x7c kernel/locking/spinlock.c:181
+softirqs last  enabled at (1060): [<ffff80008013ab20>] local_bh_enable include/linux/bottom_half.h:33 [inline]
+softirqs last  enabled at (1060): [<ffff80008013ab20>] put_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:251 [inline]
+softirqs last  enabled at (1060): [<ffff80008013ab20>] fpsimd_restore_current_state+0x39c/0x9c8 arch/arm64/kernel/fpsimd.c:1780
+softirqs last disabled at (1058): [<ffff80008013a7c8>] local_bh_disable include/linux/bottom_half.h:20 [inline]
+softirqs last disabled at (1058): [<ffff80008013a7c8>] get_cpu_fpsimd_context arch/arm64/kernel/fpsimd.c:234 [inline]
+softirqs last disabled at (1058): [<ffff80008013a7c8>] fpsimd_restore_current_state+0x44/0x9c8 arch/arm64/kernel/fpsimd.c:1773
+CPU: 0 UID: 0 PID: 12036 Comm: syz.5.782 Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+pstate: 63400005 (nZCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : lock_acquire+0x168/0x320 arch/arm64/include/asm/irqflags.h:-1
+lr : lockdep_recursion_finish kernel/locking/lockdep.c:470 [inline]
+lr : lock_acquire+0x148/0x320 kernel/locking/lockdep.c:5945
+sp : ffff8000963e6dd0
+x29: ffff8000963e6e20 x28: 0000000000000000 x27: ffff0000f7c69d80
+x26: ffff800089894338 x25: 0000000000000000 x24: 0000000000000001
+x23: 0000000000000000 x22: ffff0000d4660740 x21: ffff8000811c379c
+x20: 0000000000000000 x19: 0000000000000000 x18: 00000000ffffffff
+x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+x14: 00000000000e68fc x13: 0000000000000001 x12: 0000000000000003
+x11: 0000000000000000 x10: 0000000000000003 x9 : 0000000000000000
+x8 : 00000000000000c0 x7 : 0000000000000000 x6 : ffff8000804a39ac
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff8000804b386c
+x2 : 0000000100000002 x1 : ffff0000f7c69d80 x0 : 0000000000000000
+dump_backtrace(regs = 000000003a7f3915 tsk = 0000000000000000)
+Call trace:
+ __daif_local_irq_restore arch/arm64/include/asm/irqflags.h:175 [inline] (P)
+ arch_local_irq_restore arch/arm64/include/asm/irqflags.h:195 [inline] (P)
+ lock_acquire+0x168/0x320 kernel/locking/lockdep.c:5946 (P)
+ __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
+ _raw_spin_lock+0x48/0x60 kernel/locking/spinlock.c:173
+ spin_lock include/linux/spinlock.h:347 [inline]
+ do_get_write_access+0x904/0x1308 fs/jbd2/transaction.c:1054
+ jbd2_journal_get_write_access+0x1d8/0x214 fs/jbd2/transaction.c:1263
+ __ext4_journal_get_write_access+0x84/0x2dc fs/ext4/ext4_jbd2.c:265
+ __ext4_new_inode+0xf74/0x3368 fs/ext4/ialloc.c:1173
+ ext4_mkdir+0x328/0x9a8 fs/ext4/namei.c:2868
+ vfs_mkdir+0x2ec/0x4cc fs/namei.c:5428
+ ovl_do_mkdir fs/overlayfs/overlayfs.h:267 [inline]
+ ovl_workdir_create+0x2ec/0x6e4 fs/overlayfs/super.c:366
+ ovl_make_workdir fs/overlayfs/super.c:718 [inline]
+ ovl_get_workdir+0x298/0x1340 fs/overlayfs/super.c:878
+ ovl_fill_super_creds fs/overlayfs/super.c:1513 [inline]
+ ovl_fill_super+0x1170/0x3730 fs/overlayfs/super.c:1637
+ get_tree_super+0xb8/0x148 fs/super.c:1360
+ get_tree_nodev+0x2c/0x3c fs/super.c:1380
+ ovl_get_tree+0x28/0x38 fs/overlayfs/params.c:747
+ vfs_get_tree+0x90/0x28c fs/super.c:1881
+ fc_mount+0x24/0xac fs/namespace.c:1282
+ do_new_mount_fc fs/namespace.c:3910 [inline]
+ do_new_mount+0x2a4/0x538 fs/namespace.c:3986
+ path_mount+0x5f0/0xa88 fs/namespace.c:4337
+ do_mount+0xe8/0x148 fs/namespace.c:4350
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount fs/namespace.c:4540 [inline]
+ __arm64_sys_mount+0x33c/0x388 fs/namespace.c:4540
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+Sending NMI from CPU 0 to CPUs 1:
+NMI backtrace for cpu 1
+CPU: 1 UID: 0 PID: 12041 Comm: syz-executor Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:337
+lr : __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:335
+sp : ffff800096027170
+x29: ffff800096027170 x28: fffffdffc38c7880 x27: fffffdffc38c7880
+x26: 0010000000000001 x25: fffffdffc38c7880 x24: 0000ffffb05d4000
+x23: dfff800000000000 x22: 00e00001231e2fc3 x21: ffff800096027640
+x20: 0000000000000000 x19: 05ffc00000020028 x18: ffff8001235c3000
+x17: ffff0001ace733d2 x16: ffff0000c97f3b14 x15: 00000000000000f6
+x14: fffffffffffffff5 x13: 0000000000000001 x12: 0000000000000000
+x11: 0000000000000000 x10: ffff8000960270c0 x9 : 0000000000000000
+x8 : 0000000000000000 x7 : 0000000000000000 x6 : ffff800080cbad38
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff800080a87f98
+x2 : 0000000000000000 x1 : ffff0000c97f3b00 x0 : 0000000000000000
+dump_backtrace(regs = 00000000ab8c009f tsk = 0000000000000000)
+Call trace:
+ __sanitizer_cov_trace_const_cmp8+0x24/0x30 kernel/kcov.c:335 (P)
+ generic_test_bit include/asm-generic/bitops/generic-non-atomic.h:128 [inline]
+ folio_test_head include/linux/page-flags.h:848 [inline]
+ folio_test_large include/linux/page-flags.h:869 [inline]
+ folio_mapcount include/linux/mm.h:2095 [inline]
+ zap_present_folio_ptes mm/memory.c:1783 [inline]
+ zap_present_ptes mm/memory.c:1839 [inline]
+ do_zap_pte_range mm/memory.c:1941 [inline]
+ zap_pte_range mm/memory.c:2043 [inline]
+ zap_pmd_range mm/memory.c:2134 [inline]
+ zap_pud_range mm/memory.c:2162 [inline]
+ zap_p4d_range mm/memory.c:2183 [inline]
+ __zap_vma_range+0x1a7c/0x42fc mm/memory.c:2223
+ unmap_vmas+0x2e0/0x43c mm/memory.c:2292
+ exit_mmap+0x1e8/0x9e0 mm/mmap.c:1315
+ __mmput+0xe0/0x2e8 kernel/fork.c:1192
+ mmput+0x70/0xa8 kernel/fork.c:1215
+ exit_mm+0x13c/0x1f0 kernel/exit.c:586
+ do_exit+0x518/0x1a64 kernel/exit.c:967
+ do_group_exit+0x198/0x238 kernel/exit.c:1123
+ get_signal+0x104c/0x1130 kernel/signal.c:3113
+ arch_do_signal_or_restart+0x288/0x444c arch/arm64/kernel/signal.c:1646
+ __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
+ exit_to_user_mode_loop+0x70/0x17c kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ arm64_syscall_exit_to_user_mode arch/arm64/kernel/entry-common.c:147 [inline]
+ el0_svc+0x12c/0x1d8 arch/arm64/kernel/entry-common.c:798
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+
+
 ---
- lib/ext2fs/initialize.c        | 12 ++---
- misc/mke2fs.8.in               | 13 ++++++
- misc/mke2fs.c                  | 45 +++++++++++++++++++
- misc/mke2fs.conf.5.in          | 14 ++++++
- tests/m_hash_signedness/expect | 28 ++++++++++++
- tests/m_hash_signedness/name   |  1 +
- tests/m_hash_signedness/script | 80 ++++++++++++++++++++++++++++++++++
- 7 files changed, 188 insertions(+), 5 deletions(-)
- create mode 100644 tests/m_hash_signedness/expect
- create mode 100644 tests/m_hash_signedness/name
- create mode 100644 tests/m_hash_signedness/script
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/lib/ext2fs/initialize.c b/lib/ext2fs/initialize.c
-index 1cde1693..a0ffebda 100644
---- a/lib/ext2fs/initialize.c
-+++ b/lib/ext2fs/initialize.c
-@@ -574,11 +574,13 @@ ipg_retry:
- 	free_blocks &= ~EXT2FS_CLUSTER_MASK(fs);
- 	ext2fs_free_blocks_count_set(super, free_blocks);
- 
--	c = (char) 255;
--	if (((int) c) == -1) {
--		super->s_flags |= EXT2_FLAGS_SIGNED_HASH;
--	} else {
--		super->s_flags |= EXT2_FLAGS_UNSIGNED_HASH;
-+	if (!(super->s_flags &
-+	      (EXT2_FLAGS_SIGNED_HASH | EXT2_FLAGS_UNSIGNED_HASH))) {
-+		c = (char) 255;
-+		if (((int) c) == -1)
-+			super->s_flags |= EXT2_FLAGS_SIGNED_HASH;
-+		else
-+			super->s_flags |= EXT2_FLAGS_UNSIGNED_HASH;
- 	}
- 
- 	ext2fs_mark_super_dirty(fs);
-diff --git a/misc/mke2fs.8.in b/misc/mke2fs.8.in
-index 7e328875..cf0c612f 100644
---- a/misc/mke2fs.8.in
-+++ b/misc/mke2fs.8.in
-@@ -250,6 +250,19 @@ In the default configuration, the \fIstrict\fR flag is disabled.
- Use the specified UUID as the seed for hashing, rather than generating a
- random seed each time. Intended for use with reproducible builds.
- .TP
-+.BI hash_signedness= signedness
-+Record in the superblock whether directory hashes are computed by
-+treating the characters of a file name as
-+.B signed
-+or
-+.B unsigned
-+values.  By default this follows the signedness of the C
-+.I char
-+type on the system where
-+.B mke2fs
-+was built, which differs between architectures.  Intended for use with
-+reproducible builds.
-+.TP
- .BR lazy_itable_init [ = < 0 " to disable | " 1 " to enable>]
- If enabled and the \fBuninit_bg\fR feature is enabled, the inode table will
- not be fully initialized by \fBmke2fs\fR. This speeds up file system
-diff --git a/misc/mke2fs.c b/misc/mke2fs.c
-index d96cd648..d72d8428 100644
---- a/misc/mke2fs.c
-+++ b/misc/mke2fs.c
-@@ -845,6 +845,26 @@ static int set_os(struct ext2_super_block *sb, char *os)
- 
- #define PATH_SET "PATH=/sbin"
- 
-+/*
-+ * Select the signedness of the directory hash. Returns non-zero if an invalid
-+ * option value is passed.
-+ */
-+static int set_hash_signedness(struct ext2_super_block *sb, const char *str)
-+{
-+	__u32	flag;
-+
-+	if (strcmp(str, "signed") == 0)
-+		flag = EXT2_FLAGS_SIGNED_HASH;
-+	else if (strcmp(str, "unsigned") == 0)
-+		flag = EXT2_FLAGS_UNSIGNED_HASH;
-+	else
-+		return -1;
-+
-+	sb->s_flags &= ~(EXT2_FLAGS_SIGNED_HASH | EXT2_FLAGS_UNSIGNED_HASH);
-+	sb->s_flags |= flag;
-+	return 0;
-+}
-+
- static void parse_extended_opts(struct ext2_super_block *param,
- 				const char *opts)
- {
-@@ -918,6 +938,19 @@ static void parse_extended_opts(struct ext2_super_block *param,
- 				r_usage++;
- 				continue;
- 			}
-+		} else if (strcmp(token, "hash_signedness") == 0) {
-+			if (!arg) {
-+				r_usage++;
-+				badopt = token;
-+				continue;
-+			}
-+			if (set_hash_signedness(param, arg) != 0) {
-+				fprintf(stderr,
-+					_("Invalid hash_signedness: %s\n"),
-+					arg);
-+				r_usage++;
-+				continue;
-+			}
- 		} else if (strcmp(token, "offset") == 0) {
- 			if (!arg) {
- 				r_usage++;
-@@ -1227,6 +1260,7 @@ static void parse_extended_opts(struct ext2_super_block *param,
- 			"\tencoding=<encoding>\n"
- 			"\tencoding_flags=<flags>\n"
- 			"\thash_seed=<UUID for hash seed>\n"
-+			"\thash_signedness=<signed|unsigned>\n"
- 			"\tquotatype=<quota type(s) to be enabled>\n"
- 			"\tassume_storage_prezeroed=<0 to disable, 1 to enable>\n\n"),
- 			badopt ? badopt : "");
-@@ -2670,6 +2704,17 @@ profile_error:
- 				e2p_get_encoding_flags(encoding);
- 	}
- 
-+	/* Extended options, parsed below, override the profile setting */
-+	tmp = get_string_from_profile(fs_types, "hash_signedness", NULL);
-+	if (tmp) {
-+		if (set_hash_signedness(&fs_param, tmp) != 0) {
-+			com_err(program_name, 0,
-+				_("Invalid hash_signedness: %s"), tmp);
-+			exit(1);
-+		}
-+		free(tmp);
-+	}
-+
- 	/* Get options from profile */
- 	for (cpp = fs_types; *cpp; cpp++) {
- 		tmp = NULL;
-diff --git a/misc/mke2fs.conf.5.in b/misc/mke2fs.conf.5.in
-index 09f57441..6296ca56 100644
---- a/misc/mke2fs.conf.5.in
-+++ b/misc/mke2fs.conf.5.in
-@@ -348,6 +348,20 @@ accepted are:
- and
- .IR tea .
- .TP
-+.I hash_signedness
-+This relation specifies whether directory hashes treat the characters
-+of a file name as signed or unsigned values.  Valid values are
-+.I signed
-+and
-+.IR unsigned .
-+If it is not specified, the signedness of the C
-+.I char
-+type on the system where
-+.BR mke2fs (8)
-+was built is used.  It can be overridden with the
-+.B hash_signedness
-+extended option.
-+.TP
- .I flex_bg_size
- This relation specifies the number of block groups that will be packed
- together to create one large virtual block group on an ext4 file system.
-diff --git a/tests/m_hash_signedness/expect b/tests/m_hash_signedness/expect
-new file mode 100644
-index 00000000..d6fcdf3f
---- /dev/null
-+++ b/tests/m_hash_signedness/expect
-@@ -0,0 +1,28 @@
-+mke2fs.conf: default
-+mke2fs -q -F -o Linux -b 1024 -E hash_signedness=signed test.img 1024
-+Exit status is 0
-+Filesystem flags:         signed_directory_hash
-+mke2fs.conf: default
-+mke2fs -q -F -o Linux -b 1024 -E hash_signedness=unsigned test.img 1024
-+Exit status is 0
-+Filesystem flags:         unsigned_directory_hash
-+mke2fs.conf: hash_signedness = signed
-+mke2fs -q -F -o Linux -b 1024  test.img 1024
-+Exit status is 0
-+Filesystem flags:         signed_directory_hash
-+mke2fs.conf: hash_signedness = unsigned
-+mke2fs -q -F -o Linux -b 1024  test.img 1024
-+Exit status is 0
-+Filesystem flags:         unsigned_directory_hash
-+mke2fs.conf: hash_signedness = signed
-+mke2fs -q -F -o Linux -b 1024 -E hash_signedness=unsigned test.img 1024
-+Exit status is 0
-+Filesystem flags:         unsigned_directory_hash
-+mke2fs.conf: default
-+mke2fs -q -F -o Linux -b 1024 -E hash_signedness=bogus test.img 1024
-+Exit status is 1
-+Invalid hash_signedness: bogus
-+mke2fs.conf: hash_signedness = bogus
-+mke2fs -q -F -o Linux -b 1024  test.img 1024
-+Exit status is 1
-+Invalid hash_signedness: bogus
-diff --git a/tests/m_hash_signedness/name b/tests/m_hash_signedness/name
-new file mode 100644
-index 00000000..b2ce6064
---- /dev/null
-+++ b/tests/m_hash_signedness/name
-@@ -0,0 +1 @@
-+mke2fs directory hash signedness selection
-diff --git a/tests/m_hash_signedness/script b/tests/m_hash_signedness/script
-new file mode 100644
-index 00000000..259ff56f
---- /dev/null
-+++ b/tests/m_hash_signedness/script
-@@ -0,0 +1,80 @@
-+OUT=$test_name.log
-+EXP=$test_dir/expect
-+CONF=$TMPFILE.conf
-+
-+#
-+# Create a file system with the given mke2fs.conf hash_signedness
-+# setting (or "none") and extended options (or "none"), then report the
-+# directory hash flag recorded in the superblock.  The stock filter.sed
-+# drops the "Filesystem flags:" line because it normally depends on the
-+# signedness of char on the build host, so it is extracted by hand.
-+#
-+hash_signedness_test()
-+{
-+	if [ "$1" = none ]; then
-+		MKE2FS_CONF=$MKE2FS_CONFIG
-+		echo "mke2fs.conf: default" >> $OUT
-+	else
-+		cat > $CONF <<-ENDL
-+			[defaults]
-+			base_features = sparse_super,filetype,resize_inode,dir_index,ext_attr
-+			blocksize = 1024
-+			hash_signedness = $1
-+		ENDL
-+		MKE2FS_CONF=$CONF
-+		echo "mke2fs.conf: hash_signedness = $1" >> $OUT
-+	fi
-+	if [ "$2" = none ]; then
-+		MKE2FS_EOPT=
-+	else
-+		MKE2FS_EOPT="-E $2"
-+	fi
-+
-+	echo "mke2fs -q -F -o Linux -b 1024 $MKE2FS_EOPT test.img 1024" >> $OUT
-+	MKE2FS_CONFIG=$MKE2FS_CONF $MKE2FS -q -F -o Linux -b 1024 \
-+		$MKE2FS_EOPT $TMPFILE 1024 > $OUT.mke2fs 2>&1
-+	status=$?
-+	echo Exit status is $status >> $OUT
-+
-+	if [ "$status" = 0 ]; then
-+		$DUMPE2FS -h $TMPFILE 2> /dev/null | \
-+			sed -n -e 's/ *$//' -e '/^Filesystem flags:/p' >> $OUT
-+	else
-+		sed -n -e 's/^.*\(Invalid hash_signedness\)/\1/p' \
-+			$OUT.mke2fs >> $OUT
-+	fi
-+	rm -f $CONF $OUT.mke2fs
-+}
-+
-+rm -f $OUT
-+
-+# The extended option selects the flag regardless of the build host.
-+hash_signedness_test none hash_signedness=signed
-+hash_signedness_test none hash_signedness=unsigned
-+
-+# So does the mke2fs.conf relation.
-+hash_signedness_test signed none
-+hash_signedness_test unsigned none
-+
-+# The extended option takes precedence over mke2fs.conf.
-+hash_signedness_test signed hash_signedness=unsigned
-+
-+# Anything else is rejected.
-+hash_signedness_test none hash_signedness=bogus
-+hash_signedness_test bogus none
-+
-+rm -f $TMPFILE
-+
-+cmp -s $OUT $EXP
-+status=$?
-+
-+if [ "$status" = 0 ] ; then
-+	echo "$test_name: $test_description: ok"
-+	touch $test_name.ok
-+else
-+	echo "$test_name: $test_description: failed"
-+	diff $DIFF_OPTS $EXP $OUT > $test_name.failed
-+fi
-+
-+unset -f hash_signedness_test
-+unset OUT EXP CONF MKE2FS_CONF MKE2FS_EOPT
--- 
-2.54.0 (Apple Git-157)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
