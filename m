@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686208;
-	b=e9jObSJvUBMxDIg8jbJ/2coPDCC5O1gz8dQhoJaFvw1gqcPrVfqCR6QMMETObCDHoWIL
-	 NZ6MSanW/e/QF/+SCb0s7CXYKNtLpwYJZmoqhEwCBsdpVdp8J8trMnYzeIA6Ept+qH8y7
-	 3mMaKKCT0CKljKrkLrov1+FucxfjsdN/ETXAVZoKb5EpwlpNgObltEajViYmnoUM1H7+W
-	 eys+Un1S+ZOCYlYqhotnBVyEOqzok0vXHCyUVgIrbhmMahVSFLuSI9nYQP1Zh9gNxIMmp
-	 hj2d6n2zNwAcZFSsat7pPFelSsMtJDAE2N75rDf6zgLzD5QZ1llb7D5Wk9sqBtRv5lg==
+	t=1798696831;
+	b=3om4QD6elvi8lC9iDyMIhtRRxc2j66TdiUS/s1jpdY/+tS/ZncuXiXMDelutpM4ZGlk0
+	 BMhb1l1tNciHL6UwJrPcgbJQe9HMXc+dcBeW8vhRI0GxtvPdFRVYHUMOGzsra4O/2+yTI
+	 zEV60PkPwJgGAURnS+3SHGcdvAXxStmReaT9t/x0nN/QTZSUtt8u5rniZAdq9lTt6KsMF
+	 Ih/TnbthDneHrQZvhL7hodoCNiAcV8ki8iUr0e1t52PHhsV9T9SCsrTFOwzaAroqLx2bi
+	 v2sDzOBmka+QAMxZFB6XbvM4HdvHcnBVgykcacZHbQ1B4+MHfPQXxq2NTi0Lrf0oxvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686208;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YBNVvMTZrOzypoBVK6YCZNZGuCW7Q0h3wk+2od65PVc=;
-	b=RgdJsYDdLBppuGkTKXyw4cInrEB9UzJGlJ1RliQixN1XbarMCC4OVoZt0GG0O/t4YZmR
-	 gcZzKM8auOJIylXzRwTiYnHrg9ygZAknEfllvYUxUEypEW5iMXVvitCLriXU0gXyP03KG
-	 xVL2dkyf7s8jfofKseYzkGRVl5rAObWxTL/Kfk/cFQwvkEIkfG10Kc8TNbDM2dCN8NMhI
-	 pyoEX+fyn/wL347SM1FYr9xKqwONi1+jiCm3lXoSz8xaag+H5nOCc2EZ6aYSm+aHT+0m8
-	 jE/pwlFZ2l7lX6Qrw+Hp8IL7wPzEAZASRu9bGDIEDmp2Yb7hlzCC+i6gEkiAMuKbmpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696831;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=InSpsmsOUcyfQ0a5vRy8jnY+o20C4/Y4S2ta59ATlN0=;
+	b=gph3HdELEUh6QCzlRcPhimKvrcG8UFBAJGOpkh76zo3z2bn1+HZqgfJ4Vl0sXhDX+1Er
+	 J7Ykc5KgkBdSa1Xfvr7nt+Z+iwjW0RQgukF07r7MLwF5f/+r3t/aGURk5Vb+53yzLq90/
+	 hbUbZ6qvxNfTxC4pWII/qfD1zbpiN6TO8e8mq5KlqPixiCnDmqnWHIned9L9JmlLO3ENZ
+	 s8HcOgZXKM1Ff/3qRkA2qM3z1wwb9JrHeMFhgpuBn+JVjWCLd5cCrfbN9dhYfPLtbJHAW
+	 EDOBDHgNxs6ZKvRnDXqZniTlsXVjuuOGMHF4qWkoZcwTt1KS8xMoLYagvymxHd9Zk7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ej2F4HU/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LohgS3cq;
+	arc=none smtp.remote-ip=91.218.175.62
+Received: from out-62.mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FCF606A31F
-	for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 03:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2F7606A683
+	for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 06:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2F7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej2F4HU/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C9951F000DA;
-	Thu, 31 Dec 2026 03:03:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798686207;
-	bh=YBNVvMTZrOzypoBVK6YCZNZGuCW7Q0h3wk+2od65PVc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ej2F4HU/q+N5ua2A1HQDt4cUQPy8XT08pIpTGA9w7z5GzCYNDMuR1TCai5ZFmPdUv
-	 ZHaXwhcubCqjZorwkB5WKiO3saPiaCBDNwETiwJUvqS6TEb4TAQNeIScB83+a0J1yK
-	 UJd/Nzf7WCOaaG0B1sCYsX323iSF6TDdoA0HR79uauZ8ucBDm2oNAI9TxtoJIFLyVv
-	 YCbc3y+QaLbsvhZT70l3YEeXzhFD4vsSNXvRnshrHAD4SQ+mt8ejGsuz64oTllf/mP
-	 Duyo7isp6nyMlG6PdEaFNv+B6HX/CWsDqUQW9Pwp/80oaB5618J/HrIjOsbFSHUtTP
-	 RRZljZkGh6K/A==
-Message-ID: <sashiko-outbox-293512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: fix fdatasync(2) after moving extents
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miroslav Cimerman" <mc@raidlab.org>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261231024837.4017128-1-mc@raidlab.org>
-References: <20261231024837.4017128-1-mc@raidlab.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LohgS3cq
+X-Envelope-To: linux-ext4@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dD79IJszIwplNlJBUfXjqeAXDf1hXBXYjSrpwjOJcf8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798696827; v=1; x=1799301627;
+ b=LohgS3cq+kmQEUhoK8Pi70TumcwPwZpuNp21C3cRFqAVxC+JBqokSBGFXYoRsf4E6p/nG6E1
+ TUEkkSCnRDTOxrMdY1rxqEoT1hJSVa1Zk0ghYgUyg79f/j1Hils4yuSiBgsQdLSnmc21yr4r5d6
+ hssFQMxIPfmGEyEgNE+kxxfU=
+X-Envelope-To: linux-ext4@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 01876cb289700161;
+	Thu, 31 Dec 2026 06:00:25 +0000
+X-Mizu-Trace-ID: 01876cb289700161
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <af1dd6cd-8233-4f39-b1c8-79bdfc442eb9@linux.dev>
+Date: Thu, 31 Dec 2026 14:00:15 +0800
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,57 +58,73 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:03:27 +0000
+User-Agent: Mozilla Thunderbird
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, Eric Biggers <ebiggers@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>, fsverity@lists.linux.dev,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ext4: don't enable verity on inodes using the buffered
+ iomap path
+To: sariorkunemin@gmail.com
+References: <20261209-ext4-verity-iomap-v1-1-63635f0b4fbd@gmail.com>
+Content-Language: en-US
+From: Baokun Li <baokun.li@linux.dev>
+In-Reply-To: <20261209-ext4-verity-iomap-v1-1-63635f0b4fbd@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: ext4_swap_extents() skips fsync tid update for inode2 on
-  error
---
+On 2026/12/9 05:16, Orkun Emin Sarı via B4 Relay wrote:
+> From: Orkun Emin Sarı <sariorkunemin@gmail.com>
+> 
+> ext4_enable_buffered_iomap() skips inodes on file systems with the
+> verity feature, but the feature can be set later with
+> EXT4_IOC_SET_TUNE_SB_PARAM. Inodes already set up keep ext4_iomap_aops.
+> FS_IOC_ENABLE_VERITY on such an inode then writes the Merkle tree with
+> pagecache_write(), which calls ->write_begin. ext4_iomap_aops has none,
+> so the kernel calls a NULL pointer.
+> 
+> Reject these inodes in ext4_begin_enable_verity().
+> 
+> Found with AI-assisted code review (Claude Code).
+> 
+> Fixes: bdcbb0f19e92 ("ext4: partially enable iomap for the buffered I/O path of regular files")
+> Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 
-commit 8473b22bea3391d966f80c748efce4b23049f8ad
-Author: Miroslav Cimerman <mc@raidlab.org>
+Nice catch. Feel free to add:
 
-ext4: fix fdatasync(2) after moving extents
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
 
-This commit updates the fsync transaction tracking for both inodes in
-ext4_swap_extents() after extents are swapped, so that fdatasync(2)
-waits for the transaction to commit.
+> ---
+> Regression in v7.4-rc1 only. Needs the buffered_iomap mount option and
+> CAP_SYS_ADMIN to set the verity feature at runtime. No reproducer was
+> run; build-tested with LLVM=1 W=1 and FS_VERITY=y.
+> ---
+>  fs/ext4/verity.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/fs/ext4/verity.c b/fs/ext4/verity.c
+> index 56fe3e5b33..645ff5a6a8 100644
+> --- a/fs/ext4/verity.c
+> +++ b/fs/ext4/verity.c
+> @@ -83,6 +83,10 @@ static int ext4_begin_enable_verity(struct file *filp)
+>  	if (IS_DAX(inode) || ext4_test_inode_flag(inode, EXT4_INODE_DAX))
+>  		return -EINVAL;
+>  
+> +	/* pagecache_write() needs ->write_begin, which ext4_iomap_aops lacks */
+> +	if (ext4_inode_buffered_iomap(inode))
+> +		return -EOPNOTSUPP;
+> +
+>  	if (ext4_verity_in_progress(inode))
+>  		return -EBUSY;
+>  
+> 
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261208-ext4-verity-iomap-14aaf03b43da
+> 
+> Best regards,
+> --  
+> Orkun Emin Sarı <sariorkunemin@gmail.com>
 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index b65b0261ee5c3..b5f3709a1ea6b 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -6159,6 +6159,10 @@ ext4_swap_extents(handle_t *handle, struct inode *=
-inode1,
->  	}
-> =20
->  errout:
-> +	if (replaced_count) {
-> +		ext4_update_inode_fsync_trans(handle, inode1, 1);
-> +		ext4_update_inode_fsync_trans(handle, inode2, 1);
-> +	}
->  	ext4_free_ext_path(path1);
->  	ext4_free_ext_path(path2);
->  	return replaced_count;
-
-[Severity: Low]
-Can this skip updating the fsync transaction for inode2 if the second
-ext4_ext_dirty() fails on the first iteration?
-
-ext4_ext_dirty() dirties inode2 before inode1 and before replaced_count
-is incremented.  When inode1 has a depth-0 extent tree, ext4_ext_dirty()
-calls ext4_mark_inode_dirty() -> ext4_reserve_inode_write() ->
-ext4_get_inode_loc().
-
-If ext4_get_inode_loc() fails under errors=3Dcontinue, the journal handle
-is not aborted and inode2's swapped extent stays in the live transaction.
-Jumping to errout with replaced_count =3D=3D 0 leaves i_datasync_tid stale,
-so a later fdatasync(2) on inode2 will not wait for that transaction.
-
-Calling ext4_update_inode_fsync_trans() right after each ext4_ext_dirty()
-succeeds would avoid this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231024837.4017=
-128-1-mc@raidlab.org?part=3D1
