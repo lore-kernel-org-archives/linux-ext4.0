@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672013;
-	b=MVvGVNvYqMODzmeYr9a+xppzJyflVqtFL/iVcElWIAPG4AUJvqOt4kIEoPq4Er2Yokv9
-	 FWY5JpG0tKpAN45ntbxFW9LTMmDX8ay2xbsXHjCIC/qZYuomczaqqvLaNtwdC2f+Gddox
-	 gRqgZULdicQrOsc6Pqc36a2ZhW1chQc2atz3iIz9UZmTVdXxnPIuM+O7ZuuCDG+8203QJ
-	 fXgiIYpbs/RIR7/a42wJRR+O1BUxZZvKqR6B/dupf7kDp/P6So4P69iT+vqYkY9RsHv2p
-	 e4HAFnPtETgfOKWV76M/Rs8tB5fiN5MLVlCOPHivh5Jduy8S2z0JYwl4J9Wk3fiijsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672013;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798679957;
+	b=EmyBG519NjI14qGdXf2TxQnFpm3KvtuglrPLIqE1gEarHFDTEaOJjZHH/pozatwOkiqQ
+	 MZqplaeKuzYfdjF+bfKleodptpBVTTrzWuaTci33gkJ4P2xq4gAcGvBgZddnV8P9gPmr4
+	 sXMVUA7Rk/5/pTnAw1B0c4ORt8su/7C2PJXTsAIS5Y/bqZPQaamsKfCw/ZMc0rJJn9xLV
+	 jDj/3ZQCHiHTxu+jaSBQ3+i3NwsGLvYYaD9BRhjeNJCafdV8EjfSj49zBiyt1vP+SU7dG
+	 AxtVmvovFC9ZV23D83Ab+/03PXBBLIvnqcacNUwkQnbRhh87DexGJJrb9vVGXm+4mBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=SfiA6genkpEp2SGlPoGw9bLOs4jWX7R3GifKjEXpe08=;
-	b=EHLK5Iw8GRExzxxTRJJjqs9vi3lXPufQfzmwcnOIZCm/dvoqEdSS7d96yg4E7VMEn6rh
-	 +PWxUC6lvt0QuM39SSpnuzhuR+btM8tZa7sKfvyen4ypT8E89tVZPdz7sjXK8ewsiO4Ag
-	 eCAaQzHqv8eshU/LSU6jRKopp6k42LGr4MG/RUMU3Bp4Lwy7aUo/cT1CwUgJ1lRQhTupo
-	 dZ5/2KD2nNMZjSfyDk3p0KSTtpXcHf03XPpjoCE/ZYIMO8wgRtPC+B6oJOgk68W5Nwzom
-	 ONSqg6OgnOvt7w4JelcxnS1hu4meIepn4WEYSK/2Z2ILPchVxHWFpaDnCzWMlADttdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b9aESZDU;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=rT6LdPBRY6nGs2RIJjk7q26HlSEGgRtghyyK6k47K2M=;
+	b=ohLJD//WLRAUQZYyy3kOFn0Q7f/oQieYRwyGadhewBwEewkxxYxWCNv9tCQRUc4y3DUq
+	 u6e97ulL2HFxjcwfXTNp96HfFJeuQ3kpgIs/op6sc/Xx+2GYeXazU+nC+Yh9w2EHal27J
+	 wzQW4Hz93B/zljJqbFA3SDFXGRScvo/zzv+Q4TXvt10SgeWfsTXNuhkJHWWZYDhJadR3N
+	 5IZurzjM4r7Ls1Se/P688g6PAc4OhbND5L1buUooNWKol3jv+wEnOa3dxj4mak4U46u9g
+	 6KnvsQN636Zz1Z+bRW0k7Tkx/Lj6PYgl2CVwClm7J/IBVqXuCnMhS+bktNaaiaE4Sdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=drpetric.com;
+	spf=pass smtp.mailfrom=petric.cc;
+	dkim=pass header.d=drpetric.com header.i=@drpetric.com header.a=rsa-sha256 header.s=google header.b=XK66nnif;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA112606A683
-	for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 23:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA112606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698E9606A683
+	for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 01:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698E9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=drpetric.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=petric.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b9aESZDU
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so1714488a91.0
-        for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 15:06:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=drpetric.com header.i=@drpetric.com header.a=rsa-sha256 header.s=google header.b=XK66nnif
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-68253fd6136so2521740d50.1
+        for <linux-ext4@vger.kernel.org>; Wed, 30 Dec 2026 17:19:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798679956; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SKMju9QX4WgndkUQJ4jcJDDRDpaejgZ7XMhXqAiwdek1TL3pcu5FCRWJ0NuxKOQZ8h
+         yn9To4ZYzeveK/JBCE9wPfOcNM28dk+CRFO62dGhG1ANe0F5XOisASRMajE6PWLSGG/c
+         XQYrivr1oI5aDP8meOWCJXMDr14Lo1cOG2xg+1+QtplDGJIAG+Mfg71ilvp1IJ1Zv1r/
+         vCtTWPZ2QhIUhMv2wQQtkO7tN71BXn+UduKRP+XZBmxIiCPyyI2FejmfSRnRvwX/vh7Y
+         BS9pDL1c8OITRGFdLcHp1WRMoNVsJAFo6DXYgR4ms3YpkfyUNh6tB7etyhN2mXvvhTjX
+         Kekg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=rT6LdPBRY6nGs2RIJjk7q26HlSEGgRtghyyK6k47K2M=;
+        fh=3BlrdbZkw/bCzZYBsacabbmlBDjp3aGZ/ZhmGiNR8iE=;
+        b=oSeWIIqroJA5iVMAen2W3ylZ64MI/O0S2OI6yilDxSKmoQmLwgrE5uD6AAL3sfh653
+         rAi4izu8/MgFBuaXrgfHr3S4OE6dWhaTULY9PRsVKCh8UOj/1SUdn4CA5cY6VHOuojt5
+         4uMpSSqWKgJmu9pcbfzp+pgrNL2GlmDeysfwJ/0QzuFCU9L52dUzjnSl6fkf8uswedyW
+         AOdx/quYSOgjJVk0B8s57s33qByyFGbJtVQW5V+BwoUiZISaKJP+yqIK+aM8T8u8Xymp
+         c6bhrYxLdBwAz6ty269HZGXQxFvSKxoMzTdD4DAMGqTXOIFZlTQCCWw5xHgkK7wktZ0Z
+         fkKw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1798672012; x=1799276812; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SfiA6genkpEp2SGlPoGw9bLOs4jWX7R3GifKjEXpe08=;
-        b=b9aESZDUpC09+SwAKi06/r89dhy+u1lMX8MaczzNxwvygnumuOp/JGBYcJLEWSdHvD
-         zQf+Sun93hUiTpUOoxCfo+HKeP6TNzmf08F+DAPrmJPHRh9h6foM0gwzTe1CJM3XNe15
-         MEqiObwnAcE228ofgTRN1G83AtblI6huDlHGLqgmwFrEOcZfmv7LEEmdfaAzQ4cx/n3c
-         zPh1dB7XtseWdE+iReKrsyB31nh4WaV6sWTX023xat1MXGfVJrBAskgS2KXtvnGn8Bpi
-         EEa0JxjJVCX9QAvph/VloqfejJTYf8g1KIDv7j4aqtlBjyXU76eFES+FSUMv4ZDzPoDK
-         e0EQ==
+        d=drpetric.com; s=google; t=1798679956; x=1799284756; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rT6LdPBRY6nGs2RIJjk7q26HlSEGgRtghyyK6k47K2M=;
+        b=XK66nnifbEG30wWZs4jsiS1HQJmhjrq1WinEtDHqLhqoYgrPw2UwkQNMw4f5n1Hoju
+         7wSrSIigts2T0d0eKWjCWAUgRNOWleKRBqmbcmmOpJ9wep0AoD57PELJtMMcU+ednLwE
+         P5b4x3Z/OgQiPbdOUGvw3WTPuKRvb/x8ufq3qe4jExERag4a4LGbSMVpXefcW0On0cuN
+         tuaQ9y7w4Me1M8cNW54b15UXEG4uLnC5HOdi9GRiUvtwy5ZDFi9u0gECO+TjwOCUhgr5
+         VeUspVg+z7eJirq+f8bS+akURGR2b6sVVDBPLFXy0fMyQMn26hH+/eyDzzFNwvYiVC55
+         /tEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798672012; x=1799276812;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SfiA6genkpEp2SGlPoGw9bLOs4jWX7R3GifKjEXpe08=;
-        b=HBTSo60tY8J+4c292Ef+dNvW7C3OyildX3xFxEvVP6H0m57L3fhQ5PE96SO+RsLXzh
-         r2DO76LiuspVWikRcRpepsFrf7sRVpOwxQHmcdGyiGF0kOZ3HU6dn3kpBOJGxPGPYuOF
-         4//ivaspwfXfVBUQTdnPxk2mqyTe8sRVTo9giY/uxxGLy8mGglobh9V9B7VrxcFIq6s0
-         OihyuQXI73TS5VGEIWWw920W9EtNbevLhPWxSKBqSYWnPBgBz0ahlDNmKNwxQzXhwBqi
-         HtmC8kSbVrxGvCL2I8m1YU2+6IGeb+JoEJ1ajjZV1LKTUfQ6ZyMDCcXJGz1ciBQpRw1k
-         8zNg==
-X-Forwarded-Encrypted: i=1; AL+hErFtpKfiDWXl13eMRPjb/T4KIwOPej1x+SfjuWZOQqXik6Z3GSAHFJbgbFwfgEst/WQ8fbdIxo72kXCK@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaHDkxKejyO8QH/jaZj1kmCZt7FhliQMNNIFGocyvG/wP8tmwS
-	afCvYZeiEjfJrr0JHkCKqYlEwuHREzjkNuL2q5GMQnoOd1mD491UHw+GTrEyvon2tbg=
-X-Gm-Gg: AZFdTZf+JXcLYrrLmMeK2e4YGa/sajWBQ2HacOSKnH/RK5LebcsRTeyQKzFArIq6cT+
-	tJS2zRFWL8sLlGDbnErE11IVDBIP/vLuV/WNudEafFNQIcCSINlF57tCdAFOBpzF4Jzy/DSp1px
-	dnuUyofM6Z3lhCOHeAkbWSePuR3tovRZ2SzSDAm3qzPSHbyY1ZvLx1mozRT2AhTmJDL9ycQaVMD
-	ZAbj6a+EFr3BFlTFsmnAyGewqaeo5vBIHy6mBv960+Jt76f6H/H+bIbpiU0ptYYTZFJWf1loHm+
-	a2M+wdBLnTZ9v3z9TtkzKn/dHXv0X8ZFCE8VuSxguvxFCF00PyCZJJxRJRT603/YribhC/F/uY6
-	SfHgMVt121oFL6Pl9GV4EQ4keLZ93lfW2B2gXmHvbltXkAJmhdgS0QHTMQnhzshHU8+/qtZjV0g
-	PCgl9UTB5vXGFcKvJ+Z2swZc8r+dfQx3drBW3BwDuD3MVXVGFt/9P7APf9+YVmZHXjawOJNbq+s
-	poeHp9eQ30q8C63W2gH59sNJoqLjdVO2xSa4IKm5ygyPGcxylTezwFGAvCNuITpuTZ6GVqDeYgX
-	lLwipwGj8OZOsNtVkad6D857tanOa/e/q5KNOuq8SSUxLKI/Qr8eLlJOm+dnhF3ZHYrQ0+7cUd5
-	UcyW1gBCyOSLk7zt0DlQ+xiJZqDDc
-X-Received: by 2002:a17:90b:562f:b0:3bc:587a:3adf with SMTP id 98e67ed59e1d1-3bc587a42cdmr11259063a91.65.1798672012177;
-        Wed, 30 Dec 2026 15:06:52 -0800 (PST)
-Received: from smtpclient.apple (S0106ac4ca5ff81bc.ek.shawcable.net. [174.0.78.230])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcaa9cb2bfsm14498434a91.3.2026.12.30.15.06.50
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 30 Dec 2026 15:06:50 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+        d=1e100.net; s=20260707; t=1798679956; x=1799284756;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rT6LdPBRY6nGs2RIJjk7q26HlSEGgRtghyyK6k47K2M=;
+        b=Hde+x+4CzUU3QcJkoM9g+CWB37V4YXHgIcffbHeoMzgqpiVAPyO4aflpLDBi4UmDQz
+         yxOG+gwHA1NDNgAhTcR8DQkeHi/LTEaJqewfVxskI3epb082RyV4QwH7Ms2HZgVPdrlr
+         hzQlxB4BjdELmiUXZvuI/YcRs40zEUs3J08qYXijm/WB15hR92jalPoNzGFIC4s3fkNR
+         AtcY0C/bZI1UzKVe7iQBLYjEUeMFr8RPYgHLxKaV0oKZgLw1jNEy1276r6e0ImoJB/Gb
+         z44PpZGzIrblOXHC+6+dKrtxp5GYFQAT6YmEObYRlCycqiN64lR8mZOKDl4STqq94402
+         BsBA==
+X-Gm-Message-State: AB4q+uFjuFQfqtchSVv1U+zq2LoCzanxAsF1YjGFRXMWflWJOPqE3z5F
+	PEBs1tLifn+xB2Vtbp41T4FClT2RUm+7ds0zITAPDegi0Lk4BnJWGDM8vM73e6UHeD19M/DcVck
+	xente3gIFAFOrxbBrCTdBkxwfrrxvUzNMH71cIhDgQRWr6ReNQvqOrVLXMbLr
+X-Gm-Gg: AZFdTZfJtdAdzPgVfNV5KbeEkXi2bbfP4/pB6o8ILgC68gKHn4pRl8iMI1pni/VbMJY
+	V75Gi+LQknuPpPQu9Tt58fUxqpnNDv4nzb5vBhgaaFwp0D2QkfkBqRcnPIYjmq7uRreJxHYLgvL
+	3NbxViIAxgfu9IGres2wO0qHkAcMXLLYRFuJjClxgNwUMgDwhLlSVZVhlNuGj0H8FzxbNBwBhWV
+	EIg3KLI+DjO8H/mz4gvE5HAgGLrTExLgof14w1KisjR8LJEmIRc8n2lfvfa6NhwmgoNMubrcCpI
+	HNAtfU2TpdP6xvqEsSUsiMzSpvTeD56zYB4oaPQPlgqoUkgkt8G2vNOnQDnaUPhUebdeGkIhEPn
+	sJgmnRCW8L5x99cDcDQU5GqdINRc+FMgGjw/00dxYZXQAPMZJHsB2wdRGV1EXaee5b4n7wZVetI
+	ybRW/bCNsjUvKz0+rZnKGsGatek+vwK+dctxVxY7gnbvuZQy4LIXgVcYs9pmymzocxyJJvfaDQ1
+	ewmbL3iUepF5BPrkIc6n3CNgfGJKl1PcOtsY+iyEH9rbeS5pGuPEpjF5oTHGrq5e2cvSw8YsP8W
+	kIvcun6aMEEknVfLRFu/1OTZbVTnkUuvCqX3Lfvpjp+d3+LSo55gQUVB+uymZNugDojAb/8NFlA
+	=
+X-Received: by 2002:a05:690e:168b:b0:681:f6ec:5020 with SMTP id
+ 956f58d0204a3-6820eb6afe3mr6208407d50.72.1798679956204; Wed, 30 Dec 2026
+ 17:19:16 -0800 (PST)
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -90,112 +102,109 @@ List-Subscribe: <mailto:linux-ext4+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
-Subject: Re: [PATCH] ext4: reject resizing bigalloc filesystems with partial
- clusters
-From: Andreas Dilger <adilger@dilger.ca>
-In-Reply-To: <20261229120948.3499384-1-foresthhys@163.com>
-Date: Wed, 30 Dec 2026 17:06:39 -0600
-Cc: Theodore Ts'o <tytso@mit.edu>,
- Baokun Li <libaokun@linux.alibaba.com>,
- Jan Kara <jack@suse.cz>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- Ritesh Harjani <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>,
- Oleg Kiselev <okiselev@amazon.com>,
- linux-ext4@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6341D5B9-476A-4852-A232-C329076E68B0@dilger.ca>
-References: <20261229120948.3499384-1-foresthhys@163.com>
-To: Forest Huang <foresthhys@163.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.3)
+MIME-Version: 1.0
+From: Vlad Petric <vlad@drpetric.com>
+Date: Wed, 30 Dec 2026 20:19:05 -0500
+X-Gm-Features: Aa3M54qTwprT6Nd3oX9bNWhV-UVanqYe6XC_Co7AvwNTEL3omFeUhN7vdY896eA
+Message-ID: <CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com>
+Subject: ext4: silent zero pages in files written near ENOSPC (7.3.10,
+ delalloc + dioread_nolock)
+To: linux-ext4@vger.kernel.org, tytso@mit.edu
+Cc: linux-kernel@vger.kernel.org, jack@suse.cz, libaokun@linux.alibaba.com, 
+	yi.zhang@huawei.com
+Content-Type: multipart/mixed; boundary="000000000000dafb700663e3cf5f"
 
-On Dec 29, 2026, at 06:09, Forest Huang <foresthhys@163.com> wrote:
->=20
-> ext4_resize_fs() rounds the requested filesystem size down to a
-> cluster boundary when bigalloc is enabled, but assumes that the
-> current filesystem size is already cluster-aligned.  ext4_fill_super()
-> does not enforce that assumption, so a filesystem with a partial last
-> cluster can be mounted.
->=20
-> When such a filesystem is grown past its current group, the resize
-> code may extend the group starting at the unaligned block count.  The
-> group-add path converts that block number to a cluster number and can
-> therefore free the cluster already containing live filesystem blocks.
-> The subsequent flex-group setup also requires the old block count to
-> be at a group boundary and hits BUG_ON(last).  Thus a resize can
-> corrupt allocation metadata or panic the kernel.
->=20
-> Reject online resizing when a bigalloc filesystem's existing block
-> count is not cluster-aligned.  Do this before changing filesystem
-> metadata so that the unsupported geometry fails safely without freeing
-> an active cluster.  Filesystems with a valid cluster-aligned size, and
-> the existing rounding of the requested size, are unaffected.
+--000000000000dafb700663e3cf5f
+Content-Type: text/plain; charset="UTF-8"
 
-This seems like a not-very-useful solution to the problem.  It "fixes"
-the resize by not allowing resize at all, rather than fixing the =
-problem.
+Hi,
 
-If there is a partial chunk at the end of the filesystem and the device
-is resized, it would be better to "complete" that chunk and then have =
-the
-resize use the right offset for the rest of the added chunks.  That =
-allows
-such a filesystem to be resized rather than being stuck at the current =
-size.
+On a nearly full ext4 filesystem, some files that were written successfully
+have pages of zeros once they're read back from disk. No write() and no
+syncfs() returned an error, and the kernel log says nothing.
 
-Cheers, Andreas.
+This is on 7.3.10, which already has "ext4: record writeback error when
+discarding pages on failed delalloc" (CVE-2026-157504). The symptom is
+similar, but I see neither an error from syncfs() nor the "Delayed block
+allocation failed" message, so I think it's another problem.
 
->=20
-> Fixes: d77147ff443b ("ext4: add support for online resizing with =
-bigalloc")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-> ---
->=20
-> Environment:
-> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
-> - Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
-> - Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
->=20
-> Testing:
-> - Unmodified kernel: The ioctl accepted a resize from 65535 to 65536
->  blocks; ext4 reported block 65534 already freed and diagnosed a
->  corrupt block bitmap.
-> - Patched kernel: The resize was rejected with EINVAL and ext4
->  reported that the filesystem has an unaligned block count.
->=20
-> Reproducer and logs:
-> https://gist.github.com/ForestHYS/96ef630df598499896113e09a84ad12c
->=20
-> diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-> index 8bc79819ef16..4ae059a510c1 100644
-> --- a/fs/ext4/resize.c
-> +++ b/fs/ext4/resize.c
-> @@ -2036,6 +2036,12 @@ int ext4_resize_fs(struct super_block *sb, =
-ext4_fsblk_t n_blocks_count)
-> retry:
-> o_blocks_count =3D ext4_blocks_count(es);
->=20
-> + if (ext4_has_feature_bigalloc(sb) &&
-> +    (o_blocks_count & ((1 << EXT4_CLUSTER_BITS(sb)) - 1))) {
-> + ext4_warning(sb, "can't resize filesystem with unaligned block =
-count");
-> + return -EINVAL;
-> + }
-> +
-> ext4_msg(sb, KERN_INFO, "resizing filesystem from %llu "
-> "to %llu blocks", o_blocks_count, n_blocks_count);
->=20
-> --=20
-> 2.47.1
->=20
+Setup: Linux 7.3.10, built from the stable tarball with a distribution's
+config; x86-64, in a VM, on a virtio disk; a 300 MB filesystem made by
+mkfs.ext4 with its defaults, and default mount options.
 
+What the attached script does:
+ 1. Writes files of 3 KB to 900 KB with buffered writes until ENOSPC, and
+    unlinks the one that failed.
+ 2. Deletes a third of the files, and goes on writing; six times.
+ 3. Calls syncfs(), and checks that it succeeded. All files still read back
+    right at this point, from the page cache.
+ 4. Drops the page cache and reads all files again. Some now have runs of
+    4 KB pages that are all zeros.
 
-Cheers, Andreas
+With the same script:
+ - nodelalloc: 25 of 25 rounds clean
+ - dioread_lock: 25 of 25 rounds clean
+ - XFS: clean
 
+So it seems to take both delayed allocation and dioread_nolock. I haven't
+found the cause, and I haven't tried other kernel versions, mainline
+included. I'm happy to test patches.
 
+To run it, as root (it overwrites the device):
+    python3 ext4-full-repro.py /dev/vdX ext4 -
 
+Vlad Petric
 
+--000000000000dafb700663e3cf5f
+Content-Type: text/x-python-script; charset="US-ASCII"; name="ext4-full-repro.py"
+Content-Disposition: attachment; filename="ext4-full-repro.py"
+Content-Transfer-Encoding: base64
+Content-ID: <f_myavlbxl0>
+X-Attachment-Id: f_myavlbxl0
 
+IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGaWxlcyB3cml0dGVuIHdoaWxlIHRoZSBkaXNrIGlz
+IG5lYXJseSBmdWxsIGhhdmUgcGFnZXMKb2YgemVyb3Mgb25jZSBub3RoaW5nIGlzIGNhY2hlZCwg
+dGhvdWdoIGV2ZXJ5IHdyaXRlIGFuZCB0aGUgc3luY2ZzKDIpIGFmdGVyIHRoZW0Kc2FpZCBhbGwg
+d2FzIHdlbGwsIGFuZCB0aGUga2VybmVsJ3MgbG9nIHNheXMgbm90aGluZy4gTGludXggNy4zLjEw
+LCB3aXRoIGV4dDQncyBvd24Kb3B0aW9uczsgbm90IHdpdGggbm9kZWxhbGxvYywgbm9yIHdpdGgg
+ZGlvcmVhZF9sb2NrLiBERVYgaXMgb3ZlcndyaXR0ZW4uCiAgICBleHQ0LWZ1bGwtcmVwcm8ucHkg
+REVWLW9yLUlNQUdFIGV4dDR8eGZzIE9QVElPTlN8LSBbU0VFRF0gW1JFUFNdIiIiCmltcG9ydCBl
+cnJubywgb3MsIHJhbmRvbSwgc3VicHJvY2Vzcywgc3lzCmRldiwgZnMsIG9wdHMsIHNlZWQsIHJl
+cHMgPSBzeXMuYXJndlsxXSwgc3lzLmFyZ3ZbMl0sIHN5cy5hcmd2WzNdLCBpbnQoc3lzLmFyZ3Zb
+NF0pIGlmIGxlbihzeXMuYXJndikgPiA0IGVsc2UgMSwgaW50KHN5cy5hcmd2WzVdKSBpZiBsZW4o
+c3lzLmFyZ3YpID4gNSBlbHNlIDI1OyByID0gcmFuZG9tLlJhbmRvbShzZWVkKTsgTSA9ICIvbW50
+L2V6Ijsgb3MubWFrZWRpcnMoTSwgZXhpc3Rfb2s9VHJ1ZSkKZGVmIHNoKCphKTogc3VicHJvY2Vz
+cy5ydW4oYSwgY2hlY2s9VHJ1ZSwgc3Rkb3V0PXN1YnByb2Nlc3MuREVWTlVMTCwgc3RkZXJyPXN1
+YnByb2Nlc3MuREVWTlVMTCkKZGVmIHB1dChwLCBkKToKICAgIGZkID0gb3Mub3BlbihwLCBvcy5P
+X1dST05MWSB8IG9zLk9fQ1JFQVQgfCBvcy5PX0VYQ0wpCiAgICB0cnk6CiAgICAgICAgbiA9IDAK
+ICAgICAgICB3aGlsZSBuIDwgbGVuKGQpOiBuICs9IG9zLndyaXRlKGZkLCBkW246XSkKICAgIGZp
+bmFsbHk6IG9zLmNsb3NlKGZkKQpmb3IgcmVwIGluIHJhbmdlKHJlcHMpOgogICAgaWYgbm90IGRl
+di5zdGFydHN3aXRoKCIvZGV2Iik6IHNoKCJ0cnVuY2F0ZSIsICItcyIsICIwIiwgZGV2KTsgc2go
+InRydW5jYXRlIiwgIi1zIiwgIjMwME0iLCBkZXYpCiAgICBzaCgqKFsibWtmcy5leHQ0IiwgIi1x
+RiIsIGRldiwgIjMwME0iXSBpZiBmcyA9PSAiZXh0NCIgZWxzZSBbIm1rZnMueGZzIiwgIi1xZiIs
+ICItZCIsICJzaXplPTMwME0iLCBkZXZdKSk7IHNoKCJtb3VudCIsICooWyItbyIsICJsb29wIl0g
+aWYgbm90IGRldi5zdGFydHN3aXRoKCIvZGV2IikgZWxzZSBbXSksICooWyItbyIsIG9wdHNdIGlm
+IG9wdHMgIT0gIi0iIGVsc2UgW10pLCBkZXYsIE0pCiAgICBoYWQgPSB7fTsgZnVsbCA9IDAKICAg
+IHRyeToKICAgICAgICBmb3IgbiBpbiByYW5nZSg0MDAwKToKICAgICAgICAgICAgZCA9IHIucmFu
+ZGJ5dGVzKHIuY2hvaWNlKCgzMDAwLCA1MF8wMDAsIDI1MF8wMDAsIDkwMF8wMDApKSk7IHAgPSBm
+IntNfS97bn0iCiAgICAgICAgICAgIHRyeTogcHV0KHAsIGQpOyBoYWRbcF0gPSBkCiAgICAgICAg
+ICAgIGV4Y2VwdCBPU0Vycm9yIGFzIGU6CiAgICAgICAgICAgICAgICBhc3NlcnQgZS5lcnJubyA9
+PSBlcnJuby5FTk9TUEM7IGZ1bGwgKz0gMTsgb3MucGF0aC5leGlzdHMocCkgYW5kIG9zLnVubGlu
+ayhwKQogICAgICAgICAgICAgICAgZm9yIHEgaW4gci5zYW1wbGUobGlzdChoYWQpLCBsZW4oaGFk
+KSAvLyAzKTogb3MudW5saW5rKHEpOyBkZWwgaGFkW3FdCiAgICAgICAgICAgICAgICB0cnk6IHB1
+dChwLCBkKTsgaGFkW3BdID0gZAogICAgICAgICAgICAgICAgZXhjZXB0IE9TRXJyb3I6IG9zLnBh
+dGguZXhpc3RzKHApIGFuZCBvcy51bmxpbmsocCkKICAgICAgICAgICAgICAgIGlmIGZ1bGwgPT0g
+NjogYnJlYWsKICAgICAgICBmZCA9IG9zLm9wZW4oTSwgb3MuT19SRE9OTFkpOyBvcy5mc3luYyhm
+ZCk7IG9zLmNsb3NlKGZkKTsgc3VicHJvY2Vzcy5ydW4oWyJzeW5jIiwgIi1mIiwgTV0sIGNoZWNr
+PVRydWUpCiAgICAgICAgYXNzZXJ0IGFsbChvcGVuKHAsICJyYiIpLnJlYWQoKSA9PSBkIGZvciBw
+LCBkIGluIGhhZC5pdGVtcygpKSwgImJlZm9yZSIKICAgICAgICBvcGVuKCIvcHJvYy9zeXMvdm0v
+ZHJvcF9jYWNoZXMiLCAidyIpLndyaXRlKCIzIik7IGJhZCA9IFtdCiAgICAgICAgZm9yIHAsIGQg
+aW4gaGFkLml0ZW1zKCk6CiAgICAgICAgICAgIHggPSBvcGVuKHAsICJyYiIpLnJlYWQoKQogICAg
+ICAgICAgICBpZiB4ICE9IGQ6IHogPSBbaSBmb3IgaSBpbiByYW5nZSgwLCBsZW4oZCksIDQwOTYp
+IGlmIHhbaTppICsgNDA5Nl0gIT0gZFtpOmkgKyA0MDk2XV07IGJhZC5hcHBlbmQoKHAsIGxlbihk
+KSwgbGVuKHopLCB6WzBdIC8vIDQwOTYsIHpbLTFdIC8vIDQwOTYsIG5vdCBhbnkoYW55KHhbaTpp
+ICsgNDA5Nl0pIGZvciBpIGluIHopKSkKICAgIGZpbmFsbHk6IHNoKCJ1bW91bnQiLCBNKQogICAg
+aWYgYmFkOiBwcmludChmInJlcCB7cmVwfTogQkFEIChmaWxlLCBzaXplLCBiYWQgcGFnZXMsIGZp
+cnN0LCBsYXN0LCBhbGwgemVyb3MpIiwgYmFkWzo0XSk7IGJyZWFrCmVsc2U6IHByaW50KCJvayIs
+IHJlcHMpCg==
+--000000000000dafb700663e3cf5f--
