@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712890;
-	b=29/jC4Vc54MuCou5pHXaLasTl7x1F0c7ff20BeXu65l7trbLUKDGb4p/IXyDyxwqKybl
-	 vg3xtOhbIWYGmiRY9F395jewnpTWgQgdmy2PiZTxnVlfmyixBjBo3uPpVoy47Ki0LWtte
-	 /qlpS5vgMNTatLhxVk0p65XwwgrVxYDwhd6luWGPcEqJPYBb0bKyaRt4cImbR8T3lyGTa
-	 ddaPG2huuHRof9c8V4A/I+gTZFq4mwbs6fQR9Ef2nMaW7o9MO2JiuIACYAdGj8Ig2g9Re
-	 cYMFVTMwaLEDUvTegM0spJSC+/dpkefoeuXFPEhdrKNw6QAf6oMysPZXUFmYgdkegQw==
+	t=1798713121;
+	b=Rq+dtM+iN+UfJHEpY3pkEp7wTb3SJ0Eo/CwuYVjd/2aEt4n3dhagiAGUf9NdUnjwhXjw
+	 iyYxh2syNnOVDnxGgwNOT7l37RxOlZ+GSfSrPuXYVO6zlVRz3K0FCWjU2uWFdlk7COVL5
+	 9SdGCb1fIg9oC4xm5fQfwIz4QJhnBq3ywkkYVpOYvz3EJfum/JgOWiX2olx5f6f2AqoRK
+	 JoyiSIkbraX5/aotL/2VvZIatPz31jqL5gxksEKAIpaY6Qb3vhdHSb4SaTJNchpp4fdZ6
+	 gv0rqCLiNBuGmqXiltYRejeRdWSggh9eLh/s+im5erBq7iiuZLgcDAU4rSnp1h6OK5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TiFhaatoNUgMdDfiSWDpoR4F5LDjfaOpxL8YkKLwKOI=;
-	b=J+PL94t8rq2bP8uJzMknkqFYcsjqT+Op0JHFJNPteTKsEY4fYmBuemE3UfviswOJXZOu
-	 om0aad1lYNoYxUDSxiYwHW1KqdxPIUAjpk1I5X9lQf+0r/AtFTg5BZ5Oih6rQdaQr+6gA
-	 R4bHHLsp0nYd3z4q6CNRsvPiw/hrD0Rv+iaDsO2r0Qr9K0RBEmjDtOXkRPDsjdMaospog
-	 2yllcwvAeB3FMJCbwnQTVoqr3hpoCyLAe1HhflUS/G/LtvYNJeztNusQGJwfc/vqRWg+R
-	 hJPgRbX12OjELIGylrHgkJH9A2CYp8XXGIZqeyXUZQXgGI82K3WejfzkQk37UdAj/wA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9bw9DYJo3WPv6nzIu9xupDLgKckOqeaWbXwt5kFWaJo=;
+	b=SHCpK3VB5dywf3pKmOp0MPft/RflzC2vk6e6WCqYfRwmO72MnoVWle3oUO3oiuKb8Xd2
+	 wph6tuvJrKzjDb1Bt+oB3QGZTW/Mw7dn9nYnotjRq8VSwmM1uuzsH/+JxCFiEHIzyCPrq
+	 i83Bop2QM4KEGRnI4DcMNSyJS45szeN6MZPfmPb7l00HYHvzLTcqw0rIwV4O1blkDopY9
+	 7fX9QWv5owp+jle9mNp82Vk3wVnTcZvQZucgy1mIijr+EmWu3CjaDDepkcjKv/u16Q81y
+	 ydNswh9hnuGwuNJlx9UqGxVNHn294Exm43CZPLbj6V7J4Ov+uXCrf7eTnz2CtQWvY5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fSToIG2x;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="SsGj0Sj/";
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168CB606A68F
-	for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 10:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168CB606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C7A606A31F
+	for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 10:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C7A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fSToIG2x
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so5254648a91.1
-        for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 02:28:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=SsGj0Sj/
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce150734d53so3833651a12.0
+        for <linux-ext4@vger.kernel.org>; Thu, 31 Dec 2026 02:32:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798712889; x=1799317689; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798713120; x=1799317920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TiFhaatoNUgMdDfiSWDpoR4F5LDjfaOpxL8YkKLwKOI=;
-        b=fSToIG2x29u+np+NUw4Glct02aML3N9bVuRNbQKTkMfKLB44RA55coX9OSki3umFj/
-         ItvzkfuW2PoSsH29kHAHD3/TiuJ1kExOGwN7vOmFCnuYmSu52Bgfo3fR9xHe6ALvbha4
-         edShu03WfhlOQDhhkCEaRiERyE8OpTVKh5UGAiflQR0OTyDfsfgGuIoHy2sDKODnxubP
-         3xl5+LyAfONvz3gUH9pQ8XWJW/F2Nfzptlij+AuNwB1ekFucse1JV0kyWlq4r9d6TMw6
-         KqqWrBjCpMLbMDiUStnuA7zWDUv2XKEb4QPqj2yNNe+fNdTMo/EWwgvY5oZMtMK7dn1y
-         9SPA==
+        bh=9bw9DYJo3WPv6nzIu9xupDLgKckOqeaWbXwt5kFWaJo=;
+        b=SsGj0Sj/GpcTuhqI8u0ZjwRIbL8c5sRrVn5IwA4d1qXTQvTi4+JRL/xbezWHewouwb
+         qS1MFQHAmh/WESCjjWplYjFACPm7pbnnJxA5Y4o2XBT9HnjK/2HwGw8V3+qMace3thM8
+         XVEv6eOy+jOPPoaMWL5IldGbiXNXqc94DrTUClUOKN0/R4QqgROSByKUkMci+uIp705e
+         cqgJDUhGofJsXRWt5f8A9ibKAr3ma3MQS2lnq3Dp7JzVsTibMV1nEvE+5Z6v6eVIs7lx
+         ZY8y5IbGLE7msJhwCzHwiy5WSSOjSz0sjx3l1CsECWDO9D7lWR5lVOc47eT3Y79jq1Gr
+         wdEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712889; x=1799317689;
+        d=1e100.net; s=20260707; t=1798713120; x=1799317920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TiFhaatoNUgMdDfiSWDpoR4F5LDjfaOpxL8YkKLwKOI=;
-        b=QB2+SIakqqSL5Cxhgt6QjdTmvUShIl6gKRP/0FPwwVnOvwDLRQWBYjyZ6uMokOVOoQ
-         2GFC57fIYthnl+TyfDQlsBUzYye5M4uD8fbMCnEiKsE8h9JvXN1egaMzNihVG6Fxe9Q1
-         jKsuqIXZGCDqldDFTWqbuherlA37eY3wMdzYv/OWmLHYxJC3CJ3iL/9r/3ty5n74tv4+
-         /BS5aGwBmMXDvDxiXLVLSAvkVjTZnBO1/GIfeAnn6+t7JKS1vfjybT2XzN6tkA+9HZ8Z
-         tGNSvbrPqRvz1jA1Wepnx3ADVxRJgy98u8ZMycJvvPXQK8PMd6pnUgqHFxOzou55IxXk
-         xx6g==
-X-Forwarded-Encrypted: i=1; AL+hErEMFO+Fb49CcQkN5xem2NwHZ7sh5hw0axdbvTTdkHjrzHTidPHiA85YhPN7gKiEhO1LDv3rV03gsT2j@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwE/z1JDEK2uVLjLnDVByx6Tf727B3zTV0phkUJgVOtmZUz8H+
-	y1w51yuTvmq5r3b0mv3lwVaQ1y72Wwtmcj+DKqn8oVLjuDwaoCyy1KNqhldI5xrTins=
-X-Gm-Gg: AZFdTZeNR6c2jhIy3tKjsgrXz0Ice/SNPirCyV34ZE/4fTWYhVlWj7ckKwE6rDrY0a2
-	BONPtQ2fg9pye1TdME1a0Jx+3+U+ASP5knGExgV5XBrzxC/vwul0Bs+PUXvKsGb0VdEGuX0r+m3
-	5QRwNTifFQIcipI9Hk/8pB0KwuifcM0L21kigisY1FGnsKLFHhAFbUZZVVMz38rp7ZoBtWhRcJb
-	a9OXJHYKYITf8gFCCRYnSnKUOMnYQsl09qIwZIjQ/OsYN6LVlE1JHEU1/uvrWxG41tmZnlYIajQ
-	CTC3DWlu9zdsAH1+9a5iSAXx0ypcRopZ/oeCyJnTqI19Jv9RhPSsycqmThhhyoKW81Tu3pxpXSf
-	GyTjPqhLlQBQ0QJ70bEUwm1hYvI6h57r5uvlrdYZ7qmTT+0Gu0+8y4vumLLdj0QHyYKevbW51xh
-	jqQpkOl9xXTJX0RxPdG7eqtdqac0Vkwrf05mAvBrD4xPyBPaSMcVeetTOhGqHZP3A4DRoSnlXEW
-	+bm5F7mFR6D9+rfqyF6jWLke6qImlJe1aNkSaMb++h26WR9xFnG3AgbtMgxNnSDGA8vlAtb7lx6
-	+kRavRly51O+D+Duuz7ENzkXej8fQwgPF5QTWTA1V/a1Jer4ow4cPDbGRg==
-X-Received: by 2002:a17:90a:d88b:b0:3bb:b46f:3421 with SMTP id 98e67ed59e1d1-3bbbb7c3679mr23356002a91.36.1798712889271;
-        Thu, 31 Dec 2026 02:28:09 -0800 (PST)
-Received: from localhost ([116.132.239.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm14502506a91.7.2026.12.31.02.28.08
+        bh=9bw9DYJo3WPv6nzIu9xupDLgKckOqeaWbXwt5kFWaJo=;
+        b=RHFzr7jCG2h9cP7hsS26VSEHkyOW40CZ+jQKs50OlSI/LFsi8OgeadekWW5hqDBZr3
+         0HAC8IWXb6ObW3cbQ6ImotxkDF2XkYXcbTGJPetxxO1/Dfvkz1KAa11bkDoMn5uCCR3n
+         o3U8oMEQOUtS9BNWzUNVqH7fioIcjDw6hdqI8pNzgabkxFSNMj14K8mvrjF4507Qnyp8
+         5BXyOWUM4f5WZI22PdOy8UqFFwtJ+b+A00H+Wrz5OiLjsNorBEGrO6903H+td7JANEqO
+         Ba19HjUJA8i6LXjBi1bAJmD1zIG0d3SFoB8oRG9wv3FKFj5mPwUnzJ2SmsxhHuC3+LVY
+         qL8Q==
+X-Gm-Message-State: AB4q+uEV99gK8q1HlXyoP4V7/miHhEmLy6XkR5x7EFpm+L/EXnbPyd0D
+	HC5NCVtgbRMl+NPsN6Rg2uaX86d4OVdaf7JmDgr2DQrK+X/zXJ1DC2VHWV+atCUfRz8=
+X-Gm-Gg: AZFdTZc6iadrUctkxK6xlEqQlQvaFw4uq14EG40jlrU2FOfNxbGPS0/kmA82acURRAs
+	RNqv9EzECyS7BTb3cTKoPeXAlcHDOqfLYrpZsQMw8k/vcMyrYy9ShPYj/4GmUf9rnTUGU9G9A2m
+	whSyKAxzVZXL847vH9LX0bdao+hJ/gETGJXhkQ38UPsPyefgriePjLwCIDEbAuRpU0x8fDUK2jF
+	OuifzEg83rrF4yNlukc1j7WBBqdbQ3hGM/O3KImDwZyNndi55hoKzNxDmRISLjTz+OaxIRoWZm1
+	2LXWtokPPEUYZcc2VTWMVdRuEiecJlxp5ZwWyhIz4lb+YTs8CurrCgWBCBvuB8n4gzHkHHKA8vy
+	zgbz5DEAt5XESG8XJ3gKFizfR/QkWUws+xIxFVFqb7gnTn0RrQwAD4WQmBbLt2wAnNbaNmy+TZN
+	FBCjf6+xlwYOjIK0XsLIuMYe/tVTG/zcopWjSF1LmY0eBl5U+MFvPM0bJJ1j7Ro11NF2+9mh3GV
+	b2WQSk/uTVsTUMoAi84+Ma2SHiBXvw7resg2cmUbpPDH4D2h2s2fVj0mlROp+EVxPWe5uzJdlcp
+	nxF/1tDdYYlqPQInOMfXsL46BZDN9g2vPIdw0bFD8xhlDNJXd/mBCa/v
+X-Received: by 2002:a17:90b:394b:b0:3b9:48ed:e89e with SMTP id 98e67ed59e1d1-3bbbb7c79b2mr23028595a91.43.1798713119977;
+        Thu, 31 Dec 2026 02:31:59 -0800 (PST)
+Received: from localhost ([116.132.239.106])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm20916543a91.12.2026.12.31.02.31.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:28:08 -0800 (PST)
+        Thu, 31 Dec 2026 02:31:59 -0800 (PST)
 From: Julian Sun <sunjunchao@bytedance.com>
-To: tytso@mit.edu,
-	linux-ext4@vger.kernel.org
-Cc: vlad@drpetric.com,
+To: vlad@drpetric.com
+Cc: linux-ext4@vger.kernel.org,
+	tytso@mit.edu,
 	jack@suse.cz,
 	libaokun@linux.alibaba.com,
 	yi.zhang@huawei.com,
 	ojaswin@linux.ibm.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] ext4: preserve physical s_resv_clusters while frees are pending
-Date: Thu, 31 Dec 2026 18:27:56 +0800
-Message-Id: <20261231102756.2988662-3-sunjunchao@bytedance.com>
+Subject: Re: ext4: silent zero pages in files written near ENOSPC (7.3.10, delalloc + dioread_nolock)
+Date: Thu, 31 Dec 2026 18:31:56 +0800
+Message-Id: <20261231103156.2993071-1-sunjunchao@bytedance.com>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261231102756.2988662-1-sunjunchao@bytedance.com>
-References: <20261231102756.2988662-1-sunjunchao@bytedance.com>
+In-Reply-To: <CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com>
+References: <CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -104,139 +103,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In data=ordered mode, ext4_mb_free_blocks() queues freed blocks in
-ext4_mb_free_metadata() (counted by s_mb_free_pending) so they stay busy
-in the buddy bitmaps until transaction commit, while immediately adding
-them to s_freeclusters_counter (needed for statfs() and superblock
-accounting).
+Hi Vlad,
 
-Because s_resv_clusters is only checked against s_freeclusters_counter,
-unlinking files near ENOSPC allows subsequent regular data and
-non-reserved allocations (including delalloc writeback under
-EXT4_MB_DELALLOC_RESERVED) to drain the buddy bitmaps to zero before the
-freeing transaction commits.  EXT4_MB_USE_RESERVED metadata allocations
--- notably unwritten extent splits in ext4_end_io_end(), which holds a
-reserved handle and PG_writeback (see commit 6b523df4fb5a ("ext4: use
-transaction reservation for extent conversion in ext4_end_io")) and
-cannot safely force a commit and retry -- then fail with transient
--ENOSPC even though ext4_claim_free_clusters() succeeded.
+Thanks for the clear report and reproducer.
 
-First, stop setting EXT4_MB_USE_RESERVED on regular non-quota data
-allocations in ext4_ext_map_blocks() and ext4_ind_map_blocks() when
-EXT4_GET_BLOCKS_METADATA_NOFAIL is passed (quota files still get it).
-Then, in ext4_mb_new_blocks(), cap non-reserved allocations when
-s_mb_free_pending > 0 so they cannot consume physical free clusters
-(s_freeclusters_counter - s_mb_free_pending) below s_resv_clusters, and
-suppress preallocation expansion near the reserve.  Returning -ENOSPC
-lets callers run their existing journal commit + retry path while
-keeping s_resv_clusters physically available in the buddy bitmaps.
-Gating on s_mb_free_pending > 0 avoids livelocking ext4_do_writepages()
-when metadata has already dipped into s_resv_clusters with no pending
-frees.
+I reproduced this on v7.4-rc7 and traced it to two issues:
+1. ext4_convert_unwritten_extents_endio() falls back to zeroing
+   surrounding blocks on split failure, silently overwriting live data
+   written by an adjacent io_end and marking the whole extent written.
+2. Uncommitted freed blocks (s_mb_free_pending) are counted in
+   s_freeclusters_counter immediately, allowing regular data and
+   non-reserved allocations to drain the buddy bitmaps below
+   s_resv_clusters and trigger transient -ENOSPC during end-IO extent
+   splits.
 
-Reported-by: Vlad Petric <vlad@drpetric.com>
-Closes: https://lore.kernel.org/linux-ext4/CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com/
-Fixes: 27dd43854227 ("ext4: introduce reserved space")
-Cc: stable@vger.kernel.org
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
----
- fs/ext4/extents.c  |  3 ++-
- fs/ext4/indirect.c |  3 ++-
- fs/ext4/mballoc.c  | 46 ++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 50 insertions(+), 2 deletions(-)
+I just sent a 2-patch series to fix both issues:
+  https://lore.kernel.org/linux-ext4/20261231102756.2988662-1-sunjunchao@bytedance.com/
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 1c048c75a82c..f464d34050ad 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4505,7 +4505,8 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
- 		ar.flags |= EXT4_MB_HINT_NOPREALLOC;
- 	if (flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE)
- 		ar.flags |= EXT4_MB_DELALLOC_RESERVED;
--	if (flags & EXT4_GET_BLOCKS_METADATA_NOFAIL)
-+	if ((flags & EXT4_GET_BLOCKS_METADATA_NOFAIL) &&
-+	    (!(ar.flags & EXT4_MB_HINT_DATA) || ext4_is_quota_file(inode)))
- 		ar.flags |= EXT4_MB_USE_RESERVED;
- 	newblock = ext4_mb_new_blocks(handle, &ar, &err);
- 	if (!newblock)
-diff --git a/fs/ext4/indirect.c b/fs/ext4/indirect.c
-index fd6d60f0323d..1501b612f010 100644
---- a/fs/ext4/indirect.c
-+++ b/fs/ext4/indirect.c
-@@ -632,7 +632,8 @@ int ext4_ind_map_blocks(handle_t *handle, struct inode *inode,
- 		ar.flags = EXT4_MB_HINT_DATA;
- 	if (flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE)
- 		ar.flags |= EXT4_MB_DELALLOC_RESERVED;
--	if (flags & EXT4_GET_BLOCKS_METADATA_NOFAIL)
-+	if ((flags & EXT4_GET_BLOCKS_METADATA_NOFAIL) &&
-+	    (!(ar.flags & EXT4_MB_HINT_DATA) || ext4_is_quota_file(inode)))
- 		ar.flags |= EXT4_MB_USE_RESERVED;
- 
- 	ar.goal = ext4_find_goal(inode, map->m_lblk, partial);
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 81a4f45906d3..67b5d54ef979 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -6227,6 +6227,48 @@ ext4_mb_new_blocks_simple(struct ext4_allocation_request *ar, int *errp)
- 	return block;
- }
- 
-+/*
-+ * s_freeclusters_counter includes s_mb_free_pending blocks that remain busy
-+ * in the buddy bitmaps until the freeing transaction commits.  Keep
-+ * non-reserved allocations from draining buddy free space below
-+ * s_resv_clusters while frees are pending, so EXT4_MB_USE_RESERVED
-+ * allocations (e.g. end-IO extent splits) still have physical blocks.
-+ */
-+static int ext4_mb_limit_alloc_for_resv(struct ext4_sb_info *sbi,
-+					struct ext4_allocation_request *ar)
-+{
-+	struct percpu_counter *fcc = &sbi->s_freeclusters_counter;
-+	s64 pending, resv, free, avail;
-+
-+	if (ar->flags & EXT4_MB_USE_RESERVED)
-+		return 0;
-+
-+	pending = atomic_read(&sbi->s_mb_free_pending);
-+	if (pending <= 0)
-+		return 0;
-+
-+	resv = atomic64_read(&sbi->s_resv_clusters);
-+	free = percpu_counter_read_positive(fcc);
-+	if (free - pending - (resv + (s64)ar->len) >=
-+	    EXT4_FREECLUSTERS_WATERMARK)
-+		return 0;
-+
-+	free = percpu_counter_sum_positive(fcc);
-+	pending = atomic_read(&sbi->s_mb_free_pending);
-+	if (pending <= 0)
-+		return 0;
-+
-+	avail = free - pending - resv;
-+	if (avail <= 0) {
-+		ar->len = 0;
-+		return -ENOSPC;
-+	}
-+	if (avail < (s64)ar->len)
-+		ar->len = avail;
-+	ar->flags |= EXT4_MB_HINT_NOPREALLOC;
-+	return 0;
-+}
-+
- /*
-  * Main entry point into mballoc to allocate blocks
-  * it tries to use preallocation first, then falls back
-@@ -6258,6 +6300,10 @@ ext4_fsblk_t ext4_mb_new_blocks(handle_t *handle,
- 	if (ext4_is_quota_file(ar->inode))
- 		ar->flags |= EXT4_MB_USE_ROOT_BLOCKS;
- 
-+	*errp = ext4_mb_limit_alloc_for_resv(sbi, ar);
-+	if (*errp)
-+		return 0;
-+
- 	if ((ar->flags & EXT4_MB_DELALLOC_RESERVED) == 0) {
- 		/* Without delayed allocation we need to verify
- 		 * there is enough free blocks to do block allocation
--- 
-2.39.5
+With both patches applied, your reproducer passes 25/25 rounds cleanly
+with no dmesg errors. Please feel free to test if you have a chance.
 
+Thanks,
+Julian
