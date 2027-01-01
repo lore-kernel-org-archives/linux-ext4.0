@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.94.85.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798825213;
-	b=LqdRaS29PUGspIuyyOn2UZMV2SO2inH8WJ7TaQqK8h5qAWM4vW553GtvVhuZYbjz5lLv
-	 sSps5AHA4mjSX4QgUOUZptBuMmSdxzyfc2CflF2VAfFxAbz286warkUEyz2RNz1+yGUNk
-	 zza6Ozlx4+uhouarZL/SHbIXzS+MWj+8gqkLUlYyOYpyhyXVv5fwJIUmZ0hAEjUDVlYuv
-	 Zg+Uts480Kf+YOUOOw8KZ7uxd8T8AAiL3MBVjh4RsrQbSKnbIhHdfwy9O7JhFBL6AhMl6
-	 37+FBt30XjDRyX1fBxaAreWaqLrQd4YjPe0lYlGUzcUZgsduTbgjbtzFW4lZQ+sDoKg==
+	t=1798826187;
+	b=bvxF4eU41ZcbsrvZtr+ABso/OlQGB63EWtc3lJ2PgIUJqaK7waLHzfcjHRVT0WaNWUhv
+	 oSyFQN3KFklqUHQGTm2ffp3/J1kXT5+we8jSXY24/yXwnqaHfIoJFiBGs2jacnGnPzyql
+	 LG8IKKloCaB2GDBxqCY4bKrzFr2yZX6qjMdtw6SYgt0F7K67k51IZ51/8qAKHuPnxBbVb
+	 cJgZeHPeJFu6/jzo4xzjWTKr2okrgRjMIo+zoq5ixFwNlHJ8Z0l1m1D7TtgORsNQR6o9T
+	 /Bn+LQpv9j3lRE0onlCdhBD5huSHlOOuITufkipr1KdMzj+g8W5ys+RUs0Mr8jJyiHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798825213;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Synology-Virus-Status:
-	 X-Synology-Spam-Status:X-Synology-Spam-Flag;
-	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
-	b=wyihNYc6YbTd1h2SJswd9mNcelGXla02YwO4tuRxwGJnqFL113ylFigRiQeXR/gkVjt4
-	 8QgxMOH88XQGkikqdVtNlJwHj1LBFdM7ZydXbslfydxDZobUGucz/jfGKGfWFI4TspQjK
-	 kwyNMI8ifOURLNh1RIv6RtEd8xx/sfYRv1YF+ogZLoxx7R+HTUWFcVU5nClO3clF3yK0k
-	 zT7JjKiTHFSEM+UqlRg/v8A4eg+peB4HLV+K+HNjxI45vaAmidtKR29OLSUZeuPFdsVAv
-	 VMQ/+2UrOpVdIA+IYCk/VAr7rfgoUGVtKOQIuN2O5uWHOvVfLG1/WqcGK4Mp3LsWbpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826187;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=yml3G59wmikHRe5TpEhNMXf/869bvRhH4JjIipPvYj8=;
+	b=jIBdhMm5Tg5Uc474HswoTYtqLKQl+vSX9h/eEzJilLsvDrq1MMJnzwjemxVjULM870Jg
+	 y2/dR13UUc0DpRcoVxQgeNsatjTyB0drvjJ4fFfpqtpfmIXb1eEeIrC84rRiu+zLvzNIS
+	 v9vNtxt6YJkk4DZgmmA0TFM4Nudo+JW75A30MDlfwV4KztSBT2UJqSH66ktF+Tj6/7fpR
+	 z+CbHPCCoNu7/IWbubVvKd5tc8JxqWy53I517Lp7OqKLCuh3wSu13u8cLcM/91AdXCCNy
+	 /YMFIm6j4XjfjMc8A5X27o+H5pg9Rj/LR06rQolYuX4n75kv+GTeBHkYAwPHsJlMlKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=embeddedsolutions.hr;
-	spf=pass smtp.mailfrom=embeddedsolutions.hr;
-	dkim=pass header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O;
-	arc=none smtp.remote-ip=85.94.85.137
-Received: from embeddedsolutions.hr (mail.embeddedsolutions.hr [85.94.85.137])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y8jSWmZ1;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A86606A683
-	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 17:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A86606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=embeddedsolutions.hr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedsolutions.hr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA83606A31F;
+	Fri,  1 Jan 2027 17:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O
-Received: from Minowboard.voljatel.hr (unknown [192.168.1.66])
-	by embeddedsolutions.hr (Postfix) with ESMTP id 6486B4563B78;
-	Fri,  1 Jan 2027 18:40:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=embeddedsolutions.hr;
-	s=default; t=1798825204;
-	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hk1yxD9OiW1eBkpog6QYHzKsr3YmzoU+PFls9lX0ysaNRlslfjtscfty2D4ZN9iGS
-	 +eLplrbGwuclU9utcp43WookNUJgVdbg+LxlGYHdU12PFqk40uLZUospJluiowwCZf
-	 FCCg3xppXJEsiCxToIErZ409qT5eBvsHzKyCv66g=
-From: Darko Tominac <darko@embeddedsolutions.hr>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org,
-	Theodore Ts'o <tytso@mit.edu>
-Subject: Re: [PATCH] ext4: don't invalidate folios when delayed allocation fails
-Date: Fri,  1 Jan 2027 18:40:04 +0100
-Message-Id: <20270101174004.1533197-1-darko@embeddedsolutions.hr>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-294876@kernel.org>
-References: <20270101165056.1470493-1-darko@embeddedsolutions.hr> <sashiko-outbox-294876@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Y8jSWmZ1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ym
+	l3G59wmikHRe5TpEhNMXf/869bvRhH4JjIipPvYj8=; b=Y8jSWmZ1WMfoJQXAZ/
+	4zlrIcIadvzFHAjExFfrxO9GQbSeX326YICdS1lIKO5zEu/HT+OuMIU1n9HphLwO
+	ifZTb/ND75fcTDK2vGe/FdhZPcQWSQpbdyzaCv9IZAaQJngqyrQB3KK9VrzFb+kM
+	1jYOE+9fRpx8oFnvtkxwRngQc=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnz5GV6DdrxZIaTQ--.21140S2;
+	Sat, 02 Jan 2027 01:55:35 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger@dilger.ca>
+Cc: Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ext4: reserve credits for large file feature updates
+Date: Sat,  2 Jan 2027 01:55:33 +0800
+Message-ID: <20270101175533.2049923-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <d8f0b4ba-d23b-4bae-880e-76e61e70c74e@linux.dev>
+References: <20261224171438.2773401-1-foresthhys@163.com> <d8f0b4ba-d23b-4bae-880e-76e61e70c74e@linux.dev>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -64,24 +69,83 @@ List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Synology-Virus-Status: no
-X-Synology-Spam-Status: score=0.899, required 8, ARC_NA 0, FROM_HAS_DN 0, RCPT_COUNT_THREE 0, TO_DN_SOME 0, TO_MATCH_ENVRCPT_ALL 0, MIME_GOOD -0.1, __THREADED 0, BROKEN_CONTENT_TYPE 0, R_MISSING_CHARSET 0.5, MID_CONTAINS_FROM 0.5, RCVD_COUNT_ZERO 0, FROM_EQ_ENVFROM 0, MIME_TRACE 0, __NOT_SPOOFED 0, NO_RECEIVED -0.001
-X-Synology-Spam-Flag: no
+X-CM-TRANSID:_____wDnz5GV6DdrxZIaTQ--.21140S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr45Zw1DCry5Gw4DJw1fZwb_yoW5CF43pr
+	y5KFnYkw1q9F10gr4v9r4jvFWj9a95Cw47Wr95Gry0qa1DWr1SyF1fKw1YvFyUGrWDWa1a
+	vFyUu398WayjyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07bUBMNUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0BcID2s36Jf-EQAA3N
 
-On Fri, Jan 01, 2027 at 05:11:06PM +0000, sashiko-bot@kernel.org wrote:
-> Should mpage_discard_folio() leave mpd->start_pos pointing at the last
-> discarded folio?
+When ext4 persists an inode with i_disksize above 2 GiB on a
+filesystem without the LARGE_FILE feature, ext4_do_update_inode() also
+updates the superblock to set that feature.  Thus, dirtying the inode
+can modify two metadata buffers: the inode table block and the
+superblock.
 
-Right, it shouldn't. I only set it there because mpage_submit_folio()
-warns otherwise, and then never put it back.
+Two callers reserve only one journal credit for
+ext4_mark_inode_dirty(). If neither buffer has already been modified
+in the transaction, journaling the inode consumes the only credit and
+journaling the superblock then fails with -ENOSPC.
+ext4_handle_dirty_metadata() treats this as a journal error, which can
+abort the journal and shut down the filesystem.
 
-I tried it with 64 pages that can't be allocated. The tracepoint shows
-just the last one, and writeback_index ends up at 63 instead of 0. Nothing
-gets lost, writeback still finds the other pages when it wraps around,
-but the trace is simply wrong.
+Reserve two credits in the delayed write end and punch-hole i_disksize
+update paths.  Both can persist an inode whose size crosses the
+LARGE_FILE threshold.  Two credits cover the inode table and
+superblock buffers and match the requirement of ext4_dirty_inode().
+The additional credit only reserves transaction capacity; it does not
+cause another buffer to be dirtied.
 
-Will fix it in v2. I'll wait a few days first in case there are more
-comments.
+Fixes: 011278485ecc ("ext4: fix races of writeback with punch hole and zero range")
+Fixes: 3f60efd65412 ("ext4: zero post-EOF partial block before appending write")
+Cc: stable@vger.kernel.org
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+Signed-off-by: Forest Huang <foresthhys@163.com>
+---
 
-Thanks,
-Darko
+Changes in v2:
+- Drop the duplicated patch title from the email body.
+- Add Reviewed-by tag.
+
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24.
+- Kernel: Linux 7.4.0-rc7, x86-64, KASAN-enabled VM build.
+- Compiler: GCC 14.2.0, Ubuntu LLD 19.1.1.
+
+Testing:
+- Unpatched: An unprivileged punch reached ext4_do_update_inode() with
+  one journal credit, triggering JBD2 WARNINGs and ext4 errors.
+- Patched: The punch completed and the filesystem remained writable,
+  with no JBD2 or ext4 diagnostic.
+- Patched: A delayed-write reproducer persisted an inode above 2 GiB
+  through ext4_da_do_write_end(); pwrite completed and the filesystem
+  remained writable, with no JBD2, ext4, or KASAN diagnostic.
+
+Reproducer and logs:
+https://gist.github.com/ForestHYS/bc785b057b88403073ab5910d4029589
+
+The patch was prepared with assistance from AI.
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..445b8ebfe6c3 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -3504,7 +3504,7 @@ static int ext4_da_do_write_end(struct address_space *mapping,
+ 	if (!disksize_changed)
+ 		return copied;
+ 
+-	handle = ext4_journal_start(inode, EXT4_HT_INODE, 1);
++	handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 	ext4_mark_inode_dirty(handle, inode);
+@@ -5248,7 +5248,7 @@ int ext4_update_disksize_before_punch(struct inode *inode, loff_t offset,
+ 	if (EXT4_I(inode)->i_disksize >= size)
+ 		return 0;
+ 
+-	handle = ext4_journal_start(inode, EXT4_HT_MISC, 1);
++	handle = ext4_journal_start(inode, EXT4_HT_MISC, 2);
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 	ext4_update_i_disksize(inode, size);
+
