@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821793;
-	b=bagewDQfqraNpqlGh0TD+HceczO6yg7TH62qBV/UiHBWQujR13AuhPkxniShn2OSaLpK
-	 WoTIrr2F12Rb3o2mr8ShNYMHBd56Qx0+bve7PdzG0iM4RYqQkWLOUUoybGlssbgkbIeN8
-	 eBQ2zZeRsNvwR5236gPdbjXDWh5HMBQHbIsJRLmOz1S/5fyq/mpeg7ilapRPZQeAYm5N6
-	 QszUlwKgaHRSguvlFxQ42CVmPGgKlaMgO5a0B23qf5KSkmi6yMxSuvTD829NMkpc9V+eR
-	 7CaG55fQIXJ9d0wdxzkT7mCJLKWxeVa9sbLXRYtoFme3j6/24M/4IVPfqYOmickp0eQ==
+	t=1798821794;
+	b=T3aDInDnpjG/uyQHXqyw9KSDVGxRNdQmmWaWW0Ov+jlHZJJALSTi3KXSn/UWqIhFLMz8
+	 pgwCs/+60JZvJ5oflWB20hGHDHHRgnjl1aPqzW5UNZ6baJ/mADgjjRNfaqYxbsJ0B6kUU
+	 L1QAyIHtS8RKNO/CTXs02PKXzbfY2knIrCHqm/cj7TslCBEllYljM2xy3zRT0FmPD2U6l
+	 Cqe22XNNeSnV1OEZanJeS5iAUk/jlLbWOm04Y+cxUkYD2JRByx2Rqu4a8RkVPVPovQQrg
+	 OH4EPM9/yPY2oW2wGcLE7jkizh+t2qdIA+lNkVgHISDMIMa47IMu1h4Au4goZ1FvXjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821794;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/fltn5fVR7gFNytGw3PQkIF8c3vbPADET0opWqaO53U=;
-	b=pSsqopAdlCvPjL4wBkWcUmyse3t+WKInnrGAX+6Au/Qv+NzYaSL53Sn4ptkc29Jw2YLi
-	 ACW0GiMdKW+7V2A9h+HVYwYTvN5kllII7X/cH3Nn+kIXVx/e8FC7yM8ssiP3lEg8w03zC
-	 3qN2qRlsu3TC8b3pfZgkTqVLWnpLFyaRownKK/IVtNTc9vy7hOHbRg4keLCwugIF1Cy0/
-	 i80jI0+3T08WthwVPV2aHHblNIJDDORiaXbji85oFHxtYLwxrUgVE5NQ2+PS+zA4yqnA1
-	 zrN/31NA9JJMsjYNO36CFso6ZotoGt3qmTWDW2i1Eod6yz2LF1KCAkkgH0+xz5/w7eg==
+	bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
+	b=fIu1RQafAoIMmeJaG1aooVurtOSRXyM9sNB+lHAU/n2KfvCRg548qZ1saHbcBfw6T7Q9
+	 qL/rUc143N4yx9/s+5vETi8MYF5g5bZyUaQfb14ngmYw04pw1T7ANvBJzgj1V4jtLZHrb
+	 aFdk/MkomHq20n6dg8VjSd+nQKT9DOtro3b04hKWCfnFzPUVJH7FzxHgrXTWC+s1gBowJ
+	 JwBaJ3dcYQsZG3Y5hAskW+eFnsHLF7zlARPCoummiroKTDGIjSEa05Y8o1QLJ91mzRZ/9
+	 9LblbQKhSSB0wkOC7KkeufZ5XDIJYpQvshX0kPg3wHgfrkkVgGMtZF2TPffO0IMGs7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yyVbE6CL;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZE5Z2cE;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C06F606A692
-	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 16:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C06F606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A26606A692
+	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 16:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47A26606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yyVbE6CL
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so4649252f8f.1
-        for <linux-ext4@vger.kernel.org>; Fri, 01 Jan 2027 08:43:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZE5Z2cE
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so7038468f8f.3
+        for <linux-ext4@vger.kernel.org>; Fri, 01 Jan 2027 08:43:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821790; x=1799426590; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798821793; x=1799426593; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/fltn5fVR7gFNytGw3PQkIF8c3vbPADET0opWqaO53U=;
-        b=yyVbE6CL4Y+mh0BnZpAWk7GNV1j+yLeGebrpFNbKBzhbzBb0l40Cn8/j4PelXGvoVS
-         cmSb768wN+/a6llPxY7IyfV4IxTp6rKAM5wpgoeQiPRN/iUQN2INdXiTDRRc/oLTvmyz
-         BW1ZzqXDbdr9qDwuFekzyWFcZXChKilM5h1bIR5JbRBIe+lFDiOIB3nJH0n+ve1u5xDp
-         RtqmiRr77GdZGTnwoZ0RatoBYUgQLc0e/bYGlQEUVJIesT/uFF+EGJSskzMKKMl+zrvI
-         MDvNvkgUOv5dKnhQ80Qg3ggb5o5AJzHGbv7OhGiEWp2rGjKth5LAkacqaVCSBh4EeqIh
-         BMOA==
+        bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
+        b=VZE5Z2cEz4v7MPuWt2di3YS5a9im50Q2GnMHW7n6UdDGAOgULSYT5b6IW84ZOoaiij
+         MPOOwKGMxXK0dzLQeMlo6eqlzTqk80kKals6/e3LVTw6Ze8a3yltjpme1dWxV1uE3N1N
+         3RTEuXb0BsUSF0LZY6udsRNZz4+tsBiy0+N36+A01txh7cqbX3yQCLhnD/mAx+HtsQ+t
+         ss7n2GXXyhzfEXdOYNrNRRnkvJUehw6ZeSTftRUv97gESpkp6wTFLQZFToRI8kEB2f74
+         VA/wwXAwZ7Q3i2TyXvFLN84fXVl/AfV8DwKmjHh2w5Oi7YJuZj1Ulkkd8JQgXVKPDmjX
+         doBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821790; x=1799426590;
+        d=1e100.net; s=20260707; t=1798821793; x=1799426593;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/fltn5fVR7gFNytGw3PQkIF8c3vbPADET0opWqaO53U=;
-        b=VWl5Eq5+uc5R1CBbmETVqU7ZXoqJThIWgmofO28j4oXivpIxMXC3JN083bLAwPD2zS
-         crC2HqZxSobfszrLcAh3A0P9XxEzh+dAkROHjjB8BLyzBjQTAwYmbYv21/IfOTFh0yIF
-         3+adPixpoWP4u8L1rtBdKXbTlmngqUCk0cYALDWKEdwiQOqrCz9xpDYZPU/UYHn54aM7
-         vVBZGKXAXx5o+NbTXUy9sWIrABUK3Y5h1iZ6HrRB4oBaY4jdjhtWNGV5xMrmnLYcfUu6
-         rID9bI7AbxHl4fDFhBoQBJ9cQ/O0Xc7FlpkJ1mqk4Us+NQEZJZOpMPfWSfiNlboZYtAl
-         a+2g==
-X-Forwarded-Encrypted: i=1; AL+hErFHgUt9ZHXODM9PkB9Mt9RdyuDgnEp8T+8iSxmm25JahEDbhz4hcXyCq+hNOoSx7boOXZoE9/RLhsom@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNh30/5Iscy7Vz/RfX0wAbY00vPoDHvULlAAFGxzqZq5LZO76P
-	dAcd3Tku79+xCQlkApUIAIl/+B/b9MCrQdY7Qj08Q46Pd9BFoGUkvRke
-X-Gm-Gg: AZFdTZeMIZVXSphIm/OvpG150tcNJzurD1/fb2U+slJyuckMkFXQkGjSHKSgDll+3/x
-	eiXSq1FcsMK74UFRCFvjLMs63zDOTQ0NmiyxU18mwWoCISxYFDNTzqGHL3zciIQR10tEcuta67a
-	UbVih0mn5NV+U7ESY+7fWlC/oNktRPJNv8mkabjCd0x6C6ZkAV5KHOVSGLICqdIABCrcN4LA25a
-	2RKWqS5PKUPohv5Ec0ZKkeQbQkz9474DCvXc8y1fFE3dQvbRFbWFOMmoA8DzdTAz5I8t8v/jY/G
-	ILSGpNUO685veiLRvu06YS08UQXd7CILyLHYOjTF+pXxLJ93LKI+8ntgJxNT2a3XumAadgZmguK
-	36eE3VBzbPeTT3EAScO+P8KUg8JZftBpfiWcHzh+BsAwY3zyYGJE7M+HuCj6jlBPVt20E0u72XZ
-	CK1mL8QVl2gBc5f0PkK8/d3367Pk2byrP0hnhp8eKI5aeGC/JuwfpEP5LssiDGP+i8FbT98GjBb
-	KUMxqgr4019HF1HEOeV8t+tgj49DXmiZSIDgArktLdE5HOFdrhWFFEf9i1YUTHGdXUXoGIWxiAc
-	wdaXkujiY5WXkipAvFPjQDNUGzxlAbA1htssGwLuci5Smakv+cGqZH6ctCKODA0=
-X-Received: by 2002:a5d:588d:0:b0:4ef:c756:a418 with SMTP id ffacd0b85a97d-4effe8ba4a6mr50384235f8f.19.1798821790443;
-        Fri, 01 Jan 2027 08:43:10 -0800 (PST)
+        bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
+        b=ZXyuQCteSNKp6AhiZQd7sZGrhMchDO/saITpaMULlBEq/DkkmvvOT3dw9N/2HzVhxK
+         UANGRE5C2hQOcjtAj/jK7VL4phVv1HwJ7MBZ4qjZ7qqUc8Xo5xPhoR3ZCmNuevC+9TfU
+         p7U482KfBp1CXCOU/xiyDAwPVLjjPpVIMTnXBQ+lXeStaSBS/nUhKGmwCYn0m2YfKIiO
+         olc4tADduo40bX6bZmS/nD5S2sT+XwcTo9i3XBU0tRHALkfknNyMYbL6MHsTAyiI1cmi
+         CuWj/S+H9NUCQalTPRXeqdxhR7rCblvNgDLH4ZAPAUa0ri64fjTQCk848800TEjjIKec
+         /c1w==
+X-Forwarded-Encrypted: i=1; AL+hErGk8Wp7fPuTC3almANTslFrlHdvGjmdwEyyFui3QInNGAoVaqf0773dtdCHONAgb50RcEWGd2FdrKwc@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7yozZ71OiC8Mi+7a0U+92m/9PotTv+leM8szCQBhR8SCz93yA
+	6M0hrrza6zh5HXTZgC+Z+7EFxUqtTiusilm2b2/7VhtmQCWokkFVNyI0
+X-Gm-Gg: AZFdTZeTYi/eYSrQARhSRb9rLdEdA6AnyF0W+WSzL2M1GdLt6gz5lZRuy2Wg6KNuCGX
+	NJTrFv65zeNQFin5oX9X6VXMq+5LFPJHUDfFCfM2SZjMIbZlXLSoR9SlR8RSCdJAlvZ+isZd/Zz
+	vZd5vWcQDhI5h7i7VUqKJCvyOHqEluybb1f9PSC/2jl1r1N+gZhFehZPGhLyHLSc4Z5mu4/Ktkg
+	RezWZMOWgv78sautfW30OUwditKPbrhDsPTwfkDo5QiMzlBYIEz/cMuEzTJgc+q/nVHApz8sHjK
+	lCAx+LN/ZfoQt9mpXzmt71LVcBpaEllbltok3wLaeMBPZCSMs3/2e5Zj6vi4oPeMUy673g7aPoR
+	+kh+8ojrxN9IXuq+Q0RjEcllpVqDSK6SrPv/LMCODR4Et33zzrzZBGgPayw1L7ABeNh7YEDfXJa
+	tihDNJedD82nFeutdOh3fbzv+TxG0sBf0F2hOKC+0kkBUNCJ6M0j1X/FotArAw0z7gRCYTSRW5F
+	kqe/KLsE2h0smNjZwuIYpK1+ARabRkUiVjzpM53WNos6qzXsFxbvPuPogFjfqpKARjZM38Fc7S+
+	syHwSE4CStX0A0fRX5fZuaUR4OE9v0QfM4s2eH71IjLHoN9LK8Mzbd2t9kOJDKg=
+X-Received: by 2002:a05:6000:240f:b0:4f1:5c53:aceb with SMTP id ffacd0b85a97d-4f15c53af0cmr35294038f8f.44.1798821792663;
+        Fri, 01 Jan 2027 08:43:12 -0800 (PST)
 Received: from LENOVO.localdomain ([185.81.140.122])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm59811226f8f.18.2027.01.01.08.43.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm59811226f8f.18.2027.01.01.08.43.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:43:10 -0800 (PST)
+        Fri, 01 Jan 2027 08:43:12 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 To: Theodore Ts'o <tytso@mit.edu>,
 	Andreas Dilger <adilger.kernel@dilger.ca>
@@ -90,9 +90,9 @@ Cc: Jan Kara <jack@suse.cz>,
 	linux-ext4@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] ext4: fix stale data and lost mmap writes after direct write beyond EOF
-Date: Fri,  1 Jan 2027 18:43:03 +0200
-Message-ID: <20270101164304.472307-2-karimjobeily@gmail.com>
+Subject: [PATCH 2/2] ext4: zero stale pagecache data over a hole when zeroing the EOF block
+Date: Fri,  1 Jan 2027 18:43:04 +0200
+Message-ID: <20270101164304.472307-3-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270101164304.472307-1-karimjobeily@gmail.com>
 References: <20270101164304.472307-1-karimjobeily@gmail.com>
@@ -107,132 +107,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A buffered write that starts beyond EOF zeroes the part of the old EOF
-block that lies beyond EOF (ext4_block_zero_eof() in
-ext4_write_checks()) and calls pagecache_isize_extended() once i_size
-has been raised. A direct write that starts beyond EOF does neither.
-iomap_dio_rw() writes back and invalidates the page cache only over
-the range being written, which does not reach the folio straddling the
-old EOF.
+When a file grows, ext4_block_zero_eof() zeroes the part of the old EOF
+block that lies beyond EOF. If that block is a hole or a clean
+unwritten block, ext4_load_tail_bh() returns NULL and nothing is done,
+as there is nothing to zero on disk.
 
-This has two user-visible effects.
-
-1) Data stored through a shared mapping beyond EOF, in the folio
-   straddling EOF, becomes file content when a direct write extends
-   the file past it, and is written to disk later:
-
-	pwrite(fd, buf, 1000, 0);
-	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	memset(p + 1000, 0xee, 3096);
-	munmap(p, 4096);
-	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
-	pread(fd, buf, 4096, 0);
-
-   Bytes 1000..4095 read back as 0xee instead of zeroes, also after a
-   remount. With a buffered write at offset 8192 they are zeroes.
-
-2) With blocksize < PAGE_SIZE, the folio straddling the old EOF stays
-   writably mapped, so page_mkwrite() is not called for stores to the
-   blocks of that folio that are now inside i_size. No blocks are
-   allocated for them and the stores are lost:
+With blocksize < PAGE_SIZE the folio can still hold data in that range:
+a store through a shared mapping beyond EOF can land in any block of
+the folio that straddles EOF, and a later truncate can move EOF into
+such a block without allocating it. pagecache_isize_extended() only
+zeroes up to the new EOF, so the rest of that block keeps the stale
+data. The next size extension makes it file content, and it reaches
+the disk once the block is allocated:
 
 	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
 	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	p[0] = 1;
-	pwrite(dfd, abuf, 4096, 8192);		/* O_DIRECT */
-	memset(p + 1500, 0x44, 2000);
-	msync(p, 4096, MS_SYNC);
+	memset(p + 1000, 0xee, 3096);
+	munmap(p, 4096);
+	ftruncate(fd, 3500);
+	ftruncate(fd, 8192);
+	pread(fd, buf, 4096, 0);
 
-   Once the page cache is dropped, bytes 1500..3499 read back as
-   zeroes.
+Bytes 3500..4095 read back as 0xee instead of zeroes. The same happens
+when the second extension is a write or fallocate() beyond EOF.
 
-Do for an extending direct write that starts beyond EOF what the
-buffered write path does: zero the partial block beyond the old EOF
-before the write, and call pagecache_isize_extended() after i_size has
-been updated. The exclusive i_rwsem is already held for an extending
-write and such a write is always completed synchronously, so i_size is
-up to date when iomap_dio_rw() returns.
-
-On the iomap buffered I/O path ext4_block_zero_eof() can leave the
-inode in the DISKSIZE_GROW_PENDING state, in which the size update at
-I/O completion would not advance i_disksize while the inode is still
-removed from the orphan list. Wait for the zeroed block there.
+Zero the range in the folio in that case. Nothing has to be written,
+so the buffer is left alone and did_zero is not set.
 
 Found with a randomized file operation tester that compares every read
 with an in-memory model and stores data beyond EOF through mmap, run
-on User Mode Linux; the two sequences above were reduced from its
-failures. An AI coding assistant (Claude) was used to write the
-tester, to analyse the failures and to prepare this patch.
+on User Mode Linux; the sequence above was reduced from its failures.
+An AI coding assistant (Claude) was used to write the tester, to
+analyse the failures and to prepare this patch.
 
 Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 ---
-No Fixes tag: as far as I can tell the direct write path never did
-this. The first sequence also fails on a 6.6 kernel.
+No Fixes tag: I could not pin this on one commit.
 
-This overlaps with "ext4: sync pending zeroed EOF block before extending
-direct I/O" from Jingbo Fan (20261219031419.24008-1-fanjingbo1@gmail.com),
-which adds the same ext4_iomap_sync_zeroed_eof() call at the top of the
-extend branch. If that one goes in first, the ext4_block_zero_eof() call
-has to sit in front of it and the call added here goes away. I can
-rebase on whichever order you prefer.
+"[PATCH -v2 27/32] ext4: zero dirty EOF folio tail before raising i_size
+in ext4_setattr()" (20261119191719.1943298-28-tytso@mit.edu) zeroes the
+folio from the old to the new EOF in ext4_truncate_up(). That is the
+same folio, but not this case: here the stale data lies beyond the new
+EOF of the first extension, in a block that is a hole, and it is the
+next extension that exposes it. The two do not conflict as far as I can
+see; I have not tested them together.
 
-"[PATCH v11] ext4: keep disksize grow blocked on failed zeroed EOF
-writeback" (20261224115958.92752-1-zhuruofan.zrf@alibaba-inc.com) moves
-that call into ext4_dio_write_checks(), so the same applies there.
+Not covered: inodes on the iomap buffered path (buffered_iomap).
+ext4_block_iomap_zero_range() ends in iomap_zero_range(), which skips
+holes in the same way, and the sequence above still fails there. The
+other place to do this would be pagecache_isize_extended(), whose
+zeroing sits behind the early return for a block that ends at a page
+boundary; that would cover both paths. Tell me which you prefer and I
+will send it.
 
- fs/ext4/file.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ fs/ext4/inode.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index 1957311b5..1cc468a2d 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -639,6 +639,7 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	handle_t *handle;
- 	struct inode *inode = file_inode(iocb->ki_filp);
- 	loff_t offset = iocb->ki_pos;
-+	loff_t old_size = 0;
- 	size_t count = iov_iter_count(from);
- 	bool extend = false;
- 	bool ilock_shared = true;
-@@ -694,6 +695,23 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	count = ret;
- 
- 	if (extend) {
-+		/*
-+		 * If the write starts beyond EOF, zero out the partial block
-+		 * beyond the existing EOF, as it may contain stale data
-+		 * written through mmap. iomap_dio_rw() writes back and
-+		 * invalidates the page cache only over the range being
-+		 * written, which does not reach the old EOF block here.
-+		 */
-+		old_size = i_size_read(inode);
-+		if (offset > old_size) {
-+			ret = ext4_block_zero_eof(inode, old_size, offset);
-+			if (!ret)
-+				ret = ext4_iomap_sync_zeroed_eof(inode, 0,
-+								 LLONG_MAX);
-+			if (ret)
-+				goto out;
-+		}
-+
- 		handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
- 		if (IS_ERR(handle)) {
- 			ret = PTR_ERR(handle);
-@@ -719,6 +737,13 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index e15b4b001..69c2d8872 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4740,9 +4740,11 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_set_aops);
+  *
+  * Return the loaded bh if it actually needs zeroing - in written, dirty
+  * unwritten, or delalloc state. Return NULL if it's clean (i.e., a hole or
+- * a clean unwritten block).
++ * a clean unwritten block). In that case the range is zeroed here in the
++ * folio, if it is uptodate, and nothing needs to be written.
+  */
+-static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from)
++static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from,
++					     loff_t length)
+ {
+ 	unsigned int offset, blocksize, pos;
+ 	ext4_lblk_t iblock;
+@@ -4783,13 +4785,18 @@ static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from)
+ 		if (err < 0)
+ 			goto unlock;
+ 		/*
+-		 * It's a hole or a clean unwritten block - nothing to do.
+-		 * Note that a lookup-only get_block (without
++		 * It's a hole or a clean unwritten block - nothing to do on
++		 * disk. Note that a lookup-only get_block (without
+ 		 * EXT4_GET_BLOCKS_CREATE) never sets BH_Mapped for clean
+ 		 * unwritten extents.
++		 *
++		 * The folio can still hold data in this range that was
++		 * stored through mmap beyond EOF, so zero it in memory.
  		 */
- 		WARN_ON_ONCE(ret == -EIOCBQUEUED);
- 		ext4_inode_extension_cleanup(inode, ret < 0);
-+		/*
-+		 * i_size now covers the gap between the old EOF and the start
-+		 * of the write, so do for the folio straddling the old EOF
-+		 * what the buffered write path does.
-+		 */
-+		if (ret > 0 && offset > old_size)
-+			pagecache_isize_extended(inode, old_size, offset);
+ 		if (!buffer_mapped(bh)) {
+ 			BUFFER_TRACE(bh, "still unmapped");
++			if (folio_test_uptodate(folio))
++				folio_zero_range(folio, offset, length);
+ 			goto unlock;
+ 		}
  	}
+@@ -4818,7 +4825,7 @@ static int ext4_block_do_zero_range(struct inode *inode, loff_t from,
+ 	struct buffer_head *bh;
+ 	struct folio *folio;
  
- out:
+-	bh = ext4_load_tail_bh(inode, from);
++	bh = ext4_load_tail_bh(inode, from, length);
+ 	if (IS_ERR_OR_NULL(bh))
+ 		return PTR_ERR_OR_ZERO(bh);
+ 
+@@ -4849,7 +4856,7 @@ static int ext4_block_journalled_zero_range(struct inode *inode, loff_t from,
+ 	if (IS_ERR(handle))
+ 		return PTR_ERR(handle);
+ 
+-	bh = ext4_load_tail_bh(inode, from);
++	bh = ext4_load_tail_bh(inode, from, length);
+ 	if (IS_ERR_OR_NULL(bh)) {
+ 		err = PTR_ERR_OR_ZERO(bh);
+ 		goto out_handle;
 -- 
 2.43.0
 
