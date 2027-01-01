@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.94.85.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823466;
-	b=AsglGA53S3A/I9GViOEDxqrLM7plmUdvYGwsn2hJQMvrLBTbPTGtlbJwMWQVijjOH+We
-	 9hB2hFFqp2PeIoM6Q+zqCCl174bG0IOjN09OdGCsRqLGaXK7qFLEaRx4AqyHc8bDprv4s
-	 c0ZI8ktqXauAo+8s3PH55FD5n0L7LjiiPpepqxQ4Pm1er76YHkYkHWK7EcdfWMjsJL0NN
-	 rHbRTlq4/xlM81eUqTve4jJwRAvXYuVZDSR2N7U/9XWIyjrUerye7wtJNDF4RKnqv05mS
-	 J/9JP1hq2MwqTf9JhhZsuf4KirZWTubShGnNfMu6IoHoujAwxt7O5yZlNEbjs1hpedg==
+	t=1798825213;
+	b=LqdRaS29PUGspIuyyOn2UZMV2SO2inH8WJ7TaQqK8h5qAWM4vW553GtvVhuZYbjz5lLv
+	 sSps5AHA4mjSX4QgUOUZptBuMmSdxzyfc2CflF2VAfFxAbz286warkUEyz2RNz1+yGUNk
+	 zza6Ozlx4+uhouarZL/SHbIXzS+MWj+8gqkLUlYyOYpyhyXVv5fwJIUmZ0hAEjUDVlYuv
+	 Zg+Uts480Kf+YOUOOw8KZ7uxd8T8AAiL3MBVjh4RsrQbSKnbIhHdfwy9O7JhFBL6AhMl6
+	 37+FBt30XjDRyX1fBxaAreWaqLrQd4YjPe0lYlGUzcUZgsduTbgjbtzFW4lZQ+sDoKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823466;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZN+26grbIaK/6EYT1A1F9eey9xCiC22j59lqlwNjQ5o=;
-	b=uN0tDB9YRvGYNvQAEKESarcWlqq4aDZAsnSRfNDDOFs8wUDdJ7Y5qmwc6MJ2sIhHe7VR
-	 ex/oI9a5KoXYpiYEaKRiSF9KHy21WdOL7MYlP45VKBG0e4CaM3AgTE56mC4Gnf0DMZRNf
-	 kUQ6SunnP7DQcewj0nCS6Jor8Lvv3r9YvWEl7W+UKLwjOcdxVoj1B0mBIeR3i6LBkMZAe
-	 WUPGXzyCsoV1Zq2mrW3gHyOdAN9x4YEz49fsTzFIyt+bpMn1h2B/LSJ68wLsC2mpSp52w
-	 e49NAg6aCcq+xE6R7bWJ84hlxALTMMaELtvE3L/IvPGpKZGDdxyw4F+IpTFQuO5srFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825213;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Synology-Virus-Status:
+	 X-Synology-Spam-Status:X-Synology-Spam-Flag;
+	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
+	b=wyihNYc6YbTd1h2SJswd9mNcelGXla02YwO4tuRxwGJnqFL113ylFigRiQeXR/gkVjt4
+	 8QgxMOH88XQGkikqdVtNlJwHj1LBFdM7ZydXbslfydxDZobUGucz/jfGKGfWFI4TspQjK
+	 kwyNMI8ifOURLNh1RIv6RtEd8xx/sfYRv1YF+ogZLoxx7R+HTUWFcVU5nClO3clF3yK0k
+	 zT7JjKiTHFSEM+UqlRg/v8A4eg+peB4HLV+K+HNjxI45vaAmidtKR29OLSUZeuPFdsVAv
+	 VMQ/+2UrOpVdIA+IYCk/VAr7rfgoUGVtKOQIuN2O5uWHOvVfLG1/WqcGK4Mp3LsWbpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fazmMg/6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=embeddedsolutions.hr;
+	spf=pass smtp.mailfrom=embeddedsolutions.hr;
+	dkim=pass header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O;
+	arc=none smtp.remote-ip=85.94.85.137
+Received: from embeddedsolutions.hr (mail.embeddedsolutions.hr [85.94.85.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CD8606A31F
-	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 17:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A86606A683
+	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 17:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A86606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=embeddedsolutions.hr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedsolutions.hr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fazmMg/6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 805621F000C4;
-	Fri,  1 Jan 2027 17:11:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798823466;
-	bh=ZN+26grbIaK/6EYT1A1F9eey9xCiC22j59lqlwNjQ5o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fazmMg/6INhX5YvcwQOAX58sq7BqerWN4U+bCbGSahT2j0znvzUmqE/Y61Xc9HCC+
-	 db9ElMlHac5x/BmllYDB8r5rEXx2JCX/y29B4sM88zvRQpq/05nLzDUYg9Y8R2Lh6Y
-	 sRAwKsLBazPJZ7TsWeHVp/iIixBj6PF9Von/jjRlm7Q2zgLFvVAMa+Y8YmVepwKWPl
-	 v3tKKmjG1sfGzl9iKL8r1vFNqct93U3sx9gZnFRCwG64D+eTDmdfXJSMve3SxGFHX9
-	 zsuRXAWlAwUP+zSsrKgkMANot3VR5tqY5DU0pW3frbMqh99P5a/kF33ZFNgJzkd7yu
-	 i2J9nbGBZq3BA==
-Message-ID: <sashiko-outbox-294876@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: don't invalidate folios when delayed allocation
- fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Darko Tominac" <darko@embeddedsolutions.hr>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20270101165056.1470493-1-darko@embeddedsolutions.hr>
-References: <20270101165056.1470493-1-darko@embeddedsolutions.hr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O
+Received: from Minowboard.voljatel.hr (unknown [192.168.1.66])
+	by embeddedsolutions.hr (Postfix) with ESMTP id 6486B4563B78;
+	Fri,  1 Jan 2027 18:40:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=embeddedsolutions.hr;
+	s=default; t=1798825204;
+	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hk1yxD9OiW1eBkpog6QYHzKsr3YmzoU+PFls9lX0ysaNRlslfjtscfty2D4ZN9iGS
+	 +eLplrbGwuclU9utcp43WookNUJgVdbg+LxlGYHdU12PFqk40uLZUospJluiowwCZf
+	 FCCg3xppXJEsiCxToIErZ409qT5eBvsHzKyCv66g=
+From: Darko Tominac <darko@embeddedsolutions.hr>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>
+Subject: Re: [PATCH] ext4: don't invalidate folios when delayed allocation fails
+Date: Fri,  1 Jan 2027 18:40:04 +0100
+Message-Id: <20270101174004.1533197-1-darko@embeddedsolutions.hr>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-294876@kernel.org>
+References: <20270101165056.1470493-1-darko@embeddedsolutions.hr> <sashiko-outbox-294876@kernel.org>
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,83 +63,25 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 17:11:06 +0000
+Content-Transfer-Encoding: 8bit
+X-Synology-Virus-Status: no
+X-Synology-Spam-Status: score=0.899, required 8, ARC_NA 0, FROM_HAS_DN 0, RCPT_COUNT_THREE 0, TO_DN_SOME 0, TO_MATCH_ENVRCPT_ALL 0, MIME_GOOD -0.1, __THREADED 0, BROKEN_CONTENT_TYPE 0, R_MISSING_CHARSET 0.5, MID_CONTAINS_FROM 0.5, RCVD_COUNT_ZERO 0, FROM_EQ_ENVFROM 0, MIME_TRACE 0, __NOT_SPOOFED 0, NO_RECEIVED -0.001
+X-Synology-Spam-Flag: no
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ext4: mpage_discard_folio() leaves mpd->start_pos at last
-  discarded folio
---
+On Fri, Jan 01, 2027 at 05:11:06PM +0000, sashiko-bot@kernel.org wrote:
+> Should mpage_discard_folio() leave mpd->start_pos pointing at the last
+> discarded folio?
 
-commit 7c294c9953ea1eccb4f3830511ad065f0e523c90
-Author: Darko Tominac <darko@embeddedsolutions.hr>
+Right, it shouldn't. I only set it there because mpage_submit_folio()
+warns otherwise, and then never put it back.
 
-ext4: don't invalidate folios when delayed allocation fails
+I tried it with 64 pages that can't be allocated. The tracepoint shows
+just the last one, and writeback_index ends up at 63 instead of 0. Nothing
+gets lost, writeback still finds the other pages when it wraps around,
+but the trace is simply wrong.
 
-When delayed block allocation fails during writeback, this commit replaces
-folio invalidation in mpage_release_unused_pages() with a new
-mpage_discard_folio() helper that clears buffer state to look like holes
-and calls mpage_submit_folio() to clean the folio while keeping it uptodate.
+Will fix it in v2. I'll wait a few days first in case there are more
+comments.
 
-Link: https://lore.kernel.org/linux-ext4/20261203090009.16730-1-zhujia.zj@b=
-ytedance.com/ [1]
-Link: https://lore.kernel.org/linux-ext4/20251205133739.GA19558@macsyma.lan=
-/ [2]
-
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index e15b4b001e57d..2a9c3a6e3fa82 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -1888,6 +1888,30 @@ struct mpage_da_data {
->  	unsigned int journalled_more_data:1;
->  };
-> =20
-> +static void mpage_submit_folio(struct mpage_da_data *mpd, struct folio *=
-folio);
-> +
-> +/*
-> + * Blocks for the folio cannot be allocated and we give up on writing it=
-. Make
-> + * its buffers look like holes so that there is nothing to submit and wr=
-iteback
-> + * only cleans the folio. Do not invalidate the folio: it may have other=
- users,
-> + * who have it mapped or hold a reference from GUP and can dirty it agai=
-n.
-> + */
-> +static void mpage_discard_folio(struct mpage_da_data *mpd, struct folio =
-*folio)
-> +{
-> +	struct buffer_head *head =3D folio_buffers(folio);
-> +	struct buffer_head *bh =3D head;
-> +
-> +	do {
-> +		clear_buffer_mapped(bh);
-> +		clear_buffer_new(bh);
-> +		clear_buffer_delay(bh);
-> +		clear_buffer_unwritten(bh);
-> +	} while ((bh =3D bh->b_this_page) !=3D head);
-> +
-> +	mpd->start_pos =3D folio_pos(folio);
-> +	mpage_submit_folio(mpd, folio);
-> +}
-
-[Severity: Low]
-Should mpage_discard_folio() leave mpd->start_pos pointing at the last
-discarded folio?
-
-This assignment satisfies WARN_ON_ONCE(folio_pos(folio) !=3D mpd->start_pos)
-in mpage_submit_folio(), but mpd->start_pos is never restored or advanced
-past the folio.
-
-When mpage_release_unused_pages() discards multiple folios,
-ext4_do_writepages() then logs the mutated mpd->start_pos in
-trace_ext4_da_write_folios_end(), misreporting the failed range, and uses
-it to update mapping->writeback_index.
-
-Saving and restoring mpd->start_pos across the discard loop (or advancing
-it past each discarded folio) would keep it consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101165056.1470=
-493-1-darko@embeddedsolutions.hr?part=3D1
+Thanks,
+Darko
