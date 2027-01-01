@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.202.70.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795748;
-	b=L4cvItBsJQ4k3ktFYnS1DSOkerup6aE4Udl+PD85Ed7FIdtehGzagDR4XtCbcxQ1LEwt
-	 n7D3ogcr1fOchYFcKkMqEWAm708QtJnaPrfszbcQPaScsCZEhELPwuEj1+u8i8M5Zxk4H
-	 AdWetHuPLAQgZcVRtIpEDuUjQodeJ6hOFNwh1ykaiwcDHGWit/BdYeg30PiNUO6DNFeSZ
-	 Di73bVaodnZefOwCeHIXjGuycSdhKQ/sh3mm1LUk+x86geW88IfSrmg4vvdTue5XAfaCf
-	 3g8Oy9SdPldpbqDF0JaeJ0coFTt7YeuHWOT/N71z0p5709n0wzHrNSm+ixzOhrDSmRg==
+	t=1798796602;
+	b=1gk6KRfNlcFqKsbs++SNITTMWULqEVlVSPlSfkjDsxEW5p+OIH6cWOnpv+2RdWaH3CeS
+	 8c6orNKWyutgy/GwA2Q0x/vwCACnrZNkNzvi0C3Iqn1DkJJ5LGbIyIFOBoXDU8awdKGNY
+	 L7BDygqSZM+dRJJiFUm0snIeWFE++Ew6jCBHgqY3KZotPdGq1R5ishnomB46aFlDvo9qN
+	 LbtwxCZ/1cqOMKrFTEPJbYq2z/q6NUzEP/uf+hqa2mpnQ8osHYpX96nhu2eJ+IKsY826/
+	 MBOmA0jzUKLQRe6mGnb9fIrPP60lu2US0ge/gdKu0Oj2JBCvG9Zs5l3hXjShcxa4boA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795748;
-	h=DMARC-Filter:Received:Received:Received:Date:X-MD-Sfrom:X-MD-SrcIP:
-	 From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent:X-Originating-IP:X-ClientProxiedBy:
-	 DKIM-Signature;
-	bh=FMyiUYqCVDn3/mvWXP5npAdIRUDJjG6kS+dcg4yhV0g=;
-	b=k45jw4tX4iREa6VIcsdvjoJ4RwuVqx+8xbU482zhno2o+psTSLvmbJVSus93qSGGw6c5
-	 zXi27cFT5/hA1hZO8raKbqhMFX1aEy303gbNM4zaqGYJR95smlULz58BPmmqnGgJAURfw
-	 XHFfkUiKFjRTR98ebLPh2zYT/53XOtV+Bf4h/Fob86kKyZy/CMIx3Cahlwm7WfAQHwA1s
-	 +zsVKqETK1LW9LgYgiwSpJDGBXekUZo0HOINY0Oy0ZZVGxHXOX6dtLd/cO+Z0fx0pSdjD
-	 JvK8hO8L8ATcywlbDs43XaVoBlM4HlnaG6XzEv2uMswpr+WB1WRhZgWTKxZcSvvnyEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796602;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0EgCCAAxdutupn8Hs/olzN4lseZZwcSuANrTmyuLJag=;
+	b=nxF9yDkjE7zu4vAuA4O/fCInJJrCIfhNDTW6MQU5ICmCV1oluEL4Wa3m4M78SXlBfT00
+	 pnXoHEpIPrxppNDSRDPihwLw7ddb4SfaTJJJl5FKAJfoHaXDxcLnNBtvG6NbkaapYCM7W
+	 BkS4SGfaaXCRWfn2gMENq+7buYJNOiCUybP2/CfujumPSP/CnrHNcqAYik3Tq3W7mSFWJ
+	 Scp9g+RVnynoVGe3BFKKqD70krKKiqi+F8sxNzzAqUa+NP3vDRWf1j5+2izVgGld34HJP
+	 d6+aI/AHS0w8dfAKhDsSmT6ejpCy4tZemRL4VfxKJgI71SGEW1fF809w2TlGkdSHUVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=didiglobal.com;
-	spf=pass smtp.mailfrom=didiglobal.com;
-	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=hMX0Ywl6;
-	arc=none smtp.remote-ip=111.202.70.125
-Received: from mx10.didiglobal.com (mx10.didiglobal.com [111.202.70.125])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 53C37606A31F
-	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 09:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=didiglobal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=didiglobal.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwLXF44H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984FB606A31F
+	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 09:43:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=hMX0Ywl6
-Received: from mail.didiglobal.com (unknown [10.79.64.21])
-	by mx10.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id BE86B180684FEE;
-	Fri,  1 Jan 2027 17:28:52 +0800 (CST)
-Received: from BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) by
- BJ01-ACTMBX-02.didichuxing.com (10.79.64.21) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Fri, 1 Jan 2027 17:28:52 +0800
-Received: from didi-ThinkCentre-M920t-N000 (10.79.64.102) by
- BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.45; Fri, 1 Jan 2027 17:28:52 +0800
-Date: Fri, 1 Jan 2027 17:28:36 +0800
-X-MD-Sfrom: jinkehan@didiglobal.com
-X-MD-SrcIP: 10.79.64.21
-From: Jinke Han <jinkehan@didiglobal.com>
-To: <linux-ext4@vger.kernel.org>, Theodore Ts'o <tytso@mit.edu>, "Andreas
- Dilger" <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>
-CC: Jinke Han <jinkehan@didiglobal.com>
-Subject: [PATCH] ext4: Fix missing set of trimmed flag in jbd2 discard path
-Message-ID: <20270101092836.GA28901@didi-ThinkCentre-M920t-N000>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwLXF44H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BBDB1F000C4;
+	Fri,  1 Jan 2027 09:43:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798796602;
+	bh=0EgCCAAxdutupn8Hs/olzN4lseZZwcSuANrTmyuLJag=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dwLXF44HtPbEctAp5Uht079UlqlI3XbGwQVyIRfFvW9oI+1h/b1My3KpKuiaMA0PC
+	 I6wmAG0dIXZ/VjDQpLUiRYn2kJqfzQtncufQ9suAOUk/OFfdCa93Nj6+ue1m2QALz+
+	 qmQBV/rP7zGCL4dhLghRZiEAC4CTYb9y7A1wuPRqprErz6xgJCjQZWNbAXi++dQBL8
+	 Kol+aeJMf5smcNtEVEn+WgwSaI8nQjkFKtXjTSBuPoCYAy/jhpBo6DrxBLc1Cgd8iF
+	 i7e4wOdk6PDdU+rCuAhfbXjj58Kc+jTrfkC00B0cXCuCdFM57vkdQr0jdMR44iMKsz
+	 psBvuh6uBjMNg==
+Message-ID: <sashiko-outbox-294642@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: Fix missing set of trimmed flag in jbd2 discard
+ path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jinke Han" <jinkehan@didiglobal.com>, linux-ext4@vger.kernel.org
+Cc: tytso@mit.edu
+In-Reply-To: <20270101092836.GA28901@didi-ThinkCentre-M920t-N000>
+References: <20270101092836.GA28901@didi-ThinkCentre-M920t-N000>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -62,75 +60,103 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-User-Agent: Mutt/1.9.4 (2018-02-28)
-X-ClientProxiedBy: BJ02-PUBMBX-01.didichuxing.com (10.79.65.22) To
- BJ01-ACTMBX-04.didichuxing.com (10.79.64.12)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=didiglobal.com;
-	s=2026; t=1798795736;
-	bh=FMyiUYqCVDn3/mvWXP5npAdIRUDJjG6kS+dcg4yhV0g=;
-	h=Date:From:To:CC:Subject:Message-ID:Content-Type;
-	b=hMX0Ywl6NpKaWyrYj/QBDAtct9Rqp7fFWewCq+3Z5/c8+POzF1cAeACLRs96TEjuO
-	 ovjRkg+MabNG3/3H43xBTi64Exfg5nWnzN9JK5W5U/Pf/21MfgaTWv7TdXgnB26wLF
-	 ANB70BnFRo280LGjEF5a8GeVtg06wyFZ4i4f8KOE=
+Date: Fri, 01 Jan 2027 09:43:21 +0000
 
-In the jbd2 discard path, a range should be treated as fully trimmed
-and TRIMMED_BIT set when its start offset equals bb_first_free and
-the end offset matches as well.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ext4: ext4_try_to_trim_range() sets WAS_TRIMMED over PA or
+  transient blocks
+- [Medium] ext4: stale trim_from_head across group-lock drops clobbers
+  CLEAR_TRIMMED
+--
 
-For example, on an ext4 filesystem mounted with -o discard, when a block
-group's free space is freed back starting at bb_first_free (e.g. freed
-as a single range, or freed in pieces with the final piece starting at
-bb_first_free and merging with the rest of the group), this patch sets
-EXT4_GROUP_INFO_WAS_TRIMMED_BIT. Before this patch, the existing logic
-can hardly achieve this unless bb_first_free is 0. Therefore, this patch
-avoids unnecessary trim work when fstrim is subsequently invoked.
+commit 44790f2639206d83aea8694a0a986d1d494c93a5
+Author: Jinke Han <jinkehan@didiglobal.com>
 
-Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
----
- fs/ext4/mballoc.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ext4: Fix missing set of trimmed flag in jbd2 discard path
 
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 81a4f45906d3..88d693328953 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -6932,8 +6932,9 @@ static int ext4_try_to_trim_range(struct super_block *sb,
- __acquires(ext4_group_lock_ptr(sb, e4b->bd_group))
- __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
- {
--	ext4_grpblk_t next, count, free_count, last, origin_start;
-+	ext4_grpblk_t next, count, free_count, last;
- 	bool set_trimmed = false;
-+	bool trim_from_head = false;
- 	void *bitmap;
- 
- 	if (unlikely(EXT4_MB_GRP_BBITMAP_CORRUPT(e4b->bd_info)))
-@@ -6941,10 +6942,11 @@ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
- 
- 	last = ext4_last_grp_cluster(sb, e4b->bd_group);
- 	bitmap = e4b->bd_bitmap;
--	if (start == 0 && max >= last)
--		set_trimmed = true;
--	origin_start = start;
- 	start = max(e4b->bd_info->bb_first_free, start);
-+	if (start == e4b->bd_info->bb_first_free)
-+		trim_from_head = true;
-+	if (trim_from_head && max >= last)
-+		set_trimmed = true;
- 	count = 0;
- 	free_count = 0;
- 
-@@ -6954,7 +6956,7 @@ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
- 			break;
- 
- 		next = mb_find_next_bit(bitmap, last + 1, start);
--		if (origin_start == 0 && next >= last)
-+		if (trim_from_head && next >= last)
- 			set_trimmed = true;
- 
- 		if ((next - start) >= minblocks) {
--- 
-2.43.0.1347.g2d31e89844
+This commit changes ext4_try_to_trim_range() to track whether trimming
+starts at bb_first_free rather than cluster 0, so that
+EXT4_GROUP_INFO_WAS_TRIMMED_BIT can be set during partial-range discards
+such as the jbd2 discard path.
 
+> diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+> index 81a4f45906d33..88d6933289536 100644
+> --- a/fs/ext4/mballoc.c
+> +++ b/fs/ext4/mballoc.c
+
+[ ... ]
+
+> @@ -6941,10 +6942,11 @@ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
+> =20
+>  	last =3D ext4_last_grp_cluster(sb, e4b->bd_group);
+>  	bitmap =3D e4b->bd_bitmap;
+> -	if (start =3D=3D 0 && max >=3D last)
+> -		set_trimmed =3D true;
+> -	origin_start =3D start;
+>  	start =3D max(e4b->bd_info->bb_first_free, start);
+> +	if (start =3D=3D e4b->bd_info->bb_first_free)
+> +		trim_from_head =3D true;
+> +	if (trim_from_head && max >=3D last)
+> +		set_trimmed =3D true;
+
+[Severity: Medium]
+Can setting trim_from_head from bb_first_free falsely set
+EXT4_GROUP_INFO_WAS_TRIMMED_BIT while untrimmed preallocated blocks sit
+below bb_first_free?
+
+bb_first_free reflects in-core preallocations marked via mb_mark_used(),
+not just on-disk allocations.  On a -o discard mount, a preallocation
+covering untrimmed clusters [10..99] advances bb_first_free to 100, so
+freeing [100..last] lets ext4_discard_work() set the trimmed flag.
+
+When ext4_mb_release_inode_pa() or ext4_mb_release_group_pa() later
+returns unused clusters via mb_free_blocks(), it does not call
+EXT4_MB_GRP_CLEAR_TRIMMED().  Subsequent fstrim runs in
+ext4_trim_all_free() then skip the group and leave those blocks untrimmed.
+
+[ ... ]
+
+> @@ -6954,7 +6956,7 @@ __releases(ext4_group_lock_ptr(sb, e4b->bd_group))
+>  			break;
+> =20
+>  		next =3D mb_find_next_bit(bitmap, last + 1, start);
+> -		if (origin_start =3D=3D 0 && next >=3D last)
+> +		if (trim_from_head && next >=3D last)
+>  			set_trimmed =3D true;
+
+[Severity: Medium]
+Is trim_from_head stale after ext4_try_to_trim_range() drops the group
+lock, allowing EXT4_MB_GRP_SET_TRIMMED() to clobber a concurrent
+EXT4_MB_GRP_CLEAR_TRIMMED()?
+
+Both ext4_trim_extent() and cond_resched() inside the loop release and
+reacquire ext4_lock_group().  While unlocked, another CPU can free blocks
+below the cached bb_first_free:
+
+CPU0                                CPU1
+ext4_try_to_trim_range()
+  /* bb_first_free =3D=3D 100 */
+  trim_from_head =3D true
+  ext4_trim_extent()
+    ext4_unlock_group()
+                                    ext4_free_data_in_buddy()
+                                      ext4_lock_group()
+                                      mb_free_blocks(..., 50, 50)
+                                        /* bb_first_free =3D 50 */
+                                      EXT4_MB_GRP_CLEAR_TRIMMED()
+                                      ext4_unlock_group()
+    ext4_lock_group()
+  /* next iteration: next >=3D last */
+  if (trim_from_head && next >=3D last)
+    set_trimmed =3D true
+  EXT4_MB_GRP_SET_TRIMMED()  <-- clobbers cleared flag
+
+On reacquiring the lock, ext4_try_to_trim_range() never checks whether
+bb_first_free decreased.  The loop exit unconditionally sets
+EXT4_GROUP_INFO_WAS_TRIMMED_BIT, so subsequent fstrim runs skip the newly
+freed clusters [50..99].
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101092836.GA28=
+901@didi-ThinkCentre-M920t-N000?part=3D1
