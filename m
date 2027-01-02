@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885579;
-	b=H8QcJrPbQC3MIwSk+Hsx86d3IxAz32IKMKT1cKEFhElTHlaSxXSKtx0LiGpxQ/MSFgWb
-	 /V5u3FgegTddw6Wb8ZMZ7deWoTy0nhZnoqFSgrcrPBZY/8oi6FPLQfpxRX5LEeUylU4Vz
-	 xHEeuwuQ10J4HyWr5/dxfFAYc3xHLYSpdNRrqkukMcT0Per0QsyIjbj5cqJHcH+fps9E4
-	 n2vLUWzNFDBnzS08Vle+ytq/Z473xi6sAV74x9uaqh/7k1BVOgDmEFpQFPXLaTofsT7zq
-	 bgOWnETYUC0dQbR9WRoIZUBSjTLgc+fWG/VwQEYBiOtqKo3wF9V0kTwHLvED9nKg8ZA==
+	t=1798885605;
+	b=yHWzcOFrpnUsXnD/E1LvGfLBzyTKw26dupBBMEiW83E2Au0/5urUcO13Q8kbBNtb5q/b
+	 M02mifLtoSFLicmspfVzGr0H4Yt58Hc3hIHF3KgR+sZ0Vl4Wpz504XxdqvfmmhvtBB5J0
+	 HYjX5OqLaPvJRckXSqiC/TEukNshRsOG5TwExRCjv44hU9RSGyvVEKq6CzIJuq7VvmdMh
+	 z8sjakJnenq3JsBDTXwkONhpbFMWSFlSdYJRo7W4mzw5I9wiR9UnbUDdbC5g4JjQpe0nH
+	 kMUlE2/Zy6UD2+bJDmB/XtgRsETGQ9+IDnDXBbVXhsZlv2pbnIXpnL/fLw0ta8+NyEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885579;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fxbsjo1kS5ynRTdVjatmHKA+r/L7Oo9yP486vET98Ns=;
-	b=Nf35eSdeB7p+Dj2mApNZmxxZmbX93xSfzVNfsh9sNDLBq5bqiPoBr7A/BLrzUrMubOBd
-	 q5ILBXkCy+djwCroivCou2SgIEXbq5Bsrnl9TSoNeDqxbCAGTMVqKPQwW18iOGo25KbyT
-	 6BRwTw9zTGpyXsUHdrjkfWF20SSOF4/MNN7O1o7e2kM262iadJ7x6KmcQmPwBLajAh3+s
-	 IpwtgG4xPEH1YEpriQxAiU51SpsBCyxHe/fmy/r23t7TOwVcUpZikGdBSGOjoA6Wealms
-	 9XrOWymki3LPDNEz458FFcsH699LC0otakw5sbcOjYKf/vYc2e0CJmEro6Gnr5ZDKmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885605;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JvrSHpPIr5WPqwIYqtMAWRtZ5OJAmv/07TNIVV3TUfA=;
+	b=JTqx5NmTDo2UJIs0sAl52x//k+xC0jLHCoaeVzQhEYUqtfUhUKp5O+bsPiNE7O1myC3F
+	 z1KYZ09h0TX0aY3uQpKDILsz2Ucg4hrttnz8YedKxHYyquwVws4uJVtvZdtsYprJY7XaG
+	 FyAmzHq3zPMn3nG8zbdMwUiPIntrGnvTjvj2h4pEcZs1wEFN+dxSc4cRgRzumZmCjGJjn
+	 Cwh7VLLc00AwUP19CJ7EQ0QPeOlGlKcdI5PIBVQG38vtSRoIBkx3QETGZyMSdaT9lJFxU
+	 3yb7qUEyV4VEti9knH/W+AiiHccGUlkEBUEUY//JrdDDc0KwRVnR84ZWGFKsVjjtbiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=LJZWcW7B;
-	arc=none smtp.remote-ip=203.205.221.252
-Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com [203.205.221.252])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/KSboCI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D15606A31F;
-	Sat,  2 Jan 2027 10:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D15606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A04606A31F
+	for <linux-ext4@vger.kernel.org>; Sat,  2 Jan 2027 10:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=LJZWcW7B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798885574;
-	bh=fxbsjo1kS5ynRTdVjatmHKA+r/L7Oo9yP486vET98Ns=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LJZWcW7Bhc4JNfcAxYQJPYCiuEqlrsyhAXzVHGGl7fLb4n46ClINwxmCSQkTRQ3Bl
-	 8Ltwr/WVmIgc9CaUQEX3hd7ueBP1zeaCPT9G7sW9U1ZHn/YoIuLhm8eRh45D/25dN/
-	 c2jKe3XWYqEHFMHPs3wwjwYgBM8HWRRbl/99PXOE=
-Received: from [10.66.65.112] ([183.222.218.120])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 68B078BF; Sat, 02 Jan 2027 18:26:11 +0800
-X-QQ-mid: xmsmtpt1798885571tq4euuvda
-Message-ID: <tencent_D4342997084A6906B0CE20B17B1692D54405@qq.com>
-X-QQ-XMAILINFO: MSavithc86ZZwTBUU4rE2Xp5uVmLucwM+FMFlD0lXPIyXts5ENEJtD0a3goUVK
-	 DrIu/sxZkREOcT6PS0iVMP/Y6Se2tl5J0tacGquNY+Za0vay40my8wsmYHlcV0CNiWJ4sOhA44nY
-	 aY4LoaoG/ySh7tXfPbX9vILZwiMeXwWcPkKQDIpiGf9PZ5VJbxT6qGlD1O1A0Nz6RY03NUHpRTen
-	 NHGhpJK6buko2oQCuuy4Op6ZOlqRFdiYuUBaXZvpxILkb/CbRC/TdHkSCmzWnkFYNDssP+QxXqVe
-	 ryGDCc62DYHJ0oxMzt/KKR7iiBQs936CwZLrgM6WocDfyXkro2xeyIbkR4BgLRJzJUTxSQjdSktJ
-	 32xjRV79SNuH90UZplQC9QESEMj3LCfOczuDdXoUH9UXO9run3RaNTFxneDfc3axmHdMRB9iDneh
-	 j36+8p0VfrbU4qwyYClWOW5rUoJUmJmp3T7D/oLG/gkTOd9LFtdC79AI93IOyffBLC1kJ9X5GLPO
-	 fkC283W99s+DcsbbNJa0sant4fihSl+i5CQrZHcoKG09fd5c3/T2gbcYOHlHHPqFhBEZVIlPcZS2
-	 oeOHe9yggjh5VSpoanmLaI0eS9ESwXq+I3x8aeCrSnATMMhvbTY1WkDuxCfZw8i1tVierSri9TTn
-	 BQxCq3hTPQSPJBhYyW90gavgagwXMrlpguh4IEGkH6e4eLw8WtBN9RMUAnrX26mol/AwlSCC8WYB
-	 SoigiRW60mbUQbp+ZTkoHlZ5wBKHHf27ymoXPcBWOCkrI3dH4slMJDsY3fPMcKN7kMUQMEEHU6sq
-	 VL2cO6St1L9sP18LZkVr4dKPitYLl0y0wUUJhcLqDKD2YRRI3h9kNA9jnQBuBPH8hoJW0qb/RmUp
-	 0Yn0KiXg233F6QQIs1yH/8ms0qxqYRT7xMLzK+JnJMNH1kEBB7MjVYFeEmuj5fFQmr0c6PVxO5Mv
-	 tgzP/je26v+VC2cQspkyywP6EDGX1AC30Wg25PIbRhzA4u4uV5Dc72dGTWijCs4FlY9Do0O345TI
-	 YcBxkA5WsmvOxWoSyyI2ObB95oihuztTi/F4e17ai/d/bs2MhVi0pyqbeiXtxSOC0pSAZIw2eK/N
-	 rcuubB6DRZpUOOlnz7mTJ/joMY4g==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-USESPAMBG: true
-From: Jelasin <captainai@foxmail.com>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>, tytso@mit.edu
-Subject: [PATCH v3] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-Date: Sat, 02 Jan 2027 02:25:55 -0800
-X-OQ-MSGID: <179888555596.1816170.9499759929444904589@foxmail.com>
-In-Reply-To: <sashiko-outbox-295302@kernel.org>
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
- <sashiko-outbox-293872@kernel.org>
- <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
- <sashiko-outbox-295302@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/KSboCI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DF461F000C4;
+	Sat,  2 Jan 2027 10:26:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798885605;
+	bh=JvrSHpPIr5WPqwIYqtMAWRtZ5OJAmv/07TNIVV3TUfA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A/KSboCI3YqxrL/97L7ru7ST7YV6MyAMO2PEuDZLN+U6nlIho7huVf9/pFH0ut8ba
+	 kUFVE7iDqlo1dQg57wpVgtUUMrojKHggRDE5LFCC8je60hRn9vfteOYIPmxumMafZr
+	 JtooV0HsUAE5Ff0rQ7X1EEKgcAGNARGg3FWev0gYXqDQCKWU3sXwCGcT8/0E2/uJT7
+	 FEmFPlK6qB5y5TwGF3n0BKwQ7dKhocqMR2IXTmGNFHgRHp9wDlhUCIpov3NlQV0CZx
+	 sacbrv9dEhPeY51NZnOJjqddDS1UMAvgn2VOHjIjP99+DXjk9y66ulUThYZ7V+wLlY
+	 R4HDu1syAnltQ==
+Message-ID: <sashiko-outbox-295313@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] ext4: zero stale pagecache data over a hole when
+ zeroing the EOF block
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Karim Al Houssam al Jobeily" <karimjobeily@gmail.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20270102101250.534007-3-karimjobeily@gmail.com>
+References: <20270102101250.534007-1-karimjobeily@gmail.com>
+ <20270102101250.534007-3-karimjobeily@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -93,174 +61,114 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sat, 02 Jan 2027 10:26:44 +0000
 
-collapse_file() calls filemap_release_folio() on each folio before
-try_to_unmap() and before checking folio_ref_count().  For buffer-head
-filesystems such as ext4, filemap_release_folio() detaches the
-buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ext4: ext4_load_tail_bh() fix leaves buffered_iomap and
+  truncate.c broken
+- [Medium] ext4: ext4_load_tail_bh() zeroing races with mmap writes
+  before i_size update
+--
 
-If a folio has an unexpected reference, for example a GUP pin acquired
-by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-is put back into the page cache, but its buffer_heads are already gone.
-When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-ext4 writeback later drops the dirty folio with a "page ... does not
-have buffers attached" warning, losing the data written through the
-GUP pin.
+commit 9b5b486f6901deb52dbc90328400d911dff1fc0a
+Author: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 
-Fix this by unmapping the folio and verifying that it has no unexpected
-references while its private data is still attached, then releasing the
-private data.  The expected reference count includes the private data
-reference and the PG_private_2 reference used by fscache.
+ext4: zero stale pagecache data over a hole when zeroing the EOF block
 
-Private data can also be detached asynchronously without the folio
-lock, for example by NFS commit completion.  If that happens between
-reading the private-data state and checking folio_ref_count(), the
-private-data reference can disappear and mask an extra reference such
-as a GUP pin.  Re-check after the private data has been released, or
-was detached asynchronously, that no private data, including
-PG_private_2, remains attached and that only the expected base
-references remain.
+This commit passes the zeroing length into ext4_load_tail_bh() and calls
+folio_zero_range() on uptodate folios when the EOF tail buffer is
+unmapped, clearing stale post-EOF pagecache data over holes or clean
+unwritten blocks.
 
-A FOLL_PIN holder can also mark the folio dirty without holding the
-folio lock while filemap_release_folio() is running.  Re-check dirty
-and writeback after the post-release reference check before collapsing.
+> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> index e15b4b001e57d..69c2d8872e611 100644
+> --- a/fs/ext4/inode.c
+> +++ b/fs/ext4/inode.c
 
-The folio lock prevents removal from the page array and the xa_lock is
-not needed until the post-release check, so acquire the mapping xa_lock
-once after the private-data release rather than bouncing it around the
-release call.  The post-release re-check still runs unconditionally
-because asynchronous private-data detachment can make
-folio_needs_release() false while invalidating the earlier reference
-count observation.
+[ ... ]
 
-Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
-Signed-off-by: Jelasin <captainai@foxmail.com>
----
-Changes in v3:
-- Take mapping xa_lock once after filemap_release_folio() instead of
-  taking it before and dropping/reacquiring it around the release call.
-- Account for the PG_private_2 reference in the pre-release refcount
-  check and check folio_has_private() after release.
-- Re-check dirty and writeback after the post-release refcount check.
+> @@ -4783,13 +4785,18 @@ static struct buffer_head *ext4_load_tail_bh(stru=
+ct inode *inode, loff_t from)
+>  		if (err < 0)
+>  			goto unlock;
+>  		/*
+> -		 * It's a hole or a clean unwritten block - nothing to do.
+> -		 * Note that a lookup-only get_block (without
+> +		 * It's a hole or a clean unwritten block - nothing to do on
+> +		 * disk. Note that a lookup-only get_block (without
+>  		 * EXT4_GET_BLOCKS_CREATE) never sets BH_Mapped for clean
+>  		 * unwritten extents.
+> +		 *
+> +		 * The folio can still hold data in this range that was
+> +		 * stored through mmap beyond EOF, so zero it in memory.
+>  		 */
+>  		if (!buffer_mapped(bh)) {
+>  			BUFFER_TRACE(bh, "still unmapped");
+> +			if (folio_test_uptodate(folio))
+> +				folio_zero_range(folio, offset, length);
+>  			goto unlock;
+>  		}
+>  	}
 
- mm/khugepaged.c | 78 +++++++++++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 65 insertions(+), 13 deletions(-)
+[Severity: Medium]
+Does zeroing only in ext4_load_tail_bh() leave buffered_iomap inodes
+broken?  In ext4_block_zero_range(), inodes using buffered_iomap dispatch
+to ext4_block_iomap_zero_range() -> iomap_zero_range() instead of
+ext4_load_tail_bh().
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index d0a07f8..a2c43bf 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -2458,34 +2458,28 @@ retry:
- 			goto out_unlock;
- 		}
- 
--		if (!filemap_release_folio(folio, GFP_KERNEL)) {
--			result = SCAN_PAGE_HAS_PRIVATE;
--			folio_putback_lru(folio);
--			goto out_unlock;
--		}
--
- 		if (folio_mapped(folio))
- 			try_to_unmap(folio,
- 					TTU_IGNORE_MLOCK | TTU_BATCH_FLUSH);
- 
--		xas_lock_irq(&xas);
--
--		VM_BUG_ON_FOLIO(folio != xa_load(xas.xa, index), folio);
--
- 		/*
- 		 * We control 2 + nr_pages references to the folio:
- 		 *  - we hold a pin on it;
- 		 *  - nr_pages reference from page cache;
- 		 *  - one from lru_isolate_folio;
-+		 * In addition, private data attached to the folio (e.g.,
-+		 * buffer_heads) and PG_private_2 each hold one reference.
- 		 * If those are the only references, then any new usage
- 		 * of the folio will have to fetch it from the page
- 		 * cache. That requires locking the folio to handle
- 		 * truncate, so any new usage will be blocked until we
- 		 * unlock folio after collapse/during rollback.
- 		 */
--		if (folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
-+		if (folio_ref_count(folio) !=
-+		    2 + folio_nr_pages(folio) +
-+		    folio_has_attached_private(folio) +
-+		    folio_test_private_2(folio)) {
- 			result = SCAN_PAGE_COUNT;
--			xas_unlock_irq(&xas);
- 			folio_putback_lru(folio);
- 			goto out_unlock;
- 		}
-@@ -2504,7 +2498,65 @@ retry:
- 		 * have to take the folio lock before modifying file contents
- 		 * without a mapping, typically via write_begin_get_folio().
- 		 */
--		if (!is_shmem && folio_test_dirty(folio)) {
-+		if (!is_shmem && (folio_test_dirty(folio) ||
-+				  folio_test_writeback(folio))) {
-+			result = SCAN_PAGE_DIRTY_OR_WRITEBACK;
-+			folio_putback_lru(folio);
-+			goto out_unlock;
-+		}
-+
-+		/*
-+		 * Release filesystem private data (e.g., buffer_heads) only
-+		 * after verifying that the folio is unmapped and has no
-+		 * unexpected references. filemap_release_folio() may drop
-+		 * buffer_heads and clear the folio dirty bit, which is not
-+		 * reversible; doing that before try_to_unmap() and the
-+		 * refcount check can leave a bufferless folio in the page
-+		 * cache if we later have to roll back.
-+		 *
-+		 * Guard the release call with folio_needs_release() so shmem
-+		 * folios and file folios without private data do not call
-+		 * into the filesystem release handler unnecessarily.
-+		 */
-+		if (folio_needs_release(folio)) {
-+			if (!filemap_release_folio(folio, GFP_KERNEL)) {
-+				result = SCAN_PAGE_HAS_PRIVATE;
-+				folio_putback_lru(folio);
-+				goto out_unlock;
-+			}
-+		}
-+
-+		xas_lock_irq(&xas);
-+
-+		VM_BUG_ON_FOLIO(folio != xa_load(xas.xa, index), folio);
-+
-+		/*
-+		 * Private data can be detached asynchronously without the
-+		 * folio lock (e.g., by NFS commit completion), so the
-+		 * private-data reference accounted for above may have gone
-+		 * away before filemap_release_folio() ran. If that masked an
-+		 * extra reference (e.g., a GUP pin), collapsing the folio
-+		 * would orphan the pinned folio. Re-check after private data
-+		 * has been released (or was detached asynchronously) that no
-+		 * private data, including PG_private_2, remains attached and
-+		 * only the expected base references remain.
-+		 */
-+		if (folio_has_private(folio) ||
-+		    folio_ref_count(folio) != 2 + folio_nr_pages(folio)) {
-+			result = SCAN_PAGE_COUNT;
-+			xas_unlock_irq(&xas);
-+			folio_putback_lru(folio);
-+			goto out_unlock;
-+		}
-+
-+		/*
-+		 * A GUP writer can mark the folio dirty without holding the
-+		 * folio lock while filemap_release_folio() runs, after the
-+		 * pre-release dirty check. Re-check dirty and writeback now
-+		 * that only the expected base references remain.
-+		 */
-+		if (!is_shmem && (folio_test_dirty(folio) ||
-+				  folio_test_writeback(folio))) {
- 			result = SCAN_PAGE_DIRTY_OR_WRITEBACK;
- 			xas_unlock_irq(&xas);
- 			folio_putback_lru(folio);
--- 
-2.98.0
+For a hole, ext4_iomap_zero_begin() returns IOMAP_HOLE without
+IOMAP_F_FOLIO_BATCH, so iomap_zero_range() advances past it without
+zeroing the folio.  The reproducer in the commit message still exposes
+stale post-EOF bytes as file content on buffered_iomap mounts.
 
+The shared root cause is the early return in pagecache_isize_extended()
+(and ext4_dio_zero_eof_folio() for extending direct writes) when
+rounded_from is page-aligned or to <=3D rounded_from.  Fixing those helpers
+would cover both buffer_head and buffered_iomap paths.
+
+Also, the commit message above the --- line does not note that
+buffered_iomap inodes remain uncovered; that caveat is only below ---
+where git am strips it.
+
+[Severity: Medium]
+Can a concurrent shared mmap write race with this zeroing before i_size
+is updated and leave stale post-EOF data in the file?
+
+ext4_load_tail_bh() unlocks the folio without calling folio_mkclean()
+while i_size is still at the old EOF.  Callers like ext4_dio_write_iter()
+hold only i_rwsem, not filemap_invalidate_lock, while ext4_page_mkwrite()
+does not take i_rwsem:
+
+CPU0 (extending direct write)       CPU1 (shared mmap write)
+ext4_dio_write_iter()
+  inode_lock(inode)
+  ext4_block_zero_eof(..., 3500, 8192)
+    ext4_load_tail_bh()
+      folio_zero_range(..., 3500, 596)
+      folio_unlock(folio)
+  iomap_dio_rw() [in progress]
+                                    ext4_page_mkwrite()
+                                      filemap_invalidate_lock_shared()
+                                      folio_lock(folio)
+                                      block_page_mkwrite() [i_size =3D=3D 3=
+500]
+                                      folio_unlock(folio)
+                                    store 0xee to bytes 3500..4095
+  ext4_dio_write_end_io()
+    i_size =3D 8192
+    ext4_dio_zero_eof_folio()
+      returns early (page-aligned)  <-- stale 0xee survives
+
+When ext4_dio_zero_eof_folio() (or pagecache_isize_extended() on buffered
+write or fallocate) returns early because rounded_from is page-aligned,
+the pre-extension post-EOF stores survive in the dirty block and are
+written back to disk.
+
+Even in ext4_truncate_up(), which holds filemap_invalidate_lock, omitting
+folio_mkclean() lets stores through an already-writable PTE overwrite the
+zeroed bytes between folio_zero_range() and the i_size update.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102101250.5340=
+07-1-karimjobeily@gmail.com?part=3D2
