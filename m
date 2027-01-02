@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798837103;
-	b=SJOaGnWhNXrYVnyhhhaq888tfhiqN6QlhLrMQk7eXNN1M8kPCRpyjhNUOe6ZUOtWcLZB
-	 3jUxYeSLhP2mUqf099ZrqH8LvCK7x7n1U2oKkedymUYfCPw53fwS9dtBsG3b/AGKw1ppw
-	 sGhxTlkPBZ0tnCZ2UEebDYJJqtUW6mgr5ar65P1E8v24ReFgBB5GR4BxtW8jGhzHcB/+1
-	 JO3f6AzDEQIwNp/IpN6n/MmWW8DKJTlKS++79sGbNnpDC4gJbNZftTg4NVoE3JoAIYSWD
-	 yoD8zkOAdJHrAsFA3eJtX2MPwL3lwo1Z5HqkBj4Y/QQIuOuqxikjwCnVgfvEge5+zZg==
+	t=1798865600;
+	b=X9IVHgPFzzhxKcCRDEAUS4T+mdssIZaTt3kejvwOo3Fq+e/3x6qx20SOOBiK/xlNO3nB
+	 CJKHmuvcWFwddNlx1nzk/cdqE790WS3+jaAZcK6L9GeucMf0W403N5WdFugcD80C3Jg9r
+	 yL87cj3RYQub57lOYY+xVS0vGN+ac7MKlKu58VeN8/xK1EQPF/d1/hPX87qTj4b9nEp9X
+	 yJOlg15s3K5DFiTwGyZee08HRwHyeLI/swrPHE+NFic6w54KwQOMUCmOn+e2k9lKC5BPA
+	 MWXbXPToaOgIz444sXT2mpQpVuGyfj0o7u/EqQVSKbbuiOl7xgJRLUw4Ot2O1o4Ro2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798837103;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sSyV/6XejcqKOVpfSvk8Tp4DdM9b/iOuz+Yygpy2Drc=;
-	b=4ieu8lVy4xKWAL3Izd52FLj154d0X+8r46pHziSqiS1OpeM/dQDZzRweaem/9qwi5k2f
-	 skfhhgoSPe/Ynu/Tz48RndrcEuoeqr/JsY/W4L2au71fYQZQf6+YH9uU2eWfygZpmWfZQ
-	 6FIYKXGq9Bi5KF6vVGmWegYngJ+K4av4CypRoy2YngfVWcsh0zpYOEh0S45hbOqS9TJXt
-	 e31lqxoAu8wsaG/2t2eLNlDm4/mNWj3pubtyjYU+uzwep0DrOAOhgJmU+e32DEkXzGcQq
-	 Xbw2m4UAT0qSXQmEd7xmqfLNrzxdWgpjSLTqT7bVNhHxsUoN6dqLVFHCTLylZBB0Iaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798865600;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=lp11PceUjlKNBLn+Ao/E0og5c177KtyK0vSuYdKDrKs=;
+	b=XaA4OYmayJLMnz3TuRBCYgZoAevIJYAwD/vJC1ubkD0qGwH4jV9ZQcPL44gTDSKNfuAl
+	 /lwxoYMi+GYgkIiGs3tGaLWpxVjGqwztbWCI49IZ4Bj9L3np2MA1nvjSA9VkTUMJ+4udo
+	 Xr3w2oDjI1qTAu0JIwzR/DW1MifR/3+LaK45bPSEoGikzwoIR2KBWCEeXGDaRoDeD8MTx
+	 cvOUvYfw21teG+e9OVydm2OXCr8K6GH55BvsdUMHGQhwzewd1j65cqu4YyEfM4/rp4Dl5
+	 cGDNrujCncYf/Lol2cSFTpHrOKMcm8ob003DBHjSrZ7+TjNxDda2ebGL9Zw9wWfgdLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRjJeUjh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7600F606A31F
-	for <linux-ext4@vger.kernel.org>; Fri,  1 Jan 2027 20:58:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRjJeUjh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEFBB1F000C4;
-	Fri,  1 Jan 2027 20:58:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798837103;
-	bh=sSyV/6XejcqKOVpfSvk8Tp4DdM9b/iOuz+Yygpy2Drc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kRjJeUjhjVEkFR3/PnoWzlKZeP/CV/NbTEyJ4fP8hAz6jf2RGbZV3x4vuG1WeC/h4
-	 H2b4dmEN5w5hst6H40qvyGhVBNAhnjoxOkAOXBa+mLDDHcKT0EFmFibr5fry7ho2XI
-	 2UAAxypzD8jVcSVpQuBE/fHVPkvwUaFK12gIeey0JrrrJ3+tioBuMiNeqcvrH8wdb3
-	 l8ULEI//rJh+lfYHqGsG+hWIcVplH/gQBM/yENr+FSOXSDlGItIHeBuFE1VdSlb1zb
-	 UX0Kcwo++9X8Nwrzfqa2Yr+b1iY8KyQW3igRGbEe0bwxhF0qQfjSP6T+Kw050zEWRn
-	 9P3d5Zrmq/Z1g==
-Message-ID: <sashiko-outbox-295025@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ext4: honor write streams of direct writes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abolfazl Abbasi" <abbasiabolfazlit@gmail.com>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20270101205009.1428532-1-abbasiabolfazlit@gmail.com>
-References: <20270101205009.1428532-1-abbasiabolfazlit@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59DD9606A31F;
+	Sat,  2 Jan 2027 04:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.42.9] ) by ajax-webmail-app2
+ (Coremail) ; Sat, 2 Jan 2027 12:53:09 +0800 (GMT+08:00)
+Date: Sat, 2 Jan 2027 12:53:09 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, 
+	ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: BUG] ext4: WARNING in ext4_mb_scan_groups() when mb_optimize_scan=1
+ and mb_max_linear_groups == ngroups
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2027 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -59,24 +53,65 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 20:58:22 +0000
+Message-ID: <37221ded.14341.1a2d4be95f8.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygA3odS2gjhrW3q8AA--.26377W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggAAms4dh0CDgAAs8
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-> Commit 02040353f4fe ("io_uring: enable per-io write streams") lets
-> applications pass a write stream for a single write in sqe->write_stream.
-> File operations without support for write streams ignore it, and ext4 is
-> one of them.  Block devices and f2fs support it for direct I/O, and return
-> -EINVAL if the device does not have that stream.
->=20
-> Do the same in ext4: pass the stream on to the bios of direct writes, and
-> refuse streams that the device does not have.  Buffered writes still igno=
-re
-> the stream, because it is a property of the request and not of the data in
-> the page cache.
->=20
-> Signed-off-by: Abolfazl Abbasi <abbasiabolfazlit@gmail.com>
-
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101205009.1428=
-532-1-abbasiabolfazlit@gmail.com?part=3D1
+4oCLSGksCgoKICAgIEkgYW0gcmVwb3J0aW5nIGEga2VybmVsIFdBUk5JTkcgaW4gYGV4dDRfbWJf
+c2Nhbl9ncm91cHMoKWAgKGlubGluZWQgaW50bwogICAgYGV4dDRfbWJfcmVndWxhcl9hbGxvY2F0
+b3IoKWApIHJlcHJvZHVjZWQgb24gYSBjbGVhbiBleHQ0IGZpbGVzeXN0ZW0gb24KICAgIExpbnV4
+IDcuNC4wIG1haW5saW5lIChjb21taXQgNDI4MmNhODkzKS4gV2hlbiBhIGNsZWFuIGV4dDQgZmls
+ZXN5c3RlbSBpcwogICAgbW91bnRlZCB3aXRoIGBtYl9vcHRpbWl6ZV9zY2FuPTFgIGFuZAogICAg
+YC9zeXMvZnMvZXh0NC88ZGV2Pi9tYl9tYXhfbGluZWFyX2dyb3Vwc2AgaXMgc2V0IGVxdWFsIHRv
+IHRoZQogICAgZmlsZXN5c3RlbSdzIGJsb2NrIGdyb3VwIGNvdW50IChgbmdyb3Vwc2ApLCBmcmFn
+bWVudGVkIGJsb2NrIGFsbG9jYXRpb24KICAgIHRyaWdnZXJzIGBXQVJOX09OKDEpYCBhdCBgZnMv
+ZXh0NC9tYmFsbG9jLmM6MTIzMmAuCgoKICAgIEFuYWx5c2lzOgogICAgSW4gYGZzL2V4dDQvbWJh
+bGxvYy5jYCwgYGV4dDRfbWJfc2Nhbl9ncm91cHMoKWAgY2hlY2tzCiAgICBgc2hvdWxkX29wdGlt
+aXplX3NjYW4oYWMpYCAobGluZSAxMjA1KSwgd2hpY2ggcmV0dXJucyB0cnVlIHdoZW4KICAgIGBN
+Ql9PUFRJTUlaRV9TQ0FOYCBpcyBlbmFibGVkIGFuZCBgYWMtPmFjX2NyaXRlcmlhIDwgQ1JfR09B
+TF9MRU5fU0xPV2AuCiAgICBXaGVuIGBzYmktPnNfbWJfbWF4X2xpbmVhcl9ncm91cHNgIGlzIG5v
+bi16ZXJvLCBpdCBmaXJzdCBjYWxscwogICAgYGV4dDRfbWJfc2Nhbl9ncm91cHNfbGluZWFyKGFj
+LCBuZ3JvdXBzLCAmc3RhcnQsCiAgICBzYmktPnNfbWJfbWF4X2xpbmVhcl9ncm91cHMpYCAobGlu
+ZXMgMTIxMy0xMjE1KS4KCgogICAgSWYgYHNfbWJfbWF4X2xpbmVhcl9ncm91cHMgPT0gbmdyb3Vw
+c2AsIGBleHQ0X21iX3NjYW5fZ3JvdXBzX2xpbmVhcigpYAogICAgc2NhbnMgYWxsIGBuZ3JvdXBz
+YCBncm91cHMgYW5kIGNhbiBhZHZhbmNlIGBhYy0+YWNfY3JpdGVyaWFgIGFsbCB0aGUgd2F5CiAg
+ICB0byBgQ1JfR09BTF9MRU5fU0xPV2Agd2hpbGUgbGVhdmluZyBgYWMtPmFjX3N0YXR1cyA9PSBB
+Q19TVEFUVVNfQ09OVElOVUVgCiAgICBhbmQgcmV0dXJuaW5nIDAuIEV4ZWN1dGlvbiB0aGVuIGZh
+bGxzIHRocm91Z2ggaW50byB0aGUgYHN3aXRjaAogICAgKGFjLT5hY19jcml0ZXJpYSlgIGJsb2Nr
+IChsaW5lcyAxMjE5LTEyMzQpLCB3aGljaCBvbmx5IGhhbmRsZXMKICAgIGBDUl9QT1dFUjJfQUxJ
+R05FRGAsIGBDUl9HT0FMX0xFTl9GQVNUYCwgYW5kIGBDUl9CRVNUX0FWQUlMX0xFTmAsIGFuZAog
+ICAgaGl0cyBgZGVmYXVsdDogV0FSTl9PTigxKTtgIGF0IGxpbmUgMTIzMi4KCgogICAgUmVwcm9k
+dWN0aW9uIChjbGVhbiAxNiBNaUIgZXh0NCBmaWxlc3lzdGVtLCBgbmdyb3VwcyA9IDFgKToKICAg
+IDEuIGBta2ZzLmV4dDQgLUYgLWIgNDA5NiAvdG1wL3JlcHJvX2V4dDQuaW1nYCBhbmQgbW91bnQg
+d2l0aAogICAgICAgYC1vIG1iX29wdGltaXplX3NjYW49MWAuCiAgICAyLiBXcml0ZSBgMWAgdG8g
+YC9zeXMvZnMvZXh0NC88ZGV2Pi9tYl9tYXhfbGluZWFyX2dyb3Vwc2AuCiAgICAzLiBGcmFnbWVu
+dCBmcmVlIHNwYWNlIHdpdGggNCBLaUIgZmlsZXMsIHVubGluayBoYWxmLCB0aGVuIGFsbG9jYXRl
+CiAgICAgICBsYXJnZXIgZmlsZXMgLT4gaGl0cyBgV0FSTklORzogZnMvZXh0NC9tYmFsbG9jLmM6
+MTIzMmAgKDcyIGhpdHMgaW4KICAgICAgIG9uZSBydW4pLgogICAgNC4gQ29udHJvbDogcnVubmlu
+ZyB0aGUgZXhhY3Qgc2FtZSByZXByb2R1Y2VyIHdpdGgKICAgICAgIGBtYl9tYXhfbGluZWFyX2dy
+b3Vwcz0wYCBjb21wbGV0ZXMgY2xlYW5seSB3aXRoIDAgd2FybmluZ3MuCgoKICAgIFN1Z2dlc3Rl
+ZCBmaXg6CiAgICBSZS1jaGVjayBgIXNob3VsZF9vcHRpbWl6ZV9zY2FuKGFjKWAgKG9yIGBhYy0+
+YWNfY3JpdGVyaWEgPj0KICAgIENSX0dPQUxfTEVOX1NMT1dgKSBhZnRlciBgZXh0NF9tYl9zY2Fu
+X2dyb3Vwc19saW5lYXIoKWAgcmV0dXJucywgYmVmb3JlCiAgICBlbnRlcmluZyB0aGUgb3B0aW1p
+emVkLXNjYW4gYHN3aXRjaCAoYWMtPmFjX2NyaXRlcmlhKWAuCgoKICAgIFRoaXMgY2FuIGJlIHJl
+cHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDogNDI4MmNhODkzCiAgICBnaXQgdHJlZTogdG9y
+dmFsZHMvbGludXggKExpbnV4IDcuNC4wIG1haW5saW5lKQogICAga2VybmVsIHZlcnNpb246IDcu
+NC4wLWNmdXp6LWRlYnVnbGlzdCsgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FO
+KQogICAgcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvV0JXVTFraEwKICAgIGNvbnNv
+bGUgb3V0cHV0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvdXhScGgyZXEKICAgIGtlcm5lbCBj
+b25maWc6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9IODkybU1iMwogICAgQyByZXByb2R1Y2Vy
+OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvZGhqN2cwcVAKCgogICAgWyAgIDExLjQzNDc2MF0g
+LS0tLS0tLS0tLS0tWyBjdXQgaGVyZSBdLS0tLS0tLS0tLS0tCiAgICBbICAgMTEuNDM0Nzc2XSBX
+QVJOSU5HOiBmcy9leHQ0L21iYWxsb2MuYzoxMjMyIGF0IGV4dDRfbWJfcmVndWxhcl9hbGxvY2F0
+b3IrMHhkOTkvMHgyNDIwLCBDUFUjMToga3dvcmtlci91ODoyLzg4CiAgICBbICAgMTEuNDM4NzUy
+XSBDUFU6IDEgVUlEOiAwIFBJRDogODggQ29tbToga3dvcmtlci91ODoyIE5vdCB0YWludGVkIDcu
+NC4wLWNmdXp6LWRlYnVnbGlzdCsgIzIgUFJFRU1QVChsYXp5KQogICAgWyAgIDExLjQ0Mjg0Nl0g
+V29ya3F1ZXVlOiB3cml0ZWJhY2sgd2Jfd29ya2ZuIChmbHVzaC03OjApCiAgICBbICAgMTEuNDQz
+OTc5XSBSSVA6IDAwMTA6ZXh0NF9tYl9yZWd1bGFyX2FsbG9jYXRvcisweGQ5OS8weDI0MjAKICAg
+IFsgICAxMS41Nzg5MzVdIFdBUk5JTkc6IGZzL2V4dDQvbWJhbGxvYy5jOjEyMzIgYXQgZXh0NF9t
+Yl9yZWd1bGFyX2FsbG9jYXRvcisweGQ5OS8weDI0MjAsIENQVSMwOiByZXByby8yNjgKCgogICAg
+QmVzdCByZWdhcmRzLAogICAgbGluZ2NoZW4gS29uZwo=
