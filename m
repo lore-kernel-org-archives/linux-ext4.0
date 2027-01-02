@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798912219;
-	b=niKPv4Tuf7a64rM5IdpxsHKXroqj0winBkrUaJtu871GI3lB0I9MdErs2LyXeQJ4M/n7
-	 QO/yjugnzmpS7plOzvNzMpkNhmJx3ahan4NMTTXBf/CCwKiR68MgtmwNwUsE+Sn7SFIrX
-	 tYSUviGH8CFX7mPmv7Dub7oxeaqR/RZGZAg2OpU52GgDgY9DXdebTW/48BxkTuHgwwMoX
-	 6KKoM3AlIhMAG4TBlzgEsgYeg6v06CZElgxaxJ9nZyEQnKo8Hru1+8AWX6IAC7J5ui+AY
-	 HoZSqOH/KA+JtgNoZKa1xMC1aH0JsMLQclCX4LjOhjjAmh5zSRGdlNovX3JvFKOwhjQ==
+	t=1798913297;
+	b=jo0V2InUflpChrEYr8Id7vkk+5xC5LO+oLPIJGDaAGa4jVoN01YY0PHL7PkpyWRZ7qw7
+	 45bhkDocQC6NL+Cu8Z7YcJJpNQ9uplmPTadjreObGS6r+WZAJRvnGHhrR5aOjNJGpUC/d
+	 oaMe0xJgMemsLD0HexYTNLb1NQK0IFlky4Xnpk/2k/wYla5BmfleRt/IFrCEkZkeY1cj5
+	 ArkcLTs2FVaDf4lHq7wtEEVJHY5pWvDELybIQj9QmPgngINZ3zV59BpsVUvE+/EuUMBp4
+	 miZaffu4/et5mG/rBsEpdAc2d/2KbvQRp7XfM607hQBeyWPxlvCQMxtA98XfwGZqmnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798912219;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=VGKbtBz330voXWXTpEDlGJgp6zXFcwnPiP1JPUC/yfg=;
-	b=oHh84EX+8JqcN5UGdX4qJbcsWvVaEkjPRHfv+8he/xY/CsTtAbDfH/ufrKG8CPpCIb4g
-	 YQghLOhwpZmFwV9CURUd8ydJdA1Tnf8zI1luEWoBqFRk6VLMtrqrIyqanMR9iES5o4EOB
-	 /9iB2HBclJWCIl3ajsYpLxW7RL+BGrXvQVyRIrm4JSnNRL26YBoVpJi7pCi/20BybIa4m
-	 TnUDYLQyrYalv6+wV/tdxcx3tFnRL1m+Iqr+PS3Ws7pD7MyBsegJ5IZsH+cHwJebZDjMe
-	 KDeMkGr90mdw/OU9Ojjjnx19j/Xk61L0mxI+tGU2YwDVa9Kp+PycirVkwsphyL+gFCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798913297;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xqieL0YfL4gbv6ppOGbAJHfgPVuzUXXHymBOGLWxmdQ=;
+	b=yek/Pr0gP9uOD72JHyNYZZXD4rmKrujolaFxP49b2S+Zz4Scm/qjuBTRUQnQohxGCV4l
+	 XjVAVIdWUJ+8DRaofQbyS9dGiyq46RVBT6yrS9nSLZapl0JsoRqP4tV4ZFTQ0MaPymVNG
+	 +05Gukld6L50q5N/dPnfzrjn6vnBGjzWT7uFUybxU5FoTSpFyT2YypJUavXKL8/u+lPvG
+	 +DUVfyg8AINhxt/9XDFSMKJLXeaYbQHVQP1x9p9WZWzt+Vn8unWEkRz1m8L7ryA47Iu0G
+	 JtDz4Q1IwbFtWsa9VEAcuKrRjiJaiJCPTyRKAwIefMiXRGEiswkOcPjdEWPMMcs4ogg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHoypbWi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E85F606A31F;
-	Sat,  2 Jan 2027 17:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E85F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.11])
-	by APP-03 (Coremail) with SMTP id rQCowACnMV29ODlrro1vAQ--.15807S2;
-	Sun, 03 Jan 2027 01:50:02 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	jack@suse.cz,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	djbw@kernel.org,
-	nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: Unmap and invalidate DAX mappings on device shutdown
-Date: Sun,  3 Jan 2027 01:49:47 +0800
-Message-Id: <20270102174947.1080625-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D70606A31F;
+	Sat,  2 Jan 2027 18:08:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHoypbWi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723D21F000C4;
+	Sat,  2 Jan 2027 18:08:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798913296;
+	bh=xqieL0YfL4gbv6ppOGbAJHfgPVuzUXXHymBOGLWxmdQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZHoypbWieoPYfYYI1Ft4v4CRcuYNVRwWfISP58g8tK05s9PpzAKolJTsiOdzT9TTF
+	 tyl4JukiLBRlujeovNfJ84LqhgMrLcIc2zBNxty9OzYq3xx4MuCwHEyN9RPZ7vc8h7
+	 JkYu5E/rPkAZNgKxAh8LXdjZDwQTik7U48SOTZNIKS8dpS0ZUNWYiULkw5tJQgF3cq
+	 4GzJUPwM0DrDZ51xfhG9wLi+CiO5m3hy+yHcVF1h9e8KVhki2KaIcdHMpMTeeQkUiW
+	 Dp7xSqWGCietpcjNQ3AtrqzLrRJhpJfrxe95yY9D4RKS/Ti0grCcGaxKAj5UY6BuLO
+	 7BuTzyjEuQMzA==
+Message-ID: <sashiko-outbox-295696@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ext4: Unmap and invalidate DAX mappings on device
+ shutdown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gaobin Huang" <huanggaobin23@semi.ac.cn>, linux-ext4@vger.kernel.org
+Cc: nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, tytso@mit.edu
+In-Reply-To: <20270102174947.1080625-1-huanggaobin23@semi.ac.cn>
+References: <20270102174947.1080625-1-huanggaobin23@semi.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-ext4@vger.kernel.org
 List-Id: <linux-ext4.vger.kernel.org>
 List-Post: <mailto:linux-ext4@vger.kernel.org>
@@ -60,166 +60,244 @@ List-Unsubscribe: <mailto:linux-ext4+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ext4+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowACnMV29ODlrro1vAQ--.15807S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKF45Wr18JryDtrW7Wr1kGrg_yoW7Cw45pr
-	95KF9Ikw4kXa9F9Fs3Jw48ZF1Yg3Z7Kay8WryfKwnIyrn0qryxtr4UtF17AF12gFZ5ur4a
-	qF4UAa47urWUt3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUydMaDUUUU
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiDAMADGs5Eqsb3wAAss
+Date: Sat, 02 Jan 2027 18:08:16 +0000
 
-When an ext4 filesystem is mounted with -o dax=always on a PMEM/CXL DAX
-block device, ext4 passes NULL holder/ops to fs_dax_get_by_bdev(), and
-ext4_shutdown() only calls ext4_force_shutdown() to abort the journal.
-Unlike XFS (which unmaps and invalidates DAX mappings via
-MF_MEM_PRE_REMOVE), ext4 leaves live userspace FS-DAX PTEs and DAX xarray
-entries intact when the backing device is removed.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] ext4: ext4_dax_unmap_inodes() skips dirty DAX entries on
+  shutdown
+- [High] ext4: ext4_dax_unmap_inodes() splits and unmaps GUP-pinned DAX
+  folios
+- [Medium] ext4: ext4_dax_unmap_inodes() races with in-flight
+  ext4_dax_writepages()
+- [Medium] ext4: AB-BA deadlock calling iput() in
+  ext4_dax_unmap_inodes()
+- [Medium] ext4: ext4_dax_unmap_inodes() discards private COW pages via
+  even_cows=3D1
+- [Medium] ext4: missing need_resched() and DAX mount check in
+  ext4_dax_unmap_inodes()
+- [Low] ext4: redundant double unmap walk per DAX inode in
+  ext4_dax_unmap_inodes()
+- [Low] ext4: stale error across retries in ext4_dax_huge_fault() on
+  shutdown
+--
 
-Because ordinary FS-DAX PTEs do not hold dev_pagemap percpu_ref pins,
-pmem_release_disk() -> del_gendisk() -> bdev_mark_dead() ->
-ext4_shutdown() returns immediately, and devm_memremap_pages_release() ->
-memunmap_pages() -> arch_remove_memory() tears down the ZONE_DEVICE
-vmemmap while userspace processes still hold live FS-DAX user PTEs.
-When any such process subsequently calls munmap() or exits,
-unmap_page_range() / __zap_vma_range() dereferences the unmapped vmemmap
-struct page under the page table spinlock, causing a deterministic kernel
-page fault Oops with IRQs disabled and preempt_count != 0:
+commit 294f495d252b0cf69db1b96d2e3748b0e8cdbd10
+Author: Gaobin Huang <huanggaobin23@semi.ac.cn>
 
-  EXT4-fs (pmem0): shut down requested (2)
-  Aborting journal on device pmem0-8.
-  BUG: unable to handle page fault for address: ffffea000642bc08
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 16ff3d067 P4D 16ff3d067 PUD 16ff3c067 PMD 0
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  Comm: probe Not tainted
-  RIP: 0010:__zap_vma_range+0x948/0x27c0
-  Call Trace:
-   unmap_vmas+0x1c5/0x3a0
-   unmap_region+0x11d/0x1d0
-   do_vmi_align_munmap+0x31f/0x3c0
-   __x64_sys_munmap+0x3a/0x50
-  note: probe exited with irqs disabled
-  note: probe exited with preempt_count 1
+ext4: Unmap and invalidate DAX mappings on device shutdown
 
-Furthermore, if the detached physical address range is later reused (for
-example by rebinding the PMEM/CXL region or reconfiguring it as online
-System RAM via dax_kmem), the unrevoked read-only user PTE (left Present
-and read-only after sync_filesystem() -> dax_entry_mkclean()) continues
-to translate directly to the same physical address without entering the
-kernel, exposing newly written data or onlined RAM to the stale mapping.
-When dax_kmem re-establishes the vmemmap for that range, a subsequent
-munmap() or exit of the stale VMA tears down a live buddy-allocator
-struct page, triggering "BUG: Bad page map" / BAD_PAGE taint and
-corrupting the per-CPU freelist (observed as a NULL pointer dereference
-in __rmqueue_pcplist() from an unrelated process).
+This commit rejects new DAX page faults after ext4_forced_shutdown() in
+ext4_dax_huge_fault() and adds ext4_dax_unmap_inodes() to ext4_shutdown()
+to unmap and invalidate live IS_DAX() inodes before the backing device
+tears down ZONE_DEVICE vmemmap.
 
-Fix this by rejecting new DAX faults after shutdown inside
-filemap_invalidate_lock_shared() in ext4_dax_huge_fault(), and walking
-sb->s_inodes in ext4_shutdown() to unmap_mapping_range() and
-invalidate_inode_pages2() all live IS_DAX() inodes under
-filemap_invalidate_lock() before memunmap_pages() frees the vmemmap.
+> diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+> index cfb22d0d57289..df9c348eb76fb 100644
+> --- a/fs/ext4/file.c
+> +++ b/fs/ext4/file.c
+> @@ -864,7 +864,11 @@ static vm_fault_t ext4_dax_huge_fault(struct vm_faul=
+t *vmf, unsigned int order)
+>  	} else {
+>  		filemap_invalidate_lock_shared(mapping);
+>  	}
+> -	result =3D dax_iomap_fault(vmf, order, &pfn, &error, ext4_iomap_next);
+> +	if (unlikely(ext4_forced_shutdown(sb)))
+> +		result =3D VM_FAULT_SIGBUS;
+> +	else
+> +		result =3D dax_iomap_fault(vmf, order, &pfn, &error,
+> +					 ext4_iomap_next);
+>  	if (write) {
+>  		ext4_journal_stop(handle);
 
-Fixes: f5db130d4443 ("ext4: wire up sops->shutdown")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
----
-Tooling note:
-Surfaced during automated QEMU/KVM CXL FS-DAX lifecycle testing.  An AI
-coding assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
+[Severity: Low]
+Can error remain -ENOSPC from a previous retry iteration when the shutdown
+branch is taken?
 
- fs/ext4/file.c  |  6 +++++-
- fs/ext4/super.c | 44 +++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 48 insertions(+), 2 deletions(-)
+error is initialized once before the retry label in ext4_dax_huge_fault()
+and is not cleared on retry.  If an earlier order-0 VM_SHARED write fault
+hit -ENOSPC and EXT4_FLAGS_SHUTDOWN is set after ext4_journal_start_sb()
+succeeds on the retry, the shutdown branch sets result =3D VM_FAULT_SIGBUS
+without clearing error.
 
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index 2e940b6a6..8e6df12a1 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -895,7 +895,11 @@ static vm_fault_t ext4_dax_huge_fault(struct vm_fault *vmf, unsigned int order)
- 	} else {
- 		filemap_invalidate_lock_shared(mapping);
- 	}
--	result = dax_iomap_fault(vmf, order, &pfn, &error, ext4_iomap_next);
-+	if (unlikely(ext4_forced_shutdown(sb)))
-+		result = VM_FAULT_SIGBUS;
-+	else
-+		result = dax_iomap_fault(vmf, order, &pfn, &error,
-+					 ext4_iomap_next);
- 	if (write) {
- 		ext4_journal_stop(handle);
- 
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 4b62e1e09..a9c721f5e 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -1559,9 +1559,51 @@ static void ext4_destroy_inode(struct inode *inode)
- 			 inode->i_ino, EXT4_I(inode));
- }
- 
-+#ifdef CONFIG_FS_DAX
-+static void ext4_dax_unmap_inodes(struct super_block *sb)
-+{
-+	struct inode *inode, *toput_inode = NULL;
-+
-+	if (!EXT4_SB(sb)->s_daxdev)
-+		return;
-+
-+	spin_lock(&sb->s_inode_list_lock);
-+	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
-+		struct address_space *mapping = inode->i_mapping;
-+
-+		spin_lock(&inode->i_lock);
-+		if ((inode_state_read(inode) &
-+		     (I_FREEING | I_WILL_FREE | I_NEW)) ||
-+		    !IS_DAX(inode) ||
-+		    (!mapping_mapped(mapping) && mapping_empty(mapping))) {
-+			spin_unlock(&inode->i_lock);
-+			continue;
-+		}
-+		__iget(inode);
-+		spin_unlock(&inode->i_lock);
-+		spin_unlock(&sb->s_inode_list_lock);
-+
-+		filemap_invalidate_lock(mapping);
-+		unmap_mapping_range(mapping, 0, 0, 1);
-+		invalidate_inode_pages2(mapping);
-+		filemap_invalidate_unlock(mapping);
-+
-+		iput(toput_inode);
-+		toput_inode = inode;
-+		cond_resched();
-+		spin_lock(&sb->s_inode_list_lock);
-+	}
-+	spin_unlock(&sb->s_inode_list_lock);
-+	iput(toput_inode);
-+}
-+#else
-+static inline void ext4_dax_unmap_inodes(struct super_block *sb) { }
-+#endif
-+
- static void ext4_shutdown(struct super_block *sb)
- {
--       ext4_force_shutdown(sb, EXT4_GOING_FLAGS_NOLOGFLUSH);
-+	ext4_force_shutdown(sb, EXT4_GOING_FLAGS_NOLOGFLUSH);
-+	ext4_dax_unmap_inodes(sb);
- }
- 
- static void init_once(void *foo)
--- 
-2.34.1
+The retry check then sees (result & VM_FAULT_ERROR) && error =3D=3D -ENOSPC
+and spuriously calls ext4_should_retry_alloc(), which can run
+jbd2_journal_force_commit_nested() while holding
+filemap_invalidate_lock_shared() or increment s_sra_exceeded_retry_limit.
+Resetting error =3D 0 after the retry label avoids this.
 
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c04b..527095aedffab 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -1558,9 +1558,51 @@ static void ext4_destroy_inode(struct inode *inode)
+>  			 inode->i_ino, EXT4_I(inode));
+>  }
+> =20
+> +#ifdef CONFIG_FS_DAX
+> +static void ext4_dax_unmap_inodes(struct super_block *sb)
+> +{
+> +	struct inode *inode, *toput_inode =3D NULL;
+> +
+> +	if (!EXT4_SB(sb)->s_daxdev)
+> +		return;
+> +
+> +	spin_lock(&sb->s_inode_list_lock);
+> +	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
+> +		struct address_space *mapping =3D inode->i_mapping;
+> +
+> +		spin_lock(&inode->i_lock);
+> +		if ((inode_state_read(inode) &
+> +		     (I_FREEING | I_WILL_FREE | I_NEW)) ||
+> +		    !IS_DAX(inode) ||
+> +		    (!mapping_mapped(mapping) && mapping_empty(mapping))) {
+> +			spin_unlock(&inode->i_lock);
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Can this loop hold sb->s_inode_list_lock across an unbounded number of
+skipped inodes without yielding?
+
+When many open non-DAX or unmapped inodes remain on sb->s_inodes (which
+evict_inodes() skips), the continue path never checks need_resched() to
+drop the spinlock and call cond_resched() as drop_pagecache_sb() does,
+risking softlockups and blocking concurrent inode_sb_list_del() callers.
+
+In addition, ext4_alloc_sbi() populates s_daxdev even for dax=3Dnever or
+non-PAGE_SIZE blocksize mounts where no inode can have S_DAX.  Guarding
+on !test_bit(EXT4_FLAGS_BDEV_IS_DAX, &sbi->s_ext4_flags) ||
+test_opt2(sb, DAX_NEVER) avoids scanning non-DAX mounts.
+
+> +		__iget(inode);
+> +		spin_unlock(&inode->i_lock);
+> +		spin_unlock(&sb->s_inode_list_lock);
+> +
+> +		filemap_invalidate_lock(mapping);
+> +		unmap_mapping_range(mapping, 0, 0, 1);
+
+[Severity: Medium]
+Does passing even_cows=3D1 here discard private anonymous COW pages in
+MAP_PRIVATE mappings?
+
+Private COW pages created by copy_cow_page_dax() are anonymous System RAM
+pages that do not reference the DAX device or ZONE_DEVICE vmemmap.
+Passing even_cows=3D0 still unmaps all non-anonymous FS-DAX PTEs and PMDs
+while preserving private COW data instead of throwing it away and causing
+SIGBUS on the next access.
+
+> +		invalidate_inode_pages2(mapping);
+> +		filemap_invalidate_unlock(mapping);
+
+[Severity: High]
+Does invalidate_inode_pages2() leave dirty DAX xarray entries behind in
+mapping->i_pages?
+
+invalidate_inode_pages2_range() calls dax_invalidate_mapping_entry_sync()
+(__dax_invalidate_entry() with trunc=3Dfalse), which skips any entry marked
+PAGECACHE_TAG_DIRTY or PAGECACHE_TAG_TOWRITE and returns -EBUSY.  On
+surprise removal (where fs_bdev_mark_dead() skips sync_filesystem()), or
+on non-surprise removal after an emergency state (where
+ext4_dax_writepages() returns early), those dirty entries stay in
+mapping->i_pages when memunmap_pages() tears down the vmemmap.
+
+When the file is later closed or unmounted, ext4_evict_inode() ->
+dax_break_layout_final() dereferences the stale PFNs in the unmapped
+vmemmap (causing a kernel Oops) or corrupts live buddy-allocator folio
+metadata if the range was re-onlined via dax_kmem.  Truncation-mode DAX
+deletion (such as dax_delete_mapping_range() or dax_break_layout_final())
+is needed to unconditionally remove dirty entries.
+
+[Severity: High]
+Can invalidate_inode_pages2() split compound DAX folios and return to
+memunmap_pages() while GUP or DMA pins are still active?
+
+A user with read access to a DAX file can pin clean mapped DAX pages via
+vmsplice() (which uses get_user_pages_fast() without FOLL_LONGTERM) or
+O_DIRECT.  Without checking dax_layout_busy_page_range() or waiting for
+pins to drain, invalidate_inode_pages2() -> dax_folio_put() ->
+dax_folio_reset_order() splits pinned compound PMD folios while
+folio_ref_count() > 0, firing WARN_ON_ONCE and causing tail-page refcount
+underflow when unpinned.
+
+Because MEMORY_DEVICE_FS_DAX GUP pins do not hold pgmap->ref,
+memunmap_pages() then tears down the ZONE_DEVICE vmemmap immediately.
+Later pipe_read() or pipe release accesses the dangling struct page
+pointers, causing a vmemmap use-after-free Oops or disclosing re-onlined
+System RAM if dax_kmem reused the range.
+
+[Severity: Medium]
+Can ext4_dax_unmap_inodes() race with an in-flight ext4_dax_writepages()
+and allow memunmap_pages() to unmap the vmemmap underneath dax_flush()?
+
+ext4_dax_writepages() checks ext4_emergency_state() before acquiring
+ext4_writepages_down_read(), does not take filemap_invalidate_lock(), and
+dax_writeback_mapping_range() / dax_flush() never hold dax_read_lock(),
+so kill_dax() does not wait for it:
+
+CPU0                              CPU1
+                                  fsync() -> ext4_dax_writepages()
+                                    ext4_emergency_state() =3D=3D 0
+                                    ext4_writepages_down_read(sb)
+                                    dax_writeback_mapping_range()
+pmem_release_disk()
+  del_gendisk() -> ext4_shutdown()
+    ext4_force_shutdown()
+    ext4_dax_unmap_inodes()
+  memunmap_pages()
+                                      dax_writeback_one()
+                                        dax_flush(..., pfn_to_page(...))
+                                          <-- use-after-free
+
+Rechecking ext4_emergency_state() inside ext4_writepages_down_read() and
+draining writepages via ext4_writepages_down_write(sb) in
+ext4_dax_unmap_inodes() (together with unconditionally removing DAX
+entries) closes this race.
+
+[Severity: Low]
+Does calling unmap_mapping_range() right before invalidate_inode_pages2()
+perform two full VMA and page-table walks per mapped DAX inode?
+
+For a DAX mapping with xarray entries, invalidate_inode_pages2_range()
+already calls unmap_mapping_pages() at the end of the function.  Because
+unmap_mapping_range() leaves VMAs attached to mapping->i_mmap and does not
+reclaim PTE page-table pages, mapping_mapped(mapping) stays true and the
+second pass re-walks all VMAs, repeats mmu_notifier invalidations, and
+scans the cleared PTE tables under super_lock_shared(sb).
+
+> +
+> +		iput(toput_inode);
+> +		toput_inode =3D inode;
+> +		cond_resched();
+> +		spin_lock(&sb->s_inode_list_lock);
+> +	}
+> +	spin_unlock(&sb->s_inode_list_lock);
+> +	iput(toput_inode);
+
+[Severity: Medium]
+Can calling iput(toput_inode) here cause an ABBA deadlock with
+thaw_super() on a frozen filesystem?
+
+fs_bdev_mark_dead() holds super_lock_shared(sb) (s_umount) across
+ext4_shutdown().  If the last external reference to an open unlinked DAX
+inode (i_nlink =3D=3D 0) is dropped while ext4_dax_unmap_inodes() holds
+toput_inode (for example when the process exits on SIGBUS), iput() enters
+ext4_evict_inode(), which calls sb_start_intwrite() before checking
+ext4_forced_shutdown(sb):
+
+CPU0                              CPU1
+----                              ----
+lock(&sb->s_umount)
+                                  (SB_FREEZE_FS held by freeze_super)
+lock(SB_FREEZE_FS)
+                                  lock(&sb->s_umount)
+
+ *** DEADLOCK ***
+
+CPU0: fs_bdev_mark_dead() -> ext4_shutdown() -> ext4_dax_unmap_inodes() ->
+      iput() -> ext4_evict_inode() -> sb_start_intwrite()
+CPU1: thaw_super() -> super_lock_excl()
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102174947.1080=
+625-1-huanggaobin23@semi.ac.cn?part=3D1
